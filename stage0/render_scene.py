@@ -111,6 +111,8 @@ class Actor:
         self.gest = [(0.0, "idle")]
         self.step = []  # (start time, metres)
         for li, beats in ACTING.items():
+            if li >= len(tl["lines"]):
+                continue
             st = tl["lines"][li]["start"]
             for who, dt, g in beats:
                 if who != key:
