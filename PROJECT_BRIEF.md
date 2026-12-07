@@ -1,10 +1,10 @@
-# The Money Machine: Project Brief for Claude Code
+# Money & Machines: Project Brief for Claude Code
 
 *Owner: a non-programmer. Language of the channel: English. Audience: global. Read this whole file before writing any code, and keep it in the repo as `PROJECT_BRIEF.md`.*
 
 ## 1. Mission
 
-Build a cloud-run animated YouTube studio for the channel **THE MONEY MACHINE**. The owner gives a prompt or approves a topic, and the system produces finished, high-quality, original animated videos. The owner reviews them and approves before upload.
+Build a cloud-run animated YouTube studio for the channel **Money & Machines**. The owner gives a prompt or approves a topic, and the system produces finished, high-quality, original animated videos. The owner reviews them and approves before upload.
 
 The channel must have a real chance to succeed. That means strong topics, excellent storytelling, consistent visual style, accurate facts, clean licensing and no mass-produced feel. Treat quality as more important than speed or volume. Do the work as carefully as possible, and never pretend something works when it has not been tested.
 

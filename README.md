@@ -1,6 +1,6 @@
-# The Money Machine
+# Money & Machines
 
-An automated, cloud-run animated YouTube studio for the channel **THE MONEY MACHINE**.
+An automated, cloud-run animated YouTube studio for the channel **Money & Machines**.
 
 The channel makes:
 
