@@ -1,0 +1,10 @@
+asset,type,source,licence,commercial_use,how_used,notes
+Kokoro-82M v1.0 model + voices (am_michael af_heart am_fenrir),voice model,https://huggingface.co/hexgrad/Kokoro-82M (ONNX copy: github.com/thewh1teagle/kokoro-onnx),Apache-2.0,yes,generates narration and character voices,downloaded at run time; not stored in repo
+kokoro-onnx,software,https://github.com/thewh1teagle/kokoro-onnx,MIT,yes,runs the voice model,
+espeak-ng (via espeakng-loader),software,https://github.com/espeak-ng/espeak-ng,GPL-3.0,yes,turns words into phonemes for the voice model,tool only; its output (audio) is not covered by the GPL
+Rhubarb Lip Sync 1.14.0,software,https://github.com/DanielSWolf/rhubarb-lip-sync,MIT,yes,mouth shapes from the voice,downloaded at run time
+Blender (bpy 5.3.0),software,https://www.blender.org,GPL-2.0-or-later,yes,renders the 3D sets,tool only; rendered images belong to the channel owner
+Poppins Bold / Medium,font,https://fonts.google.com/specimen/Poppins,SIL OFL 1.1,yes,captions,font files in stage0/assets/fonts
+Office / garage / street sets,3D scenes,stage0/env_build.py (made in code for this channel),original,yes,backgrounds,no downloaded models or textures
+Maya and Raj characters,2D characters,stage0/character.py (made in code for this channel),original,yes,cast,generic fictional people
+Music bed and sound effects,audio,stage0/audio_mix.py (synthesised in code),original,yes,music and effects,

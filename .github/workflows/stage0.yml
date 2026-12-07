@@ -1,0 +1,176 @@
+name: Stage 0 feasibility test
+
+# Runs the whole Stage 0 test on GitHub's free computers and publishes the
+# videos + a timing report as a GitHub Release (public download, no login).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "stage0/**"
+      - ".github/workflows/stage0.yml"
+
+permissions:
+  contents: write   # needed only to publish the results as a release
+
+concurrency:
+  group: stage0
+  cancel-in-progress: true
+
+env:
+  PY: "3.13"
+  KOKORO_URL: https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+  RHUBARB_URL: https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PY }}" }
+      - name: Cache voice model and lip-sync tool
+        uses: actions/cache@v4
+        with:
+          path: tools
+          key: tools-kokoro-v1.0-rhubarb-1.14.0
+      - name: Download tools (first run only)
+        run: |
+          mkdir -p tools
+          [ -f tools/kokoro-v1.0.onnx ] || curl -sSL -o tools/kokoro-v1.0.onnx "$KOKORO_URL/kokoro-v1.0.onnx"
+          [ -f tools/voices-v1.0.bin ] || curl -sSL -o tools/voices-v1.0.bin "$KOKORO_URL/voices-v1.0.bin"
+          if [ ! -d tools/rhubarb ]; then
+            curl -sSL -o /tmp/r.zip "$RHUBARB_URL" && unzip -q /tmp/r.zip -d /tmp/r && mv /tmp/r/Rhubarb-Lip-Sync-1.14.0-Linux tools/rhubarb
+          fi
+      - run: pip install -r stage0/requirements-voice.txt
+      - name: Make the voice track
+        run: python stage0/voice.py out/audio tools/kokoro-v1.0.onnx tools/voices-v1.0.bin tools/rhubarb/rhubarb
+      - uses: actions/upload-artifact@v4
+        with: { name: audio, path: out/audio, retention-days: 7 }
+
+  plates:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        env: [office, garage, street]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PY }}" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 > /dev/null
+      - run: pip install -r stage0/requirements-render.txt
+      - name: Render environment plates (Blender Cycles, CPU)
+        run: python stage0/env_build.py ${{ matrix.env }} out/plates --w 2560 --h 1440 --samples 48
+      - uses: actions/upload-artifact@v4
+        with: { name: "plates-${{ matrix.env }}", path: out/plates, retention-days: 7 }
+
+  version-a:
+    needs: [voice, plates]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PY }}" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 > /dev/null
+      - run: pip install -r stage0/requirements-compose.txt
+      - uses: actions/download-artifact@v4
+        with: { name: audio, path: out/audio }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "plates-*", path: out/plates, merge-multiple: true }
+      - name: Animate + composite version A (2D characters in 3D sets)
+        run: python stage0/render_scene.py scene out/plates out/audio out/a --env office
+      - name: Consistency test (same character in three sets)
+        run: python stage0/render_scene.py consistency out/plates out/a
+      - name: Music, sound effects and final mix
+        run: python stage0/audio_mix.py out/audio/voice.wav out/audio/timeline.json out/a/mix.wav out/a/sfx.json
+      - name: Join picture and sound (-14 LUFS)
+        run: |
+          ffmpeg -y -loglevel error -i out/a/silent.mp4 -i out/a/mix.wav \
+            -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:v copy -c:a aac -b:a 192k -shortest \
+            out/a/stage0_version_A.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: version-a
+          path: |
+            out/a/stage0_version_A.mp4
+            out/a/mix.wav
+            out/a/*.json
+            out/a/consistency_*.jpg
+            out/a/preview_*.jpg
+          retention-days: 7
+
+  version-b:
+    needs: [voice]
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        chunk: [0, 1, 2, 3]   # 4 computers render a quarter each, in parallel
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PY }}" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libcairo2 > /dev/null
+      - run: pip install -r stage0/requirements-render.txt -r stage0/requirements-compose.txt
+      - uses: actions/download-artifact@v4
+        with: { name: audio, path: out/audio }
+      - name: Render version B chunk (3D cartoon characters, Blender Cycles CPU, 12 fps)
+        run: |
+          N=$(python -c "import json,math;print(math.ceil(json.load(open('out/audio/timeline.json'))['duration']*12))")
+          PER=$(( (N + 3) / 4 ))
+          S=$(( ${{ matrix.chunk }} * PER )); E=$(( S + PER - 1 ))
+          python stage0/version_b.py render out/audio out/bframes --start $S --end $E --fps 12 --samples 12
+      - uses: actions/upload-artifact@v4
+        with: { name: "bframes-${{ matrix.chunk }}", path: out/bframes, retention-days: 3 }
+
+  version-b-finish:
+    needs: [version-b, version-a]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PY }}" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 > /dev/null
+      - run: pip install -r stage0/requirements-compose.txt
+      - uses: actions/download-artifact@v4
+        with: { name: audio, path: out/audio }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "bframes-*", path: out/bframes, merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        with: { name: version-a, path: out/a }
+      - name: Style pass, captions, sound
+        run: |
+          python stage0/version_b.py finish out/audio out/bframes out/b_silent.mp4 --fps 12
+          ffmpeg -y -loglevel error -i out/b_silent.mp4 -i out/a/mix.wav \
+            -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:v copy -c:a aac -b:a 192k -shortest \
+            out/stage0_version_B.mp4
+          mkdir -p out/bstats && cp out/bframes/stats_*.json out/bstats/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: version-b
+          path: |
+            out/stage0_version_B.mp4
+            out/bstats
+          retention-days: 7
+
+  report:
+    needs: [voice, plates, version-a, version-b-finish]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: out/all }
+      - name: Write timing report
+        run: python3 stage0/report.py out/all out/report.md "${{ github.run_id }}" && cat out/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish results as a release (free public download)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="stage0-run-${{ github.run_number }}"
+          mkdir -p pub
+          cp out/all/version-a/stage0_version_A.mp4 out/all/version-b/stage0_version_B.mp4 pub/
+          cp out/all/version-a/consistency_sheet.jpg pub/ || true
+          cp out/all/version-a/consistency_*.jpg pub/ || true
+          cp out/report.md pub/stage0_report.md
+          (cd out/all/version-a && zip -q ../../../pub/preview_frames.zip preview_*.jpg)
+          gh release create "$TAG" pub/* --title "Stage 0 test results (run ${{ github.run_number }})" \
+            --notes-file out/report.md --prerelease
