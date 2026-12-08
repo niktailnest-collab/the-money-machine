@@ -1,0 +1,53 @@
+name: Kaggle GPU check
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["kaggle/gpu_check/**", ".github/workflows/kaggle_check.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Which Kaggle secrets exist? (values are never printed)
+        run: |
+          for v in KAGGLE_USERNAME KAGGLE_KEY KAGGLE_API_TOKEN; do
+            if [ -n "${!v}" ]; then echo "$v: present"; else echo "$v: missing"; fi
+          done
+      - run: pip install -q kaggle
+      - name: Send the test to Kaggle's GPU and wait
+        run: |
+          set -e
+          USER="${KAGGLE_USERNAME}"
+          mkdir -p push && cp kaggle/gpu_check/run.py push/
+          cat > push/kernel-metadata.json <<META
+          {"id": "${USER}/mm-gpu-check", "title": "mm-gpu-check", "code_file": "run.py",
+           "language": "python", "kernel_type": "script", "is_private": true,
+           "enable_gpu": true, "enable_internet": true, "dataset_sources": [], "kernel_sources": [],
+           "competition_sources": []}
+          META
+          kaggle kernels push -p push
+          for i in $(seq 1 50); do
+            sleep 60
+            S=$(kaggle kernels status "${USER}/mm-gpu-check" 2>&1 || true)
+            echo "$S"
+            echo "$S" | grep -qiE "complete|error|cancel" && break
+          done
+          mkdir -p out && kaggle kernels output "${USER}/mm-gpu-check" -p out || true
+          ls -la out; cat out/gpu_check.json || true; tail -50 out/*.log 2>/dev/null || true
+      - name: Publish result
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          cd out && zip -q -r ../kaggle_check.zip . && cd ..
+          gh release create "kaggle-check-${{ github.run_number }}" kaggle_check.zip --prerelease \
+            --title "Kaggle GPU check ${{ github.run_number }}" --notes "GPU name + painting speed"
