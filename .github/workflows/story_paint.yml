@@ -1,0 +1,52 @@
+name: Story test - paint shots
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "story_test/story.py"
+      - "story_test/paint.py"
+      - ".github/workflows/story_paint.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: story-paint
+  cancel-in-progress: true
+
+jobs:
+  paint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shot: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - run: pip install --index-url https://download.pytorch.org/whl/cpu torch && pip install -r story_test/requirements-paint.txt
+      - name: Paint shot ${{ matrix.shot }} (2 versions) + depth
+        run: python story_test/paint.py out/paint ${{ matrix.shot }} --seeds 2
+      - uses: actions/upload-artifact@v4
+        with: { name: "paint-${{ matrix.shot }}", path: out/paint, retention-days: 7 }
+
+  publish:
+    needs: paint
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "paint-*", path: out/paint, merge-multiple: true }
+      - name: Publish paintings as a release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          cd out/paint && zip -q ../../paintings.zip * && cd ../..
+          gh release create "story-paint-${{ github.run_number }}" paintings.zip --prerelease \
+            --title "Story test paintings (run ${{ github.run_number }})" --notes "Painted shots + depth maps"
