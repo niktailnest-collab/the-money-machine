@@ -1,0 +1,34 @@
+name: Fetch outputs of a Kaggle job
+
+# Write the job name (e.g. talk_test) into kaggle/FETCH and push.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["kaggle/FETCH"]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q kaggle
+      - name: Status and outputs
+        run: |
+          JOB=$(head -1 kaggle/FETCH | tr -d "[:space:]"); SLUG="mm-${JOB//_/-}"
+          echo "JOB=$JOB" >> $GITHUB_ENV
+          kaggle kernels status "${KAGGLE_USERNAME}/${SLUG}" || true
+          mkdir -p out && kaggle kernels output "${KAGGLE_USERNAME}/${SLUG}" -p out || true
+          find out -maxdepth 2 | head -60
+      - name: Publish
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          cd out && zip -q -r ../outputs.zip . && cd ..
+          gh release create "fetch-${JOB//_/-}-${{ github.run_number }}" outputs.zip --prerelease \
+            --title "Fetched ${JOB} (run ${{ github.run_number }})" --notes "Outputs fetched from Kaggle"
