@@ -28,7 +28,7 @@ def log(k, v):
 
 
 t0 = time.time()
-subprocess.run("pip install -q diffusers==0.35.2 transformers accelerate safetensors mediapipe==0.10.14 "
+subprocess.run("pip install -q diffusers==0.35.2 transformers accelerate safetensors mediapipe "
                "ftfy imageio imageio-ffmpeg", shell=True, check=True)
 log("install_s", round(time.time() - t0, 1))
 
@@ -118,11 +118,25 @@ log("shots_s", round(time.time() - t, 1))
 pipe.unload_ip_adapter()
 
 # 3) mouth / eye variants by repainting only those regions
+import urllib.request  # noqa: E402
+
 import mediapipe as mp  # noqa: E402
+from mediapipe.tasks.python import BaseOptions, vision  # noqa: E402
+
+FL = "/kaggle/working/face_landmarker.task"
+urllib.request.urlretrieve("https://storage.googleapis.com/mediapipe-models/face_landmarker/"
+                           "face_landmarker/float16/1/face_landmarker.task", FL)
+_fl = vision.FaceLandmarker.create_from_options(
+    vision.FaceLandmarkerOptions(base_options=BaseOptions(model_asset_path=FL), num_faces=1))
+
+
+def landmarks(arr):
+    r = _fl.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(arr)))
+    return r.face_landmarks[0] if r.face_landmarks else None
+
 
 inpaint = StableDiffusionXLInpaintPipeline.from_pipe(pipe)
 inpaint.set_progress_bar_config(disable=True)
-fm = mp.solutions.face_mesh.FaceMesh(static_image_mode=True, max_num_faces=1, refine_landmarks=True)
 MOUTH = [61, 291, 0, 17, 13, 14, 78, 308, 81, 311, 178, 402]
 EYES = [33, 133, 159, 145, 362, 263, 386, 374]
 VARIANTS = [("open", "mouth slightly open, talking", MOUTH, 0.62),
@@ -135,11 +149,14 @@ for sid, ch, pr, talk in SHOTS:
         continue
     im = shot_imgs[sid]
     arr = np.asarray(im)
-    res = fm.process(arr)
-    if not res.multi_face_landmarks:
+    try:
+        lm = landmarks(arr)
+    except Exception as e:
+        lm = None
+        log(f"face_err_{sid}", str(e)[:200])
+    if lm is None:
         log(f"face_{sid}", "not found")
         continue
-    lm = res.multi_face_landmarks[0].landmark
     W, H = im.size
     faces[sid] = {}
     for vname, vtext, idx, strength in VARIANTS:
