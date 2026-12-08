@@ -37,7 +37,7 @@ SHOTS = [
     dict(id="s05_lamplighter",
          prompt=f"{MIRA} watching through a rainy window as an old lamplighter with a long pole lights a "
                 "street lamp outside at dusk, his face glowing, she looks curious and surprised",
-         text="Then one evening, she watched the old lamplighter make his rounds... and an idea sparked.",
+         text="Then one evening, watching the street lamps glow outside her window... an idea sparked.",
          cam=(1.15, 1.0, 0.02, -0.02, 0.0, 0.0), fx=["rain", "embers", "glow"], dur=6.5),
     dict(id="s06_idea",
          prompt=f"{MIRA} smiling with excitement, holding up a glowing lantern in a dark workshop, "
