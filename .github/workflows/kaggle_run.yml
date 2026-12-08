@@ -26,11 +26,12 @@ jobs:
           set -e
           JOB=$(head -1 kaggle/RUN | tr -d "[:space:]")
           SLUG="mm-${JOB//_/-}"
+          SHAPE=$(cat kaggle/$JOB/machine.txt 2>/dev/null || echo NvidiaTeslaT4)
           mkdir -p push && cp kaggle/$JOB/run.py push/
           cat > push/kernel-metadata.json <<META
           {"id": "${KAGGLE_USERNAME}/${SLUG}", "title": "${SLUG}", "code_file": "run.py",
            "language": "python", "kernel_type": "script", "is_private": true,
-           "enable_gpu": true, "enable_internet": true, "machine_shape": "NvidiaTeslaT4",
+           "enable_gpu": true, "enable_internet": true, "machine_shape": "${SHAPE}",
            "dataset_sources": [], "kernel_sources": [], "competition_sources": []}
           META
           kaggle kernels push -p push
