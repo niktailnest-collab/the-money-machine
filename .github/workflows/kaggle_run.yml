@@ -24,7 +24,7 @@ jobs:
       - name: Push the job to Kaggle and wait for it
         run: |
           set -e
-          JOB=$(cat kaggle/RUN | tr -d '[:space:]')
+          JOB=$(head -1 kaggle/RUN | tr -d "[:space:]")
           SLUG="mm-${JOB//_/-}"
           mkdir -p push && cp kaggle/$JOB/run.py push/
           cat > push/kernel-metadata.json <<META
