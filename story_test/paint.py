@@ -47,7 +47,7 @@ def main():
     stats = {"load_seconds": round(load_s, 1), "images": []}
     for si in a.shots:
         shot = SHOTS[si]
-        prompt = f"{shot['prompt']}, {STYLE}"
+        prompt = f"{STYLE}, {shot['prompt']}"
         for seed in range(a.seeds):
             t = time.time()
             g = torch.Generator("cpu").manual_seed(1000 + si * 10 + seed)

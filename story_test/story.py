@@ -3,14 +3,13 @@
 Each shot: the painting prompt, narration, camera move and living effects.
 """
 
-STYLE = ("painterly digital illustration, gouache and oil brush strokes, storybook animation film still, "
-         "soft painted textures, warm cinematic rim light, rich atmosphere, expressive emotional face, "
-         "detailed hand-painted background, muted earthy palette with glowing warm accents, masterpiece")
+# kept short: the painting model only reads the first ~75 words-pieces, so style goes FIRST
+STYLE = ("painterly storybook animation still, gouache brush strokes, hand-painted, "
+         "warm cinematic light, muted earthy colours")
 NEGATIVE = ("photo, photorealistic, 3d render, cgi, plastic, text, letters, watermark, signature, logo, "
             "blurry, deformed, extra fingers, bad hands, bad anatomy, ugly, lowres, jpeg artifacts, frame, border")
 
-MIRA = ("a young girl of about twelve with two long black braids, warm tan skin, big dark brown eyes, "
-        "wearing a beige wool coat with a fur collar and a red scarf")
+MIRA = "a 12 year old girl with two long black braids, beige fur-collared coat, red scarf"
 
 # camera: (zoom_from, zoom_to, pan_x_from, pan_x_to, pan_y_from, pan_y_to)  pan in fraction of width/height
 # fx: rain | embers | dust | snow | glow | flicker
