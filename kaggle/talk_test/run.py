@@ -196,6 +196,15 @@ del inpaint, unet, unet2, enc
 torch.cuda.empty_cache()
 
 # 4) one real-motion shot (image -> video), on the second GPU
+import signal  # noqa: E402
+
+
+def _timeout(*_):
+    raise TimeoutError("motion shot took longer than 30 minutes - skipped")
+
+
+signal.signal(signal.SIGALRM, _timeout)
+signal.alarm(30 * 60)  # hard limit so a slow model can never block the free GPU for hours
 try:
     t = time.time()
     from diffusers import AutoencoderKLWan, WanImageToVideoPipeline
@@ -205,16 +214,17 @@ try:
     vp = WanImageToVideoPipeline.from_pretrained(mid, vae=vae, torch_dtype=torch.float16)
     vp.enable_model_cpu_offload(gpu_id=0)
     log("load_wan_s", round(time.time() - t, 1))
-    img = shot_imgs["t06_mira_smile"].resize((1280, 704))
+    img = shot_imgs["t06_mira_smile"].resize((832, 480))
     t = time.time()
     frames = vp(image=img, prompt=f"{STYLE}, {MIRA} smiles warmly and slowly lifts the glowing paper lantern, "
                                   "her braids sway, rain falls, lamp light flickers, gentle camera push",
-                negative_prompt="static, blurry, distorted face, extra limbs, text", height=704, width=1280,
-                num_frames=49, num_inference_steps=30, guidance_scale=5.0).frames[0]
+                negative_prompt="static, blurry, distorted face, extra limbs, text", height=480, width=832,
+                num_frames=33, num_inference_steps=20, guidance_scale=5.0).frames[0]
     export_to_video(frames, f"{OUT}/t06_motion.mp4", fps=24)
     log("wan_video_s", round(time.time() - t, 1))
 except Exception as e:  # keep the rest of the results even if this part fails
     log("wan_error", f"{type(e).__name__}: {e}"[:500])
     traceback.print_exc()
 
+signal.alarm(0)
 log("total_s", round(time.time() - t0, 1))
