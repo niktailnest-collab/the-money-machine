@@ -12,6 +12,7 @@ MediaPipe (Apache-2.0), Wan 2.2 (Apache-2.0). All allow commercial use.
 """
 import json
 import os
+os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
 import subprocess
 import time
 import traceback
@@ -53,15 +54,15 @@ CHAR_REF = {
 }
 # shots: id, character for the reference, prompt, talking close-up?
 SHOTS = [
-    ("t01_doorway", None, f"{STYLE}, wide shot, rainy night street, {TOMAS} on a ladder lighting a street lamp, "
-                          f"{MIRA} standing below looking up at him, glowing lamps, wet cobblestones", False),
+    ("t01_doorway", None, f"{STYLE}, wide shot, rainy night street, an old lamplighter on a ladder lighting a street lamp, "
+                          f"a small girl with black braids and a red scarf standing below looking up at him, glowing lamps, wet cobblestones", False),
     ("t02_mira_ask", "mira", f"{STYLE}, close-up of {MIRA}, looking up and to the right, curious, "
                              "rainy night, warm lamp light on her face", True),
     ("t03_tomas_answer", "tomas", f"{STYLE}, close-up of {TOMAS}, looking down and to the left, warm smile, "
                                   "holding a long lamplighter pole, rainy night, lamp glow", True),
-    ("t04_mira_wow", "mira", f"{STYLE}, close-up of {MIRA}, eyes wide with surprise and wonder, "
+    ("t04_mira_wow", "mira", f"{STYLE}, close-up of {MIRA}, very surprised, eyes wide open, eyebrows raised high, mouth open in amazement, "
                              "rainy night, warm lamp light on her face", True),
-    ("t05_tomas_wink", "tomas", f"{STYLE}, close-up of {TOMAS}, chuckling, eyes crinkled, "
+    ("t05_tomas_wink", "tomas", f"{STYLE}, close-up of {TOMAS}, laughing happily, eyes crinkled shut, big grin, "
                                 "rainy night, lamp glow", True),
     ("t06_mira_smile", "mira", f"{STYLE}, medium shot of {MIRA}, big hopeful smile, holding a small paper "
                                "lantern, rainy night street with glowing lamps behind her", False),
@@ -103,12 +104,14 @@ for name, pr in CHAR_REF.items():
 log("refs_s", round(time.time() - t, 1))
 
 # 2) shots with IP-Adapter for consistency
-pipe.load_ip_adapter("h94/IP-Adapter", subfolder="sdxl_models", weight_name="ip-adapter-plus_sdxl_vit-h.safetensors")
+# "plus-face" version copies the FACE only, not the portrait's background
+pipe.load_ip_adapter("h94/IP-Adapter", subfolder="sdxl_models",
+                     weight_name="ip-adapter-plus-face_sdxl_vit-h.safetensors")
 shot_imgs = {}
 t = time.time()
 for sid, ch, pr, talk in SHOTS:
     if ch:
-        im = paint(pr, 100 + len(shot_imgs), ip=refs[ch], ip_scale=0.6)
+        im = paint(pr, 100 + len(shot_imgs), ip=refs[ch], ip_scale=0.5)
     else:
         pipe.set_ip_adapter_scale(0.0)
         im = paint(pr, 100 + len(shot_imgs), ip=refs["mira"], ip_scale=0.0)
@@ -135,7 +138,16 @@ def landmarks(arr):
     return r.face_landmarks[0] if r.face_landmarks else None
 
 
-inpaint = StableDiffusionXLInpaintPipeline.from_pipe(pipe)
+# the inpainting pipeline lives on the SECOND GPU (the first one is full)
+del pipe
+torch.cuda.empty_cache()
+dev = "cuda:1"
+unet2 = UNet2DConditionModel.from_config(BASE, subfolder="unet").to(dev, torch.float16)
+unet2.load_state_dict(load_file(hf_hub_download("ByteDance/SDXL-Lightning",
+                                                "sdxl_lightning_8step_unet.safetensors"), device=dev))
+inpaint = StableDiffusionXLInpaintPipeline.from_pretrained(BASE, unet=unet2, torch_dtype=torch.float16,
+                                                           variant="fp16").to(dev)
+inpaint.scheduler = EulerDiscreteScheduler.from_config(inpaint.scheduler.config, timestep_spacing="trailing")
 inpaint.set_progress_bar_config(disable=True)
 MOUTH = [61, 291, 0, 17, 13, 14, 78, 308, 81, 311, 178, 402]
 EYES = [33, 133, 159, 145, 362, 263, 386, 374]
@@ -180,7 +192,7 @@ json.dump(faces, open(f"{OUT}/faces.json", "w"), indent=1)
 log("variants_s", round(time.time() - t, 1))
 
 # free the GPU for the video model
-del inpaint, pipe, unet, enc
+del inpaint, unet, unet2, enc
 torch.cuda.empty_cache()
 
 # 4) one real-motion shot (image -> video), on the second GPU
@@ -191,7 +203,7 @@ try:
     mid = "Wan-AI/Wan2.2-TI2V-5B-Diffusers"
     vae = AutoencoderKLWan.from_pretrained(mid, subfolder="vae", torch_dtype=torch.float32)
     vp = WanImageToVideoPipeline.from_pretrained(mid, vae=vae, torch_dtype=torch.float16)
-    vp.enable_model_cpu_offload(gpu_id=1)
+    vp.enable_model_cpu_offload(gpu_id=0)
     log("load_wan_s", round(time.time() - t, 1))
     img = shot_imgs["t06_mira_smile"].resize((1280, 704))
     t = time.time()
