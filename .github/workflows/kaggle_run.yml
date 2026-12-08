@@ -1,0 +1,53 @@
+name: Run a job on Kaggle GPU
+
+# Push a change to kaggle/<job>/ and write the job name into kaggle/RUN.
+# The job runs on Kaggle's free GPU; its outputs are published as a release.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["kaggle/RUN"]
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q kaggle
+      - name: Push the job to Kaggle and wait for it
+        run: |
+          set -e
+          JOB=$(cat kaggle/RUN | tr -d '[:space:]')
+          SLUG="mm-${JOB//_/-}"
+          mkdir -p push && cp kaggle/$JOB/run.py push/
+          cat > push/kernel-metadata.json <<META
+          {"id": "${KAGGLE_USERNAME}/${SLUG}", "title": "${SLUG}", "code_file": "run.py",
+           "language": "python", "kernel_type": "script", "is_private": true,
+           "enable_gpu": true, "enable_internet": true, "machine_shape": "NvidiaTeslaT4",
+           "dataset_sources": [], "kernel_sources": [], "competition_sources": []}
+          META
+          kaggle kernels push -p push
+          for i in $(seq 1 330); do
+            sleep 60
+            S=$(kaggle kernels status "${KAGGLE_USERNAME}/${SLUG}" 2>&1 || true)
+            echo "$(date +%H:%M) $S"
+            echo "$S" | grep -qiE "complete|error|cancel" && break
+          done
+          mkdir -p out && kaggle kernels output "${KAGGLE_USERNAME}/${SLUG}" -p out || true
+          echo "JOB=$JOB" >> $GITHUB_ENV
+          find out -maxdepth 3 | head -80
+          cat out/out/stats.json 2>/dev/null || cat out/stats.json 2>/dev/null || true
+          tail -c 4000 out/*.log 2>/dev/null || true
+      - name: Publish outputs
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          cd out && zip -q -r ../outputs.zip . && cd ..
+          gh release create "kaggle-${JOB//_/-}-${{ github.run_number }}" outputs.zip --prerelease \
+            --title "Kaggle job ${JOB} (run ${{ github.run_number }})" --notes "Outputs of kaggle/${JOB}"
