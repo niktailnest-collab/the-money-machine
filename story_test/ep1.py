@@ -512,7 +512,7 @@ def main(kdir, out_dir, rhubarb, face_model, narr_set="narr_male", kokoro_model=
     rng = np.random.default_rng(2)
     grains = [rng.normal(0, 0.011, (H, W, 1)).astype(np.float32) for _ in range(6)]
     bar = int(H * 0.09)
-    f_sub = font(FONT_SUB, H * 0.036)
+    f_sub = font(FONT_SUB, H * 0.042)
     f_cap = font(FONT_M, H * 0.026)
     f_lab = font(FONT_M, H * 0.019)
     f_title = font(FONT_B, H * 0.07)
@@ -590,8 +590,12 @@ def main(kdir, out_dir, rhubarb, face_model, narr_set="narr_male", kokoro_model=
             al = min(1, max(0, (t - ts) / 0.4))
             if al > 0:
                 tw = d.textlength(txt, font=f_title)
-                d.text(((W - tw) / 2 + 3, H * 0.43 + 4), txt, font=f_title, fill=(60, 40, 20, int(120 * al)))
-                d.text(((W - tw) / 2, H * 0.43), txt, font=f_title, fill=(70, 48, 30, int(250 * al)))
+                x0, y0 = (W - tw) / 2, H * 0.43
+                px, py = H * 0.045, H * 0.03
+                d.rectangle([x0 - px + 8, y0 - py + 10, x0 + tw + px + 8, y0 + H * 0.085 + py + 10],
+                            fill=(30, 15, 5, int(90 * al)))
+                d.rectangle([x0 - px, y0 - py, x0 + tw + px, y0 + H * 0.085 + py], fill=(244, 234, 214, int(245 * al)))
+                d.text((x0, y0), txt, font=f_title, fill=(92, 52, 28, int(255 * al)))
         for k, (txt, at, sub) in enumerate(ex.get("chips", [])):
             ts = b["t0"] + (b["t1"] - b["t0"]) * at
             if t >= ts:
