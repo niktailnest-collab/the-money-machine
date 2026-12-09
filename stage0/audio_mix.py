@@ -92,6 +92,8 @@ def music(total):
         s = int(t * SR)
         p = pad_chord(chord, bar + 0.8)
         e = min(n, s + len(p))
+        if e <= s:
+            break
         L[s:e] += p[:e - s] * 0.55
         R[s:e] += p[:e - s] * 0.55
         for j, idx in enumerate(arp_pat):
@@ -99,6 +101,8 @@ def music(total):
             pl = pluck(chord[idx] + 12, beat * 0.9, 0.6)
             pan = 0.35 + 0.3 * (j % 2)
             e2 = min(n, st + len(pl))
+            if e2 <= st:
+                continue
             L[st:e2] += pl[:e2 - st] * (1 - pan) * 0.5
             R[st:e2] += pl[:e2 - st] * pan * 0.5
         for j in range(4):
@@ -106,11 +110,15 @@ def music(total):
             if j % 2 == 0:
                 kk = soft_kick()
                 e3 = min(n, st + len(kk))
+                if e3 <= st:
+                    continue
                 L[st:e3] += kk[:e3 - st] * 0.35
                 R[st:e3] += kk[:e3 - st] * 0.35
             tk = soft_tick()
             st2 = int((t + j * beat + beat / 2) * SR)
             e4 = min(n, st2 + len(tk))
+            if e4 <= st2:
+                continue
             L[st2:e4] += tk[:e4 - st2] * 0.5
             R[st2:e4] += tk[:e4 - st2] * 0.4
         t += bar
