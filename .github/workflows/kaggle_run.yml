@@ -41,7 +41,7 @@ jobs:
             echo "$(date +%H:%M) $S"
             echo "$S" | grep -qiE "complete|error|cancel" && break
           done
-          mkdir -p out && for a in 1 2 3 4; do kaggle kernels output "${KAGGLE_USERNAME}/${SLUG}" -p out -q --page-size 200 --file-pattern "^out/" && break; echo "retry $a"; sleep 120; done || true
+          mkdir -p out && python kaggle/fetch_out.py "${KAGGLE_USERNAME}/${SLUG}" out || true
           echo "JOB=$JOB" >> $GITHUB_ENV
           find out -maxdepth 3 | head -80
           cat out/out/stats.json 2>/dev/null || cat out/stats.json 2>/dev/null || true

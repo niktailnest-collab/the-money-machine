@@ -24,7 +24,7 @@ jobs:
           JOB=$(head -1 kaggle/FETCH | tr -d "[:space:]"); SLUG="mm-${JOB//_/-}"
           echo "JOB=$JOB" >> $GITHUB_ENV
           kaggle kernels status "${KAGGLE_USERNAME}/${SLUG}" || true
-          mkdir -p out && for a in 1 2 3 4; do kaggle kernels output "${KAGGLE_USERNAME}/${SLUG}" -p out -q --page-size 200 --file-pattern "^out/" && break; echo "retry $a"; sleep 120; done || true
+          mkdir -p out && python kaggle/fetch_out.py "${KAGGLE_USERNAME}/${SLUG}" out || true
           find out -maxdepth 2 | head -60
       - name: Publish
         env: { GH_TOKEN: "${{ github.token }}" }

@@ -1,0 +1,37 @@
+TITLE
+One Laptop, No Team: How Pieter Levels Built an AI Photo App Alone | Money & Machines Ep 1
+
+DESCRIPTION
+One guy. One laptop. No employees, no investors. This is the story of how indie maker Pieter Levels went from about $500 a month to an AI photo studio earning six figures a month, and the ten years of shipping that came before it.
+
+This is a dramatised, animated retelling. Pieter Levels' spoken lines are his own public words, taken from the sources below. The voice is an original AI voice, not his. Revenue figures are self-reported by him and unaudited. Nothing here is financial advice or a promise that you will earn the same.
+
+CHAPTERS
+0:00 One laptop
+0:11 The low point
+0:35 12 startups in 12 months
+0:49 The first spark
+1:03 The AI wave
+1:40 The grind
+2:04 The climb
+2:32 The real lesson
+
+SOURCES
+- Lex Fridman Podcast #440 with Pieter Levels (transcript): https://lexfridman.com/pieter-levels-transcript
+  ("$500 a month" 00:11:12, Avatar AI first week 00:52:07, "so cheesy" 00:52:41, "It was so bad, but still people signed up to it" 00:37:56)
+- Pieter Levels, "12 startups in 12 months" (1 March 2014): https://levels.io/12-startups-12-months/
+- Pieter Levels, project timeline: https://levels.io/projects
+- Pieter Levels, Nomad List #1 on Product Hunt: https://levels.io/product-hunt-hacker-news-number-one
+- Product Hunt newsletter on the AI avatar trend: https://www.producthunt.com/newsletters/archive/16956-hire-a-creator
+- Indie Hackers, Photo AI passed $100K a month (his post, 30 Aug 2024): https://www.indiehackers.com/post/tech/pieter-levels-just-passed-100-000-a-month-in-revenue-with-photoai-NToMGI3ZjwSBOfTywZnG
+- Indie Hackers, Photo AI case study (launch date, week-one revenue): https://www.indiehackers.com/post/photo-ai-by-pieter-levels-complete-deep-dive-case-study-0-to-132k-mrr-in-18-months-3a9a2b1579
+- His post on X ("Employees: 1 = just me on my laptop"), as quoted by DEV Community: https://dev.to/promptway/he-built-a-flight-simulator-in-three-hours-and-hit-1m-a-year-in-17-days-then-it-went-to-zero-1b1l
+- Lex Fridman episode page ("over 40 startups"): https://lexfridman.com/pieter-levels/
+
+MADE WITH
+Original animation made with open models (SDXL, LTX-Video, LivePortrait), original AI voices (Chatterbox), original music.
+
+UPLOAD SETTINGS
+- Altered or synthetic content: YES (realistic-looking dramatisation of a real person's story)
+- Made for kids: No
+- Chapters: paste the times above after the final cut (times shift slightly with the final voices)
