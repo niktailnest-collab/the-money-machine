@@ -25,6 +25,9 @@ from animate import Effects, Shot, ambience, grade, music  # noqa: E402
 W, H, FPS, SR = 1920, 1080, 24, 48000
 # reframe shots that came out with a problem (an5: a second boy appeared on the left)
 CROP = {"an5_sunrise": (0.47, 0.16, 1.0, 0.76)}
+# face boxes (x, y, w, h in the 1344x768 painting) for anime close-ups MediaPipe can't detect.
+# Test only: production needs an anime face detector with a business-friendly licence.
+FACE_BOX = {"an3_close": (692, 82, 369, 369)}
 VOICE = {"narrator": ("af_heart", 0.92), "dev": ("am_michael", 0.95)}
 FILMS = {
     "anime": [  # shot, speaker, line, camera (z0, z1, px0, px1, py0, py1), effects
@@ -135,7 +138,7 @@ def make(film, kdir, out_dir, model, voices, rhubarb, face_model):
             if spk == "narrator":
                 continue
             img = np.asarray(Image.open(os.path.join(kdir, f"{sid}.png")).convert("RGB"))
-            if not talker.prepare(img):
+            if not talker.prepare(img, FACE_BOX.get(sid)):
                 print(f"[film] no face found in {sid}", flush=True)
                 continue
             a, b = bounds[i]

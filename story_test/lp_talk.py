@@ -52,8 +52,13 @@ class Talker:
         self.dev = self.w.device
 
     @torch.no_grad()
-    def prepare(self, img_rgb):
+    def prepare(self, img_rgb, box=None):
+        """box = (x, y, w, h) of the face, for stylised faces (e.g. anime) that MediaPipe can't find."""
         pt5 = mediapipe_pt5(img_rgb, self.face_model)
+        if pt5 is None and box is not None:
+            x, y, w, h = box
+            pt5 = np.array([[x + 0.32 * w, y + 0.45 * h], [x + 0.68 * w, y + 0.45 * h], [x + 0.5 * w, y + 0.62 * h],
+                            [x + 0.38 * w, y + 0.78 * h], [x + 0.62 * w, y + 0.78 * h]], np.float32)
         if pt5 is None:
             return False
         c = self.crop_cfg
