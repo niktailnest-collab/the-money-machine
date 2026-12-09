@@ -344,6 +344,8 @@ def main():
     cb_log.close()
     print(open(f"{OUT}/voice/chatterbox.log").read()[-3000:], flush=True)
     log("total_s", round(time.time() - t0, 1))
+    # keep only out/ in the working folder: thousands of library files make the download fail (rate limit)
+    sh("rm -rf /kaggle/working/cbenv /kaggle/working/*.onnx /kaggle/working/*.bin /root/.cache/uv")
 
 
 if __name__ == "__main__":
