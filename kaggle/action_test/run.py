@@ -53,29 +53,29 @@ DEV_LOOK = "a young man in his late 20s with short messy black hair, light stubb
 REF = f"{STYLE}, portrait of {DEV_LOOK}, front view, tired but determined expression, simple dark background"
 # id, keyframe prompt, motion prompt (None = still shot)
 SHOTS = [
-    ("a1_pacing", f"{STYLE}, vertical shot, {DEV_LOOK} pacing in a tiny dark apartment at 3am, lit only by a "
-                  "laptop screen, cluttered desk, rain on the window",
+    ("a1_pacing", f"{STYLE}, vertical shot, {DEV_LOOK} pacing anxiously in a tiny dark apartment at 3am, mid-stride, hands on his head, "
+                  "lit only by a laptop screen, cluttered desk, rain on the window",
      "the young man paces slowly across the small dark room and rubs his face with both hands, laptop light "
      "flickers, rain streaks down the window"),
-    ("a2_slam", f"{STYLE}, vertical shot, {DEV_LOOK} sitting at a desk, frustrated, hand on the lid of a "
-                "glowing laptop, dark room at night",
+    ("a2_slam", f"{STYLE}, vertical shot, {DEV_LOOK} at a desk, angry and exhausted, slamming the lid of a "
+                "glowing laptop shut, dark room at night",
      "the frustrated young man slams the laptop lid shut and stands up from the chair, the room goes darker"),
     ("a3_walk_rain", f"{STYLE}, vertical shot, {DEV_LOOK} walking alone down a rainy city street at night, "
                      "neon signs and street lights reflecting on wet pavement, hood up",
      "the young man walks towards the camera down the rainy street, hood up, rain falling, reflections "
      "shimmer on the wet pavement, neon lights glow"),
-    ("a4_idea", f"{STYLE}, vertical close-up of {DEV_LOOK} standing in the rain, eyes wide, sudden idea, "
+    ("a4_idea", f"{STYLE}, vertical close-up of {DEV_LOOK} in the rain, eyes wide open, mouth open in surprise, sudden idea, "
                 "street light glowing above him", None),
-    ("a5_run", f"{STYLE}, vertical shot, {DEV_LOOK} running through a rainy street at night, splashing through "
-               "puddles, excited, city lights behind",
+    ("a5_run", f"{STYLE}, vertical shot, {DEV_LOOK} sprinting through a rainy street at night, side view, mid-stride, "
+               "splashing through puddles, laughing with excitement, city lights behind",
      "the young man runs fast through the rainy street, splashing through puddles, excited smile, camera "
      "follows him"),
     ("a6_typing", f"{STYLE}, vertical shot, {DEV_LOOK} typing fast on a laptop at a desk, early morning light "
                   "through the window, coffee cups, focused smile",
      "the young man types very fast on the laptop, glances at the screen and grins, morning light grows "
      "brighter through the window, steam rises from the coffee"),
-    ("a7_sunrise", f"{STYLE}, vertical shot, {DEV_LOOK} holding a phone showing a glowing notification, big "
-                   "smile, golden sunrise over the city through a window behind him", None),
+    ("a7_sunrise", f"{STYLE}, vertical shot, {DEV_LOOK} holding up a phone with a glowing notification, huge joyful "
+                   "grin, laughing, golden sunrise over the city through a window behind him", None),
 ]
 
 dev = "cuda:0"
@@ -98,7 +98,7 @@ ref = pipe(REF, width=1024, height=1024, num_inference_steps=8, guidance_scale=0
 ref.save(f"{OUT}/ref_dev.png")
 pipe.load_ip_adapter("h94/IP-Adapter", subfolder="sdxl_models",
                      weight_name="ip-adapter-plus-face_sdxl_vit-h.safetensors")
-pipe.set_ip_adapter_scale(0.45)
+pipe.set_ip_adapter_scale(0.35)
 keys = {}
 for i, (sid, pr, motion) in enumerate(SHOTS):
     im = pipe(pr, ip_adapter_image=ref, width=768, height=1344, num_inference_steps=8, guidance_scale=0,
@@ -107,7 +107,10 @@ for i, (sid, pr, motion) in enumerate(SHOTS):
     keys[sid] = im
 log("paint_s", round(time.time() - t, 1))
 del pipe, unet, enc
+import gc  # noqa: E402
+gc.collect()
 torch.cuda.empty_cache()
+log("gpu_free_gb_after_paint", round(torch.cuda.mem_get_info()[0] / 1e9, 2))
 
 # ---- image -> video
 from diffusers.utils import export_to_video  # noqa: E402
@@ -121,8 +124,8 @@ for mid, cls in (("Lightricks/LTX-Video-0.9.5", "LTXConditionPipeline"),
         import diffusers
         P = getattr(diffusers, cls)
         vp = P.from_pretrained(mid, torch_dtype=torch.float16)
-        vp.vae.to(torch.float32)
         vp.enable_model_cpu_offload()
+        vp.vae.enable_tiling()  # decode the video in tiles: the full decode does not fit a 15 GB T4
         used = f"{mid} / {cls}"
         break
     except Exception as e:
@@ -131,7 +134,7 @@ log("video_model", used)
 log("load_video_s", round(time.time() - t, 1))
 
 NEG = "worst quality, inconsistent motion, blurry, jittery, distorted face, extra limbs, morphing, text"
-W, H, NF = 512, 896, 97  # vertical, 4 seconds at 24 fps
+W, H, NF = 512, 896, 73  # vertical, 3 seconds at 24 fps
 for sid, pr, motion in SHOTS:
     if not motion or vp is None:
         continue
@@ -158,6 +161,8 @@ for sid, pr, motion in SHOTS:
         traceback.print_exc()
     finally:
         signal.alarm(0)
+        gc.collect()
+        torch.cuda.empty_cache()
     if time.time() - T0 > 3.5 * 3600:
         log("stopped", "overall 3.5 hour limit")
         break
