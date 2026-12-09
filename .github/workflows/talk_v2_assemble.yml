@@ -1,0 +1,58 @@
+name: Talking test v2 - assemble only (reuse paintings)
+
+# Put the run id that painted the shots into story_test/ASSEMBLE_V2 and push.
+on:
+  push:
+    branches: [main]
+    paths: ["story_test/ASSEMBLE_V2"]
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  KOKORO_URL: https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+  RHUBARB_URL: https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "SHOTS_RUN=$(head -1 story_test/ASSEMBLE_V2)" >> $GITHUB_ENV
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgles2 libgl1 > /dev/null
+      - run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install numpy scipy opencv-python-headless pyyaml rich onnxruntime mediapipe pillow soundfile \
+            kokoro-onnx huggingface_hub
+      - name: Tools and models (LivePortrait without InsightFace)
+        run: |
+          mkdir -p tools
+          curl -sSL -o tools/kokoro.onnx "$KOKORO_URL/kokoro-v1.0.onnx"
+          curl -sSL -o tools/voices.bin "$KOKORO_URL/voices-v1.0.bin"
+          curl -sSL -o /tmp/r.zip "$RHUBARB_URL" && unzip -q /tmp/r.zip -d /tmp/r && mv /tmp/r/Rhubarb-Lip-Sync-1.14.0-Linux tools/rhubarb
+          curl -sSL -o tools/face_landmarker.task https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
+          git clone -q --depth 1 https://github.com/KwaiVGI/LivePortrait tools/LivePortrait
+          python -c "from huggingface_hub import snapshot_download; snapshot_download('KwaiVGI/LivePortrait', local_dir='tools/LivePortrait/pretrained_weights', allow_patterns=['liveportrait/*'])"
+          ls -R tools/LivePortrait/pretrained_weights | head -30
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: "shot-*"
+          path: out/shots
+          merge-multiple: true
+          run-id: ${{ env.SHOTS_RUN }}
+          github-token: ${{ github.token }}
+      - name: Animate faces and build the scene
+        env: { LP_DIR: tools/LivePortrait }
+        run: python story_test/talk_v2.py out/shots out/v2 tools/kokoro.onnx tools/voices.bin tools/rhubarb/rhubarb tools/face_landmarker.task
+      - name: Publish
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p pub && cp out/v2/talking_scene_v2.mp4 out/v2/stats.json out/v2/lp_*.jpg pub/ 2>/dev/null || true
+          (cd out/shots && zip -q ../../pub/shots.zip *.png) || true
+          gh release create "talk-v2a-${{ github.run_number }}" pub/* --prerelease \
+            --title "Talking test v2 (run ${{ github.run_number }})" --notes "LivePortrait faces + film staging"
