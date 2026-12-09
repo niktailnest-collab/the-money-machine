@@ -73,7 +73,8 @@ log("kokoro_s", round(time.time() - t, 1))
 
 # ---- 2) Chatterbox in its own clean environment (its pinned libraries clash with Kaggle's)
 t = time.time()
-ok = sh("python -m venv /kaggle/working/cbenv && /kaggle/working/cbenv/bin/pip install -q chatterbox-tts soundfile")
+ok = sh("pip install -q uv && uv venv /kaggle/working/cbenv --python 3.11 && "
+        "uv pip install --python /kaggle/working/cbenv/bin/python chatterbox-tts soundfile")
 log("chatterbox_install_ok", ok)
 log("chatterbox_install_s", round(time.time() - t, 1))
 CB = r"""
@@ -99,8 +100,10 @@ for name, nref, dref, ex, cfg in cfgs:
 """
 open("/kaggle/working/cb_run.py", "w").write(CB)
 t = time.time()
-r = subprocess.run(["/kaggle/working/cbenv/bin/python", "/kaggle/working/cb_run.py", json.dumps(LINES)],
-                   capture_output=True, text=True, timeout=40 * 60)
+env = {k: v for k, v in os.environ.items() if k not in ("PYTHONPATH", "PYTHONSTARTUP")}
+env["PYTHONNOUSERSITE"] = "1"
+r = subprocess.run(["/kaggle/working/cbenv/bin/python", "-s", "/kaggle/working/cb_run.py", json.dumps(LINES)],
+                   capture_output=True, text=True, timeout=40 * 60, env=env)
 print(r.stdout[-3000:], r.stderr[-4000:], flush=True)
 log("chatterbox_ok", r.returncode == 0)
 log("chatterbox_err", r.stderr[-800:] if r.returncode else "")
