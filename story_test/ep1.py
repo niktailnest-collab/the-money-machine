@@ -175,7 +175,7 @@ def read_video(path, size, box=None):
         if box:
             h, w = f.shape[:2]
             f = f[int(box[1] * h):int(box[3] * h), int(box[0] * w):int(box[2] * w)]
-        frs.append(cv2.resize(f, size, interpolation=cv2.INTER_CUBIC).astype(np.float32) / 255)
+        frs.append(np.ascontiguousarray(f))  # uint8 at source size; resized when drawn (memory)
     return frs
 
 
@@ -197,8 +197,9 @@ class Clip:
         p = pick.get(sid, {})
         take = p.get("take", "a")
         box = p.get("crop")
-        img = crop_img(os.path.join(kdir, "shots", f"{sid}_{take}.png"), box, tmp, f"{sid}.png")
-        dep = crop_img(os.path.join(kdir, "shots", f"{sid}_{take}_depth.png"), box, tmp, f"{sid}_d.png")
+        src = os.path.join(HERE, "ep1_extra") if take == "x" else os.path.join(kdir, "shots")
+        img = crop_img(os.path.join(src, f"{sid}_{take}.png"), box, tmp, f"{sid}.png")
+        dep = crop_img(os.path.join(src, f"{sid}_{take}_depth.png"), box, tmp, f"{sid}_d.png")
         cam, fx = LOOK[sid]
         self.shot = Shot({"cam": cam, "fx": fx}, img, dep, W, H)
         self.still = self.shot.img
@@ -207,6 +208,9 @@ class Clip:
         mp4 = os.path.join(kdir, "shots", f"{sid}_{m}.mp4") if m else None
         if mp4 and os.path.exists(mp4) and take == "a":
             self.frames = read_video(mp4, (self.shot.cw, self.shot.ch), box)
+            a, b = p.get("trim", (0, 1))
+            n = len(self.frames)
+            self.frames = self.frames[int(a * n): max(int(a * n) + 2, int(b * n))]
         self.talk = None
 
     def render(self, u, t, tl):
@@ -217,11 +221,16 @@ class Clip:
             sh.img = frs[min(max(int((t - f0) * FPS), 0), len(frs) - 1)]
         elif self.frames:
             n = len(self.frames)
-            speed = min(1.0, (n / FPS) / max(self.dur, 0.1) * 1.08)
+            speed = min(1.0, max(0.62, (n / FPS) / max(self.dur, 0.1) * 1.08))  # then holds the last frame
             pos = min(tl * FPS * speed, n - 1.001)
             i = int(pos)
             a = pos - i
-            sh.img = self.frames[i] * (1 - a) + self.frames[min(i + 1, n - 1)] * a
+            size = (sh.cw, sh.ch)
+            f0 = cv2.resize(self.frames[i], size, interpolation=cv2.INTER_CUBIC).astype(np.float32) / 255
+            if a > 0.05:
+                f1 = cv2.resize(self.frames[min(i + 1, n - 1)], size, interpolation=cv2.INTER_CUBIC)
+                f0 = f0 * (1 - a) + f1.astype(np.float32) / 255 * a
+            sh.img = f0
             z = 1.0 + 0.04 * (0.5 - 0.5 * math.cos(math.pi * min(max(u, 0), 1)))
             img = sh.img
             ch, cw = img.shape[:2]
