@@ -4,8 +4,12 @@ _Read this first in any new chat. Last updated: 9 Dec 2026._
 
 ## 1. Decisions (from the owner)
 - **Channel:** Money & Machines (repo name stays `the-money-machine`).
-- **Look:** painted storybook style (first approved; other styles may still be tested before one is locked).
+- **Look (locked 9 Dec 2026):** **Cinematic anime** as the main style (long videos and Shorts), with
+  **paper-cut diorama** for special scenes (openings, chapter breaks, "how the business works").
+  Chosen from a 12-style board (`style_board/`). Painted storybook and the motion-graphics look were tested and set aside.
 - **Priority:** quality over quantity. Rough pace: about 2 long videos a month and 3 to 4 Shorts a week, flexible.
+- **Voice (owner feedback):** the narrator must be friendly, energetic, with personality, ups and downs and hype,
+  never the "clean AI explainer" tone. Characters' voices must fit their look and carry real emotion.
 - **End goal:** a full animated feel, smooth and crafted. Strong storytelling, emotional voices, characters that move and act, talking faces, consistent characters, music and sound design. Viewers should never be pulled out of the story by obvious AI mistakes.
 - **Long videos:** story documentaries about real people who used AI to build businesses and make money, told from start to finish. Narrator plus characters "speaking" their real, sourced quotes; real voices are never cloned; dramatised lines are labelled.
 - **Shorts:** (1) best moments re-cut from long videos; (2) standalone Shorts on genuinely useful new AI tools or versions for making money or running a business. Tested, honest, no hype.
@@ -90,7 +94,13 @@ Rejected or limited:
 **Learning loop**
 - YouTube Analytics (audience retention) feeds back into scripts and editing.
 
-## 5. Next steps (in order)
+## 5. Next steps (in order, updated 9 Dec 2026)
+1. Emotional voice test: Kokoro vs Chatterbox (MIT, emotion control) vs Dia (Apache-2.0, laughs and sighs). `kaggle/voice_test`.
+2. Character lock for anime characters (custom model per character) and an anime face finder with a business-friendly licence (MediaPipe misses anime faces).
+3. Fix unnatural actions such as typing hands: frame around hands, or use insert shots; make several takes and keep the best.
+4. A 2 to 3 minute pilot on a real person's AI journey (anime plus paper-cut).
+
+### Earlier plan (kept for reference)
 1. Action test: LTX motion clips cut into a fast vertical Short (waiting in Kaggle's queue).
 2. Emotional voice test: free voices allowed for business use, same lines, compared by ear.
 3. Character lock: a custom model per main character.
