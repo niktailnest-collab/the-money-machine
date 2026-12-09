@@ -146,13 +146,18 @@ def main(kdir, out_dir, model, voices):
             if ch[0][1] - 0.05 <= t < ch[-1][2] + 0.05:
                 d = ImageDraw.Draw(out)
                 txt = [w[0].upper() for w in ch]
-                widths = [d.textlength(x + " ", font=font) for x in txt]
-                x = (W - sum(widths) + d.textlength(" ", font=font)) / 2
+                f = font
+                size = 92
+                while sum(d.textlength(x + " ", font=f) for x in txt) > W * 0.9 and size > 50:
+                    size -= 6
+                    f = ImageFont.truetype(font.path, size)
+                widths = [d.textlength(x + " ", font=f) for x in txt]
+                x = (W - sum(widths) + d.textlength(" ", font=f)) / 2
                 pop = min(1.0, (t - ch[0][1] + 0.05) / 0.1)
                 y = int(H * 0.68 - 18 * (1 - pop))
                 for (wd, ws, we), s, wdt in zip(ch, txt, widths):
                     col = (245, 196, 80) if ws <= t < we else (255, 255, 255)
-                    d.text((x, y), s, font=font, fill=col, stroke_width=9, stroke_fill=(20, 16, 24))
+                    d.text((x, y), s, font=f, fill=col, stroke_width=9, stroke_fill=(20, 16, 24))
                     x += wdt
                 break
         ff.stdin.write(out.tobytes())
