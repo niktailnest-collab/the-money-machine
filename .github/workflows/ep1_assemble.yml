@@ -1,0 +1,56 @@
+name: Ep 1 - cut the film (LivePortrait + effects + sound)
+
+# story_test/ASSEMBLE_EP1: line 1 = Kaggle release tag, line 2 = narr_male | narr_female (optional),
+# line 3 = "fast" for a 960x540 preview (optional). Push to run.
+on:
+  push:
+    branches: [main]
+    paths: ["story_test/ASSEMBLE_EP1"]
+
+permissions:
+  contents: write
+
+env:
+  KOKORO_URL: https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+  RHUBARB_URL: https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip
+
+jobs:
+  cut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "TAG=$(sed -n 1p story_test/ASSEMBLE_EP1 | tr -d '[:space:]')" >> $GITHUB_ENV
+          N=$(sed -n 2p story_test/ASSEMBLE_EP1 | tr -d '[:space:]'); echo "NARR=${N:-narr_male}" >> $GITHUB_ENV
+          F=$(sed -n 3p story_test/ASSEMBLE_EP1 | tr -d '[:space:]'); [ "$F" = "fast" ] && echo "FAST=1" >> $GITHUB_ENV || true
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgles2 libgl1 > /dev/null
+      - run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install numpy scipy opencv-python-headless pyyaml rich onnxruntime mediapipe pillow soundfile \
+            kokoro-onnx huggingface_hub
+      - name: Tools and models (LivePortrait without InsightFace)
+        run: |
+          mkdir -p tools
+          curl -sSL -o tools/kokoro.onnx "$KOKORO_URL/kokoro-v1.0.onnx"
+          curl -sSL -o tools/voices.bin "$KOKORO_URL/voices-v1.0.bin"
+          curl -sSL -o /tmp/r.zip "$RHUBARB_URL" && unzip -q /tmp/r.zip -d /tmp/r && mv /tmp/r/Rhubarb-Lip-Sync-1.14.0-Linux tools/rhubarb
+          curl -sSL -o tools/face_landmarker.task https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
+          git clone -q --depth 1 https://github.com/KwaiVGI/LivePortrait tools/LivePortrait
+          python -c "from huggingface_hub import snapshot_download; snapshot_download('KwaiVGI/LivePortrait', local_dir='tools/LivePortrait/pretrained_weights', allow_patterns=['liveportrait/*'])"
+      - name: Shots and voices from Kaggle
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release download "$TAG" --repo ${{ github.repository }} -p outputs.zip -D /tmp/k
+          mkdir -p out/k && unzip -q /tmp/k/outputs.zip -d out/k && ls out/k/out
+      - name: Cut the film
+        env: { LP_DIR: tools/LivePortrait }
+        run: python story_test/ep1.py out/k/out out/film tools/rhubarb/rhubarb tools/face_landmarker.task $NARR tools/kokoro.onnx tools/voices.bin
+      - name: Publish
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release create "ep1-cut-${{ github.run_number }}" out/film/*.mp4 out/film/timeline.json --prerelease \
+            --repo ${{ github.repository }} --title "Ep 1 cut ${{ github.run_number }} ($NARR)" --notes "From $TAG"
