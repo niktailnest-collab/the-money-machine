@@ -23,6 +23,8 @@ from animate import Effects, grade  # noqa: E402
 import audio_mix  # noqa: E402
 
 W, H, FPS, SR = 1080, 1920, 24, 48000
+# which part of each motion clip is clean enough to use (the rest smears or morphs)
+USE = {"a1_pacing": (0.0, 0.4), "a2_slam": (0.0, 0.32), "a3_walk_rain": (0.0, 0.45)}
 LINES = [  # shot, narration, effects, camera (zoom from, to), punch-in?
     ("a1_pacing", "3 A.M. Forty-one rejections. Zero dollars left.", ["flicker", "rain"], (1.0, 1.08), False),
     ("a2_slam", "Most people would quit right here.", ["flicker"], (1.05, 1.12), False),
@@ -113,7 +115,8 @@ def main(kdir, out_dir, model, voices):
         kind, src = srcs[k_]
         if kind == "video":
             # stretch the 4 s clip over the shot length (slower = calmer motion when the line is long)
-            fi = min(int(u * (len(src) - 1)), len(src) - 1)
+            lo, hi = USE.get(shot, (0.0, 1.0))
+            fi = min(int((lo + u * (hi - lo)) * (len(src) - 1)), len(src) - 1)
             img = src[fi]
         else:
             img = src
