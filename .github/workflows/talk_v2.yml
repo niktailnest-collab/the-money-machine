@@ -1,0 +1,86 @@
+name: Talking test v2 (LivePortrait faces + film staging)
+
+# Runs entirely on GitHub's free computers (no Kaggle queue).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["story_test/RUN_V2"]
+
+permissions:
+  contents: write
+
+env:
+  KOKORO_URL: https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+  RHUBARB_URL: https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip
+
+jobs:
+  refs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+      - run: pip install --index-url https://download.pytorch.org/whl/cpu torch && pip install -r story_test/requirements-paint.txt
+      - run: python story_test/paint_v2.py refs out/refs
+      - uses: actions/upload-artifact@v4
+        with: { name: refs, path: out/refs, retention-days: 5 }
+
+  shots:
+    needs: refs
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shot: [s1_wide, s2_mira_ask, s3_tomas_back, s4_mira_listen, s5_mira_wow, s6_tomas_cu, s7_mira_smile]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+      - run: pip install --index-url https://download.pytorch.org/whl/cpu torch && pip install -r story_test/requirements-paint.txt
+      - uses: actions/download-artifact@v4
+        with: { name: refs, path: out/refs }
+      - run: python story_test/paint_v2.py shot out/shots ${{ matrix.shot }} out/refs
+      - uses: actions/upload-artifact@v4
+        with: { name: "shot-${{ matrix.shot }}", path: out/shots, retention-days: 5 }
+
+  assemble:
+    needs: shots
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install numpy scipy opencv-python-headless pyyaml rich onnxruntime mediapipe pillow soundfile \
+            kokoro-onnx huggingface_hub
+      - name: Tools and models (LivePortrait without InsightFace)
+        run: |
+          mkdir -p tools
+          curl -sSL -o tools/kokoro.onnx "$KOKORO_URL/kokoro-v1.0.onnx"
+          curl -sSL -o tools/voices.bin "$KOKORO_URL/voices-v1.0.bin"
+          curl -sSL -o /tmp/r.zip "$RHUBARB_URL" && unzip -q /tmp/r.zip -d /tmp/r && mv /tmp/r/Rhubarb-Lip-Sync-1.14.0-Linux tools/rhubarb
+          curl -sSL -o tools/face_landmarker.task https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
+          git clone -q --depth 1 https://github.com/KwaiVGI/LivePortrait tools/LivePortrait
+          python -c "from huggingface_hub import snapshot_download; snapshot_download('KwaiVGI/LivePortrait', local_dir='tools/LivePortrait/pretrained_weights', allow_patterns=['liveportrait/*'])"
+          ls -R tools/LivePortrait/pretrained_weights | head -30
+      - uses: actions/download-artifact@v4
+        with: { pattern: "shot-*", path: out/shots, merge-multiple: true }
+      - name: Animate faces and build the scene
+        env: { LP_DIR: tools/LivePortrait }
+        run: python story_test/talk_v2.py out/shots out/v2 tools/kokoro.onnx tools/voices.bin tools/rhubarb/rhubarb tools/face_landmarker.task
+      - name: Publish
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p pub && cp out/v2/talking_scene_v2.mp4 out/v2/stats.json out/v2/lp_*.jpg pub/ 2>/dev/null || true
+          (cd out/shots && zip -q ../../pub/shots.zip *.png) || true
+          gh release create "talk-v2-${{ github.run_number }}" pub/* --prerelease \
+            --title "Talking test v2 (run ${{ github.run_number }})" --notes "LivePortrait faces + film staging"
