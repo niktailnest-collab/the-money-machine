@@ -140,6 +140,7 @@ SHOTS = {
 }
 MOTION_ORDER = ["s1b", "s3a", "s4c", "s6c", "s7b", "s4b", "s1a", "s4f", "s3b", "s2f", "s7c", "s4d", "s5d",
                 "s6a", "s6b", "s4a", "s3c"]
+VOICE_ONLY = False
 VOICE_REFS = {"narr_male": "am_puck", "narr_female": "af_bella", "pieter": "am_michael"}
 
 CB_SCRIPT = r'''
@@ -233,7 +234,7 @@ def main():
     log("gpus", ngpu)
     t = time.time()
     ok = sh("pip install -q uv && uv venv /kaggle/working/cbenv --python 3.11 && "
-            "uv pip install --python /kaggle/working/cbenv/bin/python chatterbox-tts soundfile")
+            "uv pip install --python /kaggle/working/cbenv/bin/python chatterbox-tts soundfile 'setuptools<81'")
     log("chatterbox_install", [ok, round(time.time() - t, 1)])
     env = {k: v for k, v in os.environ.items() if k not in ("PYTHONPATH", "PYTHONSTARTUP")}
     env["PYTHONNOUSERSITE"] = "1"
@@ -243,6 +244,15 @@ def main():
               "/kaggle/working/cb_jobs.json"]
     cb = subprocess.Popen(cb_cmd, stdout=cb_log, stderr=subprocess.STDOUT, env=env) if ok and ngpu > 1 else None
     tv = time.time()
+    if VOICE_ONLY:
+        env["CUDA_VISIBLE_DEVICES"] = "0"
+        r = subprocess.run(cb_cmd, stdout=cb_log, stderr=subprocess.STDOUT, env=env) if ok else None
+        cb_log.close()
+        log("voices_rc", r.returncode if r else "install failed")
+        log("voices_s", round(time.time() - tv, 1))
+        print(open(f"{OUT}/voice/chatterbox.log").read()[-3000:], flush=True)
+        sh("rm -rf /kaggle/working/cbenv /kaggle/working/*.onnx /kaggle/working/*.bin /root/.cache/uv")
+        return
 
     # ---------------- keyframes (GPU 0)
     sh("pip install -q -U diffusers transformers accelerate safetensors sentencepiece imageio imageio-ffmpeg")
