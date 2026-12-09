@@ -46,3 +46,5 @@ All keys go into GitHub Secrets.
 - `docs/COSTS.md`
 - `docs/TROUBLESHOOTING.md`
 - `docs/QUALITY_CHECKLIST.md`
+
+> **Current status, decisions and roadmap:** see [docs/STATUS_AND_ROADMAP.md](docs/STATUS_AND_ROADMAP.md). Read it first in any new chat.

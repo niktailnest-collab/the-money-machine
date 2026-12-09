@@ -1,0 +1,100 @@
+# Money & Machines: status, decisions and roadmap
+
+_Read this first in any new chat. Last updated: 9 Dec 2026._
+
+## 1. Decisions (from the owner)
+- **Channel:** Money & Machines (repo name stays `the-money-machine`).
+- **Look:** painted storybook style (first approved; other styles may still be tested before one is locked).
+- **Priority:** quality over quantity. Rough pace: about 2 long videos a month and 3 to 4 Shorts a week, flexible.
+- **End goal:** a full animated feel, smooth and crafted. Strong storytelling, emotional voices, characters that move and act, talking faces, consistent characters, music and sound design. Viewers should never be pulled out of the story by obvious AI mistakes.
+- **Long videos:** story documentaries about real people who used AI to build businesses and make money, told from start to finish. Narrator plus characters "speaking" their real, sourced quotes; real voices are never cloned; dramatised lines are labelled.
+- **Shorts:** (1) best moments re-cut from long videos; (2) standalone Shorts on genuinely useful new AI tools or versions for making money or running a business. Tested, honest, no hype.
+- **Budget:** $0 by default (free tools and licences that allow business use). Paid tools only with the owner's written OK.
+
+## 2. What is proven (and where)
+| Piece | How | Where |
+|---|---|---|
+| Painted scenes | SDXL base + SDXL-Lightning 8-step (+ IP-Adapter plus-face for consistency) | `story_test/paint.py`, `story_test/paint_v2.py`, `kaggle/*/run.py` |
+| Living paintings | parallax, rain, embers, dust, glow, grade, grain, letterbox, subtitles | `story_test/animate.py` |
+| Talking faces | LivePortrait driven by numbers (lip sync from Rhubarb, blinks, brows, head motion); **InsightFace removed**, MediaPipe used instead | `story_test/lp_talk.py`, `story_test/talk_v2.py` |
+| Film staging | listener reactions, speaker from behind, close-ups only when the mouth is visible | `story_test/scene_v2.py` |
+| Voices | Kokoro (Apache-2.0); clear but flat, emotional voices still needed | `story_test/*.py` |
+| Shorts editing | vertical 1080x1920, punch-ins, flashes, word-by-word captions, whooshes | `story_test/short_action.py` |
+| Motion clips | LTX-Video image-to-video, hard time limits | `kaggle/action_test/run.py` (result pending) |
+| Kaggle GPU | repo secrets KAGGLE_USERNAME / KAGGLE_KEY; write a job name in `kaggle/RUN` to run it, or in `kaggle/FETCH` to fetch it; results come back as GitHub releases | `.github/workflows/kaggle_*.yml` |
+| GitHub-only pipeline | paint + LivePortrait + assemble on free CPUs (slow but no queue) | `.github/workflows/talk_v2*.yml` |
+
+Rejected or limited:
+- Code-drawn 2D and 3D characters: too simple.
+- Pixel-warp lip sync: looked pasted on.
+- Inpainting mouths: barely changed the mouth.
+- Wan 2.2 5B on a T4: far too slow.
+- Wav2Lip: not allowed for business use.
+
+## 3. Lessons learned
+- Kaggle's queue can wait 1 to 4 hours. Run heavy jobs ahead of time, always with hard time limits (`signal.alarm`).
+- GitHub runners have 16 GB of RAM. SDXL with IP-Adapter on CPU needs extra swap and the text encoders freed before painting.
+- MediaPipe needs `libegl1 libgles2 libgl1` on Ubuntu runners.
+- The prompt is cut after about 75 tokens, so style words go first.
+- IP-Adapter copies whatever is in the reference picture (beard, background). Approve the reference portraits first.
+
+## 4. What's still missing to reach "never feels AI"
+**Story and script**
+- A research and fact-check stage, with every claim sourced.
+- Story structure: hook in the first 10 seconds, stakes, setbacks, turning point, payoff.
+- An emotion map per scene that drives the voice, music, colour and pacing.
+
+**Voice**
+- Emotional voices allowed for business use (sad, excited, nervous, laughing, whispering), with breaths and natural pauses.
+- One fixed voice per character, and a pronunciation list for names and brands.
+
+**Sound**
+- Sound effects for each action (footsteps, keyboard, doors, rain on windows, crowds).
+- Layered background sound for each location.
+- Music that follows the emotion and hits the big moments, then a proper mix and master.
+
+**Visual consistency**
+- A locked look for each character (small custom model trained on their approved look) and a wardrobe sheet.
+- Each recurring location painted once and reused from different angles.
+- A colour plan for each video.
+
+**Motion and smoothness**
+- AI motion clips for action, cleaned up so nothing flickers or morphs.
+- Frame interpolation for smoother movement (RIFE, MIT licence).
+- Upscaling for crisp 1080p or 4K (Real-ESRGAN, BSD licence).
+
+**Editing**
+- Varied shots (wide, medium, close-up, cutaways) and matching eyelines.
+- Cuts where the sound leads into the next shot, and transitions with a reason.
+- A pacing curve across the video.
+
+**Removing AI giveaways**
+- Automatic checks for bad hands, gibberish text, faces that change, mismatched light direction and plastic-looking skin.
+- Reject and regenerate anything that fails. Real text (names, numbers, signs) is added in editing, never painted by the AI.
+
+**Graphics**
+- Painted-style maps, timelines, money counters and charts.
+
+**Thumbnails and titles**
+- A painted thumbnail system, with a few versions to test.
+
+**Quality control**
+- An automatic checklist, plus owner approval of the script, key frames and final cut.
+
+**Rules and honesty**
+- No cloned real voices; quotes are sourced; dramatisation is labelled.
+- Music and asset licences are logged.
+- YouTube's AI disclosure is set whenever real people are depicted realistically.
+- Avoid looking like mass-produced "inauthentic content".
+
+**Learning loop**
+- YouTube Analytics (audience retention) feeds back into scripts and editing.
+
+## 5. Next steps (in order)
+1. Action test: LTX motion clips cut into a fast vertical Short (waiting in Kaggle's queue).
+2. Emotional voice test: free voices allowed for business use, same lines, compared by ear.
+3. Character lock: a custom model per main character.
+4. Smoothness pass: frame interpolation, upscaling, automatic AI-giveaway checks.
+5. Pilot long video (about 5 minutes): a real person's AI journey, fully sourced.
+6. Pilot AI-tool Short.
+7. Automation: Telegram approvals, scheduled builds, private upload, analytics loop.
