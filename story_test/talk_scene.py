@@ -18,6 +18,11 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from animate import FPS, SR, Effects, ambience, grade, music  # noqa: E402
+from facerig import FaceRig, find_landmarks  # noqa: E402
+
+FACE_MODEL = os.environ.get("FACE_MODEL", "face_landmarker.task")
+OPEN = {"X": 0.0, "A": 0.05, "B": 0.3, "C": 0.6, "D": 0.95, "E": 0.55, "F": 0.35, "G": 0.25, "H": 0.55}
+BROW = {"t04_mira_wow": 0.9}
 
 VOICE = {"narrator": ("af_heart", 0.9), "mira": ("af_bella", 1.02), "tomas": ("bm_george", 0.88)}
 LINES = [  # speaker, text, shot, camera (zoom0, zoom1, panx0, panx1), fx
@@ -68,9 +73,18 @@ class Plate:
         lum = base.max(-1)
         warm = np.clip((base[..., 0] - base[..., 2]) * 2.5, 0, 1) * np.clip((lum - 0.45) * 3, 0, 1)
         self.warm = cv2.GaussianBlur(warm, (0, 0), 10)[..., None]
+        self.rig = None
 
-    def frame(self, key, z, px, W, H, img=None):
+    def add_rig(self):
+        lm = find_landmarks((self.v["base"] * 255).astype(np.uint8), FACE_MODEL)
+        if lm is not None:
+            self.rig = FaceRig(self.v["base"], lm)
+        return self.rig is not None
+
+    def frame(self, key, z, px, W, H, img=None, face=None):
         src = self.v.get(key, self.v["base"]) if img is None else img
+        if face is not None and self.rig is not None and img is None:
+            src = self.rig.render(self.v["base"], *face)
         M = cv2.getRotationMatrix2D((self.cw / 2, self.ch / 2), 0, z)
         M[0, 2] += px * W
         warped = cv2.warpAffine(src, M, (self.cw, self.ch), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
@@ -95,7 +109,10 @@ def main(kdir, out_dir, model, voices, rhubarb, W=1920):
             p = os.path.join(kdir, f"{sid}__{v}.png")
             if os.path.exists(p):
                 paths[v] = p
-        plates.append(Plate(paths, W, H))
+        pl = Plate(paths, W, H)
+        if spk != "narrator":
+            print(f"[talk] face rig for {sid}: {pl.add_rig()}", flush=True)
+        plates.append(pl)
     motion = None
     mp4 = os.path.join(kdir, "t06_motion.mp4")
     if os.path.exists(mp4):
@@ -136,17 +153,24 @@ def main(kdir, out_dir, model, voices, rhubarb, W=1920):
                 key = "base"
                 voice, cues = clips[k]
                 ls = starts[k]
-                if spk != "narrator" and ls <= t < ls + len(voice) / SR:
-                    for c in cues:
-                        if c["start"] <= t - ls < c["end"]:
-                            key = MOUTH.get(c["value"], "base")
-                if key == "base" and any(0 <= t - bt < 0.14 for bt in blinks) and "blink" in plates[k].v:
-                    key = "blink"
+                mouth = 0.0
+                speaking = spk != "narrator" and ls <= t < ls + len(voice) / SR
+                if speaking:
+                    for dt in (0.0, -1.0 / FPS):  # average with the previous frame for smoother lips
+                        for c in cues:
+                            if c["start"] <= t - ls + dt < c["end"]:
+                                mouth += OPEN.get(c["value"], 0.0) * 0.5
+                blink = 0.0
+                for bt in blinks:
+                    if 0 <= t - bt < 0.16:
+                        blink = 1 - abs(1 - 2 * (t - bt) / 0.16)
+                brow = BROW.get(sid, 0.0) + (0.25 * max(0.0, math.sin((t - ls) * 2.2)) if speaking else 0.0)
+                face = (mouth, blink, brow)
                 src = None
                 if sid == "t06_mira_smile" and motion:
                     fi = min(int((t - a) * 16), len(motion) - 1)  # play the 2 s clip slowed to ~3 s
                     src = motion[max(fi, 0)]
-                img, warm = plates[k].frame(key, z, px, W, H, src)
+                img, warm = plates[k].frame(key, z, px, W, H, src, face)
                 img = fx_eng.apply(img, warm, depth_dummy, t, fx)
                 w = 1.0 if k == 0 else min(1.0, max(0.0, (t - (a - XF)) / XF))
                 layers.append((img, w))
