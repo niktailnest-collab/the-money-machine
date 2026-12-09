@@ -23,6 +23,8 @@ sys.path.insert(0, HERE)
 from animate import Effects, Shot, ambience, grade, music  # noqa: E402
 
 W, H, FPS, SR = 1920, 1080, 24, 48000
+# reframe shots that came out with a problem (an5: a second boy appeared on the left)
+CROP = {"an5_sunrise": (0.47, 0.16, 1.0, 0.76)}
 VOICE = {"narrator": ("af_heart", 0.92), "dev": ("am_michael", 0.95)}
 FILMS = {
     "anime": [  # shot, speaker, line, camera (z0, z1, px0, px1, py0, py1), effects
@@ -69,14 +71,42 @@ def tts(lines, model, voices, rhubarb, tmp):
     return out
 
 
-def read_video(path, size):
+def crop_arr(a, box):
+    if not box:
+        return a
+    h, w = a.shape[:2]
+    x0, y0, x1, y1 = box
+    return a[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)]
+
+
+def read_video(path, size, box=None):
     cap, frs = cv2.VideoCapture(path), []
     while True:
         ok, f = cap.read()
         if not ok:
             break
-        frs.append(cv2.resize(cv2.cvtColor(f, cv2.COLOR_BGR2RGB), size, interpolation=cv2.INTER_CUBIC))
+        f = crop_arr(cv2.cvtColor(f, cv2.COLOR_BGR2RGB), box)
+        frs.append(cv2.resize(f, size, interpolation=cv2.INTER_CUBIC))
     return frs
+
+
+def prepare_crops(kdir, tmp):
+    """Write cropped copies of the still and depth for reframed shots; return the folder to read from."""
+    import shutil
+    os.makedirs(tmp, exist_ok=True)
+    for f in os.listdir(kdir):
+        src = os.path.join(kdir, f)
+        if os.path.isfile(src):
+            shutil.copy(src, os.path.join(tmp, f))
+    for sid, box in CROP.items():
+        for suffix in ("", "_depth"):
+            p = os.path.join(kdir, f"{sid}{suffix}.png")
+            if os.path.exists(p):
+                im = Image.open(p)
+                w, h = im.size
+                im.crop((int(box[0] * w), int(box[1] * h), int(box[2] * w), int(box[3] * h))).save(
+                    os.path.join(tmp, f"{sid}{suffix}.png"))
+    return tmp
 
 
 def make(film, kdir, out_dir, model, voices, rhubarb, face_model):
@@ -96,7 +126,7 @@ def make(film, kdir, out_dir, model, voices, rhubarb, face_model):
         shots.append(Shot(spec, os.path.join(kdir, f"{sid}.png"), os.path.join(kdir, f"{sid}_depth.png"), W, H))
         mp4 = os.path.join(kdir, f"{sid}_motion.mp4")
         if os.path.exists(mp4):
-            videos[i] = read_video(mp4, (shots[-1].cw, shots[-1].ch))
+            videos[i] = read_video(mp4, (shots[-1].cw, shots[-1].ch), CROP.get(sid))
     # talking close-up with LivePortrait (whole face moves), if available
     if os.environ.get("LP_DIR") and face_model:
         from lp_talk import Talker, controls
@@ -195,8 +225,9 @@ def make(film, kdir, out_dir, model, voices, rhubarb, face_model):
 def main(kdir, out_dir, model, voices, rhubarb, face_model=None):
     os.makedirs(out_dir, exist_ok=True)
     t0 = time.time()
+    kdir_c = prepare_crops(kdir, os.path.join(out_dir, "_shots"))
     for film in ("anime", "paper"):
-        make(film, kdir, out_dir, model, voices, rhubarb if rhubarb != "-" else None, face_model)
+        make(film, kdir_c, out_dir, model, voices, rhubarb if rhubarb != "-" else None, face_model)
     print(f"[film] all done in {time.time() - t0:.0f}s")
 
 
