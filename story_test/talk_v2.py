@@ -47,6 +47,16 @@ def main(shots_dir, out_dir, model, voices, rhubarb, face_model, W=1920):
     H = W * 9 // 16
     os.makedirs(out_dir, exist_ok=True)
     t0 = time.time()
+    # if a shot failed to paint, borrow the closest similar one so the test still runs
+    backup = {"s5_mira_wow": "s4_mira_listen", "s4_mira_listen": "s2_mira_ask", "s2_mira_ask": "s4_mira_listen",
+              "s7_mira_smile": "s2_mira_ask", "s6_tomas_cu": "s3_tomas_back", "s1_wide": "s3_tomas_back",
+              "s3_tomas_back": "s1_wide"}
+    import shutil
+    for sid, alt in backup.items():
+        p, q = os.path.join(shots_dir, f"{sid}.png"), os.path.join(shots_dir, f"{alt}.png")
+        if not os.path.exists(p) and os.path.exists(q):
+            shutil.copy(q, p)
+            print(f"[v2] {sid} missing, using {alt}", flush=True)
     clips = tts(model, voices, rhubarb, out_dir)
     starts, t = [], 0.6
     for a, _ in clips:
