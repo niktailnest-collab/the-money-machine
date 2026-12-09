@@ -22,21 +22,31 @@ DEV = "cuda" if torch.cuda.is_available() else "cpu"
 DT = torch.float16 if DEV == "cuda" else torch.float32
 
 
+def face_embeds(ref_path):
+    """Encode the reference face first, then free the big image encoder (saves ~3 GB of memory)."""
+    from transformers import CLIPImageProcessor
+    enc = CLIPVisionModelWithProjection.from_pretrained("h94/IP-Adapter", subfolder="models/image_encoder",
+                                                        torch_dtype=DT).to(DEV)
+    px = CLIPImageProcessor()(Image.open(ref_path).convert("RGB"), return_tensors="pt").pixel_values.to(DEV, DT)
+    with torch.no_grad():
+        h = enc(px, output_hidden_states=True).hidden_states[-2]   # 1 x 257 x 1280 (what "plus" adapters use)
+    del enc
+    import gc
+    gc.collect()
+    return [h.unsqueeze(0)]
+
+
 def load(with_ip):
     torch.set_num_threads(os.cpu_count())
     unet = UNet2DConditionModel.from_config(BASE, subfolder="unet")
     unet.load_state_dict(load_file(hf_hub_download("ByteDance/SDXL-Lightning",
                                                    "sdxl_lightning_8step_unet.safetensors")))
-    kw = {}
-    if with_ip:
-        kw["image_encoder"] = CLIPVisionModelWithProjection.from_pretrained(
-            "h94/IP-Adapter", subfolder="models/image_encoder", torch_dtype=DT)
     pipe = StableDiffusionXLPipeline.from_pretrained(BASE, unet=unet.to(DT), torch_dtype=DT, variant="fp16",
-                                                     use_safetensors=True, **kw).to(DEV)
+                                                     use_safetensors=True).to(DEV)
     pipe.scheduler = EulerDiscreteScheduler.from_config(pipe.scheduler.config, timestep_spacing="trailing")
     pipe.set_progress_bar_config(disable=True)
     if with_ip:
-        pipe.load_ip_adapter("h94/IP-Adapter", subfolder="sdxl_models",
+        pipe.load_ip_adapter("h94/IP-Adapter", subfolder="sdxl_models", image_encoder_folder=None,
                              weight_name="ip-adapter-plus-face_sdxl_vit-h.safetensors")
     return pipe
 
@@ -55,14 +65,13 @@ def main():
         return
     sid, refs = sys.argv[3], sys.argv[4]
     ch, pr = SHOTS[sid]
-    pipe = load(True)
     kw = {}
     if ch:
+        kw["ip_adapter_image_embeds"] = face_embeds(os.path.join(refs, f"ref_{ch}.png"))
+        pipe = load(True)
         pipe.set_ip_adapter_scale(0.4)
-        kw["ip_adapter_image"] = Image.open(os.path.join(refs, f"ref_{ch}.png")).convert("RGB")
     else:
-        pipe.set_ip_adapter_scale(0.0)
-        kw["ip_adapter_image"] = Image.new("RGB", (224, 224), (128, 128, 128))
+        pipe = load(False)
     img = pipe(prompt=pr, width=1344, height=768, num_inference_steps=8, guidance_scale=0,
                generator=torch.Generator(DEV).manual_seed(300 + sorted(SHOTS).index(sid)), **kw).images[0]
     img.save(os.path.join(out, f"{sid}.png"))
