@@ -11,7 +11,7 @@ api.authenticate()
 kernel, dest = sys.argv[1], sys.argv[2]
 token, page, got = None, 0, 0
 while True:
-    for attempt in range(16):
+    for attempt in range(int(os.environ.get("TRIES", "16"))):
         try:
             files, token = api.kernels_output(kernel, dest, file_pattern=r"^out/", quiet=True, page_token=token,
                                               page_size=200, force=True)
