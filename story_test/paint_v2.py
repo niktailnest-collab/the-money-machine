@@ -45,7 +45,11 @@ def load(with_ip):
                                                      use_safetensors=True).to(DEV)
     pipe.scheduler = EulerDiscreteScheduler.from_config(pipe.scheduler.config, timestep_spacing="trailing")
     pipe.set_progress_bar_config(disable=True)
-    if with_ip:
+    return pipe
+
+
+def add_ip(pipe):
+    if True:
         pipe.load_ip_adapter("h94/IP-Adapter", subfolder="sdxl_models", image_encoder_folder=None,
                              weight_name="ip-adapter-plus-face_sdxl_vit-h.safetensors")
     return pipe
@@ -68,11 +72,18 @@ def main():
     kw = {}
     if ch:
         kw["ip_adapter_image_embeds"] = face_embeds(os.path.join(refs, f"ref_{ch}.png"))
-        pipe = load(True)
+    pipe = load(False)
+    # encode the prompt once, then drop the text encoders to free ~3 GB before painting
+    pe, _, ppe, _ = pipe.encode_prompt(prompt=pr, device=DEV, num_images_per_prompt=1,
+                                       do_classifier_free_guidance=False)
+    pipe.text_encoder = None
+    pipe.text_encoder_2 = None
+    import gc
+    gc.collect()
+    if ch:
+        add_ip(pipe)
         pipe.set_ip_adapter_scale(0.4)
-    else:
-        pipe = load(False)
-    img = pipe(prompt=pr, width=1344, height=768, num_inference_steps=8, guidance_scale=0,
+    img = pipe(prompt_embeds=pe, pooled_prompt_embeds=ppe, width=1344, height=768, num_inference_steps=8, guidance_scale=0,
                generator=torch.Generator(DEV).manual_seed(300 + sorted(SHOTS).index(sid)), **kw).images[0]
     img.save(os.path.join(out, f"{sid}.png"))
     print(f"[paint] {sid} {time.time() - t:.0f}s", flush=True)
