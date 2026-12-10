@@ -137,10 +137,10 @@ CAST = {
              "Crazy, right?", (115, 150)),
     "pieter": ("[S1] Ha, yeah, I'm, uh, working on something new. Honestly? I think people are gonna love it. "
                "(laughs)", (100, 140)),
-    "sanne": ("[S1] Pieter! You're still in Asia? Everyone keeps asking when you're coming home, man!", (185, 245)),
+    "sanne": ("[S1] Pieter! You're still in Asia? Everyone keeps asking when you're coming home, man!", (175, 235)),
 }
 
-ONLY = "pieter"
+ONLY = "sanne"
 SEEDS = 16
 
 CAST_SCRIPT = r'''
@@ -150,7 +150,7 @@ OUT = sys.argv[1]; cast = json.loads(open(sys.argv[2]).read())
 m = Dia.from_pretrained("nari-labs/Dia-1.6B-0626", compute_dtype="float16")
 info = {}
 for name, (text, (lo, hi)) in cast.items():
-    best = None
+    best = None; ranked = []
     for seed in range(int(sys.argv[3]) if len(sys.argv) > 3 else 8):
         torch.manual_seed(1000 + seed); np.random.seed(1000 + seed)
         a = np.asarray(m.generate(text, use_torch_compile=False, verbose=False), np.float32).reshape(-1)
@@ -165,9 +165,12 @@ for name, (text, (lo, hi)) in cast.items():
         if not 3.0 < dur < 14.0: score -= 2000
         info[f"{name}_{seed}"] = {"f0": round(med, 1), "dur": round(dur, 1), "score": round(score, 1)}
         print(name, seed, info[f"{name}_{seed}"], flush=True)
+        ranked.append((score, seed, a))
         if best is None or score > best[0]: best = (score, seed, a)
-    sf.write(f"{OUT}/ref_{name}.wav", best[2], 44100)
-    info[f"pick_{name}"] = best[1]
+    ranked.sort(key=lambda r: -r[0])
+    for tag, r in zip(("", "_b", "_c"), ranked[:3]):
+        sf.write(f"{OUT}/ref_{name}{tag}.wav", r[2], 44100)
+    info[f"pick_{name}"] = [r[1] for r in ranked[:3]]
     json.dump(info, open(f"{OUT}/casting.json", "w"), indent=1)
 '''
 
@@ -237,8 +240,9 @@ def main():
     json.dump({k: v for k, v in CAST.items() if ONLY in (None, k)}, open(f"{W}/cast.json", "w"))
     open(f"{W}/cast.py", "w").write(CAST_SCRIPT)
     open(f"{W}/cb_run.py", "w").write(CB_SCRIPT)
-    jobs = [{"name": lid, "text": text, "ex": ex, "cfg": cfg, "ref": f"{OUT}/voice/ref_{spk}.wav"}
-            for lid, spk, text, _s, ex, cfg in LINES if ONLY in (None, spk)]
+    variants = ("", "_b", "_c") if ONLY else ("",)  # voices-only rerun: lines in the top 3 voices, owner picks
+    jobs = [{"name": lid + v, "text": text, "ex": ex, "cfg": cfg, "ref": f"{OUT}/voice/ref_{spk}{v}.wav"}
+            for v in variants for lid, spk, text, _s, ex, cfg in LINES if ONLY in (None, spk)]
     json.dump(jobs, open(f"{W}/cb_jobs.json", "w"))
     import torch
     ngpu = torch.cuda.device_count()
