@@ -119,3 +119,21 @@ Rejected or limited:
   `kaggle/fetch_out.py` pages slowly. Chatterbox needs `setuptools<81` (watermarker). LTX: calm motion OK, ~40% of clips warp after
   2-3 s -> trim to clean range. Anime mouths need the direct jaw expression (lp_talk `jaw`, JAW=48).
 - Still weak: prompts with unusual objects (giant phone) are ignored by SDXL-Lightning; hands typing; LivePortrait on 3/4 views.
+
+
+## One Laptop v2 - the approved format (owner liked it, Dec 2026)
+- Character-driven: calls (split screen), inner thoughts tagged "(thinking)", narrator only for hook, time jumps, ending.
+- Stills only (SDXL base 30 steps + negative prompt + IP-Adapter face refs, 4 takes/shot, full-size review), camera
+  moves + light effects; quick cuts inside a scene, soft fades between scenes. Talking = LivePortrait with the head
+  held still (mouth + blinks only), each mouth shape drawn once and reused. Code: kaggle/ol2/run.py, story_test/ol2.py.
+- Voices: Dia invents candidates per character, picked by pitch; Chatterbox speaks every line; Whisper checks words.
+  Pitch alone cannot tell if a voice sounds right -> owner hears the top 3 and picks. Build an approved voice bank
+  so each new story reuses approved voices by age/gender instead of re-casting.
+- Every voice line is level-matched (same loudness), high-passed, lightly compressed, centred (story_test/ol2.py clean_voice).
+
+## Story rules (owner, Dec 2026) - apply to every new script
+- Show the journey in specifics: exactly which tools they used (names, versions), how they built it step by step,
+  where they learned (courses, YouTube, books, communities), what it cost, how they got the first users.
+  Viewers should leave knowing what to try. Only sourced facts; dramatised scenes labelled.
+- Characters speak; narration short. Voices crystal clear, with emotion, age-appropriate, all equally loud.
+- Next improvement: livelier lip/face movement.

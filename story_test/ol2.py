@@ -109,16 +109,40 @@ def more_sfx(kind, rng):
     return sfx(kind, rng)
 
 
-def load_voices(kdir):
+def clean_voice(a):
+    """Every line at the same loudness and clarity: rumble cut, gentle compression, level match, presence lift."""
+    # high-pass 80 Hz: removes rumble that muddies small speakers
+    from scipy.signal import butter, sosfilt
+    a = sosfilt(butter(2, 80, "highpass", fs=SR, output="sos"), a).astype(np.float32)
+    # presence lift: add a little of the 2-5 kHz band (difference of two blurs)
+    lo = cv2.GaussianBlur(a.reshape(1, -1), (0, 0), SR / (2 * math.pi * 5000)).ravel()
+    lo2 = cv2.GaussianBlur(a.reshape(1, -1), (0, 0), SR / (2 * math.pi * 2000)).ravel()
+    a = a + 0.35 * (lo - lo2)
+    # gentle compression on a 20 ms loudness envelope
+    env = np.sqrt(cv2.GaussianBlur((a * a).reshape(1, -1), (0, 0), 0.02 * SR).ravel() + 1e-9)
+    gain = np.minimum(1.0, (env / 0.08) ** (1 / 2.5 - 1) * 1.0)
+    gain = np.where(env > 0.08, gain, 1.0)
+    a = a * gain
+    # level match: same loudness for every line, measured on voiced parts
+    env = np.sqrt(cv2.GaussianBlur((a * a).reshape(1, -1), (0, 0), 0.05 * SR).ravel())
+    voiced = env > env.max() * 0.1
+    rms = np.sqrt(np.mean(a[voiced] ** 2)) if voiced.any() else 0.05
+    a = a * (0.11 / (rms + 1e-9))
+    return np.tanh(a * 1.1) / np.tanh(1.1)  # soft safety limiter
+
+
+def load_voices(kdir, variants=None):
     out = {}
     for lid in LINES:
-        a, sr = sf.read(os.path.join(kdir, "voice", f"{lid}.wav"), dtype="float32")
+        v = (variants or {}).get(LINES[lid][1], "")
+        p = os.path.join(kdir, "voice", f"{lid}{v}.wav")
+        a, sr = sf.read(p if os.path.exists(p) else os.path.join(kdir, "voice", f"{lid}.wav"), dtype="float32")
         a = np.asarray(a, np.float32).reshape(-1)
         idx = np.where(np.abs(a) > 0.012)[0]
         a = a[max(0, idx[0] - int(0.03 * sr)): idx[-1] + int(0.12 * sr)]
         if sr != SR:
             a = np.interp(np.arange(int(len(a) * SR / sr)) * sr / SR, np.arange(len(a)), a).astype(np.float32)
-        out[lid] = a * (0.9 / (np.abs(a).max() + 1e-6))
+        out[lid] = clean_voice(a)
     return out
 
 
@@ -237,7 +261,7 @@ def main(kdir, out_dir, rhubarb, face_model):
     tmp = os.path.join(out_dir, "_tmp")
     os.makedirs(tmp, exist_ok=True)
     pick = json.load(open(os.path.join(HERE, "ol2_pick.json")))
-    voices = load_voices(kdir)
+    voices = load_voices(kdir, pick.get("voices"))
     beats, total = build_timeline(voices)
     print(f"[ol2] {len(beats)} beats, {total:.1f}s", flush=True)
 
@@ -433,9 +457,8 @@ def main(kdir, out_dir, rhubarb, face_model):
             a = voices[lid]
             s = int(vs * SR)
             e = min(N, s + len(a))
-            pan = {"pieter": (0.95, 0.85), "sanne": (0.85, 0.95), "narr": (0.9, 0.9)}[LINES[lid][1]]
-            mix[s:e, 0] += a[: e - s] * pan[0]
-            mix[s:e, 1] += a[: e - s] * pan[1]
+            mix[s:e, 0] += a[: e - s] * 0.9  # every voice centred and equally loud
+            mix[s:e, 1] += a[: e - s] * 0.9
             duck[max(0, s - SR // 4): min(N, e + SR // 4)] = 0.12
     duck = np.convolve(duck, np.ones(SR // 3) / (SR // 3), mode="same")
     sc_beats = [{"mood": "lift" if b["mood"] == "title" else b["mood"], "t0": b["t0"], "t1": b["t1"]} for b in beats]
