@@ -1,0 +1,66 @@
+name: Shorts - cut
+
+# story_test/ASSEMBLE_SHORTS: line 1 = Kaggle shorts release (kaggle-sh1-N), line 2 = long-video cut release
+# (ol3-cut-N, needs clean_no_text.mp4 + mix.wav + timeline.json), line 3 = which shorts: "A B" (default).
+on:
+  push:
+    branches: [main]
+    paths: ["story_test/ASSEMBLE_SHORTS"]
+
+permissions:
+  contents: write
+
+env:
+  RHUBARB_URL: https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip
+
+jobs:
+  cut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "STAG=$(sed -n 1p story_test/ASSEMBLE_SHORTS | tr -d '[:space:]')" >> $GITHUB_ENV
+          echo "LTAG=$(sed -n 2p story_test/ASSEMBLE_SHORTS | tr -d '[:space:]')" >> $GITHUB_ENV
+          W=$(sed -n 3p story_test/ASSEMBLE_SHORTS | xargs); echo "WHICH=${W:-A B}" >> $GITHUB_ENV
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgles2 libgl1 > /dev/null
+      - run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install numpy scipy opencv-python-headless pyyaml rich onnxruntime mediapipe pillow soundfile huggingface_hub
+      - name: Tools and models
+        run: |
+          mkdir -p tools
+          for i in 1 2 3 4; do
+            rm -rf /tmp/r /tmp/r.zip
+            curl -sSL --retry 3 -o /tmp/r.zip "$RHUBARB_URL" && unzip -q /tmp/r.zip -d /tmp/r && break
+            sleep 15
+          done
+          mv /tmp/r/Rhubarb-Lip-Sync-1.14.0-Linux tools/rhubarb && test -x tools/rhubarb/rhubarb
+          curl -sSL -o tools/face_landmarker.task https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
+          git clone -q --depth 1 https://github.com/KwaiVGI/LivePortrait tools/LivePortrait
+          python -c "from huggingface_hub import snapshot_download; snapshot_download('KwaiVGI/LivePortrait', local_dir='tools/LivePortrait/pretrained_weights', allow_patterns=['liveportrait/*'])"
+      - name: Inputs
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p sh long out
+          gh release download "$STAG" --repo ${{ github.repository }} -p outputs.zip -D /tmp/s
+          unzip -q /tmp/s/outputs.zip -d /tmp/ss && cp -r /tmp/ss/out/. sh/
+          if [ -n "$LTAG" ]; then
+            gh release download "$LTAG" --repo ${{ github.repository }} -p clean_no_text.mp4 -p mix.wav -p timeline.json -D long
+          fi
+          ls sh sh/voice long
+      - name: Cut
+        env: { LP_DIR: tools/LivePortrait }
+        run: |
+          for S in $WHICH; do
+            if [ "$S" = "A" ]; then python story_test/shorts.py A long sh out; fi
+            if [ "$S" = "B" ]; then python story_test/shorts.py B sh out tools/rhubarb/rhubarb tools/face_landmarker.task; fi
+          done
+      - name: Publish
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release create "shorts-${{ github.run_number }}" out/*.mp4 --prerelease \
+            --repo ${{ github.repository }} --title "Shorts ${{ github.run_number }}" --notes "From $STAG + $LTAG"
