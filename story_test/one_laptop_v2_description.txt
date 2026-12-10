@@ -9,14 +9,14 @@ This is a dramatised animated story based on Pieter Levels' public interviews an
 CHAPTERS
 0:00 Six figures, one laptop
 0:19 Asia, 2014
-0:46 The promise
-0:53 The first hit
-1:14 The AI wave
-1:33 The competitor
-1:49 The grind
-2:07 Photo AI goes live
-2:19 Just me, on my laptop
-2:38 What it really took
+0:42 The promise
+0:50 The first hit
+1:11 The AI wave
+1:30 The competitor
+1:43 The grind
+2:02 Photo AI goes live
+2:14 Just me, on my laptop
+2:28 What it really took
 
 SOURCES
 - Lex Fridman Podcast #440 with Pieter Levels (transcript): https://lexfridman.com/pieter-levels-transcript
