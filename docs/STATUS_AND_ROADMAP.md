@@ -108,3 +108,14 @@ Rejected or limited:
 5. Pilot long video (about 5 minutes): a real person's AI journey, fully sourced.
 6. Pilot AI-tool Short.
 7. Automation: Telegram approvals, scheduled builds, private upload, analytics loop.
+
+
+## Ep 1 "One Laptop" (Pieter Levels / Photo AI) - first full video, Dec 2026
+- Delivered: 2:48 1080p, release `ep1-cut-3` (male narrator). Script + fact check in the claude.ai doc "Money & Machines Ep 1 - One Laptop".
+- Pipeline: `kaggle/ep1/run.py` (data: LINES, SHOTS; paints 2 takes/shot, depth, LTX clips, Chatterbox voices with Whisper check)
+  -> releases `kaggle-ep1b-14` (pictures/clips) + `kaggle-ep1v-15` (voices) -> `story_test/ep1_pick.json` (takes, clean clip ranges,
+  face boxes) -> `story_test/ep1.py` via `ep1_assemble.yml` (edit `story_test/ASSEMBLE_EP1`: tag, narr set, fast, voice tag).
+- Lessons: Kaggle output download lists every file -> keep /kaggle/working small (delete venvs) or the API rate-limits (429) for hours;
+  `kaggle/fetch_out.py` pages slowly. Chatterbox needs `setuptools<81` (watermarker). LTX: calm motion OK, ~40% of clips warp after
+  2-3 s -> trim to clean range. Anime mouths need the direct jaw expression (lp_talk `jaw`, JAW=48).
+- Still weak: prompts with unusual objects (giant phone) are ignored by SDXL-Lightning; hands typing; LivePortrait on 3/4 views.
