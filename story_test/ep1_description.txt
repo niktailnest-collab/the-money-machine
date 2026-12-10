@@ -8,13 +8,13 @@ This is a dramatised, animated retelling. Pieter Levels' spoken lines are his ow
 
 CHAPTERS
 0:00 One laptop
-0:11 The low point
-0:35 12 startups in 12 months
-0:49 The first spark
-1:03 The AI wave
-1:40 The grind
-2:04 The climb
-2:32 The real lesson
+0:10 The low point
+0:31 12 startups in 12 months
+0:44 The first spark
+0:58 The AI wave
+1:33 The grind
+1:55 The climb
+2:19 The real lesson
 
 SOURCES
 - Lex Fridman Podcast #440 with Pieter Levels (transcript): https://lexfridman.com/pieter-levels-transcript
@@ -34,4 +34,4 @@ Original animation made with open models (SDXL, LTX-Video, LivePortrait), origin
 UPLOAD SETTINGS
 - Altered or synthetic content: YES (realistic-looking dramatisation of a real person's story)
 - Made for kids: No
-- Chapters: paste the times above after the final cut (times shift slightly with the final voices)
+- Chapters: times above match the final cut (2:48)
