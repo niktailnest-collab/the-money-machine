@@ -158,7 +158,9 @@ class Still:
         self.shot.img = self.base
         for f0, frs in self.talk:
             if f0 <= t < f0 + len(frs) / FPS:
-                self.shot.img = frs[int((t - f0) * FPS)]
+                fr = frs[int((t - f0) * FPS)]
+                self.shot.img = cv2.resize(fr, (self.shot.cw, self.shot.ch),
+                                           interpolation=cv2.INTER_CUBIC).astype(np.float32) / 255
         return self.shot.frame(u, t, W, H)
 
 
@@ -176,7 +178,7 @@ class Panel:
         img = self.img
         for f0, frs in self.talk:
             if f0 <= t < f0 + len(frs) / FPS:
-                img = frs[int((t - f0) * FPS)]
+                img = frs[int((t - f0) * FPS)].astype(np.float32) / 255
         h, w = img.shape[:2]
         ch = h
         cw = int(ch * pw / ph)
@@ -283,18 +285,22 @@ def main(kdir, out_dir, rhubarb, face_model):
                     continue
                 cues = lip_cues(voices[lid], LINES[lid][2], rhubarb, tmp, lid)
                 f0 = vs - 0.15
-                frs = []
+                frs, cache = [], {}
+                ex = EXTRA.get(lid, {})
                 for j in range(int((ve - f0 + 0.3) * FPS)):
                     tt = f0 + j / FPS
-                    cc = controls(tt, vs, ve, cues, "speak", EXTRA.get(lid, {}), seed=bi)
-                    cc["jaw"] = cc["mouth"] * JAW
-                    cc["yaw"] = cc["pitch"] = cc["roll"] = 0.0  # no head turns (they distort anime faces)
-                    fr = talker.frame(**cc).astype(np.float32) / 255
-                    if isinstance(target, Still):
-                        fr = cv2.resize(fr, (target.shot.cw, target.shot.ch), interpolation=cv2.INTER_CUBIC)
-                    frs.append(fr)
+                    cc = controls(tt, vs, ve, cues, "speak", ex, seed=bi)
+                    # head held still; only a few mouth/blink shapes exist, so draw each once and reuse it
+                    mq = round(min(cc["mouth"], 1.0) * 5) / 5
+                    bq = round(cc["blink"] * 2) / 2
+                    key = (mq, bq)
+                    if key not in cache:
+                        cache[key] = talker.frame(mouth=mq, blink=bq, brow=ex.get("brow", 0.0) + 0.3 * mq,
+                                                  smile=ex.get("smile", 0.0), jaw=mq * JAW)  # uint8, source size
+                    frs.append(cache[key])
                 target.talk.append((f0, frs))
-                print(f"[ol2] talking {lid}: {len(frs)} frames ({time.time() - t_start:.0f}s)", flush=True)
+                print(f"[ol2] talking {lid}: {len(frs)} frames, {len(cache)} drawn ({time.time() - t_start:.0f}s)",
+                      flush=True)
 
     fxe = Effects(W, H)
     yy, xx = np.mgrid[0:H, 0:W]
