@@ -1,0 +1,27 @@
+TITLE
+AI now builds your Zapier automations (free plan explained) #shorts
+
+DESCRIPTION
+Zapier's Next Gen Zaps went into open beta on December 1, 2026. You describe a workflow in Claude, ChatGPT or Cursor, the AI builds it, you approve it, and Zapier keeps it running after you close the chat.
+
+What it costs (as of Dec 2026):
+- Building, testing and publishing: free
+- Every run uses Zapier tasks, at the same rates as Classic Zaps
+- Free plan: 100 tasks a month, and only one action per Next Gen Zap. A two-step example like the one in this video needs a paid plan (from $19.99/month). Free accounts get a Pro trial until Dec 31, 2026.
+- It's a beta, so things can change.
+
+Sources:
+Zapier blog (Dec 1, 2026): https://zapier.com/blog/agent-built-zaps
+Zapier community announcement: https://community.zapier.com/next-gen-zaps-144/now-in-open-beta-next-gen-zaps-54150
+Zapier help guide: https://help.zapier.com/hc/en-us/articles/48391476448141
+Zapier pricing: https://zapier.com/pricing
+
+Not sponsored. We are not affiliated with Zapier. Prices and limits can change, so check Zapier's pricing page before you sign up.
+The full One Laptop story: [LINK TO THE LONG VIDEO]
+
+#shorts #ai #automation #zapier #smallbusiness
+
+YOUTUBE STUDIO SETTINGS
+- Altered or synthetic content: YES (AI voice and AI-made host character)
+- Paid promotion: No
+- Made for kids: No
