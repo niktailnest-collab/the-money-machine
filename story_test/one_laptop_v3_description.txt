@@ -1,0 +1,48 @@
+TITLE
+From $500 a Month to a Solo AI App Making $100K+: The Full Story, Step by Step | Money & Machines
+
+DESCRIPTION
+How did one guy with a laptop build an AI app that makes six figures a month, with no team and no investors? This is the full story of indie maker Pieter Levels, in order: the music years, the low point, 12 startups in 12 months, the spreadsheet that became Nomad List, and how he built Avatar AI and Photo AI with rented AI. Every tool he used is named along the way.
+
+This is a dramatised animated story based on Pieter Levels' public interviews and posts. Sanne is a fictional friend, and most dialogue is dramatised. Lines in quotes are his own public words: "I quickly realized it wasn't my thing, because it was so cheesy", "It was so bad, but still people signed up to it", and "Employees: 1 = just me on my laptop". The voices are original AI voices, not real people's. Revenue figures are self-reported by him; cost and margin figures come from published case studies and are approximate. This video shows what one person did; it is not financial advice.
+
+CHAPTERS
+0:00 Cold open
+0:22 Chapter 1: Before
+0:52 Chapter 2: The low point
+1:30 Chapter 3: The decision
+1:55 Chapter 4: How he started
+2:35 Chapter 5: The first win
+3:02 Chapter 6: The AI moment
+3:49 Chapter 7: The hard part
+4:29 Chapter 8: The climb
+4:52 Looking back
+
+TOOLS MENTIONED IN THE VIDEO
+YouTube AdSense, Google, Stack Overflow, Google Sheets, Twitter, HTML, jQuery, PHP, SQLite, Hacker News, Product Hunt, Slack, Typeform, Stable Diffusion, DreamBooth, Replicate, Stable Diffusion XL
+
+SOURCES
+- Lex Fridman Podcast #440 with Pieter Levels (transcript): https://lexfridman.com/pieter-levels-transcript
+  ("$500 a month" 00:11:12, Avatar AI first week 00:52:07, "so cheesy" 00:52:41, "It was so bad, but still people signed up to it" 00:37:56)
+- Pieter Levels, "12 startups in 12 months" (1 March 2014): https://levels.io/12-startups-12-months/
+- Pieter Levels, project timeline: https://levels.io/projects
+- Pieter Levels, Nomad List #1 on Product Hunt: https://levels.io/product-hunt-hacker-news-number-one
+- Product Hunt newsletter on the AI avatar trend: https://www.producthunt.com/newsletters/archive/16956-hire-a-creator
+- Indie Hackers, Photo AI passed $100K a month (his post, 30 Aug 2024): https://www.indiehackers.com/post/tech/pieter-levels-just-passed-100-000-a-month-in-revenue-with-photoai-NToMGI3ZjwSBOfTywZnG
+- Indie Hackers, Photo AI case study (launch date, week-one revenue): https://www.indiehackers.com/post/photo-ai-by-pieter-levels-complete-deep-dive-case-study-0-to-132k-mrr-in-18-months-3a9a2b1579
+- His post on X ("Employees: 1 = just me on my laptop"), as quoted by DEV Community: https://dev.to/promptway/he-built-a-flight-simulator-in-three-hours-and-hit-1m-a-year-in-17-days-then-it-went-to-zero-1b1l
+- Lex Fridman episode page ("over 40 startups"): https://lexfridman.com/pieter-levels/
+
+- Indie Hackers, Nomad List interview (spreadsheet first, launch traffic): https://www.indiehackers.com/interview/126df0fc5e
+- Indie Hackers, Digital Nomad to Prolific Indie Hacker (YouTube analytics tool, sponsor, Slack + Typeform): https://www.indiehackers.com/post/c142e7e7d8
+- Indie Hackers, How Pieter Levels learned to code: https://www.indiehackers.com/post/how-pieter-levels-learned-to-code-f61c0019a3
+- levels.io, Nomad List founder: https://levels.io/nomad-list-founder
+- Replicate blog, DreamBooth API (names Avatar AI): https://replicate.com/blog/dreambooth-api
+- Indie Hackers, Photo AI deep-dive case study (stack, costs, margin): https://www.indiehackers.com/post/photo-ai-by-pieter-levels-complete-deep-dive-case-study-0-to-182k-mrr-in-18-months-3a9a2b1579
+
+MADE WITH
+Original animation made with open models (Stable Diffusion XL, LivePortrait), original AI voices (Dia, Chatterbox), original music.
+
+UPLOAD SETTINGS
+- Altered or synthetic content: YES (dramatised story about a real person)
+- Made for kids: No
