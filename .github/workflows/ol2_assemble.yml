@@ -37,7 +37,12 @@ jobs:
           mkdir -p tools
           curl -sSL -o tools/kokoro.onnx "$KOKORO_URL/kokoro-v1.0.onnx"
           curl -sSL -o tools/voices.bin "$KOKORO_URL/voices-v1.0.bin"
-          curl -sSL -o /tmp/r.zip "$RHUBARB_URL" && unzip -q /tmp/r.zip -d /tmp/r && mv /tmp/r/Rhubarb-Lip-Sync-1.14.0-Linux tools/rhubarb
+          for i in 1 2 3 4; do  # the download sometimes comes back broken: retry, then insist
+            rm -rf /tmp/r /tmp/r.zip
+            curl -sSL --retry 3 -o /tmp/r.zip "$RHUBARB_URL" && unzip -q /tmp/r.zip -d /tmp/r && break
+            sleep 15
+          done
+          mv /tmp/r/Rhubarb-Lip-Sync-1.14.0-Linux tools/rhubarb && test -x tools/rhubarb/rhubarb
           curl -sSL -o tools/face_landmarker.task https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
           git clone -q --depth 1 https://github.com/KwaiVGI/LivePortrait tools/LivePortrait
           python -c "from huggingface_hub import snapshot_download; snapshot_download('KwaiVGI/LivePortrait', local_dir='tools/LivePortrait/pretrained_weights', allow_patterns=['liveportrait/*'])"
