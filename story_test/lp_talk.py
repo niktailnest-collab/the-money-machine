@@ -78,7 +78,7 @@ class Talker:
         return True
 
     @torch.no_grad()
-    def frame(self, mouth=0.0, blink=0.0, brow=0.0, smile=0.0, yaw=0.0, pitch=0.0, roll=0.0):
+    def frame(self, mouth=0.0, blink=0.0, brow=0.0, smile=0.0, yaw=0.0, pitch=0.0, roll=0.0, jaw=0.0):
         i = self.info
         R_d = get_rotation_matrix(i["pitch"] + pitch, i["yaw"] + yaw, i["roll"] + roll)
         delta = i["exp"].clone()
@@ -91,6 +91,10 @@ class Talker:
             delta[0, 16, 1] += smile * -0.00275
             delta[0, 3, 1] += smile * -0.0035
             delta[0, 7, 1] += smile * -0.0035
+        if jaw:  # direct mouth-open expression ("aaa"), strong enough for anime faces
+            delta[0, 19, 1] += jaw * 0.001
+            delta[0, 19, 2] += jaw * 0.0001
+            delta[0, 17, 1] += jaw * -0.0001
         if brow:
             delta[0, 1, 1] += brow * 0.001
             delta[0, 2, 1] += brow * -0.001

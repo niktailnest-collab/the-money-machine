@@ -109,6 +109,7 @@ EDIT = [
 ]
 GAP = {"n02": 0.2, "n03": 0.7, "n05": 0.9, "n12": 0.5, "p04": 0.9, "n21": 0.7, "n23": 0.9, "n24": 2.6}
 XF = 0.5
+JAW = float(os.environ.get("JAW", "48"))  # mouth-open strength for anime faces
 LABEL = "Dramatised retelling  ·  Pieter Levels' lines are his own public words  ·  the voice is not his"
 DISCLAIMER = ("Dramatised retelling. Pieter Levels' lines are his own public words (sources in description). "
               "The voice is not his. Revenue figures are self-reported. Not financial advice.")
@@ -499,6 +500,7 @@ def main(kdir, out_dir, rhubarb, face_model, narr_set="narr_male", kokoro_model=
             for j in range(nfr):
                 if j % step == 0 or last is None:
                     cc = controls(f0 + j / FPS, b["vs"], b["ve"], cues, "speak", extras, seed=bi)
+                    cc["jaw"] = cc["mouth"] * JAW
                     last = cv2.resize(talker.frame(**cc), (c.shot.cw, c.shot.ch),
                                       interpolation=cv2.INTER_CUBIC).astype(np.float32) / 255
                 frs.append(last)
