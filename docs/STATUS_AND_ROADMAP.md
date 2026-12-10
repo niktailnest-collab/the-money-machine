@@ -139,3 +139,9 @@ Rejected or limited:
 - Next improvement: livelier lip/face movement.
 - Tone rule (owner): we show what they did; we never tell viewers to copy it ("steal the steps", "your playbook",
   "you can do this too"). No advice framing, no get-rich promises. Recaps are past tense: "here's what he did".
+
+## Shorts (batch 1, Dec 2026)
+- Composer: `story_test/shorts.py`, workflow `shorts_assemble.yml` (trigger `story_test/ASSEMBLE_SHORTS`: line 1 Kaggle shorts release, line 2 long-cut release).
+- Short A type = trailer cut from the long video's no-text copy (`clean_no_text.mp4`): narrator hook, best moments, call panels stacked vertically, "full story on our channel" card.
+- Short B type = honest AI-tool short hosted by Sanne: vertical paintings, explainer cards, a "the catch" card with real pricing and limits, sources in the description, never sponsored framing.
+- Pacing default for all videos: 0.16 s between lines in a scene (owner: longer pauses felt slow).
