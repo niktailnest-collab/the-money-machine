@@ -137,3 +137,5 @@ Rejected or limited:
   Viewers should leave knowing what to try. Only sourced facts; dramatised scenes labelled.
 - Characters speak; narration short. Voices crystal clear, with emotion, age-appropriate, all equally loud.
 - Next improvement: livelier lip/face movement.
+- Tone rule (owner): we show what they did; we never tell viewers to copy it ("steal the steps", "your playbook",
+  "you can do this too"). No advice framing, no get-rich promises. Recaps are past tense: "here's what he did".
