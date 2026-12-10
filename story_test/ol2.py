@@ -242,19 +242,23 @@ def main(kdir, out_dir, rhubarb, face_model):
     clips = []  # [t0, t1, kind, obj, beat index]
     for bi, b in enumerate(beats):
         n = len(b["shots"])
+        scene_change = bi == 0 or any(k in b["ex"] for k in ("caption", "bigtitle")) or \
+            b["shots"][0].startswith("call:") != beats[bi - 1]["shots"][-1].startswith("call:") or \
+            b["shots"][0] == "end" or b["lines"] and LINES[b["lines"][0][0]][1] == "narr"
         for j, sid in enumerate(b["shots"]):
             a = b["t0"] + (b["t1"] - b["t0"]) * j / n
             e = b["t0"] + (b["t1"] - b["t0"]) * (j + 1) / n
+            lead = 0.6 if (j == 0 and scene_change) else 0.12  # soft fade between scenes, quick cut inside one
             if sid.startswith("call:"):
                 ls, rs = sid[5:].split("|")
                 obj = (Panel(ls, kdir, pick, tmp), Panel(rs, kdir, pick, tmp))
                 bgimg = np.asarray(Image.open(obj[0].path).convert("RGB").resize((W, H)).filter(
                     ImageFilter.GaussianBlur(H * 0.03))).astype(np.float32) / 255 * 0.35
-                clips.append([a, e, "call", (obj, bgimg), bi])
+                clips.append([a, e, "call", (obj, bgimg), bi, lead])
             elif sid == "end":
-                clips.append([a, e, "end", end_card(), bi])
+                clips.append([a, e, "end", end_card(), bi, lead])
             else:
-                clips.append([a, e, "still", Still(sid, kdir, pick, tmp), bi])
+                clips.append([a, e, "still", Still(sid, kdir, pick, tmp), bi, lead])
 
     # talking faces: mouth + blinks only, head held still
     if os.environ.get("LP_DIR"):
@@ -322,8 +326,8 @@ def main(kdir, out_dir, rhubarb, face_model):
     for fi in range(nf):
         t = fi / FPS
         layers = []
-        for a, e, kind, obj, bi in clips:
-            if not (a - XF <= t < e):
+        for a, e, kind, obj, bi, lead in clips:
+            if not (a - lead <= t < e):
                 continue
             u = (t - a) / (e - a)
             if kind == "still":
@@ -349,7 +353,7 @@ def main(kdir, out_dir, rhubarb, face_model):
                 img = np.asarray(pil).astype(np.float32) / 255
             else:
                 img = obj
-            w = 1.0 if not layers else min(1.0, max(0.0, (t - (a - XF)) / XF))
+            w = 1.0 if not layers else min(1.0, max(0.0, (t - (a - lead)) / lead))
             layers.append((img, w))
         if not layers:
             layers = [(np.zeros((H, W, 3), np.float32), 1.0)]
