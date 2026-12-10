@@ -145,7 +145,7 @@ class Still:
         p = pick.get(sid, {})
         take = str(p.get("take", 0))
         src = os.path.join(HERE, "ep1_extra") if take == "x" else os.path.join(kdir, "shots")
-        name = "s5b_x" if take == "x" else f"{sid}_{take}"
+        name = "s5b_x" if take == "x" else p.get("src", f"{sid}_{take}")
         img = crop_img(os.path.join(src, f"{name}.png"), p.get("crop"), tmp, f"{sid}.png")
         dep = crop_img(os.path.join(src, f"{name}_depth.png"), p.get("crop"), tmp, f"{sid}_d.png")
         cam, fx = LOOK.get(sid, ("still", ["glow"]))
