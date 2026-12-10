@@ -41,7 +41,13 @@ OL3 = load_mod("ol3d", os.path.join(ROOT, "kaggle", "ol3", "run.py"))
 LINES = {l[0]: l for l in SH.LINES + OL3.LINES}
 
 
-def voice(path):
+def voice(path, tempo=1.0):
+    if tempo != 1.0:  # a touch faster, same pitch
+        fast = path[:-4] + f"_t{tempo}.wav"
+        if not os.path.exists(fast):
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-af", f"atempo={tempo}", fast],
+                           check=True)
+        path = fast
     a, sr = sf.read(path, dtype="float32")
     a = np.asarray(a, np.float32).reshape(-1)
     idx = np.where(np.abs(a) > 0.012)[0]
@@ -105,17 +111,19 @@ def draw_hook(img, text, alpha=1.0):
 def draw_card(img, title, rows, alpha=1.0, y0=None, note=None):
     """A clean explainer card: title + rows (step arrows)."""
     d = ImageDraw.Draw(img, "RGBA")
-    ft, fr, fn = font(FONT_B, 54), font(FONT_M, 48), font(FONT_M, 30)
-    y0 = y0 or H * 0.24
-    h = 110 + len(rows) * 120 + (50 if note else 0)
+    ft, fr, fn = font(FONT_B, 54), font(FONT_M, 46), font(FONT_M, 30)
+    y0 = y0 or H * 0.38
+    wrapped = [wrap(d, r, fr, W * 0.68)[:2] for r in rows]
+    h = 110 + sum(30 + 54 * len(w) for w in wrapped) + (60 if note else 0)
     d.rounded_rectangle([W * 0.07, y0, W * 0.93, y0 + h], radius=36, fill=(12, 14, 22, int(215 * alpha)),
                         outline=(255, 200, 120, int(220 * alpha)), width=4)
     d.text((W * 0.12, y0 + 34), title, font=ft, fill=(255, 210, 140, int(255 * alpha)))
-    for i, r in enumerate(rows):
-        y = y0 + 120 + i * 120
+    y = y0 + 115
+    for w in wrapped:
         d.ellipse([W * 0.12, y + 14, W * 0.12 + 30, y + 44], fill=(255, 196, 120, int(255 * alpha)))
-        for j, ln in enumerate(wrap(d, r, fr, W * 0.66)[:2]):
+        for j, ln in enumerate(w):
             d.text((W * 0.12 + 56, y + j * 54), ln, font=fr, fill=(248, 244, 236, int(255 * alpha)))
+        y += 30 + 54 * len(w)
     if note:
         d.text((W * 0.12, y0 + h - 56), note, font=fn, fill=(170, 170, 180, int(255 * alpha)))
 
@@ -323,7 +331,7 @@ PLAN_B = [  # line, shot, talking?, overlay
     ("B06", "z4", False, ("badge", "Connects 10,000+ apps")),
     ("B07", "z4", False, ("card", "If a run breaks", ["Zapier finds the problem", "It suggests a fix",
                                                        "You choose what it may fix alone"], None)),
-    ("B08", "z5", True, ("card", "The catch", ["Building: free", "Every run uses tasks",
+    ("B08", "z2", False, ("card", "The catch", ["Building: free", "Every run uses tasks",
                                                 "Free plan: 100 tasks/month (limits)", "Paid: from about $20/month"],
                          None)),
     ("B09", "z5", True, None),
@@ -338,20 +346,20 @@ def build_B(sh_dir, out_dir, rhubarb, face_model):
     pick = json.load(open(os.path.join(HERE, "shorts_pick.json")))
     tmp = os.path.join(out_dir, "_b")
     os.makedirs(tmp, exist_ok=True)
-    voices = {lid: voice(os.path.join(sh_dir, "voice", f"{lid}.wav")) for lid, *_ in PLAN_B}
+    voices = {lid: voice(os.path.join(sh_dir, "voice", f"{lid}.wav"), tempo=1.05) for lid, *_ in PLAN_B}
     t, beats = 0.3, []
     for lid, sid, talk, ov in PLAN_B:
-        vs = t + 0.1
+        vs = t + 0.06
         ve = vs + len(voices[lid]) / SR
-        beats.append((lid, sid, talk, ov, t, ve + 0.25, vs, ve))
-        t = ve + 0.25
+        beats.append((lid, sid, talk, ov, t, ve + 0.12, vs, ve))
+        t = ve + 0.12
     end_t = t
     total = t + 2.4
     print(f"[shortB] {total:.1f}s", flush=True)
     shots = {}
     for sid in LOOK_B:
         k = pick[sid]["take"]
-        shots[sid] = Shot({"cam": LOOK_B[sid], "fx": ["glow", "dust"]}, os.path.join(sh_dir, "shots", f"{sid}_{k}.png"),
+        shots[sid] = Shot({"cam": LOOK_B[sid], "fx": ["dust"] if sid in ("z1", "z2", "z5") else ["glow", "dust"]}, os.path.join(sh_dir, "shots", f"{sid}_{k}.png"),
                           os.path.join(sh_dir, "shots", f"{sid}_{k}_depth.png"), W, H)
     base = {sid: s.img for sid, s in shots.items()}
     talk = {}
@@ -363,7 +371,8 @@ def build_B(sh_dir, out_dir, rhubarb, face_model):
                 continue
             k = pick[sid]["take"]
             img = np.asarray(Image.open(os.path.join(sh_dir, "shots", f"{sid}_{k}.png")).convert("RGB"))
-            if not talker.prepare(img, tuple(pick[sid]["face"])):
+            box = pick[sid].get("face")
+            if not talker.prepare(img, tuple(box) if box else None):
                 continue
             cues = lip_cues(voices[lid], LINES[lid][2], rhubarb, tmp, lid)
             cache, frs = {}, []
