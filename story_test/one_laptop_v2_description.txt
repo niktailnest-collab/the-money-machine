@@ -1,0 +1,38 @@
+TITLE
+He Made $100K a Month With One Laptop (No Team) | The Photo AI Story | Money & Machines
+
+DESCRIPTION
+Ten years ago his laptop made him about $500 a month. Today his AI app makes six figures a month, and his whole team is just him. This is the story of indie maker Pieter Levels: 12 startups in 12 months, a viral AI avatar app, a big competitor, and the photo app he rebuilt night after night.
+
+This is a dramatised animated story based on Pieter Levels' public interviews and posts. Sanne is a fictional friend, and most dialogue is dramatised. Three of his lines are his own public words: "I quickly realized it wasn't my thing, because it was so cheesy", "It was so bad, but still people signed up to it", and "Employees: 1 = just me on my laptop". The voices are original AI voices, not real people's. Revenue figures are self-reported by him and unaudited. Nothing here is financial advice or a promise that you will earn the same.
+
+CHAPTERS
+0:00 Six figures, one laptop
+0:19 Asia, 2014
+0:46 The promise
+0:53 The first hit
+1:14 The AI wave
+1:33 The competitor
+1:49 The grind
+2:07 Photo AI goes live
+2:19 Just me, on my laptop
+2:38 What it really took
+
+SOURCES
+- Lex Fridman Podcast #440 with Pieter Levels (transcript): https://lexfridman.com/pieter-levels-transcript
+  ("$500 a month" 00:11:12, Avatar AI first week 00:52:07, "so cheesy" 00:52:41, "It was so bad, but still people signed up to it" 00:37:56)
+- Pieter Levels, "12 startups in 12 months" (1 March 2014): https://levels.io/12-startups-12-months/
+- Pieter Levels, project timeline: https://levels.io/projects
+- Pieter Levels, Nomad List #1 on Product Hunt: https://levels.io/product-hunt-hacker-news-number-one
+- Product Hunt newsletter on the AI avatar trend: https://www.producthunt.com/newsletters/archive/16956-hire-a-creator
+- Indie Hackers, Photo AI passed $100K a month (his post, 30 Aug 2024): https://www.indiehackers.com/post/tech/pieter-levels-just-passed-100-000-a-month-in-revenue-with-photoai-NToMGI3ZjwSBOfTywZnG
+- Indie Hackers, Photo AI case study (launch date, week-one revenue): https://www.indiehackers.com/post/photo-ai-by-pieter-levels-complete-deep-dive-case-study-0-to-132k-mrr-in-18-months-3a9a2b1579
+- His post on X ("Employees: 1 = just me on my laptop"), as quoted by DEV Community: https://dev.to/promptway/he-built-a-flight-simulator-in-three-hours-and-hit-1m-a-year-in-17-days-then-it-went-to-zero-1b1l
+- Lex Fridman episode page ("over 40 startups"): https://lexfridman.com/pieter-levels/
+
+MADE WITH
+Original animation made with open models (Stable Diffusion XL, LivePortrait), original AI voices (Dia, Chatterbox), original music.
+
+UPLOAD SETTINGS
+- Altered or synthetic content: YES (dramatised story about a real person)
+- Made for kids: No
