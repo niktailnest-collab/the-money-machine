@@ -120,7 +120,7 @@ TALK = {"V06": "R", "V07": "L", "V08": "R", "V09": "L", "V10": "R", "V11": "L", 
 EXTRA = {"V07": {"smile": 0.3}, "V11": {"brow": 0.4}, "V20": {"smile": 0.4}, "V23": {"brow": 0.6},
          "V28": {"brow": 0.5, "smile": 0.3}, "V32": {"smile": 0.6, "brow": 0.4}, "V34": {"smile": 0.2},
          "V36": {"smile": 0.3}, "V40": {"smile": 0.3}, "V44": {"smile": 0.5}, "V43": {"smile": 0.4}}
-GAP_IN, GAP_LINE, GAP_OUT = 0.35, 0.35, 0.7
+GAP_IN, GAP_LINE, GAP_OUT = 0.12, 0.16, 0.38  # tight: owner found longer pauses too slow
 
 
 def more_sfx(kind, rng):
@@ -182,7 +182,7 @@ def build_timeline(voices):
         if isinstance(lines, float):
             t += lines
         else:
-            t += GAP_IN + (2.2 if "chapter" in ex else 0.0)
+            t += GAP_IN + (1.5 if "chapter" in ex else 0.0)
             for lid in lines:
                 d = len(voices[lid]) / SR
                 b["lines"].append((lid, t, t + d))
@@ -470,6 +470,10 @@ def main(kdir, out_dir, rhubarb, face_model):
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
                            "-crf", "17", "-pix_fmt", "yuv420p", silent], stdin=subprocess.PIPE)
+    clean = os.path.join(out_dir, "clean_no_text.mp4")
+    ffc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
+                            "-crf", "18", "-pix_fmt", "yuv420p", clean], stdin=subprocess.PIPE)
     nf = int(total * FPS)
     zero_w = np.zeros((H, W, 1), np.float32)
     zero_d = np.zeros((H, W), np.float32)
@@ -517,6 +521,7 @@ def main(kdir, out_dir, rhubarb, face_model):
         frame[:bar] = 0
         frame[H - bar:] = 0
         out = Image.fromarray((np.clip(frame, 0, 1) * 255).astype(np.uint8))
+        ffc.stdin.write(out.tobytes())  # clean picture, no text: used to build Shorts
         d = ImageDraw.Draw(out, "RGBA")
         bi = next((i for i, b in enumerate(beats) if b["t0"] <= t < b["t1"]), len(beats) - 1)
         b, ex = beats[bi], beats[bi]["ex"]
@@ -561,9 +566,9 @@ def main(kdir, out_dir, rhubarb, face_model):
             n_items = sum(1 for i in range(len(RECAP)) if bt > span * (0.08 + 0.8 * i / len(RECAP)))
             if n_items:
                 draw_recap(out, n_items, min(1, max(0, (b["t1"] - t) / 0.4)))
-        if "chapter" in ex and bt < 2.6:
+        if "chapter" in ex and bt < 1.9:
             num, ttl = ex["chapter"]
-            draw_chapter(out, num, ttl, min(1, bt / 0.35, max(0, (2.6 - bt) / 0.4)))
+            draw_chapter(out, num, ttl, min(1, bt / 0.3, max(0, (1.9 - bt) / 0.35)))
         d = ImageDraw.Draw(out, "RGBA")
         for s, e, tx, spk, inner in subs:
             if s <= t < e:
@@ -582,6 +587,8 @@ def main(kdir, out_dir, rhubarb, face_model):
             print(f"[ol2] frame {fi}/{nf} ({time.time() - t_start:.0f}s)", flush=True)
     ff.stdin.close()
     ff.wait()
+    ffc.stdin.close()
+    ffc.wait()
 
     # sound: voices, mood score ducked under speech, ambience, effects
     N = int(total * SR)
