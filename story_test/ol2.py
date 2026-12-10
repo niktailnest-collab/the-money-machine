@@ -32,6 +32,9 @@ _spec = importlib.util.spec_from_file_location("ol2data", os.path.join(ROOT, "ka
 D = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(D)
 LINES = {l[0]: l for l in D.LINES}
+# L04: the name at the start was slurred in every take, so it is cut from the audio and the subtitle
+LINES["L04"] = ("L04", "sanne", "You're still in Asia? Everyone keeps asking when you're coming home to get a real job.",
+                None, 0.8, 0.3)
 XF = 0.5
 JAW = float(os.environ.get("JAW", "48"))
 LABEL = "Dramatised story  ·  based on Pieter Levels' interviews and posts  ·  the voices are not real people's"
@@ -135,7 +138,9 @@ def load_voices(kdir, variants=None):
     out = {}
     for lid in LINES:
         v = (variants or {}).get(LINES[lid][1], "")
-        p = os.path.join(kdir, "voice", f"{lid}{v}.wav")
+        p = os.path.join(HERE, "voice_fix", f"{lid}{v}.wav")  # hand-fixed takes win
+        if not os.path.exists(p):
+            p = os.path.join(kdir, "voice", f"{lid}{v}.wav")
         a, sr = sf.read(p if os.path.exists(p) else os.path.join(kdir, "voice", f"{lid}.wav"), dtype="float32")
         a = np.asarray(a, np.float32).reshape(-1)
         idx = np.where(np.abs(a) > 0.012)[0]
