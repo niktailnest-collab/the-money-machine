@@ -24,7 +24,7 @@ jobs:
           echo "TAG=$(sed -n 1p story_test/ASSEMBLE_OL2 | tr -d '[:space:]')" >> $GITHUB_ENV
           N=$(sed -n 2p story_test/ASSEMBLE_OL2 | tr -d '[:space:]'); echo "NARR=${N:-narr_male}" >> $GITHUB_ENV
           F=$(sed -n 3p story_test/ASSEMBLE_OL2 | tr -d '[:space:]'); [ "$F" = "fast" ] && echo "FAST=1" >> $GITHUB_ENV || true
-          echo "VTAG=$(sed -n 4p story_test/ASSEMBLE_OL2 | tr -d '[:space:]')" >> $GITHUB_ENV
+          echo "VTAG=$(sed -n 4p story_test/ASSEMBLE_OL2 | xargs)" >> $GITHUB_ENV
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgles2 libgl1 > /dev/null
@@ -46,11 +46,11 @@ jobs:
         run: |
           gh release download "$TAG" --repo ${{ github.repository }} -p outputs.zip -D /tmp/k
           mkdir -p out/k && unzip -q /tmp/k/outputs.zip -d out/k && ls out/k/out
-          if [ -n "$VTAG" ]; then
-            gh release download "$VTAG" --repo ${{ github.repository }} -p outputs.zip -D /tmp/v
+          for V in $VTAG; do  # several voice releases, applied in order (later ones win)
+            rm -rf /tmp/v /tmp/vv
+            gh release download "$V" --repo ${{ github.repository }} -p outputs.zip -D /tmp/v
             mkdir -p /tmp/vv && unzip -q /tmp/v/outputs.zip -d /tmp/vv && cp -r /tmp/vv/out/voice/. out/k/out/voice/
-            cat out/k/out/voice/qc.json || true
-          fi
+          done
       - name: Cut the film
         env: { LP_DIR: tools/LivePortrait }
         run: python story_test/ol2.py out/k/out out/film tools/rhubarb/rhubarb tools/face_landmarker.task
