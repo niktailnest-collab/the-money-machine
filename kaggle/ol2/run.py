@@ -136,9 +136,12 @@ CAST = {
     "narr": ("[S1] Okay, so this guy runs an app that makes six figures a month. And his whole team? It's just him. "
              "Crazy, right?", (115, 150)),
     "pieter": ("[S1] Ha, yeah, I'm, uh, working on something new. Honestly? I think people are gonna love it. "
-               "(laughs)", (95, 128)),
+               "(laughs)", (100, 140)),
     "sanne": ("[S1] Pieter! You're still in Asia? Everyone keeps asking when you're coming home, man!", (185, 245)),
 }
+
+ONLY = None  # set to a speaker name for a voices-only rerun of that character
+SEEDS = 8
 
 CAST_SCRIPT = r'''
 import json, sys, numpy as np, soundfile as sf, torch, librosa
@@ -148,7 +151,7 @@ m = Dia.from_pretrained("nari-labs/Dia-1.6B-0626", compute_dtype="float16")
 info = {}
 for name, (text, (lo, hi)) in cast.items():
     best = None
-    for seed in range(8):
+    for seed in range(int(sys.argv[3]) if len(sys.argv) > 3 else 8):
         torch.manual_seed(1000 + seed); np.random.seed(1000 + seed)
         a = np.asarray(m.generate(text, use_torch_compile=False, verbose=False), np.float32).reshape(-1)
         sf.write(f"{OUT}/cand_{name}_{seed}.wav", a, 44100)
@@ -231,22 +234,29 @@ def main():
             f"'setuptools<81' && uv venv {W}/cbenv --python 3.11 && "
             f"uv pip install --python {W}/cbenv/bin/python chatterbox-tts soundfile 'setuptools<81'")
     log("voice_install", [ok, round(time.time() - t, 1)])
-    json.dump(CAST, open(f"{W}/cast.json", "w"))
+    json.dump({k: v for k, v in CAST.items() if ONLY in (None, k)}, open(f"{W}/cast.json", "w"))
     open(f"{W}/cast.py", "w").write(CAST_SCRIPT)
     open(f"{W}/cb_run.py", "w").write(CB_SCRIPT)
     jobs = [{"name": lid, "text": text, "ex": ex, "cfg": cfg, "ref": f"{OUT}/voice/ref_{spk}.wav"}
-            for lid, spk, text, _s, ex, cfg in LINES]
+            for lid, spk, text, _s, ex, cfg in LINES if ONLY in (None, spk)]
     json.dump(jobs, open(f"{W}/cb_jobs.json", "w"))
     import torch
     ngpu = torch.cuda.device_count()
     env = {k: v for k, v in os.environ.items() if k not in ("PYTHONPATH", "PYTHONSTARTUP")}
     env["PYTHONNOUSERSITE"] = "1"
-    env["CUDA_VISIBLE_DEVICES"] = "1" if ngpu > 1 else "0"
+    env["CUDA_VISIBLE_DEVICES"] = "1" if ngpu > 1 and not ONLY else "0"
     vlog = open(f"{OUT}/voice/voice.log", "w")
-    vcmd = (f"{W}/diaenv/bin/python -s {W}/cast.py {OUT}/voice {W}/cast.json && "
+    vcmd = (f"{W}/diaenv/bin/python -s {W}/cast.py {OUT}/voice {W}/cast.json {SEEDS} && "
             f"{W}/cbenv/bin/python -s {W}/cb_run.py {OUT}/voice {W}/cb_jobs.json")
     vp = subprocess.Popen(vcmd, shell=True, stdout=vlog, stderr=subprocess.STDOUT, env=env) if ok else None
     tv = time.time()
+    if ONLY:
+        vp.wait()
+        vlog.close()
+        log("voices_rc", vp.returncode)
+        log("voices_s", round(time.time() - tv, 1))
+        sh(f"rm -rf {W}/diaenv {W}/cbenv /root/.cache/uv {W}/*.py {W}/*.json")
+        return
 
     # ---------------- paintings on GPU 0
     sh("pip install -q -U diffusers transformers accelerate safetensors")
