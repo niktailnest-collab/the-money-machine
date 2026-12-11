@@ -72,8 +72,7 @@
    "who": "tony",
    "cam": "push",
    "fx": [
-    "glow",
-    "flicker"
+    "dust"
    ]
   },
   "s4": {
@@ -89,7 +88,6 @@
    "who": null,
    "cam": "push",
    "fx": [
-    "glow",
     "dust"
    ]
   },
@@ -98,7 +96,6 @@
    "who": "tony",
    "cam": "push",
    "fx": [
-    "glow",
     "dust"
    ]
   },
@@ -107,7 +104,7 @@
    "who": "tony",
    "cam": "panl",
    "fx": [
-    "glow"
+    "dust"
    ]
   },
   "t2": {
@@ -115,7 +112,6 @@
    "who": "tony",
    "cam": "rise",
    "fx": [
-    "glow",
     "dust"
    ]
   },
@@ -128,7 +124,6 @@
    "who": "tony",
    "cam": "panr",
    "fx": [
-    "glow",
     "dust"
    ],
    "amb": "crowd"
@@ -204,7 +199,6 @@
    "who": "tony",
    "cam": "push",
    "fx": [
-    "glow",
     "dust"
    ]
   },
@@ -213,7 +207,7 @@
    "who": null,
    "cam": "push",
    "fx": [
-    "glow"
+    "dust"
    ]
   },
   "g1": {
@@ -229,7 +223,7 @@
    "who": "tony",
    "cam": "push",
    "fx": [
-    "glow"
+    "dust"
    ]
   },
   "g3": {
@@ -237,7 +231,6 @@
    "who": "tony",
    "cam": "panr",
    "fx": [
-    "glow",
     "dust"
    ],
    "amb": "waves"
@@ -247,7 +240,6 @@
    "who": "tony",
    "cam": "pull",
    "fx": [
-    "glow",
     "dust"
    ],
    "amb": "waves"
@@ -1366,7 +1358,7 @@
    ],
    "chips": [
     [
-     "$1K → $2K → $4K a day",
+     "$1K, $2K, $4K a day",
      0.45,
      "self-reported"
     ]
@@ -1420,7 +1412,7 @@
    ],
    "chips": [
     [
-     "$10,000 → $22,000 in one day",
+     "$10,000 to $22,000 in one day",
      0.4,
      "self-reported"
     ]
