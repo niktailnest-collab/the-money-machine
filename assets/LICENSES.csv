@@ -1,0 +1,15 @@
+asset,type,source,licence,commercial_use,how_used,notes
+Stable Diffusion XL base 1.0,image model,https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0,CreativeML Open RAIL++-M,yes (with the licence's use rules),paints every scene,downloaded on Kaggle at run time
+IP-Adapter plus-face SDXL + image encoder,image model,https://huggingface.co/h94/IP-Adapter,Apache-2.0,yes,keeps each character's face consistent,downloaded at run time
+Depth Anything V2 Small,depth model,https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf,Apache-2.0,yes,depth maps for parallax,Base/Large versions are non-commercial: never use them
+Chatterbox TTS,voice model,https://github.com/resemble-ai/chatterbox,MIT,yes,speaks every line,adds an inaudible Perth watermark
+Dia 1.6B,voice model,https://huggingface.co/nari-labs/Dia-1.6B-0626,Apache-2.0,yes,invents new voices for casting (no real person),
+Whisper small.en,speech model,https://huggingface.co/openai/whisper-small.en,MIT,yes,checks each voice take says the right words,
+LivePortrait,face animation,https://github.com/KwaiVGI/LivePortrait,MIT (code),to re-check,moves mouths and blinks,weights licence to be re-checked before Stage 10; InsightFace is NOT used
+MediaPipe Face Landmarker,face model,https://ai.google.dev/edge/mediapipe,Apache-2.0,yes,finds faces for LivePortrait,
+Rhubarb Lip Sync 1.14.0,software,https://github.com/DanielSWolf/rhubarb-lip-sync,MIT,yes,mouth shapes from the voice,
+FFmpeg,software,https://ffmpeg.org,LGPL/GPL,yes,editing and encoding,tool only; output is ours
+Music and sound effects,audio,generated in code (story_test/ep1.py),original,yes,score ambience pops whooshes,made by us; no third-party audio
+Poppins Bold and Medium,font,https://fonts.google.com/specimen/Poppins,SIL Open Font License 1.1,yes,captions and cards,stored in stage0/assets/fonts
+voice_bank/*.wav,voice reference,made by Dia 1.6B,Apache-2.0 output,yes,reference voices for Chatterbox,owner-approved; no real person's voice
+char_bank/*.png,image,made by SDXL,ours,yes,face references,
