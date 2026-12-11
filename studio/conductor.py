@@ -1,0 +1,439 @@
+"""The conductor: runs the studio on its own every few minutes and talks to the owner on Telegram.
+
+Each run (GitHub Actions, every 10 minutes):
+  1. reads new Telegram messages from the owner and acts on commands,
+  2. checks the jobs it started (research, writing, casting, painting, picking, cutting) and moves each video to its
+     next step when a job finishes, or tells the owner when one fails,
+  3. saves its state in data/state.json and a readable status page in data/STATUS.md.
+
+A long video goes: research -> write -> (owner approves script) -> cast (owner picks faces/voices if new people)
+-> paint -> pick -> cut -> (owner approves film) -> upload (Stage 8) -> done.
+
+Owner commands (Telegram):
+  /help                       this list
+  /status                     where every video is
+  /topics                     find new story ideas
+  /pick 3                     make a video about idea 3
+  /make Name | Product        make a video about someone you choose
+  /approve                    approve what is waiting (script, cast or film)
+  /change <what to change>    changes to the waiting script or film (rewritten or partly redone)
+  /cast tony 2 1              for character tony: face 2, voice 1 (1-6 faces, 1-3 voices)
+  /stop                       stop the current video
+  /pause  /resume             pause or resume the whole studio
+"""
+import datetime
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import urllib.parse
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from studio import notify  # noqa: E402
+
+STATE = os.path.join(ROOT, "data", "state.json")
+REPO = os.environ.get("GITHUB_REPOSITORY", "niktailnest-collab/the-money-machine")
+NOW = datetime.datetime.utcnow().replace(microsecond=0).isoformat() + "Z"
+STEP_TIMEOUT_H = {"research": 2, "write": 2, "cast": 8, "paint": 10, "pick": 2, "cut": 4}
+
+
+# ---------------------------------------------------------------- small helpers
+def load_state():
+    if os.path.exists(STATE):
+        return json.load(open(STATE))
+    return {"videos": {}, "offset": 0, "paused": False, "current": None, "topics": []}
+
+
+def save_state(st):
+    os.makedirs(os.path.dirname(STATE), exist_ok=True)
+    json.dump(st, open(STATE, "w"), indent=1, ensure_ascii=False)
+    lines = [f"# Studio status (updated {NOW})", "", f"Paused: {'yes' if st['paused'] else 'no'}", ""]
+    for slug, v in st["videos"].items():
+        lines.append(f"- **{v.get('title', slug)}** ({slug}): {v['step']} since {v.get('since', '?')}"
+                     + (f" - waiting for: {v['waiting']}" if v.get("waiting") else ""))
+    open(os.path.join(ROOT, "data", "STATUS.md"), "w").write("\n".join(lines) + "\n")
+
+
+def say(text):
+    print("[telegram]", text[:200].replace("\n", " "), flush=True)
+    notify.telegram(text)
+
+
+def gh(*args, check=True):
+    r = subprocess.run(["gh", *args], capture_output=True, text=True)
+    if check and r.returncode:
+        raise RuntimeError(f"gh {' '.join(args[:3])}: {r.stderr[-300:]}")
+    return r.stdout
+
+
+def write_file(path, text):
+    p = os.path.join(ROOT, path)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p, "w").write(text)
+
+
+def commit_push(msg):
+    subprocess.run(["git", "add", "-A", "data", "episodes", "kaggle/RUN", "ops"], cwd=ROOT)
+    if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode:
+        subprocess.run(["git", "commit", "-qm", msg], cwd=ROOT, check=True)
+        for _ in range(3):
+            subprocess.run(["git", "pull", "--rebase", "-q"], cwd=ROOT)
+            if subprocess.run(["git", "push", "-q"], cwd=ROOT).returncode == 0:
+                return
+            time.sleep(5)
+
+
+def dispatch(workflow):
+    """Start a workflow (files it reads were committed and pushed just before)."""
+    gh("workflow", "run", workflow, "--repo", REPO, "--ref", "main")
+    time.sleep(8)
+    runs = json.loads(gh("run", "list", "--repo", REPO, "--workflow", workflow, "--limit", "1", "--json",
+                         "databaseId"))
+    return runs[0]["databaseId"] if runs else None
+
+
+def run_status(run_id):
+    r = json.loads(gh("run", "view", str(run_id), "--repo", REPO, "--json", "status,conclusion"))
+    return r["status"], r.get("conclusion")
+
+
+def latest_release(prefix):
+    rels = json.loads(gh("release", "list", "--repo", REPO, "--limit", "60", "--json", "tagName,createdAt"))
+    rels = [r for r in rels if r["tagName"].startswith(prefix)]
+    return max(rels, key=lambda r: r["createdAt"])["tagName"] if rels else None
+
+
+def slugify(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:40]
+
+
+def set_step(v, step, run=None, waiting=None):
+    v.update({"step": step, "since": NOW, "run": run, "waiting": waiting})
+    v.setdefault("history", []).append(f"{NOW} {step}")
+
+
+# ---------------------------------------------------------------- starting each step
+def start_research(st, slug):
+    v = st["videos"][slug]
+    write_file("ops/STEP", f'research.py dossier "{v["name"]}" "{v["product"]}" {slug}\n# {NOW}\n')
+    commit_push(f"Conductor: research {slug}")
+    set_step(v, "research", dispatch("studio_step.yml"))
+
+
+def start_write(st, slug, notes=""):
+    v = st["videos"][slug]
+    notes = notes.replace('"', "'")
+    write_file("ops/STEP", f'writer.py {slug} "{notes}"\n# {NOW}\n')
+    commit_push(f"Conductor: write {slug}")
+    set_step(v, "write", dispatch("studio_step.yml"))
+
+
+def start_kaggle(st, slug, job, lines="", shots=""):
+    v = st["videos"][slug]
+    write_file("kaggle/RUN", f"{job}\n{slug}\n{lines}\n{shots}\n")
+    commit_push(f"Conductor: Kaggle {job} for {slug}")
+    set_step(v, "cast" if job == "cast" else "paint", dispatch("kaggle_run.yml"))
+
+
+def start_pick(st, slug, tag):
+    v = st["videos"][slug]
+    v["kaggle_tag"] = tag
+    write_file("episodes/PICK", f"{slug}\n{tag}\n\n\n# {NOW}\n")
+    commit_push(f"Conductor: pick takes for {slug}")
+    set_step(v, "pick", dispatch("film_pick.yml"))
+
+
+def start_cut(st, slug):
+    v = st["videos"][slug]
+    tags = " ".join(v.get("kaggle_tags", [v["kaggle_tag"]]))
+    write_file("episodes/CUT", f"{slug}\n{tags}\n# {NOW}\n")
+    commit_push(f"Conductor: cut {slug}")
+    set_step(v, "cut", dispatch("film_cut.yml"))
+
+
+def needs_casting(slug):
+    sb = json.load(open(os.path.join(ROOT, "episodes", slug, "storyboard.json")))
+    return [c for c, x in sb["chars"].items() if x.get("cast") and not (x.get("face") and x.get("voice"))]
+
+
+# ---------------------------------------------------------------- what happens when a step finishes
+def advance(st, slug):
+    v = st["videos"][slug]
+    if not v.get("run") or v["step"] in ("script_review", "cast_review", "film_review", "done", "stopped"):
+        return
+    status, concl = run_status(v["run"])
+    if status != "completed":
+        started = datetime.datetime.fromisoformat(v["since"].rstrip("Z"))
+        if (datetime.datetime.utcnow() - started).total_seconds() > 3600 * STEP_TIMEOUT_H.get(v["step"], 6):
+            say(f"⚠️ {v.get('title', slug)}: the {v['step']} step has been running for a very long time. "
+                f"I'll keep waiting; /status to check.")
+            v["since"] = NOW
+        return
+    subprocess.run(["git", "pull", "-q"], cwd=ROOT)
+    if concl != "success":
+        v["fails"] = v.get("fails", 0) + 1
+        if v["fails"] <= 1:  # one automatic retry for a hiccup
+            say(f"⚠️ {v.get('title', slug)}: the {v['step']} step failed; retrying once.")
+            retry = {"research": lambda: start_research(st, slug), "write": lambda: start_write(st, slug),
+                     "pick": lambda: start_pick(st, slug, v["kaggle_tag"]), "cut": lambda: start_cut(st, slug),
+                     "cast": lambda: start_kaggle(st, slug, "cast"), "paint": lambda: start_kaggle(st, slug, "film")}
+            retry[v["step"]]()
+        else:
+            say(f"❌ {v.get('title', slug)}: the {v['step']} step failed twice. Details: "
+                f"https://github.com/{REPO}/actions/runs/{v['run']}  (send /status, or /stop)")
+            set_step(v, v["step"] + "_failed", waiting="a fix")
+        return
+    v["fails"] = 0
+    d = os.path.join(ROOT, "episodes", slug)
+    if v["step"] == "research":
+        r = json.load(open(os.path.join(d, "research.json")))
+        strong = sum(1 for c in r["claims"] if c.get("strong"))
+        if strong < 15:
+            say(f"⚠️ Only {strong} well-sourced facts found for {v['name']}. That's too thin for a good story. "
+                "Send /topics for other ideas, or /make another person.")
+            set_step(v, "stopped")
+            return
+        start_write(st, slug)
+    elif v["step"] == "write":
+        from studio import storyboard as SB, writer
+        sb = json.load(open(os.path.join(d, "storyboard.json")))
+        problems = SB.check(sb, draft=True) + writer.fact_gate(sb, json.load(open(os.path.join(d, "research.json"))))
+        v["title"] = sb.get("title", slug)
+        script = writer.script_text(sb)
+        say(f"📝 Script ready: {v['title']}\n\n{script}")
+        if problems:
+            say("Problems the checker still sees:\n" + "\n".join(f"- {p}" for p in problems[:15]))
+        say("Reply /approve to make it, or /change <what to change>.")
+        set_step(v, "script_review", waiting="your OK on the script")
+    elif v["step"] == "cast":
+        tag = latest_release(f"kaggle-cast-{slug}")
+        v["cast_tag"] = tag
+        url = f"https://github.com/{REPO}/releases/tag/{tag}"
+        chars = needs_casting(slug)
+        say(f"🎭 Casting ready for {', '.join(chars)}: 6 faces and 3 voices each. Download outputs.zip here:\n{url}\n"
+            f"(faces/<name>_0..5.png = faces 1-6, voice/test_<name>.wav, _b, _c = voices 1-3)\n"
+            f"Then reply, for example: /cast {chars[0]} 2 1  (face 2, voice 1) for each person.")
+        set_step(v, "cast_review", waiting="face and voice picks")
+    elif v["step"] == "paint":
+        tag = latest_release(f"kaggle-film-{slug}")
+        v.setdefault("kaggle_tags", [])
+        if tag not in v["kaggle_tags"]:
+            v["kaggle_tags"].append(tag)
+        start_pick(st, slug, tag)
+    elif v["step"] == "pick":
+        rep = open(os.path.join(d, "pick_report.md")).read()
+        redo = re.search(r"Redo: (.*)", rep)
+        redo = [] if not redo or redo.group(1).strip() == "none" else [x.strip() for x in redo.group(1).split(",")]
+        if redo and not v.get("redone"):
+            v["redone"] = True
+            say(f"🎨 Repainting {len(redo)} shot(s) that failed the quality check: {', '.join(redo)}")
+            start_kaggle(st, slug, "film", lines="none", shots=",".join(redo))
+            return
+        start_cut(st, slug)
+    elif v["step"] == "cut":
+        tag = latest_release(f"film-{slug}")
+        v["film_tag"] = tag
+        say(f"🎬 {v.get('title', slug)} is ready to watch (film, trailer Short and description):\n"
+            f"https://github.com/{REPO}/releases/tag/{tag}\n\nReply /approve, or /change <what to change>.")
+        set_step(v, "film_review", waiting="your OK on the film")
+
+
+# ---------------------------------------------------------------- owner commands
+def current(st):
+    c = st.get("current")
+    return (c, st["videos"][c]) if c and c in st["videos"] else (None, None)
+
+
+def cmd(st, text):
+    parts = text.strip().split(maxsplit=1)
+    c, arg = parts[0].lower().split("@")[0], (parts[1] if len(parts) > 1 else "")
+    slug, v = current(st)
+    if c in ("/help", "/start"):
+        say(__doc__.split("Owner commands (Telegram):")[1].strip())
+    elif c == "/status":
+        lines = [f"Studio {'PAUSED' if st['paused'] else 'running'}."]
+        for s, x in st["videos"].items():
+            lines.append(f"- {x.get('title', s)}: {x['step']}" + (f" (waiting for {x['waiting']})" if x.get("waiting")
+                                                                    else ""))
+        say("\n".join(lines) if len(lines) > 1 else lines[0] + " No videos yet. Send /topics.")
+    elif c == "/pause":
+        st["paused"] = True
+        say("⏸ Paused. Running jobs finish, nothing new starts. /resume to continue.")
+    elif c == "/resume":
+        st["paused"] = False
+        say("▶️ Resumed.")
+    elif c == "/topics":
+        write_file("ops/STEP", f"research.py topics\n# {NOW}\n")
+        commit_push("Conductor: find topics")
+        st["topics_run"] = dispatch("studio_step.yml")
+        say("🔎 Looking for new story ideas. I'll send a list in a few minutes.")
+    elif c == "/pick" or c == "/make":
+        if v and v["step"] not in ("done", "stopped"):
+            say(f"Already working on {v.get('title', slug)} ({v['step']}). Send /stop first to drop it.")
+            return
+        if c == "/pick":
+            try:
+                t = st["topics"][int(arg) - 1]
+            except (ValueError, IndexError):
+                say("Send /pick with a number from the list, e.g. /pick 2")
+                return
+            name, product = t["name"], t["product"]
+        else:
+            if "|" not in arg:
+                say("Send it like this: /make Danny Postma | HeadshotPro")
+                return
+            name, product = (x.strip() for x in arg.split("|", 1))
+        slug = slugify(f"{product}") or slugify(name)
+        st["videos"][slug] = {"name": name, "product": product, "title": f"{name} ({product})", "history": []}
+        st["current"] = slug
+        say(f"👍 Starting a video about {name} ({product}). Research takes about an hour; then you get the script.")
+        start_research(st, slug)
+    elif c == "/approve":
+        if not v or not v.get("waiting"):
+            say("Nothing is waiting for approval right now. /status to see where things are.")
+        elif v["step"] == "script_review":
+            chars = needs_casting(slug)
+            if chars:
+                say(f"✅ Script approved. New people to cast: {', '.join(chars)}. Making faces and voices (about 1 hour).")
+                start_kaggle(st, slug, "cast")
+            else:
+                say("✅ Script approved. Painting the scenes and recording the voices (about 1-2 hours).")
+                start_kaggle(st, slug, "film")
+        elif v["step"] == "film_review":
+            say("✅ Film approved. Uploading comes with Stage 8 (YouTube connection). Marked as done for now.")
+            from studio import variety
+            led = variety.load_ledger()
+            sb = json.load(open(os.path.join(ROOT, "episodes", slug, "storyboard.json")))
+            if slug not in {x["slug"] for x in led["videos"]}:
+                led["videos"].append({"slug": slug, "kind": "long", "title": sb.get("title", slug),
+                                      "subject": v["name"], "made": NOW[:10], "youtube_id": None,
+                                      "recipe": sb["recipe"], "features": variety.features(sb), "results": {}})
+                variety.save_ledger(led)
+            set_step(v, "done")
+        elif v["step"] == "cast_review":
+            say("Pick faces and voices first, e.g. /cast tony 2 1")
+    elif c == "/change":
+        if not v or v["step"] not in ("script_review", "film_review"):
+            say("There's no script or film waiting for changes right now.")
+        elif not arg:
+            say("Tell me what to change, e.g. /change make the ending shorter and add the $9 price")
+        elif v["step"] == "script_review":
+            say("✏️ Rewriting the script with your notes. You'll get the new version soon.")
+            start_write(st, slug, arg)
+        else:
+            say("✏️ Working out which lines and pictures to redo for your notes...")
+            from studio import writer
+            lines, shots = writer.revise(slug, arg)
+            if not lines and not shots:
+                say("I couldn't turn that into changes to specific lines or pictures. Could you say which part?")
+                return
+            say(f"Redoing {len(lines)} line(s) and {len(shots)} picture(s), then cutting again.")
+            start_kaggle(st, slug, "film", lines=",".join(lines) or "none", shots=",".join(shots) or "none")
+    elif c == "/cast":
+        m = re.match(r"(\w+)\s+(\d)\s+(\d)", arg)
+        if not v or v["step"] != "cast_review" or not m:
+            say("Use it while casting is waiting, like: /cast tony 2 1  (face 2, voice 1)")
+            return
+        cid, face, voice = m.group(1).lower(), int(m.group(2)), int(m.group(3))
+        v.setdefault("cast_picks", {})[cid] = [face, voice]
+        left = [x for x in needs_casting(slug) if x not in v["cast_picks"]]
+        if left:
+            say(f"Got it for {cid}. Still to pick: {', '.join(left)}")
+        else:
+            say("🎭 All picked. Saving the cast, then painting and recording (about 1-2 hours).")
+            apply_cast(st, slug)
+            start_kaggle(st, slug, "film")
+    elif c == "/stop":
+        if v:
+            set_step(v, "stopped")
+            st["current"] = None
+            say(f"🛑 Stopped {v.get('title', slug)}.")
+    else:
+        say("I didn't understand that. Send /help for the list of commands.")
+
+
+def apply_cast(st, slug):
+    """Copy the picked face and voice from the casting release into char_bank/ and voice_bank/."""
+    import zipfile
+    v = st["videos"][slug]
+    tmp = "/tmp/cast_dl"
+    gh("release", "download", v["cast_tag"], "--repo", REPO, "-p", "outputs.zip", "-D", tmp, "--clobber")
+    z = zipfile.ZipFile(os.path.join(tmp, "outputs.zip"))
+    p = os.path.join(ROOT, "episodes", slug, "storyboard.json")
+    sb = json.load(open(p))
+    for cid, (face, voice) in v["cast_picks"].items():
+        fname, vname = f"{slug}_{cid}.png", f"{slug}_{cid}.wav"
+        open(os.path.join(ROOT, "char_bank", fname), "wb").write(z.read(f"out/faces/{cid}_{face - 1}.png"))
+        tag = {1: "", 2: "_b", 3: "_c"}[voice]
+        open(os.path.join(ROOT, "voice_bank", vname), "wb").write(z.read(f"out/voice/ref_{cid}{tag}.wav"))
+        sb["chars"][cid].update({"face": fname, "voice": vname})
+        with open(os.path.join(ROOT, "voice_bank", "README.md"), "a") as f:
+            f.write(f"| {vname} | {cid}, {slug} | owner pick: voice {voice} of 3 ({NOW[:10]}) |\n")
+    json.dump(sb, open(p, "w"), indent=1, ensure_ascii=False)
+    subprocess.run(["git", "add", "char_bank", "voice_bank"], cwd=ROOT)
+    commit_push(f"Cast for {slug}")
+
+
+def topics_done(st):
+    run = st.get("topics_run")
+    if not run:
+        return
+    status, concl = run_status(run)
+    if status != "completed":
+        return
+    st["topics_run"] = None
+    subprocess.run(["git", "pull", "-q"], cwd=ROOT)
+    p = os.path.join(ROOT, "data", "topics.json")
+    t = json.load(open(p)).get("topics", []) if os.path.exists(p) else []
+    st["topics"] = t
+    if not t:
+        say("I couldn't find good new stories this time. Try /topics later, or /make Name | Product.")
+        return
+    say("💡 Story ideas:\n" + "\n".join(f"{i}. {x['name']} ({x['product']}): {x['hook']}" for i, x in
+                                        enumerate(t, 1)) + "\n\nReply /pick <number>.")
+
+
+def read_telegram(st):
+    tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
+    if not tok:
+        return []
+    url = f"https://api.telegram.org/bot{tok}/getUpdates?" + urllib.parse.urlencode(
+        {"offset": st.get("offset", 0) + 1, "timeout": 0})
+    r = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "mm"}), timeout=30).read())
+    msgs = []
+    for u in r.get("result", []):
+        st["offset"] = max(st.get("offset", 0), u["update_id"])
+        m = u.get("message") or {}
+        if str(m.get("chat", {}).get("id")) == chat and m.get("text", "").startswith("/"):
+            msgs.append(m["text"])  # only the owner's chat is obeyed
+    return msgs
+
+
+def main():
+    st = load_state()
+    for text in read_telegram(st):
+        try:
+            cmd(st, text)
+        except Exception as e:
+            say(f"⚠️ Something went wrong with '{text[:40]}': {type(e).__name__}: {str(e)[:200]}")
+        save_state(st)
+    try:
+        topics_done(st)
+    except Exception as e:
+        print(f"[conductor] topics: {e}", flush=True)
+    if not st["paused"]:
+        for slug in list(st["videos"]):
+            try:
+                advance(st, slug)
+            except Exception as e:
+                print(f"[conductor] {slug}: {type(e).__name__} {e}", flush=True)
+    save_state(st)
+    commit_push(f"Conductor {NOW}")
+
+
+if __name__ == "__main__":
+    main()

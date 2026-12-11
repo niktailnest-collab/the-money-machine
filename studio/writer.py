@@ -157,6 +157,35 @@ lines; layout "call" for call beats, else "crop" with crop centre 0.3-0.7), sour
     return sb, log["rounds"][-1]["problems"]
 
 
+def revise(slug, notes):
+    """Owner's notes on a finished film -> concrete edits to lines and shot prompts. Returns changed ids."""
+    p = os.path.join(ROOT, "episodes", slug, "storyboard.json")
+    sb = json.load(open(p, encoding="utf-8"))
+    research = json.load(open(os.path.join(ROOT, "episodes", slug, "research.json"), encoding="utf-8"))
+    compact = {"lines": [{k: l.get(k) for k in ("id", "spk", "text", "sub")} for l in sb["lines"]],
+               "shots": {k: v["prompt"] for k, v in sb["shots"].items()}}
+    r = ai.generate(
+        "The owner watched this film and wants changes. Turn the notes into the SMALLEST set of edits to spoken lines "
+        "and picture prompts. Keep line ids and shot ids; do not add or remove lines or shots. Follow the rules.\n"
+        f"RULES:\n{RULES}\nOWNER NOTES: {notes}\n\nFILM:\n{json.dumps(compact, ensure_ascii=False)}\n\n"
+        'Return JSON {"lines": {"<id>": {"text": "...", "sub": "..."}}, "shots": {"<id>": {"prompt": "..."}}}',
+        want_json=True, max_tokens=8000)
+    lines = {l["id"]: l for l in sb["lines"]}
+    ch_l = [i for i, e in r.get("lines", {}).items() if i in lines]
+    ch_s = [i for i, e in r.get("shots", {}).items() if i in sb["shots"]]
+    for i in ch_l:
+        lines[i].update({k: v for k, v in r["lines"][i].items() if k in ("text", "sub") and v})
+    for i in ch_s:
+        if r["shots"][i].get("prompt"):
+            sb["shots"][i]["prompt"] = r["shots"][i]["prompt"]
+    problems = SB.check(sb) + fact_gate(sb, research)
+    if problems:
+        print("[writer] revision problems:", problems[:10], flush=True)
+        return [], []
+    json.dump(sb, open(p, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    return ch_l, ch_s
+
+
 def script_text(sb):
     """Readable script for the owner to approve (Telegram / markdown)."""
     chars = sb["chars"]

@@ -3,6 +3,7 @@ name: Film - cut from storyboard
 # episodes/CUT: line 1 = episode slug, line 2 = Kaggle release tag(s) (space-separated, later ones win),
 # line 3 = "fast" for a 960x540 preview (optional). Push to run.
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths: ["episodes/CUT"]

@@ -86,7 +86,7 @@ def pick(slug, shots_dir, face_model=None, takes=4, dry=False):
     p_pick = os.path.join(ROOT, "episodes", slug, "pick.json")
     if os.path.exists(p_pick):
         old = json.load(open(p_pick))
-    picks, report, redo = {}, [f"# Picks for {slug}", ""], []
+    picks, report, redo = dict(old), [f"# Picks for {slug}", ""], []  # shots not repainted keep their picks
     for sid, s in sb["shots"].items():
         files = [os.path.join(shots_dir, f"{sid}_{k}.png") for k in range(takes)]
         files = [f for f in files if os.path.exists(f)]
