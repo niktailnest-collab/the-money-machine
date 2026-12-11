@@ -1,0 +1,46 @@
+{
+ "_about": "Thumbnail choices the studio rotates and learns from (see docs/THUMBNAILS.md). Each option has a plain explanation used in prompts.",
+ "dimensions": {
+  "layout": {
+   "face_text_split": "one character big on one third of the frame (face ~1/3 of the frame height), 2-5 words on the opposite side",
+   "face_only": "one character very big and well lit, a strong genuine expression, no text at all - the face carries the click",
+   "object_hero": "one object from the story (a laptop screen, an app, a chart) big in the middle, the character smaller at the side reacting to it, 1-3 words",
+   "number_hero": "one true number from the film very big (60% of the frame), the character at the side reacting",
+   "two_characters": "two characters facing each other mid-conversation (one doubtful, one sure), 2-4 words",
+   "before_after": "the same character twice: left side the low point (cold, grey-blue), right side the result (warm, bright), two very short labels"
+  },
+  "emotion": {
+   "quiet_shock": "eyes wide, lips parted, frozen - genuine surprise, not a staged scream",
+   "proud_grin": "confident half smile, chin slightly up",
+   "worried": "brows pulled together, tense, looking at something off-frame",
+   "focused": "intense concentration, screen light on the face",
+   "doubtful": "one eyebrow up, arms crossed, skeptical",
+   "delighted": "big real smile, eyes bright"
+  },
+  "text": {
+   "none": "no words",
+   "short": "1-3 words",
+   "hook": "4-5 words that add something the title doesn't say"
+  },
+  "light": {
+   "night_glow": "dark blue night, the subject lit by a warm screen glow and a cool rim light",
+   "golden": "warm sunset rim light, deep shadows behind",
+   "neon": "dark room with teal and magenta accent lights",
+   "clean_bright": "bright simple background in one strong colour, subject with crisp shadow"
+  },
+  "accent": {
+   "gold": [255, 200, 90],
+   "cyan": [90, 220, 255],
+   "lime": [170, 255, 110],
+   "orange": [255, 150, 60]
+  }
+ },
+ "rules": {
+  "explore_share": 0.3,
+  "min_changes_vs_last": 2,
+  "recent_window": 6,
+  "max_words": 5,
+  "face_min_height": 0.42,
+  "phone_width": 246
+ }
+}

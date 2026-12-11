@@ -1,0 +1,114 @@
+{
+ "slug": "one-laptop",
+ "title": "One Laptop",
+ "seed": 7300,
+ "chars": {
+  "pieter": {
+   "desc": "a lean young man with short light brown hair in a plain navy t-shirt",
+   "face": "pieter.png"
+  },
+  "sanne": {
+   "desc": "a young woman with a short black bob haircut and round black glasses, wearing a mustard yellow hooded jacket over a grey green hoodie",
+   "face": "sanne.png"
+  }
+ },
+ "concepts": [
+  {
+   "id": "a",
+   "layout": "number_hero",
+   "emotion": "focused",
+   "light": "neon",
+   "text": "hook",
+   "accent": "cyan",
+   "who": "pieter",
+   "side": "right",
+   "pose": "typing fast on a laptop, screen light on his face",
+   "scene": "a small dark coworking room at night with plants and glowing monitors",
+   "number": "12",
+   "label": "STARTUPS IN 12 MONTHS",
+   "why": "a concrete, strange challenge - how do you ship 12?"
+  },
+  {
+   "id": "b",
+   "layout": "two_characters",
+   "emotion": "proud_grin",
+   "emotion2": "doubtful",
+   "light": "golden",
+   "text": "short",
+   "accent": "gold",
+   "who": "pieter",
+   "who2": "sanne",
+   "side": "right",
+   "pose": "holding an open laptop",
+   "pose2": "arms crossed",
+   "scene": "an open beach hut workspace in Thailand with palm trees at sunset",
+   "words": "A REAL JOB?",
+   "why": "the family doubt everyone has heard - and he answers with a laptop"
+  },
+  {
+   "id": "c",
+   "layout": "face_only",
+   "emotion": "delighted",
+   "light": "golden",
+   "text": "none",
+   "accent": "orange",
+   "who": "pieter",
+   "side": "right",
+   "facing": "viewer",
+   "pose": "laptop open in his arms",
+   "scene": "a sunny beach in Thailand with palm trees, warm sunset sky",
+   "words": "",
+   "why": "pure emotion, no text: the title does the talking"
+  }
+ ],
+ "paint": [
+  {
+   "id": "a_bg",
+   "kind": "bg",
+   "prompt": "a small dark coworking room at night with plants and glowing monitors, dark room, vivid teal and magenta accent lights, glowing rim light, soft focus, depth of field, empty, no people",
+   "w": 1344,
+   "h": 768,
+   "takes": 2
+  },
+  {
+   "id": "a_char",
+   "kind": "char",
+   "prompt": "{pieter}, waist up portrait, intense focused expression, head turned three-quarter toward the left, typing fast on a laptop, screen light on his face, dark room, vivid teal and magenta accent lights, glowing rim light, plain dark simple background, whole head in frame",
+   "who": "pieter"
+  },
+  {
+   "id": "b_bg",
+   "kind": "bg",
+   "prompt": "an open beach hut workspace in Thailand with palm trees at sunset, warm golden sunset rim light, rich orange highlights, deep soft shadows, soft focus, depth of field, empty, no people",
+   "w": 1344,
+   "h": 768,
+   "takes": 2
+  },
+  {
+   "id": "b_char",
+   "kind": "char",
+   "prompt": "{pieter}, waist up portrait, confident proud half smile, chin slightly raised, head turned three-quarter toward the left, holding an open laptop, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
+   "who": "pieter"
+  },
+  {
+   "id": "b_char2",
+   "kind": "char",
+   "prompt": "{sanne}, waist up portrait, skeptical expression, one eyebrow raised, head turned three-quarter toward the right, arms crossed, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
+   "who": "sanne"
+  },
+  {
+   "id": "c_bg",
+   "kind": "bg",
+   "prompt": "a sunny beach in Thailand with palm trees, warm sunset sky, warm golden sunset rim light, rich orange highlights, deep soft shadows, soft focus, depth of field, empty, no people",
+   "w": 1344,
+   "h": 768,
+   "takes": 2
+  },
+  {
+   "id": "c_char",
+   "kind": "char",
+   "prompt": "{pieter}, head and shoulders close-up portrait, face large, big genuine happy smile, bright eyes, looking straight at the viewer, laptop open in his arms, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
+   "who": "pieter"
+  }
+ ]
+}
