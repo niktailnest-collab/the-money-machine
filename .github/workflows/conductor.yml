@@ -5,6 +5,10 @@ on:
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch:
+  workflow_run:  # react as soon as a studio job finishes, without waiting for the next 10-minute check
+    workflows: ["Run a job on Kaggle GPU", "Studio step (research, write)", "Film - pick the best takes",
+                "Film - cut from storyboard", "Film - upload to YouTube (private)"]
+    types: [completed]
   push:
     branches: [main]
     paths: ["ops/CONDUCT"]
