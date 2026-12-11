@@ -89,6 +89,35 @@ def fact_gate(sb, research):
     return errs
 
 
+def fix_cast(sb):
+    """New people always go through casting: drop face/voice files the writer made up, keep a casting brief."""
+    for cid, c in sb.get("chars", {}).items():
+        if cid == "narr":
+            c.update({"name": None, "voice": "narrator_young_male_energetic.wav"})
+            c.pop("face", None)
+            continue
+        face_ok = c.get("face") and os.path.exists(os.path.join(ROOT, "char_bank", c["face"]))
+        voice_ok = c.get("voice") and os.path.exists(os.path.join(ROOT, "voice_bank", c["voice"]))
+        if not (face_ok and voice_ok):
+            cast = c.get("cast") or {}
+            desc = c.get("desc", "")
+            female = any(w in desc.lower() for w in ("woman", "girl", "female", " she "))
+            cast.setdefault("face_prompt", desc)
+            cast.setdefault("voice_brief", ("young woman" if female else "young man") + ", natural, warm, clear")
+            c.update({"face": None, "voice": None, "cast": cast})
+    return sb
+
+
+EDITOR = """You are the story editor of an animated YouTube channel. Judge this storyboard honestly on:
+1. Hook: do the first 3 lines make a viewer need to keep watching?
+2. Dialogue: do characters talk like real people to each other (not reading facts aloud, not speaking about
+   themselves in the third person)? Is the narrator only setting time and place?
+3. Specifics: exact tools, prices, dates, where they learned, how they got users.
+4. Shape: clear low point, turning point, climb, and a satisfying ending that follows the format.
+5. Rules: no advice or "copy this", real quotes only where marked, numbers only from claims, 50-65 lines.
+Return JSON {"score": 1-10, "problems": ["specific fix, naming line ids", ...]} (at most 12 problems)."""
+
+
 def write(slug, notes=""):
     research = json.load(open(os.path.join(ROOT, "episodes", slug, "research.json"), encoding="utf-8"))
     led = variety.load_ledger()
@@ -121,7 +150,7 @@ LESSONS FROM VIEWERS (follow them):
 OWNER NOTES: {notes or "none"}
 
 CAST: the narrator is "narr" (voice "narrator_young_male_energetic.wav", name null, color [242,232,214]).
-New characters need casting: give them "face": null, "voice": null and a "cast" object
+New characters need casting (you never invent face or voice files): give them "face": null, "voice": null and a "cast" object
 {{"face_prompt": "close-up portrait description", "voice_brief": "age, gender, personality, accent"}} and a
 "desc" (appearance used in shot prompts: age, hair, glasses, clothes; keep it distinctive and simple).
 Existing voices (reuse ONLY the narrator; new people get new voices): {voices[:600]}
@@ -139,9 +168,25 @@ lines; layout "call" for call beats, else "crop" with crop centre 0.3-0.7), sour
 """
     log = {"made": datetime.datetime.utcnow().isoformat(), "recipe": recipe, "rounds": []}
     sb = ai.generate(prompt, want_json=True, max_tokens=60000)
-    for rnd in range(5):
+    edits = 0
+    for rnd in range(7):
         sb["slug"], sb["recipe"] = slug, recipe
+        fix_cast(sb)
         problems = SB.check(sb, draft=True) + fact_gate(sb, research)
+        n = len(sb.get("lines", []))
+        if not 50 <= n <= 70:
+            problems.append(f"the film has {n} lines; it needs 50 to 65 (about 5-6 minutes)")
+        if not problems and edits < 2:  # mechanically fine: now the editor judges the story itself
+            edits += 1
+            try:
+                rev = ai.generate(EDITOR + "\n\nSTORYBOARD:\n" + json.dumps(
+                    {k: sb[k] for k in ("recipe", "lines", "beats")}, ensure_ascii=False), want_json=True,
+                    max_tokens=3000)
+                log.setdefault("editor", []).append(rev)
+                if rev.get("score", 10) < 8:
+                    problems = [f"story editor: {p}" for p in rev.get("problems", [])]
+            except Exception as e:
+                print(f"[writer] editor unavailable: {e}", flush=True)
         log["rounds"].append({"model": ai.last_model, "problems": problems})
         print(f"[writer] round {rnd + 1}: {len(problems)} problems ({ai.last_model})", flush=True)
         if not problems:
