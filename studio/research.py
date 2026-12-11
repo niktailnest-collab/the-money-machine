@@ -110,7 +110,10 @@ def extract(name, product, url, text):
         "known, else \"\"), \"kind\" (event|number|tool|quote|background), \"self_reported\" (true/false)}]}\n\n"
         f"PAGE ({url}):\n{text[:45000]}")
     try:
-        return ai.generate(prompt, want_json=True, max_tokens=8000).get("claims", [])
+        r = ai.generate(prompt, want_json=True, max_tokens=8000)
+        return r.get("claims", []) if isinstance(r, dict) else []
+    except ai.AIUnavailable:
+        raise
     except Exception as e:
         print(f"[research] extract {url[:60]}: {e}", flush=True)
         return []

@@ -127,6 +127,7 @@ def start_research(st, slug):
 
 def start_write(st, slug, notes=""):
     v = st["videos"][slug]
+    v["notes"] = notes
     notes = notes.replace('"', "'")
     write_file("ops/STEP", f'writer.py {slug} "{notes}"\n# {NOW}\n')
     commit_push(f"Conductor: write {slug}")
@@ -162,8 +163,24 @@ def needs_casting(slug):
 
 
 # ---------------------------------------------------------------- what happens when a step finishes
+def retry(st, slug):
+    v = st["videos"][slug]
+    step = v.pop("retry_step")
+    v.pop("retry_at", None)
+    {"research": lambda: start_research(st, slug), "write": lambda: start_write(st, slug, v.get("notes", "")),
+     "pick": lambda: start_pick(st, slug, v["kaggle_tag"]), "cut": lambda: start_cut(st, slug),
+     "cast": lambda: start_kaggle(st, slug, "cast"), "paint": lambda: start_kaggle(st, slug, "film"),
+     "upload": lambda: (write_file("episodes/UPLOAD", f"{slug}\n{v['film_tag']}\n# {NOW}\n"),
+                        commit_push(f"Conductor: upload {slug}"),
+                        set_step(v, "upload", dispatch("film_upload.yml")))}[step]()
+
+
 def advance(st, slug):
     v = st["videos"][slug]
+    if v["step"] == "waiting_retry":
+        if NOW >= v.get("retry_at", NOW):
+            retry(st, slug)
+        return
     if not v.get("run") or v["step"] in ("script_review", "cast_review", "film_review", "done", "stopped"):
         return
     status, concl = run_status(v["run"])
@@ -177,14 +194,18 @@ def advance(st, slug):
     subprocess.run(["git", "pull", "-q"], cwd=ROOT)
     if concl != "success":
         v["fails"] = v.get("fails", 0) + 1
-        if v["fails"] <= 1:  # one automatic retry for a hiccup
-            say(f"⚠️ {v.get('title', slug)}: the {v['step']} step failed; retrying once.")
-            retry = {"research": lambda: start_research(st, slug), "write": lambda: start_write(st, slug),
-                     "pick": lambda: start_pick(st, slug, v["kaggle_tag"]), "cut": lambda: start_cut(st, slug),
-                     "cast": lambda: start_kaggle(st, slug, "cast"), "paint": lambda: start_kaggle(st, slug, "film")}
-            retry[v["step"]]()
+        if v["fails"] <= 3:  # usually a hiccup or the free AI's daily limit: wait, then try again
+            wait = [0, 30, 90, 240][v["fails"]]
+            v["retry_at"] = (datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+                             + datetime.timedelta(minutes=wait)).isoformat() + "Z"
+            v["retry_step"] = v["step"]
+            print(f"[conductor] {slug}: {v['step']} failed, retry {v['fails']} in {wait} min", flush=True)
+            if v["fails"] == 2:
+                say(f"⏳ {v.get('title', slug)}: the {v['step']} step failed again (often the free AI's daily "
+                    f"limit). Trying again in {wait} minutes.")
+            set_step(v, "waiting_retry")
         else:
-            say(f"❌ {v.get('title', slug)}: the {v['step']} step failed twice. Details: "
+            say(f"❌ {v.get('title', slug)}: the {v['step']} step failed 4 times. Details: "
                 f"https://github.com/{REPO}/actions/runs/{v['run']}  (send /status, or /stop)")
             set_step(v, v["step"] + "_failed", waiting="a fix")
         return

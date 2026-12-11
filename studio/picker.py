@@ -86,7 +86,7 @@ def pick(slug, shots_dir, face_model=None, takes=4, dry=False):
     p_pick = os.path.join(ROOT, "episodes", slug, "pick.json")
     if os.path.exists(p_pick):
         old = json.load(open(p_pick))
-    picks, report, redo = dict(old), [f"# Picks for {slug}", ""], []  # shots not repainted keep their picks
+    picks, report, redo, busy = dict(old), [f"# Picks for {slug}", ""], [], 0  # shots not repainted keep their picks
     for sid, s in sb["shots"].items():
         files = [os.path.join(shots_dir, f"{sid}_{k}.png") for k in range(takes)]
         files = [f for f in files if os.path.exists(f)]
@@ -103,10 +103,20 @@ def pick(slug, shots_dir, face_model=None, takes=4, dry=False):
         try:
             r = ai.generate(CHECK.format(n=len(files), prompt=SB.prompt(sb, sid), ref=ref, talk=tk), want_json=True,
                             images=imgs, max_tokens=1500)
+            if isinstance(r, list):
+                r = r[0] if r and isinstance(r[0], dict) else {}
             best = int(r.get("best", 0))
-        except Exception as e:
-            print(f"[picker] {sid}: AI unavailable ({e}); keeping take 0", flush=True)
+            if best >= len(files):
+                best = 0
+        except ai.AIUnavailable as e:
+            busy += 1
+            print(f"[picker] {sid}: AI unavailable ({str(e)[:120]})", flush=True)
+            if busy >= 3:  # the free vision AI is out for today: stop, the conductor retries later
+                raise SystemExit("AI busy or out of free quota: try again later")
             r, best = {"why": "AI unavailable"}, 0
+        except (ValueError, TypeError) as e:
+            print(f"[picker] {sid}: unclear answer ({e}); keeping take 0", flush=True)
+            r, best = {"why": "unclear AI answer"}, 0
         if best < 0:
             redo.append(sid)
             best = 0
