@@ -46,7 +46,7 @@ def build(slug, film_dir, out_dir):
 
     plan, t = [], 0.0
     for ids, mode, cx, ttl in tr["segments"]:
-        s, e = lt[ids[0]][0] - 0.12, lt[ids[-1]][1] + 0.3
+        s, e = lt[ids[0]][0] - 0.12, lt[ids[-1]][1] + 0.15  # stop before the film fades to its next scene
         plan.append(((s, e), mode, cx, ttl, ids, t))
         t += e - s
     end_t, total = t, t + 2.2
