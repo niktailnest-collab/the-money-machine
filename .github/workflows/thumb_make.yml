@@ -1,0 +1,45 @@
+name: Thumbnails - build from the Kaggle paintings
+
+# episodes/THUMB: line 1 = episode slug, line 2 = Kaggle release tag (kaggle-thumb-...-N).
+# Builds 3 thumbnails (studio/thumbnail.py), publishes them as release thumbs-<slug>-N and keeps the history
+# (data/thumbs, episodes/<slug>/thumb_choice.json) so the next video's thumbnails can't look like these.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["episodes/THUMB"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pillow numpy opencv-python-headless
+      - name: Build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          EP=$(sed -n 1p episodes/THUMB | tr -d '[:space:]'); TAG=$(sed -n 2p episodes/THUMB | tr -d '[:space:]')
+          echo "EP=$EP" >> $GITHUB_ENV
+          mkdir -p k && gh release download "$TAG" --repo ${{ github.repository }} -D k -p outputs.zip
+          cd k && unzip -q outputs.zip && cd ..
+          SRC=$(dirname $(find k -path "*$EP/thumbnail.json" | head -1))
+          python studio/thumbnail.py "$EP" "$SRC" thumbs_out
+      - name: Publish
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release create "thumbs-${EP}-${{ github.run_number }}" thumbs_out/* episodes/$EP/thumb_choice.json \
+            --prerelease --repo ${{ github.repository }} --title "Thumbnails ${EP} (${{ github.run_number }})" \
+            --notes "thumbnail.png = the AI's pick; thumbnail_1..3.png = the options; thumbs_sheet.jpg = all side by side"
+          git config user.name "money-machines-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/thumbs episodes/$EP/thumb_choice.json
+          git diff --cached --quiet || (git commit -m "Thumbnails for $EP" && git pull --rebase -q && git push)

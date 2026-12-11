@@ -13,3 +13,5 @@ Music and sound effects,audio,generated in code (story_test/ep1.py),original,yes
 Poppins Bold and Medium,font,https://fonts.google.com/specimen/Poppins,SIL Open Font License 1.1,yes,captions and cards,stored in stage0/assets/fonts
 voice_bank/*.wav,voice reference,made by Dia 1.6B,Apache-2.0 output,yes,reference voices for Chatterbox,owner-approved; no real person's voice
 char_bank/*.png,image,made by SDXL,ours,yes,face references,
+Poppins Black + ExtraBold,font,https://github.com/google/fonts/tree/main/ofl/poppins,SIL Open Font License 1.1,yes,thumbnail lettering,assets/fonts (licence text in Poppins-OFL.txt)
+rembg isnet-anime / isnet-general-use,image model,https://github.com/danielgatis/rembg,MIT (models: Apache-2.0),yes,cuts characters out for thumbnails,downloaded on Kaggle at run time

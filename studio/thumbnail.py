@@ -1,295 +1,401 @@
-"""Thumbnails: always recognisably Money & Machines, never the same template twice in a row.
+"""Build the thumbnails from the pieces painted on Kaggle (kaggle/thumb), following docs/THUMBNAILS.md.
 
-python studio/thumbnail.py <slug> <film_dir>   -> <film_dir>/thumbnail.png (the chosen one) + thumbnail_1..3.png
+python studio/thumbnail.py <slug> <painted_dir> <out_dir>
+  painted_dir = the Kaggle output for this video (thumbnail.json + thumb/*.png, *_cut.png)
+  out_dir     -> thumbnail_1..3.png (one per concept), thumbnail.png (the AI's pick), thumbs_sheet.jpg,
+                 and episodes/<slug>/thumb_choice.json (what was chosen and why, used for learning)
 
-What stays the same on every thumbnail (the channel's look):
-  - the anime still from the film, graded punchy
-  - the Money & Machines mark (gold "M&M" badge) in the top-left corner
-  - Poppins Bold lettering with a dark outline, one word or number in an accent colour
-
-What changes from video to video (so the channel never looks mass-produced):
-  - layout: "face_words", "big_number", "before_after", "question", "scene_title"
-  - which side the text sits on, the accent colour, the picture used
-Three different layouts are made for each video. Any that looks too close to a recent thumbnail (picture
-fingerprint and layout) is dropped; the free AI vision model picks the clearest one at phone size. All three are
-kept, so the owner can run YouTube's "Test & compare" with them.
-
-Words come from the storyboard's "thumbnail" section if present:
-  {"words": "BUILT IN ONE WEEKEND", "number": "$22,000", "number_label": "FIRST WEEK", "question": "...?",
-   "before_shot": "x2", "after_shot": "l1", "hero_shot": "l1"}
-otherwise the free AI writes them from the storyboard (honest: only numbers that are in the film).
+Fixed channel look (every thumbnail): characters painted in the film's anime style with a white cut-out outline
+and a soft coloured rim glow, Poppins Black lettering with a dark outline, the key word in an accent box, the small
+gold M&M mark top-left, nothing in the bottom-right corner (YouTube puts the video length there).
+Each concept's layout places the character, object and words where they read best at phone size.
 """
 import io
 import json
 import os
-import subprocess
 import sys
 
+import cv2
 import numpy as np
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-sys.path.insert(0, os.path.join(ROOT, "story_test"))
+TF = json.load(open(os.path.join(ROOT, "studio", "thumb_formats.json")))
+W, H = 1280, 720
 GOLD = (255, 200, 90)
-ACCENTS = [(255, 200, 90), (120, 220, 255), (255, 120, 120), (150, 255, 170), (255, 160, 220)]
-LAYOUTS = ["face_words", "big_number", "before_after", "question", "scene_title"]
+INK = (14, 12, 20)
+FB = os.path.join(ROOT, "assets", "fonts", "Poppins-Black.ttf")
 HIST = os.path.join(ROOT, "data", "thumbs")
 
 
-def fonts():
-    from ep1 import FONT_B, FONT_M, font
-    return (lambda s: font(FONT_B, s)), (lambda s: font(FONT_M, s))
+def font(size):
+    return ImageFont.truetype(FB, int(size))
 
 
-def frame(film_dir, sb, timeline, shot, tag):
-    """Clean picture of a shot (middle of its first beat), 1280x720."""
-    t = None
-    for b in timeline:
-        if shot and (shot in b["shots"] or any(shot in s for s in b["shots"] if s.startswith("call:"))):
-            t = (b["t0"] + b["t1"]) / 2
+# ------------------------------------------------------------------ choosing the painted takes
+def takes(pdir, iid, cut):
+    d = os.path.join(pdir, "thumb")
+    suf = "_cut.png" if cut else ".png"
+    fs = sorted(f for f in os.listdir(d) if f.startswith(iid + "_") and f.endswith(suf)
+                and (cut or not f.endswith("_cut.png")))
+    return [os.path.join(d, f) for f in fs]
+
+
+def cut_ok(path):
+    """Heuristic quality of a cut-out: head not cut off at the top, subject not tiny, one solid piece."""
+    a = np.asarray(Image.open(path).convert("RGBA"))[:, :, 3]
+    if a.max() == 0:
+        return -1.0
+    top = (a[:6] > 128).mean()
+    cover = (a > 128).mean()
+    n, _, stats, _ = cv2.connectedComponentsWithStats((a > 128).astype(np.uint8))
+    big = sorted(stats[1:, 4], reverse=True)
+    frag = (sum(big[1:]) / big[0]) if len(big) > 1 else 0
+    return round(1.0 - 3 * top - 2 * frag - (0.5 if cover < 0.12 else 0), 3)
+
+
+def best_take(paths, face=None, want=""):
+    """AI vision picks the take most like the character's approved face, with the wanted expression and no broken
+    hands or faces; heuristics alone if the AI is unavailable."""
+    paths = [p for p in paths if cut_ok(p) > 0] or paths
+    if len(paths) == 1:
+        return paths[0]
+    try:
+        from studio import ai
+        imgs = [] if face is None else [open(face, "rb").read()]
+        for p in paths:
+            im = Image.open(p).convert("RGBA")
+            bg = Image.new("RGB", im.size, (128, 128, 128))
+            bg.paste(im, mask=im.split()[3])
+            b = io.BytesIO()
+            bg.resize((384, 384)).save(b, "JPEG", quality=85)
+            imgs.append(b.getvalue())
+        r = ai.generate(("The first picture is a character's reference face. " if face else "")
+                        + f"The next {len(paths)} pictures are takes (numbered from 0). Pick the best take for a "
+                        f"YouTube thumbnail: {want}. It must look like the same person"
+                        " as the reference, have clean anatomy (hands, eyes) and the whole head in frame. Return JSON "
+                        "{\"best\": n, \"why\": \"...\"}", want_json=True, images=imgs, max_tokens=200)
+        return paths[int(r["best"]) % len(paths)]
+    except Exception as e:
+        print(f"[thumb] AI pick unavailable ({type(e).__name__}); using the cleanest cut-out", flush=True)
+        return max(paths, key=cut_ok)
+
+
+# ------------------------------------------------------------------ drawing helpers
+def cover(path, dim=0.72, blur=2.5, sat=0.9):
+    im = Image.open(path).convert("RGB")
+    s = max(W / im.width, H / im.height)
+    im = im.resize((int(im.width * s + 0.5), int(im.height * s + 0.5)), Image.LANCZOS)
+    x, y = (im.width - W) // 2, (im.height - H) // 2
+    im = im.crop((x, y, x + W, y + H)).filter(ImageFilter.GaussianBlur(blur))
+    im = ImageEnhance.Color(im).enhance(sat)
+    return ImageEnhance.Brightness(im).enhance(dim)
+
+
+def vignette(im, strength=0.55):
+    yy, xx = np.mgrid[0:H, 0:W]
+    d = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2)
+    m = np.clip(1 - strength * np.clip(d - 0.55, 0, 1) ** 1.4, 0, 1)
+    a = np.asarray(im).astype(np.float32) * m[..., None]
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8))
+
+
+def shade_side(im, side, strength=0.6):
+    """Darken the side where the words go, so white lettering always reads."""
+    x = np.linspace(0, 1, W)
+    ramp = np.clip((0.62 - x) / 0.5, 0, 1) if side == "left" else np.clip((x - 0.38) / 0.5, 0, 1)
+    m = 1 - strength * ramp[None, :, None]
+    return Image.fromarray((np.asarray(im).astype(np.float32) * m).clip(0, 255).astype(np.uint8))
+
+
+def cutout(path, sat=1.15, contrast=1.08):
+    im = Image.open(path).convert("RGBA")
+    a = im.split()[3]
+    bb = a.point(lambda v: 255 if v > 40 else 0).getbbox()
+    im = im.crop(bb)
+    rgb = ImageEnhance.Contrast(ImageEnhance.Color(im.convert("RGB")).enhance(sat)).enhance(contrast)
+    rgb.putalpha(im.split()[3])
+    return rgb
+
+
+def comp(canvas, layer, x, y):
+    """alpha_composite that allows the layer to hang off any edge."""
+    x, y = int(x), int(y)
+    sx, sy = max(0, -x), max(0, -y)
+    if sx >= layer.width or sy >= layer.height or x >= canvas.width or y >= canvas.height:
+        return
+    canvas.alpha_composite(layer, (max(0, x), max(0, y)), (sx, sy))
+
+
+def place(canvas, cut, height, cx, bottom=None, top=None, outline=7, rim=(255, 200, 90), flip=False):
+    """Paste a cut-out with the channel's signature white outline and a soft coloured rim glow behind it."""
+    if flip:
+        cut = cut.transpose(Image.FLIP_LEFT_RIGHT)
+    s = height / cut.height
+    c = cut.resize((max(1, int(cut.width * s)), int(height)), Image.LANCZOS)
+    x = int(cx - c.width / 2)
+    y = int((bottom - c.height) if bottom is not None else top)
+    pad = 60
+    a = np.zeros((c.height + 2 * pad, c.width + 2 * pad), np.uint8)
+    a[pad:pad + c.height, pad:pad + c.width] = np.asarray(c.split()[3])
+    glow = cv2.GaussianBlur(cv2.dilate(a, np.ones((9, 9), np.uint8)), (0, 0), 22)
+    ring = cv2.dilate(a, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * outline + 1, 2 * outline + 1)))
+    ring = cv2.GaussianBlur(ring, (0, 0), 1.0)
+    layer = Image.new("RGBA", (a.shape[1], a.shape[0]), rim + (0,))
+    layer.putalpha(Image.fromarray((glow * 0.85).astype(np.uint8)))
+    comp(canvas, layer, x - pad, y - pad)
+    white = Image.new("RGBA", layer.size, (255, 255, 255, 0))
+    white.putalpha(Image.fromarray(ring))
+    comp(canvas, white, x - pad, y - pad)
+    comp(canvas, c, x, y)
+    return (x, y, x + c.width, y + c.height)
+
+
+def text_block(canvas, words, box, align="left", accent=GOLD, key=None, max_size=150, min_size=60, boxed=True):
+    """Words in up to 3 lines, as big as fit in box. The key line (default: the last) sits in an accent box with dark
+    letters - the channel's signature lettering."""
+    d = ImageDraw.Draw(canvas)
+    x0, y0, x1, y1 = box
+    ws = words.upper().split()
+    best = None
+    for size in range(max_size, min_size - 1, -4):
+        f = font(size)
+        for n in range(1, min(3, len(ws)) + 1):
+            # split words into n lines as evenly as possible by width
+            lines, cur = [], []
+            target = d.textlength(" ".join(ws), font=f) / n
+            for w in ws:
+                if cur and d.textlength(" ".join(cur + [w]), font=f) > target * 1.15 and len(lines) < n - 1:
+                    lines.append(" ".join(cur))
+                    cur = []
+                cur.append(w)
+            lines.append(" ".join(cur))
+            lw = max(d.textlength(l, font=f) for l in lines) + (40 if boxed else 0)
+            lh = int(size * 1.12)
+            if lw <= x1 - x0 and lh * len(lines) <= y1 - y0:
+                best = (size, lines)
+                break
+        if best:
             break
-    if t is None:
-        t = timeline[len(timeline) // 3]["t0"] + 1
-    clean = os.path.join(film_dir, "clean_no_text.mp4")
-    src = clean if os.path.exists(clean) else os.path.join(film_dir, f"{sb['film']}.mp4")
-    png = os.path.join(film_dir, f"_th_{tag}.png")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{t:.2f}", "-i", src, "-frames:v", "1", png],
-                   check=True)
-    im = Image.open(png).convert("RGB")
-    w, h = im.size
-    bar = int(h * 0.09)
-    im = im.crop((0, bar, w, h - bar)).resize((1280, 720), Image.LANCZOS)
-    return ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.25)).enhance(1.12)
-
-
-def shade(im, side, strength=175):
-    m = Image.new("L", im.size, 0)
-    d = ImageDraw.Draw(m)
-    if side == "left":
-        d.rectangle([0, 0, 740, 720], fill=strength)
-    elif side == "right":
-        d.rectangle([540, 0, 1280, 720], fill=strength)
-    else:
-        d.rectangle([0, 420, 1280, 720], fill=strength)
-    m = m.filter(ImageFilter.GaussianBlur(110))
-    return Image.composite(Image.new("RGB", im.size, (8, 8, 14)), im, m)
-
-
-def wrap(d, text, f, maxw):
-    lines, cur = [], ""
-    for wd in text.split():
-        if d.textlength((cur + " " + wd).strip(), font=f) > maxw and cur:
-            lines.append(cur)
-            cur = wd
-        else:
-            cur = (cur + " " + wd).strip()
-    return lines + [cur]
-
-
-def big_text(im, text, x, y, size, maxw, accent, last_gold=True, align="left"):
-    B, _ = fonts()
-    d = ImageDraw.Draw(im)
-    f = B(size)
-    lines = wrap(d, text.upper(), f, maxw)
-    while len(lines) > 3 and size > 70:
-        size -= 10
-        f = B(size)
-        lines = wrap(d, text.upper(), f, maxw)
-    lh = int(size * 1.08)
-    y0 = y - len(lines) * lh // 2
+    if not best:
+        best = (min_size, [" ".join(ws)])
+    size, lines = best
+    f = font(size)
+    lh = int(size * 1.12)
+    y = y0 + ((y1 - y0) - lh * len(lines)) // 2
+    k = len(lines) - 1 if key is None else key
+    stroke = max(6, size // 11)
     for i, ln in enumerate(lines):
         tw = d.textlength(ln, font=f)
-        xx = x if align == "left" else (x - tw if align == "right" else x - tw / 2)
-        col = accent if (last_gold and i == len(lines) - 1) else (255, 255, 255)
-        d.text((xx, y0 + i * lh), ln, font=f, fill=col, stroke_width=max(6, size // 14), stroke_fill=(10, 8, 12))
+        x = x0 if align == "left" else (x1 - tw if align == "right" else (x0 + x1 - tw) / 2)
+        if i == k and boxed and len(lines) > 1 or (i == k and boxed and len(ws) <= 2):
+            bx = (x - 18, y + size * 0.12, x + tw + 18, y + lh * 0.98)
+            d.rounded_rectangle((bx[0] + 8, bx[1] + 10, bx[2] + 8, bx[3] + 10), radius=14, fill=INK)
+            d.rounded_rectangle(bx, radius=14, fill=accent)
+            d.text((x, y - size * 0.06), ln, font=f, fill=INK)
+        else:
+            d.text((x + 6, y + 8 - size * 0.06), ln, font=f, fill=INK, stroke_width=stroke, stroke_fill=INK)
+            d.text((x, y - size * 0.06), ln, font=f, fill=accent if (i == k and not boxed) else (255, 255, 255),
+                   stroke_width=stroke, stroke_fill=INK)
+        y += lh
+    return size
 
 
-def brand(im):
-    """The channel mark: gold badge with M&M, always top-left."""
-    B, _ = fonts()
-    d = ImageDraw.Draw(im, "RGBA")
-    d.rounded_rectangle([28, 26, 150, 84], radius=14, fill=GOLD + (245,))
-    f = B(36)
+def brand(canvas):
+    d = ImageDraw.Draw(canvas)
+    d.rounded_rectangle([22, 20, 118, 62], radius=10, fill=GOLD)
+    f = font(26)
     tw = d.textlength("M&M", font=f)
-    d.text((89 - tw / 2, 33), "M&M", font=f, fill=(20, 16, 10))
+    d.text((70 - tw / 2, 22), "M&M", font=f, fill=INK)
 
 
-def layout_face_words(sb, th, film_dir, tl, accent, side):
-    im = shade(frame(film_dir, sb, tl, th.get("hero_shot"), "hero"), side)
-    x = 60 if side == "left" else 1220
-    big_text(im, th["words"], x, 390, 118, 660, accent, align="left" if side == "left" else "right")
-    return im
+# ------------------------------------------------------------------ layouts
+def build(c, pieces, accent):
+    side = c.get("side", "right")
+    tx = (50, 640) if side == "right" else (640, 1230)  # text area: opposite the character
+    cx = 0.72 * W if side == "right" else 0.28 * W
+    flip_main = False
+    lay = c["layout"]
+    if lay == "before_after":
+        left = cover(pieces["bg"], dim=0.6, sat=0.5)
+        right = cover(pieces["bg2"], dim=0.85, sat=1.1)
+        m = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(m).polygon([(W * 0.56, 0), (W, 0), (W, H), (W * 0.44, H)], fill=255)
+        bg = Image.composite(right, left, m)
+    else:
+        bg = cover(pieces["bg"], dim=0.62 if lay != "face_only" else 0.75)
+    if lay in ("face_text_split", "number_hero", "object_hero"):
+        bg = shade_side(bg, "left" if side == "right" else "right")
+    canvas = vignette(bg).convert("RGBA")
+    rim = accent
+    if lay == "face_text_split":
+        place(canvas, cutout(pieces["char"]), H * 1.08, cx, bottom=H + 30, rim=rim, flip=flip_main)
+        text_block(canvas, c["words"], (tx[0], 120, tx[1], 600), align="left" if side == "right" else "right",
+                   accent=accent)
+    elif lay == "face_only":
+        place(canvas, cutout(pieces["char"]), H * 1.18, W * (0.58 if side == "right" else 0.42), bottom=H + 60,
+              rim=rim)
+    elif lay == "number_hero":
+        place(canvas, cutout(pieces["char"]), H * 1.0, W * (0.77 if side == "right" else 0.23), bottom=H + 20,
+              rim=rim)
+        d = ImageDraw.Draw(canvas)
+        num = c["number"]
+        size = 420
+        while d.textlength(num, font=font(size)) > (tx[1] - tx[0]) and size > 120:
+            size -= 10
+        f = font(size)
+        nw = d.textlength(num, font=f)
+        nx = tx[0] if side == "right" else tx[1] - nw
+        d.text((nx + 10, 40 + 14), num, font=f, fill=INK, stroke_width=16, stroke_fill=INK)
+        d.text((nx, 40), num, font=f, fill=accent, stroke_width=14, stroke_fill=INK)
+        text_block(canvas, c.get("label", ""), (tx[0], 40 + int(size * 1.05), tx[1], 690),
+                   align="left" if side == "right" else "right", accent=accent, max_size=96, boxed=False, key=-1)
+    elif lay == "object_hero":
+        obj = cutout(pieces["obj"], sat=1.2)
+        ox = W * (0.36 if side == "right" else 0.64)
+        place(canvas, obj, H * 0.66, ox, top=H * 0.30, outline=5, rim=(255, 255, 255))
+        place(canvas, cutout(pieces["char"]), H * 0.98, W * (0.83 if side == "right" else 0.17), bottom=H + 20,
+              rim=rim)
+        text_block(canvas, c["words"], (tx[0], 70, tx[1] + 40, 230), align="left" if side == "right" else "right",
+                   accent=accent, max_size=130)
+    elif lay == "two_characters":
+        place(canvas, cutout(pieces["char2"]), H * 0.98, W * (0.24 if side == "right" else 0.76), bottom=H + 20,
+              rim=(150, 200, 255))
+        place(canvas, cutout(pieces["char"]), H * 1.0, W * (0.76 if side == "right" else 0.24), bottom=H + 20,
+              rim=rim)
+        text_block(canvas, c["words"], (W * 0.30, 470, W * 0.70, 690), align="center", accent=accent, max_size=120)
+    elif lay == "before_after":
+        place(canvas, cutout(pieces["before"], sat=0.55), H * 1.02, W * 0.25, bottom=H + 30, rim=(120, 150, 200))
+        place(canvas, cutout(pieces["after"]), H * 1.05, W * 0.75, bottom=H + 30, rim=accent)
+        d = ImageDraw.Draw(canvas)
+        d.polygon([(W * 0.47, H * 0.42), (W * 0.55, H * 0.5), (W * 0.47, H * 0.58)], fill=accent, outline=INK,
+                  width=6)
+        lb, la = (c.get("labels") or ["BEFORE", "AFTER"])[:2]
+        text_block(canvas, lb, (30, 40, W * 0.46, 170), align="left", accent=(200, 210, 230), max_size=84,
+                   boxed=False, key=-1)
+        text_block(canvas, la, (W * 0.56, 40, W - 30, 170), align="right", accent=accent, max_size=96, boxed=True)
+    brand(canvas)
+    return canvas.convert("RGB")
 
 
-def layout_big_number(sb, th, film_dir, tl, accent, side):
-    im = shade(frame(film_dir, sb, tl, th.get("hero_shot"), "hero"), side, 190)
-    B, _ = fonts()
-    d = ImageDraw.Draw(im)
-    x = 60 if side == "left" else 1220
-    num = th["number"]
-    size = 190
-    f = B(size)
-    while d.textlength(num, font=f) > 700 and size > 100:
-        size -= 10
-        f = B(size)
-    tw = d.textlength(num, font=f)
-    d.text((x if side == "left" else x - tw, 240), num, font=f, fill=accent, stroke_width=12, stroke_fill=(10, 8, 12))
-    lab = th.get("number_label", "").upper()
-    if lab:
-        f2 = B(64)
-        lw = d.textlength(lab, font=f2)
-        d.text((x if side == "left" else x - lw, 470), lab, font=f2, fill=(255, 255, 255), stroke_width=6,
-               stroke_fill=(10, 8, 12))
-    return im
-
-
-def layout_before_after(sb, th, film_dir, tl, accent, side):
-    a = ImageEnhance.Color(frame(film_dir, sb, tl, th.get("before_shot"), "before")).enhance(0.35)  # the low point
-    b = frame(film_dir, sb, tl, th.get("after_shot"), "after")
-    im = Image.new("RGB", (1280, 720))
-    im.paste(a.crop((320, 0, 960, 720)), (0, 0))
-    im.paste(b.crop((320, 0, 960, 720)), (640, 0))
-    d = ImageDraw.Draw(im)
-    d.rectangle([628, 0, 652, 720], fill=(10, 8, 12))
-    d.polygon([(612, 300), (680, 360), (612, 420)], fill=accent)  # arrow: from struggle to success
-    B, _ = fonts()
-    for x, t, c in ((40, th.get("before_label", "BEFORE"), (235, 235, 235)),
-                    (690, th.get("after_label", "AFTER"), accent)):
-        d.text((x, 600), t.upper(), font=B(76), fill=c, stroke_width=7, stroke_fill=(10, 8, 12))
-    return im
-
-
-def layout_question(sb, th, film_dir, tl, accent, side):
-    im = shade(frame(film_dir, sb, tl, th.get("hero_shot"), "hero"), "bottom", 200)
-    big_text(im, th.get("question") or (th["words"] + "?"), 640, 585, 92, 1160, accent, align="center")
-    return im
-
-
-def layout_scene_title(sb, th, film_dir, tl, accent, side):
-    im = shade(frame(film_dir, sb, tl, th.get("scene_shot") or th.get("after_shot"), "scene"), side, 160)
-    x = 60 if side == "left" else 1220
-    big_text(im, sb.get("title", th["words"]), x, 390, 104, 640, accent, align="left" if side == "left" else "right")
-    return im
-
-
-BUILD = {"face_words": layout_face_words, "big_number": layout_big_number, "before_after": layout_before_after,
-         "question": layout_question, "scene_title": layout_scene_title}
+# ------------------------------------------------------------------ checks, similarity, choice
+def phone_check(im, c):
+    """What a viewer sees on a phone feed (about 246 px wide): returns problems in plain words."""
+    small = im.resize((TF["rules"]["phone_width"], int(TF["rules"]["phone_width"] * 9 / 16)), Image.LANCZOS)
+    g = np.asarray(small.convert("L")).astype(np.float32)
+    probs = []
+    if g.std() < 38:
+        probs.append("low contrast at phone size")
+    if c["layout"] != "face_only" and len(str(c.get("words", "")).split()) > TF["rules"]["max_words"]:
+        probs.append("too many words")
+    br = np.asarray(im.resize((64, 36)).convert("RGB")).astype(int)
+    redwhiteblack = np.mean((br.max(2) < 40) | (br.min(2) > 225) | ((br[..., 0] > 180) & (br[..., 1] < 60)))
+    if redwhiteblack > 0.55:
+        probs.append("mostly red/white/black - blends into YouTube's own interface")
+    return probs
 
 
 def phash(im):
-    """64-bit picture fingerprint (DCT of a 32x32 grey copy)."""
-    import cv2
     g = np.asarray(im.convert("L").resize((32, 32), Image.LANCZOS), np.float32)
-    c = cv2.dct(g)[:8, :8]
-    return (c > np.median(c)).flatten()
+    return (cv2.dct(g)[:8, :8] > np.median(cv2.dct(g)[:8, :8])).flatten()
 
 
-def too_close(im, layout, slug):
-    """True if this looks like one of the last 6 thumbnails of other videos (similar picture, or same layout and a
-    fairly similar picture)."""
-    idx = os.path.join(HIST, "index.json")
-    hist = [x for x in (json.load(open(idx)) if os.path.exists(idx) else []) if x["slug"] != slug]
+def history():
+    p = os.path.join(HIST, "index.json")
+    return json.load(open(p)) if os.path.exists(p) else []
+
+
+def too_close(im, c, slug):
     h = phash(im)
-    for prev in hist[-6:]:
+    for prev in [x for x in history() if x["slug"] != slug][-6:]:
         dist = int(np.sum(h != np.array(prev["hash"], bool)))
-        if dist < 12 or (prev["layout"] == layout and dist < 22):
-            return True
-    return any(prev["layout"] == layout for prev in hist[-1:])  # never the same layout as the last video
+        if dist < 12 or (prev.get("layout") == c["layout"] and dist < 20):
+            return f"looks like the thumbnail of '{prev['slug']}'"
+    return None
 
 
-def remember(slug, im, layout):
+def remember(slug, im, c):
     os.makedirs(HIST, exist_ok=True)
-    idx = os.path.join(HIST, "index.json")
-    hist = json.load(open(idx)) if os.path.exists(idx) else []
-    hist = [x for x in hist if x["slug"] != slug] + [{"slug": slug, "layout": layout,
-                                                       "hash": phash(im).astype(int).tolist()}]
-    json.dump(hist, open(idx, "w"))
+    hist = [x for x in history() if x["slug"] != slug]
+    hist.append({"slug": slug, "layout": c["layout"], "light": c["light"], "hash": phash(im).astype(int).tolist()})
+    json.dump(hist, open(os.path.join(HIST, "index.json"), "w"))
     im.resize((320, 180)).save(os.path.join(HIST, f"{slug}.jpg"), quality=80)
 
 
-def words_for(sb):
-    th = dict(sb.get("thumbnail", {}))
-    if th.get("words"):
-        return th
-    try:
-        from studio import ai
-        subs = " ".join((l.get("sub") or l["text"]) for l in sb["lines"])[:6000]
-        r = ai.generate("Write honest YouTube thumbnail text for this animated true story. JSON with: words (2-4 "
-                        "punchy words), number (the single most striking money or user number that appears in the "
-                        "lines, written as on screen, e.g. $22,000), number_label (2-3 words), question (max 6 "
-                        "words, ends with ?), before_label (1-2 words), after_label (1-2 words). No lies, no emoji."
-                        f"\nTITLE: {sb['title']}\nLINES: {subs}", want_json=True, max_tokens=400)
-        th.update({k: v for k, v in r.items() if isinstance(v, str) and v})
-    except Exception as e:
-        print(f"[thumb] AI words unavailable: {e}", flush=True)
-    th.setdefault("words", sb["title"])
-    return th
+def ai_choose(ims, title):
+    from studio import ai
+    imgs = []
+    for im in ims:
+        b = io.BytesIO()
+        im.resize((480, 270)).save(b, "JPEG", quality=85)
+        imgs.append(b.getvalue())
+    r = ai.generate(f"You judge YouTube thumbnails for an animated true-story channel. Video title: '{title}'. "
+                    f"Here are {len(imgs)} options (numbered from 0), shown at phone size. Score each 1-10 on: one "
+                    "clear focal point, the face/emotion reads instantly, words readable, makes you curious without "
+                    "lying, stands out in a feed. Return JSON {\"scores\": [..], \"best\": n, \"why\": \"one "
+                    "sentence\"}", want_json=True, images=imgs, max_tokens=300)
+    return int(r.get("best", 0)) % len(ims), r
 
 
-def shots_for(sb, th):
-    talk = [l.get("talk") for l in sb["lines"] if l.get("talk") and l["talk"] not in ("L", "R")]
-    solo = lambda moods: [b["shots"][0] for b in sb["beats"] if b.get("mood") in moods and "lines" in b  # noqa
-                          and not b["shots"][0].startswith("call:") and b["shots"][0] != "end"]
-    low, high = solo(("low", "tension")), solo(("hype", "climb"))
-    th.setdefault("hero_shot", talk[len(talk) // 2] if talk else (high or low or [None])[0])
-    th.setdefault("before_shot", low[0] if low else th["hero_shot"])
-    th.setdefault("after_shot", high[-1] if high else th["hero_shot"])
-    return th
-
-
-def choose(im_list):
-    """Let the free AI vision model pick the clearest at phone size; falls back to the first."""
-    try:
-        from studio import ai
-        imgs = []
-        for _, im in im_list:
-            b = io.BytesIO()
-            im.resize((480, 270)).save(b, "JPEG", quality=85)
-            imgs.append(b.getvalue())
-        r = ai.generate(f"These are {len(imgs)} YouTube thumbnails (in order 0..). Which is clearest and most "
-                        "intriguing at phone size, with readable text and a clear focal point? Return JSON "
-                        "{\"best\": n, \"why\": \"...\"}", want_json=True, images=imgs, max_tokens=300)
-        return int(r.get("best", 0)) % len(im_list)
-    except Exception:
-        return 0
-
-
-def make(slug, film_dir, seed=None):
-    sb = json.load(open(os.path.join(ROOT, "episodes", slug, "storyboard.json"), encoding="utf-8"))
-    tl = json.load(open(os.path.join(film_dir, "timeline.json")))
-    th = shots_for(sb, words_for(sb))
-    rng = np.random.default_rng(seed if seed is not None else sum(map(ord, slug)))
-    order = [str(x) for x in rng.permutation(LAYOUTS)]
-    if not th.get("number"):
-        order = [x for x in order if x != "big_number"]
+def make(slug, pdir, out):
+    plan = json.load(open(os.path.join(pdir, "thumbnail.json")))
+    os.makedirs(out, exist_ok=True)
+    accents = TF["dimensions"]["accent"]
     made = []
-    for k, lay in enumerate(order):
-        if len(made) == 3:
-            break
-        accent = GOLD if not made else ACCENTS[int(rng.integers(1, len(ACCENTS)))]
-        side = ["left", "right"][int(rng.integers(2))]
-        try:
-            im = BUILD[lay](sb, th, film_dir, tl, accent, side)
-        except Exception as e:
-            print(f"[thumb] {lay}: {type(e).__name__} {e}", flush=True)
-            continue
-        brand(im)
-        if too_close(im, lay, slug):
-            print(f"[thumb] {lay}: too close to a recent thumbnail, skipped", flush=True)
-            continue
-        made.append((lay, im))
+    for c in plan["concepts"]:
+        pieces = {}
+        for it in plan["paint"]:
+            if not it["id"].startswith(c["id"] + "_"):
+                continue
+            key = it["id"].split("_", 1)[1]
+            face = None
+            if it.get("who"):
+                face = os.path.join(ROOT, "char_bank", plan["chars"][it["who"]]["face"])
+            paths = takes(pdir, it["id"], cut=it["kind"] != "bg")
+            if not paths:
+                print(f"[thumb] missing paintings for {it['id']}", flush=True)
+                break
+            pieces[key] = best_take(paths, face, f"{c.get('emotion', '')} expression" if face else "") \
+                if it["kind"] != "bg" else paths[0]
+        else:
+            try:
+                im = build(c, pieces, tuple(accents.get(c.get("accent"), GOLD)))
+            except Exception as e:
+                print(f"[thumb] {c['id']} {c['layout']}: {type(e).__name__} {e}", flush=True)
+                continue
+            probs = phone_check(im, c)
+            near = too_close(im, c, slug)
+            if near:
+                probs.append(near)
+            made.append((c, im, probs))
+            print(f"[thumb] {c['id']} {c['layout']}: {'; '.join(probs) or 'ok'}", flush=True)
     if not made:
-        raise SystemExit("no thumbnail was different enough from recent ones")
-    for i, (lay, im) in enumerate(made, 1):
-        im.save(os.path.join(film_dir, f"thumbnail_{i}.png"))
-    best = choose(made)
-    lay, im = made[best]
-    im.save(os.path.join(film_dir, "thumbnail.png"))
-    remember(slug, im, lay)
-    print(f"[thumb] chose {lay} (of {', '.join(x for x, _ in made)})", flush=True)
-    return os.path.join(film_dir, "thumbnail.png")
+        raise SystemExit("no thumbnail could be built")
+    ok = [m for m in made if not any("looks like" in p for p in m[2])] or made
+    for i, (c, im, _) in enumerate(made, 1):
+        im.save(os.path.join(out, f"thumbnail_{i}.png"))
+    try:
+        best, judge = ai_choose([m[1] for m in ok], plan["title"])
+    except Exception as e:
+        best, judge = 0, {"why": f"AI judge unavailable ({type(e).__name__}); first clean option"}
+    c, im, _ = ok[best]
+    im.save(os.path.join(out, "thumbnail.png"))
+    sheet = Image.new("RGB", (640 * len(made), 360))
+    for i, (_, m, _) in enumerate(made):
+        sheet.paste(m.resize((640, 360)), (640 * i, 0))
+    sheet.save(os.path.join(out, "thumbs_sheet.jpg"), quality=88)
+    remember(slug, im, c)
+    choice = {"slug": slug, "chosen": made.index(ok[best]) + 1, "judge": judge,
+              "options": [{"n": i + 1, "layout": m[0]["layout"], "emotion": m[0].get("emotion"),
+                           "text": m[0].get("text"), "light": m[0].get("light"), "accent": m[0].get("accent"),
+                           "words": m[0].get("words") or m[0].get("number"), "why": m[0].get("why"),
+                           "problems": m[2]} for i, m in enumerate(made)]}
+    os.makedirs(os.path.join(ROOT, "episodes", slug), exist_ok=True)
+    json.dump(choice, open(os.path.join(ROOT, "episodes", slug, "thumb_choice.json"), "w"), indent=1)
+    print(f"[thumb] chose {choice['chosen']} ({c['layout']}): {judge.get('why', '')}", flush=True)
+    return choice
 
 
 if __name__ == "__main__":
-    print(make(sys.argv[1], sys.argv[2]))
+    print(json.dumps(make(sys.argv[1], sys.argv[2], sys.argv[3]), indent=1))

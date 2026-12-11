@@ -23,6 +23,9 @@ from studio import variety  # noqa: E402
 from studio.notify import ask_ai, telegram  # noqa: E402
 
 
+LESSONS_T = os.path.join(ROOT, "data", "thumb_lessons.json")
+
+
 def token():
     cid, sec, ref = (os.environ.get(k) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"))
     if not (cid and sec and ref):
@@ -90,6 +93,31 @@ def drop_lessons(video, res):
                   "for the script writer to avoid this next time. No preamble.", max_tokens=80)
 
 
+def thumb_lessons(led):
+    """Compare the best and worst thumbnails by click score and write 1-2 lessons with the reason why."""
+    from studio import ai
+    vids = sorted([v for v in led["videos"] if v.get("results", {}).get("thumb_score") is not None
+                   and os.path.exists(os.path.join(ROOT, "data", "thumbs", f"{v['slug']}.jpg"))],
+                  key=lambda v: v["results"]["thumb_score"])
+    if len(vids) < 3:
+        return None
+    pick = [vids[-1], vids[-2], vids[0], vids[1]] if len(vids) >= 4 else [vids[-1], vids[0]]
+    imgs = [open(os.path.join(ROOT, "data", "thumbs", f"{v['slug']}.jpg"), "rb").read() for v in pick]
+    info = [{"n": i, "title": v["title"], "thumbnail": v.get("thumb"), "ctr": v["results"].get("ctr"),
+             "avg_view_pct": v["results"].get("avg_view_pct"), "score": v["results"]["thumb_score"]}
+            for i, v in enumerate(pick)]
+    old = json.load(open(LESSONS_T)) if os.path.exists(LESSONS_T) else []
+    r = ai.generate("These are our channel's best and worst YouTube thumbnails by click score (score already "
+                    "discounts clicks where viewers left early). Data: " + json.dumps(info) +
+                    f"\nLessons we already have: {json.dumps(old[-8:])}\nWrite 1-2 NEW short lessons for the next "
+                    "thumbnails, each with the reason (what the viewer sees or feels). Must stay honest - no lessons "
+                    "that push misleading pictures. JSON {\"lessons\": [\"...\"]}", want_json=True, images=imgs,
+                    max_tokens=400)
+    new = [x for x in r.get("lessons", []) if isinstance(x, str) and x not in old]
+    json.dump((old + new)[-12:], open(LESSONS_T, "w"), indent=1)
+    return new
+
+
 def main():
     led = variety.load_ledger()
     tok = None
@@ -109,7 +137,14 @@ def main():
             except Exception as e:
                 print(f"[analytics] {v['slug']}: {type(e).__name__} {e}", flush=True)
     led = variety.learn(led)
+    from studio import thumb_plan
+    led = thumb_plan.learn(led)
     variety.save_ledger(led)
+    try:
+        tl = thumb_lessons(led)
+    except Exception as e:
+        tl = None
+        print(f"[analytics] thumbnail lessons: {type(e).__name__} {e}", flush=True)
     lines = ["Weekly channel report"]
     for v in led["videos"]:
         r = v.get("results", {})
@@ -119,6 +154,11 @@ def main():
     if len(lines) == 1:
         lines.append("No YouTube results yet (channel not connected or nothing published). Formats used so far:")
         lines += [f"- {v['title']}: {', '.join(v['recipe'].values())}" for v in led["videos"]]
+    sc = thumb_plan.thumb_scores(led)
+    lines += ["", "Thumbnails - best so far: " + ", ".join(
+        f"{d} '{max(o, key=lambda k: o[k][0] / sum(o[k]))}'" for d, o in sc.items())]
+    if tl:
+        lines += ["New thumbnail lessons: " + " | ".join(tl)]
     lines += ["", variety.report(led), "", "Next video's suggested format:"]
     nxt = variety.choose(led)
     lines += [f"- {d}: {o}" for d, o in nxt.items()]

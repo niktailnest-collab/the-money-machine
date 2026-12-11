@@ -67,20 +67,9 @@ jobs:
         if: success()
         run: |
           if [ -f "episodes/$EP/description.md" ]; then python studio/describe.py "$EP" out/film/timeline.json out/film/description.txt > /dev/null; fi
-      - name: Thumbnail
-        if: success()
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: |
-          python studio/thumbnail.py "$EP" out/film || echo "thumbnail skipped"
-          # keep the thumbnail history so the next video's thumbnail can't look like this one
-          git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
-          git add data/thumbs && git commit -q -m "thumbnail history: $EP" && (git pull -q --rebase && git push -q) || true
       - name: Publish
         if: always()
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          gh release create "film-${EP}-${{ github.run_number }}" out/film/*.mp4 out/film/*.txt out/film/thumbnail*.png out/film/_tmp/mix.wav out/film/timeline.json --prerelease \
+          gh release create "film-${EP}-${{ github.run_number }}" out/film/*.mp4 out/film/*.txt out/film/_tmp/mix.wav out/film/timeline.json --prerelease \
             --repo ${{ github.repository }} --title "Film ${EP} cut ${{ github.run_number }}" --notes "From $TAGS"

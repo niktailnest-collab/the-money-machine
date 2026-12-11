@@ -10,8 +10,9 @@ Everything runs by itself on free services. You talk to it through your Telegram
 4. If there are new people, you get a link with **6 faces and 3 voices** each. Reply `/cast danny 2 1`
    (face 2, voice 1) for each person.
 5. Pictures and voices are made (1-2 hours), the best pictures are picked automatically, and the film, its trailer
-   Short, thumbnail and description are cut (about 1 hour).
-6. You get a link to **watch the film**. Reply `/approve`, or `/change <notes>` - only the affected lines and
+   Short and description are cut (about 1 hour). Then **3 thumbnails** are painted from scratch with the same
+   characters and built in 3 different layouts (about 40 minutes); the AI picks one and says why.
+6. You get links to **the thumbnails** and **the film**. `/thumb 2` picks a different thumbnail. Reply `/approve`, or `/change <notes>` - only the affected lines and
    pictures are redone.
 7. After approval it uploads the film and the trailer Short to YouTube as **private** videos and sends you the links.
    `/publish` makes them public (until Google's audit passes, publish them in YouTube Studio instead).

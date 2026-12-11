@@ -40,7 +40,7 @@ from studio import notify  # noqa: E402
 STATE = os.path.join(ROOT, "data", "state.json")
 REPO = os.environ.get("GITHUB_REPOSITORY", "niktailnest-collab/the-money-machine")
 NOW = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0, tzinfo=None).isoformat() + "Z"
-STEP_TIMEOUT_H = {"research": 2, "write": 2, "cast": 8, "paint": 10, "pick": 2, "cut": 4, "upload": 2}
+STEP_TIMEOUT_H = {"thumb_plan": 1, "thumb_paint": 4, "thumb_make": 1, "research": 2, "write": 2, "cast": 8, "paint": 10, "pick": 2, "cut": 4, "upload": 2}
 
 
 # ---------------------------------------------------------------- small helpers
@@ -139,7 +139,7 @@ def start_kaggle(st, slug, job, lines="", shots=""):
     v = st["videos"][slug]
     write_file("kaggle/RUN", f"{job}\n{slug}\n{lines}\n{shots}\n")
     commit_push(f"Conductor: Kaggle {job} for {slug}")
-    set_step(v, "cast" if job == "cast" else "paint", dispatch("kaggle_run.yml"))
+    set_step(v, {"cast": "cast", "thumb": "thumb_paint"}.get(job, "paint"), dispatch("kaggle_run.yml"))
 
 
 def start_pick(st, slug, tag):
@@ -158,6 +158,20 @@ def start_cut(st, slug):
     set_step(v, "cut", dispatch("film_cut.yml"))
 
 
+def start_thumb_plan(st, slug):
+    v = st["videos"][slug]
+    write_file("ops/STEP", f"thumb_plan.py {slug}\n# {NOW}\n")
+    commit_push(f"Conductor: plan thumbnails for {slug}")
+    set_step(v, "thumb_plan", dispatch("studio_step.yml"))
+
+
+def start_thumb_make(st, slug):
+    v = st["videos"][slug]
+    write_file("episodes/THUMB", f"{slug}\n{v['thumb_kaggle_tag']}\n# {NOW}\n")
+    commit_push(f"Conductor: build thumbnails for {slug}")
+    set_step(v, "thumb_make", dispatch("thumb_make.yml"))
+
+
 def needs_casting(slug):
     sb = json.load(open(os.path.join(ROOT, "episodes", slug, "storyboard.json")))
     return [c for c, x in sb["chars"].items() if x.get("cast") and not (x.get("face") and x.get("voice"))]
@@ -171,7 +185,9 @@ def retry(st, slug):
     {"research": lambda: start_research(st, slug), "write": lambda: start_write(st, slug, v.get("notes", "")),
      "pick": lambda: start_pick(st, slug, v["kaggle_tag"]), "cut": lambda: start_cut(st, slug),
      "cast": lambda: start_kaggle(st, slug, "cast"), "paint": lambda: start_kaggle(st, slug, "film"),
-     "upload": lambda: (write_file("episodes/UPLOAD", f"{slug}\n{v['film_tag']}\n# {NOW}\n"),
+     "thumb_plan": lambda: start_thumb_plan(st, slug), "thumb_paint": lambda: start_kaggle(st, slug, "thumb"),
+     "thumb_make": lambda: start_thumb_make(st, slug),
+     "upload": lambda: (write_file("episodes/UPLOAD", f"{slug}\n{v['film_tag']}\n{v.get('thumbs_tag', '')}\n# {NOW}\n"),
                         commit_push(f"Conductor: upload {slug}"),
                         set_step(v, "upload", dispatch("film_upload.yml")))}[step]()
 
@@ -264,11 +280,28 @@ def advance(st, slug):
             + "Check them in YouTube Studio, then reply /publish to make them public (or publish them in Studio).")
         set_step(v, "done")
     elif v["step"] == "cut":
-        tag = latest_release(f"film-{slug}")
-        v["film_tag"] = tag
-        say(f"🎬 {v.get('title', slug)} is ready to watch (film, trailer Short, description and 3 thumbnails):\n"
-            f"https://github.com/{REPO}/releases/tag/{tag}\n\nthumbnail.png is the one the AI picked; "
-            "thumbnail_1/2/3.png are the options. Reply /thumb 1, 2 or 3 to choose another.\n"
+        v["film_tag"] = latest_release(f"film-{slug}")
+        if not v.get("thumbs_tag"):
+            start_thumb_plan(st, slug)  # thumbnails are painted fresh for every video, after the film is cut
+            return
+        say(f"🎬 {v.get('title', slug)} was cut again with your changes:\n"
+            f"https://github.com/{REPO}/releases/tag/{v['film_tag']}\n\nReply /approve, or /change <what to change>.")
+        set_step(v, "film_review", waiting="your OK on the film")
+    elif v["step"] == "thumb_plan":
+        start_kaggle(st, slug, "thumb")
+    elif v["step"] == "thumb_paint":
+        v["thumb_kaggle_tag"] = latest_release(f"kaggle-thumb-{slug}")
+        start_thumb_make(st, slug)
+    elif v["step"] == "thumb_make":
+        v["thumbs_tag"] = latest_release(f"thumbs-{slug}")
+        tag = v["film_tag"]
+        ch = json.load(open(os.path.join(d, "thumb_choice.json")))
+        say(f"🖼 Thumbnails ready (AI pick: {ch['chosen']} - {ch['judge'].get('why', '')}):\n"
+            f"https://github.com/{REPO}/releases/tag/{v['thumbs_tag']}\n"
+            + "\n".join(f"{o['n']}. {o['layout']}: {o.get('words') or '(no text)'}" for o in ch["options"]))
+        say(f"🎬 {v.get('title', slug)} is ready to watch (film, trailer Short and description):\n"
+            f"https://github.com/{REPO}/releases/tag/{tag}\n\n"
+            "Reply /thumb 1, 2 or 3 to choose another thumbnail.\n"
             "Then /approve, or /change <what to change>.")
         set_step(v, "film_review", waiting="your OK on the film")
 
@@ -342,10 +375,17 @@ def cmd(st, text):
                 led["videos"].append({"slug": slug, "kind": "long", "title": sb.get("title", slug),
                                       "subject": v["name"], "made": NOW[:10], "youtube_id": None,
                                       "recipe": sb["recipe"], "features": variety.features(sb), "results": {}})
-                variety.save_ledger(led)
+            ch_p = os.path.join(ROOT, "episodes", slug, "thumb_choice.json")
+            if os.path.exists(ch_p):  # remember which thumbnail recipe went out, so its clicks teach the planner
+                ch = json.load(open(ch_p))
+                o = ch["options"][(sb.get("thumbnail_pick") or ch["chosen"]) - 1]
+                for x in led["videos"]:
+                    if x["slug"] == slug:
+                        x["thumb"] = {k: o[k] for k in ("layout", "emotion", "text", "light", "accent")}
+            variety.save_ledger(led)
             if os.environ.get("YT_READY"):
                 say("✅ Film approved. Uploading the film and its trailer Short to YouTube as private videos...")
-                write_file("episodes/UPLOAD", f"{slug}\n{v['film_tag']}\n# {NOW}\n")
+                write_file("episodes/UPLOAD", f"{slug}\n{v['film_tag']}\n{v.get('thumbs_tag', '')}\n# {NOW}\n")
                 commit_push(f"Conductor: upload {slug}")
                 set_step(v, "upload", dispatch("film_upload.yml"))
             else:

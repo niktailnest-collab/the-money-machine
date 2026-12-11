@@ -1,6 +1,7 @@
 name: Film - upload to YouTube (private)
 
-# episodes/UPLOAD: line 1 = episode slug, line 2 = film release tag (film-<slug>-N).
+# episodes/UPLOAD: line 1 = episode slug, line 2 = film release tag (film-<slug>-N),
+# line 3 = thumbnails release tag (thumbs-<slug>-N, optional).
 on:
   workflow_dispatch:
   push:
@@ -19,6 +20,7 @@ jobs:
       - run: |
           echo "EP=$(sed -n 1p episodes/UPLOAD | tr -d '[:space:]')" >> $GITHUB_ENV
           echo "TAG=$(sed -n 2p episodes/UPLOAD | tr -d '[:space:]')" >> $GITHUB_ENV
+          echo "TTAG=$(sed -n 3p episodes/UPLOAD | tr -d '[:space:]')" >> $GITHUB_ENV
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Download the film
@@ -26,6 +28,7 @@ jobs:
         run: |
           mkdir -p film
           gh release download "$TAG" --repo ${{ github.repository }} -D film -p "*.mp4" -p "*.txt" -p "*.png" -p "timeline.json"
+          if [ -n "$TTAG" ]; then gh release download "$TTAG" --repo ${{ github.repository }} -D film -p "thumbnail*.png" --clobber; fi
           ls -la film
       - name: Upload (private)
         env:
