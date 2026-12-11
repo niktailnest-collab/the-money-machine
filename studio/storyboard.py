@@ -126,6 +126,12 @@ def check(sb, repo=ROOT):
         errs.append(f"lines never used in a beat: {', '.join(missing)}")
     if used != [i for i in ids if i in used]:
         errs.append("beats use the lines out of order")
+    for i, b in enumerate(sb["beats"], 1):  # on-screen text must use characters the Poppins captions can draw
+        texts = [x[0] for x in b.get("badges", []) + b.get("chips", [])] + [b.get("caption", ""), b.get("bigtitle", "")]
+        for t in texts:
+            bad = sorted({ch for ch in t if ord(ch) > 255 and ch not in "·–—‘’“”…"})
+            if bad:
+                errs.append(f"beat {i}: on-screen text '{t}' has characters the font can't draw: {' '.join(bad)}")
     tr = sb.get("trailer")
     if tr:
         if not tr.get("hook"):
