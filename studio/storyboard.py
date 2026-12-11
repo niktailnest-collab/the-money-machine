@@ -49,8 +49,10 @@ def prompt(sb, sid):
     return pr
 
 
-def check(sb, repo=ROOT):
-    """Plain-language problems with a storyboard. Empty list = it can go to Kaggle."""
+def check(sb, repo=ROOT, draft=False):
+    """Plain-language problems with a storyboard. Empty list = it can go to Kaggle.
+
+    draft=True: characters still waiting for casting (\"cast\" set, no face or voice yet) are allowed."""
     errs = []
     for k in ("slug", "title", "film", "label", "disclaimer", "chars", "shots", "lines", "beats", "recap"):
         if k not in sb:
@@ -59,7 +61,13 @@ def check(sb, repo=ROOT):
         return errs
     chars, shots = sb["chars"], sb["shots"]
     for cid, c in chars.items():
-        if not os.path.exists(os.path.join(repo, "voice_bank", c.get("voice", ""))):
+        if c.get("cast") and not (c.get("face") and c.get("voice")):
+            if not draft:
+                errs.append(f"character {cid}: still needs casting (face and voice)")
+            if not c.get("desc"):
+                errs.append(f"character {cid}: needs a 'desc' for the picture prompts")
+            continue
+        if not os.path.exists(os.path.join(repo, "voice_bank", c.get("voice") or "")):
             errs.append(f"character {cid}: voice file voice_bank/{c.get('voice')} not found")
         if c.get("face"):
             if not os.path.exists(os.path.join(repo, "char_bank", c["face"])):

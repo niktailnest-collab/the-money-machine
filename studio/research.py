@@ -1,0 +1,139 @@
+"""Stage 3 research: find story candidates, then build a verified fact ledger for the chosen one.
+
+python studio/research.py topics                 -> data/topics.json (candidates with sources; owner picks one)
+python studio/research.py dossier "<name>" "<product>" <slug>
+                                                 -> episodes/<slug>/research.json (only verified claims)
+
+Fact rule: the AI must copy an exact quote from a page we actually downloaded for every claim. A claim is kept only
+if that quote really appears on that page. Numbers that come from the person themselves are marked self-reported.
+"""
+import datetime
+import json
+import os
+import re
+import sys
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from studio import ai, search, variety  # noqa: E402
+
+
+def norm(s):
+    s = s.lower().replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"').replace("–", "-")
+    return re.sub(r"[^a-z0-9$%.,' ]+", " ", re.sub(r"\s+", " ", s)).strip()
+
+
+def topics(n=8):
+    done = {v.get("subject", v["title"]).lower() for v in variety.load_ledger()["videos"]}
+    queries = ["solo founder AI app revenue interview", "indie hacker AI product $ per month story",
+               "built an AI tool in a weekend revenue", "AI startup bootstrapped one person million revenue",
+               "starter story AI business founder", "student built AI app revenue"]
+    found = []
+    for q in queries:
+        found += search.search(q, 8)
+        time.sleep(2)
+    for h in search.hn("AI revenue solo", 15) + search.hn("Show HN AI made", 10):
+        found.append({"title": h["title"], "url": h["url"], "snippet": f"Hacker News, {h.get('points')} points"})
+    seen, items = set(), []
+    for f in found:
+        if f["url"] not in seen:
+            seen.add(f["url"])
+            items.append(f)
+    prompt = (
+        "You pick stories for a YouTube channel about REAL people who used AI to build a business and make money. "
+        "From the search results below, list up to %d different people whose story is well documented in public "
+        "(interviews, their own posts, revenue they shared). Prefer clear arcs: struggle, a turning point, specific "
+        "tools, real numbers. Skip these people, already covered: %s. Skip big companies, scams, get-rich-quick "
+        "and anyone under 18. Only use URLs that appear in the results.\n\nReturn JSON: {\"topics\": [{\"name\", "
+        "\"product\", \"hook\" (one sentence), \"why\" (one sentence), \"urls\": [..]}]}\n\nRESULTS:\n%s"
+        % (n, ", ".join(sorted(done)) or "none",
+           "\n".join(f"- {i['title']} | {i['url']} | {i.get('snippet', '')[:200]}" for i in items[:80])))
+    out = ai.generate(prompt, want_json=True, max_tokens=4000)
+    tl = [t for t in out.get("topics", []) if t.get("name") and t["name"].lower() not in done]
+    allowed = {i["url"] for i in items}
+    for t in tl:
+        t["urls"] = [u for u in t.get("urls", []) if u in allowed][:4]
+    tl = [t for t in tl if t["urls"]]
+    data = {"made": datetime.date.today().isoformat(), "ai": ai.last_model, "topics": tl}
+    os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
+    json.dump(data, open(os.path.join(ROOT, "data", "topics.json"), "w"), indent=1, ensure_ascii=False)
+    return data
+
+
+def gather(name, product, max_pages=14):
+    queries = [f"{name} {product} story", f"{name} interview", f"{product} revenue", f"{name} {product} how I built",
+               f"{name} indie hackers", f"{product} founder {name} podcast"]
+    urls, pages = [], {}
+    for q in queries:
+        urls += [r["url"] for r in search.search(q, 6)]
+        time.sleep(2)
+    urls += [h["url"] for h in search.hn(f"{product}", 6)] + [h["url"] for h in search.hn(f"{name}", 6)]
+    seen = []
+    for u in urls:
+        if u not in seen and not re.search(r"youtube\.com|twitter\.com|x\.com|facebook|instagram|tiktok|linkedin", u):
+            seen.append(u)
+    key = [w.lower() for w in (name.split()[-1], product.split()[0])]
+    for u in seen:
+        if len(pages) >= max_pages:
+            break
+        t = search.read(u)
+        if len(t) > 800 and any(k in t.lower() for k in key):
+            pages[u] = t
+        time.sleep(1)
+    w = search.wiki(name) or search.wiki(product)
+    if w:
+        pages[f"https://en.wikipedia.org/wiki/{(name if search.wiki(name) else product).replace(' ', '_')}"] = w
+    return pages
+
+
+def extract(name, product, url, text):
+    prompt = (
+        f"Below is the text of a web page about {name} and {product}. List every useful fact for telling their "
+        "story in time order: background, jobs, earlier projects, low points, decisions, dates, tools and services "
+        "they used, where they learned, how they got users, prices, revenue and user numbers, setbacks, sales of "
+        "businesses, team size, how they work now, and short memorable things they said.\n"
+        "Rules: copy an EXACT sentence or phrase from the page as 'quote' (at most 40 words, no changes at all). "
+        "Never add facts that are not on the page. Mark self_reported=true when the number comes from the person.\n"
+        "Return JSON: {\"claims\": [{\"claim\" (short, in your words), \"quote\", \"date\" (YYYY or YYYY-MM if "
+        "known, else \"\"), \"kind\" (event|number|tool|quote|background), \"self_reported\" (true/false)}]}\n\n"
+        f"PAGE ({url}):\n{text[:45000]}")
+    try:
+        return ai.generate(prompt, want_json=True, max_tokens=8000).get("claims", [])
+    except Exception as e:
+        print(f"[research] extract {url[:60]}: {e}", flush=True)
+        return []
+
+
+def dossier(name, product, slug):
+    pages = gather(name, product)
+    print(f"[research] read {len(pages)} pages", flush=True)
+    claims, rejected = [], 0
+    for url, text in pages.items():
+        nt = norm(text)
+        for c in extract(name, product, url, text):
+            q = norm(c.get("quote", ""))
+            if len(q) >= 12 and q in nt:
+                c["url"] = url
+                claims.append(c)
+            else:
+                rejected += 1
+        time.sleep(3)
+    for i, c in enumerate(claims, 1):
+        c["id"] = f"C{i:03d}"
+    out = {"subject": name, "product": product, "made": datetime.date.today().isoformat(), "ai": ai.last_model,
+           "pages": list(pages), "claims": claims, "rejected_unverified": rejected}
+    d = os.path.join(ROOT, "episodes", slug)
+    os.makedirs(d, exist_ok=True)
+    json.dump(out, open(os.path.join(d, "research.json"), "w"), indent=1, ensure_ascii=False)
+    print(f"[research] {len(claims)} verified claims, {rejected} dropped (quote not found on the page)", flush=True)
+    return out
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "topics":
+        r = topics()
+        for t in r["topics"]:
+            print(f"- {t['name']} ({t['product']}): {t['hook']}")
+    else:
+        dossier(*sys.argv[2:5])
