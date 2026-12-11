@@ -24,6 +24,8 @@ def titles(body, pat):
 
 
 tests = {
+    "tavily": lambda: [x["title"][:60] + " | " + x["url"][:60] for x in S._tavily(Q, 6)],
+    "read via jina": lambda: [str(len(S.read("https://www.indiehackers.com/post/BX5ZtCp7Z4krbLue6qtJ")))],
     "bing mkt+cookie": lambda: titles(get("https://www.bing.com/search?q=" + urllib.parse.quote(Q) + "&mkt=en-US",
                                           {"Cookie": "SRCHHPGUSR=ADLT=OFF&NRSLT=10; _EDGE_CD=m=en-us"}), r"<h2[^>]*><a[^>]*>(.*?)</a>"),
     "bing quoted": lambda: titles(get("https://www.bing.com/search?q=" + urllib.parse.quote('"Tony Dinh" TypingMind')),

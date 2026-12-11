@@ -64,8 +64,21 @@ def _bing(query, n):
     return out[:n]
 
 
+def _tavily(query, n):
+    """Tavily search API: free (1,000 credits a month with TAVILY_API_KEY, or rate-limited keyless access)."""
+    import os
+    hdr = {"Content-Type": "application/json", "User-Agent": "money-machines/1.0"}
+    key = os.environ.get("TAVILY_API_KEY")
+    hdr.update({"Authorization": f"Bearer {key}"} if key else {"X-Tavily-Access-Mode": "keyless"})
+    body = json.dumps({"query": query, "max_results": n, "search_depth": "basic"}).encode()
+    req = urllib.request.Request("https://api.tavily.com/search", data=body, headers=hdr)
+    r = json.loads(urllib.request.urlopen(req, timeout=60).read())
+    return [{"title": x.get("title", ""), "url": x["url"], "snippet": (x.get("content") or "")[:300]}
+            for x in r.get("results", [])]
+
+
 def search(query, n=8):
-    for engine in (_bing, _ddg):  # DuckDuckGo shows a captcha to GitHub's machines
+    for engine in (_tavily, _bing, _ddg):  # Bing and DuckDuckGo degrade or block GitHub's machines
         try:
             r = engine(query, n)
             if r:
@@ -101,7 +114,20 @@ def wiki(title):
 
 
 def read(url, limit=60000):
-    """Readable text of a page. Keeps paragraphs, list items and headings; drops menus, scripts and footers."""
+    """Readable text of a page: direct download first, then the free Jina reader (renders script-heavy pages)."""
+    t = _read_direct(url, limit)
+    if len(t) < 800:
+        try:
+            j = _get("https://r.jina.ai/" + url, timeout=60)
+            j = "\n".join(ln for ln in j.split("\n") if len(ln.strip()) > 25 and not ln.startswith(("![", "[!")))
+            if len(j) > len(t):
+                t = j[:limit]
+        except Exception as e:
+            print(f"[search] jina {url[:60]}: {type(e).__name__}", flush=True)
+    return t
+
+
+def _read_direct(url, limit):
     try:
         page = _get(url)
     except Exception as e:
