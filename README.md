@@ -16,7 +16,7 @@ Visual style: hybrid animation, with expressive original 2D characters acting in
 
 ## Status
 
-Not started. The next step is **Stage 0** (a 30-second feasibility test).
+**Stage 0 (feasibility) is closed** (11 Dec 2026): the anime-stills format was approved and locked, see `docs/STAGE0_REPORT.md`. **Stage 1 (plan)** is drafted in `docs/STAGE1_PLAN.md` and waits for the owner's decisions.
 
 ## For Claude Code: start here
 
