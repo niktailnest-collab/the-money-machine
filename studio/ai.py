@@ -20,6 +20,7 @@ PREFS = json.load(open(os.path.join(ROOT, "studio", "models.json")))
 _live = {}
 UA = {"User-Agent": "money-machines/1.0", "Content-Type": "application/json"}
 last_sources = []  # [{"title", "url"}] from the last search=True call
+_spent = set()  # models whose daily free quota ran out during this run: skipped from then on
 last_model = None
 
 
@@ -92,9 +93,14 @@ def _gemini(model, prompt, want_json, search, images, max_tokens):
     return text
 
 
-def _openai_style(url, key, model, prompt, want_json, max_tokens):
+def _openai_style(url, key, model, prompt, want_json, max_tokens, images=None):
+    content = prompt
+    if images:  # vision models on OpenRouter take pictures as data URLs
+        content = [{"type": "text", "text": prompt}] + [
+            {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(i).decode()}}
+            for i in images]
     body = {"model": model, "max_tokens": max_tokens, "temperature": 0.7,
-            "messages": [{"role": "user", "content": prompt}]}
+            "messages": [{"role": "user", "content": content}]}
     if want_json:
         body["response_format"] = {"type": "json_object"}
     r = _post(url, body, {"Authorization": f"Bearer {key}"})
@@ -114,8 +120,11 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
     global last_model
     tried = []
     order = [("gemini", m) for m in models("gemini")]
-    if not search and not images:  # backups can't search Google or see pictures
+    if not search and not images:  # backups can't search Google
         order += [("groq", m) for m in models("groq")] + [("openrouter", m) for m in models("openrouter")]
+    elif images and not search:  # pictures: OpenRouter's free vision models as the backup
+        order += [("openrouter", m) for m in models("openrouter") if re.search(r"vl|vision|gemma|llama-4", m)]
+    order = [o for o in order if o not in _spent]
     for kind, model in order:
         key = {"gemini": "GEMINI_API_KEY", "groq": "GROQ_API_KEY", "openrouter": "OPENROUTER_API_KEY"}[kind]
         if not os.environ.get(key):
@@ -129,7 +138,7 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
                                          prompt, want_json, min(max_tokens, 8000))
                 else:
                     text = _openai_style("https://openrouter.ai/api/v1/chat/completions", os.environ[key], model,
-                                         prompt, want_json, max_tokens)
+                                         prompt, want_json, max_tokens, images)
                 last_model = f"{kind}:{model}"
                 return parse_json(text) if want_json else text
             except urllib.error.HTTPError as e:
@@ -139,8 +148,11 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
                 except Exception:
                     why = ""
                 tried.append(f"{kind}:{model} HTTP {e.code} {why}")
+                if e.code == 429 and re.search(r"quota|per day|daily|credits", why, re.I):
+                    _spent.add((kind, model))  # today's free allowance is used up: go straight to the next model
+                    break
                 if e.code in (429, 500, 503) and attempt < retries:
-                    time.sleep(20 * (attempt + 1))  # rate limit or busy: wait, then retry the same model
+                    time.sleep(15 * (attempt + 1))  # per-minute limit or busy: short wait, then retry
                     continue
                 break
             except (json.JSONDecodeError, KeyError, IndexError) as e:
