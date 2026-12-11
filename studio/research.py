@@ -6,6 +6,8 @@ python studio/research.py dossier "<name>" "<product>" <slug>
 
 Fact rule: the AI must copy an exact quote from a page we actually downloaded for every claim. A claim is kept only
 if that quote really appears on that page. Numbers that come from the person themselves are marked self-reported.
+Each source is rated primary / reputable / aggregator; a claim is "strong" when its source is primary or reputable,
+or another site reports the same number. The writer may only put numbers on screen from strong claims.
 """
 import datetime
 import json
@@ -114,6 +116,35 @@ def extract(name, product, url, text):
         return []
 
 
+def rate_sources(name, urls):
+    """primary = the person's own words (their blog, newsletter, posts, interviews with them);
+    reputable = established outlets and well-known founder interview sites; aggregator = everything else
+    (content farms and AI-written case studies, which often get numbers wrong)."""
+    try:
+        r = ai.generate(f"Rate each source about {name}. primary = written or said by {name} (own blog, newsletter, "
+                        "social posts, a direct interview or podcast with them). reputable = established news or "
+                        "well-known founder-interview sites (e.g. Indie Hackers, Starter Story, TechCrunch, podcasts). "
+                        "aggregator = anything else, including generic 'case study' or 'how much does X make' sites. "
+                        "Return JSON {\"tiers\": {url: tier}}.\n" + "\n".join(urls), want_json=True, max_tokens=3000)
+        return {u: t for u, t in r.get("tiers", {}).items() if t in ("primary", "reputable", "aggregator")}
+    except Exception as e:
+        print(f"[research] source rating: {e}", flush=True)
+        return {}
+
+
+def corroborate(claims):
+    """A claim is 'strong' if its source is primary or reputable, or the same number is reported by another site."""
+    def nums(c):
+        return set(re.findall(r"\d[\d,.]*", c["quote"])) - {"1", "2", "3"}
+    from urllib.parse import urlparse
+    by_num = {}
+    for c in claims:
+        for n in nums(c):
+            by_num.setdefault(n, set()).add(urlparse(c["url"]).netloc)
+    for c in claims:
+        c["strong"] = c["source"] in ("primary", "reputable") or any(len(by_num.get(n, ())) >= 2 for n in nums(c))
+
+
 def dossier(name, product, slug):
     pages = gather(name, product)
     print(f"[research] read {len(pages)} pages", flush=True)
@@ -128,8 +159,11 @@ def dossier(name, product, slug):
             else:
                 rejected += 1
         time.sleep(3)
+    tiers = rate_sources(name, list(pages))
     for i, c in enumerate(claims, 1):
         c["id"] = f"C{i:03d}"
+        c["source"] = tiers.get(c["url"], "aggregator")
+    corroborate(claims)
     out = {"subject": name, "product": product, "made": datetime.date.today().isoformat(), "ai": ai.last_model,
            "pages": list(pages), "claims": claims, "rejected_unverified": rejected}
     d = os.path.join(ROOT, "episodes", slug)

@@ -70,6 +70,8 @@ def fact_gate(sb, research):
     """Numbers in subtitles and on-screen labels must appear in a verified claim (dates and chapter numbers aside)."""
     known = set()
     for c in research["claims"]:
+        if not c.get("strong", True):
+            continue
         known |= numbers_in(c.get("quote", "") + " " + c.get("claim", "") + " " + c.get("date", ""))
     errs = []
     texts = [(l["id"], l.get("sub") or "") for l in sb["lines"]]
@@ -82,7 +84,8 @@ def fact_gate(sb, research):
             short = n.rstrip("0").rstrip(".") if "." in n else n
             if n not in known and short not in known and not (len(n) == 4 and n.startswith(("19", "20"))) \
                     and n not in {str(k) for k in range(0, 13)}:
-                errs.append(f"{where}: the number {n} is not in any verified claim (use only numbers from CLAIMS)")
+                errs.append(f"{where}: the number {n} is not in any strong verified claim (use only numbers from "
+                            "CLAIMS that are not marked WEAK SOURCE)")
     return errs
 
 
@@ -95,7 +98,9 @@ def write(slug, notes=""):
     lessons = "\n".join(f"- {x}" for x in led.get("lessons", [])[-8:]) or "- none yet"
     voices, faces = cast_options()
     claims = "\n".join(f"{c['id']} [{c.get('date', '')}] {c['claim']} | quote: \"{c['quote']}\"" +
-                       (" (self-reported)" if c.get("self_reported") else "") for c in research["claims"])
+                       (" (self-reported)" if c.get("self_reported") else "") +
+                       ("" if c.get("strong", True) else " (WEAK SOURCE: story color only, never its numbers)")
+                       for c in research["claims"])
     prompt = f"""You write storyboards for "Money & Machines", an animated YouTube channel. Write the complete
 storyboard JSON for a video about {research['subject']} ({research['product']}).
 
