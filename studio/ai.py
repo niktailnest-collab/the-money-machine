@@ -4,7 +4,7 @@ generate(prompt, want_json=False, search=False, images=None, max_tokens=8192) ->
   search=True  lets Gemini look things up on Google and returns the sources it used (see last_sources)
   images=[png bytes]  sends pictures (Gemini only), used to judge painted takes
 
-Models are read from studio/models.json, so a retired model is fixed by editing one file, not code.
+Live model lists are read at run time and ordered by studio/models.json, so retired models are skipped.
 Every fallback is logged; the caller decides whether to alert the owner.
 """
 import base64
@@ -16,7 +16,8 @@ import urllib.error
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODELS = json.load(open(os.path.join(ROOT, "studio", "models.json")))
+PREFS = json.load(open(os.path.join(ROOT, "studio", "models.json")))
+_live = {}
 UA = {"User-Agent": "money-machines/1.0", "Content-Type": "application/json"}
 last_sources = []  # [{"title", "url"}] from the last search=True call
 last_model = None
@@ -24,6 +25,39 @@ last_model = None
 
 class AIUnavailable(Exception):
     pass
+
+
+def _get(url, headers):
+    req = urllib.request.Request(url, headers={**UA, **headers})
+    return json.loads(urllib.request.urlopen(req, timeout=60).read())
+
+
+def models(kind):
+    """Live model names for a provider, ordered by the preference patterns in models.json (cached per run)."""
+    if kind in _live:
+        return _live[kind]
+    names = []
+    try:
+        if kind == "gemini" and os.environ.get("GEMINI_API_KEY"):
+            r = _get("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",
+                     {"x-goog-api-key": os.environ["GEMINI_API_KEY"]})
+            names = [m["name"].split("/", 1)[1] for m in r.get("models", [])
+                     if "generateContent" in m.get("supportedGenerationMethods", [])
+                     and not re.search(r"tts|image|embedding|banana|live|audio", m["name"])]
+        elif kind == "groq" and os.environ.get("GROQ_API_KEY"):
+            r = _get("https://api.groq.com/openai/v1/models", {"Authorization": f"Bearer {os.environ['GROQ_API_KEY']}"})
+            names = [m["id"] for m in r.get("data", []) if m.get("active", True)
+                     and not re.search(r"whisper|tts|guard|playai|orpheus|compound", m["id"])]
+        elif kind == "openrouter" and os.environ.get("OPENROUTER_API_KEY"):
+            r = _get("https://openrouter.ai/api/v1/models", {"Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}"})
+            names = [m["id"] for m in r.get("data", []) if m["id"].endswith(":free")]
+    except Exception as e:
+        print(f"[ai] could not list {kind} models: {type(e).__name__}", flush=True)
+    ordered = []
+    for pat in PREFS[kind]:
+        ordered += [n for n in names if re.search(pat, n) and n not in ordered]
+    _live[kind] = ordered[:4]
+    return _live[kind]
 
 
 def _post(url, body, headers, timeout=180):
@@ -73,9 +107,9 @@ def parse_json(text):
 def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192, retries=2):
     global last_model
     tried = []
-    order = [("gemini", m) for m in MODELS["gemini"]]
+    order = [("gemini", m) for m in models("gemini")]
     if not search and not images:  # backups can't search Google or see pictures
-        order += [("groq", m) for m in MODELS["groq"]] + [("openrouter", m) for m in MODELS["openrouter"]]
+        order += [("groq", m) for m in models("groq")] + [("openrouter", m) for m in models("openrouter")]
     for kind, model in order:
         key = {"gemini": "GEMINI_API_KEY", "groq": "GROQ_API_KEY", "openrouter": "OPENROUTER_API_KEY"}[kind]
         if not os.environ.get(key):
@@ -93,7 +127,12 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
                 last_model = f"{kind}:{model}"
                 return parse_json(text) if want_json else text
             except urllib.error.HTTPError as e:
-                tried.append(f"{kind}:{model} HTTP {e.code}")
+                try:
+                    why = json.loads(e.read()).get("error", {})
+                    why = (why.get("message") if isinstance(why, dict) else str(why))[:120]
+                except Exception:
+                    why = ""
+                tried.append(f"{kind}:{model} HTTP {e.code} {why}")
                 if e.code in (429, 500, 503) and attempt < retries:
                     time.sleep(20 * (attempt + 1))  # rate limit or busy: wait, then retry the same model
                     continue

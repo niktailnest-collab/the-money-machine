@@ -1,6 +1,6 @@
 {
- "_about": "Free AI models in order of preference. If one is retired, remove or rename it here. Checked 11 Dec 2026 by ops/AI_PROBE.",
- "gemini": ["gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest"],
- "groq": ["llama-3.3-70b-versatile", "openai/gpt-oss-120b"],
- "openrouter": ["deepseek/deepseek-chat-v3.1:free", "meta-llama/llama-3.3-70b-instruct:free"]
+ "_about": "Which free AI models to prefer, as name patterns in order. The live model lists are read at run time, so renamed or retired models are skipped automatically. Probe: push ops/AI_PROBE.",
+ "gemini": ["^gemini-3(\\.\\d)?-flash(-preview)?$", "^gemini-flash-latest$", "^gemini-2\\.5-flash$", "^gemini-3(\\.\\d)?-flash-lite(-preview)?$", "^gemini-flash-lite-latest$", "^gemini-2\\.5-flash-lite$"],
+ "groq": ["gpt-oss-120b", "llama-4-maverick", "llama-3\\.3-70b", "qwen", "gpt-oss-20b", "llama"],
+ "openrouter": ["deepseek.*:free$", "qwen.*:free$", "llama.*:free$", "gemma.*:free$", ":free$"]
 }

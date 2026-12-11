@@ -8,23 +8,18 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from studio import ai  # noqa: E402
 
-g = os.environ.get("GEMINI_API_KEY")
-if g:
-    req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",
-                                 headers={"x-goog-api-key": g, **ai.UA})
-    ms = json.loads(urllib.request.urlopen(req).read())["models"]
-    names = [m["name"].split("/")[1] for m in ms if "generateContent" in m.get("supportedGenerationMethods", [])]
-    print("Gemini models:", ", ".join(n for n in names if "flash" in n or "pro" in n))
 for kind in ("gemini", "groq", "openrouter"):
-    for m in ai.MODELS[kind]:
-        saved = ai.MODELS.copy()
-        ai.MODELS.update({k: ([m] if k == kind else []) for k in ("gemini", "groq", "openrouter")})
+    print(f"{kind} candidates:", ai.models(kind))
+    for m in list(ai.models(kind)):
+        saved = dict(ai._live)
+        ai._live.update({k: ([m] if k == kind else []) for k in ("gemini", "groq", "openrouter")})
         try:
-            r = ai.generate('Reply with JSON {"ok": true}', want_json=True, max_tokens=50, retries=0)
-            print(f"{kind}:{m}: OK {r}")
+            r = ai.generate('Reply with JSON {"ok": true}', want_json=True, max_tokens=200, retries=0)
+            print(f"  {kind}:{m}: OK {r}")
         except Exception as e:
-            print(f"{kind}:{m}: FAILED {e}")
-        ai.MODELS.update(saved)
+            print(f"  {kind}:{m}: FAILED {e}")
+        ai._live.clear()
+        ai._live.update(saved)
 try:
     t = ai.generate("Who is Tony Dinh, the indie hacker behind TypingMind? One sentence.", search=True, max_tokens=200)
     print("search: OK", t[:150].replace("\n", " "), "| sources:", len(ai.last_sources))
