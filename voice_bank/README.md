@@ -9,3 +9,5 @@ instead of casting again; cast only when a story needs a new kind of voice, and 
 | narrator_young_male_energetic.wav | Narrator, One Laptop | owner: "loud and clear, like it" |
 | man_late20s_warm.wav | Pieter, One Laptop | median pitch ~130 Hz |
 | woman_late20s_teasing.wav | Sanne, One Laptop | owner picked it over two others that sounded male; Dia female voices measure ~300 Hz, so pitch ranges for casting women must be wide (180-340 Hz) and the owner should hear the top 3 |
+| man_late20s_calm.wav | Tony Dinh, Episode 2 | Dia seed 7, median ~100 Hz in casting; chosen as deepest of 3 for a calm late-20s man |
+| woman_late20s_direct.wav | Mai, Episode 2 | Dia seed 7, ~263-300 Hz; middle of the 3 options |
