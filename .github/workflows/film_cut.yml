@@ -55,6 +55,13 @@ jobs:
       - name: Cut the film
         env: { LP_DIR: tools/LivePortrait }
         run: python studio/film.py "$EP" out/k/out out/film tools/rhubarb/rhubarb tools/face_landmarker.task
+      - name: Trailer Short (when the storyboard has one)
+        if: success()
+        run: |
+          if python -c "import json,sys;sys.exit(0 if 'trailer' in json.load(open('episodes/$EP/storyboard.json')) else 1)"; then
+            mkdir -p out/tr && cp out/film/clean_no_text.mp4 out/film/timeline.json out/film/_tmp/mix.wav out/tr/
+            python studio/trailer.py "$EP" out/tr out/film
+          fi
       - name: Publish
         if: always()
         env: { GH_TOKEN: "${{ github.token }}" }

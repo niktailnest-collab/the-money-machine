@@ -1,0 +1,106 @@
+"""Trailer Short (1080x1920) cut from a finished film, driven by the storyboard's "trailer" section.
+
+python studio/trailer.py <slug> <film_dir> <out_dir>
+
+<film_dir> holds clean_no_text.mp4, mix.wav and timeline.json from a film release (film-<slug>-N).
+Storyboard "trailer": {"hook": top text for the first seconds, "end": closing card text (optional),
+                       "segments": [[[line ids], "call" | "crop" | "full", crop centre 0-1, overlay title or null]]}
+Segments play in the order given, with the film's own mixed sound, big captions and a "full story" end card.
+"""
+import json
+import os
+import sys
+
+import cv2
+import numpy as np
+import soundfile as sf
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "story_test"))
+from studio import storyboard as SB  # noqa: E402
+from shorts import FPS, H, SR, Writer, caption_groups, draw_caption, draw_hook, end_card, finish, place  # noqa: E402
+from ep1 import score, sfx  # noqa: E402
+
+
+def build(slug, film_dir, out_dir):
+    sb = SB.load(slug)
+    tr = sb["trailer"]
+    lines = {l["id"]: l for l in sb["lines"]}
+    tl = json.load(open(os.path.join(film_dir, "timeline.json")))
+    lt = {l[0]: (l[1], l[2]) for b in tl for l in b["lines"]}
+    mixl, sr = sf.read(os.path.join(film_dir, "mix.wav"), dtype="float32")
+    cap = cv2.VideoCapture(os.path.join(film_dir, "clean_no_text.mp4"))
+    bar = int(1080 * 0.09)
+    pos = {"i": -10}
+
+    def frame_at(t):
+        i = int(round(t * FPS))
+        if i != pos["i"] + 1:  # seek only when jumping to a new segment
+            cap.set(cv2.CAP_PROP_POS_FRAMES, i)
+        pos["i"] = i
+        ok, f = cap.read()
+        f = cv2.cvtColor(f, cv2.COLOR_BGR2RGB)[bar:1080 - bar]
+        return f.astype(np.float32) / 255
+
+    plan, t = [], 0.0
+    for ids, mode, cx, ttl in tr["segments"]:
+        s, e = lt[ids[0]][0] - 0.12, lt[ids[-1]][1] + 0.3
+        plan.append(((s, e), mode, cx, ttl, ids, t))
+        t += e - s
+    end_t, total = t, t + 2.2
+    print(f"[trailer] {slug}: {total:.1f}s", flush=True)
+    subs = []
+    for (s, e), mode, cx, ttl, ids, t0 in plan:
+        for lid in ids:
+            vs, ve = lt[lid]
+            for a, b, x in caption_groups(lines[lid].get("sub") or lines[lid]["text"], vs - s, ve - s):
+                subs.append((t0 + a, t0 + b, x, lines[lid]["spk"] != "narr", mode))
+    tmp = os.path.join(out_dir, "_t")
+    os.makedirs(tmp, exist_ok=True)
+    silent = os.path.join(tmp, "t.mp4")
+    wr = Writer(silent)
+    last = None
+    for fi in range(int(total * FPS)):
+        tt = fi / FPS
+        (s, e), mode, cx, ttl, ids, t0 = next((p for p in reversed(plan) if p[5] <= tt), plan[0])
+        if tt >= end_t:
+            img = end_card(last, tr.get("end", "Full story on our channel"), "Money & Machines")
+        else:
+            last = place(frame_at(s + (tt - t0)), mode, cx)
+            img = Image.fromarray((np.clip(last, 0, 1) * 255).astype(np.uint8))
+            if tt < 3.5:
+                draw_hook(img, tr["hook"], min(1, (3.5 - tt) / 0.4))
+            elif ttl:
+                draw_hook(img, ttl)
+            for a, b, x, is_char, m in subs:
+                if a <= tt < b:
+                    draw_caption(img, x, (255, 214, 150) if is_char else (255, 255, 255),
+                                 y=H * 0.875 if m == "call" else None)
+        wr.write(img)
+    wr.close()
+    N = int(total * SR)
+    mix = np.zeros((N, 2), np.float32)
+    bed = score([{"mood": "hype", "t0": 0, "t1": total}], total)[:N] * 0.22
+    for (s, e), mode, cx, ttl, ids, t0 in plan:
+        st = int(t0 * SR)
+        seg = mixl[int(s * sr): int(e * sr)]
+        if sr != SR:
+            seg = cv2.resize(seg, (2, int(len(seg) * SR / sr)))
+        n = min(len(seg), N - st)
+        fade = np.minimum(1, np.minimum(np.arange(n), np.arange(n)[::-1]) / (0.06 * SR))[:, None]
+        mix[st:st + n] += seg[:n] * fade
+        bed[st:st + n] *= 0.35
+    mix += bed
+    pop = sfx("pop", np.random.default_rng(1))
+    s = int(end_t * SR)
+    mix[s:s + len(pop)] += pop[: N - s, None]
+    out = os.path.join(out_dir, f"{sb['film']}_trailer_short.mp4")
+    finish(silent, mix, out)
+    print(f"[trailer] done {out}", flush=True)
+    return out
+
+
+if __name__ == "__main__":
+    build(*sys.argv[1:4])

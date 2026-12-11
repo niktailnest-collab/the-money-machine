@@ -16,6 +16,7 @@ Format (all keys required unless marked optional):
             optional: chapter [num, title], caption, badges [[text, at]], chips [[text, at, note]],
             sfx [[kind, at]], bigtitle, recap (bool), label (bool)}]
   recap:  [short past-tense lines shown in "Looking back"]
+  trailer (optional): {hook, end (optional), segments [[[line ids], "call"|"crop"|"full", crop centre, title|null]]}
 """
 import json
 import os
@@ -125,6 +126,17 @@ def check(sb, repo=ROOT):
         errs.append(f"lines never used in a beat: {', '.join(missing)}")
     if used != [i for i in ids if i in used]:
         errs.append("beats use the lines out of order")
+    tr = sb.get("trailer")
+    if tr:
+        if not tr.get("hook"):
+            errs.append("trailer: needs a 'hook' line")
+        for seg in tr.get("segments", []):
+            ids, mode = seg[0], seg[1]
+            if mode not in ("call", "crop", "full"):
+                errs.append(f"trailer: unknown layout '{mode}'")
+            for lid in ids:
+                if lid not in lines:
+                    errs.append(f"trailer: line '{lid}' does not exist")
     if not 1 <= len(sb["recap"]) <= 7:
         errs.append("recap needs 1 to 7 items")
     return errs

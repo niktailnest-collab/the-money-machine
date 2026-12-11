@@ -1605,5 +1605,93 @@
   "Built the next one with no server",
   "Charged once, from day one",
   "Posted every new feature"
- ]
+ ],
+ "trailer": {
+  "hook": "He lost his business. Then he built an AI app in one weekend.",
+  "end": "Full story on our channel",
+  "segments": [
+   [
+    [
+     "E01"
+    ],
+    "crop",
+    0.22,
+    null
+   ],
+   [
+    [
+     "E23"
+    ],
+    "crop",
+    0.4,
+    null
+   ],
+   [
+    [
+     "E24",
+     "E25"
+    ],
+    "call",
+    0.5,
+    null
+   ],
+   [
+    [
+     "E27"
+    ],
+    "crop",
+    0.5,
+    "Twitter's new price"
+   ],
+   [
+    [
+     "E30"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
+     "E35"
+    ],
+    "crop",
+    0.55,
+    null
+   ],
+   [
+    [
+     "E44"
+    ],
+    "crop",
+    0.5,
+    "Launch week"
+   ],
+   [
+    [
+     "E46"
+    ],
+    "crop",
+    0.57,
+    null
+   ],
+   [
+    [
+     "E48",
+     "E49"
+    ],
+    "call",
+    0.5,
+    null
+   ],
+   [
+    [
+     "E55"
+    ],
+    "crop",
+    0.52,
+    null
+   ]
+  ]
+ }
 }
