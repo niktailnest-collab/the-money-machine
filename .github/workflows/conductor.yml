@@ -41,8 +41,10 @@ jobs:
         run: |
           git config user.name "money-machines-bot"; git config user.email "bot@users.noreply.github.com"
           if [ -n "$YT_REFRESH_TOKEN" ]; then export YT_READY=1; fi
-          python studio/conductor.py
-          if [ -z "$(gh run list --repo ${{ github.repository }} --workflow conductor_duty.yml --status in_progress --json databaseId -q '.[].databaseId')" ] && \
-             [ -z "$(gh run list --repo ${{ github.repository }} --workflow conductor_duty.yml --status queued --json databaseId -q '.[].databaseId')" ]; then
+          RUNNING=$(gh run list --repo ${{ github.repository }} --workflow conductor_duty.yml --json status -q '[.[] | select(.status=="in_progress" or .status=="queued")] | length')
+          if [ "$RUNNING" = "0" ]; then
+            python studio/conductor.py   # one round now, then restart the on-duty loop
             gh workflow run conductor_duty.yml --repo ${{ github.repository }} --ref main
+          else
+            echo "The on-duty conductor is running; nothing to do."
           fi
