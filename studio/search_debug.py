@@ -1,8 +1,8 @@
 """Debug: which free search routes work from GitHub's machines (prints results only)."""
 import json
 import os
+import re
 import sys
-import traceback
 import urllib.parse
 import urllib.request
 
@@ -13,60 +13,47 @@ from studio import search as S  # noqa: E402
 Q = "Tony Dinh TypingMind revenue"
 
 
-def show(name, fn):
+def get(url, headers=None, data=None):
+    req = urllib.request.Request(url, headers={**S.UA, **(headers or {})}, data=data)
+    with urllib.request.urlopen(req, timeout=40) as r:
+        return r.read(600000).decode("utf-8", "ignore")
+
+
+def titles(body, pat):
+    return [re.sub(r"<[^>]+>", "", t)[:70] for t in re.findall(pat, body, re.S)[:5]]
+
+
+tests = {
+    "bing mkt+cookie": lambda: titles(get("https://www.bing.com/search?q=" + urllib.parse.quote(Q) + "&mkt=en-US",
+                                          {"Cookie": "SRCHHPGUSR=ADLT=OFF&NRSLT=10; _EDGE_CD=m=en-us"}), r"<h2[^>]*><a[^>]*>(.*?)</a>"),
+    "bing quoted": lambda: titles(get("https://www.bing.com/search?q=" + urllib.parse.quote('"Tony Dinh" TypingMind')),
+                                  r"<h2[^>]*><a[^>]*>(.*?)</a>"),
+    "reddit search": lambda: [c["data"]["title"][:70] for c in json.loads(get(
+        "https://www.reddit.com/search.json?q=" + urllib.parse.quote("TypingMind revenue") + "&limit=5",
+        {"User-Agent": "MoneyMachinesResearch/1.0"}))["data"]["children"]],
+    "wikipedia search": lambda: [x["title"] for x in json.loads(get(
+        "https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&srsearch=" + urllib.parse.quote("indie hacker AI startup"),
+        {"User-Agent": "MoneyMachinesResearch/1.0 (github.com/niktailnest-collab)"}))["query"]["search"][:5]],
+    "jina reader": lambda: [get("https://r.jina.ai/https://news.tonydinh.com/p/500k-milestone-my-reflections-after")[:150]],
+    "yahoo": lambda: titles(get("https://search.yahoo.com/search?p=" + urllib.parse.quote(Q)), r'<h3[^>]*>(.*?)</h3>'),
+    "startpage": lambda: titles(get("https://www.startpage.com/do/search?q=" + urllib.parse.quote(Q)), r'class="result-title[^"]*"[^>]*>(.*?)<'),
+    "brave": lambda: titles(get("https://search.brave.com/search?q=" + urllib.parse.quote(Q)), r'class="title[^"]*"[^>]*>(.*?)<'),
+}
+for name, fn in tests.items():
     try:
         r = fn()
-        print(f"== {name}: {len(r)}")
-        for x in r[:5]:
-            print("   ", x.get("title", "")[:60], "|", x.get("url", "")[:90])
+        print(f"== {name}: {len(r)} | " + " || ".join(r))
     except Exception as e:
-        print(f"== {name}: FAILED {type(e).__name__} {str(e)[:200]}")
+        print(f"== {name}: FAILED {type(e).__name__} {str(e)[:120]}")
 
-
-def raw(url, headers=None):
-    req = urllib.request.Request(url, headers={**S.UA, **(headers or {})})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.status, r.read(400000).decode("utf-8", "ignore")
-
-
-for name, url in [("ddg html", "https://html.duckduckgo.com/html/?q=" + urllib.parse.quote(Q)),
-                  ("ddg lite", "https://lite.duckduckgo.com/lite/?q=" + urllib.parse.quote(Q)),
-                  ("bing", "https://www.bing.com/search?q=" + urllib.parse.quote(Q) + "&setlang=en&cc=US"),
-                  ("mojeek", "https://www.mojeek.com/search?q=" + urllib.parse.quote(Q)),
-                  ("wiki api", "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&format=json&titles=Pieter_Levels")]:
+k = os.environ.get("GEMINI_API_KEY")
+for model in ("gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-3-flash-preview"):
     try:
-        st, body = raw(url, {"User-Agent": "MoneyMachinesResearch/1.0 (github.com/niktailnest-collab)"} if "wiki" in url else None)
-        print(f"-- {name}: HTTP {st}, {len(body)} chars, has 'typingmind': {'typingmind' in body.lower()}, "
-              f"captcha/anomaly: {any(k in body.lower() for k in ('captcha', 'anomaly', 'unusual traffic'))}")
-    except Exception as e:
-        print(f"-- {name}: FAILED {type(e).__name__} {str(e)[:150]}")
-
-show("search()", lambda: S.search(Q))
-show("bing direct", lambda: S._bing(Q, 8))
-st, body = raw("https://www.bing.com/search?q=" + urllib.parse.quote(Q) + "&setlang=en&cc=US")
-i = body.find('class="b_algo"')
-print("first b_algo:", body[i:i + 600].replace("\n", " "))
-show("hn", lambda: S.hn("TypingMind"))
-k = os.environ.get("GROQ_API_KEY")
-if k:
-    for model in ("groq/compound-mini", "groq/compound"):
-        try:
-            body = json.dumps({"model": model, "messages": [{"role": "user", "content":
-                   "Search the web: how did Tony Dinh build TypingMind and how much revenue did it make? "
-                   "List 5 source URLs."}]}).encode()
-            req = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions", data=body,
-                                         headers={"Authorization": f"Bearer {k}", "Content-Type": "application/json",
-                                                  "User-Agent": "money-machines/1.0"})
-            r = json.loads(urllib.request.urlopen(req, timeout=120).read())
-            msg = r["choices"][0]["message"]
-            tools = msg.get("executed_tools") or []
-            print(f"== groq {model}: OK, tools used {len(tools)}")
-            for t in tools[:2]:
-                res = t.get("search_results", {}).get("results", []) if isinstance(t.get("search_results"), dict) else []
-                for x in res[:6]:
-                    print("    ", x.get("title", "")[:60], "|", x.get("url", "")[:90])
-            print("   answer:", msg.get("content", "")[:300].replace("\n", " "))
-        except urllib.error.HTTPError as e:
-            print(f"== groq {model}: HTTP {e.code} {e.read()[:200]}")
-        except Exception:
-            traceback.print_exc()
+        body = json.dumps({"contents": [{"parts": [{"text": "Who is Tony Dinh of TypingMind? One sentence."}]}],
+                           "tools": [{"google_search": {}}]}).encode()
+        r = json.loads(get(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                           {"x-goog-api-key": k, "Content-Type": "application/json"}, body))
+        gm = r["candidates"][0].get("groundingMetadata", {})
+        print(f"== gemini search {model}: OK, {len(gm.get('groundingChunks', []))} sources")
+    except urllib.error.HTTPError as e:
+        print(f"== gemini search {model}: HTTP {e.code} {e.read()[:150]}")
