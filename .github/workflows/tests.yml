@@ -17,6 +17,6 @@ jobs:
       - name: Syntax check
         run: python -m compileall -q studio kaggle story_test tests > /dev/null
       - name: Storyboards
-        run: for d in episodes/*/; do python studio/storyboard.py "$(basename $d)"; done
+        run: for f in episodes/*/storyboard.json; do python studio/storyboard.py "$(basename $(dirname $f))" --draft; done
       - name: Unit tests
         run: pytest -q tests
