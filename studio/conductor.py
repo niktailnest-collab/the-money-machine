@@ -492,5 +492,22 @@ def main():
     commit_push(f"Conductor {NOW}")
 
 
+def loop(minutes):
+    """Stay on duty for a few hours: check Telegram and the jobs every 2 minutes (replies feel near-instant)."""
+    global NOW
+    end = time.time() + minutes * 60
+    while time.time() < end:
+        NOW = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0, tzinfo=None).isoformat() + "Z"
+        subprocess.run(["git", "pull", "-q", "--rebase"], cwd=ROOT)
+        try:
+            main()
+        except Exception as e:
+            print(f"[conductor] round failed: {type(e).__name__} {e}", flush=True)
+        time.sleep(120)
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 2 and sys.argv[1] == "--loop":
+        loop(float(sys.argv[2]))
+    else:
+        main()

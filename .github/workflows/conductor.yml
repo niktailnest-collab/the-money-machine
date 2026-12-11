@@ -42,3 +42,7 @@ jobs:
           git config user.name "money-machines-bot"; git config user.email "bot@users.noreply.github.com"
           if [ -n "$YT_REFRESH_TOKEN" ]; then export YT_READY=1; fi
           python studio/conductor.py
+          if [ -z "$(gh run list --repo ${{ github.repository }} --workflow conductor_duty.yml --status in_progress --json databaseId -q '.[].databaseId')" ] && \
+             [ -z "$(gh run list --repo ${{ github.repository }} --workflow conductor_duty.yml --status queued --json databaseId -q '.[].databaseId')" ]; then
+            gh workflow run conductor_duty.yml --repo ${{ github.repository }} --ref main
+          fi
