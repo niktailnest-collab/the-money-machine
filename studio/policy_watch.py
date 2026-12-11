@@ -34,7 +34,12 @@ def page_text(url):
     body = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", body, flags=re.S)
     text = html.unescape(re.sub(r"<[^>]+>", "\n", body))
     lines = [re.sub(r"\s+", " ", ln).strip() for ln in text.split("\n")]
-    return "\n".join(ln for ln in lines if len(ln) > 2)
+    lines = [ln for ln in lines if len(ln) > 2]
+    # keep only the article: from its heading (the page title without " - YouTube Help") to "Was this helpful?"
+    title = lines[0].replace(" - YouTube Help", "") if lines else ""
+    start = next((i for i in range(1, len(lines)) if lines[i] == title), 0)
+    end = next((i for i in range(start, len(lines)) if lines[i].startswith("Was this helpful")), len(lines))
+    return "\n".join(lines[start:end])
 
 
 def main():
