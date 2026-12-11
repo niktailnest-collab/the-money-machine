@@ -2,22 +2,22 @@
  "subject": "Danny Postma",
  "product": "HeadshotPro",
  "made": "2026-12-11",
- "ai": "gemini:gemini-3.6-flash",
+ "ai": "groq:openai/gpt-oss-120b",
  "pages": [
   "https://aituts.com/case-study/headshotpro-danny-postma",
-  "https://howtomakemoney.io/zh/cases/hairstyleai-danny-postma-one-time-pack-80k",
-  "https://headshotpro.com/about",
-  "https://www.startupbricks.in/founder-stories/danny-postma",
-  "https://www.unite.ai/danny-postma-founder-of-headshotpro-interview-series",
-  "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
+  "https://www.headshotpro.com/about",
+  "https://bloxks.app/founders/danny-postma",
+  "https://ai-founder-atlas.pages.dev/cases/headshotpro",
+  "https://vibecoderhq.com/success-stories/danny-postma-headshotpro",
   "https://thebootstrappedfounder.com/danny-postma-an-indie-hackers-business-evolution",
   "https://www.unite.ai/da/danny-postma-founder-of-headshotpro-interview-series",
   "https://startupswiki.org/makers/danny-postma",
-  "https://theaireceipts.com/case-studies/headshotpro",
+  "https://indiemakerlist.com/p/danny-postma",
+  "https://digitalmarket.world/content/opc/02_headshotpro.html",
+  "https://small-start.com/en/cases/global-headshotpro",
+  "https://remarkablemag.com/danny-postma-headshotpro-solo-founder",
   "https://waytoclawearn.com/en/cases/danny-postma-headshotpro-300k-solo-ai",
-  "https://indiefounder.me/stories/danny-postma-headshotpro",
-  "https://www.starterstory.com/stories/headshotpro-breakdown",
-  "https://remarkablemag.com/danny-postma-headshotpro-solo-founder"
+  "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali"
  ],
  "claims": [
   {
@@ -27,16 +27,20 @@
    "kind": "event",
    "self_reported": false,
    "url": "https://aituts.com/case-study/headshotpro-danny-postma",
-   "id": "C001"
+   "id": "C001",
+   "source": "aggregator",
+   "strong": true
   },
   {
-   "claim": "HeadshotPro is operated by Postma as a solo founder working out of Bali.",
+   "claim": "HeadshotPro is operated as a solo business out of Bali.",
    "quote": "HeadshotPro is run by one person from Bali.",
    "date": "",
    "kind": "background",
    "self_reported": false,
    "url": "https://aituts.com/case-study/headshotpro-danny-postma",
-   "id": "C002"
+   "id": "C002",
+   "source": "aggregator",
+   "strong": false
   },
   {
    "claim": "Stable Diffusion released its model weights in August 2022.",
@@ -45,331 +49,240 @@
    "kind": "event",
    "self_reported": false,
    "url": "https://aituts.com/case-study/headshotpro-danny-postma",
-   "id": "C003"
+   "id": "C003",
+   "source": "aggregator",
+   "strong": true
   },
   {
-   "claim": "Postma launched ProfilePicture.ai within 30 hours of Stable Diffusion's release.",
+   "claim": "Postma launched ProfilePicture.ai roughly 36 hours after Stable Diffusion was released.",
    "quote": "Within about a day and a half, Postma ships ProfilePicture.ai, which turns a few selfies into stylised avatars.",
    "date": "2022-08",
    "kind": "event",
    "self_reported": false,
    "url": "https://aituts.com/case-study/headshotpro-danny-postma",
-   "id": "C004"
+   "id": "C004",
+   "source": "aggregator",
+   "strong": false
   },
   {
-   "claim": "ProfilePicture.ai generated six figures in revenue during its first week.",
+   "claim": "ProfilePicture.ai generated six figures in sales during its launch week.",
    "quote": "By his own public account it did six figures in sales in its first week.",
    "date": "2022-08",
    "kind": "number",
    "self_reported": true,
    "url": "https://aituts.com/case-study/headshotpro-danny-postma",
-   "id": "C005"
+   "id": "C005",
+   "source": "aggregator",
+   "strong": false
   },
   {
-   "claim": "Sales for ProfilePicture.ai declined in late 2022 as the avatar hype decreased.",
+   "claim": "ProfilePicture.ai sales declined in late 2022 as novelty avatar interest faded.",
    "quote": "Late 2022: sales fall as the avatar trend passes.",
    "date": "2022",
    "kind": "event",
    "self_reported": false,
    "url": "https://aituts.com/case-study/headshotpro-danny-postma",
-   "id": "C006"
+   "id": "C006",
+   "source": "aggregator",
+   "strong": true
   },
   {
-   "claim": "HeadshotPro was launched in 2023 focusing strictly on professional corporate headshots.",
+   "claim": "HeadshotPro launched in 2023 focusing strictly on corporate headshots.",
    "quote": "2023: HeadshotPro launches with that single promise.",
    "date": "2023",
    "kind": "event",
    "self_reported": false,
    "url": "https://aituts.com/case-study/headshotpro-danny-postma",
-   "id": "C007"
+   "id": "C007",
+   "source": "aggregator",
+   "strong": true
   },
   {
-   "claim": "Deep Agency was launched as an AI modeling project but got little revenue and was shelved.",
+   "claim": "A separate project named Deep Agency received press but generated minimal revenue and was retired.",
    "quote": "A parallel experiment, Deep Agency, an \"AI modelling agency\", gets press coverage but little revenue and is later shelved.",
    "date": "2023",
    "kind": "event",
    "self_reported": false,
    "url": "https://aituts.com/case-study/headshotpro-danny-postma",
-   "id": "C008"
+   "id": "C008",
+   "source": "aggregator",
+   "strong": false
   },
   {
-   "claim": "HeadshotPro adopted a non-subscription model, selling one-time packs at $29, $39, and $59.",
-   "quote": "It sells one-time packs, in a band of roughly $29, $39 and $59 depending on how many headshots and styles you want.",
-   "date": "",
-   "kind": "number",
-   "self_reported": false,
-   "url": "https://aituts.com/case-study/headshotpro-danny-postma",
-   "id": "C009"
-  },
-  {
-   "claim": "Postma leveraged his 95,000 X followers to generate initial backlinks for programmatic SEO.",
-   "quote": "Postma has said that his X following of about 95,000, built by sharing revenue charts and experiments, drove the early backlinks that made those pages rank.",
-   "date": "",
-   "kind": "number",
-   "self_reported": true,
-   "url": "https://aituts.com/case-study/headshotpro-danny-postma",
-   "id": "C010"
-  },
-  {
-   "claim": "Postma explained his strategy behind creating an affiliate program.",
-   "quote": "without a commission, nobody has a reason to write about you.",
-   "date": "",
-   "kind": "quote",
-   "self_reported": true,
-   "url": "https://aituts.com/case-study/headshotpro-danny-postma",
-   "id": "C011"
-  },
-  {
-   "claim": "Rewardful reported that HeadshotPro's affiliate program yields over $50,000 per month.",
-   "quote": "According to Rewardful's published case study, the affiliate programme brings in more than $50,000 a month, which is over 15 percent of the company's monthly revenue.",
-   "date": "",
-   "kind": "number",
-   "self_reported": false,
-   "url": "https://aituts.com/case-study/headshotpro-danny-postma",
-   "id": "C012"
-  },
-  {
-   "claim": "In 2024, Postma spent significant time refining the image generation pipeline to improve quality.",
+   "claim": "Postma spent nearly a year refining the image pipeline starting in 2024 to make outputs less synthetic.",
    "quote": "2024 onward: Postma spends most of a year tuning the pipeline so the output stops looking synthetic.",
    "date": "2024",
    "kind": "event",
    "self_reported": false,
    "url": "https://aituts.com/case-study/headshotpro-danny-postma",
-   "id": "C013"
+   "id": "C009",
+   "source": "aggregator",
+   "strong": true
   },
   {
-   "claim": "HeadshotPro reports serving hundreds of thousands of customers and generating tens of millions of headshots.",
+   "claim": "HeadshotPro has generated tens of millions of photos for hundreds of thousands of users.",
    "quote": "The company claims hundreds of thousands of customers and tens of millions of generated headshots.",
    "date": "2024",
    "kind": "number",
    "self_reported": true,
    "url": "https://aituts.com/case-study/headshotpro-danny-postma",
-   "id": "C014"
+   "id": "C010",
+   "source": "aggregator",
+   "strong": false
   },
   {
-   "claim": "Danny Postma is a Dutch independent developer who initially worked as a digital marketer and freelance conversion rate optimization specialist without knowing how to code.",
-   "quote": "Danny Postma 是荷兰人，最早是一名网络营销人员，做\"转化率优化\"的自由职业者。很多年里，他都不会写代码。",
+   "claim": "HeadshotPro charges non-subscription one-time fees of roughly $29, $39, and $59.",
+   "quote": "It sells one-time packs, in a band of roughly $29, $39 and $59 depending on how many headshots and styles you want.",
    "date": "",
-   "kind": "background",
-   "self_reported": false,
-   "url": "https://howtomakemoney.io/zh/cases/hairstyleai-danny-postma-one-time-pack-80k",
-   "id": "C015"
-  },
-  {
-   "claim": "In 2015, at age 21, Danny created Landingfolio using WordPress to collect landing page design inspirations while designing pages for clients.",
-   "quote": "2015 年，21 岁的他在帮客户设计落地页时，苦于找不到好的参考案例，于是用 WordPress 做了一个收集优秀落地页设计的网站 Landingfolio。",
-   "date": "2015",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://howtomakemoney.io/zh/cases/hairstyleai-danny-postma-one-time-pack-80k",
-   "id": "C016"
-  },
-  {
-   "claim": "In 2020, Danny built Headlime, which originally started as a copywriting tool providing headline templates.",
-   "quote": "2020 年，Danny 做了一个叫 Headlime 的工具，最初只是一个提供标题模板的文案工具。",
-   "date": "2020",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://howtomakemoney.io/zh/cases/hairstyleai-danny-postma-one-time-pack-80k",
-   "id": "C017"
-  },
-  {
-   "claim": "After a friend introduced OpenAI's GPT-3, Danny emailed co-founder Greg Brockman to request access and integrated it into Headlime as one of the first production use cases.",
-   "quote": "Danny 直接给 OpenAI 联合创始人 Greg Brockman 发邮件申请使用权限，成为第一批拿到权限的用户。他把 GPT-3 接进了 Headlime",
-   "date": "2020",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://howtomakemoney.io/zh/cases/hairstyleai-danny-postma-one-time-pack-80k",
-   "id": "C018"
-  },
-  {
-   "claim": "Headlime reportedly earned approximately $60,000 in its first week after launch.",
-   "quote": "据报道，Headlime 上线第一周就赚了约 6 万美元",
-   "date": "2020",
    "kind": "number",
    "self_reported": false,
-   "url": "https://howtomakemoney.io/zh/cases/hairstyleai-danny-postma-one-time-pack-80k",
-   "id": "C019"
+   "url": "https://aituts.com/case-study/headshotpro-danny-postma",
+   "id": "C011",
+   "source": "aggregator",
+   "strong": true
   },
   {
-   "claim": "By March 2021, Headlime's monthly revenue reached around $20,000.",
-   "quote": "到 2021 年 3 月月收入达到约 2 万美元。",
-   "date": "2021-03",
+   "claim": "Postma leveraged his 95,000 X followers to drive early SEO backlinks for templated pages.",
+   "quote": "Postma has said that his X following of about 95,000, built by sharing revenue charts and experiments, drove the early backlinks that made those pages rank.",
+   "date": "",
    "kind": "number",
-   "self_reported": false,
-   "url": "https://howtomakemoney.io/zh/cases/hairstyleai-danny-postma-one-time-pack-80k",
-   "id": "C020"
-  },
-  {
-   "claim": "In September 2022, open-source image generation model Stable Diffusion was released, and Danny immediately began experimenting with it.",
-   "quote": "2022 年 9 月，开源图像生成模型 Stable Diffusion 发布。Danny 立刻开始尝试。",
-   "date": "2022-09",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://howtomakemoney.io/zh/cases/hairstyleai-danny-postma-one-time-pack-80k",
-   "id": "C021"
-  },
-  {
-   "claim": "Danny built an AI stock photo site called Stock AI, but abandoned it due to unstable quality and potential legal risks from giants like Getty Images.",
-   "quote": "他先做了一个 AI 图库网站 Stock AI，但很快放弃了：生成的图片质量不稳定，还可能面临 Getty Images 这类图片巨头的法律风险。",
-   "date": "2022",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://howtomakemoney.io/zh/cases/hairstyleai-danny-postma-one-time-pack-80k",
-   "id": "C022"
-  },
-  {
-   "claim": "Danny created ProfilePicture.AI to generate social media avatars with AI, which went viral on Twitter before sales quickly dropped.",
-   "quote": "他做了 ProfilePicture.AI，用 AI 生成社交头像。他说这个产品\"在推特上爆了，一周就卖了很多\"，但销量很快下滑。",
-   "date": "2022",
-   "kind": "event",
    "self_reported": true,
-   "url": "https://howtomakemoney.io/zh/cases/hairstyleai-danny-postma-one-time-pack-80k",
-   "id": "C023"
+   "url": "https://aituts.com/case-study/headshotpro-danny-postma",
+   "id": "C012",
+   "source": "aggregator",
+   "strong": false
   },
   {
-   "claim": "Danny subsequently launched a series of small products, including Tattoos AI, Deep Agency, Meme Morph, and HairstyleAI.",
-   "quote": "他又陆续推出了一系列小产品：AI 纹身设计 Tattoos AI、AI 模特租赁 Deep Agency、表情包生成 Meme Morph……HairstyleAI 也是其中之一。",
-   "date": "2022",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://howtomakemoney.io/zh/cases/hairstyleai-danny-postma-one-time-pack-80k",
-   "id": "C024"
-  },
-  {
-   "claim": "Web archives show HairstyleAI was online by November 2022 with an initial price of $8.",
-   "quote": "网页存档显示，2022 年 11 月 hairstyleai.com 已经上线，当时售价 $8。",
-   "date": "2022-11",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://howtomakemoney.io/zh/cases/hairstyleai-danny-postma-one-time-pack-80k",
-   "id": "C025"
-  },
-  {
-   "claim": "In 2023, Danny partnered with developer David to build HeadshotPro in about 30 days.",
-   "quote": "2023 年，Danny 和开发者 David 合作，用大约 30 天做出了 HeadshotPro。",
-   "date": "2023",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://howtomakemoney.io/zh/cases/hairstyleai-danny-postma-one-time-pack-80k",
-   "id": "C026"
-  },
-  {
-   "claim": "HeadshotPro uses Stable Diffusion, LLaVA to filter uploads, and CodeFormer to restore face details, with the team spending a full year developing in-house models.",
-   "quote": "除了 Stable Diffusion，还用 LLaVA 过滤上传照片、用 CodeFormer 修复人脸细节，团队花了一整年开发自己的模型",
-   "date": "2023",
-   "kind": "tool",
-   "self_reported": false,
-   "url": "https://howtomakemoney.io/zh/cases/hairstyleai-danny-postma-one-time-pack-80k",
-   "id": "C027"
-  },
-  {
-   "claim": "HeadshotPro built over 200 city-targeted landing pages, ranking in the top 10 for 'professional headshots' with about 220,000 monthly visits.",
-   "quote": "做了 200 多个针对城市的落地页（比如\"旧金山职业照\"），在\"professional headshots\"这类关键词上排进前十，每月约 22 万访问量；",
+   "claim": "HeadshotPro's affiliate program brings in over $50,000 monthly, accounting for more than 15% of total revenue.",
+   "quote": "According to Rewardful's published case study, the affiliate programme brings in more than $50,000 a month, which is over 15 percent of the company's monthly revenue.",
    "date": "",
    "kind": "number",
    "self_reported": false,
-   "url": "https://howtomakemoney.io/zh/cases/hairstyleai-danny-postma-one-time-pack-80k",
-   "id": "C028"
+   "url": "https://aituts.com/case-study/headshotpro-danny-postma",
+   "id": "C013",
+   "source": "aggregator",
+   "strong": true
   },
   {
-   "claim": "HeadshotPro reportedly makes about $300,000 per month and has generated roughly 18 million headshots for around 197,000 customers.",
-   "quote": "据报道，HeadshotPro 如今每月收入约 30 万美元，已经为约 19.7 万名客户生成了约 1,800 万张职业照。",
+   "claim": "Postma explained his rationale for offering affiliate commissions to encourage coverage.",
+   "quote": "without a commission, nobody has a reason to write about you.",
    "date": "",
-   "kind": "number",
-   "self_reported": false,
-   "url": "https://howtomakemoney.io/zh/cases/hairstyleai-danny-postma-one-time-pack-80k",
-   "id": "C029"
-  },
-  {
-   "claim": "HairstyleAI uses HeadshotPro's technology, generating 120 photos across 30 hairstyles and 4 poses in about 1 hour for a one-time fee of $9.",
-   "quote": "上传自拍，大约 1 小时后得到 30 种发型、4 种姿势、共 120 张高清照片，价格 $9，一次性付费。",
-   "date": "",
-   "kind": "number",
-   "self_reported": false,
-   "url": "https://howtomakemoney.io/zh/cases/hairstyleai-danny-postma-one-time-pack-80k",
-   "id": "C030"
-  },
-  {
-   "claim": "Danny manages his products under the company Postcrafts PTE LTD.",
-   "quote": "页脚写着\"© 2023 Postcrafts PTE LTD\"，Postcrafts 是 Danny 管理旗下产品的公司。",
-   "date": "2023",
-   "kind": "background",
-   "self_reported": false,
-   "url": "https://howtomakemoney.io/zh/cases/hairstyleai-danny-postma-one-time-pack-80k",
-   "id": "C031"
-  },
-  {
-   "claim": "Web archives from July 2023, February 2024, and February 2026 show HairstyleAI remained frozen at 1,298 customers and 155,760 photos generated, totaling roughly $12,000 in revenue.",
-   "quote": "网页存档显示，2023 年 7 月、2024 年 2 月、2026 年 2 月，首页上都写着同样的数字：1,298 个客户，155,760 张发型照片。",
-   "date": "2023-07",
-   "kind": "number",
-   "self_reported": false,
-   "url": "https://howtomakemoney.io/zh/cases/hairstyleai-danny-postma-one-time-pack-80k",
-   "id": "C032"
-  },
-  {
-   "claim": "In February 2024, Danny stated in an interview that he was selling most of his other products to focus entirely on HeadshotPro.",
-   "quote": "2024 年 2 月，Danny 在接受采访时说，他正在\"卖掉大部分其他产品，以便完全专注于 HeadshotPro\"。",
-   "date": "2024-02",
    "kind": "quote",
    "self_reported": true,
-   "url": "https://howtomakemoney.io/zh/cases/hairstyleai-danny-postma-one-time-pack-80k",
-   "id": "C033"
+   "url": "https://aituts.com/case-study/headshotpro-danny-postma",
+   "id": "C014",
+   "source": "aggregator",
+   "strong": false
   },
   {
-   "claim": "Danny Postma was an early customer of OpenAI and built practical AI products using GPT-3.",
+   "claim": "Secondary sources estimate HeadshotPro's monthly revenue around $300,000.",
+   "quote": "Secondary sources widely quote HeadshotPro at around $300,000 a month.",
+   "date": "",
+   "kind": "number",
+   "self_reported": true,
+   "url": "https://aituts.com/case-study/headshotpro-danny-postma",
+   "id": "C015",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "HeadshotPro uses Stripe for payments integration alongside Rewardful for affiliates.",
+   "quote": "and it is a five-minute integration on top of Stripe.",
+   "date": "",
+   "kind": "tool",
+   "self_reported": false,
+   "url": "https://aituts.com/case-study/headshotpro-danny-postma",
+   "id": "C016",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Danny Postma began developing practical AI products in the early days of GPT-3 as an early OpenAI customer.",
    "quote": "He's been building practical AI products since the earliest GPT-3 days, as an early OpenAI customer and one of the first founders to put it into production.",
    "date": "",
    "kind": "background",
    "self_reported": false,
-   "url": "https://headshotpro.com/about",
-   "id": "C034"
+   "url": "https://www.headshotpro.com/about",
+   "id": "C017",
+   "source": "aggregator",
+   "strong": false
   },
   {
-   "claim": "Danny Postma's AI products received coverage from media and investment firms.",
+   "claim": "Danny Postma's early AI product work was featured by a16z, TechCrunch, and Vice.",
    "quote": "That work has been written up by a16z, TechCrunch, and Vice.",
    "date": "",
    "kind": "background",
    "self_reported": false,
-   "url": "https://headshotpro.com/about",
-   "id": "C035"
+   "url": "https://www.headshotpro.com/about",
+   "id": "C018",
+   "source": "aggregator",
+   "strong": true
   },
   {
-   "claim": "Danny Postma's product strategy involves applying ready AI technology to familiar processes.",
-   "quote": "take a process people already understand and rebuild it with AI once the technology is ready.",
+   "claim": "Postma's product strategy involved taking familiar processes and rebuilding them with AI as the technology matured.",
+   "quote": "That had been the pattern behind most of Danny Postma's earlier products: take a process people already understand and rebuild it with AI once the technology is ready.",
    "date": "",
    "kind": "background",
    "self_reported": false,
-   "url": "https://headshotpro.com/about",
-   "id": "C036"
+   "url": "https://www.headshotpro.com/about",
+   "id": "C019",
+   "source": "aggregator",
+   "strong": false
   },
   {
-   "claim": "Generative image AI emerged in late 2022, initially focused on fantasy art and playful avatars.",
+   "claim": "Generative image AI emerged in late 2022, primarily producing fantasy art, avatars, and profile experiments.",
    "quote": "When generative image AI arrived in late 2022, the first wave was mostly fantasy art, profile experiments, and playful avatars.",
    "date": "2022",
    "kind": "event",
    "self_reported": false,
-   "url": "https://headshotpro.com/about",
-   "id": "C037"
+   "url": "https://www.headshotpro.com/about",
+   "id": "C020",
+   "source": "aggregator",
+   "strong": true
   },
   {
-   "claim": "HeadshotPro was launched in 2023.",
+   "claim": "Postma chose professional headshots as the application to test creating dependable AI products.",
+   "quote": "A professional headshot was the right place to test that idea.",
+   "date": "",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://www.headshotpro.com/about",
+   "id": "C021",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "HeadshotPro officially launched in 2023.",
    "quote": "HeadshotPro launched in 2023, and improved steadily from there.",
    "date": "2023",
    "kind": "event",
    "self_reported": false,
-   "url": "https://headshotpro.com/about",
-   "id": "C038"
+   "url": "https://www.headshotpro.com/about",
+   "id": "C022",
+   "source": "aggregator",
+   "strong": true
   },
   {
-   "claim": "HeadshotPro reached sufficient image quality for everyday professional use by early 2025.",
+   "claim": "Danny Postma founded HeadshotPro.",
+   "quote": "HeadshotPro was founded by Danny Postma.",
+   "date": "",
+   "kind": "background",
+   "self_reported": false,
+   "url": "https://www.headshotpro.com/about",
+   "id": "C023",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "By early 2025, HeadshotPro's generated images reached a quality suitable for daily professional use.",
    "quote": "By early 2025, the quality was good enough for everyday professional use.",
    "date": "2025",
    "kind": "event",
    "self_reported": false,
-   "url": "https://headshotpro.com/about",
-   "id": "C039"
+   "url": "https://www.headshotpro.com/about",
+   "id": "C024",
+   "source": "aggregator",
+   "strong": false
   },
   {
    "claim": "HeadshotPro has generated 17 million professional headshots.",
@@ -377,1665 +290,1848 @@
    "date": "",
    "kind": "number",
    "self_reported": true,
-   "url": "https://headshotpro.com/about",
-   "id": "C040"
+   "url": "https://www.headshotpro.com/about",
+   "id": "C025",
+   "source": "aggregator",
+   "strong": false
   },
   {
-   "claim": "HeadshotPro has generated more than $10 million in total revenue since launching.",
+   "claim": "HeadshotPro has surpassed $10 million in total revenue since launch.",
    "quote": "$10,000,000+ in revenue since launch",
    "date": "",
    "kind": "number",
    "self_reported": true,
-   "url": "https://headshotpro.com/about",
-   "id": "C041"
+   "url": "https://www.headshotpro.com/about",
+   "id": "C026",
+   "source": "aggregator",
+   "strong": false
   },
   {
-   "claim": "HubSpot's sales team and other Fortune 500 teams use HeadshotPro.",
+   "claim": "Fortune 500 teams, including HubSpot's sales team, use HeadshotPro.",
    "quote": "Fortune 500 teams use it too, including HubSpot's sales team",
    "date": "",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://headshotpro.com/about",
-   "id": "C042"
-  },
-  {
-   "claim": "Danny worked as a freelance CRO consultant and web designer in the Netherlands.",
-   "quote": "Danny spent years working in the Netherlands as a freelance Conversion Rate Optimization (CRO) consultant and web designer.",
-   "date": "",
    "kind": "background",
-   "self_reported": false,
-   "url": "https://www.startupbricks.in/founder-stories/danny-postma",
-   "id": "C043"
-  },
-  {
-   "claim": "In 2019, Danny quit freelancing and moved to Bali to build software products.",
-   "quote": "In 2019, Danny liquidated his client roster, packed his bags, and moved to Bali with a clear goal: build software assets that generated passive recurring revenue while he slept.",
-   "date": "2019",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://www.startupbricks.in/founder-stories/danny-postma",
-   "id": "C044"
-  },
-  {
-   "claim": "Landingfolio generated around $2,000 per month from affiliate links and a digital book.",
-   "quote": "Through affiliate links for web hosting, design templates, and a $29 digital book, Landingfolio generated roughly $2,000/month.",
-   "date": "",
-   "kind": "number",
-   "self_reported": false,
-   "url": "https://www.startupbricks.in/founder-stories/danny-postma",
-   "id": "C045"
-  },
-  {
-   "claim": "OpenAI gave private beta access to GPT-3 in mid-2020.",
-   "quote": "In mid-2020, OpenAI opened private beta access to GPT-3.",
-   "date": "2020",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://www.startupbricks.in/founder-stories/danny-postma",
-   "id": "C046"
-  },
-  {
-   "claim": "Danny noted the common struggle developers face when writing landing page headlines.",
-   "quote": "Writing high-converting landing page headlines is agonizing for developers. They build amazing code, but freeze when they have to write the H1 tag.",
-   "date": "2020",
-   "kind": "quote",
-   "self_reported": false,
-   "url": "https://www.startupbricks.in/founder-stories/danny-postma",
-   "id": "C047"
-  },
-  {
-   "claim": "Headlime launched as a Google Sheet template and made $4,000 on day one.",
-   "quote": "He launched Headlime as a Google Sheet template on Product Hunt and Reddit. It did $4,000 in lifetime deal sales on day one.",
-   "date": "2020",
-   "kind": "number",
-   "self_reported": false,
-   "url": "https://www.startupbricks.in/founder-stories/danny-postma",
-   "id": "C048"
-  },
-  {
-   "claim": "Danny rebuilt Headlime into a standalone web app in its second month.",
-   "quote": "He rebuilt it into a full standalone web app with team collaboration and dynamic document editors.",
-   "date": "2020",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://www.startupbricks.in/founder-stories/danny-postma",
-   "id": "C049"
-  },
-  {
-   "claim": "Headlime grew to $20,000 in monthly recurring revenue by month eight.",
-   "quote": "Headlime had reached $20,000 in monthly recurring revenue (MRR).",
-   "date": "2020",
-   "kind": "number",
-   "self_reported": false,
-   "url": "https://www.startupbricks.in/founder-stories/danny-postma",
-   "id": "C050"
-  },
-  {
-   "claim": "Jasper.ai acquired Headlime in early 2021 for a high six-figure sum.",
-   "quote": "Jasper approached Danny with an all-cash and equity acquisition offer in the high six figures (close to $1 million).",
-   "date": "2021",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://www.startupbricks.in/founder-stories/danny-postma",
-   "id": "C051"
-  },
-  {
-   "claim": "Danny launched ProfilePicture.ai in late 2022 using Stable Diffusion and Dreambooth.",
-   "quote": "Danny immediately hacked together ProfilePicture.ai, an avatar generator where users could upload selfies and generate images of themselves as astronauts, cyberpunk warriors, anime characters, and royalty.",
-   "date": "2022",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://www.startupbricks.in/founder-stories/danny-postma",
-   "id": "C052"
-  },
-  {
-   "claim": "ProfilePicture.ai generated over $300,000 in cash within its first 60 days.",
-   "quote": "ProfilePicture.ai generated over $300,000 in cash within its first 60 days.",
-   "date": "2022",
-   "kind": "number",
-   "self_reported": false,
-   "url": "https://www.startupbricks.in/founder-stories/danny-postma",
-   "id": "C053"
-  },
-  {
-   "claim": "Danny identified corporate photo needs as a potential recurring B2B market opportunity.",
-   "quote": "Who has a recurring, non-discretionary budget for photos, hates doing photoshoots, and needs them done at scale?",
-   "date": "2023",
-   "kind": "quote",
-   "self_reported": false,
-   "url": "https://www.startupbricks.in/founder-stories/danny-postma",
-   "id": "C054"
-  },
-  {
-   "claim": "Danny launched HeadshotPro in early 2023.",
-   "quote": "In early 2023, Danny launched HeadshotPro.",
-   "date": "2023",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://www.startupbricks.in/founder-stories/danny-postma",
-   "id": "C055"
-  },
-  {
-   "claim": "HeadshotPro reached $100,000 MRR within three months.",
-   "quote": "HeadshotPro surged past $100,000 MRR in month 3",
-   "date": "2023",
-   "kind": "number",
-   "self_reported": false,
-   "url": "https://www.startupbricks.in/founder-stories/danny-postma",
-   "id": "C056"
-  },
-  {
-   "claim": "HeadshotPro grew to $350,000 MRR ($4.2M ARR) within 18 months.",
-   "quote": "hit $350,000 MRR ($4.2M ARR) within 18 months.",
-   "date": "",
-   "kind": "number",
-   "self_reported": false,
-   "url": "https://www.startupbricks.in/founder-stories/danny-postma",
-   "id": "C057"
-  },
-  {
-   "claim": "Danny used programmatic SEO to drive organic acquisition for specialized corporate headshot queries.",
-   "quote": "Danny deployed his deep SEO knowledge to build an organic acquisition moat using Programmatic SEO (pSEO).",
-   "date": "",
-   "kind": "tool",
-   "self_reported": false,
-   "url": "https://www.startupbricks.in/founder-stories/danny-postma",
-   "id": "C058"
-  },
-  {
-   "claim": "Danny operates HeadshotPro from Bali and Amsterdam with a small team of contractors.",
-   "quote": "Operating from Bali and Amsterdam with a tiny contractor team, Danny scaled HeadshotPro from a weekend prototype into a global enterprise platform",
-   "date": "",
-   "kind": "background",
-   "self_reported": false,
-   "url": "https://www.startupbricks.in/founder-stories/danny-postma",
-   "id": "C059"
-  },
-  {
-   "claim": "Danny Postma started Landingfolio in 2015 at age 21 while working as a freelance Conversion Optimization Specialist.",
-   "quote": "Landingfolio was my first major project. I started in 2015 when I was 21.",
-   "date": "2015",
-   "kind": "background",
-   "self_reported": false,
-   "url": "https://www.unite.ai/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C060"
-  },
-  {
-   "claim": "Postma built Landingfolio with WordPress because he did not know how to code at the time.",
-   "quote": "I didn’t know how to program at the time, so I built it using WordPress.",
-   "date": "2015",
-   "kind": "tool",
-   "self_reported": false,
-   "url": "https://www.unite.ai/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C061"
-  },
-  {
-   "claim": "Postma turned an interactive book of 200 headlines into a simple copy spinner named Headlime.",
-   "quote": "I turned it into a really simple copy spinner that did the replacing for you and called it Headlime.",
-   "date": "",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://www.unite.ai/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C062"
-  },
-  {
-   "claim": "Postma reached out directly to OpenAI's CTO Greg Brockman to gain early access to GPT-3.",
-   "quote": "I decided to reach out directly to Greg Brockman, the CTO of OpenAI, to request access.",
-   "date": "",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://www.unite.ai/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C063"
-  },
-  {
-   "claim": "Postma turned Headlime into an AI copywriting tool, becoming one of the first people to launch a production tool using GPT-3.",
-   "quote": "I was one of the first people to implement GPT-3 in a production environment, alongside Copy.AI and a few other tools.",
-   "date": "",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://www.unite.ai/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C064"
-  },
-  {
-   "claim": "After Stable Diffusion launched in September 2022, Postma initially created a stock photo project called Stock AI.",
-   "quote": "When stable diffusion AI was launched in September 2022, it opened up new possibilities for me.",
-   "date": "2022-09",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://www.unite.ai/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C065"
-  },
-  {
-   "claim": "Postma abandoned Stock AI over quality concerns and potential copyright liabilities from companies like Getty Images.",
-   "quote": "However, the quality wasn’t meeting expectations, and there was a concern about potential legal issues from big companies like Getty Images",
-   "date": "2022-09",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://www.unite.ai/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C066"
-  },
-  {
-   "claim": "Postma built and launched ProfilePicture.AI within 30 hours after seeing Dreambooth.",
-   "quote": "I quickly developed and launched my product within 30 hours, beating a competitor to market.",
-   "date": "2022",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://www.unite.ai/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C067"
-  },
-  {
-   "claim": "ProfilePicture.AI went viral on Twitter and saw strong early sales.",
-   "quote": "ProfilePicture.AI, exploded on Twitter, generating significant sales in just a week.",
-   "date": "2022",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://www.unite.ai/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C068"
-  },
-  {
-   "claim": "When ProfilePicture.AI sales declined, Postma worked with developer friend David to build a Python model for posing photos.",
-   "quote": "We both were working on AI-related projects, and I developed a Python model that could manipulate photos into different poses.",
-   "date": "",
-   "kind": "tool",
-   "self_reported": false,
-   "url": "https://www.unite.ai/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C069"
-  },
-  {
-   "claim": "Postma launched Deep Agency and HeadshotPro at the same time.",
-   "quote": "I launched Deep Agency and HeadshotPro simultaneously.",
-   "date": "",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://www.unite.ai/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C070"
-  },
-  {
-   "claim": "Deep Agency got press but few sales, whereas HeadshotPro was an immediate commercial success.",
-   "quote": "While Deep Agency garnered a lot of press attention, it didn’t translate into sales. On the other hand, HeadshotPro was an instant hit.",
-   "date": "",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://www.unite.ai/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C071"
-  },
-  {
-   "claim": "Postma began transitioning from a solopreneur to a team leader by hiring part-time contractors.",
-   "quote": "I started with contractors and part-time people who already had other clients, creating a safety net while I learned the ropes of team management.",
-   "date": "",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://www.unite.ai/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C072"
-  },
-  {
-   "claim": "HeadshotPro integrates open-source vision tools like LLaVa for filtering and Codeformer for facial realism.",
-   "quote": "Another open-source model we use is LLaVa, a Large Language and Vision Assistant that you can prompt to ask questions about images.",
-   "date": "",
-   "kind": "tool",
-   "self_reported": false,
-   "url": "https://www.unite.ai/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C073"
-  },
-  {
-   "claim": "HeadshotPro asks users to upload 15 to 17 photos to maximize quality.",
-   "quote": "Right now we require 15-17 user input photos, because that’s been the magic number for us in maximizing quality.",
-   "date": "",
-   "kind": "number",
    "self_reported": true,
-   "url": "https://www.unite.ai/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C074"
+   "url": "https://www.headshotpro.com/about",
+   "id": "C027",
+   "source": "aggregator",
+   "strong": true
   },
   {
-   "claim": "Postma is selling off most of his other AI side projects to focus exclusively on HeadshotPro.",
-   "quote": "There’s a lot of fun ones there, but I’m actually in the process of selling most of these products to fully focus on HeadshotPro.",
+   "claim": "Danny Postma was a Dutch web marketer and digital nomad living in Bali without an engineering background.",
+   "quote": "Dutch former web marketer, not an engineer at first, living as a digital nomad in Bali.",
    "date": "",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://www.unite.ai/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C075"
-  },
-  {
-   "claim": "Danny Postma worked as a freelance conversion optimization specialist and had a background in marketing rather than computer science.",
-   "quote": "Postma’s background is rooted in marketing rather than computer science. He started with Landingfolio in 2015 to solve his own problem as a freelance conversion optimization specialist",
-   "date": "2015",
    "kind": "background",
    "self_reported": false,
-   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
-   "id": "C076"
+   "url": "https://bloxks.app/founders/danny-postma",
+   "id": "C028",
+   "source": "aggregator",
+   "strong": false
   },
   {
-   "claim": "At age 21, Danny Postma launched Landingfolio using WordPress because he did not know how to code.",
-   "quote": "Landingfolio was Danny’s first major project, launched in 2015 when he was just 21 years old.",
-   "date": "2015",
-   "kind": "event",
+   "claim": "Transitioning from marketing, he taught himself how to code and subsequently learned deep learning.",
+   "quote": "A web marketer, he teaches himself to code, then deep learning.",
+   "date": "",
+   "kind": "background",
    "self_reported": false,
-   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
-   "id": "C077"
+   "url": "https://bloxks.app/founders/danny-postma",
+   "id": "C029",
+   "source": "aggregator",
+   "strong": false
   },
   {
-   "claim": "Danny Postma built Landingfolio with WordPress as a design gallery because it required no programming knowledge.",
-   "quote": "Rather than letting this stop him, he built Landingfolio using WordPress, a platform that required no programming knowledge.",
-   "date": "2015",
-   "kind": "tool",
-   "self_reported": false,
-   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
-   "id": "C078"
-  },
-  {
-   "claim": "Landingfolio was difficult to monetize, prompting Danny Postma to move on to other projects.",
-   "quote": "However, Landingfolio had one major limitation: it was difficult to monetize. This realization pushed Danny to move on to other projects",
-   "date": "2015",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
-   "id": "C079"
-  },
-  {
-   "claim": "Headlime originated from an interactive book featuring 200 headline formulas that Postma turned into a copy spinner.",
-   "quote": "Danny had written an interactive book featuring 200 headline formulas. Realizing this could be turned into software, he created a simple copy spinner that automatically replaced variables in headlines.",
+   "claim": "His AI copywriting tool Headlime was acquired for approximately $1M within eight months of its launch.",
+   "quote": "His AI copywriting tool Headlime is sold for ~$1M less than 8 months after launch.",
    "date": "",
    "kind": "event",
    "self_reported": false,
-   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
-   "id": "C080"
+   "url": "https://bloxks.app/founders/danny-postma",
+   "id": "C030",
+   "source": "aggregator",
+   "strong": false
   },
   {
-   "claim": "Danny Postma reached out to OpenAI CTO Greg Brockman and secured early access to GPT-3.",
-   "quote": "Danny reached out directly to Greg Brockman, OpenAI’s CTO, and gained access as part of the first batch of users.",
-   "date": "",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
-   "id": "C081"
-  },
-  {
-   "claim": "Postma was astounded by GPT-3's ability to generate copy and became an early production implementer.",
-   "quote": "Danny experimented with letting GPT-3 write headline templates and was “astounded by its ability to generate copy”.",
+   "claim": "He stated that his first AI venture achieved a seven-figure acquisition.",
+   "quote": "“My first AI company was acquired for 7-figures.”",
    "date": "",
    "kind": "quote",
    "self_reported": true,
-   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
-   "id": "C082"
+   "url": "https://bloxks.app/founders/danny-postma",
+   "id": "C031",
+   "source": "aggregator",
+   "strong": false
   },
   {
-   "claim": "Headlime achieved $1,000 in monthly recurring revenue in December 2020.",
-   "quote": "$1,000 MRR in December 2020",
-   "date": "2020-12",
-   "kind": "number",
-   "self_reported": true,
-   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
-   "id": "C083"
-  },
-  {
-   "claim": "Headlime reached $20,000 in monthly recurring revenue in February 2021.",
-   "quote": "$20,000 MRR by February 2021",
-   "date": "2021-02",
-   "kind": "number",
-   "self_reported": true,
-   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
-   "id": "C084"
-  },
-  {
-   "claim": "In early 2021, Postma sold Headlime for seven figures (reportedly $1 million) to Jasper.ai within eight months of building it.",
-   "quote": "Sold for seven figures (reportedly $1 million) in early 2021 to Jasper.ai (formerly Conversion.ai)",
-   "date": "2021",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
-   "id": "C085"
-  },
-  {
-   "claim": "When Stable Diffusion launched in September 2022, Postma abandoned his initial Stock AI idea over legal liability concerns.",
-   "quote": "When Stable Diffusion launched in September 2022, Danny saw an opportunity. His initial idea was to create a stock photo website called Stock AI, but concerns about legal issues from major image companies like Getty Images made him reconsider.",
-   "date": "2022-09",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
-   "id": "C086"
-  },
-  {
-   "claim": "Postma built and launched ProfilePicture.AI in 30 hours, generating six-figure sales in its first week after going viral on Twitter.",
-   "quote": "Instead, he pivoted to ProfilePicture.AI - a service that generated AI profile pictures from user photos. He built and launched it in just 30 hours, beating competitors to market. The product exploded on Twitter, generating six-figure sales in its first week.",
-   "date": "2022-09",
-   "kind": "event",
-   "self_reported": true,
-   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
-   "id": "C087"
-  },
-  {
-   "claim": "As ProfilePicture.AI sales dropped, Postma noticed customer demand for professional headshots rather than fun avatars.",
-   "quote": "However, as the initial excitement faded, sales began to decline. Many founders would give up. Instead, Danny listened to what the market was telling him. He noticed that users were specifically asking for professional headshots, not just fun profile pictures.",
-   "date": "2022",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
-   "id": "C088"
-  },
-  {
-   "claim": "Danny launched Deep Agency and HeadshotPro simultaneously, with Deep Agency earning publicity but no sales while HeadshotPro generated revenue.",
-   "quote": "In a bold move, Danny launched two products simultaneously: Deep Agency (an AI modeling agency) and HeadshotPro. While Deep Agency generated press attention, it didn’t translate into sales. HeadshotPro, on the other hand, was an instant hit.",
-   "date": "",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
-   "id": "C089"
-  },
-  {
-   "claim": "Postma launched Headlime V2 on Product Hunt on December 8, 2022, accelerating its growth from $1K to $20K MRR.",
-   "quote": "When Danny launched Headlime V2 on Product Hunt (December 8, 2022), it was a huge success that accelerated the product’s growth from $1K to $20K MRR.",
-   "date": "2022-12-08",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
-   "id": "C090"
-  },
-  {
-   "claim": "Danny Postma launched HeadshotPro on March 16, 2023.",
-   "quote": "Danny launched the product on March 16, 2023, after identifying demand for professional portraits generated from ordinary selfies.",
-   "date": "2023-03-16",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
-   "id": "C091"
-  },
-  {
-   "claim": "HeadshotPro reached over $100,000 in sales within roughly two weeks of its launch.",
-   "quote": "The product reportedly reached more than $100,000 in sales within roughly two weeks of launch",
+   "claim": "He launched HeadshotPro, an AI service that transforms selfies into professional headshots.",
+   "quote": "He launches HeadshotPro, which turns selfies into professional photos.",
    "date": "2023-03",
-   "kind": "number",
-   "self_reported": false,
-   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
-   "id": "C092"
-  },
-  {
-   "claim": "Within three months of its launch, HeadshotPro ranked in Google's top 10 for the keyword 'professional headshots'.",
-   "quote": "Within three months of launch, HeadshotPro was ranking in the top 10 for “professional headshots” a keyword with:",
-   "date": "2023-06",
    "kind": "event",
    "self_reported": false,
-   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
-   "id": "C093"
+   "url": "https://bloxks.app/founders/danny-postma",
+   "id": "C032",
+   "source": "aggregator",
+   "strong": false
   },
   {
-   "claim": "HeadshotPro operates on a one-time purchase model with packages priced at $29 for 40 headshots, $39 for 100, and $59 for 200.",
-   "quote": "$29 (40 headshots), $39 (100), $59 (200)",
-   "date": "",
+   "claim": "Within a year of launch, HeadshotPro reached an estimated ~$300K per month (~$3.6M ARR) and generated over 17 million headshots.",
+   "quote": "HeadshotPro is estimated at ~$300K a month (~$3.6M ARR), with 17M+ headshots generated.",
+   "date": "2024-03",
    "kind": "number",
    "self_reported": false,
-   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
-   "id": "C094"
+   "url": "https://bloxks.app/founders/danny-postma",
+   "id": "C033",
+   "source": "aggregator",
+   "strong": true
   },
   {
-   "claim": "Secondary reports estimate HeadshotPro generates roughly $300,000 in monthly recurring revenue and $3.6 million in annualized revenue.",
-   "quote": "Later estimates placed HeadshotPro at approximately $300,000 in monthly recurring revenue, equivalent to about $3.6 million in annualized revenue.",
-   "date": "",
-   "kind": "number",
-   "self_reported": false,
-   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
-   "id": "C095"
-  },
-  {
-   "claim": "HeadshotPro claims to have created more than 17 million professional headshots across over 200,000 completed shoots.",
-   "quote": "The company claims to have generated over 17 million professional headshots and served over 200,000 completed shoots",
-   "date": "",
-   "kind": "number",
-   "self_reported": true,
-   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
-   "id": "C096"
-  },
-  {
-   "claim": "Reports indicate HeadshotPro has passed $10 million in cumulative revenue.",
-   "quote": "The $300k MRR figure and the >$10M cumulative revenue milestone come from reports and Company Info pages",
-   "date": "",
-   "kind": "number",
-   "self_reported": false,
-   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
-   "id": "C097"
-  },
-  {
-   "claim": "Danny Postma stated that HeadshotPro has been building proprietary custom models for a full year rather than relying solely on open-source tools.",
-   "quote": "“We’ve been working for a full year now on our own custom models. We’re getting really close to consistently generating AI photos that are indistinguishable from real photos,” Danny explained in an interview.",
-   "date": "",
-   "kind": "quote",
-   "self_reported": true,
-   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
-   "id": "C098"
-  },
-  {
-   "claim": "Fellow indie founder Pieter Levels amplified Danny Postma's launch of HeadshotPro by frequently retweeting his posts.",
-   "quote": "When Danny launched HeadshotPro, Pieter repeatedly retweeted his posts, helping him grow significantly on Twitter.",
-   "date": "",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
-   "id": "C099"
-  },
-  {
-   "claim": "Danny Postma previously ran his portfolio of AI products as a solopreneur generating over $300,000 MRR without any employees.",
-   "quote": "His portfolio of AI projects collectively generated over $300,000 MRR “without employees”.",
-   "date": "",
-   "kind": "number",
-   "self_reported": true,
-   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
-   "id": "C100"
-  },
-  {
-   "claim": "Postma admitted that fear of managing people initially held him back from hiring.",
-   "quote": "“One of the primary challenges I faced was the fear of hiring. Initially, I was hesitant to scale the team because of the uncertainties involved in managing people”.",
-   "date": "",
-   "kind": "quote",
-   "self_reported": true,
-   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
-   "id": "C101"
-  },
-  {
-   "claim": "Postma later concluded that he should have started building a team much earlier.",
-   "quote": "“Looking back, I should have started a team way earlier. It’s also way less lonely and much more fun to share your wins together”.",
-   "date": "",
-   "kind": "quote",
-   "self_reported": true,
-   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
-   "id": "C102"
-  },
-  {
-   "claim": "Postma has retained full ownership of HeadshotPro under his holding company Postcrafts and is selling smaller projects to concentrate on it.",
-   "quote": "Unlike Headlime, which was acquired within eight months, HeadshotPro remains under Danny’s ownership through his holding company Postcrafts. He is, however, in the process of selling some of his smaller AI products to focus entirely on HeadshotPro.",
-   "date": "",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
-   "id": "C103"
-  },
-  {
-   "claim": "Danny Postma grew an audience of over 104,000 followers on X through building in public.",
-   "quote": "Danny currently has over 104,000 followers on X (formerly Twitter). But his audience didn’t come first, it followed his success.",
-   "date": "",
-   "kind": "number",
-   "self_reported": false,
-   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
-   "id": "C104"
-  },
-  {
-   "claim": "Danny Postma operates his indie hacker business from the Kuala Lumpur time zone.",
-   "quote": "you’re in the Kuala Lumpur timezone, if I’m correct",
-   "date": "",
-   "kind": "background",
-   "self_reported": false,
-   "url": "https://thebootstrappedfounder.com/danny-postma-an-indie-hackers-business-evolution",
-   "id": "C105"
-  },
-  {
-   "claim": "Danny's wife handles customer support for two to three hours every morning.",
-   "quote": "She helps two to three hours a day.",
-   "date": "",
-   "kind": "background",
-   "self_reported": true,
-   "url": "https://thebootstrappedfounder.com/danny-postma-an-indie-hackers-business-evolution",
-   "id": "C106"
-  },
-  {
-   "claim": "Danny previously created Headlime, an automated copywriting generator.",
-   "quote": "headline, which was a copywriter, a corporate generator.",
-   "date": "",
-   "kind": "background",
-   "self_reported": true,
-   "url": "https://thebootstrappedfounder.com/danny-postma-an-indie-hackers-business-evolution",
-   "id": "C107"
-  },
-  {
-   "claim": "Danny sold Headlime two years prior to this interview instead of raising VC capital or building a team.",
-   "quote": "So I sold the Headlime, three years back two years back, yeah, two years back",
-   "date": "",
-   "kind": "event",
-   "self_reported": true,
-   "url": "https://thebootstrappedfounder.com/danny-postma-an-indie-hackers-business-evolution",
-   "id": "C108"
-  },
-  {
-   "claim": "Generative AI tools emerged in September 2022 following the launch of Stable Diffusion.",
-   "quote": "generative AI came out in September 2022, I think, when stable diffusion launched",
-   "date": "2022-09",
-   "kind": "event",
-   "self_reported": true,
-   "url": "https://thebootstrappedfounder.com/danny-postma-an-indie-hackers-business-evolution",
-   "id": "C109"
-  },
-  {
-   "claim": "Danny built Stock AI upon the launch of Stable Diffusion, but abandoned it due to quality and legal concerns.",
-   "quote": "So I built Stock AI, but the quality wasn’t there.",
-   "date": "2022-09",
-   "kind": "event",
-   "self_reported": true,
-   "url": "https://thebootstrappedfounder.com/danny-postma-an-indie-hackers-business-evolution",
-   "id": "C110"
-  },
-  {
-   "claim": "Danny paid $1,500 over three months to lease stockyai.com before dropping the domain after failing to find product-market fit.",
-   "quote": "So I paid three months of domain transfer. So I paid $1500. I didn’t get product market fit.",
-   "date": "",
-   "kind": "number",
-   "self_reported": true,
-   "url": "https://thebootstrappedfounder.com/danny-postma-an-indie-hackers-business-evolution",
-   "id": "C111"
-  },
-  {
-   "claim": "Danny built and shipped Profile Picture AI in 30 hours after being alerted to Dreambooth by Pieter Levels.",
-   "quote": "So we basically just shipped it in 30 hours.",
-   "date": "",
-   "kind": "event",
-   "self_reported": true,
-   "url": "https://thebootstrappedfounder.com/danny-postma-an-indie-hackers-business-evolution",
-   "id": "C112"
-  },
-  {
-   "claim": "Deep Agency received significant press coverage but failed to generate strong sales compared to HeadshotPro.",
-   "quote": "Deep Agency got a lot of press coverage, but no sales and HeadshotPro got a lot of sales.",
-   "date": "",
-   "kind": "event",
-   "self_reported": true,
-   "url": "https://thebootstrappedfounder.com/danny-postma-an-indie-hackers-business-evolution",
-   "id": "C113"
-  },
-  {
-   "claim": "Deep Agency achieved a conversion rate of 0.3%, whereas HeadshotPro performed ten times higher.",
-   "quote": "I think Deep Agency had a conversion rate of 0.3%. And HeadshotPro had a conversion rate of 10 times that.",
-   "date": "",
-   "kind": "number",
-   "self_reported": true,
-   "url": "https://thebootstrappedfounder.com/danny-postma-an-indie-hackers-business-evolution",
-   "id": "C114"
-  },
-  {
-   "claim": "Danny acquired Hesti AI on acquisition.com and increased its landing page conversion rate sixfold.",
-   "quote": "I think conversion rate is up six times now.",
-   "date": "",
-   "kind": "number",
-   "self_reported": true,
-   "url": "https://thebootstrappedfounder.com/danny-postma-an-indie-hackers-business-evolution",
-   "id": "C115"
-  },
-  {
-   "claim": "Danny purchased profilepicturemaker.com, a 12-year-old domain, to redirect users to HeadshotPro.",
-   "quote": "I bought profilepicturemaker.com, which is like a 12 year old domain.",
+   "claim": "HeadshotPro drives steady, free organic traffic by generating individual pages for user search queries via programmatic SEO.",
+   "quote": "Programmatic SEO brings free, steady traffic: one page for each search people make.",
    "date": "",
    "kind": "tool",
-   "self_reported": true,
-   "url": "https://thebootstrappedfounder.com/danny-postma-an-indie-hackers-business-evolution",
-   "id": "C116"
+   "self_reported": false,
+   "url": "https://bloxks.app/founders/danny-postma",
+   "id": "C034",
+   "source": "aggregator",
+   "strong": false
   },
   {
-   "claim": "Danny posted a job listing for a machine learning engineer to transition from solopreneur to a small remote team.",
-   "quote": "I posted my first job post yesterday to looking for a machine learning engineer.",
+   "claim": "Danny Postma started as a freelance conversion specialist and built Landingfolio in 2015 without coding experience.",
+   "quote": "Postma started out as a freelance conversion specialist and built Landingfolio, a gallery of landing page designs, in 2015 without knowing how to code.",
+   "date": "2015",
+   "kind": "background",
+   "self_reported": false,
+   "url": "https://ai-founder-atlas.pages.dev/cases/headshotpro",
+   "id": "C035",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Postma contacted OpenAI directly to access GPT-3 and converted Headlime into an early AI copywriting tool.",
+   "quote": "He got early access by contacting OpenAI directly and turned Headlime into one of the first AI copywriting tools in production",
    "date": "",
    "kind": "event",
    "self_reported": true,
-   "url": "https://thebootstrappedfounder.com/danny-postma-an-indie-hackers-business-evolution",
-   "id": "C117"
+   "url": "https://ai-founder-atlas.pages.dev/cases/headshotpro",
+   "id": "C036",
+   "source": "aggregator",
+   "strong": false
   },
   {
-   "claim": "Danny shadowed Sahil Lavingia from Gumroad to study how remote teams organize tasks in Notion.",
-   "quote": "Sahil from GumRoad’s and a meet to his notion.",
+   "claim": "Postma built and sold Headlime for $1 million within eight months.",
+   "quote": "Indie Hackers reported that he built and sold it for $1M in eight months",
+   "date": "",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://ai-founder-atlas.pages.dev/cases/headshotpro",
+   "id": "C037",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "When Stable Diffusion launched in September 2022, Postma tried creating Stock AI but abandoned it due to quality issues and legal concerns.",
+   "quote": "When Stable Diffusion launched in September 2022 he tried an AI stock-photo site, Stock AI, but dropped it over quality and possible legal trouble from companies like Getty Images.",
+   "date": "2022-09",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://ai-founder-atlas.pages.dev/cases/headshotpro",
+   "id": "C038",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Postma built ProfilePicture.AI in around 30 hours, which went viral on Twitter before sales eventually declined.",
+   "quote": "He then built ProfilePicture.AI in about 30 hours.",
+   "date": "",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://ai-founder-atlas.pages.dev/cases/headshotpro",
+   "id": "C039",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Postma launched Deep Agency and HeadshotPro together, choosing to focus on HeadshotPro because it generated sales while Deep Agency only got press.",
+   "quote": "Postma launched two products at the same time: Deep Agency and HeadshotPro.",
+   "date": "",
+   "kind": "event",
+   "self_reported": true,
+   "url": "https://ai-founder-atlas.pages.dev/cases/headshotpro",
+   "id": "C040",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "HeadshotPro uses LLaVA to filter out bad or unsafe photos prior to training.",
+   "quote": "LLaVA, a vision-language model, rejects bad or unsafe photos before training",
    "date": "",
    "kind": "tool",
-   "self_reported": true,
-   "url": "https://thebootstrappedfounder.com/danny-postma-an-indie-hackers-business-evolution",
-   "id": "C118"
+   "self_reported": false,
+   "url": "https://ai-founder-atlas.pages.dev/cases/headshotpro",
+   "id": "C041",
+   "source": "aggregator",
+   "strong": false
   },
   {
-   "claim": "Danny prefers building automated B2C products with one-off payments over continuous feature-heavy software.",
-   "quote": "I think a more going into the B2C B2B one off payments, like it’s not the software anymore.",
+   "claim": "HeadshotPro uses CodeFormer to eliminate AI artifacts from face images.",
+   "quote": "CodeFormer removes AI artefacts from faces",
+   "date": "",
+   "kind": "tool",
+   "self_reported": false,
+   "url": "https://ai-founder-atlas.pages.dev/cases/headshotpro",
+   "id": "C042",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "HeadshotPro requires users to submit 15 to 17 photos per order.",
+   "quote": "HeadshotPro turns 15 to 17 uploaded photos into studio-style headshots with a chosen background and lighting.",
+   "date": "",
+   "kind": "number",
+   "self_reported": true,
+   "url": "https://ai-founder-atlas.pages.dev/cases/headshotpro",
+   "id": "C043",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Postma initially worked alone and automated tasks because he was afraid of hiring employees.",
+   "quote": "Postma had always worked alone and automated as much as he could, partly because he was afraid of hiring.",
+   "date": "",
+   "kind": "background",
+   "self_reported": false,
+   "url": "https://ai-founder-atlas.pages.dev/cases/headshotpro",
+   "id": "C044",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Postma stated that in hindsight he should have hired a team much sooner.",
+   "quote": "“Looking back, I should have started a team way earlier.” — Danny Postma",
    "date": "",
    "kind": "quote",
    "self_reported": true,
-   "url": "https://thebootstrappedfounder.com/danny-postma-an-indie-hackers-business-evolution",
-   "id": "C119"
+   "url": "https://ai-founder-atlas.pages.dev/cases/headshotpro",
+   "id": "C045",
+   "source": "aggregator",
+   "strong": false
   },
   {
-   "claim": "Danny Postma started his first major project, Landingfolio, in 2015 at age 21.",
+   "claim": "By February 2024, Postma's team had worked for a full year on developing custom models for HeadshotPro.",
+   "quote": "by February 2024 the team had spent a full year on its own custom models",
+   "date": "2024-02",
+   "kind": "event",
+   "self_reported": true,
+   "url": "https://ai-founder-atlas.pages.dev/cases/headshotpro",
+   "id": "C046",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Danny Postma had built and exited a business prior to creating HeadshotPro as a solo founder.",
+   "quote": "Danny Postma built it alone after an earlier exit, so he already knew how to ship and how to sell.",
+   "date": "",
+   "kind": "background",
+   "self_reported": false,
+   "url": "https://vibecoderhq.com/success-stories/danny-postma-headshotpro",
+   "id": "C047",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "HeadshotPro uses AI to convert user selfies into professional studio-style corporate portraits.",
+   "quote": "HeadshotPro turns a handful of casual selfies into professional corporate headshots.",
+   "date": "",
+   "kind": "background",
+   "self_reported": false,
+   "url": "https://vibecoderhq.com/success-stories/danny-postma-headshotpro",
+   "id": "C048",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Danny promoted HeadshotPro publicly on X during its initial launch weeks.",
+   "quote": "He also launched loud, showing the product in public on X during the first weeks so the initial spike had somewhere to land.",
+   "date": "",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://vibecoderhq.com/success-stories/danny-postma-headshotpro",
+   "id": "C049",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Danny posted a tweet introducing HeadshotPro as AI-made professional headshots for remote teams and individuals.",
+   "quote": "“These headshots? Made entirely by AI. Introducing HeadshotPro: professional headshots for remote teams (or yourself). Details in the next tweets ↓”",
+   "date": "",
+   "kind": "quote",
+   "self_reported": false,
+   "url": "https://vibecoderhq.com/success-stories/danny-postma-headshotpro",
+   "id": "C050",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Danny created search engine optimized pages for terms like team headshots to generate organic traffic without paying for ads.",
+   "quote": "Danny built pages that rank for the exact things buyers type, like team headshots and AI headshot generator, so free traffic keeps arriving without ad spend.",
+   "date": "",
+   "kind": "tool",
+   "self_reported": false,
+   "url": "https://vibecoderhq.com/success-stories/danny-postma-headshotpro",
+   "id": "C051",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "HeadshotPro set up an affiliate system to pay content creators for driving sales.",
+   "quote": "On top of that he opened an affiliate program that pays creators to send customers, which turned other people's audiences into a sales force.",
+   "date": "",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://vibecoderhq.com/success-stories/danny-postma-headshotpro",
+   "id": "C052",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Public reports estimate HeadshotPro generates around $300,000 in monthly revenue.",
+   "quote": "HeadshotPro is widely reported at around $300K a month.",
+   "date": "",
+   "kind": "number",
+   "self_reported": false,
+   "url": "https://vibecoderhq.com/success-stories/danny-postma-headshotpro",
+   "id": "C053",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "According to the company, the affiliate program pays out over $50,000 monthly, comprising roughly 15% of revenue.",
+   "quote": "The affiliate program alone pays out more than $50K a month, which the company states is about 15% of total revenue",
+   "date": "",
+   "kind": "number",
+   "self_reported": true,
+   "url": "https://vibecoderhq.com/success-stories/danny-postma-headshotpro",
+   "id": "C054",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Started his first larger project Landingfolio in 2015 at age 21 while working as a freelance conversion‑optimization specialist",
    "quote": "Landingfolio var mit første større projekt. Jeg startede i 2015, da jeg var 21.",
    "date": "2015",
    "kind": "event",
    "self_reported": true,
    "url": "https://www.unite.ai/da/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C120"
+   "id": "C055",
+   "source": "primary",
+   "strong": true
   },
   {
-   "claim": "He worked as a freelance conversion optimization specialist struggling with landing page designs.",
-   "quote": "På det tidspunkt arbejdede jeg som freelance konverteringsoptimeringsspecialist og havde svært ved at skabe effektive landing side-designs for mine kunder.",
-   "date": "2015",
-   "kind": "background",
-   "self_reported": true,
-   "url": "https://www.unite.ai/da/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C121"
-  },
-  {
-   "claim": "He built Landingfolio using WordPress because he did not know how to code at the time.",
+   "claim": "Built Landingfolio using WordPress because he did not know how to code",
    "quote": "Jeg vidste ikke, hvordan man programmerede på det tidspunkt, så jeg byggede det med WordPress.",
-   "date": "2015",
-   "kind": "tool",
-   "self_reported": true,
-   "url": "https://www.unite.ai/da/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C122"
-  },
-  {
-   "claim": "Landingfolio gets thousands of visitors, but proved difficult to monetize.",
-   "quote": "Websitet eksisterer stadig i dag og får tusinder af besøgende, men det er svært at tjene penge på",
-   "date": "",
-   "kind": "number",
-   "self_reported": true,
-   "url": "https://www.unite.ai/da/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C123"
-  },
-  {
-   "claim": "He wrote an interactive book with 200 headlines while working on Landingfolio.",
-   "quote": "Mens jeg arbejdede på Landingfolio, skrev jeg en interaktiv bog med 200 overskrifter",
-   "date": "",
-   "kind": "event",
-   "self_reported": true,
-   "url": "https://www.unite.ai/da/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C124"
-  },
-  {
-   "claim": "He turned the headline book into a software copy-spinner tool named Headlime.",
-   "quote": "omdannede det til et simpelt copy-spinner, der gjorde udskiftningen for dig, og kaldte det Headlime.",
-   "date": "",
-   "kind": "event",
-   "self_reported": true,
-   "url": "https://www.unite.ai/da/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C125"
-  },
-  {
-   "claim": "A friend introduced him to GPT-3, leading him to contact OpenAI CTO Greg Brockman for early access.",
-   "quote": "introducerede en ven mig til GPT-3. Jeg var fascineret af GPT-3’s muligheder, så jeg besluttede at kontakte Greg Brockman, CTO af OpenAI, for at anmode om adgang.",
    "date": "",
    "kind": "tool",
    "self_reported": true,
    "url": "https://www.unite.ai/da/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C126"
+   "id": "C056",
+   "source": "primary",
+   "strong": true
   },
   {
-   "claim": "He was among the first people to implement GPT-3 in production alongside Copy.AI.",
+   "claim": "Landingfolio still exists, gets thousands of visitors but is hard to monetize, leading him to move on",
+   "quote": "Websitet eksisterer stadig i dag og får tusinder af besøgende, men det er svært at tjene penge på, så jeg besluttede at gå videre til andre projekter.",
+   "date": "",
+   "kind": "event",
+   "self_reported": true,
+   "url": "https://www.unite.ai/da/danny-postma-founder-of-headshotpro-interview-series",
+   "id": "C057",
+   "source": "primary",
+   "strong": true
+  },
+  {
+   "claim": "Created Headlime, a simple copy‑spinner, from an interactive book of 200 headlines",
+   "quote": "Jeg omdannede det til et simpelt copy-spinner, der gjorde udskiftningen for dig, og kaldte det Headlime.",
+   "date": "",
+   "kind": "event",
+   "self_reported": true,
+   "url": "https://www.unite.ai/da/danny-postma-founder-of-headshotpro-interview-series",
+   "id": "C058",
+   "source": "primary",
+   "strong": true
+  },
+  {
+   "claim": "Early access to GPT‑3 allowed him to let the model write copy templates for Headlime, which amazed him",
+   "quote": "Jeg eksperimenterede med at lade GPT-3 skrive skabelonerne for Headlime – jeg var chokeret over dets evne til at generere copy.",
+   "date": "",
+   "kind": "event",
+   "self_reported": true,
+   "url": "https://www.unite.ai/da/danny-postma-founder-of-headshotpro-interview-series",
+   "id": "C059",
+   "source": "primary",
+   "strong": true
+  },
+  {
+   "claim": "Was among the first to implement GPT‑3 in a production environment alongside Copy.AI",
    "quote": "Jeg var en af de første personer, der implementerede GPT-3 i en produktionsmiljø, sammen med Copy.AI og et par andre værktøjer.",
    "date": "",
-   "kind": "background",
+   "kind": "event",
    "self_reported": true,
    "url": "https://www.unite.ai/da/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C127"
+   "id": "C060",
+   "source": "primary",
+   "strong": true
   },
   {
-   "claim": "Stable Diffusion AI launched in September 2022, inspiring new project ideas.",
+   "claim": "Stable Diffusion AI launched in September 2022, opening new possibilities for him",
    "quote": "Da stable diffusion AI blev lanceret i september 2022, åbnede det op for nye muligheder for mig.",
    "date": "2022-09",
    "kind": "event",
    "self_reported": true,
    "url": "https://www.unite.ai/da/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C128"
+   "id": "C061",
+   "source": "primary",
+   "strong": true
   },
   {
-   "claim": "He built Stock AI first, but pivoted due to low quality and fear of copyright lawsuits from companies like Getty Images.",
-   "quote": "Først tænkte jeg på at skabe en stock foto-website og udviklede noget, der hed Stock AI.",
-   "date": "2022",
-   "kind": "event",
-   "self_reported": true,
-   "url": "https://www.unite.ai/da/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C129"
-  },
-  {
-   "claim": "He built and launched ProfilePicture.AI within 30 hours after seeing Dreambooth launch.",
+   "claim": "Built and launched his AI portrait product within 30 hours after DreamBooth’s release, beating a competitor",
    "quote": "Jeg udviklede og lancerede mit produkt inden for 30 timer og slog en konkurrent på markedet.",
-   "date": "2022",
+   "date": "",
    "kind": "event",
    "self_reported": true,
    "url": "https://www.unite.ai/da/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C130"
+   "id": "C062",
+   "source": "primary",
+   "strong": true
   },
   {
-   "claim": "ProfilePicture.AI blew up on Twitter and generated significant sales within a week.",
+   "claim": "ProfilePicture.AI exploded on Twitter and generated significant sales in just one week",
    "quote": "ProfilePicture.AI eksploderede på Twitter og genererede betydelige salg på blot en uge.",
-   "date": "2022",
+   "date": "",
    "kind": "event",
    "self_reported": true,
    "url": "https://www.unite.ai/da/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C131"
+   "id": "C063",
+   "source": "primary",
+   "strong": true
   },
   {
-   "claim": "He launched Deep Agency and HeadshotPro simultaneously, but HeadshotPro was the immediate commercial success.",
+   "claim": "Partnered with developer friend David and created a Python model to manipulate images in various poses",
+   "quote": "Jeg udviklede en Python-model, der kunne manipulere billeder i forskellige stillinger.",
+   "date": "",
+   "kind": "event",
+   "self_reported": true,
+   "url": "https://www.unite.ai/da/danny-postma-founder-of-headshotpro-interview-series",
+   "id": "C064",
+   "source": "primary",
+   "strong": true
+  },
+  {
+   "claim": "Launched Deep Agency and HeadshotPro simultaneously; Deep Agency got press but no sales, while HeadshotPro was an immediate success",
    "quote": "Jeg lancerede Deep Agency og HeadshotPro samtidig. Mens Deep Agency fik megen presseopmærksomhed, oversatte det ikke til salg. På den anden side var HeadshotPro en øjeblikkelig succes.",
    "date": "",
    "kind": "event",
    "self_reported": true,
    "url": "https://www.unite.ai/da/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C132"
+   "id": "C065",
+   "source": "primary",
+   "strong": true
   },
   {
-   "claim": "HeadshotPro uses open-source and custom models including LLaVa and Codeformer in its backend pipeline.",
-   "quote": "En anden åben kilde-model, vi bruger, er LLaVa, en stor sprog- og vision-assistent",
+   "claim": "Decided to focus more on HeadshotPro after seeing demand for AI‑generated portraits",
+   "quote": "Da jeg så efterspørgslen efter AI-genererede portrætter, besluttede jeg at fokusere mere på HeadshotPro.",
+   "date": "",
+   "kind": "decision",
+   "self_reported": true,
+   "url": "https://www.unite.ai/da/danny-postma-founder-of-headshotpro-interview-series",
+   "id": "C066",
+   "source": "primary",
+   "strong": true
+  },
+  {
+   "claim": "Spent a year developing custom AI models to improve output quality tenfold",
+   "quote": "Vi har arbejdet i et helt år nu på vores egne brugerdefinerede modeller.",
    "date": "",
    "kind": "tool",
    "self_reported": true,
    "url": "https://www.unite.ai/da/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C133"
+   "id": "C067",
+   "source": "primary",
+   "strong": true
   },
   {
-   "claim": "He transitioned from solopreneur to team builder by starting with contractors and part-timers.",
-   "quote": "Jeg startede med entreprenører og deltidsansatte, der allerede havde andre kunder, og skabte en sikkerhedsnet, mens jeg lærte teamledelse.",
+   "claim": "Uses Codeformer to remove AI artifacts from faces and make them more realistic",
+   "quote": "En anden model, vi bruger, er Codeformer, som hjælper med at fjerne AI-kunstefakter fra ansigter og gøre dem mere realistiske.",
+   "date": "",
+   "kind": "tool",
+   "self_reported": true,
+   "url": "https://www.unite.ai/da/danny-postma-founder-of-headshotpro-interview-series",
+   "id": "C068",
+   "source": "primary",
+   "strong": true
+  },
+  {
+   "claim": "Faced fear of hiring as a major challenge when transitioning from solopreneur to building a team",
+   "quote": "En af de primære udfordringer, jeg stod over for, var frygten for at ansætte.",
    "date": "",
    "kind": "event",
    "self_reported": true,
    "url": "https://www.unite.ai/da/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C134"
+   "id": "C069",
+   "source": "primary",
+   "strong": true
   },
   {
-   "claim": "HeadshotPro currently requires 15-17 input images from users to generate headshots.",
+   "claim": "Now runs a small team of highly skilled and dedicated people",
+   "quote": "Jeg har nu et lille hold af utroligt dygtige og dedikerede mennesker, og de gør ting, jeg aldrig ville have kunnet gøre selv.",
+   "date": "",
+   "kind": "background",
+   "self_reported": true,
+   "url": "https://www.unite.ai/da/danny-postma-founder-of-headshotpro-interview-series",
+   "id": "C070",
+   "source": "primary",
+   "strong": true
+  },
+  {
+   "claim": "Aims to improve the model 1% each day to eventually generate portraits indistinguishable from real photos",
+   "quote": "Hvis modellen forbedres med 1% hver dag, er der ingen grund til, at vi ikke kan nå det mål eller komme meget tæt på det, inden årets udgang.",
+   "date": "",
+   "kind": "goal",
+   "self_reported": true,
+   "url": "https://www.unite.ai/da/danny-postma-founder-of-headshotpro-interview-series",
+   "id": "C071",
+   "source": "primary",
+   "strong": true
+  },
+  {
+   "claim": "Currently requires 15‑17 user‑uploaded images to maximize quality, the \"magic number\" for the service",
    "quote": "Lige nu kræver vi 15-17 brugerinput-billeder, fordi det har været det magiske tal for os til at maksimere kvaliteten.",
    "date": "",
-   "kind": "number",
+   "kind": "tool",
    "self_reported": true,
    "url": "https://www.unite.ai/da/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C135"
+   "id": "C072",
+   "source": "primary",
+   "strong": true
   },
   {
-   "claim": "He is selling off most of his other side projects to focus fully on HeadshotPro.",
+   "claim": "Selling most of those side projects to focus fully on HeadshotPro",
    "quote": "jeg er faktisk i gang med at sælge de fleste af disse produkter for at fokusere fuldt ud på HeadshotPro.",
    "date": "",
-   "kind": "event",
+   "kind": "decision",
    "self_reported": true,
    "url": "https://www.unite.ai/da/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C136"
+   "id": "C073",
+   "source": "primary",
+   "strong": true
   },
   {
-   "claim": "He emphasizes the importance of market-driven pivots and flexibility.",
-   "quote": "Det var en uventet ændring, men det viser, hvor vigtigt det er at være fleksibel og reagere på, hvad markedet fortæller dig.",
+   "claim": "Described himself as an indie‑hacker and serious entrepreneur, founder of HeadshotPro",
+   "quote": "Danny Postma er en indie-hacker og kendt for at være en seriøs iværksætter, han er også grundlægger af HeadshotPro.",
    "date": "",
-   "kind": "quote",
+   "kind": "background",
    "self_reported": true,
    "url": "https://www.unite.ai/da/danny-postma-founder-of-headshotpro-interview-series",
-   "id": "C137"
+   "id": "C074",
+   "source": "primary",
+   "strong": true
   },
   {
-   "claim": "Danny Postma started Landingfolio in 2015 while working as a 21-year-old conversion specialist.",
-   "quote": "Landingfolio began in 2015 when he was a 21-year-old conversion specialist.",
+   "claim": "Danny Postma started Landingfolio in 2015 as a 21-year-old conversion specialist, building it on WordPress prior to learning how to code.",
+   "quote": "Landingfolio began in 2015 when he was a 21-year-old conversion specialist. He built the gallery in WordPress before knowing how to program.",
    "date": "2015",
    "kind": "background",
    "self_reported": false,
    "url": "https://startupswiki.org/makers/danny-postma",
-   "id": "C138"
+   "id": "C075",
+   "source": "aggregator",
+   "strong": true
   },
   {
-   "claim": "He created Landingfolio using WordPress before he knew how to code.",
-   "quote": "He built the gallery in WordPress before knowing how to program.",
-   "date": "2015",
-   "kind": "tool",
-   "self_reported": false,
-   "url": "https://startupswiki.org/makers/danny-postma",
-   "id": "C139"
-  },
-  {
-   "claim": "Headlime originated as 200 headline templates before turning into an AI copywriting product via GPT-3.",
-   "quote": "Headlime grew out of 200 headline templates. GPT-3 turned the template tool into an AI writing product",
+   "claim": "Headlime started from 200 headline templates and became an AI writing software product after integrating GPT-3.",
+   "quote": "Headlime grew out of 200 headline templates. GPT-3 turned the template tool into an AI writing product; Conversion.ai acquired it in March 2021.",
    "date": "",
-   "kind": "tool",
+   "kind": "event",
    "self_reported": false,
    "url": "https://startupswiki.org/makers/danny-postma",
-   "id": "C140"
+   "id": "C076",
+   "source": "aggregator",
+   "strong": true
   },
   {
-   "claim": "Postma spent two months disputing clones on Twitter before focusing on building a version of Headlime that was harder to replicate.",
+   "claim": "After arguing on Twitter for two months over copycats of Headlime, Postma decided to construct a more defensible version 2.",
    "quote": "He told Arvid Kahl he spent two months arguing about Headlime clones on Twitter. Other founders pushed back against the negativity. His response was to build a harder-to-copy second version",
    "date": "",
    "kind": "event",
    "self_reported": false,
    "url": "https://startupswiki.org/makers/danny-postma",
-   "id": "C141"
+   "id": "C077",
+   "source": "aggregator",
+   "strong": false
   },
   {
-   "claim": "Conversion.ai acquired Headlime in March 2021.",
-   "quote": "Conversion.ai acquired it in March 2021.",
-   "date": "2021-03",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://startupswiki.org/makers/danny-postma",
-   "id": "C142"
-  },
-  {
-   "claim": "Postma disclosed that Headlime sold for seven figures, withholding the exact transaction amount.",
-   "quote": "Danny’s acquisition AMA disclosed a seven-figure sale but withheld the exact terms.",
+   "claim": "Conversion.ai purchased Headlime in March 2021 in a seven-figure deal whose exact terms remained private.",
+   "quote": "Danny’s acquisition AMA disclosed a seven-figure sale but withheld the exact terms. A widely repeated $1m estimate was not the transaction price announced by the buyer or seller.",
    "date": "2021-03",
    "kind": "number",
    "self_reported": true,
    "url": "https://startupswiki.org/makers/danny-postma",
-   "id": "C143"
+   "id": "C078",
+   "source": "aggregator",
+   "strong": false
   },
   {
-   "claim": "Headlime's acquisition caused customer frustration because lifetime buyers received maintenance rather than new product features.",
+   "claim": "Headlime's acquisition frustrated lifetime license holders because future feature updates were allocated to Conversion.ai rather than Headlime.",
    "quote": "The acquisition announcement promised existing lifetime access and bug fixes, while new features would go to Conversion.ai. TechPP documented customers’ frustration with that distinction.",
    "date": "2021-03",
    "kind": "event",
    "self_reported": false,
    "url": "https://startupswiki.org/makers/danny-postma",
-   "id": "C144"
+   "id": "C079",
+   "source": "aggregator",
+   "strong": false
   },
   {
-   "claim": "Postma stated that AI was handling 80 percent of his coding work in late 2022.",
-   "quote": "AI is doing 80% of my coding – the future looks brighter than ever!",
+   "claim": "In late 2022, Postma reported that AI was handling 80% of his software development work.",
+   "quote": "AI is doing 80% of my coding – the future looks brighter than ever! 🤩",
    "date": "2022-12",
    "kind": "quote",
    "self_reported": true,
    "url": "https://startupswiki.org/makers/danny-postma",
-   "id": "C145"
+   "id": "C080",
+   "source": "aggregator",
+   "strong": false
   },
   {
-   "claim": "Postma noted that he ceased using Stack Overflow after ChatGPT launched.",
+   "claim": "Postma stated that he stopped visiting Stack Overflow following the release of ChatGPT.",
    "quote": "I haven't used Stack Overflow since ChatGPT came out.",
    "date": "2023-01",
    "kind": "quote",
-   "self_reported": false,
+   "self_reported": true,
    "url": "https://startupswiki.org/makers/danny-postma",
-   "id": "C146"
+   "id": "C081",
+   "source": "aggregator",
+   "strong": false
   },
   {
-   "claim": "StockAI ran into output quality issues and legal concerns regarding image rights.",
-   "quote": "StockAI struggled with output quality and his concern about image-rights disputes.",
-   "date": "",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://startupswiki.org/makers/danny-postma",
-   "id": "C147"
-  },
-  {
-   "claim": "When interest in ProfilePicture.AI slowed, Postma narrowed his product focus to professional headshots.",
-   "quote": "ProfilePicture.AI followed; as its novelty faded, he narrowed the use case to professional headshots.",
-   "date": "",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://startupswiki.org/makers/danny-postma",
-   "id": "C148"
-  },
-  {
-   "claim": "Postma's virtual modeling agency Deep Agency generated media buzz but failed to translate into customer sales.",
-   "quote": "Danny later said the virtual modelling agency attracted press but failed to convert that attention into sales.",
-   "date": "",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://startupswiki.org/makers/danny-postma",
-   "id": "C149"
-  },
-  {
-   "claim": "Postma bought an existing AI-photo business, swapped in his own generation system, and increased conversion rates sixfold.",
-   "quote": "he described buying an existing AI-photo business, replacing its generation with his own system and seeing conversion rise sixfold.",
+   "claim": "Following issues with image quality and rights at StockAI, Postma launched ProfilePicture.AI and subsequently focused on business headshots.",
+   "quote": "StockAI struggled with output quality and his concern about image-rights disputes. ProfilePicture.AI followed; as its novelty faded, he narrowed the use case to professional headshots.",
    "date": "2023",
    "kind": "event",
    "self_reported": false,
    "url": "https://startupswiki.org/makers/danny-postma",
-   "id": "C150"
+   "id": "C082",
+   "source": "aggregator",
+   "strong": false
   },
   {
-   "claim": "HeadshotPro's servers crashed under launch demand at 3 a.m. prior to making his first machine learning hire.",
+   "claim": "Deep Agency generated media coverage but failed to convert attention into paying customers, leading Postma to prioritize HeadshotPro.",
+   "quote": "Danny later said the virtual modelling agency attracted press but failed to convert that attention into sales. HeadshotPro, launched around the same time, became his focus instead.",
+   "date": "2023",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://startupswiki.org/makers/danny-postma",
+   "id": "C083",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "HeadshotPro's servers crashed from high traffic during launch at 3 a.m., requiring Postma to manage fixes and support before bringing on ML staff.",
    "quote": "He recalled HeadshotPro’s servers failing during launch demand. Success meant overnight repairs and customer support, before the first machine-learning hire.",
    "date": "2023",
    "kind": "event",
    "self_reported": false,
    "url": "https://startupswiki.org/makers/danny-postma",
-   "id": "C151"
+   "id": "C084",
+   "source": "aggregator",
+   "strong": false
   },
   {
-   "claim": "HeadshotPro reported handling over 250,000 orders since 2023, with $39 listed as its most popular individual package.",
-   "quote": "The company reports 250,000+ orders since 2023. Our calculation above prices 250,000 at today’s individual-package rates",
+   "claim": "Postma bought an existing AI photo company, swapped in his own generation engine, and achieved a sixfold increase in conversions.",
+   "quote": "In the 2023 interview, he described buying an existing AI-photo business, replacing its generation with his own system and seeing conversion rise sixfold.",
+   "date": "2023",
+   "kind": "event",
+   "self_reported": true,
+   "url": "https://startupswiki.org/makers/danny-postma",
+   "id": "C085",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "HeadshotPro reported handling more than 250,000 customer orders since its 2023 launch.",
+   "quote": "The company reports 250,000+ orders since 2023.",
    "date": "2023",
    "kind": "number",
    "self_reported": true,
    "url": "https://startupswiki.org/makers/danny-postma",
-   "id": "C152"
+   "id": "C086",
+   "source": "aggregator",
+   "strong": true
   },
   {
-   "claim": "In his SEO blueprint course, Postma shared that TattoosAI generated around $4,000 in monthly sales.",
-   "quote": "Founder’s course example: TattoosAI ~$4,000 monthly sales; date unspecified",
-   "date": "",
+   "claim": "HeadshotPro's most popular customer photo tier costs $39.",
+   "quote": "HeadshotPro lists $39 as its most popular package.",
+   "date": "2026-10",
    "kind": "number",
-   "self_reported": true,
+   "self_reported": false,
    "url": "https://startupswiki.org/makers/danny-postma",
-   "id": "C153"
+   "id": "C087",
+   "source": "aggregator",
+   "strong": true
   },
   {
-   "claim": "In August 2026, Postma demonstrated a personal agent workflow built on Claude's Agent SDK, claiming 95% of his work ran automatically.",
+   "claim": "In August 2026, Postma demonstrated a personal AgentOS system, claiming 95% of his work had been automated.",
    "quote": "In August 2026 he published a walkthrough of a personal agent workflow and claimed 95% of his work ran automatically.",
    "date": "2026-08",
    "kind": "event",
    "self_reported": true,
    "url": "https://startupswiki.org/makers/danny-postma",
-   "id": "C154"
+   "id": "C088",
+   "source": "aggregator",
+   "strong": true
   },
   {
-   "claim": "Postma reflected on shifting from actively typing into Claude Code to writing specs and leaving the machine to work.",
-   "quote": "6 months ago: laptop open all day, typing into Claude Code, waiting. Today: I write a spec, go…",
+   "claim": "Postma described shifting from constant interaction with Claude Code to simply writing specifications for agents.",
+   "quote": "6 months ago: laptop open all day, typing into Claude Code, waiting. Today: I write a spec, go",
    "date": "2026-08",
    "kind": "quote",
-   "self_reported": false,
-   "url": "https://startupswiki.org/makers/danny-postma",
-   "id": "C155"
-  },
-  {
-   "claim": "Seller-disclosed metrics recorded 217,879 purchases for HeadshotPro across the 2023 to 2026 period.",
-   "quote": "Seller-published figures · 217,879 purchases during 2023–2026 · 20 October 2026.",
-   "date": "2026-10",
-   "kind": "number",
    "self_reported": true,
    "url": "https://startupswiki.org/makers/danny-postma",
-   "id": "C156"
+   "id": "C089",
+   "source": "aggregator",
+   "strong": false
   },
   {
-   "claim": "In September 2022, Danny Postma launched Stock AI, but the quality was too low and it had no buyers.",
-   "quote": "Sept 2022: Stock AI (quality too low, no buyers)",
-   "date": "2022-09",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://theaireceipts.com/case-studies/headshotpro",
-   "id": "C157"
-  },
-  {
-   "claim": "Stock AI failed because people were unwilling to pay for its insufficient quality.",
-   "quote": "Stock AI: quality wasn't there and people wouldn't pay.",
-   "date": "2022-09",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://theaireceipts.com/case-studies/headshotpro",
-   "id": "C158"
-  },
-  {
-   "claim": "Postma built ProfilePicture.AI in around 30 hours and generated six figures in sales in week one.",
-   "quote": "ProfilePicture.AI, built in ~30 hours, six figures in sales in its first week.",
-   "date": "2022-09",
-   "kind": "number",
-   "self_reported": true,
-   "url": "https://theaireceipts.com/case-studies/headshotpro",
-   "id": "C159"
-  },
-  {
-   "claim": "ProfilePicture.AI eventually lost momentum and generated almost no revenue once initial hype faded.",
-   "quote": "ProfilePicture.AI faded to \"barely any revenue\" after the hype passed.",
-   "date": "",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://theaireceipts.com/case-studies/headshotpro",
-   "id": "C160"
-  },
-  {
-   "claim": "Postma developed his own pose extraction model in Python during the pivot away from ProfilePicture.AI.",
-   "quote": "Built his own model work in Python (pose extraction) during the pivot from ProfilePicture.AI.",
-   "date": "",
-   "kind": "tool",
-   "self_reported": false,
-   "url": "https://theaireceipts.com/case-studies/headshotpro",
-   "id": "C161"
-  },
-  {
-   "claim": "Postma selected product ideas using keyword research targeting high volume and low difficulty for Google traffic.",
-   "quote": "Picks product ideas from keyword research (high search volume, low keyword difficulty) so Google brings the traffic.",
+   "claim": "Born and raised in the Netherlands",
+   "quote": "Grew up in the Netherlands",
    "date": "",
    "kind": "background",
    "self_reported": false,
-   "url": "https://theaireceipts.com/case-studies/headshotpro",
-   "id": "C162"
+   "url": "https://indiemakerlist.com/p/danny-postma",
+   "id": "C090",
+   "source": "aggregator",
+   "strong": false
   },
   {
-   "claim": "Postma purchased the domain headshotpro.com for $3,000 to assist with keyword ranking.",
-   "quote": "Bought headshotpro.com for $3,000 for the keyword boost.",
-   "date": "2023",
-   "kind": "number",
-   "self_reported": true,
-   "url": "https://theaireceipts.com/case-studies/headshotpro",
-   "id": "C163"
-  },
-  {
-   "claim": "HeadshotPro launched in 2023 alongside Deep Agency, but only HeadshotPro gained traction.",
-   "quote": "HeadshotPro launched in 2023.",
-   "date": "2023",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://theaireceipts.com/case-studies/headshotpro",
-   "id": "C164"
-  },
-  {
-   "claim": "Postma launched Deep Agency and HeadshotPro concurrently and doubled down when only HeadshotPro generated sales.",
-   "quote": "Launched Deep Agency and HeadshotPro at the same time; HeadshotPro got the sales.",
-   "date": "2023",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://theaireceipts.com/case-studies/headshotpro",
-   "id": "C165"
-  },
-  {
-   "claim": "Deep Agency received media coverage but converted poorly at around 0.3%, compared to roughly 10 times higher for HeadshotPro.",
-   "quote": "Deep Agency got press but no sales (~0.3% conversion vs ~10x that for HeadshotPro).",
-   "date": "2023",
-   "kind": "number",
-   "self_reported": true,
-   "url": "https://theaireceipts.com/case-studies/headshotpro",
-   "id": "C166"
-  },
-  {
-   "claim": "Support and refunds were automated, with Postma's wife handling 2 to 3 hours of customer support daily in 2023.",
-   "quote": "Automated refunds and support; his wife handled 2–3 hours/day of support in 2023.",
-   "date": "2023",
-   "kind": "background",
-   "self_reported": true,
-   "url": "https://theaireceipts.com/case-studies/headshotpro",
-   "id": "C167"
-  },
-  {
-   "claim": "When competitor Remini went viral, HeadshotPro's sales tripled due to its #1 Google rank for AI headshots.",
-   "quote": "Ranks #1 for \"AI headshots\"; when a big competitor (Remini) went viral, his sales tripled from search spillover.",
-   "date": "2023",
-   "kind": "number",
-   "self_reported": true,
-   "url": "https://theaireceipts.com/case-studies/headshotpro",
-   "id": "C168"
-  },
-  {
-   "claim": "In August 2023, Postma posted his first job opening for an ML engineer to transition from solo founder to a small team.",
-   "quote": "~6 months in (Aug 2023): first job post (ML engineer), moving from solo to a small team.",
-   "date": "2023-08",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://theaireceipts.com/case-studies/headshotpro",
-   "id": "C169"
-  },
-  {
-   "claim": "HeadshotPro grew by acquiring an SEO-ranked competitor to boost conversion 6x, and buying profilepicturemaker.com to link via banner.",
-   "quote": "Acquired an SEO-trafficked competitor and rebuilt its landing page (conversion up ~6x); bought profilepicturemaker.com and banner-linked it to HeadshotPro.",
-   "date": "",
-   "kind": "number",
-   "self_reported": true,
-   "url": "https://theaireceipts.com/case-studies/headshotpro",
-   "id": "C170"
-  },
-  {
-   "claim": "HeadshotPro sells one-time purchases instead of subscriptions and focuses heavily on conversion rate optimization.",
-   "quote": "Optimizes conversion heavily; sells one-time purchases rather than subscriptions.",
-   "date": "",
+   "claim": "Studied psychology and attended Hanze University of Applied Sciences until 2015",
+   "quote": "Hanze University of Applied Sciences, Groningen — Communications, multimedia design/UX and media studies · until 2015",
+   "date": "2015",
    "kind": "background",
    "self_reported": false,
-   "url": "https://theaireceipts.com/case-studies/headshotpro",
-   "id": "C171"
+   "url": "https://indiemakerlist.com/p/danny-postma",
+   "id": "C091",
+   "source": "aggregator",
+   "strong": true
   },
   {
-   "claim": "Competitors copied HeadshotPro's landing page designs and marketing copy.",
-   "quote": "Copycats cloned his landing pages and copy.",
+   "claim": "Worked a supermarket job as a teenager and later interned as a frontend designer and conversion‑optimization specialist at Conversion Heroes",
+   "quote": "Supermarket job as a teenager; later an internship as a frontend designer and conversion-optimization specialist at Conversion Heroes",
+   "date": "",
+   "kind": "job",
+   "self_reported": false,
+   "url": "https://indiemakerlist.com/p/danny-postma",
+   "id": "C092",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "At age 15 built a website for his mother’s employer and received half a MacBook Pro as payment",
+   "quote": "15 — Built the website for his mother's employer by hand-typing hundreds of hours of HTML; in return the company paid half of a new MacBook Pro",
    "date": "",
    "kind": "event",
    "self_reported": false,
-   "url": "https://theaireceipts.com/case-studies/headshotpro",
-   "id": "C172"
+   "url": "https://indiemakerlist.com/p/danny-postma",
+   "id": "C093",
+   "source": "aggregator",
+   "strong": true
   },
   {
-   "claim": "Postma publicly stated he stopped sharing monthly revenue figures.",
-   "quote": "Danny Postma has said publicly that he no longer shares monthly revenue, so the widely repeated \"$300k/month\" figure is unconfirmed and we do not use it.",
-   "date": "",
-   "kind": "quote",
-   "self_reported": false,
-   "url": "https://theaireceipts.com/case-studies/headshotpro",
-   "id": "C173"
-  },
-  {
-   "claim": "Between 2023 and 2026, HeadshotPro reported over $10 million in lifetime revenue, 17 million headshots generated, and over 200,000 shoots.",
-   "quote": "Its About page states $10M+ in revenue since launch, 17M headshots generated and 200k+ shoots completed.",
-   "date": "2026-10",
-   "kind": "number",
-   "self_reported": true,
-   "url": "https://theaireceipts.com/case-studies/headshotpro",
-   "id": "C174"
-  },
-  {
-   "claim": "Danny Postma started as a web marketer and taught himself to code at age 25 without a computer science degree.",
-   "quote": "Danny Postma is a Dutch entrepreneur who started as a web marketer and taught himself to code at age 25.",
-   "date": "",
-   "kind": "background",
-   "self_reported": false,
-   "url": "https://waytoclawearn.com/en/cases/danny-postma-headshotpro-300k-solo-ai",
-   "id": "C175"
-  },
-  {
-   "claim": "Postma built Headlime, an AI copywriting tool powered by GPT models.",
-   "quote": "First act, Headlime (2017-2021): Postma built Headlime, an AI-powered copywriting tool that used GPT-based models to generate marketing copy.",
-   "date": "2017",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://waytoclawearn.com/en/cases/danny-postma-headshotpro-300k-solo-ai",
-   "id": "C176"
-  },
-  {
-   "claim": "Postma sold Headlime for seven figures eight months after launch.",
-   "quote": "and in 2021 sold it for a seven-figure sum, just eight months after launch.",
-   "date": "2021",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://waytoclawearn.com/en/cases/danny-postma-headshotpro-300k-solo-ai",
-   "id": "C177"
-  },
-  {
-   "claim": "The release of Stable Diffusion by Stability AI in September 2022 sparked the idea for HeadshotPro.",
-   "quote": "The trigger was September 2022, when Stability AI released Stable Diffusion.",
-   "date": "2022-09",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://waytoclawearn.com/en/cases/danny-postma-headshotpro-300k-solo-ai",
-   "id": "C178"
-  },
-  {
-   "claim": "Postma used DreamBooth fine-tuning on Replicate's GPU cloud to generate headshots from uploaded selfies.",
-   "quote": "He used DreamBooth (an open-source fine-tuning method for Stable Diffusion) running on Replicate's GPU cloud for inference.",
-   "date": "",
-   "kind": "tool",
-   "self_reported": false,
-   "url": "https://waytoclawearn.com/en/cases/danny-postma-headshotpro-300k-solo-ai",
-   "id": "C179"
-  },
-  {
-   "claim": "HeadshotPro's initial monthly infrastructure costs were under $100.",
-   "quote": "Total infrastructure cost: Under $100/month at launch.",
-   "date": "",
-   "kind": "number",
-   "self_reported": true,
-   "url": "https://waytoclawearn.com/en/cases/danny-postma-headshotpro-300k-solo-ai",
-   "id": "C180"
-  },
-  {
-   "claim": "Postma built and launched HeadshotPro solo in mid-March 2023.",
-   "quote": "He launched HeadshotPro in mid-March 2023.",
-   "date": "2023-03",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://waytoclawearn.com/en/cases/danny-postma-headshotpro-300k-solo-ai",
-   "id": "C181"
-  },
-  {
-   "claim": "HeadshotPro became the top Product of the Day on Product Hunt with over 900 votes.",
-   "quote": "HeadshotPro launched on Product Hunt and became the #1 Product of the Day with 900+ votes.",
-   "date": "2023-03",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://waytoclawearn.com/en/cases/danny-postma-headshotpro-300k-solo-ai",
-   "id": "C182"
-  },
-  {
-   "claim": "During the launch week, servers crashed overnight due to sudden traffic spikes.",
-   "quote": "In the first week after Product Hunt launch, HeadshotPro's servers crashed multiple times overnight.",
-   "date": "2023-03",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://waytoclawearn.com/en/cases/danny-postma-headshotpro-300k-solo-ai",
-   "id": "C183"
-  },
-  {
-   "claim": "HeadshotPro reached $100,000 in revenue within its first two weeks.",
-   "quote": "Within two weeks, it cleared $100,000 in revenue.",
-   "date": "2023-03",
-   "kind": "number",
-   "self_reported": true,
-   "url": "https://waytoclawearn.com/en/cases/danny-postma-headshotpro-300k-solo-ai",
-   "id": "C184"
-  },
-  {
-   "claim": "HeadshotPro attracted around 3,000 monthly organic visitors through programmatic SEO strategy.",
-   "quote": "driving approximately 3,000 monthly organic visitors according to Indie Hackers analysis.",
+   "claim": "At age 16 built niche websites and sold one for €125",
+   "quote": "16 — Built quick niche websites and sold one on the Dutch marketplace sidedeals.nl for €125, far more than his supermarket job paid for the same time",
    "date": "",
    "kind": "number",
    "self_reported": false,
-   "url": "https://waytoclawearn.com/en/cases/danny-postma-headshotpro-300k-solo-ai",
-   "id": "C185"
+   "url": "https://indiemakerlist.com/p/danny-postma",
+   "id": "C094",
+   "source": "aggregator",
+   "strong": true
   },
   {
-   "claim": "HeadshotPro reached $300,000 in monthly recurring revenue by the end of its first year.",
-   "quote": "By the end of year one, MRR hit $300,000.",
-   "date": "",
-   "kind": "number",
-   "self_reported": true,
-   "url": "https://waytoclawearn.com/en/cases/danny-postma-headshotpro-300k-solo-ai",
-   "id": "C186"
-  },
-  {
-   "claim": "Refunding subjective AI outputs costs HeadshotPro around 2-3% of its total revenue.",
-   "quote": "HeadshotPro offers a money-back guarantee, which Postma has said costs about 2-3% of revenue.",
-   "date": "",
-   "kind": "number",
-   "self_reported": true,
-   "url": "https://waytoclawearn.com/en/cases/danny-postma-headshotpro-300k-solo-ai",
-   "id": "C187"
-  },
-  {
-   "claim": "Postma only hired employees for customer support and operations after crossing $300,000 MRR.",
-   "quote": "No employees (until later scaling past $300K/mo, at which point he hired a small team for customer support and operations).",
-   "date": "",
+   "claim": "Launched Landingfolio, a WordPress gallery of landing‑page designs, in 2015 at age 21",
+   "quote": "In 2015, at 21, he started his first side project, Landingfolio, a gallery of landing page designs built on WordPress that still draws traffic today",
+   "date": "2015",
    "kind": "event",
    "self_reported": false,
-   "url": "https://waytoclawearn.com/en/cases/danny-postma-headshotpro-300k-solo-ai",
-   "id": "C188"
+   "url": "https://indiemakerlist.com/p/danny-postma",
+   "id": "C095",
+   "source": "aggregator",
+   "strong": true
   },
   {
-   "claim": "Danny Postma previously built and sold Headlime, an AI copywriting tool that provided him with capital and an audience.",
-   "quote": "I had already sold Headlime, an AI copywriting tool, which gave me runway and some audience.",
+   "claim": "Worked about four years as a freelance conversion‑rate optimisation specialist",
+   "quote": "Postma studied psychology and then worked for about four years as a freelance conversion-rate optimisation specialist",
    "date": "",
-   "kind": "background",
+   "kind": "job",
    "self_reported": false,
-   "url": "https://indiefounder.me/stories/danny-postma-headshotpro",
-   "id": "C189"
+   "url": "https://indiemakerlist.com/p/danny-postma",
+   "id": "C096",
+   "source": "aggregator",
+   "strong": false
   },
   {
-   "claim": "Postma identified an opportunity for practical image generation when generative models advanced in late 2022 and early 2023.",
-   "quote": "When generative image models improved in late 2022 and early 2023 I looked for a use case that was both practical and underserved.",
-   "date": "2022",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://indiefounder.me/stories/danny-postma-headshotpro",
-   "id": "C190"
-  },
-  {
-   "claim": "He engineered an automated pipeline to process selfies, train customized models, and generate consistent professional headshots.",
-   "quote": "I built a pipeline that takes a set of selfies, trains a personal model, and generates consistent, usable professional headshots.",
-   "date": "",
-   "kind": "tool",
-   "self_reported": false,
-   "url": "https://indiefounder.me/stories/danny-postma-headshotpro",
-   "id": "C191"
-  },
-  {
-   "claim": "HeadshotPro officially launched in March 2023.",
-   "quote": "HeadshotPro launched in March 2023.",
-   "date": "2023-03",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://indiefounder.me/stories/danny-postma-headshotpro",
-   "id": "C192"
-  },
-  {
-   "claim": "The platform generated millions of headshots for individual consumers and enterprise teams over time.",
-   "quote": "Over the following years the product generated millions of headshots and served both individuals and larger teams, including known companies.",
-   "date": "",
-   "kind": "number",
-   "self_reported": true,
-   "url": "https://indiefounder.me/stories/danny-postma-headshotpro",
-   "id": "C193"
-  },
-  {
-   "claim": "To acquire users organically, Postma built targeted SEO pages covering job titles, city names, and AI headshot terms.",
-   "quote": "For SEO I created pages that matched what people actually search — AI headshot generator, team headshots, city and job-title variations, and related long-tail terms.",
-   "date": "",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://indiefounder.me/stories/danny-postma-headshotpro",
-   "id": "C194"
-  },
-  {
-   "claim": "Postma established an affiliate program that paid monthly commissions in the tens of thousands to site owners and creators.",
-   "quote": "At peak the affiliate channel was reported to contribute a meaningful double-digit percentage of revenue, with monthly payouts in the tens of thousands.",
-   "date": "",
-   "kind": "number",
-   "self_reported": true,
-   "url": "https://indiefounder.me/stories/danny-postma-headshotpro",
-   "id": "C195"
-  },
-  {
-   "claim": "He executed a high-visibility social media launch to capture immediate initial user interest.",
-   "quote": "I also launched loudly on social channels so the early spike had somewhere to land.",
-   "date": "",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://indiefounder.me/stories/danny-postma-headshotpro",
-   "id": "C196"
-  },
-  {
-   "claim": "HeadshotPro structured its individual offer around one-time session purchases rather than recurring subscriptions.",
-   "quote": "I chose one-time packages rather than pure subscriptions for individuals.",
-   "date": "",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://indiefounder.me/stories/danny-postma-headshotpro",
-   "id": "C197"
-  },
-  {
-   "claim": "Initial pricing for headshot sessions started in the tens of dollars.",
-   "quote": "Pricing started in the range of a few tens of dollars per session and offered multi-session packs.",
-   "date": "",
-   "kind": "number",
-   "self_reported": true,
-   "url": "https://indiefounder.me/stories/danny-postma-headshotpro",
-   "id": "C198"
-  },
-  {
-   "claim": "Increased competition from major AI platforms put downward pressure on pricing and required revised revenue projections.",
-   "quote": "That put pressure on differentiation and on pricing power. Revenue projections were revised.",
-   "date": "",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://indiefounder.me/stories/danny-postma-headshotpro",
-   "id": "C199"
-  },
-  {
-   "claim": "Postma emphasizes that output quality is a core product feature for generative image tools.",
-   "quote": "Quality is a feature. In generative image products the difference between “interesting demo” and “I will pay for this for my real profile photo” is large.",
-   "date": "",
-   "kind": "quote",
-   "self_reported": false,
-   "url": "https://indiefounder.me/stories/danny-postma-headshotpro",
-   "id": "C200"
-  },
-  {
-   "claim": "Danny Postma is a Dutch entrepreneur who started in web marketing before shifting to software development.",
-   "quote": "Danny Postma, a Dutch-born entrepreneur, initially worked as a web marketer before transitioning into software development",
-   "date": "",
-   "kind": "background",
-   "self_reported": false,
-   "url": "https://www.starterstory.com/stories/headshotpro-breakdown",
-   "id": "C201"
-  },
-  {
-   "claim": "Danny got interested in image generation following the release of Stable Diffusion in September 2022.",
-   "quote": "Danny Postma's journey to creating HeadshotPro began with the launch of stable diffusion AI in September 2022, sparking his interest in image generation.",
-   "date": "2022-09",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://www.starterstory.com/stories/headshotpro-breakdown",
-   "id": "C202"
-  },
-  {
-   "claim": "Danny initially planned a stock photo product but pivoted due to legal risks and quality problems.",
-   "quote": "Initially considering a stock photo venture, he faced quality issues and legal risks, leading him to pivot.",
-   "date": "",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://www.starterstory.com/stories/headshotpro-breakdown",
-   "id": "C203"
-  },
-  {
-   "claim": "Danny built and launched ProfilePicture.AI, gaining early traction on Twitter.",
-   "quote": "The initial launch of similar products, such as ProfilePicture.AI, greatly impacted HeadshotPro’s growth through platforms like Twitter.",
-   "date": "",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://www.starterstory.com/stories/headshotpro-breakdown",
-   "id": "C204"
-  },
-  {
-   "claim": "HeadshotPro was launched in 2023.",
-   "quote": "Danny Postma started the business in 2023, and currently makes an average of $3.6M/year.",
-   "date": "2023",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://www.starterstory.com/stories/headshotpro-breakdown",
-   "id": "C205"
-  },
-  {
-   "claim": "Danny developed the initial version of HeadshotPro in 30 hours.",
-   "quote": "The development process was rapid, with the first iteration being launched within 30 hours, emphasizing agility over initial perfection.",
-   "date": "",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://www.starterstory.com/stories/headshotpro-breakdown",
-   "id": "C206"
-  },
-  {
-   "claim": "Early operational challenges included frequent server outages and realistic face generation issues.",
-   "quote": "This quick launch, however, presented challenges, such as the servers going offline frequently initially and the need to consistently improve the AI's ability to generate realistic headshots.",
-   "date": "",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://www.starterstory.com/stories/headshotpro-breakdown",
-   "id": "C207"
-  },
-  {
-   "claim": "Danny integrated LLaVa for image quality checks and Codeformer to clean up AI artifacts.",
-   "quote": "Postma worked extensively on deploying multiple models, including LLaVa for image quality checks and Codeformer to remove AI artifacts",
-   "date": "",
-   "kind": "tool",
-   "self_reported": false,
-   "url": "https://www.starterstory.com/stories/headshotpro-breakdown",
-   "id": "C208"
-  },
-  {
-   "claim": "HeadshotPro implemented programmatic SEO by generating over 200 location-based landing pages.",
-   "quote": "they utilized programmatic SEO by creating over 200 pages targeting long-tail keywords for various cities and counties",
-   "date": "",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://www.starterstory.com/stories/headshotpro-breakdown",
-   "id": "C209"
-  },
-  {
-   "claim": "HeadshotPro pricing is set at $29 for one session or $69 for three sessions.",
-   "quote": "HeadshotPro offers AI-generated headshots for $29 per session or $69 for three sessions",
-   "date": "",
-   "kind": "number",
-   "self_reported": false,
-   "url": "https://www.starterstory.com/stories/headshotpro-breakdown",
-   "id": "C210"
-  },
-  {
-   "claim": "HeadshotPro generates approximately $300,000 per month in revenue.",
-   "quote": "Danny Postma's business makes an average of $300K/month.",
-   "date": "",
-   "kind": "number",
-   "self_reported": true,
-   "url": "https://www.starterstory.com/stories/headshotpro-breakdown",
-   "id": "C211"
-  },
-  {
-   "claim": "Danny learned to overcome his fear of hiring and expanded beyond being a solopreneur.",
-   "quote": "Danny learned the value of overcoming the fear of hiring and building a team.",
-   "date": "",
-   "kind": "background",
-   "self_reported": false,
-   "url": "https://www.starterstory.com/stories/headshotpro-breakdown",
-   "id": "C212"
-  },
-  {
-   "claim": "Danny Postma is a self-taught developer from the Netherlands living in Bali, Indonesia.",
-   "quote": "Danny Postma is a Dutch, self-taught developer based in Bali, Indonesia.",
-   "date": "",
-   "kind": "background",
-   "self_reported": false,
-   "url": "https://remarkablemag.com/danny-postma-headshotpro-solo-founder",
-   "id": "C213"
-  },
-  {
-   "claim": "Danny Postma has been running his studio, Postcrafts, since 2019.",
-   "quote": "under the umbrella of his own studio, Postcrafts, which he’d been operating since 2019.",
-   "date": "2019",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://remarkablemag.com/danny-postma-headshotpro-solo-founder",
-   "id": "C214"
-  },
-  {
-   "claim": "In June 2020, Postma turned a $19 ebook about headlines into software called Headlime.",
-   "quote": "Danny Postma took an eBook he’d written about writing better headlines — a $19 download — and turned it into software.",
+   "claim": "Launched Inspireframe in June 2020",
+   "quote": "2020 — Launched Inspireframe in June, and relaunched Headlime as a GPT-3 copywriting tool in December",
    "date": "2020-06",
    "kind": "event",
    "self_reported": false,
-   "url": "https://remarkablemag.com/danny-postma-headshotpro-solo-founder",
-   "id": "C215"
+   "url": "https://indiemakerlist.com/p/danny-postma",
+   "id": "C097",
+   "source": "aggregator",
+   "strong": true
   },
   {
-   "claim": "By February 2021, Headlime reached $20,000 in monthly recurring revenue.",
-   "quote": "By February 2021, it was generating $20,000 in monthly recurring revenue",
+   "claim": "Relaunched Headlime as a GPT‑3 copywriting tool in December 2020",
+   "quote": "2020 — Launched Inspireframe in June, and relaunched Headlime as a GPT-3 copywriting tool in December",
+   "date": "2020-12",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://indiemakerlist.com/p/danny-postma",
+   "id": "C098",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Headlime grew from about $1K to $20K MRR in two months",
+   "quote": "It grew from about $1K to $20K in monthly recurring revenue in two months, drew two acquisition offers, and was sold in March 2021 to Conversion.ai (then Jarvis, now Jasper), roughly eight months after the first version shipped",
+   "date": "2020",
+   "kind": "number",
+   "self_reported": false,
+   "url": "https://indiemakerlist.com/p/danny-postma",
+   "id": "C099",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Bought the HeadshotPro domain for $3,000 and stopped sharing revenue publicly in 2023",
+   "quote": "Said he bought the HeadshotPro domain for $3,000 and no longer shares revenue publicly",
+   "date": "2023",
+   "kind": "number",
+   "self_reported": true,
+   "url": "https://indiemakerlist.com/p/danny-postma",
+   "id": "C100",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Moved into AI imagery in 2022, launching ProfilePicture.AI and the Deep Agency studio after Stable Diffusion arrived",
+   "quote": "When Stable Diffusion arrived in 2022 he moved into AI imagery, trying a stock-photo site, ProfilePicture.AI and the AI fashion-model studio Deep Agency",
+   "date": "2022",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://indiemakerlist.com/p/danny-postma",
+   "id": "C101",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Launched HeadshotPro in 2023, pricing a set of AI headshots at $39",
+   "quote": "HeadshotPro, launched at the same time, sold immediately: a $39 set of AI headshots replaced a far pricier photo shoot",
+   "date": "2023",
+   "kind": "number",
+   "self_reported": true,
+   "url": "https://indiemakerlist.com/p/danny-postma",
+   "id": "C102",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Stopped publicly sharing monthly revenue after 2023",
+   "quote": "He chose to focus on it, began selling most of his other AI side projects, and stopped sharing revenue",
+   "date": "2023",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://indiemakerlist.com/p/danny-postma",
+   "id": "C103",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "HeadshotPro has generated over $10 million in revenue since launch (as of 2026)",
+   "quote": "HeadshotPro states over $10 million in revenue since launch and 17 million headshots generated",
+   "date": "2026",
+   "kind": "number",
+   "self_reported": true,
+   "url": "https://indiemakerlist.com/p/danny-postma",
+   "id": "C104",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "HeadshotPro has served more than 250,000 customers (as of 2026)",
+   "quote": "The site now cites more than 250,000 customers",
+   "date": "2026",
+   "kind": "number",
+   "self_reported": true,
+   "url": "https://indiemakerlist.com/p/danny-postma",
+   "id": "C105",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Begun posting YouTube videos about building with AI agents using Claude's Agent SDK in 2026",
+   "quote": "In 2026 he has also been posting YouTube videos about building with AI agents, including his own agent setup built on Claude's Agent SDK",
+   "date": "2026",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://indiemakerlist.com/p/danny-postma",
+   "id": "C106",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Runs his products from Asia and is based in Indonesia (four years as of 2023); HeadshotPro is registered in Singapore",
+   "quote": "He runs his products from Asia through HeadshotPro, which describes itself as a Singapore-based AI photography company",
+   "date": "2023",
+   "kind": "background",
+   "self_reported": false,
+   "url": "https://indiemakerlist.com/p/danny-postma",
+   "id": "C107",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Uses WordPress for Landingfolio, OpenAI GPT‑3 for Headlime, Stable Diffusion for image products, and Claude's Agent SDK for AI agents",
+   "quote": "He runs his products from Asia through HeadshotPro, which describes itself as a Singapore-based AI photography company",
+   "date": "",
+   "kind": "tool",
+   "self_reported": false,
+   "url": "https://indiemakerlist.com/p/danny-postma",
+   "id": "C108",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Jump on new technology early and wrap it in a simple, practical product",
+   "quote": "Jump on new technology early and wrap it in a simple, practical product",
+   "date": "",
+   "kind": "quote",
+   "self_reported": false,
+   "url": "https://indiemakerlist.com/p/danny-postma",
+   "id": "C109",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Choose boring use cases with clear buyers over flashy demos",
+   "quote": "Choose boring use cases with clear buyers over flashy demos",
+   "date": "",
+   "kind": "quote",
+   "self_reported": false,
+   "url": "https://indiemakerlist.com/p/danny-postma",
+   "id": "C110",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Treat SEO and landing‑page conversion as core product work",
+   "quote": "Treat SEO and landing page conversion as core product work",
+   "date": "",
+   "kind": "quote",
+   "self_reported": false,
+   "url": "https://indiemakerlist.com/p/danny-postma",
+   "id": "C111",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Stay small and profitable instead of raising money",
+   "quote": "Stay small and profitable instead of raising money",
+   "date": "",
+   "kind": "quote",
+   "self_reported": false,
+   "url": "https://indiemakerlist.com/p/danny-postma",
+   "id": "C112",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Danny Postma is a Dutch independent developer who created HeadshotPro",
+   "quote": "HeadshotPro 是荷兰独立开发者 Danny Postma 的 AI 证件照产品",
+   "date": "",
+   "kind": "background",
+   "self_reported": false,
+   "url": "https://digitalmarket.world/content/opc/02_headshotpro.html",
+   "id": "C113",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "The first version, ProfilePicture.AI, was built in 30 hours and began charging users",
+   "quote": "30 小时做出 ProfilePicture.AI 并上线收费——第一周就六位数销售",
+   "date": "",
+   "kind": "event",
+   "self_reported": true,
+   "url": "https://digitalmarket.world/content/opc/02_headshotpro.html",
+   "id": "C114",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Programmatic SEO generated hundreds of local long‑tail pages and within three months the term “professional headshots” entered the top‑10 with over 21K monthly searches",
+   "quote": "3 个月内 professional headshots（月搜 21K）进前 10，全站 1000+ 关键词排名。",
+   "date": "",
+   "kind": "event",
+   "self_reported": true,
+   "url": "https://digitalmarket.world/content/opc/02_headshotpro.html",
+   "id": "C115",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Product Hunt releases were used to earn high‑authority backlinks, not direct traffic",
+   "quote": "每次 PH 发布的目标不是用户，是高权重域外链（PH 被 10-50 个站转载=10-50 条外链）",
+   "date": "",
+   "kind": "tool",
+   "self_reported": false,
+   "url": "https://digitalmarket.world/content/opc/02_headshotpro.html",
+   "id": "C116",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Pricing is a one‑time purchase with three tiers: $29, $39, or $59 for 40, 100, or 200 images, with a no‑reason refund policy",
+   "quote": "一次性买断 + 无理由退款$29/$39/$59 三档买断（40/100/200 张），不做订阅，配不满意退款——降低决策门槛，信任换转化。",
+   "date": "",
+   "kind": "quote",
+   "self_reported": true,
+   "url": "https://digitalmarket.world/content/opc/02_headshotpro.html",
+   "id": "C117",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Within the first year, HeadshotPro achieved $300 K monthly recurring revenue, about $3.6 M annualized",
+   "quote": "12 个月内做到 $300K 月经常性收入（MRR），年化约 $360 万",
+   "date": "",
+   "kind": "number",
+   "self_reported": true,
+   "url": "https://digitalmarket.world/content/opc/02_headshotpro.html",
+   "id": "C118",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Danny Postma started his career in web marketing before transitioning into software development.",
+   "quote": "Postma started in web marketing before moving into development.",
+   "date": "",
+   "kind": "background",
+   "self_reported": false,
+   "url": "https://small-start.com/en/cases/global-headshotpro",
+   "id": "C119",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Danny Postma is a Dutch-born solo developer based in Bali operating with zero outside funding.",
+   "quote": "HeadshotPro, run solo by Dutch-born developer Danny Postma",
+   "date": "",
+   "kind": "background",
+   "self_reported": false,
+   "url": "https://small-start.com/en/cases/global-headshotpro",
+   "id": "C120",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Postma built a social media audience on X over several years prior to launching HeadshotPro.",
+   "quote": "Publishing to the audience Postma had built over years produced the 14-day, $100K-ARR curve.",
+   "date": "",
+   "kind": "background",
+   "self_reported": false,
+   "url": "https://small-start.com/en/cases/global-headshotpro",
+   "id": "C121",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Before HeadshotPro, Postma created ProfilePicture.AI, a general-purpose AI icon generator.",
+   "quote": "His earlier product was ProfilePicture.AI, a general-purpose AI icon generator.",
+   "date": "",
+   "kind": "background",
+   "self_reported": false,
+   "url": "https://small-start.com/en/cases/global-headshotpro",
+   "id": "C122",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Postma built the first version of HeadshotPro in about 30 hours by reusing his existing codebase.",
+   "quote": "Building the first version of HeadshotPro took about 30 hours.",
+   "date": "2023-03",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://small-start.com/en/cases/global-headshotpro",
+   "id": "C123",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "HeadshotPro was built using Python, Stable Diffusion, DreamBooth, LLaVa, and Codeformer.",
+   "quote": "The stack is Python + Stable Diffusion + DreamBooth.",
+   "date": "2023-03",
+   "kind": "tool",
+   "self_reported": false,
+   "url": "https://small-start.com/en/cases/global-headshotpro",
+   "id": "C124",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "HeadshotPro launched in March 2023 and reached $100K ARR within 14 days.",
+   "quote": "It hit $100K ARR just 14 days after launching in March 2023.",
+   "date": "2023-03",
+   "kind": "number",
+   "self_reported": true,
+   "url": "https://small-start.com/en/cases/global-headshotpro",
+   "id": "C125",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "HeadshotPro adopted a one-time pricing model of $29 for 1 session or $69 for 3 sessions instead of subscriptions.",
+   "quote": "Pricing is $29 for one session, or $69 for three. It’s a one-time purchase, with no subscription.",
+   "date": "2023-03",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://small-start.com/en/cases/global-headshotpro",
+   "id": "C126",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Postma initially struggled with manual management of affiliate commission payouts and referral links.",
+   "quote": "Postma used to struggle with manual commission payouts, a clunky dashboard and referral-link management.",
+   "date": "",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://small-start.com/en/cases/global-headshotpro",
+   "id": "C127",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Postma integrated Rewardful to systemize and automate his affiliate program.",
+   "quote": "Then he moved to Rewardful (Stripe-integrated, about a 5-minute setup) and turned the referral program into a system.",
+   "date": "",
+   "kind": "tool",
+   "self_reported": false,
+   "url": "https://small-start.com/en/cases/global-headshotpro",
+   "id": "C128",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Postma built over 200 programmatic location pages and a blog, reaching top 10 SEO rankings for professional headshots.",
+   "quote": "He ranks in the top 10 for \"professional headshots.\" He runs over 200 programmatic pages targeting location keywords like city names",
+   "date": "",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://small-start.com/en/cases/global-headshotpro",
+   "id": "C129",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Postma stated that the affiliate program was crucial for getting people to write about HeadshotPro.",
+   "quote": "Postma says (paraphrasing), “Without the affiliate program, far fewer people would have written about us.”",
+   "date": "",
+   "kind": "quote",
+   "self_reported": false,
+   "url": "https://small-start.com/en/cases/global-headshotpro",
+   "id": "C130",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "HeadshotPro sustained $300K MRR ($3.6M ARR) through 2024–2025.",
+   "quote": "It has since sustained $300K MRR through 2024–2025.",
+   "date": "2024",
+   "kind": "number",
+   "self_reported": true,
+   "url": "https://small-start.com/en/cases/global-headshotpro",
+   "id": "C131",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "HeadshotPro generated 14 million photos for 190,000 customers.",
+   "quote": "14 million photos generated; 190,000 customers (including Fortune 500 companies)",
+   "date": "",
+   "kind": "number",
+   "self_reported": true,
+   "url": "https://small-start.com/en/cases/global-headshotpro",
+   "id": "C132",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "HeadshotPro gets 222,000 monthly visits and earns $1.35 in revenue per visit.",
+   "quote": "222,000 monthly visits and $1.35 in revenue per visit.",
+   "date": "",
+   "kind": "number",
+   "self_reported": true,
+   "url": "https://small-start.com/en/cases/global-headshotpro",
+   "id": "C133",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Affiliates generate over $50,000 per month, accounting for over 15% of total revenue.",
+   "quote": "Over $50K a month comes from affiliates alone (15%+ of total revenue).",
+   "date": "",
+   "kind": "number",
+   "self_reported": true,
+   "url": "https://small-start.com/en/cases/global-headshotpro",
+   "id": "C134",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Postcrafts studio has been operating since 2019",
+   "quote": "Postcrafts, which he’d been operating since 2019.",
+   "date": "2019",
+   "kind": "background",
+   "self_reported": false,
+   "url": "https://remarkablemag.com/danny-postma-headshotpro-solo-founder",
+   "id": "C135",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Danny Postma is a Dutch self‑taught developer living in Bali, Indonesia",
+   "quote": "He was a self‑taught developer living in Bali, Indonesia, with no funding, no co‑founder, and no plan beyond shipping something people would pay for.",
+   "date": "",
+   "kind": "background",
+   "self_reported": false,
+   "url": "https://remarkablemag.com/danny-postma-headshotpro-solo-founder",
+   "id": "C136",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "In June 2020 he turned a $19 ebook on headlines into software",
+   "quote": "In June 2020, during the first pandemic lockdown, Danny Postma took an eBook he’d written about writing better headlines — a $19 download — and turned it into software.",
+   "date": "2020-06",
+   "kind": "event",
+   "self_reported": true,
+   "url": "https://remarkablemag.com/danny-postma-headshotpro-solo-founder",
+   "id": "C137",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "The software was Headlime, an AI copy‑writing tool",
+   "quote": "The software was Headlime: an AI tool that generated marketing copy.",
+   "date": "",
+   "kind": "tool",
+   "self_reported": false,
+   "url": "https://remarkablemag.com/danny-postma-headshotpro-solo-founder",
+   "id": "C138",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "By February 2021 Headlime generated $20,000 in monthly recurring revenue",
+   "quote": "By February 2021, it was generating $20,000 in monthly recurring revenue — a single founder, working alone, competing in a category that would soon be flooded with venture‑backed AI copywriting startups.",
    "date": "2021-02",
    "kind": "number",
    "self_reported": false,
    "url": "https://remarkablemag.com/danny-postma-headshotpro-solo-founder",
-   "id": "C216"
+   "id": "C139",
+   "source": "aggregator",
+   "strong": true
   },
   {
-   "claim": "In March 2021, Conversion.ai acquired Headlime for over $1 million.",
-   "quote": "The deal was reported at more than $1 million — a seven-figure exit, eight months after launch",
+   "claim": "Headlime was acquired by Conversion.ai in March 2021 for a seven‑figure sum",
+   "quote": "The following month, Conversion.ai — the AI content‑generation company that would go on to rename itself Jarvis, then Jasper AI, after a trademark dispute — acquired Headlime.",
    "date": "2021-03",
    "kind": "event",
    "self_reported": false,
    "url": "https://remarkablemag.com/danny-postma-headshotpro-solo-founder",
-   "id": "C217"
+   "id": "C140",
+   "source": "aggregator",
+   "strong": false
   },
   {
-   "claim": "Danny Postma publicly announced the Headlime acquisition on X.",
-   "quote": "⚡ BIG NEWS: @getheadlime has been acquired by @conversionai,” he wrote on X on March 30, 2021. “Together we’re now the biggest AI-powered copywriting tool on the market.",
-   "date": "2021-03",
+   "claim": "Postma announced the acquisition on X on March 30 2021",
+   "quote": "⚡ BIG NEWS: @getheadlime has been acquired by @conversionai,” he wrote on X on March 30, 2021. “Together we’re now the biggest AI‑powered copywriting tool on the market.",
+   "date": "2021-03-30",
    "kind": "quote",
-   "self_reported": true,
+   "self_reported": false,
    "url": "https://remarkablemag.com/danny-postma-headshotpro-solo-founder",
-   "id": "C218"
+   "id": "C141",
+   "source": "aggregator",
+   "strong": true
   },
   {
-   "claim": "Postcrafts launched several small portfolio AI products including HairstyleAI, TattoosAI, ProfilePicture.AI, and Deep Agency.",
-   "quote": "HairstyleAI, TattoosAI, ProfilePicture.AI, and Deep Agency among them",
+   "claim": "The Headlime deal was reported at more than $1 million",
+   "quote": "The deal was reported at more than $1 million — a seven‑figure exit, eight months after launch, for a product one person had built and run.",
    "date": "",
-   "kind": "tool",
-   "self_reported": false,
-   "url": "https://remarkablemag.com/danny-postma-headshotpro-solo-founder",
-   "id": "C219"
-  },
-  {
-   "claim": "Postma built HeadshotPro in about a month and launched it in March 2023.",
-   "quote": "Postma built it, by multiple accounts, in about a month.",
-   "date": "2023-03",
-   "kind": "event",
-   "self_reported": false,
-   "url": "https://remarkablemag.com/danny-postma-headshotpro-solo-founder",
-   "id": "C220"
-  },
-  {
-   "claim": "HeadshotPro generated six figures in sales within its first few weeks by building in public on X.",
-   "quote": "HeadshotPro did six figures in sales within its first weeks online, driven by the same channel Postma had used before: building in public, largely on X",
-   "date": "2023-03",
    "kind": "number",
    "self_reported": false,
    "url": "https://remarkablemag.com/danny-postma-headshotpro-solo-founder",
-   "id": "C221"
+   "id": "C142",
+   "source": "aggregator",
+   "strong": false
   },
   {
-   "claim": "HeadshotPro grew to around $300,000 MRR ($3.6M ARR) within about a year of launch.",
+   "claim": "HeadshotPro launched in March 2023 and lets users upload selfies for AI‑generated professional headshots",
+   "quote": "HeadshotPro let users upload a handful of selfies and get back dozens of studio‑quality professional headshots — generated by AI, styled with different backdrops and outfits, priced for the LinkedIn‑photo problem millions of remote and hybrid workers suddenly had.",
+   "date": "2023-03",
+   "kind": "tool",
+   "self_reported": false,
+   "url": "https://remarkablemag.com/danny-postma-headshotpro-solo-founder",
+   "id": "C143",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Postma built HeadshotPro in about one month",
+   "quote": "Postma built it, by multiple accounts, in about a month.",
+   "date": "",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://remarkablemag.com/danny-postma-headshotpro-solo-founder",
+   "id": "C144",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "HeadshotPro achieved six figures in sales within its first weeks online",
+   "quote": "HeadshotPro did six figures in sales within its first weeks online, driven by the same channel Postma had used before: building in public, largely on X, rather than paid acquisition.",
+   "date": "",
+   "kind": "number",
+   "self_reported": false,
+   "url": "https://remarkablemag.com/danny-postma-headshotpro-solo-founder",
+   "id": "C145",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Within a year of launch HeadshotPro reached roughly $300,000 in monthly recurring revenue (~$3.6 M ARR)",
    "quote": "HeadshotPro at approximately $300,000 in monthly recurring revenue, roughly $3.6 million a year, achieved within about a year of launch.",
    "date": "",
    "kind": "number",
    "self_reported": false,
    "url": "https://remarkablemag.com/danny-postma-headshotpro-solo-founder",
-   "id": "C222"
+   "id": "C146",
+   "source": "aggregator",
+   "strong": true
   },
   {
-   "claim": "HeadshotPro uses Rewardful to run an affiliate program that generates over $50,000 a month.",
-   "quote": "Rewardful, the affiliate-tracking platform HeadshotPro uses, credits its affiliate program alone with contributing more than $50,000 of that in a typical month.",
+   "claim": "Rewardful affiliate program contributed over $50,000 each month",
+   "quote": "A case study published by Rewardful, the affiliate‑tracking platform HeadshotPro uses, credits its affiliate program alone with contributing more than $50,000 of that in a typical month.",
    "date": "",
-   "kind": "tool",
+   "kind": "number",
    "self_reported": false,
    "url": "https://remarkablemag.com/danny-postma-headshotpro-solo-founder",
-   "id": "C223"
+   "id": "C147",
+   "source": "aggregator",
+   "strong": true
   },
   {
-   "claim": "Postma hired a small team once HeadshotPro's monthly revenue exceeded six figures.",
-   "quote": "As revenue scaled past six figures a month, he began bringing on a small team",
+   "claim": "HeadshotPro operated with a headcount of one for a stretch",
+   "quote": "For a stretch, HeadshotPro was, by Postma’s own account and the accounts of people who’ve tracked his business, a company with a headcount of one.",
+   "date": "",
+   "kind": "team",
+   "self_reported": false,
+   "url": "https://remarkablemag.com/danny-postma-headshotpro-solo-founder",
+   "id": "C148",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "As revenue grew past six figures a month, Postma added a small team",
+   "quote": "As revenue scaled past six figures a month, he began bringing on a small team — the pattern nearly every successful solo‑built product eventually follows, because the tools that let one person build a product don’t scale the same way to running a support queue and a growing affiliate network.",
+   "date": "",
+   "kind": "team",
+   "self_reported": false,
+   "url": "https://remarkablemag.com/danny-postma-headshotpro-solo-founder",
+   "id": "C149",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Both Headlime and HeadshotPro were built without any venture capital",
+   "quote": "No venture round. No outside capital.",
+   "date": "",
+   "kind": "background",
+   "self_reported": false,
+   "url": "https://remarkablemag.com/danny-postma-headshotpro-solo-founder",
+   "id": "C150",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Dutch entrepreneur, former web marketer who taught himself to code at 25 and has no computer‑science degree",
+   "quote": "Danny Postma is a Dutch entrepreneur who started as a web marketer and taught himself to code at age 25.",
+   "date": "",
+   "kind": "background",
+   "self_reported": false,
+   "url": "https://waytoclawearn.com/en/cases/danny-postma-headshotpro-300k-solo-ai",
+   "id": "C151",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Built Headlime, an AI copywriting tool using GPT models, launched on Product Hunt in 2017",
+   "quote": "Postma built Headlime, an AI-powered copywriting tool that used GPT-based models to generate marketing copy.",
+   "date": "2017",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://waytoclawearn.com/en/cases/danny-postma-headshotpro-300k-solo-ai",
+   "id": "C152",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Sold Headlime in 2021 for a seven‑figure sum, eight months after launch",
+   "quote": "in 2021 sold it for a seven-figure sum, just eight months after launch.",
+   "date": "2021",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://waytoclawearn.com/en/cases/danny-postma-headshotpro-300k-solo-ai",
+   "id": "C153",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Recognized opportunity when Stability AI released Stable Diffusion in September 2022",
+   "quote": "The trigger was September 2022, when Stability AI released Stable Diffusion.",
+   "date": "2022-09",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://waytoclawearn.com/en/cases/danny-postma-headshotpro-300k-solo-ai",
+   "id": "C154",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Launched HeadshotPro in mid‑March 2023",
+   "quote": "He launched HeadshotPro in mid-March 2023.",
+   "date": "2023-03",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://waytoclawearn.com/en/cases/danny-postma-headshotpro-300k-solo-ai",
+   "id": "C155",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Earned $100,000 in revenue within two weeks of launch",
+   "quote": "Within two weeks, it cleared $100,000 in revenue.",
+   "date": "2023",
+   "kind": "number",
+   "self_reported": true,
+   "url": "https://waytoclawearn.com/en/cases/danny-postma-headshotpro-300k-solo-ai",
+   "id": "C156",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Reached $300,000 monthly recurring revenue by the end of the first year",
+   "quote": "By the end of year one, MRR hit $300,000.",
+   "date": "2024",
+   "kind": "number",
+   "self_reported": true,
+   "url": "https://waytoclawearn.com/en/cases/danny-postma-headshotpro-300k-solo-ai",
+   "id": "C157",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Initial infrastructure cost was under $100 per month",
+   "quote": "Total infrastructure cost: Under $100/month at launch.",
+   "date": "2023",
+   "kind": "number",
+   "self_reported": false,
+   "url": "https://waytoclawearn.com/en/cases/danny-postma-headshotpro-300k-solo-ai",
+   "id": "C158",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Pricing tiers: Basic $29 for 40 headshots, Premium $49 for 100, Executive $99 for 200+",
+   "quote": "Basic ($29 for 40 headshots), Premium ($49 for 100 headshots), Executive ($99 for 200+ headshots with faster turnaround).",
+   "date": "2023",
+   "kind": "price",
+   "self_reported": false,
+   "url": "https://waytoclawearn.com/en/cases/danny-postma-headshotpro-300k-solo-ai",
+   "id": "C159",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "HeadshotPro became #1 Product of the Day on Product Hunt with 900+ votes",
+   "quote": "HeadshotPro launched on Product Hunt and became the #1 Product of the Day with 900+ votes.",
+   "date": "2023",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://waytoclawearn.com/en/cases/danny-postma-headshotpro-300k-solo-ai",
+   "id": "C160",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Organic SEO drives about 3,000 monthly visitors",
+   "quote": "driving approximately 3,000 monthly organic visitors according to Indie Hackers analysis.",
+   "date": "2023",
+   "kind": "number",
+   "self_reported": false,
+   "url": "https://waytoclawearn.com/en/cases/danny-postma-headshotpro-300k-solo-ai",
+   "id": "C161",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Server crashes during first week forced him to wake up at 3 am to restart servers",
+   "quote": "Postma recounts waking up at 3am to restart servers.",
+   "date": "2023",
+   "kind": "pitfall",
+   "self_reported": false,
+   "url": "https://waytoclawearn.com/en/cases/danny-postma-headshotpro-300k-solo-ai",
+   "id": "C162",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Hired a small support and operations team after surpassing $300K/mo MRR",
+   "quote": "No employees (until later scaling past $300K/mo, at which point he hired a small team for customer support and operations).",
+   "date": "2024",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://waytoclawearn.com/en/cases/danny-postma-headshotpro-300k-solo-ai",
+   "id": "C163",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Now sells an SEO course for bootstrappers",
+   "quote": "he now sells an SEO course for bootstrappers",
    "date": "",
    "kind": "event",
    "self_reported": false,
-   "url": "https://remarkablemag.com/danny-postma-headshotpro-solo-founder",
-   "id": "C224"
+   "url": "https://waytoclawearn.com/en/cases/danny-postma-headshotpro-300k-solo-ai",
+   "id": "C164",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Memorable statement that a solo founder can build a $300K/mo AI business in 30 days",
+   "quote": "Answer: Yes. Danny Postma did it with HeadshotPro, an AI headshot generator he built in 30 days.",
+   "date": "",
+   "kind": "quote",
+   "self_reported": false,
+   "url": "https://waytoclawearn.com/en/cases/danny-postma-headshotpro-300k-solo-ai",
+   "id": "C165",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Dutch entrepreneur and sole founder of AI photography platform HeadshotPro based in Singapore",
+   "quote": "Danny Postma is the Dutch entrepreneur and sole founder of HeadshotPro, an AI-powered photography platform based in Singapore that generates professional headshots from ordinary selfies.",
+   "date": "",
+   "kind": "background",
+   "self_reported": false,
+   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
+   "id": "C166",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Background rooted in marketing rather than computer science",
+   "quote": "Postma’s background is rooted in marketing rather than computer science.",
+   "date": "",
+   "kind": "background",
+   "self_reported": false,
+   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
+   "id": "C167",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Worked as freelance conversion optimisation specialist in 2015",
+   "quote": "He started with Landingfolio in 2015 to solve his own problem as a freelance conversion optimization specialist: creating effective landing page designs.",
+   "date": "2015",
+   "kind": "job",
+   "self_reported": false,
+   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
+   "id": "C168",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Created Headlime from an interactive book of 200 headline formulas",
+   "quote": "Headlime started as a simple idea. Danny had written an interactive book featuring 200 headline formulas. Realizing this could be turned into software, he created a simple copy spinner that automatically replaced variables in headlines.",
+   "date": "",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
+   "id": "C169",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Early access to GPT‑3 as part of first batch of users",
+   "quote": "Danny reached out directly to Greg Brockman, OpenAI’s CTO, and gained access as part of the first batch of users.",
+   "date": "",
+   "kind": "tool",
+   "self_reported": false,
+   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
+   "id": "C170",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "One of the first to run GPT‑3 in production alongside Copy.ai",
+   "quote": "He became one of the first people to implement GPT-3 in a production environment, alongside Copy.ai and a handful of others.",
+   "date": "",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
+   "id": "C171",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Headlime reached $1,000 MRR in Dec 2020",
+   "quote": "$1,000 MRR in December 2020",
+   "date": "2020-12",
+   "kind": "number",
+   "self_reported": false,
+   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
+   "id": "C172",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Headlime grew to $20,000 MRR by Feb 2021",
+   "quote": "$20,000 MRR by February 2021",
+   "date": "2021-02",
+   "kind": "number",
+   "self_reported": false,
+   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
+   "id": "C173",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Sold Headlime for a reported seven‑figure amount (~$1 M) in early 2021",
+   "quote": "Sold for seven figures (reportedly $1 million) in early 2021 to Jasper.ai (formerly Conversion.ai)",
+   "date": "2021",
+   "kind": "number",
+   "self_reported": false,
+   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
+   "id": "C174",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Built and sold a SaaS in eight months",
+   "quote": "In just eight months, Danny had built and sold a SaaS business for seven figures, all while documenting the journey publicly.",
+   "date": "",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
+   "id": "C175",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Built and launched ProfilePicture.AI in 30 hours, generating six‑figure sales in first week",
+   "quote": "He built and launched it in just 30 hours, beating competitors to market. The product exploded on Twitter, generating six-figure sales in its first week.",
+   "date": "",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
+   "id": "C176",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Simultaneously launched Deep Agency and HeadshotPro",
+   "quote": "In a bold move, Danny launched two products simultaneously: Deep Agency (an AI modeling agency) and HeadshotPro.",
+   "date": "",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
+   "id": "C177",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "HeadshotPro launched on 16 Mar 2023",
+   "quote": "Danny launched the product on March 16, 2023, after identifying demand for professional portraits generated from ordinary selfies.",
+   "date": "2023-03-16",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
+   "id": "C178",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Later estimated $300 k MRR (~$3.6 M annualised)",
+   "quote": "Later estimates placed HeadshotPro at approximately $300,000 in monthly recurring revenue, equivalent to about $3.6 million in annualized revenue.",
+   "date": "",
+   "kind": "number",
+   "self_reported": false,
+   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
+   "id": "C179",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Company claims >17 million headshots generated and >200 k completed shoots",
+   "quote": "the company claims to have generated over 17 million professional headshots and served over 200,000 completed shoots, indicating significant scale",
+   "date": "",
+   "kind": "number",
+   "self_reported": true,
+   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
+   "id": "C180",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "HeadshotPro uses dozens of custom AI models, not just Stable Diffusion",
+   "quote": "While competitors rely on open-source models like Stable Diffusion and DreamBooth, HeadshotPro uses dozens of custom models in a massive backend pipeline.",
+   "date": "",
+   "kind": "tool",
+   "self_reported": false,
+   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
+   "id": "C181",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Danny says custom models are nearing indistinguishable quality",
+   "quote": "“We’ve been working for a full year now on our own custom models. We’re getting really close to consistently generating AI photos that are indistinguishable from real photos,” Danny explained in an interview.",
+   "date": "",
+   "kind": "quote",
+   "self_reported": true,
+   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
+   "id": "C182",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Built in public since Headlime days",
+   "quote": "Building in public means sharing your journey transparently — the wins, the failures, the revenue numbers, the struggles. Danny has been doing this since his Headlime days.",
+   "date": "",
+   "kind": "quote",
+   "self_reported": true,
+   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
+   "id": "C183",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Pieter Levels retweeted HeadshotPro launches, boosting growth",
+   "quote": "When Danny launched HeadshotPro, Pieter repeatedly retweeted his posts, helping him grow significantly on Twitter.",
+   "date": "",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
+   "id": "C184",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Has over 104 k followers on X (Twitter)",
+   "quote": "Danny currently has over 104,000 followers on X (formerly Twitter).",
+   "date": "",
+   "kind": "number",
+   "self_reported": false,
+   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
+   "id": "C185",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Portfolio of AI projects generated >$300 k MRR without employees",
+   "quote": "For years, Danny operated as a solopreneur. His portfolio of AI projects collectively generated over $300,000 MRR “without employees”.",
+   "date": "",
+   "kind": "number",
+   "self_reported": true,
+   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
+   "id": "C186",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Initially feared hiring; now leads a small team of dedicated people",
+   "quote": "Today, Danny has a small team of “incredible smart and dedicated people” who handle things he could never do alone.",
+   "date": "",
+   "kind": "event",
+   "self_reported": true,
+   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
+   "id": "C187",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "HeadshotPro remains unsold, owned via Postcrafts",
+   "quote": "No, Danny Postma has not sold HeadshotPro. Unlike Headlime, which was acquired within eight months, HeadshotPro remains under Danny’s ownership through his holding company Postcrafts.",
+   "date": "",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
+   "id": "C188",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Selling smaller AI products to focus on HeadshotPro",
+   "quote": "He is, however, in the process of selling some of his smaller AI products to focus entirely on HeadshotPro.",
+   "date": "",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
+   "id": "C189",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "SEO strategy: programmatic location pages and blog content, ranking top 10 for “professional headshots” within three months",
+   "quote": "Within three months of launch, HeadshotPro was ranking in the top 10 for “professional headshots” a keyword with: The site ranks for over 1,000 keywords, with many generating significant traffic.",
+   "date": "",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
+   "id": "C190",
+   "source": "aggregator",
+   "strong": true
+  },
+  {
+   "claim": "Uses Product Hunt launches for high‑authority backlinks",
+   "quote": "When you launch on Product Hunt, you get a backlink from a high‑authority domain.",
+   "date": "",
+   "kind": "tool",
+   "self_reported": false,
+   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
+   "id": "C191",
+   "source": "aggregator",
+   "strong": false
+  },
+  {
+   "claim": "Headlime V2 Product Hunt launch on 8 Dec 2022 drove growth from $1 k to $20 k MRR",
+   "quote": "When Danny launched Headlime V2 on Product Hunt (December 8, 2022), it was a huge success that accelerated the product’s growth from $1K to $20K MRR.",
+   "date": "2022-12-08",
+   "kind": "event",
+   "self_reported": false,
+   "url": "https://supabird.io/articles/danny-postma-how-a-solo-hacker-built-an-ai-empire-from-bali",
+   "id": "C192",
+   "source": "aggregator",
+   "strong": true
   }
  ],
- "rejected_unverified": 6
+ "rejected_unverified": 25
 }
