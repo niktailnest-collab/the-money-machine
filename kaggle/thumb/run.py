@@ -55,7 +55,8 @@ def main():
         for w, c in plan["chars"].items():
             p = f"/kaggle/working/face_{w}.png"
             urllib.request.urlretrieve(f"{REPO_RAW}/char_bank/{c['face']}", p)
-            faces[w] = Image.open(p).convert("RGB")
+            faces[w] = face_crop(Image.open(p).convert("RGB"))
+            faces[w].save(f"{OUT}/face_{w}.png")
         paint(pipe, plan, faces, blank, OUT, stats, t0, torch, dev)
     del pipe, enc
     torch.cuda.empty_cache()
@@ -78,6 +79,27 @@ def main():
     json.dump(stats, open("/kaggle/working/out/stats.json", "w"))
 
 
+def face_crop(im):
+    """Only the face goes to the face adapter, so the reference photo's light and background don't leak into the
+    thumbnail (which needs its own expression, light and pose)."""
+    import cv2
+    import numpy as np
+    try:
+        casc = "/kaggle/working/lbpcascade_animeface.xml"
+        if not os.path.exists(casc):
+            urllib.request.urlretrieve("https://raw.githubusercontent.com/nagadomi/lbpcascade_animeface/master/"
+                                       "lbpcascade_animeface.xml", casc)
+        g = cv2.equalizeHist(cv2.cvtColor(np.asarray(im), cv2.COLOR_RGB2GRAY))
+        f = cv2.CascadeClassifier(casc).detectMultiScale(g, 1.1, 5, minSize=(96, 96))
+        x, y, w, h = max(f, key=lambda r: r[2] * r[3])
+        m = int(0.35 * w)
+        box = (max(0, x - m), max(0, y - int(0.55 * h)), min(im.width, x + w + m), min(im.height, y + h + int(0.3 * h)))
+    except Exception as e:  # no face found: the upper middle of a head-and-shoulders reference
+        print("face crop fallback:", e, flush=True)
+        box = (int(im.width * 0.2), int(im.height * 0.02), int(im.width * 0.8), int(im.height * 0.62))
+    return im.crop(box).resize((512, 512))
+
+
 def paint(pipe, plan, faces, blank, OUT, stats, t0, torch, dev):
     seed = plan.get("seed", 7100)
     for i, it in enumerate(plan["paint"]):
@@ -86,7 +108,7 @@ def paint(pipe, plan, faces, blank, OUT, stats, t0, torch, dev):
         if who:
             pr = pr.replace("{" + who + "}", plan["chars"][who]["desc"])
             pr += ", single person, solo"
-        pipe.set_ip_adapter_scale(it.get("face_strength", 0.6) if who else 0.0)
+        pipe.set_ip_adapter_scale(it.get("face_strength", 0.42) if who else 0.0)
         for k in range(it.get("takes", 4)):
             pipe(f"{STYLE}, {pr}", negative_prompt=NEG + it.get("neg", ""), ip_adapter_image=faces[who] if who else blank,
                  width=it.get("w", 1024), height=it.get("h", 1024), num_inference_steps=32, guidance_scale=6.5,

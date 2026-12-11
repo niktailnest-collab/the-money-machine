@@ -1,0 +1,42 @@
+{
+ "slug": "the-weekend-app",
+ "chosen": 1,
+ "judge": {
+  "why": "AI judge unavailable (AIUnavailable); first clean option"
+ },
+ "options": [
+  {
+   "n": 1,
+   "layout": "face_text_split",
+   "emotion": "quiet_shock",
+   "text": "hook",
+   "light": "night_glow",
+   "accent": "gold",
+   "words": "$22K IN ONE WEEK",
+   "why": "a calm guy frozen at a number - the viewer wants to know what he built",
+   "problems": []
+  },
+  {
+   "n": 2,
+   "layout": "object_hero",
+   "emotion": "delighted",
+   "text": "short",
+   "light": "golden",
+   "accent": "cyan",
+   "words": "ONE WEEKEND",
+   "why": "the laptop is the hero; 'one weekend' sets up the question how",
+   "problems": []
+  },
+  {
+   "n": 3,
+   "layout": "before_after",
+   "emotion": "proud_grin",
+   "text": "short",
+   "light": "golden",
+   "accent": "lime",
+   "words": null,
+   "why": "the fall and the comeback in one glance",
+   "problems": []
+  }
+ ]
+}

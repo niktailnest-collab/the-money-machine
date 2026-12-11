@@ -1,0 +1,42 @@
+{
+ "slug": "one-laptop",
+ "chosen": 1,
+ "judge": {
+  "why": "AI judge unavailable (AIUnavailable); first clean option"
+ },
+ "options": [
+  {
+   "n": 1,
+   "layout": "number_hero",
+   "emotion": "focused",
+   "text": "hook",
+   "light": "neon",
+   "accent": "cyan",
+   "words": "12",
+   "why": "a concrete, strange challenge - how do you ship 12?",
+   "problems": []
+  },
+  {
+   "n": 2,
+   "layout": "two_characters",
+   "emotion": "proud_grin",
+   "text": "short",
+   "light": "golden",
+   "accent": "gold",
+   "words": "A REAL JOB?",
+   "why": "the family doubt everyone has heard - and he answers with a laptop",
+   "problems": []
+  },
+  {
+   "n": 3,
+   "layout": "face_only",
+   "emotion": "delighted",
+   "text": "none",
+   "light": "golden",
+   "accent": "orange",
+   "words": null,
+   "why": "pure emotion, no text: the title does the talking",
+   "problems": []
+  }
+ ]
+}

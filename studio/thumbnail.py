@@ -230,14 +230,14 @@ def build(c, pieces, accent):
     canvas = vignette(bg).convert("RGBA")
     rim = accent
     if lay == "face_text_split":
-        place(canvas, cutout(pieces["char"]), H * 1.08, cx, bottom=H + 30, rim=rim, flip=flip_main)
+        place(canvas, cutout(pieces["char"]), H * 1.12, cx, top=H * 0.05, rim=rim, flip=flip_main)
         text_block(canvas, c["words"], (tx[0], 120, tx[1], 600), align="left" if side == "right" else "right",
                    accent=accent)
     elif lay == "face_only":
-        place(canvas, cutout(pieces["char"]), H * 1.18, W * (0.58 if side == "right" else 0.42), bottom=H + 60,
+        place(canvas, cutout(pieces["char"]), H * 1.3, W * (0.56 if side == "right" else 0.44), top=H * 0.04,
               rim=rim)
     elif lay == "number_hero":
-        place(canvas, cutout(pieces["char"]), H * 1.0, W * (0.77 if side == "right" else 0.23), bottom=H + 20,
+        place(canvas, cutout(pieces["char"]), H * 1.05, W * (0.76 if side == "right" else 0.24), top=H * 0.06,
               rim=rim)
         d = ImageDraw.Draw(canvas)
         num = c["number"]
@@ -255,26 +255,27 @@ def build(c, pieces, accent):
         obj = cutout(pieces["obj"], sat=1.2)
         ox = W * (0.36 if side == "right" else 0.64)
         place(canvas, obj, H * 0.66, ox, top=H * 0.30, outline=5, rim=(255, 255, 255))
-        place(canvas, cutout(pieces["char"]), H * 0.98, W * (0.83 if side == "right" else 0.17), bottom=H + 20,
+        place(canvas, cutout(pieces["char"]), H * 1.0, W * (0.82 if side == "right" else 0.18), top=H * 0.12,
               rim=rim)
         text_block(canvas, c["words"], (tx[0], 70, tx[1] + 40, 230), align="left" if side == "right" else "right",
                    accent=accent, max_size=130)
     elif lay == "two_characters":
-        place(canvas, cutout(pieces["char2"]), H * 0.98, W * (0.24 if side == "right" else 0.76), bottom=H + 20,
+        place(canvas, cutout(pieces["char2"]), H * 1.0, W * (0.21 if side == "right" else 0.79), top=H * 0.10,
               rim=(150, 200, 255))
-        place(canvas, cutout(pieces["char"]), H * 1.0, W * (0.76 if side == "right" else 0.24), bottom=H + 20,
+        place(canvas, cutout(pieces["char"]), H * 1.04, W * (0.79 if side == "right" else 0.21), top=H * 0.07,
               rim=rim)
-        text_block(canvas, c["words"], (W * 0.30, 470, W * 0.70, 690), align="center", accent=accent, max_size=120)
+        text_block(canvas, c["words"], (W * 0.34, 40, W * 0.66, 330), align="center", accent=accent, max_size=120)
     elif lay == "before_after":
-        place(canvas, cutout(pieces["before"], sat=0.55), H * 1.02, W * 0.25, bottom=H + 30, rim=(120, 150, 200))
-        place(canvas, cutout(pieces["after"]), H * 1.05, W * 0.75, bottom=H + 30, rim=accent)
+        place(canvas, cutout(pieces["before"], sat=0.45, contrast=0.95), H * 1.0, W * 0.25, top=H * 0.17,
+              rim=(120, 150, 200))
+        place(canvas, cutout(pieces["after"]), H * 1.0, W * 0.75, top=H * 0.17, rim=accent)
         d = ImageDraw.Draw(canvas)
         d.polygon([(W * 0.47, H * 0.42), (W * 0.55, H * 0.5), (W * 0.47, H * 0.58)], fill=accent, outline=INK,
                   width=6)
         lb, la = (c.get("labels") or ["BEFORE", "AFTER"])[:2]
-        text_block(canvas, lb, (30, 40, W * 0.46, 170), align="left", accent=(200, 210, 230), max_size=84,
+        text_block(canvas, lb, (140, 18, W * 0.47, 118), align="left", accent=(200, 210, 230), max_size=80,
                    boxed=False, key=-1)
-        text_block(canvas, la, (W * 0.56, 40, W - 30, 170), align="right", accent=accent, max_size=96, boxed=True)
+        text_block(canvas, la, (W * 0.53, 18, W - 30, 118), align="right", accent=accent, max_size=90, boxed=True)
     brand(canvas)
     return canvas.convert("RGB")
 

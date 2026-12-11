@@ -71,7 +71,7 @@
   {
    "id": "a_char",
    "kind": "char",
-   "prompt": "{tony}, head and shoulders close-up portrait, face large, wide eyes, lips slightly parted, stunned surprised expression, head turned three-quarter toward the left, staring at a glowing laptop screen just out of frame, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, plain dark simple background, whole head in frame",
+   "prompt": "shocked surprised face, wide open eyes, open mouth, stunned, head and shoulders close-up portrait, face large of {tony}, shocked surprised face, wide open eyes, open mouth, stunned, head turned three-quarter toward the left, staring at a glowing laptop screen just out of frame, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, plain dark simple background, whole head in frame",
    "who": "tony"
   },
   {
@@ -85,14 +85,15 @@
   {
    "id": "b_char",
    "kind": "char",
-   "prompt": "{tony}, waist up portrait, big genuine happy smile, bright eyes, head turned three-quarter toward the left, one hand on top of his head in disbelief, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
+   "prompt": "overjoyed laughing face, huge happy smile, bright sparkling eyes, waist up portrait of {tony}, overjoyed laughing face, huge happy smile, bright sparkling eyes, head turned three-quarter toward the left, one hand on top of his head in disbelief, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
    "who": "tony"
   },
   {
    "id": "b_obj",
    "kind": "object",
-   "prompt": "an open silver laptop seen from the front, its screen glowing bright white with a simple AI chat app, small light sparkles around it, centered, isolated on a plain dark background, warm golden sunset rim light, rich orange highlights, deep soft shadows",
-   "takes": 3
+   "prompt": "still life product shot, an open silver laptop seen from the front, its screen glowing bright white with a simple AI chat app, small light sparkles around it, centered, isolated on a plain dark background, warm golden sunset rim light, rich orange highlights, deep soft shadows, no people, nobody",
+   "takes": 3,
+   "neg": ", person, people, girl, boy, woman, man, character, face, hands, anime girl"
   },
   {
    "id": "c_bg",
@@ -105,13 +106,13 @@
   {
    "id": "c_before",
    "kind": "char",
-   "prompt": "{tony}, head and shoulders close-up portrait, face large, worried tense expression, brows pulled together, head turned three-quarter toward the right, slumped, looking down at a phone, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, plain dark simple background, whole head in frame, cold desaturated blue grey tones",
+   "prompt": "worried anxious face, furrowed brows, frowning, stressed, head and shoulders close-up portrait, face large of {tony}, worried anxious face, furrowed brows, frowning, stressed, head turned three-quarter toward the right, slumped, looking down at a phone, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, plain dark simple background, whole head in frame, cold desaturated blue grey tones",
    "who": "tony"
   },
   {
    "id": "c_after",
    "kind": "char",
-   "prompt": "{tony}, head and shoulders close-up portrait, face large, confident proud half smile, chin slightly raised, head turned three-quarter toward the left, chin up, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
+   "prompt": "proud confident grin, smirk, chin raised, head and shoulders close-up portrait, face large of {tony}, proud confident grin, smirk, chin raised, head turned three-quarter toward the left, chin up, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
    "who": "tony"
   },
   {

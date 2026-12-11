@@ -73,7 +73,7 @@
   {
    "id": "a_char",
    "kind": "char",
-   "prompt": "{pieter}, waist up portrait, intense focused expression, head turned three-quarter toward the left, typing fast on a laptop, screen light on his face, dark room, vivid teal and magenta accent lights, glowing rim light, plain dark simple background, whole head in frame",
+   "prompt": "intense determined focused face, narrowed eyes, waist up portrait of {pieter}, intense determined focused face, narrowed eyes, head turned three-quarter toward the left, typing fast on a laptop, screen light on his face, dark room, vivid teal and magenta accent lights, glowing rim light, plain dark simple background, whole head in frame",
    "who": "pieter"
   },
   {
@@ -87,13 +87,13 @@
   {
    "id": "b_char",
    "kind": "char",
-   "prompt": "{pieter}, waist up portrait, confident proud half smile, chin slightly raised, head turned three-quarter toward the left, holding an open laptop, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
+   "prompt": "proud confident grin, smirk, chin raised, waist up portrait of {pieter}, proud confident grin, smirk, chin raised, head turned three-quarter toward the left, holding an open laptop, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
    "who": "pieter"
   },
   {
    "id": "b_char2",
    "kind": "char",
-   "prompt": "{sanne}, waist up portrait, skeptical expression, one eyebrow raised, head turned three-quarter toward the right, arms crossed, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
+   "prompt": "skeptical suspicious face, one eyebrow raised, unimpressed, waist up portrait of {sanne}, skeptical suspicious face, one eyebrow raised, unimpressed, head turned three-quarter toward the right, arms crossed, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
    "who": "sanne"
   },
   {
@@ -107,7 +107,7 @@
   {
    "id": "c_char",
    "kind": "char",
-   "prompt": "{pieter}, head and shoulders close-up portrait, face large, big genuine happy smile, bright eyes, looking straight at the viewer, laptop open in his arms, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
+   "prompt": "overjoyed laughing face, huge happy smile, bright sparkling eyes, head and shoulders close-up portrait, face large of {pieter}, overjoyed laughing face, huge happy smile, bright sparkling eyes, looking straight at the viewer, laptop open in his arms, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
    "who": "pieter"
   }
  ]

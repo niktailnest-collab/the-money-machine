@@ -28,12 +28,12 @@ LIGHT = {"night_glow": "dark blue night mood, warm laptop screen glow on the fac
          "clean_bright": "bright even studio light, crisp clean shadows"}
 
 
-EMO = {"quiet_shock": "wide eyes, lips slightly parted, stunned surprised expression",
-       "proud_grin": "confident proud half smile, chin slightly raised",
-       "worried": "worried tense expression, brows pulled together",
-       "focused": "intense focused expression",
-       "doubtful": "skeptical expression, one eyebrow raised",
-       "delighted": "big genuine happy smile, bright eyes"}
+EMO = {"quiet_shock": "shocked surprised face, wide open eyes, open mouth, stunned",
+       "proud_grin": "proud confident grin, smirk, chin raised",
+       "worried": "worried anxious face, furrowed brows, frowning, stressed",
+       "focused": "intense determined focused face, narrowed eyes",
+       "doubtful": "skeptical suspicious face, one eyebrow raised, unimpressed",
+       "delighted": "overjoyed laughing face, huge happy smile, bright sparkling eyes"}
 
 
 def char_prompt(who, layout, emotion, light, facing, extra=""):
@@ -42,7 +42,7 @@ def char_prompt(who, layout, emotion, light, facing, extra=""):
              else "waist up portrait")
     look = {"left": "head turned three-quarter toward the left", "right": "head turned three-quarter toward the right",
             "viewer": "looking straight at the viewer"}[facing]
-    return (f"{{{who}}}, {frame}, {EMO[emotion]}, {look}, {extra + ', ' if extra else ''}"
+    return (f"{EMO[emotion]}, {frame} of {{{who}}}, {EMO[emotion]}, {look}, {extra + ', ' if extra else ''}"
             f"{LIGHT[light]}, plain dark simple background, whole head in frame")
 
 
@@ -72,8 +72,9 @@ def paint_items(plan):
             add("char2", "char", char_prompt(c["who2"], lay, c.get("emotion2", "doubtful"), light,
                                              "right" if side == "right" else "left", c.get("pose2", "")), who=c["who2"])
         if lay == "object_hero" and c.get("object"):
-            add("obj", "object", f"{c['object']}, centered, isolated on a plain dark background, {LIGHT[light]}",
-                takes=3)
+            add("obj", "object", f"still life product shot, {c['object']}, centered, isolated on a plain dark "
+                f"background, {LIGHT[light]}, no people, nobody", takes=3,
+                neg=", person, people, girl, boy, woman, man, character, face, hands, anime girl")
     return items
 
 
