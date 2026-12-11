@@ -52,13 +52,15 @@ def cut_ok(path):
     n, _, stats, _ = cv2.connectedComponentsWithStats((a > 128).astype(np.uint8))
     big = sorted(stats[1:, 4], reverse=True)
     frag = (sum(big[1:]) / big[0]) if len(big) > 1 else 0
-    return round(1.0 - 3 * top - 2 * frag - (0.5 if cover < 0.12 else 0), 3)
+    sides = ((a[:, :4] > 128).mean() + (a[:, -4:] > 128).mean()) / 2  # background left on the sides
+    return round(1.0 - 3 * top - 2 * frag - 2 * sides - (0.5 if cover < 0.12 else 0), 3)
 
 
 def best_take(paths, face=None, want=""):
     """AI vision picks the take most like the character's approved face, with the wanted expression and no broken
     hands or faces; heuristics alone if the AI is unavailable."""
-    paths = [p for p in paths if cut_ok(p) > 0] or paths
+    ranked = sorted(paths, key=cut_ok, reverse=True)
+    paths = [p for p in ranked if cut_ok(p) > 0.3] or ranked[:2]  # only clean cut-outs go to the AI judge
     if len(paths) == 1:
         return paths[0]
     try:
@@ -109,12 +111,30 @@ def shade_side(im, side, strength=0.6):
     return Image.fromarray((np.asarray(im).astype(np.float32) * m).clip(0, 255).astype(np.uint8))
 
 
-def cutout(path, sat=1.15, contrast=1.08):
+TINT = {"night_glow": ((70, 110, 200), 0.30, 0.86), "golden": ((255, 170, 90), 0.22, 1.0),
+        "neon": ((150, 90, 220), 0.25, 0.9), "clean_bright": ((255, 255, 255), 0.0, 1.04)}
+
+
+def cutout(path, sat=1.15, contrast=1.08, light=None):
+    """Cut-out character/object, graded so it sits in the thumbnail's light (cool night, warm sunset...)."""
     im = Image.open(path).convert("RGBA")
+    a = np.asarray(im.split()[3])
+    n, lab, stats, _ = cv2.connectedComponentsWithStats(cv2.dilate((a > 60).astype(np.uint8), np.ones((5, 5), np.uint8)))
+    if n > 2:  # keep the subject only: drop stray bits of wall, window or furniture the cutter left behind
+        keep = 1 + int(np.argmax(stats[1:, 4]))
+        a = np.where(lab == keep, a, 0).astype(np.uint8)
+        im.putalpha(Image.fromarray(a))
     a = im.split()[3]
     bb = a.point(lambda v: 255 if v > 40 else 0).getbbox()
     im = im.crop(bb)
     rgb = ImageEnhance.Contrast(ImageEnhance.Color(im.convert("RGB")).enhance(sat)).enhance(contrast)
+    if light in TINT:
+        col, amt, bright = TINT[light]
+        x = np.asarray(rgb).astype(np.float32)
+        lum = x.mean(2, keepdims=True) / 255
+        t = np.array(col, np.float32)
+        x = x * (1 - amt) + (x * t / 255) * amt * 2 * (1 - 0.5 * lum)  # tint mid-tones, keep highlights
+        rgb = ImageEnhance.Brightness(Image.fromarray(x.clip(0, 255).astype(np.uint8))).enhance(bright)
     rgb.putalpha(im.split()[3])
     return rgb
 
@@ -213,6 +233,10 @@ def brand(canvas):
 # ------------------------------------------------------------------ layouts
 def build(c, pieces, accent):
     side = c.get("side", "right")
+    L = c.get("light")
+
+    def cut(path, **kw):  # every piece is graded into this thumbnail's light
+        return cutout(path, **{"light": L, **kw})
     tx = (50, 640) if side == "right" else (640, 1230)  # text area: opposite the character
     cx = 0.72 * W if side == "right" else 0.28 * W
     flip_main = False
@@ -230,14 +254,14 @@ def build(c, pieces, accent):
     canvas = vignette(bg).convert("RGBA")
     rim = accent
     if lay == "face_text_split":
-        place(canvas, cutout(pieces["char"]), H * 1.12, cx, top=H * 0.05, rim=rim, flip=flip_main)
+        place(canvas, cut(pieces["char"]), H * 1.12, cx, top=H * 0.05, rim=rim, flip=flip_main)
         text_block(canvas, c["words"], (tx[0], 120, tx[1], 600), align="left" if side == "right" else "right",
                    accent=accent)
     elif lay == "face_only":
-        place(canvas, cutout(pieces["char"]), H * 1.3, W * (0.56 if side == "right" else 0.44), top=H * 0.04,
+        place(canvas, cut(pieces["char"]), H * 1.3, W * (0.56 if side == "right" else 0.44), top=H * 0.04,
               rim=rim)
     elif lay == "number_hero":
-        place(canvas, cutout(pieces["char"]), H * 1.05, W * (0.76 if side == "right" else 0.24), top=H * 0.06,
+        place(canvas, cut(pieces["char"]), H * 1.05, W * (0.76 if side == "right" else 0.24), top=H * 0.06,
               rim=rim)
         d = ImageDraw.Draw(canvas)
         num = c["number"]
@@ -252,23 +276,23 @@ def build(c, pieces, accent):
         text_block(canvas, c.get("label", ""), (tx[0], 40 + int(size * 1.05), tx[1], 690),
                    align="left" if side == "right" else "right", accent=accent, max_size=96, boxed=False, key=-1)
     elif lay == "object_hero":
-        obj = cutout(pieces["obj"], sat=1.2)
+        obj = cut(pieces["obj"], sat=1.2, light=None)
         ox = W * (0.36 if side == "right" else 0.64)
         place(canvas, obj, H * 0.66, ox, top=H * 0.30, outline=5, rim=(255, 255, 255))
-        place(canvas, cutout(pieces["char"]), H * 1.0, W * (0.82 if side == "right" else 0.18), top=H * 0.12,
+        place(canvas, cut(pieces["char"]), H * 1.0, W * (0.82 if side == "right" else 0.18), top=H * 0.12,
               rim=rim)
         text_block(canvas, c["words"], (tx[0], 70, tx[1] + 40, 230), align="left" if side == "right" else "right",
                    accent=accent, max_size=130)
     elif lay == "two_characters":
-        place(canvas, cutout(pieces["char2"]), H * 1.0, W * (0.21 if side == "right" else 0.79), top=H * 0.10,
+        place(canvas, cut(pieces["char2"]), H * 1.0, W * (0.21 if side == "right" else 0.79), top=H * 0.10,
               rim=(150, 200, 255))
-        place(canvas, cutout(pieces["char"]), H * 1.04, W * (0.79 if side == "right" else 0.21), top=H * 0.07,
+        place(canvas, cut(pieces["char"]), H * 1.04, W * (0.79 if side == "right" else 0.21), top=H * 0.07,
               rim=rim)
         text_block(canvas, c["words"], (W * 0.34, 40, W * 0.66, 330), align="center", accent=accent, max_size=120)
     elif lay == "before_after":
-        place(canvas, cutout(pieces["before"], sat=0.45, contrast=0.95), H * 1.0, W * 0.25, top=H * 0.17,
+        place(canvas, cut(pieces["before"], sat=0.45, contrast=0.95, light="night_glow"), H * 1.0, W * 0.25, top=H * 0.17,
               rim=(120, 150, 200))
-        place(canvas, cutout(pieces["after"]), H * 1.0, W * 0.75, top=H * 0.17, rim=accent)
+        place(canvas, cut(pieces["after"], light="golden"), H * 1.0, W * 0.75, top=H * 0.17, rim=accent)
         d = ImageDraw.Draw(canvas)
         d.polygon([(W * 0.47, H * 0.42), (W * 0.55, H * 0.5), (W * 0.47, H * 0.58)], fill=accent, outline=INK,
                   width=6)
@@ -354,6 +378,10 @@ def make(slug, pdir, out):
             if it.get("who"):
                 face = os.path.join(ROOT, "char_bank", plan["chars"][it["who"]]["face"])
             paths = takes(pdir, it["id"], cut=it["kind"] != "bg")
+            fixed = c.get("use", {}).get(key)  # a take chosen by hand (owner or review)
+            if fixed is not None and paths:
+                pieces[key] = paths[int(fixed) % len(paths)]
+                continue
             if not paths:
                 print(f"[thumb] missing paintings for {it['id']}", flush=True)
                 break
