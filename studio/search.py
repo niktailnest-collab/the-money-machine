@@ -45,7 +45,7 @@ def _ddg(query, n):
 
 
 def _bing(query, n):
-    page = _get("https://www.bing.com/search?" + urllib.parse.urlencode({"q": query, "setlang": "en", "cc": "US"}))
+    page = _get("https://www.bing.com/search?q=" + urllib.parse.quote(query) + "&setlang=en&cc=US&form=QBLH")
     out = []
     for chunk in page.split('<li class="b_algo"')[1:]:
         m = re.search(r'<h2[^>]*>\s*<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', chunk, re.S)

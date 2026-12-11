@@ -42,6 +42,10 @@ for name, url in [("ddg html", "https://html.duckduckgo.com/html/?q=" + urllib.p
         print(f"-- {name}: FAILED {type(e).__name__} {str(e)[:150]}")
 
 show("search()", lambda: S.search(Q))
+show("bing direct", lambda: S._bing(Q, 8))
+st, body = raw("https://www.bing.com/search?q=" + urllib.parse.quote(Q) + "&setlang=en&cc=US")
+i = body.find('class="b_algo"')
+print("first b_algo:", body[i:i + 600].replace("\n", " "))
 show("hn", lambda: S.hn("TypingMind"))
 k = os.environ.get("GROQ_API_KEY")
 if k:
