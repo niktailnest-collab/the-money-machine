@@ -5,6 +5,7 @@ hn(query, n)      -> Hacker News stories and comments via the free Algolia API (
 wiki(title)       -> plain text of a Wikipedia article
 read(url)         -> readable text of a web page (scripts, menus and footers stripped), or "" if it can't be read
 """
+import base64
 import html
 import json
 import re
@@ -48,7 +49,15 @@ def _bing(query, n):
     out = []
     for m in re.finditer(r'<li class="b_algo".*?<h2[^>]*><a[^>]+href="([^"]+)"[^>]*>(.*?)</a>.*?(?:<p[^>]*>(.*?)</p>)?',
                          page, re.S):
-        out.append({"title": _strip(m.group(2)), "url": html.unescape(m.group(1)), "snippet": _strip(m.group(3) or "")})
+        url = html.unescape(m.group(1))
+        q = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)
+        if "bing.com/ck/" in url and "u" in q:  # Bing wraps results: u=a1<base64url of the real address>
+            enc = q["u"][0][2:]
+            try:
+                url = base64.urlsafe_b64decode(enc + "=" * (-len(enc) % 4)).decode()
+            except Exception:
+                continue
+        out.append({"title": _strip(m.group(2)), "url": url, "snippet": _strip(m.group(3) or "")})
     return out[:n]
 
 
@@ -81,7 +90,8 @@ def wiki(title):
     url = "https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode(
         {"action": "query", "prop": "extracts", "explaintext": 1, "format": "json", "titles": title, "redirects": 1})
     try:
-        pages = json.loads(_get(url))["query"]["pages"]
+        req = urllib.request.Request(url, headers={"User-Agent": "MoneyMachinesResearch/1.0 (github.com/niktailnest-collab)"})
+        pages = json.loads(urllib.request.urlopen(req, timeout=30).read())["query"]["pages"]
         return next(iter(pages.values())).get("extract", "")
     except Exception:
         return ""

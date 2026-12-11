@@ -21,11 +21,6 @@ for kind in ("gemini", "groq", "openrouter"):
         ai._live.clear()
         ai._live.update(saved)
 try:
-    t = ai.generate("Who is Tony Dinh, the indie hacker behind TypingMind? One sentence.", search=True, max_tokens=200)
-    print("search: OK", t[:150].replace("\n", " "), "| sources:", len(ai.last_sources))
-except Exception as e:
-    print("search: FAILED", e)
-try:
     png = urllib.request.urlopen(urllib.request.Request(
         "https://raw.githubusercontent.com/niktailnest-collab/the-money-machine/main/char_bank/tony.png",
         headers=ai.UA)).read()
@@ -41,6 +36,6 @@ h = S.hn("TypingMind")
 print("hacker news:", "OK" if h else "FAILED", len(h), [x["title"][:50] for x in h[:2]])
 w = S.wiki("Pieter Levels")
 print("wikipedia:", "OK" if w else "FAILED", len(w))
-if r:
-    t = S.read(r[0]["url"])
-    print("read page:", "OK" if len(t) > 500 else "THIN", len(t), t[:120].replace(chr(10), " "))
+for x in r[:4]:
+    t = S.read(x["url"])
+    print("read page:", "OK" if len(t) > 500 else "THIN", len(t), x["url"][:70])
