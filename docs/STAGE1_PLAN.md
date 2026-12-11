@@ -1,4 +1,4 @@
-# Stage 1: plan (draft for the owner, 11 Dec 2026)
+# Stage 1: plan (decided by the owner, 11 Dec 2026)
 
 Stage 0 is closed (see `docs/STAGE0_REPORT.md`). This is Stage 1 from `PROJECT_BRIEF.md` §8: confirm the architecture, check today's free-tier limits, the cost table, the risks, and the decisions only the owner can make.
 
@@ -55,7 +55,11 @@ SDXL base 1.0 (CreativeML Open RAIL++-M: commercial use allowed, with use rules)
 | GitHub pauses scheduled jobs after 60 days with no activity | A small keep-alive job |
 | The owner loses Claude's help after month one | Plain-language repair guide, troubleshooting doc, and the watchdog agent (brief §18.10) |
 
-## 5. Decisions needed from the owner
+## 5. Decisions (owner answers, 11 Dec 2026)
+
+- D1: keep generic anime characters, labelled as dramatisation. D2: 2 long a month + 3–5 Shorts a week. D3: GitHub checks Telegram every few minutes. D5: yes, section 19 added to the brief. D4: accounts still to be created.
+
+Original questions:
 
 - **D1. Real founders on screen.** The brief says "never cartoon versions of real CEOs". Episode 1 showed Pieter Levels as a generic anime character (not his real face) with a dramatisation note. Keep doing this, or switch to showing only fictional stand-ins?
 - **D2. How many videos.** The brief says 5 Shorts a week and 2 long videos a month. You said quality over quantity. Recommendation: **2 long videos a month + 3–5 Shorts a week** to start.

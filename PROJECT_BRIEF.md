@@ -463,3 +463,16 @@ Every known weak point of this project must have a **solution built into the cod
 ### 12. Honest limits
 
 - Everything here is free, so the quality target is a good indie animated series, not a studio film. The system's job is to catch and fix its own mistakes, and the owner's taste is the final check.
+
+## 19. Owner decisions, Dec 2026 (this section wins over every earlier section)
+
+Recorded after Stage 0 (see `docs/STAGE0_REPORT.md` and `docs/STAGE1_PLAN.md`).
+
+1. **Look (locked 11 Dec 2026):** cinematic anime stills (SDXL on Kaggle's free GPU) with camera moves, depth parallax and light effects. No AI animation of bodies; heads stay still and only mouths and blinks move. This replaces the code-drawn 2D characters in Blender sets (§3, §6D, §16).
+2. **Storytelling:** characters speak (calls shown as split screen, inner thoughts tagged "thinking"); the narrator only sets time and place. Chronological chapters: before → low point → decision → how they started with exact tools → challenges → climb → looking back. Never tell viewers to copy anything; no "steal the steps", playbook or advice framing.
+3. **Voices:** Chatterbox (MIT) speaking with invented voices made by Dia 1.6B (Apache-2.0), chosen by the owner by ear; 3 takes per line checked by Whisper; all voices equally loud. No cloned real voices. This replaces Kokoro/Piper (§6E).
+4. **Real people:** founders may appear as generic anime characters that do not copy their real faces, always labelled as a dramatisation, with real quotes marked. Fictional side characters are labelled as fictional. No logos, real photos or real screenshots. This narrows §14.
+5. **Volume to start:** 2 long videos a month and 3 to 5 Shorts a week (§3).
+6. **Shorts:** (a) trailers cut from the long videos; (b) honest AI-tool Shorts with real prices and limits and sources.
+7. **Telegram control:** a GitHub job checks for the owner's messages every few minutes; no Cloudflare Worker for now (§18.6).
+8. **Rendering:** pictures and voices on Kaggle's free GPU; talking faces, editing and mixing on GitHub's free CPUs (§4, §18.4).
