@@ -33,3 +33,14 @@ try:
     print("pictures: OK", t.strip()[:120])
 except Exception as e:
     print("pictures: FAILED", e)
+
+from studio import search as S  # noqa: E402
+r = S.search("Tony Dinh TypingMind revenue")
+print("web search:", "OK" if r else "FAILED", len(r), [x["url"][:60] for x in r[:3]])
+h = S.hn("TypingMind")
+print("hacker news:", "OK" if h else "FAILED", len(h), [x["title"][:50] for x in h[:2]])
+w = S.wiki("Pieter Levels")
+print("wikipedia:", "OK" if w else "FAILED", len(w))
+if r:
+    t = S.read(r[0]["url"])
+    print("read page:", "OK" if len(t) > 500 else "THIN", len(t), t[:120].replace(chr(10), " "))

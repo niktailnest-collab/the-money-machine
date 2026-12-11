@@ -53,9 +53,15 @@ def models(kind):
             names = [m["id"] for m in r.get("data", []) if m["id"].endswith(":free")]
     except Exception as e:
         print(f"[ai] could not list {kind} models: {type(e).__name__}", flush=True)
+    def newest_first(ns):  # e.g. gemini-3.6-flash before gemini-3-flash-preview; stable releases before previews
+        def key(n):
+            v = [float(x) for x in re.findall(r"(\d+(?:\.\d+)?)", n)[:1]] or [0.0]
+            return (-v[0], "preview" in n or "exp" in n)
+        return sorted(ns, key=key)
+
     ordered = []
     for pat in PREFS[kind]:
-        ordered += [n for n in names if re.search(pat, n) and n not in ordered]
+        ordered += newest_first([n for n in names if re.search(pat, n) and n not in ordered])
     _live[kind] = ordered[:4]
     return _live[kind]
 
