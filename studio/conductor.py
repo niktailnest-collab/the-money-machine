@@ -37,7 +37,7 @@ from studio import notify  # noqa: E402
 
 STATE = os.path.join(ROOT, "data", "state.json")
 REPO = os.environ.get("GITHUB_REPOSITORY", "niktailnest-collab/the-money-machine")
-NOW = datetime.datetime.utcnow().replace(microsecond=0).isoformat() + "Z"
+NOW = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0, tzinfo=None).isoformat() + "Z"
 STEP_TIMEOUT_H = {"research": 2, "write": 2, "cast": 8, "paint": 10, "pick": 2, "cut": 4}
 
 
@@ -168,7 +168,7 @@ def advance(st, slug):
     status, concl = run_status(v["run"])
     if status != "completed":
         started = datetime.datetime.fromisoformat(v["since"].rstrip("Z"))
-        if (datetime.datetime.utcnow() - started).total_seconds() > 3600 * STEP_TIMEOUT_H.get(v["step"], 6):
+        if (datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) - started).total_seconds() > 3600 * STEP_TIMEOUT_H.get(v["step"], 6):
             say(f"⚠️ {v.get('title', slug)}: the {v['step']} step has been running for a very long time. "
                 f"I'll keep waiting; /status to check.")
             v["since"] = NOW
@@ -403,7 +403,15 @@ def read_telegram(st):
         return []
     url = f"https://api.telegram.org/bot{tok}/getUpdates?" + urllib.parse.urlencode(
         {"offset": st.get("offset", 0) + 1, "timeout": 0})
-    r = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "mm"}), timeout=30).read())
+    r = {}
+    for attempt in range(5):  # Telegram sometimes resets connections from GitHub's machines: retry
+        try:
+            r = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "mm"}),
+                                                  timeout=30).read())
+            break
+        except Exception as e:
+            print(f"[conductor] telegram read attempt {attempt + 1}: {type(e).__name__}", flush=True)
+            time.sleep(4 * (attempt + 1))
     msgs = []
     for u in r.get("result", []):
         st["offset"] = max(st.get("offset", 0), u["update_id"])
@@ -415,7 +423,12 @@ def read_telegram(st):
 
 def main():
     st = load_state()
-    for text in read_telegram(st):
+    try:
+        msgs = read_telegram(st)
+    except Exception as e:
+        print(f"[conductor] telegram: {e}", flush=True)
+        msgs = []
+    for text in msgs:
         try:
             cmd(st, text)
         except Exception as e:
