@@ -1,0 +1,1609 @@
+{
+ "slug": "the-weekend-app",
+ "title": "The Weekend App",
+ "film": "the_weekend_app",
+ "subject": "Tony Dinh / TypingMind",
+ "label": "Dramatised story  ·  based on Tony Dinh's interviews and posts  ·  the voices are not real people's",
+ "disclaimer": "Dramatised story based on Tony Dinh's public interviews and posts. Mai is a fictional friend and most dialogue is dramatised; lines in quotes are his own words. Figures are self-reported. Not financial advice.",
+ "seed": 3100,
+ "chars": {
+  "narr": {
+   "name": null,
+   "color": [
+    242,
+    232,
+    214
+   ],
+   "voice": "narrator_young_male_energetic.wav"
+  },
+  "tony": {
+   "name": "Tony",
+   "color": [
+    255,
+    205,
+    140
+   ],
+   "voice": "man_late20s_calm.wav",
+   "face": "tony.png",
+   "desc": "a slim young Vietnamese man with messy black hair and black rectangular glasses in a plain grey t-shirt"
+  },
+  "mai": {
+   "name": "Mai",
+   "color": [
+    160,
+    210,
+    255
+   ],
+   "voice": "woman_late20s_direct.wav",
+   "face": "mai.png",
+   "desc": "a young Vietnamese woman with long dark hair in a side braid, wearing a tan baseball cap and an olive green overshirt",
+   "fictional": true
+  }
+ },
+ "shots": {
+  "o1": {
+   "prompt": "{tony} smiling at a laptop at night beside a big window with city lights, side view, waist up",
+   "who": "tony",
+   "cam": "push",
+   "fx": [
+    "glow",
+    "dust"
+   ]
+  },
+  "s1": {
+   "prompt": "view from a high-rise apartment window over the Singapore skyline at dusk, empty quiet streets, no people",
+   "who": null,
+   "cam": "panr",
+   "fx": [
+    "glow"
+   ]
+  },
+  "s2": {
+   "prompt": "{tony} working on a laptop at a small desk in a tiny apartment at night, side view, waist up",
+   "who": "tony",
+   "cam": "push",
+   "fx": [
+    "glow",
+    "flicker"
+   ]
+  },
+  "s3": {
+   "prompt": "close-up of {tony} looking tired, laptop glow on his face, late night, head and shoulders",
+   "who": "tony",
+   "cam": "push",
+   "fx": [
+    "glow",
+    "flicker"
+   ]
+  },
+  "s4": {
+   "prompt": "a closed laptop on a desk beside a cold cup of coffee, dim room at night, no people",
+   "who": null,
+   "cam": "pull",
+   "fx": [
+    "glow"
+   ]
+  },
+  "d1": {
+   "prompt": "a laptop on a wooden desk, its screen showing small colourful abstract app windows, morning light, no people",
+   "who": null,
+   "cam": "push",
+   "fx": [
+    "glow",
+    "dust"
+   ]
+  },
+  "d2": {
+   "prompt": "{tony} smiling in surprise at his laptop, morning light, head and shoulders",
+   "who": "tony",
+   "cam": "push",
+   "fx": [
+    "glow",
+    "dust"
+   ]
+  },
+  "t1": {
+   "prompt": "{tony} sitting by a window looking pleased, evening city lights outside, waist up",
+   "who": "tony",
+   "cam": "panl",
+   "fx": [
+    "glow"
+   ]
+  },
+  "t2": {
+   "prompt": "back view of {tony} with a backpack walking out of a glass office building at sunset, leaving",
+   "who": "tony",
+   "cam": "rise",
+   "fx": [
+    "glow",
+    "dust"
+   ]
+  },
+  "t3": {
+   "prompt": "{tony} on a video call at home, looking at the viewer, friendly, warm lamp light, head and shoulders",
+   "who": "tony"
+  },
+  "k1": {
+   "prompt": "{tony} working on a laptop at a rooftop cafe in Ho Chi Minh City, sunny, plants, waist up",
+   "who": "tony",
+   "cam": "panr",
+   "fx": [
+    "glow",
+    "dust"
+   ],
+   "amb": "crowd"
+  },
+  "k2": {
+   "prompt": "close-up of {tony} wide-eyed in shock looking at the viewer, laptop glow, evening, head and shoulders",
+   "who": "tony",
+   "cam": "push",
+   "fx": [
+    "glow",
+    "flicker"
+   ]
+  },
+  "x1": {
+   "prompt": "a dark city at night in heavy rain, wet streets reflecting neon lights, no people",
+   "who": null,
+   "cam": "rise",
+   "fx": [
+    "rain",
+    "glow"
+   ],
+   "amb": "rain"
+  },
+  "x2": {
+   "prompt": "{tony} sitting alone in a dark room looking down, sad, rain on the window, laptop glow, head and shoulders",
+   "who": "tony",
+   "cam": "push",
+   "fx": [
+    "rain",
+    "glow"
+   ],
+   "amb": "rain"
+  },
+  "x3": {
+   "prompt": "an empty office chair in front of a dark desk at night, rain on the window, no people",
+   "who": null,
+   "cam": "pull",
+   "fx": [
+    "rain",
+    "glow"
+   ],
+   "amb": "rain"
+  },
+  "w1": {
+   "prompt": "sunrise over Ho Chi Minh City rooftops, warm golden light, birds, no people",
+   "who": null,
+   "cam": "rise",
+   "fx": [
+    "glow",
+    "dust"
+   ]
+  },
+  "w2": {
+   "prompt": "close-up of {tony} wearing headphones, focused, coding at night, monitor glow on his face, head and shoulders",
+   "who": "tony",
+   "cam": "push",
+   "fx": [
+    "glow",
+    "flicker"
+   ]
+  },
+  "w3": {
+   "prompt": "a messy desk at night with a laptop, coffee cups and blank sticky notes, glowing screen, no people",
+   "who": null,
+   "cam": "panr",
+   "fx": [
+    "glow",
+    "flicker"
+   ]
+  },
+  "l1": {
+   "prompt": "{tony} grinning widely at his laptop, bright morning light, head and shoulders",
+   "who": "tony",
+   "cam": "push",
+   "fx": [
+    "glow",
+    "dust"
+   ]
+  },
+  "l2": {
+   "prompt": "a smartphone lying on a wooden desk, its blank screen glowing softly, morning light, no people",
+   "who": null,
+   "cam": "push",
+   "fx": [
+    "glow"
+   ]
+  },
+  "g1": {
+   "prompt": "a modern glass meeting room with a big blank screen and empty chairs, city view, no people",
+   "who": null,
+   "cam": "panl",
+   "fx": [
+    "glow"
+   ]
+  },
+  "g2": {
+   "prompt": "{tony} looking exhausted, leaning back in a chair, evening light, head and shoulders",
+   "who": "tony",
+   "cam": "push",
+   "fx": [
+    "glow"
+   ]
+  },
+  "g3": {
+   "prompt": "{tony} relaxed with a laptop at a beach cafe in Da Nang, palm trees, sea, sunny, waist up",
+   "who": "tony",
+   "cam": "panr",
+   "fx": [
+    "glow",
+    "dust"
+   ],
+   "amb": "waves"
+  },
+  "e1": {
+   "prompt": "back view of {tony} walking on a beach at sunset carrying a surfboard, calm sea",
+   "who": "tony",
+   "cam": "pull",
+   "fx": [
+    "glow",
+    "dust"
+   ],
+   "amb": "waves"
+  },
+  "m1": {
+   "prompt": "{mai} on a video call at home, looking at the viewer, cheerful, bright apartment with plants, head and shoulders",
+   "who": "mai"
+  },
+  "m2": {
+   "prompt": "{mai} at a cafe looking at the viewer, surprised, warm light, head and shoulders",
+   "who": "mai"
+  },
+  "m3": {
+   "prompt": "{mai} at home in the evening looking at the viewer, concerned, soft lamp light, head and shoulders",
+   "who": "mai"
+  }
+ },
+ "lines": [
+  {
+   "id": "E01",
+   "spk": "narr",
+   "text": "This guy built an AI app in one weekend. In its first week, it made twenty-two thousand dollars.",
+   "ex": 0.8,
+   "cfg": 0.35,
+   "sub": "This guy built an AI app in one weekend. In its first week, it made $22,000."
+  },
+  {
+   "id": "E02",
+   "spk": "mai",
+   "text": "One weekend? You're joking.",
+   "ex": 0.8,
+   "cfg": 0.3,
+   "talk": "R",
+   "face": {
+    "smile": 0.3
+   }
+  },
+  {
+   "id": "E03",
+   "spk": "narr",
+   "text": "But a few weeks earlier, he'd lost the business he spent two years building. Overnight. Because of a price change he couldn't control.",
+   "ex": 0.7,
+   "cfg": 0.4
+  },
+  {
+   "id": "E04",
+   "spk": "narr",
+   "text": "Singapore, twenty twenty. Lockdown. Tony Dinh, a senior software engineer at Zendesk, works from a tiny apartment, far from home in Vietnam.",
+   "ex": 0.55,
+   "cfg": 0.4,
+   "sub": "Singapore, 2020. Lockdown. Tony Dinh, a senior software engineer at Zendesk, works from a tiny apartment, far from home in Vietnam."
+  },
+  {
+   "id": "E05",
+   "spk": "narr",
+   "text": "At night, he builds his own app. A tool for reading log files on a Mac. He wants it perfect.",
+   "ex": 0.55,
+   "cfg": 0.4
+  },
+  {
+   "id": "E06",
+   "spk": "tony",
+   "text": "Six months. Ninety-five percent test coverage. And not a single user.",
+   "ex": 0.5,
+   "cfg": 0.4,
+   "sub": "Six months. 95% test coverage. And not a single user.",
+   "inner": true
+  },
+  {
+   "id": "E07",
+   "spk": "narr",
+   "text": "He gets bored. He quits the project.",
+   "ex": 0.5,
+   "cfg": 0.4
+  },
+  {
+   "id": "E08",
+   "spk": "mai",
+   "text": "So what happened to the perfect app?",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "sub": "So what happened to the \"perfect app\"?",
+   "talk": "R"
+  },
+  {
+   "id": "E09",
+   "spk": "tony",
+   "text": "It's perfect. And it's in a folder nobody will ever open.",
+   "ex": 0.55,
+   "cfg": 0.4,
+   "talk": "L",
+   "face": {
+    "smile": 0.2
+   }
+  },
+  {
+   "id": "E10",
+   "spk": "narr",
+   "text": "So he tries the opposite. Something small, in two weeks. Dev Utils: a box of little offline tools developers use every day.",
+   "ex": 0.6,
+   "cfg": 0.4,
+   "sub": "So he tries the opposite. Something small, in two weeks. DevUtils: a box of little offline tools developers use every day."
+  },
+  {
+   "id": "E11",
+   "spk": "tony",
+   "text": "Friends use it every day. Okay. Nine dollars, one time. Let's see.",
+   "ex": 0.6,
+   "cfg": 0.4,
+   "sub": "Friends use it every day. Okay. $9, one time. Let's see.",
+   "talk": "d2",
+   "face": {
+    "smile": 0.3
+   }
+  },
+  {
+   "id": "E12",
+   "spk": "narr",
+   "text": "He posts it on Hacker News. Strangers buy it.",
+   "ex": 0.7,
+   "cfg": 0.35
+  },
+  {
+   "id": "E13",
+   "spk": "tony",
+   "text": "That was my first dollar earned through the internet!",
+   "ex": 0.8,
+   "cfg": 0.3,
+   "sub": "\"That was my first dollar earned through the internet!\"",
+   "talk": "d2",
+   "face": {
+    "smile": 0.6,
+    "brow": 0.4
+   }
+  },
+  {
+   "id": "E14",
+   "spk": "narr",
+   "text": "He wants more people to see his work. But on Twitter, he has about a hundred followers.",
+   "ex": 0.55,
+   "cfg": 0.4,
+   "sub": "He wants more people to see his work. But on Twitter, he has about 100 followers."
+  },
+  {
+   "id": "E15",
+   "spk": "narr",
+   "text": "So he builds a toy: a progress bar around his profile picture, counting up to a thousand followers. People love it. He calls it Black Magic, and adds a Pro version for four dollars a month.",
+   "ex": 0.65,
+   "cfg": 0.4,
+   "sub": "So he builds a toy: a progress bar around his profile picture, counting up to 1,000 followers. People love it. He calls it Black Magic, and adds a Pro version for $4 a month."
+  },
+  {
+   "id": "E16",
+   "spk": "narr",
+   "text": "September twentieth, twenty twenty-one. He quits his job.",
+   "ex": 0.7,
+   "cfg": 0.35,
+   "sub": "September 20, 2021. He quits his job."
+  },
+  {
+   "id": "E17",
+   "spk": "mai",
+   "text": "You left Zendesk? For a Twitter tool?",
+   "ex": 0.85,
+   "cfg": 0.3,
+   "talk": "R",
+   "face": {
+    "brow": 0.6
+   }
+  },
+  {
+   "id": "E18",
+   "spk": "tony",
+   "text": "I saved enough for two years. Goal: a thousand dollars a month, within one year.",
+   "ex": 0.55,
+   "cfg": 0.4,
+   "sub": "I saved enough for two years. Goal: $1,000 a month, within one year.",
+   "talk": "L"
+  },
+  {
+   "id": "E19",
+   "spk": "mai",
+   "text": "And if it doesn't work?",
+   "ex": 0.7,
+   "cfg": 0.35,
+   "talk": "R"
+  },
+  {
+   "id": "E20",
+   "spk": "tony",
+   "text": "Then I go back to Vietnam. It's cheaper. I'd have four years.",
+   "ex": 0.55,
+   "cfg": 0.4,
+   "talk": "L"
+  },
+  {
+   "id": "E21",
+   "spk": "narr",
+   "text": "It works. By February twenty twenty-two, Black Magic makes four thousand dollars a month, and Tony has twenty-eight thousand followers.",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "sub": "It works. By February 2022, Black Magic makes $4,000 a month, and Tony has 28,000 followers."
+  },
+  {
+   "id": "E22",
+   "spk": "narr",
+   "text": "By early twenty twenty-three: about fourteen thousand a month.",
+   "ex": 0.7,
+   "cfg": 0.35,
+   "sub": "By early 2023: about $14,000 a month."
+  },
+  {
+   "id": "E23",
+   "spk": "tony",
+   "text": "Someone just offered five hundred thousand dollars for Black Magic.",
+   "ex": 0.7,
+   "cfg": 0.35,
+   "sub": "Someone just offered $500,000 for Black Magic.",
+   "talk": "k2",
+   "face": {
+    "brow": 0.6
+   }
+  },
+  {
+   "id": "E24",
+   "spk": "mai",
+   "text": "Half a million?! Take it!",
+   "ex": 0.85,
+   "cfg": 0.3,
+   "talk": "R",
+   "face": {
+    "brow": 0.6,
+    "smile": 0.3
+   }
+  },
+  {
+   "id": "E25",
+   "spk": "tony",
+   "text": "No. It's growing. I'm keeping it.",
+   "ex": 0.6,
+   "cfg": 0.4,
+   "talk": "L"
+  },
+  {
+   "id": "E26",
+   "spk": "narr",
+   "text": "Then Elon Musk buys Twitter. And Twitter's data, which Black Magic runs on, stops being free.",
+   "ex": 0.65,
+   "cfg": 0.4
+  },
+  {
+   "id": "E27",
+   "spk": "narr",
+   "text": "The new price: forty-two thousand dollars a month. Black Magic makes fourteen.",
+   "ex": 0.7,
+   "cfg": 0.35,
+   "sub": "The new price: $42,000 a month. Black Magic makes $14,000."
+  },
+  {
+   "id": "E28",
+   "spk": "tony",
+   "text": "Three times more than the whole business earns.",
+   "ex": 0.5,
+   "cfg": 0.4,
+   "inner": true
+  },
+  {
+   "id": "E29",
+   "spk": "tony",
+   "text": "I would have totally paid five thousand a month, if this had been announced one month earlier.",
+   "ex": 0.6,
+   "cfg": 0.4,
+   "sub": "\"I would have totally paid $5K/month if this had been announced one month earlier.\"",
+   "talk": "x2"
+  },
+  {
+   "id": "E30",
+   "spk": "narr",
+   "text": "He has no choice. He sells Black Magic to Hypefury for a hundred and twenty-eight thousand dollars. Three months after saying no to five hundred.",
+   "ex": 0.6,
+   "cfg": 0.4,
+   "sub": "He has no choice. He sells Black Magic to Hypefury for $128,000. Three months after saying no to $500,000."
+  },
+  {
+   "id": "E31",
+   "spk": "mai",
+   "text": "Are you okay?",
+   "ex": 0.6,
+   "cfg": 0.4,
+   "talk": "R"
+  },
+  {
+   "id": "E32",
+   "spk": "tony",
+   "text": "I built my whole business on someone else's platform. Never again.",
+   "ex": 0.6,
+   "cfg": 0.4,
+   "talk": "L"
+  },
+  {
+   "id": "E33",
+   "spk": "narr",
+   "text": "March first, twenty twenty-three. OpenAI opens ChatGPT to developers.",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "sub": "March 1, 2023. OpenAI opens ChatGPT to developers."
+  },
+  {
+   "id": "E34",
+   "spk": "narr",
+   "text": "Tony has tried AI before. Two little AI apps. Together, they made about a hundred dollars.",
+   "ex": 0.55,
+   "cfg": 0.4,
+   "sub": "Tony has tried AI before. Two little AI apps. Together, they made about $100."
+  },
+  {
+   "id": "E35",
+   "spk": "tony",
+   "text": "But I use ChatGPT all day. And the website drives me crazy.",
+   "ex": 0.65,
+   "cfg": 0.35,
+   "talk": "w2"
+  },
+  {
+   "id": "E36",
+   "spk": "narr",
+   "text": "March second. He asks ChatGPT to name his new app. It suggests: Typing Mind. He buys the domain the same day.",
+   "ex": 0.65,
+   "cfg": 0.4,
+   "sub": "March 2. He asks ChatGPT to name his new app. It suggests: TypingMind. He buys the domain the same day."
+  },
+  {
+   "id": "E37",
+   "spk": "narr",
+   "text": "The first few days go slowly. He's distracted. So he gives it the whole weekend.",
+   "ex": 0.6,
+   "cfg": 0.4
+  },
+  {
+   "id": "E38",
+   "spk": "mai",
+   "text": "So what's different about yours?",
+   "ex": 0.7,
+   "cfg": 0.35,
+   "talk": "R"
+  },
+  {
+   "id": "E39",
+   "spk": "tony",
+   "text": "Everything that annoys me on the ChatGPT website, fixed. And there's no server. You paste in your own OpenAI key, and it stays on your computer.",
+   "ex": 0.6,
+   "cfg": 0.4,
+   "talk": "L"
+  },
+  {
+   "id": "E40",
+   "spk": "mai",
+   "text": "No server? Then what does it cost you to run?",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "talk": "R"
+  },
+  {
+   "id": "E41",
+   "spk": "tony",
+   "text": "Almost nothing. So I can sell it once. Pay one time, keep it forever.",
+   "ex": 0.6,
+   "cfg": 0.4,
+   "talk": "L"
+  },
+  {
+   "id": "E42",
+   "spk": "narr",
+   "text": "Monday. Five days after OpenAI's news, he posts it on Twitter. People want it. He adds a payment button.",
+   "ex": 0.7,
+   "cfg": 0.35
+  },
+  {
+   "id": "E43",
+   "spk": "tony",
+   "text": "First sale.",
+   "ex": 0.8,
+   "cfg": 0.3,
+   "talk": "l1",
+   "face": {
+    "smile": 0.5
+   }
+  },
+  {
+   "id": "E44",
+   "spk": "narr",
+   "text": "Every new feature gets its own tweet. A thousand dollars in one day. Two thousand the next. Then four.",
+   "ex": 0.8,
+   "cfg": 0.3,
+   "sub": "Every new feature gets its own tweet. $1,000 in one day. $2,000 the next. Then $4,000."
+  },
+  {
+   "id": "E45",
+   "spk": "narr",
+   "text": "By March tenth: ten thousand dollars. March eleventh, he launches on Product Hunt.",
+   "ex": 0.8,
+   "cfg": 0.3,
+   "sub": "By March 10: $10,000. March 11, he launches on Product Hunt."
+  },
+  {
+   "id": "E46",
+   "spk": "tony",
+   "text": "Number one product of the day?!",
+   "ex": 0.9,
+   "cfg": 0.3,
+   "sub": "#1 Product of the Day?!",
+   "talk": "l1",
+   "face": {
+    "smile": 0.6,
+    "brow": 0.6
+   }
+  },
+  {
+   "id": "E47",
+   "spk": "narr",
+   "text": "In one day, sales go from ten thousand to twenty-two thousand dollars.",
+   "ex": 0.85,
+   "cfg": 0.3,
+   "sub": "In one day, sales go from $10,000 to $22,000."
+  },
+  {
+   "id": "E48",
+   "spk": "mai",
+   "text": "Twenty-two thousand?! For a weekend app?",
+   "ex": 0.9,
+   "cfg": 0.3,
+   "sub": "$22,000?! For a weekend app?",
+   "talk": "R",
+   "face": {
+    "brow": 0.6,
+    "smile": 0.4
+   }
+  },
+  {
+   "id": "E49",
+   "spk": "tony",
+   "text": "For two years of followers. And one weekend.",
+   "ex": 0.6,
+   "cfg": 0.4,
+   "talk": "L",
+   "face": {
+    "smile": 0.3
+   }
+  },
+  {
+   "id": "E50",
+   "spk": "narr",
+   "text": "Then companies start asking for it. So he builds a Team version, for whole offices.",
+   "ex": 0.6,
+   "cfg": 0.4
+  },
+  {
+   "id": "E51",
+   "spk": "narr",
+   "text": "Big companies want proof it's safe. He spends more than twenty thousand dollars on security checks: SOC two, HIPAA and GDPR.",
+   "ex": 0.55,
+   "cfg": 0.4,
+   "sub": "Big companies want proof it's safe. He spends more than $20,000 on security checks: SOC 2, HIPAA and GDPR."
+  },
+  {
+   "id": "E52",
+   "spk": "narr",
+   "text": "He sells his screenshot app, Xnapper, for a hundred and fifty thousand dollars, to give Typing Mind all his time.",
+   "ex": 0.6,
+   "cfg": 0.4,
+   "sub": "He sells his screenshot app, Xnapper, for $150,000, to give TypingMind all his time."
+  },
+  {
+   "id": "E53",
+   "spk": "tony",
+   "text": "Sales calls all day. My throat hurts. My head is spinning.",
+   "ex": 0.55,
+   "cfg": 0.4,
+   "inner": true
+  },
+  {
+   "id": "E54",
+   "spk": "narr",
+   "text": "One company signs up three thousand people at once.",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "sub": "One company signs up 3,000 people at once."
+  },
+  {
+   "id": "E55",
+   "spk": "narr",
+   "text": "November twenty twenty-four. Twenty months after that weekend, Typing Mind passes one million dollars in a single year.",
+   "ex": 0.8,
+   "cfg": 0.3,
+   "sub": "November 2024. Twenty months after that weekend, TypingMind passes $1 million in a single year."
+  },
+  {
+   "id": "E56",
+   "spk": "tony",
+   "text": "The biggest and most successful product I've ever built.",
+   "ex": 0.65,
+   "cfg": 0.35,
+   "sub": "\"The biggest and most successful product I've ever built.\"",
+   "talk": "g3",
+   "face": {
+    "smile": 0.4
+   }
+  },
+  {
+   "id": "E57",
+   "spk": "narr",
+   "text": "Looking back, it took more than a weekend. Two years of posting his work in public. One business lost to someone else's platform.",
+   "ex": 0.55,
+   "cfg": 0.4
+  },
+  {
+   "id": "E58",
+   "spk": "narr",
+   "text": "So the next one cost almost nothing to run. He charged once, from day one. And he told everyone, one feature at a time.",
+   "ex": 0.6,
+   "cfg": 0.4
+  },
+  {
+   "id": "E59",
+   "spk": "narr",
+   "text": "Today he works about four hours a day.",
+   "ex": 0.6,
+   "cfg": 0.4
+  },
+  {
+   "id": "E60",
+   "spk": "mai",
+   "text": "Four hours? That's it?",
+   "ex": 0.85,
+   "cfg": 0.3,
+   "talk": "R",
+   "face": {
+    "brow": 0.5,
+    "smile": 0.3
+   }
+  },
+  {
+   "id": "E61",
+   "spk": "tony",
+   "text": "Decouple your input from your output.",
+   "ex": 0.55,
+   "cfg": 0.4,
+   "sub": "\"Decouple your input from your output.\"",
+   "talk": "L",
+   "face": {
+    "smile": 0.3
+   }
+  },
+  {
+   "id": "E62",
+   "spk": "narr",
+   "text": "Who should we follow next? Tell us in the comments.",
+   "ex": 0.8,
+   "cfg": 0.3
+  }
+ ],
+ "beats": [
+  {
+   "shots": [
+    "o1"
+   ],
+   "mood": "intro",
+   "lines": [
+    "E01"
+   ],
+   "label": true
+  },
+  {
+   "shots": [
+    "call:t3|m2"
+   ],
+   "mood": "intro",
+   "lines": [
+    "E02"
+   ],
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "x1"
+   ],
+   "mood": "tension",
+   "lines": [
+    "E03"
+   ]
+  },
+  {
+   "shots": [
+    "w1"
+   ],
+   "mood": "lift",
+   "pause": 2.8,
+   "bigtitle": "THE WEEKEND APP",
+   "sfx": [
+    [
+     "boom",
+     0.1
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "s1"
+   ],
+   "mood": "low",
+   "lines": [
+    "E04"
+   ],
+   "chapter": [
+    "1",
+    "THE PERFECT APP"
+   ],
+   "caption": "Singapore, 2020",
+   "badges": [
+    [
+     "Zendesk",
+     0.6
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "s2"
+   ],
+   "mood": "low",
+   "lines": [
+    "E05"
+   ],
+   "badges": [
+    [
+     "macOS",
+     0.5
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "s3"
+   ],
+   "mood": "low",
+   "lines": [
+    "E06"
+   ]
+  },
+  {
+   "shots": [
+    "s4"
+   ],
+   "mood": "low",
+   "lines": [
+    "E07"
+   ]
+  },
+  {
+   "shots": [
+    "call:t3|m1"
+   ],
+   "mood": "low",
+   "lines": [
+    "E08",
+    "E09"
+   ],
+   "sfx": [
+    [
+     "ring",
+     0.0
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "d1"
+   ],
+   "mood": "lift",
+   "lines": [
+    "E10"
+   ],
+   "chapter": [
+    "2",
+    "THE FIRST DOLLAR"
+   ],
+   "badges": [
+    [
+     "DevUtils",
+     0.4
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "d2"
+   ],
+   "mood": "lift",
+   "lines": [
+    "E11"
+   ],
+   "chips": [
+    [
+     "$9 · one-time licence",
+     0.5,
+     null
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "w3"
+   ],
+   "mood": "lift",
+   "lines": [
+    "E12"
+   ],
+   "badges": [
+    [
+     "Hacker News",
+     0.3
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "d2"
+   ],
+   "mood": "hype",
+   "lines": [
+    "E13"
+   ],
+   "sfx": [
+    [
+     "ping",
+     0.1
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "t1"
+   ],
+   "mood": "build",
+   "lines": [
+    "E14"
+   ],
+   "chapter": [
+    "3",
+    "THE JUMP"
+   ],
+   "caption": "2021",
+   "badges": [
+    [
+     "Twitter",
+     0.5
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "l2"
+   ],
+   "mood": "build",
+   "lines": [
+    "E15"
+   ],
+   "badges": [
+    [
+     "Black Magic",
+     0.55
+    ]
+   ],
+   "chips": [
+    [
+     "Pro version · $4 / month",
+     0.75,
+     null
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "t2"
+   ],
+   "mood": "lift",
+   "lines": [
+    "E16"
+   ],
+   "caption": "September 20, 2021",
+   "sfx": [
+    [
+     "whoosh",
+     -0.3
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "call:t3|m2"
+   ],
+   "mood": "lift",
+   "lines": [
+    "E17",
+    "E18",
+    "E19",
+    "E20"
+   ],
+   "sfx": [
+    [
+     "ring",
+     0.0
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "k1"
+   ],
+   "mood": "climb",
+   "lines": [
+    "E21"
+   ],
+   "chapter": [
+    "4",
+    "THE CLIMB"
+   ],
+   "chips": [
+    [
+     "$4,000 / month · Feb 2022",
+     0.45,
+     "self-reported"
+    ],
+    [
+     "28,000 followers",
+     0.65,
+     null
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "o1"
+   ],
+   "mood": "climb",
+   "lines": [
+    "E22"
+   ],
+   "chips": [
+    [
+     "~$14,000 / month",
+     0.4,
+     "self-reported"
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "k2"
+   ],
+   "mood": "tension",
+   "lines": [
+    "E23"
+   ]
+  },
+  {
+   "shots": [
+    "call:t3|m2"
+   ],
+   "mood": "tension",
+   "lines": [
+    "E24",
+    "E25"
+   ],
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "x1"
+   ],
+   "mood": "tension",
+   "lines": [
+    "E26"
+   ],
+   "chapter": [
+    "5",
+    "THE CRASH"
+   ],
+   "caption": "February 2023"
+  },
+  {
+   "shots": [
+    "x3"
+   ],
+   "mood": "tension",
+   "lines": [
+    "E27"
+   ],
+   "chips": [
+    [
+     "Twitter API: $42,000 / month",
+     0.3,
+     null
+    ],
+    [
+     "Black Magic earns: ~$14,000 / month",
+     0.6,
+     null
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "x2"
+   ],
+   "mood": "low",
+   "lines": [
+    "E28",
+    "E29"
+   ]
+  },
+  {
+   "shots": [
+    "s4"
+   ],
+   "mood": "low",
+   "lines": [
+    "E30"
+   ],
+   "chips": [
+    [
+     "Sold to Hypefury · $128,000",
+     0.45,
+     null
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "call:t3|m3"
+   ],
+   "mood": "low",
+   "lines": [
+    "E31",
+    "E32"
+   ],
+   "sfx": [
+    [
+     "ring",
+     0.0
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "w1"
+   ],
+   "mood": "build",
+   "lines": [
+    "E33"
+   ],
+   "chapter": [
+    "6",
+    "THE WEEKEND"
+   ],
+   "caption": "March 1, 2023",
+   "badges": [
+    [
+     "ChatGPT API",
+     0.55
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     -0.3
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "s2"
+   ],
+   "mood": "build",
+   "lines": [
+    "E34"
+   ],
+   "chips": [
+    [
+     "2 earlier AI apps: ~$100 in total",
+     0.4,
+     null
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "w2"
+   ],
+   "mood": "build",
+   "lines": [
+    "E35"
+   ]
+  },
+  {
+   "shots": [
+    "w3"
+   ],
+   "mood": "build",
+   "lines": [
+    "E36"
+   ],
+   "badges": [
+    [
+     "typingmind.com",
+     0.6
+    ]
+   ],
+   "sfx": [
+    [
+     "click",
+     0.6
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "w2"
+   ],
+   "mood": "build",
+   "lines": [
+    "E37"
+   ]
+  },
+  {
+   "shots": [
+    "call:t3|m1"
+   ],
+   "mood": "build",
+   "lines": [
+    "E38",
+    "E39",
+    "E40",
+    "E41"
+   ],
+   "chips": [
+    [
+     "No server · your own OpenAI key",
+     0.35,
+     null
+    ],
+    [
+     "Pay once, keep it",
+     0.8,
+     null
+    ]
+   ],
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "l2"
+   ],
+   "mood": "hype",
+   "lines": [
+    "E42"
+   ],
+   "chapter": [
+    "7",
+    "LAUNCH WEEK"
+   ],
+   "badges": [
+    [
+     "Twitter",
+     0.4
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "l1"
+   ],
+   "mood": "hype",
+   "lines": [
+    "E43"
+   ],
+   "sfx": [
+    [
+     "ping",
+     0.0
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "w3"
+   ],
+   "mood": "hype",
+   "lines": [
+    "E44"
+   ],
+   "chips": [
+    [
+     "$1K → $2K → $4K a day",
+     0.45,
+     "self-reported"
+    ]
+   ],
+   "sfx": [
+    [
+     "ping",
+     0.3
+    ],
+    [
+     "ping",
+     0.55
+    ],
+    [
+     "ping",
+     0.8
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "o1"
+   ],
+   "mood": "hype",
+   "lines": [
+    "E45"
+   ],
+   "badges": [
+    [
+     "Product Hunt",
+     0.7
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "l1"
+   ],
+   "mood": "hype",
+   "lines": [
+    "E46"
+   ]
+  },
+  {
+   "shots": [
+    "l2"
+   ],
+   "mood": "hype",
+   "lines": [
+    "E47"
+   ],
+   "chips": [
+    [
+     "$10,000 → $22,000 in one day",
+     0.4,
+     "self-reported"
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "call:t3|m2"
+   ],
+   "mood": "hype",
+   "lines": [
+    "E48",
+    "E49"
+   ],
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "g1"
+   ],
+   "mood": "climb",
+   "lines": [
+    "E50",
+    "E51"
+   ],
+   "chapter": [
+    "8",
+    "GOING BIG"
+   ],
+   "badges": [
+    [
+     "Team version",
+     0.3
+    ],
+    [
+     "SOC 2",
+     0.62
+    ],
+    [
+     "HIPAA",
+     0.72
+    ],
+    [
+     "GDPR",
+     0.82
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "k1"
+   ],
+   "mood": "climb",
+   "lines": [
+    "E52"
+   ],
+   "chips": [
+    [
+     "Xnapper sold · $150,000",
+     0.5,
+     null
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "g2"
+   ],
+   "mood": "grind",
+   "lines": [
+    "E53"
+   ]
+  },
+  {
+   "shots": [
+    "l2"
+   ],
+   "mood": "climb",
+   "lines": [
+    "E54"
+   ],
+   "chips": [
+    [
+     "3,000 seats in one deal",
+     0.4,
+     null
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "g3"
+   ],
+   "mood": "climb",
+   "lines": [
+    "E55"
+   ],
+   "caption": "November 2024",
+   "chips": [
+    [
+     "$1M in 12 months · 20 months after launch",
+     0.45,
+     "self-reported"
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "g3"
+   ],
+   "mood": "climb",
+   "lines": [
+    "E56"
+   ]
+  },
+  {
+   "shots": [
+    "e1"
+   ],
+   "mood": "outro",
+   "lines": [
+    "E57",
+    "E58"
+   ],
+   "chapter": [
+    "",
+    "LOOKING BACK"
+   ],
+   "recap": true
+  },
+  {
+   "shots": [
+    "g3"
+   ],
+   "mood": "outro",
+   "lines": [
+    "E59"
+   ]
+  },
+  {
+   "shots": [
+    "call:t3|m1"
+   ],
+   "mood": "outro",
+   "lines": [
+    "E60",
+    "E61"
+   ],
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "end"
+   ],
+   "mood": "outro",
+   "lines": [
+    "E62"
+   ]
+  },
+  {
+   "shots": [
+    "end"
+   ],
+   "mood": "outro",
+   "pause": 3.5
+  }
+ ],
+ "recap": [
+  "Built small things he could finish",
+  "Shared his work in public for two years",
+  "Lost a business to someone else's platform",
+  "Built the next one with no server",
+  "Charged once, from day one",
+  "Posted every new feature"
+ ]
+}

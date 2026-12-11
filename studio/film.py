@@ -1,10 +1,11 @@
-"""Cut Episode 2 "The Weekend App" (Tony Dinh / TypingMind), in the locked One Laptop format.
+"""Cut a Money & Machines film from its storyboard, in the locked format (owner-approved Dec 2026).
 
-python ep2.py <shots_and_voice_dir> <out_dir> <rhubarb> <face_landmarker.task>
+python studio/film.py <slug> <shots_and_voice_dir> <out_dir> <rhubarb> <face_landmarker.task>
 
+Reads episodes/<slug>/storyboard.json and episodes/<slug>/pick.json (chosen take, crop and face box per shot).
 Stills only (no AI motion on people): depth parallax camera moves, light effects, video-call split screens.
 Talking close-ups use LivePortrait (LP_DIR) with the head held still: only the mouth and blinks move.
-Picks come from story_test/ep2_pick.json. FAST=1 = 960x540 preview. Also writes clean_no_text.mp4 for the Shorts.
+FAST=1 = 960x540 preview. Also writes clean_no_text.mp4 (for the Shorts), timeline.json and the mix.
 """
 import importlib.util
 import json
@@ -20,123 +21,60 @@ import numpy as np
 import soundfile as sf
 from PIL import Image, ImageDraw, ImageFilter
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.join(ROOT, "story_test")
 sys.path.insert(0, HERE)
 from animate import Effects, Shot, grade  # noqa: E402
 import ep1  # noqa: E402  (shared helpers: sound, captions, chips, fonts)
 from ep1 import (FONT_B, FONT_M, FONT_SUB, FPS, H, SR, W, ambience, caption_chunks, crop_img,  # noqa: E402
                  draw_chip, font, lip_cues, score, sfx)
 
-_spec = importlib.util.spec_from_file_location("ep2data", os.path.join(ROOT, "kaggle", "ep2", "run.py"))
-D = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(D)
-LINES = {l[0]: l for l in D.LINES}
+sys.path.insert(0, ROOT)
+from studio import storyboard as SB  # noqa: E402
+
 XF = 0.5
 JAW = float(os.environ.get("JAW", "48"))
-LABEL = "Dramatised story  ·  based on Tony Dinh's interviews and posts  ·  the voices are not real people's"
-DISCLAIMER = ("Dramatised story based on Tony Dinh's public interviews and posts. Mai is a fictional friend and most "
-              "dialogue is dramatised; lines in quotes are his own words. Figures are self-reported. "
-              "Not financial advice.")
-NAME = {"tony": ("TONY", (255, 205, 140)), "mai": ("MAI", (160, 210, 255)), "narr": (None, (242, 232, 214))}
-CALL_NAMES = ("Tony", "Mai")
-FILM = "the_weekend_app"
-INNER = {"E06", "E28", "E53"}  # thoughts: no mouth movement, "(thinking)" tag
-
 CAM = {  # zoom start/end, pan x start/end, pan y start/end
     "push": (1.0, 1.07, 0, 0, 0, 0), "pull": (1.08, 1.0, 0, 0, 0, 0), "panr": (1.04, 1.06, -0.04, 0.04, 0, 0),
     "panl": (1.04, 1.06, 0.04, -0.04, 0, 0), "rise": (1.02, 1.08, 0, 0, 0.03, -0.03), "still": (1.03, 1.05, 0, 0, 0, 0),
 }
-LOOK = {
-    "o1": ("push", ["glow", "dust"]), "s1": ("panr", ["glow"]), "s2": ("push", ["glow", "flicker"]),
-    "s3": ("push", ["glow", "flicker"]), "s4": ("pull", ["glow"]), "d1": ("push", ["glow", "dust"]),
-    "d2": ("push", ["glow", "dust"]), "t1": ("panl", ["glow"]), "t2": ("rise", ["glow", "dust"]),
-    "k1": ("panr", ["glow", "dust"]), "k2": ("push", ["glow", "flicker"]), "x1": ("rise", ["rain", "glow"]),
-    "x2": ("push", ["rain", "glow"]), "x3": ("pull", ["rain", "glow"]), "w1": ("rise", ["glow", "dust"]),
-    "w2": ("push", ["glow", "flicker"]), "w3": ("panr", ["glow", "flicker"]), "l1": ("push", ["glow", "dust"]),
-    "l2": ("push", ["glow"]), "g1": ("panl", ["glow"]), "g2": ("push", ["glow"]), "g3": ("panr", ["glow", "dust"]),
-    "e1": ("pull", ["glow", "dust"]),
-}
-AMB = {"x1": "rain", "x2": "rain", "x3": "rain", "g3": "waves", "e1": "waves", "k1": "crowd"}
-
-PINGS = [("ping", 0.3), ("ping", 0.55), ("ping", 0.8)]
-# beats: lines, shots ("call:LEFT|RIGHT" = split-screen call), mood, extras
-EDIT = [
-    (["E01"], ["o1"], "intro", {"label": True}),
-    (["E02"], ["call:t3|m2"], "intro", {"sfx": [("pop", 0.0)]}),
-    (["E03"], ["x1"], "tension", {}),
-    (2.8, ["w1"], "lift", {"bigtitle": "THE WEEKEND APP", "sfx": [("boom", 0.1)]}),
-    (["E04"], ["s1"], "low", {"chapter": ("1", "THE PERFECT APP"), "caption": "Singapore, 2020",
-                              "badges": [("Zendesk", 0.6)]}),
-    (["E05"], ["s2"], "low", {"badges": [("macOS", 0.5)]}),
-    (["E06"], ["s3"], "low", {}),
-    (["E07"], ["s4"], "low", {}),
-    (["E08", "E09"], ["call:t3|m1"], "low", {"sfx": [("ring", 0.0)]}),
-    (["E10"], ["d1"], "lift", {"chapter": ("2", "THE FIRST DOLLAR"), "badges": [("DevUtils", 0.4)]}),
-    (["E11"], ["d2"], "lift", {"chips": [("$9 · one-time licence", 0.5, None)]}),
-    (["E12"], ["w3"], "lift", {"badges": [("Hacker News", 0.3)]}),
-    (["E13"], ["d2"], "hype", {"sfx": [("ping", 0.1)]}),
-    (["E14"], ["t1"], "build", {"chapter": ("3", "THE JUMP"), "caption": "2021", "badges": [("Twitter", 0.5)]}),
-    (["E15"], ["l2"], "build", {"badges": [("Black Magic", 0.55)],
-                                "chips": [("Pro version · $4 / month", 0.75, None)]}),
-    (["E16"], ["t2"], "lift", {"caption": "September 20, 2021", "sfx": [("whoosh", -0.3)]}),
-    (["E17", "E18", "E19", "E20"], ["call:t3|m2"], "lift", {"sfx": [("ring", 0.0)]}),
-    (["E21"], ["k1"], "climb", {"chapter": ("4", "THE CLIMB"),
-                                "chips": [("$4,000 / month · Feb 2022", 0.45, "self-reported"),
-                                          ("28,000 followers", 0.65, None)]}),
-    (["E22"], ["o1"], "climb", {"chips": [("~$14,000 / month", 0.4, "self-reported")]}),
-    (["E23"], ["k2"], "tension", {}),
-    (["E24", "E25"], ["call:t3|m2"], "tension", {"sfx": [("pop", 0.0)]}),
-    (["E26"], ["x1"], "tension", {"chapter": ("5", "THE CRASH"), "caption": "February 2023"}),
-    (["E27"], ["x3"], "tension", {"chips": [("Twitter API: $42,000 / month", 0.3, None),
-                                            ("Black Magic earns: ~$14,000 / month", 0.6, None)]}),
-    (["E28", "E29"], ["x2"], "low", {}),
-    (["E30"], ["s4"], "low", {"chips": [("Sold to Hypefury · $128,000", 0.45, None)]}),
-    (["E31", "E32"], ["call:t3|m3"], "low", {"sfx": [("ring", 0.0)]}),
-    (["E33"], ["w1"], "build", {"chapter": ("6", "THE WEEKEND"), "caption": "March 1, 2023",
-                                "badges": [("ChatGPT API", 0.55)], "sfx": [("whoosh", -0.3)]}),
-    (["E34"], ["s2"], "build", {"chips": [("2 earlier AI apps: ~$100 in total", 0.4, None)]}),
-    (["E35"], ["w2"], "build", {}),
-    (["E36"], ["w3"], "build", {"badges": [("typingmind.com", 0.6)], "sfx": [("click", 0.6)]}),
-    (["E37"], ["w2"], "build", {}),
-    (["E38", "E39", "E40", "E41"], ["call:t3|m1"], "build",
-     {"chips": [("No server · your own OpenAI key", 0.35, None), ("Pay once, keep it", 0.8, None)],
-      "sfx": [("pop", 0.0)]}),
-    (["E42"], ["l2"], "hype", {"chapter": ("7", "LAUNCH WEEK"), "badges": [("Twitter", 0.4)]}),
-    (["E43"], ["l1"], "hype", {"sfx": [("ping", 0.0)]}),
-    (["E44"], ["w3"], "hype", {"chips": [("$1K → $2K → $4K a day", 0.45, "self-reported")], "sfx": PINGS}),
-    (["E45"], ["o1"], "hype", {"badges": [("Product Hunt", 0.7)]}),
-    (["E46"], ["l1"], "hype", {}),
-    (["E47"], ["l2"], "hype", {"chips": [("$10,000 → $22,000 in one day", 0.4, "self-reported")]}),
-    (["E48", "E49"], ["call:t3|m2"], "hype", {"sfx": [("pop", 0.0)]}),
-    (["E50", "E51"], ["g1"], "climb", {"chapter": ("8", "GOING BIG"),
-                                       "badges": [("Team version", 0.3), ("SOC 2", 0.62), ("HIPAA", 0.72),
-                                                  ("GDPR", 0.82)]}),
-    (["E52"], ["k1"], "climb", {"chips": [("Xnapper sold · $150,000", 0.5, None)]}),
-    (["E53"], ["g2"], "grind", {}),
-    (["E54"], ["l2"], "climb", {"chips": [("3,000 seats in one deal", 0.4, None)]}),
-    (["E55"], ["g3"], "climb", {"caption": "November 2024",
-                                "chips": [("$1M in 12 months · 20 months after launch", 0.45, "self-reported")]}),
-    (["E56"], ["g3"], "climb", {}),
-    (["E57", "E58"], ["e1"], "outro", {"chapter": ("", "LOOKING BACK"), "recap": True}),
-    (["E59"], ["g3"], "outro", {}),
-    (["E60", "E61"], ["call:t3|m1"], "outro", {"sfx": [("pop", 0.0)]}),
-    (["E62"], ["end"], "outro", {}),
-    (3.5, ["end"], "outro", {}),
-]
-RECAP = ["Built small things he could finish", "Shared his work in public for two years",
-         "Lost a business to someone else's platform", "Built the next one with no server",
-         "Charged once, from day one", "Posted every new feature"]
-# who talks on screen: line -> shot id (solo close-up) or "L"/"R" (side of the call)
-TALK = {"E02": "R", "E08": "R", "E09": "L", "E11": "d2", "E13": "d2", "E17": "R", "E18": "L", "E19": "R",
-        "E20": "L", "E23": "k2", "E24": "R", "E25": "L", "E29": "x2", "E31": "R", "E32": "L", "E35": "w2",
-        "E38": "R", "E39": "L", "E40": "R", "E41": "L", "E43": "l1", "E46": "l1", "E48": "R", "E49": "L",
-        "E56": "g3", "E60": "R", "E61": "L"}
-EXTRA = {"E02": {"smile": 0.3}, "E09": {"smile": 0.2}, "E11": {"smile": 0.3}, "E13": {"smile": 0.6, "brow": 0.4},
-         "E17": {"brow": 0.6}, "E23": {"brow": 0.6}, "E24": {"brow": 0.6, "smile": 0.3}, "E43": {"smile": 0.5},
-         "E46": {"smile": 0.6, "brow": 0.6}, "E48": {"brow": 0.6, "smile": 0.4}, "E49": {"smile": 0.3},
-         "E56": {"smile": 0.4}, "E60": {"brow": 0.5, "smile": 0.3}, "E61": {"smile": 0.3}}
 GAP_IN, GAP_LINE, GAP_OUT = 0.12, 0.16, 0.38  # tight: owner found longer pauses too slow
+# filled from the storyboard by use()
+LINES, NAME, INNER, LOOK, AMB, EDIT, RECAP, TALK, EXTRA = {}, {}, set(), {}, {}, [], [], {}, {}
+LABEL = DISCLAIMER = FILM = ""
+CALL_NAMES = ("", "")
+EPDIR = ""
+
+
+def use(slug):
+    """Load episodes/<slug>/storyboard.json into the tables the cutter uses."""
+    global LINES, NAME, INNER, LOOK, AMB, EDIT, RECAP, TALK, EXTRA, LABEL, DISCLAIMER, FILM, CALL_NAMES, EPDIR
+    sb = SB.load(slug)
+    problems = SB.check(sb)
+    if problems:
+        raise SystemExit("storyboard problems:\n" + "\n".join(problems))
+    EPDIR = os.path.join(ROOT, "episodes", sb["slug"])
+    LINES = {l["id"]: (l["id"], l["spk"], l["text"], l.get("sub"), l["ex"], l["cfg"]) for l in sb["lines"]}
+    NAME = {cid: ((c["name"] or "").upper() or None, tuple(c["color"])) for cid, c in sb["chars"].items()}
+    INNER = {l["id"] for l in sb["lines"] if l.get("inner")}
+    TALK = {l["id"]: l["talk"] for l in sb["lines"] if l.get("talk")}
+    EXTRA = {l["id"]: l["face"] for l in sb["lines"] if l.get("face")}
+    LOOK = {sid: (s.get("cam", "push"), s.get("fx", ["glow"])) for sid, s in sb["shots"].items()}
+    AMB = {sid: s["amb"] for sid, s in sb["shots"].items() if s.get("amb")}
+    EDIT = []
+    for bt in sb["beats"]:
+        ex = {k: v for k, v in bt.items() if k not in ("lines", "pause", "shots", "mood")}
+        for k in ("chapter", "title"):
+            if k in ex:
+                ex[k] = tuple(ex[k])
+        for k in ("badges", "chips", "sfx"):
+            if k in ex:
+                ex[k] = [tuple(x) for x in ex[k]]
+        EDIT.append((float(bt["pause"]) if "pause" in bt else bt["lines"], bt["shots"], bt["mood"], ex))
+    RECAP, LABEL, DISCLAIMER, FILM = sb["recap"], sb["label"], sb["disclaimer"], sb["film"]
+    named = [c["name"] for cid, c in sb["chars"].items() if c.get("face")]
+    CALL_NAMES = tuple((named + ["", ""])[:2])
+    return sb
 
 
 def more_sfx(kind, rng):
@@ -178,7 +116,7 @@ def load_voices(kdir, variants=None):
     out = {}
     for lid in LINES:
         v = (variants or {}).get(LINES[lid][1], "")
-        p = os.path.join(HERE, "voice_fix", f"{lid}{v}.wav")  # hand-fixed takes win
+        p = os.path.join(EPDIR, "voice_fix", f"{lid}{v}.wav")  # hand-fixed takes win
         if not os.path.exists(p):
             p = os.path.join(kdir, "voice", f"{lid}{v}.wav")
         a, sr = sf.read(p if os.path.exists(p) else os.path.join(kdir, "voice", f"{lid}.wav"), dtype="float32")
@@ -213,7 +151,7 @@ class Still:
     def __init__(self, sid, kdir, pick, tmp):
         p = pick.get(sid, {})
         take = str(p.get("take", 0))
-        src = os.path.join(HERE, "ep1_extra") if take == "x" else os.path.join(kdir, "shots")
+        src = os.path.join(EPDIR, "extra") if take == "x" else os.path.join(kdir, "shots")
         name = "s5b_x" if take == "x" else p.get("src", f"{sid}_{take}")
         img = crop_img(os.path.join(src, f"{name}.png"), p.get("crop"), tmp, f"{sid}.png")
         dep = crop_img(os.path.join(src, f"{name}_depth.png"), p.get("crop"), tmp, f"{sid}_d.png")
@@ -387,15 +325,16 @@ def end_card():
     return np.asarray(img).astype(np.float32) / 255
 
 
-def main(kdir, out_dir, rhubarb, face_model):
+def main(slug, kdir, out_dir, rhubarb, face_model):
+    use(slug)
     t_start = time.time()
     os.makedirs(out_dir, exist_ok=True)
     tmp = os.path.join(out_dir, "_tmp")
     os.makedirs(tmp, exist_ok=True)
-    pick = json.load(open(os.path.join(HERE, "ep2_pick.json")))
+    pick = json.load(open(os.path.join(EPDIR, "pick.json")))
     voices = load_voices(kdir, pick.get("voices"))
     beats, total = build_timeline(voices)
-    print(f"[ep2] {len(beats)} beats, {total:.1f}s", flush=True)
+    print(f"[film] {len(beats)} beats, {total:.1f}s", flush=True)
 
     clips = []  # [t0, t1, kind, obj, beat index]
     for bi, b in enumerate(beats):
@@ -439,7 +378,7 @@ def main(kdir, out_dir, rhubarb, face_model):
                     img_path, box = target.path, pick.get(who, {}).get("face")
                 img = np.asarray(Image.open(img_path).convert("RGB"))
                 if not talker.prepare(img, tuple(box) if box else None):
-                    print(f"[ep2] no face for {lid}", flush=True)
+                    print(f"[film] no face for {lid}", flush=True)
                     continue
                 cues = lip_cues(voices[lid], LINES[lid][2], rhubarb, tmp, lid)
                 f0 = vs - 0.15
@@ -457,7 +396,7 @@ def main(kdir, out_dir, rhubarb, face_model):
                                                   smile=ex.get("smile", 0.0), jaw=mq * JAW)  # uint8, source size
                     frs.append(cache[key])
                 target.talk.append((f0, frs))
-                print(f"[ep2] talking {lid}: {len(frs)} frames, {len(cache)} drawn ({time.time() - t_start:.0f}s)",
+                print(f"[film] talking {lid}: {len(frs)} frames, {len(cache)} drawn ({time.time() - t_start:.0f}s)",
                       flush=True)
 
     fxe = Effects(W, H)
@@ -598,7 +537,7 @@ def main(kdir, out_dir, rhubarb, face_model):
                        stroke_width=3, stroke_fill=(18, 12, 8))
         ff.stdin.write(out.convert("RGB").tobytes())
         if fi % 240 == 0:
-            print(f"[ep2] frame {fi}/{nf} ({time.time() - t_start:.0f}s)", flush=True)
+            print(f"[film] frame {fi}/{nf} ({time.time() - t_start:.0f}s)", flush=True)
     ff.stdin.close()
     ff.wait()
     ffc.stdin.close()
@@ -642,8 +581,8 @@ def main(kdir, out_dir, rhubarb, face_model):
                    check=True)
     json.dump([{k: v for k, v in b.items() if k != "ex"} for b in beats],
               open(os.path.join(out_dir, "timeline.json"), "w"), indent=1)
-    print(f"[ep2] done: {final} ({total:.1f}s) in {time.time() - t_start:.0f}s", flush=True)
+    print(f"[film] done: {final} ({total:.1f}s) in {time.time() - t_start:.0f}s", flush=True)
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:5])
+    main(*sys.argv[1:6])

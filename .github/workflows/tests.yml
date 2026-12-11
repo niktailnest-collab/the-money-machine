@@ -1,0 +1,22 @@
+name: Tests
+
+# Runs on every push: storyboard quality gate, unit tests, and a syntax check of all Python files.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pytest
+      - name: Syntax check
+        run: python -m compileall -q studio kaggle story_test tests > /dev/null
+      - name: Storyboards
+        run: for d in episodes/*/; do python studio/storyboard.py "$(basename $d)"; done
+      - name: Unit tests
+        run: pytest -q tests

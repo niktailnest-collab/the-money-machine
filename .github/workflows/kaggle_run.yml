@@ -28,6 +28,13 @@ jobs:
           SLUG="mm-${JOB//_/-}"
           SHAPE=$(cat kaggle/$JOB/machine.txt 2>/dev/null || echo NvidiaTeslaT4)
           mkdir -p push && cp kaggle/$JOB/run.py push/
+          EP=$(sed -n 2p kaggle/RUN | tr -d "[:space:]")
+          if [ -n "$EP" ]; then  # generic film job: which episode, and optionally which lines/shots to redo
+            OL=$(sed -n 3p kaggle/RUN | tr -d "[:space:]"); OS=$(sed -n 4p kaggle/RUN | tr -d "[:space:]")
+            sed -i "s/^EPISODE = None.*/EPISODE = \"$EP\"/; s/^ONLY_LINES = \"\".*/ONLY_LINES = \"$OL\"/; s/^ONLY_SHOTS = \"\".*/ONLY_SHOTS = \"$OS\"/" push/run.py
+            python3 studio/storyboard.py "$EP"  # quality gate: stop before using GPU time on a broken storyboard
+            SLUG="mm-film-${EP}"
+          fi
           cat > push/kernel-metadata.json <<META
           {"id": "${KAGGLE_USERNAME}/${SLUG}", "title": "${SLUG}", "code_file": "run.py",
            "language": "python", "kernel_type": "script", "is_private": true,
@@ -42,7 +49,7 @@ jobs:
             echo "$S" | grep -qiE "complete|error|cancel" && break
           done
           mkdir -p out && python kaggle/fetch_out.py "${KAGGLE_USERNAME}/${SLUG}" out || true
-          echo "JOB=$JOB" >> $GITHUB_ENV
+          echo "JOB=${JOB}${EP:+-$EP}" >> $GITHUB_ENV
           find out -maxdepth 3 | head -80
           cat out/out/stats.json 2>/dev/null || cat out/stats.json 2>/dev/null || true
           tail -c 4000 out/*.log 2>/dev/null || true

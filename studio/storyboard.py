@@ -1,0 +1,138 @@
+"""Storyboard files: one JSON per video (episodes/<slug>/storyboard.json) drives the whole pipeline.
+
+The Kaggle job paints its `shots` and speaks its `lines`; the film cutter follows its `beats`.
+`check()` is a quality gate: it returns plain-language problems (empty list = OK) and runs in CI and before every job.
+
+Format (all keys required unless marked optional):
+  slug, title, film (output file name), subject, label (small top-left note), disclaimer (end card), seed (int)
+  chars:  {id: {name (null for the narrator), color [r,g,b], voice (file in voice_bank/),
+                face (file in char_bank/, optional), desc (prompt text, needed when face is set),
+                fictional (optional bool)}}
+  shots:  {id: {prompt ("{charid}" is replaced by that character's desc), who (char id or null),
+                cam (optional: push pull panr panl rise still), fx (optional list), amb (optional: rain waves crowd room)}}
+  lines:  [{id, spk (char id), text (spoken, numbers in words), sub (optional subtitle), ex, cfg (voice settings),
+            inner (optional: a thought), talk (optional: shot id, or "L"/"R" side of a call), face (optional extras)}]
+  beats:  [{lines [ids] or pause (seconds), shots ["id" | "call:LEFT|RIGHT" | "end"], mood,
+            optional: chapter [num, title], caption, badges [[text, at]], chips [[text, at, note]],
+            sfx [[kind, at]], bigtitle, recap (bool), label (bool)}]
+  recap:  [short past-tense lines shown in "Looking back"]
+"""
+import json
+import os
+import re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CAMS = {"push", "pull", "panr", "panl", "rise", "still"}
+FX = {"glow", "dust", "rain", "flicker", "embers"}
+AMBS = {"rain", "waves", "crowd", "room"}
+MOODS = {"intro", "low", "lift", "build", "hype", "tension", "grind", "climb", "outro", "title"}
+SFX = {"pop", "ring", "ping", "boom", "click", "whoosh", "glitch", "chime", "paper"}
+BANNED = [r"\bsteal\b", r"\bplaybook\b", r"\byou can (do|copy) (this|it)\b", r"\bguarantee", r"\bget rich\b"]  # owner's tone rule: no "copy this" or advice framing
+
+
+def load(slug_or_path):
+    p = slug_or_path if slug_or_path.endswith(".json") else os.path.join(ROOT, "episodes", slug_or_path,
+                                                                          "storyboard.json")
+    return json.load(open(p, encoding="utf-8"))
+
+
+def prompt(sb, sid):
+    pr = sb["shots"][sid]["prompt"]
+    for cid, c in sb["chars"].items():
+        pr = pr.replace("{" + cid + "}", c.get("desc", cid))
+    return pr
+
+
+def check(sb, repo=ROOT):
+    """Plain-language problems with a storyboard. Empty list = it can go to Kaggle."""
+    errs = []
+    for k in ("slug", "title", "film", "label", "disclaimer", "chars", "shots", "lines", "beats", "recap"):
+        if k not in sb:
+            errs.append(f"missing '{k}'")
+    if errs:
+        return errs
+    chars, shots = sb["chars"], sb["shots"]
+    for cid, c in chars.items():
+        if not os.path.exists(os.path.join(repo, "voice_bank", c.get("voice", ""))):
+            errs.append(f"character {cid}: voice file voice_bank/{c.get('voice')} not found")
+        if c.get("face"):
+            if not os.path.exists(os.path.join(repo, "char_bank", c["face"])):
+                errs.append(f"character {cid}: face char_bank/{c['face']} not found")
+            if not c.get("desc"):
+                errs.append(f"character {cid}: has a face but no description for the picture prompts")
+    for sid, s in shots.items():
+        if s.get("who") and s["who"] not in chars:
+            errs.append(f"shot {sid}: unknown character '{s['who']}'")
+        for m in re.findall(r"\{(\w+)\}", s.get("prompt", "")):
+            if m not in chars:
+                errs.append(f"shot {sid}: prompt mentions unknown character '{{{m}}}'")
+        if s.get("cam", "push") not in CAMS:
+            errs.append(f"shot {sid}: unknown camera move '{s['cam']}'")
+        for f in s.get("fx", []):
+            if f not in FX:
+                errs.append(f"shot {sid}: unknown effect '{f}'")
+        if s.get("amb", "room") not in AMBS:
+            errs.append(f"shot {sid}: unknown background sound '{s['amb']}'")
+    ids = [l["id"] for l in sb["lines"]]
+    if len(ids) != len(set(ids)):
+        errs.append("two lines share the same id")
+    lines = {l["id"]: l for l in sb["lines"]}
+    used = []
+    for i, b in enumerate(sb["beats"], 1):
+        if ("lines" in b) == ("pause" in b):
+            errs.append(f"beat {i}: needs either 'lines' or 'pause'")
+        if b.get("mood") not in MOODS:
+            errs.append(f"beat {i}: unknown mood '{b.get('mood')}'")
+        for kind, _at in b.get("sfx", []):
+            if kind not in SFX:
+                errs.append(f"beat {i}: unknown sound effect '{kind}'")
+        sides = set()
+        for sh in b["shots"]:
+            if sh == "end":
+                continue
+            parts = sh[5:].split("|") if sh.startswith("call:") else [sh]
+            if sh.startswith("call:"):
+                if len(parts) != 2:
+                    errs.append(f"beat {i}: a call needs two shots 'call:LEFT|RIGHT'")
+                sides = {"L", "R"}
+            for p in parts:
+                if p not in shots:
+                    errs.append(f"beat {i}: shot '{p}' is not in shots")
+        for lid in b.get("lines", []):
+            if lid not in lines:
+                errs.append(f"beat {i}: line '{lid}' does not exist")
+                continue
+            used.append(lid)
+            t = lines[lid].get("talk")
+            if t in ("L", "R") and not sides:
+                errs.append(f"line {lid}: talks on side {t} of a call, but beat {i} is not a call")
+            elif t and t not in ("L", "R") and t not in b["shots"]:
+                errs.append(f"line {lid}: talks in shot '{t}', which is not in beat {i}")
+    for l in sb["lines"]:
+        if l["spk"] not in chars:
+            errs.append(f"line {l['id']}: unknown speaker '{l['spk']}'")
+        if re.search(r"\d", l["text"]):
+            errs.append(f"line {l['id']}: spoken text has digits; write numbers as words (digits go in 'sub')")
+        if l.get("talk") and l.get("inner"):
+            errs.append(f"line {l['id']}: a thought can't move the mouth")
+        if l["spk"] != "narr" and l.get("talk") is None and not l.get("inner"):
+            pass  # off-screen or listening shots are allowed
+        for pat in BANNED:
+            if re.search(pat, (l["text"] + " " + l.get("sub", "")).lower()):
+                errs.append(f"line {l['id']}: breaks the tone rule ({pat.strip(chr(92) + 'b')})")
+    missing = [i for i in ids if i not in used]
+    if missing:
+        errs.append(f"lines never used in a beat: {', '.join(missing)}")
+    if used != [i for i in ids if i in used]:
+        errs.append("beats use the lines out of order")
+    if not 1 <= len(sb["recap"]) <= 7:
+        errs.append("recap needs 1 to 7 items")
+    return errs
+
+
+if __name__ == "__main__":
+    import sys
+    sb = load(sys.argv[1])
+    problems = check(sb)
+    print("\n".join(problems) if problems else f"{sb['slug']}: OK ({len(sb['shots'])} shots, {len(sb['lines'])} lines)")
+    sys.exit(1 if problems else 0)
