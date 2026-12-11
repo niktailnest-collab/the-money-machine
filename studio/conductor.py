@@ -18,6 +18,7 @@ Owner commands (Telegram):
   /approve                    approve what is waiting (script, cast or film)
   /change <what to change>    changes to the waiting script or film (rewritten or partly redone)
   /cast tony 2 1              for character tony: face 2, voice 1 (1-6 faces, 1-3 voices)
+  /publish                    make the last uploaded film and its Short public
   /stop                       stop the current video
   /pause  /resume             pause or resume the whole studio
 """
@@ -38,7 +39,7 @@ from studio import notify  # noqa: E402
 STATE = os.path.join(ROOT, "data", "state.json")
 REPO = os.environ.get("GITHUB_REPOSITORY", "niktailnest-collab/the-money-machine")
 NOW = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0, tzinfo=None).isoformat() + "Z"
-STEP_TIMEOUT_H = {"research": 2, "write": 2, "cast": 8, "paint": 10, "pick": 2, "cut": 4}
+STEP_TIMEOUT_H = {"research": 2, "write": 2, "cast": 8, "paint": 10, "pick": 2, "cut": 4, "upload": 2}
 
 
 # ---------------------------------------------------------------- small helpers
@@ -234,6 +235,12 @@ def advance(st, slug):
             start_kaggle(st, slug, "film", lines="none", shots=",".join(redo))
             return
         start_cut(st, slug)
+    elif v["step"] == "upload":
+        up = json.load(open(os.path.join(d, "upload.json")))
+        say(f"📺 Uploaded as PRIVATE:\nFilm: https://youtu.be/{up['film_id']}\n"
+            + (f"Trailer Short: https://youtu.be/{up['short_id']}\n" if up.get("short_id") else "")
+            + "Check them in YouTube Studio, then reply /publish to make them public (or publish them in Studio).")
+        set_step(v, "done")
     elif v["step"] == "cut":
         tag = latest_release(f"film-{slug}")
         v["film_tag"] = tag
@@ -304,7 +311,6 @@ def cmd(st, text):
                 say("✅ Script approved. Painting the scenes and recording the voices (about 1-2 hours).")
                 start_kaggle(st, slug, "film")
         elif v["step"] == "film_review":
-            say("✅ Film approved. Uploading comes with Stage 8 (YouTube connection). Marked as done for now.")
             from studio import variety
             led = variety.load_ledger()
             sb = json.load(open(os.path.join(ROOT, "episodes", slug, "storyboard.json")))
@@ -313,7 +319,15 @@ def cmd(st, text):
                                       "subject": v["name"], "made": NOW[:10], "youtube_id": None,
                                       "recipe": sb["recipe"], "features": variety.features(sb), "results": {}})
                 variety.save_ledger(led)
-            set_step(v, "done")
+            if os.environ.get("YT_READY"):
+                say("✅ Film approved. Uploading the film and its trailer Short to YouTube as private videos...")
+                write_file("episodes/UPLOAD", f"{slug}\n{v['film_tag']}\n# {NOW}\n")
+                commit_push(f"Conductor: upload {slug}")
+                set_step(v, "upload", dispatch("film_upload.yml"))
+            else:
+                say("✅ Film approved. YouTube isn't connected yet, so upload it yourself from the link above "
+                    "(the description file has the title, text and settings).")
+                set_step(v, "done")
         elif v["step"] == "cast_review":
             say("Pick faces and voices first, e.g. /cast tony 2 1")
     elif c == "/change":
@@ -333,6 +347,15 @@ def cmd(st, text):
                 return
             say(f"Redoing {len(lines)} line(s) and {len(shots)} picture(s), then cutting again.")
             start_kaggle(st, slug, "film", lines=",".join(lines) or "none", shots=",".join(shots) or "none")
+    elif c == "/publish":
+        target = next((x for x in reversed(list(st["videos"].values())) if x["step"] == "done"), None)
+        p = os.path.join(ROOT, "episodes", [k for k, x in st["videos"].items() if x is target][0], "upload.json") \
+            if target else None
+        if not p or not os.path.exists(p):
+            say("Nothing uploaded is waiting to be published.")
+            return
+        from studio.publish import publish
+        say(publish(json.load(open(p))))
     elif c == "/cast":
         m = re.match(r"(\w+)\s+(\d)\s+(\d)", arg)
         if not v or v["step"] != "cast_review" or not m:

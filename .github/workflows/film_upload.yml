@@ -1,0 +1,40 @@
+name: Film - upload to YouTube (private)
+
+# episodes/UPLOAD: line 1 = episode slug, line 2 = film release tag (film-<slug>-N).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["episodes/UPLOAD"]
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "EP=$(sed -n 1p episodes/UPLOAD | tr -d '[:space:]')" >> $GITHUB_ENV
+          echo "TAG=$(sed -n 2p episodes/UPLOAD | tr -d '[:space:]')" >> $GITHUB_ENV
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Download the film
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p film
+          gh release download "$TAG" --repo ${{ github.repository }} -D film -p "*.mp4" -p "*.txt" -p "*.png" -p "timeline.json"
+          ls -la film
+      - name: Upload (private)
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python studio/upload.py "$EP" film
+      - name: Save the video ids
+        run: |
+          git config user.name "money-machines-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data episodes/$EP
+          git diff --cached --quiet || (git commit -m "Uploaded $EP" && git pull --rebase -q && git push)

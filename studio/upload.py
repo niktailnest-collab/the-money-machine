@@ -1,0 +1,133 @@
+"""Stage 8: upload a finished film and its trailer Short to YouTube as PRIVATE videos.
+
+python studio/upload.py <slug> <film_dir>       (film_dir holds <film>.mp4, <film>_trailer_short.mp4, description.txt)
+
+- Title and description come from description.txt (sections TITLE, DESCRIPTION, CHAPTERS, TOOLS..., SOURCES,
+  MADE WITH; the UPLOAD SETTINGS section is for people and is not uploaded).
+- Every upload is marked as altered/synthetic content (containsSyntheticMedia) and not made for kids.
+- A thumbnail is made from the film (studio/thumbnail.py) and set if the channel allows custom thumbnails.
+- Results go into data/videos.json (youtube_id) so the weekly learning job can read their analytics.
+Needs GitHub Secrets YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN.
+"""
+import datetime
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from studio import variety  # noqa: E402
+from studio.analytics import token  # noqa: E402
+
+API = "https://www.googleapis.com"
+
+
+def sections(text):
+    out, cur = {}, None
+    for ln in text.split("\n"):
+        if re.fullmatch(r"[A-Z][A-Z ,/&]+", ln.strip()) and len(ln.strip()) > 3:
+            cur = ln.strip()
+            out[cur] = []
+        elif cur:
+            out[cur].append(ln)
+    return {k: "\n".join(v).strip() for k, v in out.items()}
+
+
+def description_for(desc_path, short=False):
+    s = sections(open(desc_path, encoding="utf-8").read())
+    title = s.get("TITLE", "").split("\n")[0][:100]
+    body = [s.get("DESCRIPTION", "")]
+    if not short:
+        for k in s:
+            if k not in ("TITLE", "DESCRIPTION") and not k.startswith("UPLOAD") and not k.startswith("YOUTUBE STUDIO"):
+                body.append(f"{k.title()}\n{s[k]}")
+    return title, "\n\n".join(b for b in body if b)[:4900]
+
+
+def call(method, url, tok, body=None, headers=None, raw=None):
+    h = {"Authorization": f"Bearer {tok}", **(headers or {})}
+    data = raw if raw is not None else (json.dumps(body).encode() if body is not None else None)
+    if body is not None:
+        h["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=data, headers=h, method=method)
+    with urllib.request.urlopen(req, timeout=600) as r:
+        return r.headers, r.read()
+
+
+def upload_video(tok, path, title, description, tags, short=False):
+    meta = {"snippet": {"title": title, "description": description, "tags": tags, "categoryId": "27",
+                        "defaultLanguage": "en", "defaultAudioLanguage": "en"},
+            "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True,
+                       "embeddable": True}}
+    size = os.path.getsize(path)
+    hdr, _ = call("POST", f"{API}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", tok, meta,
+                  {"X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)})
+    loc = hdr["Location"]
+    chunk, sent = 32 * 1024 * 1024, 0
+    with open(path, "rb") as f:
+        while sent < size:
+            data = f.read(chunk)
+            end = sent + len(data) - 1
+            try:
+                _, body = call("PUT", loc, tok, raw=data, headers={"Content-Length": str(len(data)),
+                                                                   "Content-Range": f"bytes {sent}-{end}/{size}"})
+                return json.loads(body)["id"]
+            except urllib.error.HTTPError as e:
+                if e.code != 308:  # 308 = chunk received, send the next one
+                    raise
+            sent = end + 1
+            print(f"[upload] {os.path.basename(path)}: {sent * 100 // size}%", flush=True)
+    raise RuntimeError("upload ended without a video id")
+
+
+def set_thumbnail(tok, vid, png):
+    try:
+        call("POST", f"{API}/upload/youtube/v3/thumbnails/set?videoId={vid}", tok, raw=open(png, "rb").read(),
+             headers={"Content-Type": "image/png"})
+        return True
+    except urllib.error.HTTPError as e:
+        print(f"[upload] thumbnail not set (HTTP {e.code}: the channel may need phone verification)", flush=True)
+        return False
+
+
+def main(slug, film_dir):
+    tok = token()
+    if not tok:
+        raise SystemExit("YouTube is not connected yet (secrets YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN)")
+    sb = json.load(open(os.path.join(ROOT, "episodes", slug, "storyboard.json"), encoding="utf-8"))
+    desc = os.path.join(film_dir, "description.txt")
+    title, body = description_for(desc)
+    tags = ["AI", "startup", "solo founder", "indie hacker", "business story", sb.get("subject", "").split("/")[0].strip()]
+    film = os.path.join(film_dir, f"{sb['film']}.mp4")
+    out = {"slug": slug, "uploaded": datetime.date.today().isoformat()}
+    out["film_id"] = upload_video(tok, film, title or sb["title"], body, [t for t in tags if t])
+    print(f"[upload] film: https://youtu.be/{out['film_id']} (private)", flush=True)
+    thumb = os.path.join(film_dir, "thumbnail.png")
+    if os.path.exists(thumb):
+        out["thumbnail"] = set_thumbnail(tok, out["film_id"], thumb)
+    trailer = os.path.join(film_dir, f"{sb['film']}_trailer_short.mp4")
+    if os.path.exists(trailer):
+        hook = sb.get("trailer", {}).get("hook", title)
+        t_title = (hook[:85] + " #shorts") if hook else f"{sb['title']} #shorts"
+        t_body = (f"{hook}\nWatch the full story: https://youtu.be/{out['film_id']}\n\n"
+                  f"{sb.get('disclaimer', '')}\n\n#shorts #ai #startup")
+        out["short_id"] = upload_video(tok, trailer, t_title, t_body, tags[:5], short=True)
+        print(f"[upload] trailer Short: https://youtu.be/{out['short_id']} (private)", flush=True)
+    led = variety.load_ledger()
+    for v in led["videos"]:
+        if v["slug"] == slug:
+            v["youtube_id"], v["published"] = out["film_id"], out["uploaded"]
+    if out.get("short_id") and slug + "-trailer" not in {v["slug"] for v in led["videos"]}:
+        led["videos"].append({"slug": slug + "-trailer", "kind": "short", "title": t_title, "made": out["uploaded"],
+                              "youtube_id": out["short_id"], "published": out["uploaded"],
+                              "recipe": sb.get("recipe", {}), "results": {}})
+    variety.save_ledger(led)
+    json.dump(out, open(os.path.join(ROOT, "episodes", slug, "upload.json"), "w"), indent=1)
+    return out
+
+
+if __name__ == "__main__":
+    print(json.dumps(main(sys.argv[1], sys.argv[2]), indent=1))
