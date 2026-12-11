@@ -23,8 +23,11 @@ Format (all keys required unless marked optional):
 import json
 import os
 import re
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
 CAMS = {"push", "pull", "panr", "panl", "rise", "still"}
 FX = {"glow", "dust", "rain", "flicker", "embers"}
 AMBS = {"rain", "waves", "crowd", "room"}

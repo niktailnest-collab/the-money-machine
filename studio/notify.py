@@ -2,6 +2,7 @@
 import json
 import os
 import sys
+import time
 import urllib.parse
 import urllib.request
 
@@ -16,7 +17,15 @@ def telegram(text):
                                        "disable_web_page_preview": "true"}).encode()
         req = urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage", data=data,
                                      headers={"User-Agent": "money-machines/1.0"})
-        urllib.request.urlopen(req, timeout=30).read()
+        for attempt in range(4):  # Telegram sometimes drops the connection: retry, never crash the job
+            try:
+                urllib.request.urlopen(req, timeout=30).read()
+                break
+            except Exception as e:
+                print(f"[notify] attempt {attempt + 1}: {type(e).__name__}", flush=True)
+                time.sleep(5 * (attempt + 1))
+        else:
+            return False
     return True
 
 
