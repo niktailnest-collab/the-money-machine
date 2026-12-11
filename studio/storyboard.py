@@ -173,8 +173,8 @@ def check(sb, repo=ROOT, draft=False):
 
 
 if __name__ == "__main__":
-    import sys
-    sb = load(sys.argv[1])
-    problems = check(sb)
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    sb = load(args[0])
+    problems = check(sb, draft="--draft" in sys.argv)
     print("\n".join(problems) if problems else f"{sb['slug']}: OK ({len(sb['shots'])} shots, {len(sb['lines'])} lines)")
     sys.exit(1 if problems else 0)

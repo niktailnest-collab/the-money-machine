@@ -32,7 +32,8 @@ jobs:
           if [ -n "$EP" ]; then  # generic film job: which episode, and optionally which lines/shots to redo
             OL=$(sed -n 3p kaggle/RUN | tr -d "[:space:]"); OS=$(sed -n 4p kaggle/RUN | tr -d "[:space:]")
             sed -i "s/^EPISODE = None.*/EPISODE = \"$EP\"/; s/^ONLY_LINES = \"\".*/ONLY_LINES = \"$OL\"/; s/^ONLY_SHOTS = \"\".*/ONLY_SHOTS = \"$OS\"/" push/run.py
-            python3 studio/storyboard.py "$EP"  # quality gate: stop before using GPU time on a broken storyboard
+            if [ "$JOB" = "cast" ]; then GATE="--draft"; else GATE=""; fi
+            python3 studio/storyboard.py "$EP" $GATE  # quality gate: stop before using GPU time on a broken storyboard
             SLUG="mm-film-${EP}"
           fi
           cat > push/kernel-metadata.json <<META
