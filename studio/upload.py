@@ -105,7 +105,10 @@ def main(slug, film_dir):
     out = {"slug": slug, "uploaded": datetime.date.today().isoformat()}
     out["film_id"] = upload_video(tok, film, title or sb["title"], body, [t for t in tags if t])
     print(f"[upload] film: https://youtu.be/{out['film_id']} (private)", flush=True)
-    thumb = os.path.join(film_dir, "thumbnail.png")
+    pick = sb.get("thumbnail_pick")  # owner's choice (/thumb N); otherwise the one the AI chose
+    thumb = os.path.join(film_dir, f"thumbnail_{pick}.png" if pick else "thumbnail.png")
+    if not os.path.exists(thumb):
+        thumb = os.path.join(film_dir, "thumbnail.png")
     if os.path.exists(thumb):
         out["thumbnail"] = set_thumbnail(tok, out["film_id"], thumb)
     trailer = os.path.join(film_dir, f"{sb['film']}_trailer_short.mp4")

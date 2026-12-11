@@ -1671,5 +1671,17 @@
   "music": "lofi",
   "ending": "question_to_viewers"
  },
- "thumbnail_text": "Built in one weekend"
+ "thumbnail_text": "Built in one weekend",
+ "thumbnail": {
+  "words": "Built in one weekend",
+  "number": "$22,000",
+  "number_label": "in its first week",
+  "question": "An app built in one weekend?",
+  "before_label": "Business gone",
+  "after_label": "$1M a year",
+  "hero_shot": "l1",
+  "before_shot": "x2",
+  "after_shot": "l1",
+  "scene_shot": "w2"
+ }
 }

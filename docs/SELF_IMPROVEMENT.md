@@ -43,3 +43,13 @@ Copies and a change log are kept in `data/policies/`.
 | `studio/policy_watch.py` | weekly policy check |
 | `data/videos.json` | ledger of every video: recipe, features, results, lessons |
 | `data/timelines/` | each video's timeline, to match retention drops to scenes |
+
+## Thumbnails: same channel, different look every time
+
+Every thumbnail carries the channel's fixed look: an anime still from the film, the gold **M&M** badge top-left,
+Poppins Bold lettering with one word or number in an accent colour. What changes per video is the layout
+(face + words, big number, before/after split, question, scene + title), the text side, the accent colour and the
+picture. `studio/thumbnail.py` makes 3 different layouts, drops any that look too close to the last 6 thumbnails
+(picture fingerprint) or reuse the last video's layout, and the free AI vision model picks the clearest. History is
+kept in `data/thumbs/`. The owner can choose another with `/thumb N`; all 3 can go into YouTube's "Test & compare".
+Thumbnail text must only use facts that are in the film (approximate numbers keep their "~").

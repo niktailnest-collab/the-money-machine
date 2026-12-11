@@ -18,6 +18,7 @@ Owner commands (Telegram):
   /approve                    approve what is waiting (script, cast or film)
   /change <what to change>    changes to the waiting script or film (rewritten or partly redone)
   /cast tony 2 1              for character tony: face 2, voice 1 (1-6 faces, 1-3 voices)
+  /thumb 2                    use thumbnail option 2 for the waiting film
   /publish                    make the last uploaded film and its Short public
   /stop                       stop the current video
   /pause  /resume             pause or resume the whole studio
@@ -265,8 +266,10 @@ def advance(st, slug):
     elif v["step"] == "cut":
         tag = latest_release(f"film-{slug}")
         v["film_tag"] = tag
-        say(f"🎬 {v.get('title', slug)} is ready to watch (film, trailer Short and description):\n"
-            f"https://github.com/{REPO}/releases/tag/{tag}\n\nReply /approve, or /change <what to change>.")
+        say(f"🎬 {v.get('title', slug)} is ready to watch (film, trailer Short, description and 3 thumbnails):\n"
+            f"https://github.com/{REPO}/releases/tag/{tag}\n\nthumbnail.png is the one the AI picked; "
+            "thumbnail_1/2/3.png are the options. Reply /thumb 1, 2 or 3 to choose another.\n"
+            "Then /approve, or /change <what to change>.")
         set_step(v, "film_review", waiting="your OK on the film")
 
 
@@ -377,6 +380,16 @@ def cmd(st, text):
             return
         from studio.publish import publish
         say(publish(json.load(open(p))))
+    elif c == "/thumb":
+        if not v or v["step"] != "film_review" or arg.strip() not in ("1", "2", "3"):
+            say("Use it while a film is waiting for your OK, like: /thumb 2")
+            return
+        p = os.path.join(ROOT, "episodes", slug, "storyboard.json")
+        sb = json.load(open(p, encoding="utf-8"))
+        sb["thumbnail_pick"] = int(arg.strip())
+        json.dump(sb, open(p, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+        commit_push(f"Conductor: thumbnail {arg.strip()} for {slug}")
+        say(f"🖼 Thumbnail {arg.strip()} it is. /approve when you're happy with the film.")
     elif c == "/cast":
         m = re.match(r"(\w+)\s+(\d)\s+(\d)", arg)
         if not v or v["step"] != "cast_review" or not m:
