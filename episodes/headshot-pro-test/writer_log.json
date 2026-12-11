@@ -1,0 +1,71 @@
+{
+ "made": "2026-12-11T15:12:05.853432",
+ "recipe": {
+  "structure": "in_medias_res",
+  "voice_of_story": "narrator",
+  "companion": "in_person",
+  "chapter_style": "date_stamps",
+  "palette": "neon_night",
+  "music": "synthwave",
+  "ending": "what_happened_next"
+ },
+ "rounds": [
+  {
+   "model": "openrouter:nvidia/nemotron-3.5-super-vl:free",
+   "problems": [
+    "character danny: face char_bank/danny.png not found",
+    "character lina: face char_bank/lina.png not found",
+    "shot s4: unknown camera move 'static'",
+    "shot s6: unknown camera move 'static'",
+    "shot s9: unknown camera move 'static'",
+    "shot s11: unknown camera move 'static'",
+    "shot s15: unknown camera move 'static'",
+    "shot s16: unknown camera move 'static'",
+    "shot s19: unknown camera move 'static'",
+    "shot s22: unknown camera move 'static'",
+    "shot s25: unknown camera move 'static'",
+    "shot s27: unknown camera move 'static'",
+    "shot s28: unknown camera move 'static'",
+    "line E01: spoken text has digits; write numbers as words (digits go in 'sub')",
+    "line E07: spoken text has digits; write numbers as words (digits go in 'sub')",
+    "line E11: spoken text has digits; write numbers as words (digits go in 'sub')",
+    "line E15: spoken text has digits; write numbers as words (digits go in 'sub')",
+    "line E16: spoken text has digits; write numbers as words (digits go in 'sub')",
+    "line E22: spoken text has digits; write numbers as words (digits go in 'sub')",
+    "line E23: spoken text has digits; write numbers as words (digits go in 'sub')",
+    "line E40: a thought can't move the mouth",
+    "line E42: spoken text has digits; write numbers as words (digits go in 'sub')",
+    "line E45: spoken text has digits; write numbers as words (digits go in 'sub')",
+    "E28: the number 100000 is not in any strong verified claim (use only numbers from CLAIMS that are not marked WEAK SOURCE)"
+   ]
+  },
+  {
+   "model": "openrouter:nvidia/nemotron-3.5-super-vl:free",
+   "problems": [
+    "character danny: face char_bank/char_bank/danny.png not found",
+    "character lina: face char_bank/char_bank/lina.png not found"
+   ]
+  },
+  {
+   "model": "openrouter:nvidia/nemotron-3.5-super-vl:free",
+   "problems": [
+    "character danny: face char_bank/danny.png not found",
+    "character lina: face char_bank/lina.png not found"
+   ]
+  },
+  {
+   "model": "openrouter:nvidia/nemotron-3.5-super-vl:free",
+   "problems": [
+    "character danny: face char_bank/char_bank/danny.png not found",
+    "character lina: face char_bank/char_bank/lina.png not found"
+   ]
+  },
+  {
+   "model": "openrouter:nvidia/nemotron-3.5-super-vl:free",
+   "problems": [
+    "character danny: face char_bank/char_bank/char_bank/danny.png not found",
+    "character lina: face char_bank/char_bank/char_bank/lina.png not found"
+   ]
+  }
+ ]
+}
