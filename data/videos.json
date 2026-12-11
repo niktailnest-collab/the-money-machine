@@ -1,0 +1,62 @@
+{
+ "_about": "One entry per finished video. 'results' is filled weekly from YouTube Analytics once the channel is connected (Stage 8). 'lessons' are notes learned from where viewers stop watching.",
+ "videos": [
+  {
+   "slug": "one-laptop",
+   "kind": "long",
+   "title": "One Laptop (Pieter Levels)",
+   "made": "2026-12-10",
+   "youtube_id": null,
+   "recipe": {
+    "structure": "chronological",
+    "voice_of_story": "narrator",
+    "companion": "video_calls",
+    "chapter_style": "numbered_cards",
+    "palette": "golden_hour",
+    "music": "lofi",
+    "ending": "question_to_viewers"
+   },
+   "features": {
+    "call_share": 0.3,
+    "narrator_share": 0.35,
+    "chapters": 9,
+    "lines": 48,
+    "has_recap": true,
+    "cast": [
+     "pieter",
+     "sanne"
+    ]
+   },
+   "results": {}
+  },
+  {
+   "slug": "the-weekend-app",
+   "kind": "long",
+   "title": "The Weekend App (Tony Dinh)",
+   "made": "2026-12-11",
+   "youtube_id": null,
+   "recipe": {
+    "structure": "chronological",
+    "voice_of_story": "narrator",
+    "companion": "video_calls",
+    "chapter_style": "numbered_cards",
+    "palette": "golden_hour",
+    "music": "lofi",
+    "ending": "question_to_viewers"
+   },
+   "features": {
+    "call_share": 0.17,
+    "narrator_share": 0.52,
+    "chapters": 9,
+    "lines": 62,
+    "has_recap": true,
+    "cast": [
+     "mai",
+     "tony"
+    ]
+   },
+   "results": {}
+  }
+ ],
+ "lessons": []
+}

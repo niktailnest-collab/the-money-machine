@@ -1,0 +1,53 @@
+{
+ "_about": "Every video is made from one choice per dimension. studio/variety.py picks the choices (learning from YouTube results) and blocks videos that are too close to recent ones. Each option says what changes on screen, so the script writer and the cutter can follow it.",
+ "dimensions": {
+  "structure": {
+   "chronological": "Cold open, then numbered steps in time order (Episodes 1 and 2).",
+   "in_medias_res": "Open at the worst moment, rewind to how it started, catch up to that moment halfway, then the climb.",
+   "three_decisions": "The story told as the three decisions that changed everything; each decision is its own act.",
+   "rise_fall_rise": "Three acts: the first win, losing it, the comeback. No numbered chapters.",
+   "mystery": "Open with a puzzle (how did X happen?), give clues scene by scene, reveal the answer near the end.",
+   "then_and_now": "Cut between today (the success) and the past (the struggle) until the two timelines meet."
+  },
+  "voice_of_story": {
+   "narrator": "A narrator sets time and place; characters speak the rest.",
+   "minimal_narration": "No narrator. On-screen date and place cards only; the characters carry everything.",
+   "friend_tells_it": "The fictional friend tells the story looking back (labelled as fictional), with flashback scenes."
+  },
+  "companion": {
+   "video_calls": "The friend appears on split-screen video calls.",
+   "in_person": "The friend shares the same room: cafe, office, rooftop.",
+   "chat_messages": "Texts and messages pop up on screen as chat bubbles.",
+   "solo": "No friend; inner thoughts and the people he meets along the way."
+  },
+  "chapter_style": {
+   "numbered_cards": "Big numbered chapter cards.",
+   "date_stamps": "Each section opens on a large date and place stamp.",
+   "progress_meter": "A running counter (money, users or days) ticks up between sections instead of chapter cards."
+  },
+  "palette": {
+   "golden_hour": "Warm oranges and soft sun.",
+   "neon_night": "Deep blues and neon, rain and city lights.",
+   "pastel_day": "Soft pastels and bright daylight.",
+   "muted_film": "Low saturation, film grain, slightly faded.",
+   "high_contrast": "Strong shadows and bold colour accents."
+  },
+  "music": {
+   "lofi": "Lo-fi beats and soft keys.",
+   "orchestral": "Strings and piano, building to the climax.",
+   "synthwave": "Retro synths and pulses.",
+   "acoustic": "Guitar and light percussion."
+  },
+  "ending": {
+   "question_to_viewers": "Ends by asking viewers who to follow next.",
+   "callback": "Ends by returning to the opening scene, now understood differently.",
+   "what_happened_next": "Ends with a short epilogue of where they are today."
+  }
+ },
+ "rules": {
+  "min_changes_vs_last": 4,
+  "min_changes_vs_recent": 3,
+  "recent_window": 5,
+  "explore_share": 0.3
+ }
+}

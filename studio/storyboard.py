@@ -14,8 +14,10 @@ Format (all keys required unless marked optional):
             inner (optional: a thought), talk (optional: shot id, or "L"/"R" side of a call), face (optional extras)}]
   beats:  [{lines [ids] or pause (seconds), shots ["id" | "call:LEFT|RIGHT" | "end"], mood,
             optional: chapter [num, title], caption, badges [[text, at]], chips [[text, at, note]],
-            sfx [[kind, at]], bigtitle, recap (bool), label (bool)}]
+            sfx [[kind, at]], bigtitle, recap (bool), label (bool),
+            chat [[char id, text, at 0..1]] (chat bubbles), meter [label, value] (progress counter)}]
   recap:  [short past-tense lines shown in "Looking back"]
+  recipe: one choice per dimension of studio/formats.json (picked by studio/variety.py; checked for variety)
   trailer (optional): {hook, end (optional), segments [[[line ids], "call"|"crop"|"full", crop centre, title|null]]}
 """
 import json
@@ -84,6 +86,11 @@ def check(sb, repo=ROOT):
             errs.append(f"beat {i}: needs either 'lines' or 'pause'")
         if b.get("mood") not in MOODS:
             errs.append(f"beat {i}: unknown mood '{b.get('mood')}'")
+        for m in b.get("chat", []):
+            if len(m) != 3 or m[0] not in chars or not 0 <= m[2] <= 1:
+                errs.append(f"beat {i}: chat messages need [character, text, 0..1]")
+        if "meter" in b and (len(b["meter"]) != 2 or not re.search(r"\d", b["meter"][1])):
+            errs.append(f"beat {i}: meter needs [label, value with a number]")
         for kind, _at in b.get("sfx", []):
             if kind not in SFX:
                 errs.append(f"beat {i}: unknown sound effect '{kind}'")
@@ -143,6 +150,12 @@ def check(sb, repo=ROOT):
             for lid in ids:
                 if lid not in lines:
                     errs.append(f"trailer: line '{lid}' does not exist")
+    # variety gate (YouTube demonetizes "generic, repetitive or template-based" channels): a new video must differ
+    # enough from recent ones. Videos already in the ledger (already made) are not re-judged.
+    from studio import variety
+    ledger = variety.load_ledger()
+    if sb["slug"] not in {v["slug"] for v in ledger["videos"]}:
+        errs += variety.too_similar(sb.get("recipe"), variety.features(sb), ledger, sb["slug"])
     if not 1 <= len(sb["recap"]) <= 7:
         errs.append("recap needs 1 to 7 items")
     return errs

@@ -1,0 +1,37 @@
+name: Weekly learning report
+
+# Every Sunday: pull YouTube results for published videos, learn which format choices work,
+# write lessons from where viewers leave, and send the owner a short Telegram report.
+on:
+  schedule:
+    - cron: "41 4 * * 0"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["ops/ANALYTICS"]
+
+permissions:
+  contents: write
+
+jobs:
+  learn:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Learn and report
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python studio/analytics.py
+      - name: Save what was learned
+        run: |
+          git config user.name "money-machines-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/videos.json
+          git diff --cached --quiet || (git commit -m "Weekly learning $(date -u +%F)" && git push)

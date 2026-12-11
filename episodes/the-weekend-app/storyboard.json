@@ -1661,5 +1661,14 @@
     null
    ]
   ]
+ },
+ "recipe": {
+  "structure": "chronological",
+  "voice_of_story": "narrator",
+  "companion": "video_calls",
+  "chapter_style": "numbered_cards",
+  "palette": "golden_hour",
+  "music": "lofi",
+  "ending": "question_to_viewers"
  }
 }

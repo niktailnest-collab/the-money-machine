@@ -1,0 +1,162 @@
+"""The channel's self-improvement brain: keep every video different, and learn which choices work.
+
+- `data/videos.json` is the ledger: one entry per published (or finished) video with its recipe, measurable
+  features and, once YouTube Analytics is connected, its results.
+- `choose(ledger)` picks the next recipe: one option per dimension of studio/formats.json. It uses Thompson
+  sampling (each option keeps a success/failure score learned from results), keeps a share of pure exploration so
+  the channel never gets stuck on one formula, and refuses picks that are too close to recent videos.
+- `too_similar(recipe, features, ledger)` is the gate used by the storyboard checker.
+- `learn(ledger)` turns results into option scores (run by the weekly analytics job).
+
+python studio/variety.py next            -> propose the next recipe (with reasons)
+python studio/variety.py check <slug>    -> compare a storyboard against the ledger
+python studio/variety.py report          -> plain-language summary of what is working
+"""
+import json
+import os
+import random
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FORMATS = json.load(open(os.path.join(ROOT, "studio", "formats.json"), encoding="utf-8"))
+LEDGER = os.path.join(ROOT, "data", "videos.json")
+
+
+def load_ledger():
+    return json.load(open(LEDGER, encoding="utf-8")) if os.path.exists(LEDGER) else {"videos": []}
+
+
+def save_ledger(ledger):
+    os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
+    json.dump(ledger, open(LEDGER, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+
+
+def features(sb):
+    """Measurable things about a storyboard that make videos feel alike, beyond the recipe."""
+    lines = sb["lines"]
+    beats = [b for b in sb["beats"] if "lines" in b]
+    calls = sum(1 for b in beats if any(s.startswith("call:") for s in b["shots"]))
+    narr = sum(1 for l in lines if l["spk"] == "narr")
+    chapters = sum(1 for b in sb["beats"] if "chapter" in b)
+    return {"call_share": round(calls / max(1, len(beats)), 2), "narrator_share": round(narr / max(1, len(lines)), 2),
+            "chapters": chapters, "lines": len(lines), "has_recap": bool(sb.get("recap")),
+            "cast": sorted(c for c, v in sb["chars"].items() if v.get("face"))}
+
+
+def diff_count(a, b):
+    return sum(1 for d in FORMATS["dimensions"] if a.get(d) != b.get(d))
+
+
+def feature_gap(f1, f2):
+    """0 = the same feel, higher = more different (call/narrator share, chapter count, recap)."""
+    return (abs(f1["call_share"] - f2["call_share"]) * 3 + abs(f1["narrator_share"] - f2["narrator_share"]) * 3
+            + min(abs(f1["chapters"] - f2["chapters"]), 4) * 0.25 + (f1["has_recap"] != f2["has_recap"]))
+
+
+def too_similar(recipe, feats, ledger, slug=None):
+    """Plain-language problems if this video would feel like a recent one. Empty list = different enough."""
+    rules = FORMATS["rules"]
+    past = [v for v in ledger["videos"] if v.get("kind", "long") == "long" and v["slug"] != slug]
+    past = past[-rules["recent_window"]:]
+    errs = []
+    if not recipe:
+        return ["no 'recipe' in the storyboard (run: python studio/variety.py next)"]
+    for d, opts in FORMATS["dimensions"].items():
+        if recipe.get(d) not in opts:
+            errs.append(f"recipe: '{d}' must be one of {', '.join(opts)}")
+    if past:
+        n = diff_count(recipe, past[-1]["recipe"])
+        if n < rules["min_changes_vs_last"]:
+            errs.append(f"too close to the last video '{past[-1]['slug']}': only {n} of "
+                        f"{len(FORMATS['dimensions'])} format choices differ (need {rules['min_changes_vs_last']})")
+        for v in past[:-1]:
+            n = diff_count(recipe, v["recipe"])
+            if n < rules["min_changes_vs_recent"]:
+                errs.append(f"too close to '{v['slug']}': only {n} format choices differ "
+                            f"(need {rules['min_changes_vs_recent']})")
+        if feats and past[-1].get("features") and feature_gap(feats, past[-1]["features"]) < 0.6:
+            errs.append(f"feels like '{past[-1]['slug']}' on screen (same mix of calls, narration and chapters)")
+    return errs
+
+
+def option_scores(ledger):
+    """Beta(success, failure) per option, learned from videos that have a result score (0..1)."""
+    sc = {d: {o: [1.0, 1.0] for o in opts} for d, opts in FORMATS["dimensions"].items()}
+    for v in ledger["videos"]:
+        s = v.get("results", {}).get("score")
+        if s is None:
+            continue
+        for d, o in v["recipe"].items():
+            if d in sc and o in sc[d]:
+                sc[d][o][0] += s
+                sc[d][o][1] += 1 - s
+    return sc
+
+
+def choose(ledger, seed=None, tries=500):
+    rng = random.Random(seed)
+    sc = option_scores(ledger)
+    explore = FORMATS["rules"]["explore_share"]
+    for _ in range(tries):
+        recipe = {}
+        for d, opts in FORMATS["dimensions"].items():
+            if rng.random() < explore:
+                recipe[d] = rng.choice(list(opts))
+            else:
+                recipe[d] = max(opts, key=lambda o: rng.betavariate(*sc[d][o]))
+        if not too_similar(recipe, None, ledger):
+            return recipe
+    raise SystemExit("could not find a recipe different enough from recent videos")
+
+
+def learn(ledger):
+    """Turn raw results into a 0..1 score per video, relative to the channel's own median (needs 2+ videos)."""
+    vids = [v for v in ledger["videos"] if v.get("results", {}).get("views", 0) >= 100]
+    if len(vids) < 2:
+        return ledger
+
+    def med(k):
+        xs = sorted(v["results"].get(k, 0) for v in vids)
+        return xs[len(xs) // 2] or 1e-9
+
+    m = {k: med(k) for k in ("avg_view_pct", "ctr", "subs_per_1k")}
+    for v in vids:
+        r = v["results"]
+        rel = (0.5 * r.get("avg_view_pct", 0) / m["avg_view_pct"] + 0.3 * r.get("ctr", 0) / m["ctr"]
+               + 0.2 * r.get("subs_per_1k", 0) / m["subs_per_1k"])
+        r["score"] = round(max(0.0, min(1.0, rel / 2)), 3)  # 1.0 relative = 0.5 (average for this channel)
+    return ledger
+
+
+def report(ledger):
+    sc = option_scores(ledger)
+    out = []
+    for d, opts in sc.items():
+        ranked = sorted(opts.items(), key=lambda kv: -kv[1][0] / sum(kv[1]))
+        best, (a, b) = ranked[0]
+        n = round(a + b - 2, 1)
+        out.append(f"{d}: best so far '{best}' ({a / (a + b):.0%} from {n} results)" if n else
+                   f"{d}: no results yet")
+    lessons = ledger.get("lessons", [])
+    if lessons:
+        out.append("Lessons from viewer drop-off: " + "; ".join(lessons[-5:]))
+    return "\n".join(out)
+
+
+if __name__ == "__main__":
+    led = load_ledger()
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "next"
+    if cmd == "next":
+        r = choose(led)
+        print(json.dumps(r, indent=1))
+        for d, o in r.items():
+            print(f"- {d}: {o}: {FORMATS['dimensions'][d][o]}")
+    elif cmd == "check":
+        sys.path.insert(0, ROOT)
+        from studio import storyboard as SB
+        sb = SB.load(sys.argv[2])
+        p = too_similar(sb.get("recipe"), features(sb), led, sb["slug"])
+        print("\n".join(p) if p else "different enough from recent videos")
+        sys.exit(1 if p else 0)
+    elif cmd == "report":
+        print(report(learn(led)))

@@ -36,3 +36,12 @@ def test_prompt_fills_in_characters():
     sb = SB.load(all_storyboards()[0])
     for sid in sb["shots"]:
         assert "{" not in SB.prompt(sb, sid)
+
+
+def test_variety_gate_blocks_a_copy():
+    sb = copy.deepcopy(SB.load(all_storyboards()[0]))
+    sb["slug"] = "a-new-video"
+    assert any("too close" in p for p in SB.check(sb))
+    from studio import variety
+    sb["recipe"] = variety.choose(variety.load_ledger(), seed=1)
+    assert not any("too close" in p for p in SB.check(sb))

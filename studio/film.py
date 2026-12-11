@@ -31,6 +31,7 @@ from ep1 import (FONT_B, FONT_M, FONT_SUB, FPS, H, SR, W, ambience, caption_chun
 
 sys.path.insert(0, ROOT)
 from studio import storyboard as SB  # noqa: E402
+from studio import looks  # noqa: E402
 
 XF = 0.5
 JAW = float(os.environ.get("JAW", "48"))
@@ -42,13 +43,14 @@ GAP_IN, GAP_LINE, GAP_OUT = 0.12, 0.16, 0.38  # tight: owner found longer pauses
 # filled from the storyboard by use()
 LINES, NAME, INNER, LOOK, AMB, EDIT, RECAP, TALK, EXTRA = {}, {}, set(), {}, {}, [], [], {}, {}
 LABEL = DISCLAIMER = FILM = ""
+RECIPE = {}
 CALL_NAMES = ("", "")
 EPDIR = ""
 
 
 def use(slug):
     """Load episodes/<slug>/storyboard.json into the tables the cutter uses."""
-    global LINES, NAME, INNER, LOOK, AMB, EDIT, RECAP, TALK, EXTRA, LABEL, DISCLAIMER, FILM, CALL_NAMES, EPDIR
+    global LINES, NAME, INNER, LOOK, AMB, EDIT, RECAP, TALK, EXTRA, LABEL, DISCLAIMER, FILM, CALL_NAMES, EPDIR, RECIPE
     sb = SB.load(slug)
     problems = SB.check(sb)
     if problems:
@@ -72,6 +74,9 @@ def use(slug):
                 ex[k] = [tuple(x) for x in ex[k]]
         EDIT.append((float(bt["pause"]) if "pause" in bt else bt["lines"], bt["shots"], bt["mood"], ex))
     RECAP, LABEL, DISCLAIMER, FILM = sb["recap"], sb["label"], sb["disclaimer"], sb["film"]
+    RECIPE = sb.get("recipe", {})
+    import animate as _an
+    looks.music_style(RECIPE.get("music", "lofi"), ep1, _an)
     named = [c["name"] for cid, c in sb["chars"].items() if c.get("face")]
     CALL_NAMES = tuple((named + ["", ""])[:2])
     return sb
@@ -470,6 +475,7 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
         for img, w in layers[1:]:
             frame = frame * (1 - w) + img * w
         frame = grade(frame, vig, grains[fi % 6])
+        frame = looks.palette(frame, RECIPE.get("palette"))
         frame = frame * max(min(1.0, t / 0.6, (total - t) / 1.5), 0)
         frame[:bar] = 0
         frame[H - bar:] = 0
@@ -521,7 +527,18 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
                 draw_recap(out, n_items, min(1, max(0, (b["t1"] - t) / 0.4)))
         if "chapter" in ex and bt < 1.9:
             num, ttl = ex["chapter"]
-            draw_chapter(out, num, ttl, min(1, bt / 0.3, max(0, (1.9 - bt) / 0.35)))
+            al = min(1, bt / 0.3, max(0, (1.9 - bt) / 0.35))
+            style = RECIPE.get("chapter_style", "numbered_cards")
+            if style == "date_stamps":
+                looks.draw_datestamp(out, font, FONT_B, FONT_M, ex.get("caption") or ttl, ttl if ex.get("caption") else "",
+                                     al, W, H)
+            elif style == "progress_meter" and ex.get("meter"):
+                looks.draw_meter(out, font, FONT_B, FONT_M, ex["meter"][0], ex["meter"][1], bt / 1.4, al, W, H)
+            else:
+                draw_chapter(out, num, ttl, al)
+        if ex.get("chat"):
+            looks.draw_chat(out, font, FONT_M, ex["chat"], t, b["t0"], b["t1"], W, H,
+                            {k: (v[0] or k).title() for k, v in NAME.items()})
         d = ImageDraw.Draw(out, "RGBA")
         for s, e, tx, spk, inner in subs:
             if s <= t < e:

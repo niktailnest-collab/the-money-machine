@@ -1,0 +1,131 @@
+"""Weekly learning loop: read each published video's results from YouTube Analytics, learn what works, report.
+
+For every video in data/videos.json that has a youtube_id:
+  - views, average % watched, click-through rate on thumbnails, subscribers gained
+  - the retention curve; the biggest drops are matched to the video's beats (data/timelines/<slug>.json) and turned
+    into "lessons" (e.g. "viewers leave during long narrator-only stretches") that the script writer must follow
+Then studio/variety.learn() turns results into scores per format choice, so the next recipe leans towards what
+works while still exploring. The owner gets a short Telegram report.
+
+Needs GitHub Secrets YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (set up in Stage 8). Without them it only
+sends the format report.
+"""
+import datetime
+import json
+import os
+import sys
+import urllib.parse
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from studio import variety  # noqa: E402
+from studio.notify import ask_ai, telegram  # noqa: E402
+
+
+def token():
+    cid, sec, ref = (os.environ.get(k) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"))
+    if not (cid and sec and ref):
+        return None
+    data = urllib.parse.urlencode({"client_id": cid, "client_secret": sec, "refresh_token": ref,
+                                   "grant_type": "refresh_token"}).encode()
+    return json.loads(urllib.request.urlopen("https://oauth2.googleapis.com/token", data=data, timeout=30).read())[
+        "access_token"]
+
+
+def query(tok, **params):
+    url = "https://youtubeanalytics.googleapis.com/v2/reports?" + urllib.parse.urlencode(
+        {"ids": "channel==MINE", **params})
+    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {tok}"})
+    r = json.loads(urllib.request.urlopen(req, timeout=60).read())
+    cols = [c["name"] for c in r.get("columnHeaders", [])]
+    return [dict(zip(cols, row)) for row in r.get("rows", [])]
+
+
+def results_for(tok, vid, published):
+    start, end = published, datetime.date.today().isoformat()
+    base = query(tok, startDate=start, endDate=end, filters=f"video=={vid}",
+                 metrics="views,averageViewPercentage,averageViewDuration,subscribersGained,likes,comments")
+    reach = []
+    try:
+        reach = query(tok, startDate=start, endDate=end, filters=f"video=={vid}",
+                      metrics="videoThumbnailImpressions,videoThumbnailImpressionsClickRate")
+    except Exception as e:  # reach metrics are not available for every channel or date range
+        print(f"[analytics] reach for {vid}: {type(e).__name__}", flush=True)
+    curve = query(tok, startDate=start, endDate=end, dimensions="elapsedVideoTimeRatio",
+                  filters=f"video=={vid};audienceType==ORGANIC", metrics="audienceWatchRatio,relativeRetentionPerformance")
+    b = base[0] if base else {}
+    views = b.get("views", 0) or 0
+    return {"views": views, "avg_view_pct": b.get("averageViewPercentage", 0), "avg_view_s": b.get("averageViewDuration", 0),
+            "subs_per_1k": 1000 * (b.get("subscribersGained", 0) or 0) / max(1, views),
+            "likes": b.get("likes", 0), "comments": b.get("comments", 0),
+            "ctr": (reach[0].get("videoThumbnailImpressionsClickRate", 0) if reach else 0),
+            "impressions": (reach[0].get("videoThumbnailImpressions", 0) if reach else 0),
+            "retention": [[c["elapsedVideoTimeRatio"], c["audienceWatchRatio"]] for c in curve],
+            "updated": datetime.date.today().isoformat()}
+
+
+def drop_lessons(video, res):
+    """Find the steepest drops in the retention curve (after the first 5%) and describe what was on screen."""
+    tl_path = os.path.join(ROOT, "data", "timelines", f"{video['slug']}.json")
+    curve = res.get("retention", [])
+    if len(curve) < 20 or not os.path.exists(tl_path):
+        return None
+    tl = json.load(open(tl_path))
+    total = tl[-1]["t1"]
+    drops = sorted(((curve[i][1] - curve[i + 1][1], curve[i][0]) for i in range(len(curve) - 1)
+                    if curve[i][0] > 0.05), reverse=True)[:3]
+    where = []
+    for d, ratio in drops:
+        t = ratio * total
+        b = next((b for b in tl if b["t0"] <= t < b["t1"]), None)
+        if b:
+            kind = "call" if any(s.startswith("call:") for s in b["shots"]) else "solo"
+            where.append(f"at {int(t // 60)}:{int(t % 60):02d} ({kind} scene, mood {b['mood']}, lines "
+                         f"{', '.join(l[0] for l in b['lines'])}): {d:.1%} of viewers left")
+    if not where:
+        return None
+    return ask_ai("A YouTube video lost viewers at these moments:\n" + "\n".join(where) +
+                  f"\nThe video's format: {json.dumps(video['recipe'])}.\nWrite ONE short, concrete rule (max 20 words) "
+                  "for the script writer to avoid this next time. No preamble.", max_tokens=80)
+
+
+def main():
+    led = variety.load_ledger()
+    tok = None
+    try:
+        tok = token()
+    except Exception as e:
+        print(f"[analytics] YouTube sign-in failed: {type(e).__name__}", flush=True)
+    if tok:
+        for v in led["videos"]:
+            if not v.get("youtube_id"):
+                continue
+            try:
+                v["results"] = results_for(tok, v["youtube_id"], v.get("published", v["made"]))
+                lesson = drop_lessons(v, v["results"])
+                if lesson and lesson.strip() not in led.setdefault("lessons", []):
+                    led["lessons"].append(lesson.strip())
+            except Exception as e:
+                print(f"[analytics] {v['slug']}: {type(e).__name__} {e}", flush=True)
+    led = variety.learn(led)
+    variety.save_ledger(led)
+    lines = ["Weekly channel report"]
+    for v in led["videos"]:
+        r = v.get("results", {})
+        if r.get("views"):
+            lines.append(f"- {v['title']}: {r['views']} views, {r.get('avg_view_pct', 0):.0f}% watched, "
+                         f"CTR {r.get('ctr', 0):.1f}%, score {r.get('score', '-')}")
+    if len(lines) == 1:
+        lines.append("No YouTube results yet (channel not connected or nothing published). Formats used so far:")
+        lines += [f"- {v['title']}: {', '.join(v['recipe'].values())}" for v in led["videos"]]
+    lines += ["", variety.report(led), "", "Next video's suggested format:"]
+    nxt = variety.choose(led)
+    lines += [f"- {d}: {o}" for d, o in nxt.items()]
+    msg = "\n".join(lines)
+    print(msg)
+    telegram(msg)
+
+
+if __name__ == "__main__":
+    main()
