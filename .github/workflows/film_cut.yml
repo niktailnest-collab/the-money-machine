@@ -62,9 +62,13 @@ jobs:
             mkdir -p out/tr && cp out/film/clean_no_text.mp4 out/film/timeline.json out/film/_tmp/mix.wav out/tr/
             python studio/trailer.py "$EP" out/tr out/film
           fi
+      - name: YouTube description with matching chapter times
+        if: success()
+        run: |
+          if [ -f "episodes/$EP/description.md" ]; then python studio/describe.py "$EP" out/film/timeline.json out/film/description.txt > /dev/null; fi
       - name: Publish
         if: always()
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          gh release create "film-${EP}-${{ github.run_number }}" out/film/*.mp4 out/film/_tmp/mix.wav out/film/timeline.json --prerelease \
+          gh release create "film-${EP}-${{ github.run_number }}" out/film/*.mp4 out/film/*.txt out/film/_tmp/mix.wav out/film/timeline.json --prerelease \
             --repo ${{ github.repository }} --title "Film ${EP} cut ${{ github.run_number }}" --notes "From $TAGS"
