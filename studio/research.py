@@ -33,7 +33,8 @@ def topics(n=8):
     for q in queries:
         found += search.search(q, 8)
         time.sleep(2)
-    for h in search.hn("AI revenue solo", 15) + search.hn("Show HN AI made", 10):
+    for h in (search.hn("AI revenue solo", 15) + search.hn("Show HN AI made", 10) + search.hn("my AI SaaS MRR", 10)
+              + search.hn("indie hacker AI app revenue", 10)):
         found.append({"title": h["title"], "url": h["url"], "snippet": f"Hacker News, {h.get('points')} points"})
     seen, items = set(), []
     for f in found:
@@ -69,6 +70,14 @@ def gather(name, product, max_pages=14):
         urls += [r["url"] for r in search.search(q, 6)]
         time.sleep(2)
     urls += [h["url"] for h in search.hn(f"{product}", 6)] + [h["url"] for h in search.hn(f"{name}", 6)]
+    try:  # the AI's own memory of good sources; every page is downloaded and checked below, so wrong guesses drop out
+        sug = ai.generate(f"List up to 12 web pages (full URLs) with interviews, blog posts or articles about {name} and "
+                          f"{product}: their own blog or newsletter, Indie Hackers, Starter Story, podcasts with "
+                          "transcripts, news. Only pages you are confident exist. Return JSON {\"urls\": [..]}",
+                          want_json=True, max_tokens=1500)
+        urls += [u for u in sug.get("urls", []) if isinstance(u, str) and u.startswith("http")]
+    except Exception as e:
+        print(f"[research] url suggestions: {e}", flush=True)
     seen = []
     for u in urls:
         if u not in seen and not re.search(r"youtube\.com|twitter\.com|x\.com|facebook|instagram|tiktok|linkedin", u):
