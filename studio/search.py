@@ -45,10 +45,12 @@ def _ddg(query, n):
 
 
 def _bing(query, n):
-    page = _get("https://www.bing.com/search?" + urllib.parse.urlencode({"q": query, "count": n}))
+    page = _get("https://www.bing.com/search?" + urllib.parse.urlencode({"q": query, "setlang": "en", "cc": "US"}))
     out = []
-    for m in re.finditer(r'<li class="b_algo".*?<h2[^>]*><a[^>]+href="([^"]+)"[^>]*>(.*?)</a>.*?(?:<p[^>]*>(.*?)</p>)?',
-                         page, re.S):
+    for chunk in page.split('<li class="b_algo"')[1:]:
+        m = re.search(r'<h2[^>]*>\s*<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', chunk, re.S)
+        if not m:
+            continue
         url = html.unescape(m.group(1))
         q = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)
         if "bing.com/ck/" in url and "u" in q:  # Bing wraps results: u=a1<base64url of the real address>
@@ -57,12 +59,13 @@ def _bing(query, n):
                 url = base64.urlsafe_b64decode(enc + "=" * (-len(enc) % 4)).decode()
             except Exception:
                 continue
-        out.append({"title": _strip(m.group(2)), "url": url, "snippet": _strip(m.group(3) or "")})
+        sn = re.search(r"<p[^>]*>(.*?)</p>", chunk, re.S)
+        out.append({"title": _strip(m.group(2)), "url": url, "snippet": _strip(sn.group(1)) if sn else ""})
     return out[:n]
 
 
 def search(query, n=8):
-    for engine in (_ddg, _bing):
+    for engine in (_bing, _ddg):  # DuckDuckGo shows a captcha to GitHub's machines
         try:
             r = engine(query, n)
             if r:
