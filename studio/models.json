@@ -1,0 +1,6 @@
+{
+ "_about": "Free AI models in order of preference. If one is retired, remove or rename it here. Checked 11 Dec 2026 by ops/AI_PROBE.",
+ "gemini": ["gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest"],
+ "groq": ["llama-3.3-70b-versatile", "openai/gpt-oss-120b"],
+ "openrouter": ["deepseek/deepseek-chat-v3.1:free", "meta-llama/llama-3.3-70b-instruct:free"]
+}

@@ -1,0 +1,109 @@
+"""One door to the free AI services: Gemini first, then Groq, then OpenRouter's free models.
+
+generate(prompt, want_json=False, search=False, images=None, max_tokens=8192) -> text (or parsed JSON)
+  search=True  lets Gemini look things up on Google and returns the sources it used (see last_sources)
+  images=[png bytes]  sends pictures (Gemini only), used to judge painted takes
+
+Models are read from studio/models.json, so a retired model is fixed by editing one file, not code.
+Every fallback is logged; the caller decides whether to alert the owner.
+"""
+import base64
+import json
+import os
+import re
+import time
+import urllib.error
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MODELS = json.load(open(os.path.join(ROOT, "studio", "models.json")))
+UA = {"User-Agent": "money-machines/1.0", "Content-Type": "application/json"}
+last_sources = []  # [{"title", "url"}] from the last search=True call
+last_model = None
+
+
+class AIUnavailable(Exception):
+    pass
+
+
+def _post(url, body, headers, timeout=180):
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={**UA, **headers})
+    return json.loads(urllib.request.urlopen(req, timeout=timeout).read())
+
+
+def _gemini(model, prompt, want_json, search, images, max_tokens):
+    global last_sources
+    parts = [{"text": prompt}]
+    for img in images or []:
+        parts.append({"inline_data": {"mime_type": "image/jpeg" if img[:2] == b"\xff\xd8" else "image/png",
+                                      "data": base64.b64encode(img).decode()}})
+    body = {"contents": [{"parts": parts}], "generationConfig": {"maxOutputTokens": max_tokens, "temperature": 0.7}}
+    if search:
+        body["tools"] = [{"google_search": {}}]  # JSON mode can't be combined with search; parsed from text below
+    elif want_json:
+        body["generationConfig"]["responseMimeType"] = "application/json"
+    r = _post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", body,
+              {"x-goog-api-key": os.environ["GEMINI_API_KEY"]})
+    cand = r["candidates"][0]
+    text = "".join(p.get("text", "") for p in cand["content"]["parts"])
+    gm = cand.get("groundingMetadata", {})
+    last_sources = [{"title": c["web"].get("title", ""), "url": c["web"].get("uri", "")}
+                    for c in gm.get("groundingChunks", []) if "web" in c]
+    return text
+
+
+def _openai_style(url, key, model, prompt, want_json, max_tokens):
+    body = {"model": model, "max_tokens": max_tokens, "temperature": 0.7,
+            "messages": [{"role": "user", "content": prompt}]}
+    if want_json:
+        body["response_format"] = {"type": "json_object"}
+    r = _post(url, body, {"Authorization": f"Bearer {key}"})
+    return r["choices"][0]["message"]["content"]
+
+
+def parse_json(text):
+    text = text.strip()
+    m = re.search(r"```(?:json)?\s*(.*?)```", text, re.S)
+    if m:
+        text = m.group(1)
+    start = min([i for i in (text.find("{"), text.find("[")) if i >= 0] or [0])
+    return json.loads(text[start:])
+
+
+def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192, retries=2):
+    global last_model
+    tried = []
+    order = [("gemini", m) for m in MODELS["gemini"]]
+    if not search and not images:  # backups can't search Google or see pictures
+        order += [("groq", m) for m in MODELS["groq"]] + [("openrouter", m) for m in MODELS["openrouter"]]
+    for kind, model in order:
+        key = {"gemini": "GEMINI_API_KEY", "groq": "GROQ_API_KEY", "openrouter": "OPENROUTER_API_KEY"}[kind]
+        if not os.environ.get(key):
+            continue
+        for attempt in range(retries + 1):
+            try:
+                if kind == "gemini":
+                    text = _gemini(model, prompt, want_json, search, images, max_tokens)
+                elif kind == "groq":
+                    text = _openai_style("https://api.groq.com/openai/v1/chat/completions", os.environ[key], model,
+                                         prompt, want_json, min(max_tokens, 8000))
+                else:
+                    text = _openai_style("https://openrouter.ai/api/v1/chat/completions", os.environ[key], model,
+                                         prompt, want_json, max_tokens)
+                last_model = f"{kind}:{model}"
+                return parse_json(text) if want_json else text
+            except urllib.error.HTTPError as e:
+                tried.append(f"{kind}:{model} HTTP {e.code}")
+                if e.code in (429, 500, 503) and attempt < retries:
+                    time.sleep(20 * (attempt + 1))  # rate limit or busy: wait, then retry the same model
+                    continue
+                break
+            except (json.JSONDecodeError, KeyError, IndexError) as e:
+                tried.append(f"{kind}:{model} bad answer ({type(e).__name__})")
+                if attempt < retries:
+                    continue
+                break
+            except Exception as e:
+                tried.append(f"{kind}:{model} {type(e).__name__}")
+                break
+    raise AIUnavailable("no free AI answered: " + "; ".join(tried))
