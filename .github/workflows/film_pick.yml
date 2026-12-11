@@ -1,0 +1,47 @@
+name: Film - pick the best takes
+
+# episodes/PICK: line 1 = episode slug, line 2 = Kaggle release tag, line 3 = "dry" to only compare (optional),
+# line 4 = "cut" to start the cut right after picking (optional).
+on:
+  push:
+    branches: [main]
+    paths: ["episodes/PICK"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "EP=$(sed -n 1p episodes/PICK | tr -d '[:space:]')" >> $GITHUB_ENV
+          echo "TAG=$(sed -n 2p episodes/PICK | tr -d '[:space:]')" >> $GITHUB_ENV
+          echo "DRY=$(sed -n 3p episodes/PICK | tr -d '[:space:]')" >> $GITHUB_ENV
+          echo "THEN=$(sed -n 4p episodes/PICK | tr -d '[:space:]')" >> $GITHUB_ENV
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgles2 libgl1 > /dev/null
+          pip install -q pillow numpy mediapipe
+          curl -sSL -o /tmp/face.task https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
+      - name: Download the takes
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release download "$TAG" --repo ${{ github.repository }} -p outputs.zip -D /tmp/k
+          unzip -q /tmp/k/outputs.zip -d /tmp/kk
+      - name: Pick
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python studio/picker.py "$EP" /tmp/kk/out/shots /tmp/face.task $DRY
+      - name: Save, and start the cut if asked
+        run: |
+          git config user.name "money-machines-bot"; git config user.email "bot@users.noreply.github.com"
+          git add episodes/$EP
+          if [ "$THEN" = "cut" ] && [ "$DRY" != "dry" ]; then printf "%s\n%s\n" "$EP" "$TAG" > episodes/CUT; git add episodes/CUT; fi
+          git diff --cached --quiet || (git commit -m "Picks for $EP" && git pull --rebase -q && git push)
