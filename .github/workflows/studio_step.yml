@@ -2,7 +2,7 @@ name: Studio step (research, write)
 
 # ops/STEP line 1 = a studio command, e.g.
 #   research topics
-#   research dossier "Tony Dinh" "TypingMind" the-weekend-app
+#   research.py dossier "Tony Dinh" "TypingMind" typingmind
 #   writer the-next-video "owner notes"
 # The result files are committed back to the repo.
 on:

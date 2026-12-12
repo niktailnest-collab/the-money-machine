@@ -44,7 +44,7 @@ FORMAT RULES (locked look):
 
 
 def example_storyboard():
-    p = os.path.join(ROOT, "episodes", "the-weekend-app", "storyboard.json")
+    p = os.path.join(ROOT, "studio", "examples", "storyboard_format_example.json")  # format only, never content
     sb = json.load(open(p, encoding="utf-8"))
     ex = {k: sb[k] for k in ("slug", "title", "film", "subject", "label", "disclaimer", "seed")}
     ex["chars"] = sb["chars"]

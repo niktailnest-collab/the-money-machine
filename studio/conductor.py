@@ -21,6 +21,7 @@ Owner commands (Telegram):
   /thumb 2                    use thumbnail option 2 for the waiting film
   /tools                      AI tools worth an honest Short
   /toolshort N|name           make that Short
+  /queue                      videos waiting to be started
   /shorts                     the Shorts calendar
   /publish                    make the last uploaded film and its Short public
   /stop                       stop the current video
@@ -348,6 +349,34 @@ def advance(st, slug):
 
 
 # ---------------------------------------------------------------- owner commands
+def start_video(st, item):
+    """Create a video from a queue item {kind: long|tool_short, name, product, slug?} and start its research."""
+    kind = item.get("kind", "long")
+    if kind == "tool_short":
+        slug = item.get("slug") or "short-" + slugify(item["name"])
+        st["videos"][slug] = {"name": item["name"], "product": item["name"], "kind": "tool_short",
+                              "title": f"Short: {item['name']}", "history": []}
+        say(f"👍 Making an honest Short about {item['name']}: research, then the script for your OK.")
+    else:
+        slug = item.get("slug") or slugify(item["product"]) or slugify(item["name"])
+        st["videos"][slug] = {"name": item["name"], "product": item["product"], "kind": "long",
+                              "title": f"{item['name']} ({item['product']})", "history": []}
+        say(f"👍 Starting a video about {item['name']} ({item['product']}): research (1-2 hours), then the script.")
+    st["current"] = slug
+    start_research(st, slug)
+    return slug
+
+
+def queue_or_start(st, item):
+    b = busy(st)
+    if b:
+        st.setdefault("queue", []).append(item)
+        say(f"🗂 Added to the queue as #{len(st['queue'])}: {item['name']}. The studio is busy with "
+            f"{st['videos'][b].get('title', b)} and starts this one as soon as it reaches your review.")
+        return None
+    return start_video(st, item)
+
+
 def busy(st):
     """The video the studio is actively making (not one that only waits for the owner), if any. One at a time keeps
     the free GPU and AI quotas for that video."""
@@ -399,11 +428,6 @@ def cmd(st, text):
         st["topics_run"] = dispatch("studio_step.yml")
         say("🔎 Looking for new story ideas. I'll send a list in a few minutes.")
     elif c == "/pick" or c == "/make":
-        b = busy(st)
-        if b:
-            say(f"The studio is busy making {st['videos'][b].get('title', b)} ({st['videos'][b]['step']}). "
-                "I'll be free when it reaches your review; or /stop it.")
-            return
         if c == "/pick":
             try:
                 t = st["topics"][int(arg) - 1]
@@ -416,11 +440,12 @@ def cmd(st, text):
                 say("Send it like this: /make Danny Postma | HeadshotPro")
                 return
             name, product = (x.strip() for x in arg.split("|", 1))
-        slug = slugify(f"{product}") or slugify(name)
-        st["videos"][slug] = {"name": name, "product": product, "title": f"{name} ({product})", "history": []}
-        st["current"] = slug
-        say(f"👍 Starting a video about {name} ({product}). Research takes about an hour; then you get the script.")
-        start_research(st, slug)
+        queue_or_start(st, {"kind": "long", "name": name, "product": product})
+    elif c == "/queue":
+        q = st.get("queue", [])
+        say("🗂 Queue: " + ("empty" if not q else "\n" + "\n".join(
+            f"{i}. {x['name']} ({'tool Short' if x.get('kind') == 'tool_short' else 'long video'})"
+            for i, x in enumerate(q, 1))))
     elif c == "/approve":
         if not v or not v.get("waiting"):
             say("Nothing is waiting for approval right now. /status to see where things are.")
@@ -502,22 +527,12 @@ def cmd(st, text):
         st["tools_run"] = dispatch("studio_step.yml")
         say("🔎 Looking for AI tools worth an honest Short. List in a few minutes.")
     elif c == "/toolshort":
-        b = busy(st)
-        if b:
-            say(f"The studio is busy making {st['videos'][b].get('title', b)} ({st['videos'][b]['step']}). "
-                "I'll be free when it reaches your review; or /stop it.")
-            return
         tools = st.get("tools", [])
         tool = tools[int(arg) - 1]["tool"] if arg.isdigit() and 0 < int(arg) <= len(tools) else arg.strip()
         if not tool:
             say("Send /tools for ideas, then /toolshort 2 - or name one: /toolshort Perplexity")
             return
-        slug = "short-" + slugify(tool)
-        st["videos"][slug] = {"name": tool, "product": tool, "kind": "tool_short", "title": f"Short: {tool}",
-                              "history": []}
-        st["current"] = slug
-        say(f"👍 Making an honest Short about {tool}: research, then the script for your OK.")
-        start_research(st, slug)
+        queue_or_start(st, {"kind": "tool_short", "name": tool})
     elif c == "/shorts":
         from studio import shorts_queue
         q = shorts_queue.load()["items"]
@@ -660,6 +675,15 @@ def adopt_requests(st):
     if not os.path.exists(p):
         return
     for x in json.load(open(p)):
+        if x.get("stop"):  # {"stop": slug, "why": "..."} -> retire a video (e.g. replaced by a remake)
+            v = st["videos"].get(x["stop"])
+            if v:
+                v.update(step="stopped", waiting=None, note=x.get("why", ""))
+            continue
+        if x.get("queue"):  # {"queue": true, "kind", "name", "product", "slug"} -> into the queue
+            x.pop("queue")
+            st.setdefault("queue", []).append(x)
+            continue
         slug = x.pop("slug")
         msg = x.pop("say", None)
         st["videos"][slug] = {"history": [], **x, "since": NOW}
@@ -691,6 +715,11 @@ def main():
         topics_done(st)
     except Exception as e:
         print(f"[conductor] topics: {e}", flush=True)
+    try:
+        if st.get("queue") and not busy(st) and not st["paused"]:
+            start_video(st, st["queue"].pop(0))
+    except Exception as e:
+        print(f"[conductor] queue: {e}", flush=True)
     try:
         tools_done(st)
     except Exception as e:
