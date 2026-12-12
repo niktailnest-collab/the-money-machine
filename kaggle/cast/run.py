@@ -7,6 +7,7 @@ The owner (or the picker) then chooses a face and a voice. The workflow fills in
 """
 import json
 import os
+import sys
 import urllib.request
 
 EPISODE = None  # filled in by the workflow
@@ -151,17 +152,16 @@ def main():
                           f"{W}/cbenv/bin/python -s {W}/cb_run.py {OUT}/voice {W}/cb_jobs.json", shell=True,
                           stdout=vlog, stderr=subprocess.STDOUT, env=env) if ok else None
 
-    sh("pip install -q -U diffusers transformers accelerate safetensors")
-    from diffusers import DPMSolverMultistepScheduler, StableDiffusionXLPipeline
-    pipe = StableDiffusionXLPipeline.from_pretrained("stabilityai/stable-diffusion-xl-base-1.0", torch_dtype=torch.float16,
-                                                     variant="fp16").to("cuda:0")
-    pipe.scheduler = DPMSolverMultistepScheduler.from_config(pipe.scheduler.config, use_karras_sigmas=True)
-    pipe.set_progress_bar_config(disable=True)
+    sh("pip install -q -U git+https://github.com/huggingface/diffusers transformers accelerate safetensors "
+       "bitsandbytes sentencepiece")
+    sh(f"wget -q -O {W}/painter.py {REPO_RAW}/kaggle/common/painter.py")
+    sys.path.insert(0, W)
+    from painter import Painter
+    pipe = Painter(gpu=0)  # the same painter (Z-Image Turbo) as the films, so cast faces match the film look
     for name, pr in FACES.items():
         for k in range(6):
-            pipe(pr, negative_prompt=NEG, width=1024, height=1024, num_inference_steps=30, guidance_scale=6.0,
-                 generator=torch.Generator("cuda:0").manual_seed(2000 + 17 * k)).images[0].save(
-                f"{OUT}/faces/{name}_{k}.png")
+            pipe.paint(pr + ", head and shoulders portrait facing the viewer, plain soft background", 2000 + 17 * k,
+                       people=True, w=1024, h=1024).save(f"{OUT}/faces/{name}_{k}.png")
         log(f"faces_{name}", round(time.time() - t0, 1))
     if vp is not None:
         try:

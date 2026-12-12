@@ -9,6 +9,7 @@ Same model and face method as the film, so the character looks like the one in t
 framed for a thumbnail instead of taken from a frame.
 """
 import json
+import sys
 import os
 import subprocess
 import time
@@ -29,22 +30,17 @@ def main():
     """EPISODE may be several slugs separated by commas (painted one after another in one GPU session)."""
     t0 = time.time()
     stats = {}
-    subprocess.run("pip install -q -U diffusers transformers accelerate safetensors rembg onnxruntime",
-                   shell=True)
+    subprocess.run("pip install -q -U git+https://github.com/huggingface/diffusers transformers accelerate "
+                   "safetensors bitsandbytes sentencepiece rembg onnxruntime", shell=True)
+    urllib.request.urlretrieve(f"{REPO_RAW}/kaggle/common/painter.py", "/kaggle/working/painter.py")
+    sys.path.insert(0, "/kaggle/working")
     import torch
-    from diffusers import DPMSolverMultistepScheduler, StableDiffusionXLPipeline
+    from painter import Painter
     from PIL import Image
-    from transformers import CLIPVisionModelWithProjection
     dev = "cuda:0"
-    enc = CLIPVisionModelWithProjection.from_pretrained("h94/IP-Adapter", subfolder="models/image_encoder",
-                                                        torch_dtype=torch.float16)
-    pipe = StableDiffusionXLPipeline.from_pretrained("stabilityai/stable-diffusion-xl-base-1.0", image_encoder=enc,
-                                                     torch_dtype=torch.float16, variant="fp16").to(dev)
-    pipe.scheduler = DPMSolverMultistepScheduler.from_config(pipe.scheduler.config, use_karras_sigmas=True)
-    pipe.set_progress_bar_config(disable=True)
-    pipe.load_ip_adapter("h94/IP-Adapter", subfolder="sdxl_models",
-                         weight_name="ip-adapter-plus-face_sdxl_vit-h.safetensors")
-    blank = Image.new("RGB", (224, 224), (128, 128, 128))
+    pipe = Painter(gpu=0)  # Z-Image Turbo, the same painter as the films
+    enc = None
+    blank = None
     for ep in EPISODE.split(","):
         with urllib.request.urlopen(f"{REPO_RAW}/episodes/{ep}/thumbnail.json") as r:
             plan = json.loads(r.read().decode("utf-8"))
@@ -58,7 +54,7 @@ def main():
             faces[w] = face_crop(Image.open(p).convert("RGB"))
             faces[w].save(f"{OUT}/face_{w}.png")
         paint(pipe, plan, faces, blank, OUT, stats, t0, torch, dev)
-    del pipe, enc
+    pipe.free()
     torch.cuda.empty_cache()
     # cut out characters and objects (transparent background) so they can be placed exactly where they belong
     try:
@@ -116,19 +112,16 @@ def face_crop(im):
 
 
 def paint(pipe, plan, faces, blank, OUT, stats, t0, torch, dev):
+    """pipe is the shared Painter (kaggle/common/painter.py); characters come from their written description."""
     seed = plan.get("seed", 7100)
     for i, it in enumerate(plan["paint"]):
         who = it.get("who")
         pr = it["prompt"]
         if who:
-            pr = pr.replace("{" + who + "}", plan["chars"][who]["desc"])
-            pr += ", single person, solo"
-        pipe.set_ip_adapter_scale(it.get("face_strength", 0.42) if who else 0.0)
+            pr = pr.replace("{" + who + "}", plan["chars"][who]["desc"]) + ", a single person, solo"
         for k in range(it.get("takes", 4)):
-            pipe(f"{STYLE}, {pr}", negative_prompt=NEG + it.get("neg", ""), ip_adapter_image=faces[who] if who else blank,
-                 width=it.get("w", 1024), height=it.get("h", 1024), num_inference_steps=32, guidance_scale=6.5,
-                 generator=torch.Generator(dev).manual_seed(seed + 41 * i + k)
-                 ).images[0].save(f"{OUT}/thumb/{it['id']}_{k}.png")
+            pipe.paint(pr, seed + 41 * i + k, people=it["kind"] != "bg" and it["kind"] != "object" or bool(who),
+                       w=it.get("w", 1024), h=it.get("h", 1024)).save(f"{OUT}/thumb/{it['id']}_{k}.png")
         stats[plan["slug"] + ":" + it["id"]] = round(time.time() - t0, 1)
         print(it["id"], round(time.time() - t0, 1), flush=True)
 

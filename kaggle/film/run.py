@@ -1,6 +1,6 @@
 """Money & Machines - generic film job. Runs ON Kaggle's free GPUs.
 
-Reads episodes/<EPISODE>/storyboard.json from the repo, paints every shot (4 takes each, faces from char_bank/) and
+Reads episodes/<EPISODE>/storyboard.json from the repo, paints every shot (2 takes each with Z-Image Turbo, kaggle/common/painter.py) and
 speaks every line with the voices in voice_bank/ (3 takes each, checked by Whisper). The workflow fills in EPISODE
 from line 2 of kaggle/RUN. Optional ONLY_LINES / ONLY_SHOTS (comma lists, kaggle/RUN lines 3 and 4) redo just those.
 """
@@ -12,6 +12,23 @@ EPISODE = None  # filled in by the workflow
 ONLY_LINES = ""  # filled in by the workflow
 ONLY_SHOTS = ""  # filled in by the workflow
 REPO_RAW = "https://raw.githubusercontent.com/niktailnest-collab/the-money-machine/main"
+TAKES = 2  # Z-Image rarely misses, so 2 versions per shot (was 4 with SDXL)
+PAINT_WORKER = r"""
+import json, os, sys, time
+cfg = json.load(open(sys.argv[1]))
+from painter import Painter
+P = Painter(gpu=0)  # CUDA_VISIBLE_DEVICES picks the physical GPU
+for j in cfg["jobs"]:
+    try:
+        fd = os.open(os.path.join(cfg["claims"], j["sid"]), os.O_CREAT | os.O_EXCL)  # claim this shot
+        os.close(fd)
+    except FileExistsError:
+        continue
+    t = time.time()
+    for k in range(cfg["takes"]):
+        P.paint(j["prompt"], j["seed"] + k, people=j["people"]).save(os.path.join(cfg["out"], f"{j['sid']}_{k}.png"))
+    print(j["sid"], round(time.time() - t, 1), flush=True)
+"""
 ANIME = ("anime film still, cel shaded characters, highly detailed painted background, cinematic lighting, "
          "soft colours, beautiful anime illustration")
 NEG = ("bad anatomy, extra arms, extra hands, extra fingers, missing fingers, deformed hands, mutated, "
@@ -143,35 +160,36 @@ def main():
     if ngpu < 2 and vp is not None:
         vp.wait()
 
-    # ---------------- paintings on GPU 0 (skipped when only voices are redone)
+    # ---------------- paintings (skipped when only voices are redone)
+    # Z-Image Turbo via kaggle/common/painter.py. Workers claim shots one by one (a lock file per shot), so GPU 0
+    # starts at once and GPU 1 joins as soon as the voices are finished: both free GPUs paint.
     if NEW_SHOTS:
-        sh("pip install -q -U diffusers transformers accelerate safetensors")
-        from diffusers import DPMSolverMultistepScheduler, StableDiffusionXLPipeline
+        sh("pip install -q -U git+https://github.com/huggingface/diffusers transformers accelerate safetensors "
+           "bitsandbytes sentencepiece")
+        sh(f"wget -q -O {W}/painter.py {REPO_RAW}/kaggle/common/painter.py")
         from PIL import Image
-        from transformers import CLIPVisionModelWithProjection
-        dev = "cuda:0"
+        jobs_p = [{"sid": sid, "prompt": pr, "people": bool(who), "seed": sb.get("seed", 3100) + 37 * i}
+                  for i, (sid, (pr, who)) in enumerate(NEW_SHOTS.items())]
+        json.dump({"jobs": jobs_p, "takes": TAKES, "out": f"{OUT}/shots", "claims": f"{W}/claims"},
+                  open(f"{W}/paint_jobs.json", "w"))
+        os.makedirs(f"{W}/claims", exist_ok=True)
+        open(f"{W}/paint_worker.py", "w").write(PAINT_WORKER)
         t = time.time()
-        enc = CLIPVisionModelWithProjection.from_pretrained("h94/IP-Adapter", subfolder="models/image_encoder",
-                                                            torch_dtype=torch.float16)
-        pipe = StableDiffusionXLPipeline.from_pretrained("stabilityai/stable-diffusion-xl-base-1.0", image_encoder=enc,
-                                                         torch_dtype=torch.float16, variant="fp16").to(dev)
-        pipe.scheduler = DPMSolverMultistepScheduler.from_config(pipe.scheduler.config, use_karras_sigmas=True)
-        pipe.set_progress_bar_config(disable=True)
-        pipe.load_ip_adapter("h94/IP-Adapter", subfolder="sdxl_models",
-                             weight_name="ip-adapter-plus-face_sdxl_vit-h.safetensors")
-        faces = {c: Image.open(f"{W}/face_{c}.png").convert("RGB") for c in CHARS}
-        blank = Image.new("RGB", (224, 224), (128, 128, 128))
-        for i, (sid, (pr, who)) in enumerate(NEW_SHOTS.items()):
-            pipe.set_ip_adapter_scale(0.45 if who else 0.0)
-            for k in range(4):
-                pipe(f"{ANIME}, {pr}" + (", single person, solo" if who else ""), negative_prompt=NEG,
-                     ip_adapter_image=faces[who] if who else blank, width=1344, height=768, num_inference_steps=30,
-                     guidance_scale=6.0, generator=torch.Generator(dev).manual_seed(sb.get("seed", 3100) + 37 * i + k)
-                     ).images[0].save(f"{OUT}/shots/{sid}_{k}.png")
-            log(f"paint_{sid}", round(time.time() - t, 1))
-        del pipe, enc
+
+        def worker(gpu):
+            e = dict(os.environ, CUDA_VISIBLE_DEVICES=str(gpu), PYTHONPATH=W)
+            return subprocess.Popen(f"python {W}/paint_worker.py {W}/paint_jobs.json", shell=True, env=e,
+                                    stdout=open(f"{OUT}/paint_gpu{gpu}.log", "w"), stderr=subprocess.STDOUT)
+        workers = [worker(0)]
+        while any(w.poll() is None for w in workers):
+            if ngpu > 1 and len(workers) == 1 and (vp is None or vp.poll() is not None):
+                workers.append(worker(1))  # voices are done: the second GPU paints too
+            time.sleep(20)
+        log("paint_s", round(time.time() - t, 1))
+        log("paint_rc", [w.returncode for w in workers])
+        for g in range(len(workers)):
+            print(open(f"{OUT}/paint_gpu{g}.log").read()[-1500:], flush=True)
         gc.collect()
-        torch.cuda.empty_cache()
         from transformers import pipeline as hf_pipeline
         depth = hf_pipeline("depth-estimation", model="depth-anything/Depth-Anything-V2-Small-hf", device=0)
         for f in sorted(os.listdir(f"{OUT}/shots")):
