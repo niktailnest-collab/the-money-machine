@@ -72,7 +72,7 @@ def fact_gate(sb, research):
     for c in research["claims"]:
         if not c.get("strong", True):
             continue
-        known |= numbers_in(c.get("quote", "") + " " + c.get("claim", "") + " " + c.get("date", ""))
+        known |= numbers_in(f"{c.get('quote') or ''} {c.get('claim') or ''} {c.get('date') or ''}")
     errs = []
     texts = [(l["id"], l.get("sub") or "") for l in sb["lines"]]
     for i, b in enumerate(sb["beats"], 1):
