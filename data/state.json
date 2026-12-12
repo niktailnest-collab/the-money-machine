@@ -1,7 +1,30 @@
 {
- "videos": {},
+ "videos": {
+  "the-weekend-app": {
+   "history": [],
+   "name": "Tony Dinh",
+   "product": "TypingMind",
+   "title": "The Weekend App",
+   "kind": "long",
+   "step": "film_review",
+   "waiting": "YouTube keys, then your /approve",
+   "film_tag": "film-the-weekend-app-r2",
+   "thumbs_tag": "thumbs-the-weekend-app-r2",
+   "since": "2026-12-12T06:31:04Z"
+  },
+  "short-notebooklm": {
+   "history": [],
+   "name": "NotebookLM",
+   "product": "NotebookLM",
+   "title": "Can Two AI Hosts Read Your Notes?",
+   "kind": "tool_short",
+   "step": "script_review",
+   "waiting": "your OK on the script",
+   "since": "2026-12-12T06:31:04Z"
+  }
+ },
  "offset": 49724868,
  "paused": false,
- "current": null,
+ "current": "the-weekend-app",
  "topics": []
 }
