@@ -9,14 +9,15 @@ The channel makes:
 
 Planned output:
 
-- 5 YouTube Shorts per week
-- 2 long documentaries per month
+- 2 long videos per month (12-16 minutes: a real person's full journey and exactly how they did it)
+- about 16 Shorts per month (trailers, standalone moments from the films, honest AI-tool Shorts), 4 days a week
 
-Visual style: hybrid animation, with expressive original 2D characters acting inside rich 3D-style environments. It must feel like a real animated story, not a charts-and-text explainer.
+Visual style: polished modern anime illustration (painted with Z-Image Turbo), characters who speak to each other, camera moves and lip movement. It must feel like a real animated story, not a charts-and-text explainer.
 
 ## Status
 
-**Stage 0 (feasibility) is closed** (11 Dec 2026): the anime-stills format was approved and locked, see `docs/STAGE0_REPORT.md`. **Stage 1 (plan)** is drafted in `docs/STAGE1_PLAN.md` and waits for the owner's decisions.
+The studio is built and runs by itself (Stages 0-9). How it all fits together: **`docs/SYSTEM_MAP.md`**.
+How to run it from your phone: `docs/OWNER_GUIDE.md`. Early experiments are in `archive/`.
 
 ## For Claude Code: start here
 
