@@ -94,6 +94,10 @@ def set_thumbnail(tok, vid, png):
 
 
 def main(slug, film_dir):
+    led = json.load(open(os.path.join(ROOT, "data", "videos.json"), encoding="utf-8"))
+    held = next((v.get("hold") for v in led["videos"] if v["slug"] == slug), None)
+    if held:
+        raise SystemExit(f"{slug} is on hold and won't be uploaded: {held}")
     tok = token()
     if not tok:
         raise SystemExit("YouTube is not connected yet (secrets YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN)")
