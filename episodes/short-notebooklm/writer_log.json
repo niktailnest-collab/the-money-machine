@@ -1,0 +1,66 @@
+{
+ "made": "2026-12-12T05:32:19.579149",
+ "recipe": {
+  "structure": "hype_vs_reality",
+  "hook": "number",
+  "palette": "high_contrast",
+  "music": "lofi"
+ },
+ "rounds": [
+  {
+   "model": "groq:openai/gpt-oss-120b",
+   "problems": [
+    "shot o1: unknown effect 'pop'",
+    "shot s1: unknown effect 'click'",
+    "shot s2: unknown effect 'whoosh'",
+    "shot s3: unknown effect 'chime'",
+    "shot s4: unknown effect 'ambient'",
+    "line E06: spoken text has digits; write numbers as words (digits go in 'sub')",
+    "E06: the number 1000000 is not in any strong verified claim (use only numbers from CLAIMS that are not marked WEAK SOURCE)"
+   ]
+  },
+  {
+   "model": "groq:openai/gpt-oss-120b",
+   "problems": [
+    "shot o1: unknown effect 'ping'",
+    "shot s1: unknown effect 'ping'",
+    "shot s2: unknown effect 'click'",
+    "shot s3: unknown effect 'ping'",
+    "shot s4: unknown effect 'whoosh'",
+    "E06: the number 1000000 is not in any strong verified claim (use only numbers from CLAIMS that are not marked WEAK SOURCE)"
+   ]
+  },
+  {
+   "model": "groq:qwen/qwen3.8-27b",
+   "problems": [
+    "shot o1: unknown effect 'pop'",
+    "shot s1: unknown effect 'chime'",
+    "shot s2: unknown effect 'chime'",
+    "shot s3: unknown effect 'pop'",
+    "shot s4: unknown effect 'chime'",
+    "E06: the number 1000000 is not in any strong verified claim (use only numbers from CLAIMS that are not marked WEAK SOURCE)"
+   ]
+  },
+  {
+   "model": "groq:openai/gpt-oss-120b",
+   "problems": [
+    "shot o1: unknown effect 'ping'",
+    "shot s1: unknown effect 'ping'",
+    "shot s2: unknown effect 'ping'",
+    "shot s3: unknown effect 'ping'",
+    "shot s4: unknown effect 'ping'",
+    "line E06: spoken text has digits; write numbers as words (digits go in 'sub')"
+   ]
+  },
+  {
+   "model": "groq:qwen/qwen3.8-27b",
+   "problems": [
+    "shot o1: unknown effect 'pop'",
+    "shot s1: unknown effect 'click'",
+    "shot s2: unknown effect 'whoosh'",
+    "shot s3: unknown effect 'chime'",
+    "shot s4: unknown effect 'pop'"
+   ]
+  }
+ ]
+}

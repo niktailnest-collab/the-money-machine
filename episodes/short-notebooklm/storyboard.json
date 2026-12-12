@@ -1,0 +1,417 @@
+{
+ "title": "NotebookLM: Free AI Research Assistant Explained",
+ "hook": "NotebookLM works in over two hundred countries",
+ "seed": 5723,
+ "shots": {
+  "o1": {
+   "prompt": "{mai} standing in a modern office, waist up, bright lighting",
+   "who": "mai",
+   "cam": "push",
+   "fx": [
+    "ping"
+   ]
+  },
+  "s1": {
+   "prompt": "{mai} at a desk with scattered papers and a laptop, waist up",
+   "who": "mai",
+   "cam": "push",
+   "fx": [
+    "click"
+   ]
+  },
+  "s2": {
+   "prompt": "close-up of a laptop screen showing a notebook interface, no people",
+   "who": null,
+   "cam": "panr",
+   "fx": [
+    "whoosh"
+   ]
+  },
+  "s3": {
+   "prompt": "{mai} looking out a window at a city skyline, waist up",
+   "who": "mai",
+   "cam": "push",
+   "fx": [
+    "chime"
+   ]
+  },
+  "s4": {
+   "prompt": "wide view of a cityscape at dusk, lights twinkling, no people",
+   "who": null,
+   "cam": "panr",
+   "fx": [
+    "ping"
+   ]
+  }
+ },
+ "lines": [
+  {
+   "id": "E01",
+   "spk": "mai",
+   "text": "NotebookLM works in over two hundred countries.",
+   "ex": 0.8,
+   "cfg": 0.35,
+   "sub": "NotebookLM works in over 200 countries.",
+   "talk": "o1"
+  },
+  {
+   "id": "E02",
+   "spk": "mai",
+   "text": "Google launched it in twenty‑twenty‑three as Project Tailwind, a free AI research assistant.",
+   "ex": 0.8,
+   "cfg": 0.3,
+   "sub": "Google launched it in 2023 as Project Tailwind, a free AI research assistant.",
+   "talk": "s1"
+  },
+  {
+   "id": "E03",
+   "spk": "mai",
+   "text": "The free version lets you create a hundred notebooks, each with fifty sources, and fifty daily questions.",
+   "ex": 0.75,
+   "cfg": 0.3,
+   "sub": "Free version lets you create 100 notebooks, each with 50 sources, and 50 daily questions."
+  },
+  {
+   "id": "E04",
+   "spk": "mai",
+   "text": "It reads PDFs, Google Docs, Slides, web URLs, YouTube transcripts and plain text, then answers from those files.",
+   "ex": 0.78,
+   "cfg": 0.32,
+   "sub": "It reads PDFs, Google Docs, Slides, web URLs, YouTube transcripts and plain text, then answers from those files.",
+   "talk": "s3"
+  },
+  {
+   "id": "E05",
+   "spk": "narr",
+   "text": "All answers are backed by citations from the uploaded material.",
+   "ex": 0.7,
+   "cfg": 0.3,
+   "sub": "All answers are backed by citations from the uploaded material."
+  },
+  {
+   "id": "E06",
+   "spk": "mai",
+   "text": "The Gemini one point five Pro model can handle over one million tokens in a single prompt.",
+   "ex": 0.78,
+   "cfg": 0.33,
+   "sub": "Gemini 1.5 Pro can handle over 1 million tokens in a single prompt.",
+   "talk": "o1"
+  },
+  {
+   "id": "E07",
+   "spk": "mai",
+   "text": "You can turn a document into a two‑host podcast style dialogue or an audio overview.",
+   "ex": 0.77,
+   "cfg": 0.32,
+   "sub": "You can turn a document into a two‑host podcast style dialogue or an audio overview.",
+   "talk": "s1"
+  },
+  {
+   "id": "E08",
+   "spk": "mai",
+   "text": "Plus costs twenty dollars a month and gives five times the free quota and larger files.",
+   "ex": 0.78,
+   "cfg": 0.33,
+   "sub": "Plus costs $20 per month and gives 5× the free quota and larger files."
+  },
+  {
+   "id": "E09",
+   "spk": "mai",
+   "text": "But it still struggles with complex PDF layouts and can’t reference other notebooks.",
+   "ex": 0.78,
+   "cfg": 0.33,
+   "sub": "It still struggles with complex PDF layouts and can’t reference other notebooks.",
+   "talk": "s3"
+  },
+  {
+   "id": "E10",
+   "spk": "narr",
+   "text": "That’s the current picture as of December twenty‑twenty‑six.",
+   "ex": 0.7,
+   "cfg": 0.3,
+   "sub": "That’s the current picture as of December 2026."
+  },
+  {
+   "id": "E11",
+   "spk": "mai",
+   "text": "So, does a source‑grounded AI notebook fit your workflow?",
+   "ex": 0.78,
+   "cfg": 0.34,
+   "sub": "So, does a source‑grounded AI notebook fit your workflow?",
+   "talk": "o1"
+  }
+ ],
+ "beats": [
+  {
+   "shots": [
+    "o1"
+   ],
+   "mood": "intro",
+   "lines": [
+    "E01"
+   ],
+   "sfx": [
+    [
+     "ping",
+     0.0
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "s1"
+   ],
+   "mood": "lift",
+   "lines": [
+    "E02"
+   ],
+   "sfx": [
+    [
+     "click",
+     0.0
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "s2"
+   ],
+   "mood": "low",
+   "lines": [
+    "E03"
+   ]
+  },
+  {
+   "shots": [
+    "s3"
+   ],
+   "mood": "lift",
+   "lines": [
+    "E04"
+   ],
+   "sfx": [
+    [
+     "chime",
+     0.0
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "s4"
+   ],
+   "mood": "tension",
+   "lines": [
+    "E05"
+   ]
+  },
+  {
+   "shots": [
+    "o1"
+   ],
+   "mood": "lift",
+   "lines": [
+    "E06"
+   ],
+   "sfx": [
+    [
+     "ping",
+     0.0
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "s1"
+   ],
+   "mood": "lift",
+   "lines": [
+    "E07"
+   ]
+  },
+  {
+   "shots": [
+    "s2"
+   ],
+   "mood": "lift",
+   "lines": [
+    "E08"
+   ]
+  },
+  {
+   "shots": [
+    "s3"
+   ],
+   "mood": "tension",
+   "lines": [
+    "E09"
+   ]
+  },
+  {
+   "shots": [
+    "s4"
+   ],
+   "mood": "low",
+   "lines": [
+    "E10"
+   ]
+  },
+  {
+   "shots": [
+    "o1"
+   ],
+   "mood": "outro",
+   "lines": [
+    "E11"
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ]
+   ]
+  }
+ ],
+ "sources": [],
+ "chars": {
+  "narr": {
+   "name": null,
+   "color": [
+    242,
+    232,
+    214
+   ],
+   "voice": "narrator_young_male_energetic.wav"
+  },
+  "mai": {
+   "name": "Mai",
+   "color": [
+    160,
+    210,
+    255
+   ],
+   "voice": "woman_late20s_direct.wav",
+   "face": "mai.png",
+   "desc": "a young Vietnamese woman with long dark hair in a side braid, wearing a tan baseball cap and an olive green overshirt",
+   "fictional": true
+  }
+ },
+ "slug": "short-notebooklm",
+ "film": "short_notebooklm",
+ "label": "Mai is the channel's animated host  ·  facts from public sources  ·  not sponsored",
+ "disclaimer": "Not sponsored. Mai is a fictional animated host. Facts are from the tool's public pages and reviews as of December 2026; prices and features change.",
+ "shorts": [],
+ "recap": [
+  "NotebookLM: Free AI Research Assistant Explained"
+ ],
+ "trailer": {
+  "hook": "NotebookLM works in over two hundred countries",
+  "end": "More honest AI tools on our channel",
+  "segments": [
+   [
+    [
+     "E01"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
+     "E02"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
+     "E03"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
+     "E04"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
+     "E05"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
+     "E06"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
+     "E07"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
+     "E08"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
+     "E09"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
+     "E10"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
+     "E11"
+    ],
+    "crop",
+    0.5,
+    null
+   ]
+  ]
+ },
+ "recipe": {
+  "structure": "chronological",
+  "voice_of_story": "narrator",
+  "companion": "solo",
+  "chapter_style": "numbered_cards",
+  "ending": "callback",
+  "palette": "high_contrast",
+  "music": "lofi"
+ },
+ "short_recipe": {
+  "structure": "hype_vs_reality",
+  "hook": "number",
+  "palette": "high_contrast",
+  "music": "lofi"
+ },
+ "kind": "tool_short"
+}
