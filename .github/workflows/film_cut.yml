@@ -64,7 +64,10 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           mkdir -p out/tr && cp out/film/clean_no_text.mp4 out/film/timeline.json out/film/_tmp/mix.wav out/tr/
-          if ! python -c "import json,sys;sys.exit(0 if json.load(open('episodes/$EP/storyboard.json')).get('shorts') else 1)"; then
+          KIND=$(python -c "import json;print(json.load(open('episodes/$EP/storyboard.json')).get('kind','long'))")
+          if [ "$KIND" = "tool_short" ]; then  # the whole mini film becomes the Short, framed on the host's face
+            python studio/shorts_plan.py "$EP" out/film/timeline.json reframe
+          elif ! python -c "import json,sys;sys.exit(0 if 'shorts' in json.load(open('episodes/$EP/storyboard.json')) else 1)"; then
             python studio/shorts_plan.py "$EP" out/film/timeline.json || echo "no extra Shorts planned (AI unavailable)"
           fi
           python studio/trailer.py "$EP" out/tr out/film all

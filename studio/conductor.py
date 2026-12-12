@@ -19,6 +19,8 @@ Owner commands (Telegram):
   /change <what to change>    changes to the waiting script or film (rewritten or partly redone)
   /cast tony 2 1              for character tony: face 2, voice 1 (1-6 faces, 1-3 voices)
   /thumb 2                    use thumbnail option 2 for the waiting film
+  /tools                      AI tools worth an honest Short
+  /toolshort N|name           make that Short
   /shorts                     the Shorts calendar
   /publish                    make the last uploaded film and its Short public
   /stop                       stop the current video
@@ -122,7 +124,10 @@ def set_step(v, step, run=None, waiting=None):
 # ---------------------------------------------------------------- starting each step
 def start_research(st, slug):
     v = st["videos"][slug]
-    write_file("ops/STEP", f'research.py dossier "{v["name"]}" "{v["product"]}" {slug}\n# {NOW}\n')
+    if v.get("kind") == "tool_short":
+        write_file("ops/STEP", f'tool_shorts.py research "{v["name"]}" {slug}\n# {NOW}\n')
+    else:
+        write_file("ops/STEP", f'research.py dossier "{v["name"]}" "{v["product"]}" {slug}\n# {NOW}\n')
     commit_push(f"Conductor: research {slug}")
     set_step(v, "research", dispatch("studio_step.yml"))
 
@@ -131,7 +136,8 @@ def start_write(st, slug, notes=""):
     v = st["videos"][slug]
     v["notes"] = notes
     notes = notes.replace('"', "'")
-    write_file("ops/STEP", f'writer.py {slug} "{notes}"\n# {NOW}\n')
+    tool = "tool_shorts.py write" if v.get("kind") == "tool_short" else "writer.py"
+    write_file("ops/STEP", f'{tool} {slug} "{notes}"\n# {NOW}\n')
     commit_push(f"Conductor: write {slug}")
     set_step(v, "write", dispatch("studio_step.yml"))
 
@@ -232,7 +238,7 @@ def advance(st, slug):
     if v["step"] == "research":
         r = json.load(open(os.path.join(d, "research.json")))
         strong = sum(1 for c in r["claims"] if c.get("strong"))
-        if strong < 15:
+        if strong < (6 if v.get("kind") == "tool_short" else 15):
             say(f"⚠️ Only {strong} well-sourced facts found for {v['name']}. That's too thin for a good story. "
                 "Send /topics for other ideas, or /make another person.")
             set_step(v, "stopped")
@@ -288,6 +294,12 @@ def advance(st, slug):
         set_step(v, "done")
     elif v["step"] == "cut":
         v["film_tag"] = latest_release(f"film-{slug}")
+        if v.get("kind") == "tool_short":  # the Short is the deliverable (YouTube picks Shorts covers from frames)
+            say(f"📱 Short ready: {v.get('title', slug)}\nhttps://github.com/{REPO}/releases/tag/{v['film_tag']}\n"
+                "(the file ending in _trailer_short.mp4)\n\nReply /approve to put it in the Shorts calendar, or "
+                "/change <what to change>.")
+            set_step(v, "film_review", waiting="your OK on the Short")
+            return
         if not v.get("thumbs_tag"):
             start_thumb_plan(st, slug)  # thumbnails are painted fresh for every video, after the film is cut
             return
@@ -374,6 +386,18 @@ def cmd(st, text):
             else:
                 say("✅ Script approved. Painting the scenes and recording the voices (about 1-2 hours).")
                 start_kaggle(st, slug, "film")
+        elif v["step"] == "film_review" and v.get("kind") == "tool_short":
+            from studio import shorts_queue
+            sb = json.load(open(os.path.join(ROOT, "episodes", slug, "storyboard.json")))
+            q = shorts_queue.load()
+            q["items"].append({"id": slug, "kind": "tool", "film": None, "tag": v["film_tag"],
+                               "asset": f"{sb['film']}_trailer_short.mp4", "title": sb.get("title", slug),
+                               "hook": sb.get("hook", ""), "disclaimer": sb.get("disclaimer", ""),
+                               "recipe": sb.get("short_recipe", {}), "status": "queued", "added": NOW[:10]})
+            shorts_queue.save(q)
+            commit_push(f"Conductor: {slug} into the Shorts calendar")
+            say(f"✅ Added to the Shorts calendar. {sum(i['status'] == 'queued' for i in q['items'])} Shorts waiting.")
+            set_step(v, "done")
         elif v["step"] == "film_review":
             from studio import variety
             led = variety.load_ledger()
@@ -427,6 +451,26 @@ def cmd(st, text):
             return
         from studio.publish import publish
         say(publish(json.load(open(p))))
+    elif c == "/tools":
+        write_file("ops/STEP", f"tool_shorts.py topics\n# {NOW}\n")
+        commit_push("Conductor: find AI tools for Shorts")
+        st["tools_run"] = dispatch("studio_step.yml")
+        say("🔎 Looking for AI tools worth an honest Short. List in a few minutes.")
+    elif c == "/toolshort":
+        if v and v["step"] not in ("done", "stopped"):
+            say(f"Already working on {v.get('title', slug)} ({v['step']}). Send /stop first to drop it.")
+            return
+        tools = st.get("tools", [])
+        tool = tools[int(arg) - 1]["tool"] if arg.isdigit() and 0 < int(arg) <= len(tools) else arg.strip()
+        if not tool:
+            say("Send /tools for ideas, then /toolshort 2 - or name one: /toolshort Perplexity")
+            return
+        slug = "short-" + slugify(tool)
+        st["videos"][slug] = {"name": tool, "product": tool, "kind": "tool_short", "title": f"Short: {tool}",
+                              "history": []}
+        st["current"] = slug
+        say(f"👍 Making an honest Short about {tool}: research, then the script for your OK.")
+        start_research(st, slug)
     elif c == "/shorts":
         from studio import shorts_queue
         q = shorts_queue.load()["items"]
@@ -533,6 +577,21 @@ def read_telegram(st):
     return msgs
 
 
+def tools_done(st):
+    run = st.get("tools_run")
+    if not run or run_status(run)[0] != "completed":
+        return
+    st["tools_run"] = None
+    subprocess.run(["git", "pull", "-q"], cwd=ROOT)
+    p = os.path.join(ROOT, "data", "tool_topics.json")
+    st["tools"] = json.load(open(p)).get("tools", []) if os.path.exists(p) else []
+    if not st["tools"]:
+        say("I couldn't find good AI tools this time. Try /tools later, or /toolshort <tool name>.")
+        return
+    say("🧰 AI tools for Shorts:\n" + "\n".join(f"{i}. {t['tool']}: {t.get('hook', '')}"
+                                              for i, t in enumerate(st["tools"], 1)) + "\n\nReply /toolshort <number>.")
+
+
 def shorts_day(st):
     """On Shorts days, upload the next Short from the calendar (once a day; after 09:00 India time)."""
     from studio import shorts_queue
@@ -564,6 +623,10 @@ def main():
         topics_done(st)
     except Exception as e:
         print(f"[conductor] topics: {e}", flush=True)
+    try:
+        tools_done(st)
+    except Exception as e:
+        print(f"[conductor] tools: {e}", flush=True)
     try:
         shorts_day(st)
     except Exception as e:

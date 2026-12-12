@@ -88,5 +88,27 @@ def plan(slug, tl_path, n=3):
     return out
 
 
+def reframe(slug, tl_path):
+    """Tool Shorts: after the cut, frame each line around the speaker's real face position (from the picks)."""
+    p = os.path.join(ROOT, "episodes", slug, "storyboard.json")
+    sb = json.load(open(p, encoding="utf-8"))
+    tl = json.load(open(tl_path))
+    pick = json.load(open(os.path.join(ROOT, "episodes", slug, "pick.json")))
+    ids = [i for seg in sb["trailer"]["segments"] for i in seg[0]]
+    segs = []
+    for i in ids:
+        f = framing(sb, tl, [i], pick)
+        if segs and tuple(segs[-1][1:3]) == f:
+            segs[-1][0].append(i)
+        else:
+            segs.append([[i], *f, None])
+    sb["trailer"]["segments"] = segs
+    json.dump(sb, open(p, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    return segs
+
+
 if __name__ == "__main__":
-    print(json.dumps(plan(sys.argv[1], sys.argv[2]), indent=1, ensure_ascii=False))
+    if len(sys.argv) > 3 and sys.argv[3] == "reframe":
+        print(json.dumps(reframe(sys.argv[1], sys.argv[2])))
+    else:
+        print(json.dumps(plan(sys.argv[1], sys.argv[2]), indent=1, ensure_ascii=False))

@@ -165,7 +165,7 @@ def check(sb, repo=ROOT, draft=False):
     # enough from recent ones. Videos already in the ledger (already made) are not re-judged.
     from studio import variety
     ledger = variety.load_ledger()
-    if sb["slug"] not in {v["slug"] for v in ledger["videos"]}:
+    if sb["slug"] not in {v["slug"] for v in ledger["videos"]} and sb.get("kind") != "tool_short":
         errs += variety.too_similar(sb.get("recipe"), variety.features(sb), ledger, sb["slug"])
     if not 1 <= len(sb["recap"]) <= 7:
         errs.append("recap needs 1 to 7 items")
