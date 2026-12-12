@@ -19,6 +19,7 @@ Owner commands (Telegram):
   /change <what to change>    changes to the waiting script or film (rewritten or partly redone)
   /cast tony 2 1              for character tony: face 2, voice 1 (1-6 faces, 1-3 voices)
   /thumb 2                    use thumbnail option 2 for the waiting film
+  /shorts                     the Shorts calendar
   /publish                    make the last uploaded film and its Short public
   /stop                       stop the current video
   /pause  /resume             pause or resume the whole studio
@@ -275,6 +276,12 @@ def advance(st, slug):
         start_cut(st, slug)
     elif v["step"] == "upload":
         up = json.load(open(os.path.join(d, "upload.json")))
+        try:
+            from studio import shorts_queue
+            n = len(shorts_queue.enqueue_film(slug, v["film_tag"])["items"])
+            say(f"📱 {slug}'s extra Shorts are in the Shorts calendar ({n} in the queue).")
+        except Exception as e:
+            print(f"[conductor] shorts queue: {e}", flush=True)
         say(f"📺 Uploaded as PRIVATE:\nFilm: https://youtu.be/{up['film_id']}\n"
             + (f"Trailer Short: https://youtu.be/{up['short_id']}\n" if up.get("short_id") else "")
             + "Check them in YouTube Studio, then reply /publish to make them public (or publish them in Studio).")
@@ -420,6 +427,14 @@ def cmd(st, text):
             return
         from studio.publish import publish
         say(publish(json.load(open(p))))
+    elif c == "/shorts":
+        from studio import shorts_queue
+        q = shorts_queue.load()["items"]
+        nxt = shorts_queue.next_due()
+        say(f"📱 {shorts_queue.per_week()} Shorts a week. Queued: {sum(i['status'] == 'queued' for i in q)}, "
+            f"uploaded: {sum(i['status'] == 'uploaded' for i in q)}.\n"
+            + "\n".join(f"• {i['title']}" for i in q if i["status"] == "queued")[:1500]
+            + (f"\nDue today: {nxt['title']}" if nxt else ""))
     elif c == "/thumb":
         if not v or v["step"] != "film_review" or arg.strip() not in ("1", "2", "3"):
             say("Use it while a film is waiting for your OK, like: /thumb 2")
@@ -518,6 +533,20 @@ def read_telegram(st):
     return msgs
 
 
+def shorts_day(st):
+    """On Shorts days, upload the next Short from the calendar (once a day; after 09:00 India time)."""
+    from studio import shorts_queue
+    today = datetime.date.today().isoformat()
+    if st["paused"] or not os.environ.get("YT_READY") or st.get("shorts_tried") == today:
+        return
+    if datetime.datetime.utcnow().hour < 4 or not shorts_queue.next_due():
+        return
+    st["shorts_tried"] = today
+    dispatch("shorts_upload.yml")
+    say(f"📱 Today's Short is uploading: {shorts_queue.next_due()['title']} (private until you publish it, or "
+        "until Google's audit of the YouTube project lets uploads go public).")
+
+
 def main():
     st = load_state()
     try:
@@ -535,6 +564,10 @@ def main():
         topics_done(st)
     except Exception as e:
         print(f"[conductor] topics: {e}", flush=True)
+    try:
+        shorts_day(st)
+    except Exception as e:
+        print(f"[conductor] shorts: {e}", flush=True)
     if not st["paused"]:
         for slug in list(st["videos"]):
             try:

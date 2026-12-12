@@ -1,6 +1,6 @@
 """Trailer Short (1080x1920) cut from a finished film, driven by the storyboard's "trailer" section.
 
-python studio/trailer.py <slug> <film_dir> <out_dir>
+python studio/trailer.py <slug> <film_dir> <out_dir> [all]     (all: also every Short in the "shorts" list)
 
 <film_dir> holds clean_no_text.mp4, mix.wav and timeline.json from a film release (film-<slug>-N).
 Storyboard "trailer": {"hook": top text for the first seconds, "end": closing card text (optional),
@@ -24,9 +24,10 @@ from shorts import FPS, H, SR, Writer, caption_groups, draw_caption, draw_hook, 
 from ep1 import score, sfx  # noqa: E402
 
 
-def build(slug, film_dir, out_dir):
+def build(slug, film_dir, out_dir, spec=None, name="trailer_short"):
+    """spec: a trailer-style section (hook, end, segments); default the storyboard's "trailer"."""
     sb = SB.load(slug)
-    tr = sb["trailer"]
+    tr = spec or sb["trailer"]
     lines = {l["id"]: l for l in sb["lines"]}
     tl = json.load(open(os.path.join(film_dir, "timeline.json")))
     lt = {l[0]: (l[1], l[2]) for b in tl for l in b["lines"]}
@@ -96,11 +97,28 @@ def build(slug, film_dir, out_dir):
     pop = sfx("pop", np.random.default_rng(1))
     s = int(end_t * SR)
     mix[s:s + len(pop)] += pop[: N - s, None]
-    out = os.path.join(out_dir, f"{sb['film']}_trailer_short.mp4")
+    out = os.path.join(out_dir, f"{sb['film']}_{name}.mp4")
     finish(silent, mix, out)
     print(f"[trailer] done {out}", flush=True)
     return out
 
 
+def build_all(slug, film_dir, out_dir):
+    """The trailer plus every extra Short in the storyboard's "shorts" list -> <film>_short_N.mp4."""
+    sb = SB.load(slug)
+    outs = []
+    if "trailer" in sb:
+        outs.append(build(slug, film_dir, out_dir))
+    for i, spec in enumerate(sb.get("shorts", []), 1):
+        try:
+            outs.append(build(slug, film_dir, out_dir, spec, f"short_{i}"))
+        except Exception as e:  # one broken Short must not stop the others
+            print(f"[trailer] short {i} failed: {type(e).__name__} {e}", flush=True)
+    return outs
+
+
 if __name__ == "__main__":
-    build(*sys.argv[1:4])
+    if len(sys.argv) > 4 and sys.argv[4] == "all":
+        build_all(*sys.argv[1:4])
+    else:
+        build(*sys.argv[1:4])

@@ -56,13 +56,20 @@ jobs:
       - name: Cut the film
         env: { LP_DIR: tools/LivePortrait }
         run: python studio/film.py "$EP" out/k/out out/film tools/rhubarb/rhubarb tools/face_landmarker.task
-      - name: Trailer Short (when the storyboard has one)
+      - name: Shorts - the trailer plus 3 standalone moments
         if: success()
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
-          if python -c "import json,sys;sys.exit(0 if 'trailer' in json.load(open('episodes/$EP/storyboard.json')) else 1)"; then
-            mkdir -p out/tr && cp out/film/clean_no_text.mp4 out/film/timeline.json out/film/_tmp/mix.wav out/tr/
-            python studio/trailer.py "$EP" out/tr out/film
+          mkdir -p out/tr && cp out/film/clean_no_text.mp4 out/film/timeline.json out/film/_tmp/mix.wav out/tr/
+          if ! python -c "import json,sys;sys.exit(0 if json.load(open('episodes/$EP/storyboard.json')).get('shorts') else 1)"; then
+            python studio/shorts_plan.py "$EP" out/film/timeline.json || echo "no extra Shorts planned (AI unavailable)"
           fi
+          python studio/trailer.py "$EP" out/tr out/film all
+          git config user.name "money-machines-bot"; git config user.email "bot@users.noreply.github.com"
+          git add episodes/$EP/storyboard.json && git commit -q -m "Shorts plan for $EP" && (git pull -q --rebase && git push -q) || true
       - name: YouTube description with matching chapter times
         if: success()
         run: |

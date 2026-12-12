@@ -1,0 +1,34 @@
+name: Shorts - upload today's Short
+
+# Started by the conductor on Shorts days (studio/shorts_queue.py decides what is due).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Upload the next Short
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          ITEM=$(python studio/shorts_queue.py next)
+          if [ -z "$ITEM" ]; then echo "Nothing due today"; exit 0; fi
+          ID=$(echo "$ITEM" | python -c "import json,sys;print(json.load(sys.stdin)['id'])")
+          TAG=$(echo "$ITEM" | python -c "import json,sys;print(json.load(sys.stdin)['tag'])")
+          ASSET=$(echo "$ITEM" | python -c "import json,sys;print(json.load(sys.stdin)['asset'])")
+          mkdir -p s && gh release download "$TAG" --repo ${{ github.repository }} -p "$ASSET" -D s
+          python studio/shorts_queue.py upload "$ID" "s/$ASSET"
+          git config user.name "money-machines-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/shorts_queue.json data/videos.json
+          git commit -q -m "Short uploaded: $ID" && git pull -q --rebase && git push -q

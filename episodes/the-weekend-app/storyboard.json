@@ -1684,5 +1684,178 @@
   "after_shot": "l1",
   "scene_shot": "w2"
  },
- "thumbnail_pick": 3
+ "thumbnail_pick": 3,
+ "shorts": [
+  {
+   "title": "He said no to $500,000. Then the rules changed.",
+   "hook": "He turned down $500,000.",
+   "end": "Full story on our channel",
+   "why": "offer, refusal, price shock, fall",
+   "segments": [
+    [
+     [
+      "E22"
+     ],
+     "crop",
+     0.5,
+     null
+    ],
+    [
+     [
+      "E23"
+     ],
+     "crop",
+     0.4,
+     null
+    ],
+    [
+     [
+      "E24",
+      "E25"
+     ],
+     "call",
+     0.5,
+     null
+    ],
+    [
+     [
+      "E26",
+      "E27"
+     ],
+     "crop",
+     0.5,
+     null
+    ],
+    [
+     [
+      "E28"
+     ],
+     "crop",
+     0.59,
+     null
+    ],
+    [
+     [
+      "E30"
+     ],
+     "crop",
+     0.5,
+     null
+    ],
+    [
+     [
+      "E31",
+      "E32"
+     ],
+     "call",
+     0.5,
+     null
+    ]
+   ]
+  },
+  {
+   "title": "6 months, 95% test coverage, zero users",
+   "hook": "Six months of work. Zero users.",
+   "end": "Full story on our channel",
+   "why": "perfect vs shipped",
+   "segments": [
+    [
+     [
+      "E05",
+      "E06",
+      "E07"
+     ],
+     "crop",
+     0.5,
+     null
+    ],
+    [
+     [
+      "E08",
+      "E09"
+     ],
+     "call",
+     0.5,
+     null
+    ],
+    [
+     [
+      "E10"
+     ],
+     "crop",
+     0.5,
+     null
+    ],
+    [
+     [
+      "E11"
+     ],
+     "crop",
+     0.43,
+     null
+    ],
+    [
+     [
+      "E12"
+     ],
+     "crop",
+     0.5,
+     null
+    ],
+    [
+     [
+      "E13"
+     ],
+     "crop",
+     0.43,
+     null
+    ]
+   ]
+  },
+  {
+   "title": "The ChatGPT app with no server",
+   "hook": "He built it in one weekend.",
+   "end": "Full story on our channel",
+   "why": "the idea and first sale",
+   "segments": [
+    [
+     [
+      "E35",
+      "E36",
+      "E37"
+     ],
+     "crop",
+     0.5,
+     null
+    ],
+    [
+     [
+      "E38",
+      "E39",
+      "E40",
+      "E41"
+     ],
+     "call",
+     0.5,
+     null
+    ],
+    [
+     [
+      "E42"
+     ],
+     "crop",
+     0.5,
+     null
+    ],
+    [
+     [
+      "E43"
+     ],
+     "crop",
+     0.57,
+     null
+    ]
+   ]
+  }
+ ]
 }
