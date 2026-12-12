@@ -1,65 +1,44 @@
 {
- "made": "2026-12-12T05:32:19.579149",
+ "made": "2026-12-12T05:39:55.628034",
  "recipe": {
-  "structure": "hype_vs_reality",
+  "structure": "one_trick",
   "hook": "number",
-  "palette": "high_contrast",
-  "music": "lofi"
+  "palette": "golden_hour",
+  "music": "orchestral"
  },
  "rounds": [
   {
-   "model": "groq:openai/gpt-oss-120b",
+   "model": "gemini:gemini-3.7-flash",
    "problems": [
-    "shot o1: unknown effect 'pop'",
-    "shot s1: unknown effect 'click'",
-    "shot s2: unknown effect 'whoosh'",
-    "shot s3: unknown effect 'chime'",
-    "shot s4: unknown effect 'ambient'",
-    "line E06: spoken text has digits; write numbers as words (digits go in 'sub')",
-    "E06: the number 1000000 is not in any strong verified claim (use only numbers from CLAIMS that are not marked WEAK SOURCE)"
+    "line E07: spoken text has digits; write numbers as words (digits go in 'sub')"
    ]
   },
   {
-   "model": "groq:openai/gpt-oss-120b",
+   "model": "gemini:gemini-3.6-flash",
    "problems": [
-    "shot o1: unknown effect 'ping'",
-    "shot s1: unknown effect 'ping'",
-    "shot s2: unknown effect 'click'",
-    "shot s3: unknown effect 'ping'",
-    "shot s4: unknown effect 'whoosh'",
-    "E06: the number 1000000 is not in any strong verified claim (use only numbers from CLAIMS that are not marked WEAK SOURCE)"
+    "editor: The hook 'Two AI hosts turn 50 documents into audio' is a flat factual statement rather than a scroll-stopping question, surprise, or contrast.",
+    "editor: The middle section devolves into a list of software specs and feature limitations (50 sources limit, PDF layout issues, spreadsheet limits) rather than maintaining a single cohesive micro-story.",
+    "editor: The transition between standard chatbot hallucinations to specific notebook tier specs feels disjointed and cluttered for a 60-second video."
    ]
   },
   {
-   "model": "groq:qwen/qwen3.8-27b",
+   "model": "gemini:gemini-3.6-flash",
+   "problems": []
+  }
+ ],
+ "editor": [
+  {
+   "score": 5,
    "problems": [
-    "shot o1: unknown effect 'pop'",
-    "shot s1: unknown effect 'chime'",
-    "shot s2: unknown effect 'chime'",
-    "shot s3: unknown effect 'pop'",
-    "shot s4: unknown effect 'chime'",
-    "E06: the number 1000000 is not in any strong verified claim (use only numbers from CLAIMS that are not marked WEAK SOURCE)"
+    "The hook 'Two AI hosts turn 50 documents into audio' is a flat factual statement rather than a scroll-stopping question, surprise, or contrast.",
+    "The middle section devolves into a list of software specs and feature limitations (50 sources limit, PDF layout issues, spreadsheet limits) rather than maintaining a single cohesive micro-story.",
+    "The transition between standard chatbot hallucinations to specific notebook tier specs feels disjointed and cluttered for a 60-second video."
    ]
   },
   {
-   "model": "groq:openai/gpt-oss-120b",
+   "score": 8,
    "problems": [
-    "shot o1: unknown effect 'ping'",
-    "shot s1: unknown effect 'ping'",
-    "shot s2: unknown effect 'ping'",
-    "shot s3: unknown effect 'ping'",
-    "shot s4: unknown effect 'ping'",
-    "line E06: spoken text has digits; write numbers as words (digits go in 'sub')"
-   ]
-  },
-  {
-   "model": "groq:qwen/qwen3.8-27b",
-   "problems": [
-    "shot o1: unknown effect 'pop'",
-    "shot s1: unknown effect 'click'",
-    "shot s2: unknown effect 'whoosh'",
-    "shot s3: unknown effect 'chime'",
-    "shot s4: unknown effect 'pop'"
+    "Remove the specific date 'As of December 2026' when mentioning PDF layout struggles, as that date attribution is unnecessary and ungrounded; state the limitation directly instead."
    ]
   }
  ]

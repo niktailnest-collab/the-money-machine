@@ -1,46 +1,46 @@
 {
- "title": "NotebookLM: Free AI Research Assistant Explained",
- "hook": "NotebookLM works in over two hundred countries",
- "seed": 5723,
+ "title": "Can Two AI Hosts Read Your Notes?",
+ "hook": "What if two AI hosts turned your study notes into a podcast?",
+ "seed": 5280,
  "shots": {
-  "o1": {
-   "prompt": "{mai} standing in a modern office, waist up, bright lighting",
+  "m1": {
+   "prompt": "anime film still, {mai} standing in a sunlit university library aisle, bookshelves softly blurred behind her, looking directly at camera, friendly engaged expression, waist up, hands out of frame, cinematic lighting, no text, no screens",
    "who": "mai",
    "cam": "push",
    "fx": [
-    "ping"
+    "glow"
    ]
   },
   "s1": {
-   "prompt": "{mai} at a desk with scattered papers and a laptop, waist up",
+   "prompt": "anime film still, wooden study desk covered with thick stacks of printed documents, open notebooks, and colored highlighter pens under warm afternoon desk lamp, top-down angle, no people, no readable text, no logos",
+   "who": null,
+   "cam": "panr",
+   "fx": [
+    "dust"
+   ]
+  },
+  "m2": {
+   "prompt": "anime film still, {mai} in a clean modern research studio with soft warm accent lighting, facing camera with an informative clear expression, waist up, hands out of frame, shallow depth of field, no text, no logos",
    "who": "mai",
    "cam": "push",
    "fx": [
-    "click"
+    "glow"
    ]
   },
   "s2": {
-   "prompt": "close-up of a laptop screen showing a notebook interface, no people",
+   "prompt": "anime film still, professional broadcasting microphone on a sleek metal arm next to studio monitor headphones resting on an empty wooden table, warm ambient studio glow, no people, no logos, no text",
    "who": null,
-   "cam": "panr",
+   "cam": "panl",
    "fx": [
-    "whoosh"
+    "glow"
    ]
   },
-  "s3": {
-   "prompt": "{mai} looking out a window at a city skyline, waist up",
+  "m3": {
+   "prompt": "anime film still, {mai} standing beside a high window overlooking a quiet campus at golden hour sunset, facing viewer with a thoughtful curious smile, head and shoulders close-up, hands out of frame, cinematic anime aesthetic, no text",
    "who": "mai",
    "cam": "push",
    "fx": [
-    "chime"
-   ]
-  },
-  "s4": {
-   "prompt": "wide view of a cityscape at dusk, lights twinkling, no people",
-   "who": null,
-   "cam": "panr",
-   "fx": [
-    "ping"
+    "glow"
    ]
   }
  },
@@ -48,111 +48,97 @@
   {
    "id": "E01",
    "spk": "mai",
-   "text": "NotebookLM works in over two hundred countries.",
+   "text": "What if two AI hosts turned your giant pile of study notes into a podcast?",
+   "sub": "What if 2 AI hosts turned your study notes into a podcast?",
+   "talk": "m1",
    "ex": 0.8,
-   "cfg": 0.35,
-   "sub": "NotebookLM works in over 200 countries.",
-   "talk": "o1"
+   "cfg": 0.35
   },
   {
    "id": "E02",
    "spk": "mai",
-   "text": "Google launched it in twenty‑twenty‑three as Project Tailwind, a free AI research assistant.",
-   "ex": 0.8,
-   "cfg": 0.3,
-   "sub": "Google launched it in 2023 as Project Tailwind, a free AI research assistant.",
-   "talk": "s1"
+   "text": "Reading hundreds of pages for an exam can feel overwhelming.",
+   "talk": "m1",
+   "ex": 0.7,
+   "cfg": 0.3
   },
   {
    "id": "E03",
-   "spk": "mai",
-   "text": "The free version lets you create a hundred notebooks, each with fifty sources, and fifty daily questions.",
-   "ex": 0.75,
-   "cfg": 0.3,
-   "sub": "Free version lets you create 100 notebooks, each with 50 sources, and 50 daily questions."
+   "spk": "narr",
+   "text": "Standard chatbots often invent facts when answering questions.",
+   "ex": 0.6,
+   "cfg": 0.4
   },
   {
    "id": "E04",
    "spk": "mai",
-   "text": "It reads PDFs, Google Docs, Slides, web URLs, YouTube transcripts and plain text, then answers from those files.",
-   "ex": 0.78,
-   "cfg": 0.32,
-   "sub": "It reads PDFs, Google Docs, Slides, web URLs, YouTube transcripts and plain text, then answers from those files.",
-   "talk": "s3"
+   "text": "Google built NotebookLM to fix that exact problem.",
+   "talk": "m2",
+   "ex": 0.75,
+   "cfg": 0.35
   },
   {
    "id": "E05",
-   "spk": "narr",
-   "text": "All answers are backed by citations from the uploaded material.",
+   "spk": "mai",
+   "text": "It grounds every single answer strictly in the documents you upload.",
+   "talk": "m2",
    "ex": 0.7,
-   "cfg": 0.3,
-   "sub": "All answers are backed by citations from the uploaded material."
+   "cfg": 0.35
   },
   {
    "id": "E06",
-   "spk": "mai",
-   "text": "The Gemini one point five Pro model can handle over one million tokens in a single prompt.",
-   "ex": 0.78,
-   "cfg": 0.33,
-   "sub": "Gemini 1.5 Pro can handle over 1 million tokens in a single prompt.",
-   "talk": "o1"
+   "spk": "narr",
+   "text": "Then, it transforms those materials into a realistic audio conversation.",
+   "ex": 0.75,
+   "cfg": 0.4
   },
   {
    "id": "E07",
    "spk": "mai",
-   "text": "You can turn a document into a two‑host podcast style dialogue or an audio overview.",
-   "ex": 0.77,
-   "cfg": 0.32,
-   "sub": "You can turn a document into a two‑host podcast style dialogue or an audio overview.",
-   "talk": "s1"
+   "text": "As of December twenty twenty-six, reviewers report it struggles with complex PDF layouts.",
+   "sub": "As of December 2026, reviewers report it struggles with complex PDF layouts.",
+   "talk": "m3",
+   "ex": 0.65,
+   "cfg": 0.35
   },
   {
    "id": "E08",
    "spk": "mai",
-   "text": "Plus costs twenty dollars a month and gives five times the free quota and larger files.",
-   "ex": 0.78,
-   "cfg": 0.33,
-   "sub": "Plus costs $20 per month and gives 5× the free quota and larger files."
+   "text": "Yet listening to your own sources debated aloud makes reviewing complex topics much easier.",
+   "talk": "m3",
+   "ex": 0.75,
+   "cfg": 0.3
   },
   {
    "id": "E09",
    "spk": "mai",
-   "text": "But it still struggles with complex PDF layouts and can’t reference other notebooks.",
-   "ex": 0.78,
-   "cfg": 0.33,
-   "sub": "It still struggles with complex PDF layouts and can’t reference other notebooks.",
-   "talk": "s3"
+   "text": "It turns quiet reading into a clear summary you can listen to anywhere.",
+   "talk": "m3",
+   "ex": 0.7,
+   "cfg": 0.35
   },
   {
    "id": "E10",
-   "spk": "narr",
-   "text": "That’s the current picture as of December twenty‑twenty‑six.",
-   "ex": 0.7,
-   "cfg": 0.3,
-   "sub": "That’s the current picture as of December 2026."
-  },
-  {
-   "id": "E11",
    "spk": "mai",
-   "text": "So, does a source‑grounded AI notebook fit your workflow?",
-   "ex": 0.78,
-   "cfg": 0.34,
-   "sub": "So, does a source‑grounded AI notebook fit your workflow?",
-   "talk": "o1"
+   "text": "Would you listen to an AI podcast made from your notes, or stick to reading?",
+   "talk": "m3",
+   "ex": 0.7,
+   "cfg": 0.3
   }
  ],
  "beats": [
   {
    "shots": [
-    "o1"
+    "m1"
    ],
    "mood": "intro",
    "lines": [
-    "E01"
+    "E01",
+    "E02"
    ],
    "sfx": [
     [
-     "ping",
+     "pop",
      0.0
     ]
    ]
@@ -161,9 +147,25 @@
    "shots": [
     "s1"
    ],
-   "mood": "lift",
+   "mood": "tension",
    "lines": [
-    "E02"
+    "E03"
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "m2"
+   ],
+   "mood": "build",
+   "lines": [
+    "E04",
+    "E05"
    ],
    "sfx": [
     [
@@ -176,18 +178,9 @@
    "shots": [
     "s2"
    ],
-   "mood": "low",
+   "mood": "hype",
    "lines": [
-    "E03"
-   ]
-  },
-  {
-   "shots": [
-    "s3"
-   ],
-   "mood": "lift",
-   "lines": [
-    "E04"
+    "E06"
    ],
    "sfx": [
     [
@@ -198,20 +191,14 @@
   },
   {
    "shots": [
-    "s4"
+    "m3"
    ],
-   "mood": "tension",
+   "mood": "outro",
    "lines": [
-    "E05"
-   ]
-  },
-  {
-   "shots": [
-    "o1"
-   ],
-   "mood": "lift",
-   "lines": [
-    "E06"
+    "E07",
+    "E08",
+    "E09",
+    "E10"
    ],
    "sfx": [
     [
@@ -219,60 +206,11 @@
      0.0
     ]
    ]
-  },
-  {
-   "shots": [
-    "s1"
-   ],
-   "mood": "lift",
-   "lines": [
-    "E07"
-   ]
-  },
-  {
-   "shots": [
-    "s2"
-   ],
-   "mood": "lift",
-   "lines": [
-    "E08"
-   ]
-  },
-  {
-   "shots": [
-    "s3"
-   ],
-   "mood": "tension",
-   "lines": [
-    "E09"
-   ]
-  },
-  {
-   "shots": [
-    "s4"
-   ],
-   "mood": "low",
-   "lines": [
-    "E10"
-   ]
-  },
-  {
-   "shots": [
-    "o1"
-   ],
-   "mood": "outro",
-   "lines": [
-    "E11"
-   ],
-   "sfx": [
-    [
-     "whoosh",
-     0.0
-    ]
-   ]
   }
  ],
- "sources": [],
+ "sources": [
+  "https://notebooklm.google.com"
+ ],
  "chars": {
   "narr": {
    "name": null,
@@ -302,10 +240,10 @@
  "disclaimer": "Not sponsored. Mai is a fictional animated host. Facts are from the tool's public pages and reviews as of December 2026; prices and features change.",
  "shorts": [],
  "recap": [
-  "NotebookLM: Free AI Research Assistant Explained"
+  "Can Two AI Hosts Read Your Notes?"
  ],
  "trailer": {
-  "hook": "NotebookLM works in over two hundred countries",
+  "hook": "What if two AI hosts turned your study notes into a podcast?",
   "end": "More honest AI tools on our channel",
   "segments": [
    [
@@ -387,14 +325,6 @@
     "crop",
     0.5,
     null
-   ],
-   [
-    [
-     "E11"
-    ],
-    "crop",
-    0.5,
-    null
    ]
   ]
  },
@@ -404,14 +334,14 @@
   "companion": "solo",
   "chapter_style": "numbered_cards",
   "ending": "callback",
-  "palette": "high_contrast",
-  "music": "lofi"
+  "palette": "golden_hour",
+  "music": "orchestral"
  },
  "short_recipe": {
-  "structure": "hype_vs_reality",
+  "structure": "one_trick",
   "hook": "number",
-  "palette": "high_contrast",
-  "music": "lofi"
+  "palette": "golden_hour",
+  "music": "orchestral"
  },
  "kind": "tool_short"
 }
