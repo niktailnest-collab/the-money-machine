@@ -56,6 +56,15 @@ def cut_ok(path):
     return round(1.0 - 3 * top - 2 * frag - 2 * sides - (0.5 if cover < 0.12 else 0), 3)
 
 
+def has_face(path):
+    """True if an anime face is in the picture (an object shot must not grow a person)."""
+    casc = cv2.CascadeClassifier(os.path.join(ROOT, "assets", "lbpcascade_animeface.xml"))
+    full = path.replace("_cut.png", ".png")  # the painting before cutting
+    im = Image.open(full if os.path.exists(full) else path).convert("RGB")
+    g = cv2.equalizeHist(cv2.cvtColor(np.asarray(im), cv2.COLOR_RGB2GRAY))
+    return len(casc.detectMultiScale(g, 1.05, 3, minSize=(40, 40))) > 0
+
+
 def best_take(paths, face=None, want=""):
     """AI vision picks the take most like the character's approved face, with the wanted expression and no broken
     hands or faces; heuristics alone if the AI is unavailable."""
@@ -178,8 +187,24 @@ def text_block(canvas, words, box, align="left", accent=GOLD, key=None, max_size
     d = ImageDraw.Draw(canvas)
     x0, y0, x1, y1 = box
     ws = words.upper().split()
+    parts = [x.strip() for x in words.upper().replace(". ", ".|").replace("? ", "?|").split("|") if x.strip()]
+    if 1 < len(parts) <= 3:  # "ONE LAPTOP. 12 BETS." -> one sentence per line
+        f0 = None
+        for size in range(max_size + (60 if len(ws) <= 3 else 0), min_size - 1, -4):
+            f0 = font(size)
+            if (max(d.textlength(x, font=f0) for x in parts) + (40 if boxed else 0) <= x1 - x0
+                    and int(size * 1.12) * len(parts) <= y1 - y0):
+                return _draw_lines(d, parts, size, box, align, accent, key, boxed, len(ws))
     best = None
+    if len(ws) <= 3:  # very short text: one big line if it fits
+        for size in range(max_size + 60, 109, -4):
+            if d.textlength(" ".join(ws), font=font(size)) + (40 if boxed else 0) <= x1 - x0 \
+                    and int(size * 1.12) <= y1 - y0:
+                best = (size, [" ".join(ws)])
+                break
     for size in range(max_size, min_size - 1, -4):
+        if best:
+            break
         f = font(size)
         for n in range(1, min(3, len(ws)) + 1):
             # split words into n lines as evenly as possible by width
@@ -201,6 +226,11 @@ def text_block(canvas, words, box, align="left", accent=GOLD, key=None, max_size
     if not best:
         best = (min_size, [" ".join(ws)])
     size, lines = best
+    return _draw_lines(d, lines, size, box, align, accent, key, boxed, len(ws))
+
+
+def _draw_lines(d, lines, size, box, align, accent, key, boxed, nwords):
+    x0, y0, x1, y1 = box
     f = font(size)
     lh = int(size * 1.12)
     y = y0 + ((y1 - y0) - lh * len(lines)) // 2
@@ -209,7 +239,7 @@ def text_block(canvas, words, box, align="left", accent=GOLD, key=None, max_size
     for i, ln in enumerate(lines):
         tw = d.textlength(ln, font=f)
         x = x0 if align == "left" else (x1 - tw if align == "right" else (x0 + x1 - tw) / 2)
-        if i == k and boxed and len(lines) > 1 or (i == k and boxed and len(ws) <= 2):
+        if i == k and boxed and len(lines) > 1 or (i == k and boxed and nwords <= 3):
             bx = (x - 18, y + size * 0.12, x + tw + 18, y + lh * 0.98)
             d.rounded_rectangle((bx[0] + 8, bx[1] + 10, bx[2] + 8, bx[3] + 10), radius=14, fill=INK)
             d.rounded_rectangle(bx, radius=14, fill=accent)
@@ -385,6 +415,8 @@ def make(slug, pdir, out):
             if not paths:
                 print(f"[thumb] missing paintings for {it['id']}", flush=True)
                 break
+            if it["kind"] == "object":
+                paths = [p for p in paths if not has_face(p)] or paths
             pieces[key] = best_take(paths, face, f"{c.get('emotion', '')} expression" if face else "") \
                 if it["kind"] != "bg" else paths[0]
         else:
