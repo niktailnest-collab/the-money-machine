@@ -37,7 +37,7 @@ jobs:
             sed -i "s/^EPISODE = None.*/EPISODE = \"$EP\"/; s/^ONLY_LINES = \"\".*/ONLY_LINES = \"$OL\"/; s/^ONLY_SHOTS = \"\".*/ONLY_SHOTS = \"$OS\"/" push/run.py
             if [ "$JOB" = "cast" ]; then GATE="--draft"; else GATE=""; fi
             python3 studio/storyboard.py "$EP" $GATE  # quality gate: stop before using GPU time on a broken storyboard
-            SLUG="mm-film-${EP}"
+            SLUG=$(echo "mm-${JOB}-${EP}" | tr "_" "-" | cut -c1-50)  # one Kaggle notebook per job and video
           fi
           cat > push/kernel-metadata.json <<META
           {"id": "${KAGGLE_USERNAME}/${SLUG}", "title": "${SLUG}", "code_file": "run.py",

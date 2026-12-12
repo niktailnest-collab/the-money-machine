@@ -18,7 +18,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-sys.path.insert(0, os.path.join(ROOT, "story_test"))
+sys.path.insert(0, os.path.join(ROOT, "engine"))
 from studio import storyboard as SB  # noqa: E402
 from shorts import FPS, H, SR, Writer, caption_groups, draw_caption, draw_hook, end_card, finish, place  # noqa: E402
 from ep1 import score, sfx  # noqa: E402

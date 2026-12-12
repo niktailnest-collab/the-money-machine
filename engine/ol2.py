@@ -28,7 +28,7 @@ import ep1  # noqa: E402  (shared helpers: sound, captions, chips, fonts)
 from ep1 import (FONT_B, FONT_M, FONT_SUB, FPS, H, SR, W, ambience, caption_chunks, crop_img,  # noqa: E402
                  draw_chip, font, lip_cues, score, sfx)
 
-_spec = importlib.util.spec_from_file_location("ol2data", os.path.join(ROOT, "kaggle", "ol2", "run.py"))
+_spec = importlib.util.spec_from_file_location("ol2data", os.path.join(ROOT, "archive", "kaggle", "ol2", "run.py"))
 D = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(D)
 LINES = {l[0]: l for l in D.LINES}

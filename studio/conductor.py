@@ -326,6 +326,16 @@ def advance(st, slug):
 
 
 # ---------------------------------------------------------------- owner commands
+def busy(st):
+    """The video the studio is actively making (not one that only waits for the owner), if any. One at a time keeps
+    the free GPU and AI quotas for that video."""
+    for s_, x in st["videos"].items():
+        if x.get("step") not in ("done", "stopped", "script_review", "cast_review", "film_review") \
+                and not x.get("waiting"):
+            return s_
+    return None
+
+
 def current(st, arg=""):
     """The video a command is about: one named in the command (/approve notebooklm), else the current one if it is
     waiting for the owner, else the one that has waited longest. Lets a Short and a film wait at the same time."""
@@ -367,8 +377,10 @@ def cmd(st, text):
         st["topics_run"] = dispatch("studio_step.yml")
         say("🔎 Looking for new story ideas. I'll send a list in a few minutes.")
     elif c == "/pick" or c == "/make":
-        if v and v["step"] not in ("done", "stopped"):
-            say(f"Already working on {v.get('title', slug)} ({v['step']}). Send /stop first to drop it.")
+        b = busy(st)
+        if b:
+            say(f"The studio is busy making {st['videos'][b].get('title', b)} ({st['videos'][b]['step']}). "
+                "I'll be free when it reaches your review; or /stop it.")
             return
         if c == "/pick":
             try:
@@ -468,8 +480,10 @@ def cmd(st, text):
         st["tools_run"] = dispatch("studio_step.yml")
         say("🔎 Looking for AI tools worth an honest Short. List in a few minutes.")
     elif c == "/toolshort":
-        if v and v["step"] not in ("done", "stopped", "film_review", "script_review"):
-            say(f"Already working on {v.get('title', slug)} ({v['step']}). Send /stop first to drop it.")
+        b = busy(st)
+        if b:
+            say(f"The studio is busy making {st['videos'][b].get('title', b)} ({st['videos'][b]['step']}). "
+                "I'll be free when it reaches your review; or /stop it.")
             return
         tools = st.get("tools", [])
         tool = tools[int(arg) - 1]["tool"] if arg.isdigit() and 0 < int(arg) <= len(tools) else arg.strip()

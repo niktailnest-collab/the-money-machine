@@ -15,7 +15,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -q pytest
       - name: Syntax check
-        run: python -m compileall -q studio kaggle story_test tests > /dev/null
+        run: python -m compileall -q studio engine kaggle tests > /dev/null
       - name: Storyboards
         run: for f in episodes/*/storyboard.json; do python studio/storyboard.py "$(basename $(dirname $f))" --draft; done
       - name: Unit tests

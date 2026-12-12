@@ -22,7 +22,7 @@ import soundfile as sf
 from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HERE = os.path.join(ROOT, "story_test")
+HERE = os.path.join(ROOT, "engine")
 sys.path.insert(0, HERE)
 from animate import Effects, Shot, grade  # noqa: E402
 import ep1  # noqa: E402  (shared helpers: sound, captions, chips, fonts)

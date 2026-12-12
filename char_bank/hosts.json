@@ -1,0 +1,15 @@
+{
+ "mai": {
+  "name": "Mai",
+  "color": [
+   160,
+   210,
+   255
+  ],
+  "voice": "woman_late20s_direct.wav",
+  "face": "mai.png",
+  "desc": "a young Vietnamese woman with long dark hair in a side braid, wearing a tan baseball cap and an olive green overshirt",
+  "fictional": true,
+  "role": "channel host for AI-tool Shorts (fictional)"
+ }
+}

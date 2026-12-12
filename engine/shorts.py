@@ -36,8 +36,8 @@ def load_mod(name, path):
     return m
 
 
-SH = load_mod("sh1", os.path.join(ROOT, "kaggle", "sh1", "run.py"))
-OL3 = load_mod("ol3d", os.path.join(ROOT, "kaggle", "ol3", "run.py"))
+SH = load_mod("sh1", os.path.join(ROOT, "archive", "kaggle", "sh1", "run.py"))
+OL3 = load_mod("ol3d", os.path.join(ROOT, "archive", "kaggle", "ol3", "run.py"))
 LINES = {l[0]: l for l in SH.LINES + OL3.LINES}
 
 

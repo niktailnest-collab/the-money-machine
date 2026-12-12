@@ -166,8 +166,7 @@ def recipe_for(seed=None):
 
 def finish(sb, slug):
     """Fixed parts every tool Short has: host from char_bank, labels, and the vertical cut of every line."""
-    host = json.load(open(os.path.join(ROOT, "episodes", "the-weekend-app", "storyboard.json"),
-                          encoding="utf-8"))["chars"][HOST]
+    host = json.load(open(os.path.join(ROOT, "char_bank", "hosts.json"), encoding="utf-8"))[HOST]
     sb["chars"] = {"narr": {"name": None, "color": [242, 232, 214], "voice": "narrator_young_male_energetic.wav"},
                    HOST: {**host, "fictional": True}}
     sb["slug"] = slug

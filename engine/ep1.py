@@ -25,7 +25,8 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from animate import Effects, Shot, grade, pad, piano  # noqa: E402
 
-_spec = importlib.util.spec_from_file_location("ep1data", os.path.join(ROOT, "kaggle", "ep1", "run.py"))
+# the first episode's line data (the helpers in this file are generic and used by the whole studio)
+_spec = importlib.util.spec_from_file_location("ep1data", os.path.join(ROOT, "archive", "kaggle", "ep1", "run.py"))
 D = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(D)
 LINES = {l[0]: l for l in D.LINES}
