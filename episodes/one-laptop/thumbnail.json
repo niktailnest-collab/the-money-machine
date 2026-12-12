@@ -1,7 +1,7 @@
 {
  "slug": "one-laptop",
  "title": "One Laptop",
- "seed": 7300,
+ "seed": 9300,
  "chars": {
   "pieter": {
    "desc": "a lean young man with short light brown hair in a plain navy t-shirt",
@@ -15,71 +15,89 @@
  "concepts": [
   {
    "id": "a",
-   "layout": "number_hero",
-   "emotion": "focused",
-   "light": "neon",
-   "text": "hook",
-   "accent": "cyan",
-   "who": "pieter",
-   "side": "right",
-   "pose": "typing fast on a laptop, screen light on his face",
-   "scene": "a small dark coworking room at night with plants and glowing monitors",
-   "number": "12",
-   "label": "STARTUPS IN 12 MONTHS",
-   "why": "a concrete, strange challenge - how do you ship 12?"
-  },
-  {
-   "id": "b",
-   "layout": "two_characters",
-   "emotion": "proud_grin",
-   "emotion2": "doubtful",
+   "layout": "before_after",
+   "emotion": "delighted",
+   "emotion_before": "worried",
    "light": "golden",
    "text": "short",
    "accent": "gold",
    "who": "pieter",
-   "who2": "sanne",
    "side": "right",
-   "pose": "holding an open laptop",
-   "pose2": "arms crossed",
-   "scene": "an open beach hut workspace in Thailand with palm trees at sunset",
-   "words": "A REAL JOB?",
-   "why": "the family doubt everyone has heard - and he answers with a laptop"
+   "pose_before": "head down, hand on forehead",
+   "pose": "",
+   "scene": "a small grey rainy bedroom window at night, cold",
+   "scene_after": "a tropical beach with palm trees at sunset",
+   "labels": [
+    "A REAL JOB?",
+    "12 STARTUPS"
+   ],
+   "why": "his family's doubt and what he did instead, in one glance"
+  },
+  {
+   "id": "b",
+   "layout": "object_hero",
+   "emotion": "quiet_shock",
+   "light": "night_glow",
+   "text": "hook",
+   "accent": "cyan",
+   "who": "pieter",
+   "side": "right",
+   "pose": "staring at something to the left",
+   "object": "an open silver laptop seen from the front, its screen glowing bright blue and white, light rays and sparkles around it",
+   "scene": "a dark small coworking room at night with plants and city lights in the window",
+   "words": "ONE LAPTOP. 12 BETS.",
+   "why": "plays on the title; the glowing laptop is the mystery"
   },
   {
    "id": "c",
-   "layout": "face_only",
-   "emotion": "delighted",
-   "light": "golden",
-   "text": "none",
-   "accent": "orange",
+   "layout": "face_text_split",
+   "emotion": "focused",
+   "light": "night_glow",
+   "text": "short",
+   "accent": "lime",
    "who": "pieter",
    "side": "right",
-   "facing": "viewer",
-   "pose": "laptop open in his arms",
-   "scene": "a sunny beach in Thailand with palm trees, warm sunset sky",
-   "words": "",
-   "why": "pure emotion, no text: the title does the talking"
+   "pose": "lit only by a computer screen",
+   "scene": "a dark room at night, a big paper wall calendar with all twelve months crossed out with red X marks, glowing monitor light",
+   "words": "12 IN 12",
+   "why": "the challenge itself: one person, twelve launches, one year"
   }
  ],
  "paint": [
   {
    "id": "a_bg",
    "kind": "bg",
-   "prompt": "a small dark coworking room at night with plants and glowing monitors, dark room, vivid teal and magenta accent lights, glowing rim light, soft focus, depth of field, empty, no people",
+   "prompt": "a small grey rainy bedroom window at night, cold, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, cold blue grey, soft focus, depth of field, empty, no people",
    "w": 1344,
    "h": 768,
    "takes": 2
   },
   {
-   "id": "a_char",
+   "id": "a_before",
    "kind": "char",
-   "prompt": "intense determined focused face, narrowed eyes, waist up portrait of {pieter}, intense determined focused face, narrowed eyes, head turned three-quarter toward the left, typing fast on a laptop, screen light on his face, dark room, vivid teal and magenta accent lights, glowing rim light, plain dark simple background, whole head in frame",
-   "who": "pieter"
+   "prompt": "worried anxious face, furrowed brows, frowning, stressed, head and shoulders close-up portrait, face large of {pieter}, worried anxious face, furrowed brows, frowning, stressed, head turned three-quarter toward the right, head down, hand on forehead, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, plain dark simple background, whole head in frame, cold desaturated blue grey tones",
+   "who": "pieter",
+   "takes": 6
+  },
+  {
+   "id": "a_after",
+   "kind": "char",
+   "prompt": "overjoyed laughing face, huge happy smile, bright sparkling eyes, head and shoulders close-up portrait, face large of {pieter}, overjoyed laughing face, huge happy smile, bright sparkling eyes, head turned three-quarter toward the left, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
+   "who": "pieter",
+   "takes": 6
+  },
+  {
+   "id": "a_bg2",
+   "kind": "bg",
+   "prompt": "a tropical beach with palm trees at sunset, warm golden sunset rim light, rich orange highlights, deep soft shadows, soft focus, empty, no people",
+   "w": 1344,
+   "h": 768,
+   "takes": 2
   },
   {
    "id": "b_bg",
    "kind": "bg",
-   "prompt": "an open beach hut workspace in Thailand with palm trees at sunset, warm golden sunset rim light, rich orange highlights, deep soft shadows, soft focus, depth of field, empty, no people",
+   "prompt": "a dark small coworking room at night with plants and city lights in the window, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, soft focus, depth of field, empty, no people",
    "w": 1344,
    "h": 768,
    "takes": 2
@@ -87,19 +105,21 @@
   {
    "id": "b_char",
    "kind": "char",
-   "prompt": "proud confident grin, smirk, chin raised, waist up portrait of {pieter}, proud confident grin, smirk, chin raised, head turned three-quarter toward the left, holding an open laptop, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
-   "who": "pieter"
+   "prompt": "shocked surprised face, wide open eyes, open mouth, stunned, waist up portrait of {pieter}, shocked surprised face, wide open eyes, open mouth, stunned, head turned three-quarter toward the left, staring at something to the left, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, plain dark simple background, whole head in frame",
+   "who": "pieter",
+   "takes": 6
   },
   {
-   "id": "b_char2",
-   "kind": "char",
-   "prompt": "skeptical suspicious face, one eyebrow raised, unimpressed, waist up portrait of {sanne}, skeptical suspicious face, one eyebrow raised, unimpressed, head turned three-quarter toward the right, arms crossed, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
-   "who": "sanne"
+   "id": "b_obj",
+   "kind": "object",
+   "prompt": "still life product shot, an open silver laptop seen from the front, its screen glowing bright blue and white, light rays and sparkles around it, centered, isolated on a plain dark background, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, no people, nobody",
+   "takes": 3,
+   "neg": ", person, people, girl, boy, woman, man, character, face, hands, anime girl"
   },
   {
    "id": "c_bg",
    "kind": "bg",
-   "prompt": "a sunny beach in Thailand with palm trees, warm sunset sky, warm golden sunset rim light, rich orange highlights, deep soft shadows, soft focus, depth of field, empty, no people",
+   "prompt": "a dark room at night, a big paper wall calendar with all twelve months crossed out with red X marks, glowing monitor light, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, soft focus, depth of field, empty, no people",
    "w": 1344,
    "h": 768,
    "takes": 2
@@ -107,8 +127,9 @@
   {
    "id": "c_char",
    "kind": "char",
-   "prompt": "overjoyed laughing face, huge happy smile, bright sparkling eyes, head and shoulders close-up portrait, face large of {pieter}, overjoyed laughing face, huge happy smile, bright sparkling eyes, looking straight at the viewer, laptop open in his arms, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
-   "who": "pieter"
+   "prompt": "intense determined focused face, narrowed eyes, head and shoulders close-up portrait, face large of {pieter}, intense determined focused face, narrowed eyes, head turned three-quarter toward the left, lit only by a computer screen, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, plain dark simple background, whole head in frame",
+   "who": "pieter",
+   "takes": 6
   }
  ]
 }

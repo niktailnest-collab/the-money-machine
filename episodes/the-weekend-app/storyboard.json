@@ -1683,5 +1683,6 @@
   "before_shot": "x2",
   "after_shot": "l1",
   "scene_shot": "w2"
- }
+ },
+ "thumbnail_pick": 3
 }
