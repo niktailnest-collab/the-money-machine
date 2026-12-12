@@ -46,8 +46,9 @@ def topics(n=8):
     prompt = (
         "You pick stories for a YouTube channel about REAL people who used AI to build a business and make money. "
         "From the search results below, list up to %d different people whose story is well documented in public "
-        "(interviews, their own posts, revenue they shared). Prefer clear arcs: struggle, a turning point, specific "
-        "tools, real numbers. Skip these people, already covered: %s. Skip big companies, scams, get-rich-quick "
+        "(interviews, their own posts, revenue they shared). Prefer people who explained HOW they did it in detail "
+        "(their tools, steps, marketing, numbers) in their own blog posts, threads or podcast interviews, and clear "
+        "arcs: struggle, a turning point, specific tools, real numbers. Skip these people, already covered: %s. Skip big companies, scams, get-rich-quick "
         "and anyone under 18. Only use URLs that appear in the results.\n\nReturn JSON: {\"topics\": [{\"name\", "
         "\"product\", \"hook\" (one sentence), \"why\" (one sentence), \"urls\": [..]}]}\n\nRESULTS:\n%s"
         % (n, ", ".join(sorted(done)) or "none",
@@ -64,9 +65,13 @@ def topics(n=8):
     return data
 
 
-def gather(name, product, max_pages=14):
+def gather(name, product, max_pages=30):
+    """Long videos explain exactly how they did it, so look for the process too: tools, stack, marketing, first
+    customers, mistakes - ideally in the person's own words (blog, newsletter, podcast transcripts)."""
     queries = [f"{name} {product} story", f"{name} interview", f"{product} revenue", f"{name} {product} how I built",
-               f"{name} indie hackers", f"{product} founder {name} podcast"]
+               f"{name} indie hackers", f"{product} founder {name} podcast", f"{name} tech stack tools",
+               f"{product} how we got our first customers", f"{name} {product} marketing growth",
+               f"{name} lessons mistakes {product}", f"{name} blog {product} launch", f"{product} pricing history"]
     urls, pages = [], {}
     for q in queries:
         urls += [r["url"] for r in search.search(q, 6)]
@@ -101,13 +106,15 @@ def gather(name, product, max_pages=14):
 def extract(name, product, url, text):
     prompt = (
         f"Below is the text of a web page about {name} and {product}. List every useful fact for telling their "
-        "story in time order: background, jobs, earlier projects, low points, decisions, dates, tools and services "
-        "they used, where they learned, how they got users, prices, revenue and user numbers, setbacks, sales of "
-        "businesses, team size, how they work now, and short memorable things they said.\n"
+        "story in time order: background, jobs, earlier projects, money situation before, low points, decisions, "
+        "dates, and above all THE PROCESS: each step they took in order, which tools and services they used and "
+        "for what, how long things took, what they cost, how they learned, how they found the first users "
+        "(channels, posts, communities), pricing and changes to it, what failed and what they changed, revenue and "
+        "user numbers with dates, setbacks, team size, how they work now, and short memorable things they said.\n"
         "Rules: copy an EXACT sentence or phrase from the page as 'quote' (at most 40 words, no changes at all). "
         "Never add facts that are not on the page. Mark self_reported=true when the number comes from the person.\n"
         "Return JSON: {\"claims\": [{\"claim\" (short, in your words), \"quote\", \"date\" (YYYY or YYYY-MM if "
-        "known, else \"\"), \"kind\" (event|number|tool|quote|background), \"self_reported\" (true/false)}]}\n\n"
+        "known, else \"\"), \"kind\" (event|number|tool|step|channel|cost|quote|background), \"self_reported\" (true/false)}]}\n\n"
         f"PAGE ({url}):\n{text[:45000]}")
     try:
         r = ai.generate(prompt, want_json=True, max_tokens=8000)

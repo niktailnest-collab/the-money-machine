@@ -43,7 +43,7 @@ from studio import notify  # noqa: E402
 STATE = os.path.join(ROOT, "data", "state.json")
 REPO = os.environ.get("GITHUB_REPOSITORY", "niktailnest-collab/the-money-machine")
 NOW = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0, tzinfo=None).isoformat() + "Z"
-STEP_TIMEOUT_H = {"thumb_plan": 1, "thumb_paint": 4, "thumb_make": 1, "research": 2, "write": 2, "cast": 8, "paint": 10, "pick": 2, "cut": 4, "upload": 2}
+STEP_TIMEOUT_H = {"write": 5, "thumb_plan": 1, "thumb_paint": 4, "thumb_make": 1, "research": 3, "cast": 8, "paint": 12, "pick": 2, "cut": 6, "upload": 2}
 
 
 # ---------------------------------------------------------------- small helpers
@@ -136,7 +136,7 @@ def start_write(st, slug, notes=""):
     v = st["videos"][slug]
     v["notes"] = notes
     notes = notes.replace('"', "'")
-    tool = "tool_shorts.py write" if v.get("kind") == "tool_short" else "writer.py"
+    tool = "tool_shorts.py write" if v.get("kind") == "tool_short" else "longform.py"
     write_file("ops/STEP", f'{tool} {slug} "{notes}"\n# {NOW}\n')
     commit_push(f"Conductor: write {slug}")
     set_step(v, "write", dispatch("studio_step.yml"))
@@ -238,8 +238,8 @@ def advance(st, slug):
     if v["step"] == "research":
         r = json.load(open(os.path.join(d, "research.json")))
         strong = sum(1 for c in r["claims"] if c.get("strong"))
-        if strong < (6 if v.get("kind") == "tool_short" else 15):
-            say(f"⚠️ Only {strong} well-sourced facts found for {v['name']}. That's too thin for a good story. "
+        if strong < (6 if v.get("kind") == "tool_short" else 35):
+            say(f"⚠️ Only {strong} well-sourced facts found for {v['name']}. That's too thin for a detailed 12-16 minute story. "
                 "Send /topics for other ideas, or /make another person.")
             set_step(v, "stopped")
             return

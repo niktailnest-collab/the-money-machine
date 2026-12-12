@@ -1,0 +1,273 @@
+"""Long videos (12-16 minutes): the whole journey and exactly how they did it, written chapter by chapter.
+
+python studio/longform.py <slug> ["owner notes"]   -> episodes/<slug>/storyboard.json (+ writer_log.json)
+
+Why chapter by chapter: free AI models lose quality and run out of output on one 200-line JSON. So:
+  1. OUTLINE   - 7 to 9 chapters across the whole journey: who they were before, the spark, building (the exact
+                 process), launch and first users, growth and setbacks, where they are now. Each chapter names the
+                 verified claims it will use. Process chapters get the most time.
+  2. CAST+SHOTS - the characters and 30-45 reusable shots (places, moments, moods) for the whole film.
+  3. CHAPTERS  - each chapter's lines and beats, written with the outline and the previous chapter's ending.
+  4. CHECKS    - storyboard checker + fact gate (numbers only from strong verified claims) + depth check
+                 (process chapters must use tool/step/number claims); problems go back to that chapter only.
+  5. EDITORS   - a chapter editor (depth, specifics, real dialogue) and a whole-film editor (hook, pacing, ending);
+                 anything under 8/10 is rewritten.
+The rules: only real, verified information; a detailed account of what THEY did, in order, with tools, costs, time
+and channels when the sources say so; never instructions to the viewer ("you can", "try this", "follow these
+steps"); dialogue dramatised but real quotes only when copied from a claim.
+"""
+import datetime
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from studio import ai, storyboard as SB, variety  # noqa: E402
+from studio.writer import cast_options, example_storyboard, fact_gate, fix_cast  # noqa: E402
+
+TARGET = {"lines": (150, 215), "shots": (30, 45), "chapters": (7, 9)}
+
+RULES = """STORY RULES (owner, locked):
+- A real person's journey, told completely: who they were BEFORE (work, skills, money situation, what they tried),
+  the spark, how they built it, how they launched and found the first users, how it grew, setbacks, and where they
+  are AFTER. The heart of the film is EXACTLY HOW THEY DID IT: which tools for what, in what order, how long it
+  took, what it cost, which channels brought users, prices they charged, what failed and what they changed.
+- Only facts from the CLAIMS list. If the sources don't say how a step was done, do not invent it: say less.
+  Every number in a 'sub' must come from a strong claim; self-reported numbers get the chip note "self-reported".
+- Never speak to the viewer with instructions or advice: no "you can do this", "try this", "follow these steps",
+  "steal", "playbook", "here's how you", no promises of money. The characters and narrator describe what
+  happened, in the past tense when looking back.
+- Characters SPEAK to each other in natural dialogue (dramatised). Lines that are the person's REAL words are copied
+  exactly from a claim quote and shown in quotes in 'sub'. One fictional side character (friend) is allowed,
+  marked "fictional": true. The narrator only sets time and place and links scenes.
+- Clear, plain language a 14-year-old understands; explain any technical term in one short line.
+- Spoken 'text' writes numbers as words; 'sub' may use digits. Lines are short and natural (most under 22 words).
+- "inner": true for thoughts. "talk" only when that character's face is clearly visible in the shot.
+FORMAT RULES (locked look):
+- Shots are anime film stills; prompts describe ONE moment, waist-up or closer when a person is in it, hands out of
+  frame or resting, no text, no logos, no brand names, no readable screens. "{charid}" stands for a character.
+  Shots WITHOUT people must start with "empty scene, no people,". Shots are reused across the film (a room, a
+  desk at night, a café...), never in two beats in a row.
+- Every beat uses 1 shot (or a call "call:LEFT|RIGHT" with the two people's shots), 1 to 4 lines.
+- Moods: intro low lift build hype tension grind climb outro. Sound effects: pop ring ping boom click whoosh chime.
+"""
+
+
+def claims_text(research):
+    return "\n".join(f"{c['id']} [{c.get('date') or ''}] ({c.get('kind', '')}) {c['claim']} | quote: \"{c['quote']}\""
+                     + (" (self-reported)" if c.get("self_reported") else "")
+                     + ("" if c.get("strong", True) else " (WEAK SOURCE: colour only, never its numbers)")
+                     for c in research["claims"])
+
+
+def outline(research, recipe, notes, lessons):
+    fm = variety.FORMATS["dimensions"]
+    return ai.generate(
+        f"Plan a 12-16 minute animated documentary about {research['subject']} ({research['product']}) for the "
+        "YouTube channel Money & Machines.\n" + RULES + "\nTHIS VIDEO'S FORMAT: " +
+        "; ".join(f"{d} = {o} ({fm[d][o]})" for d, o in recipe.items()) +
+        f"\nLESSONS FROM VIEWERS: {lessons}\nOWNER NOTES: {notes or 'none'}\n\nCLAIMS:\n{claims_text(research)}\n\n"
+        "Return JSON {\"title\": \"...\", \"hook\": \"the opening idea in one sentence\", \"chapters\": [{\"n\": 1, "
+        "\"title\", \"period\" (dates), \"place\", \"goal\" (what this chapter shows), \"process\": true if it "
+        "explains how they did something, \"claims\": [claim ids it MUST use], \"scenes\": [\"short scene "
+        "ideas\"], \"lines\": target number of lines (15-35)}]}. 7 to 9 chapters, total 150-210 lines; process "
+        "chapters get at least 45% of the lines. Use every strong claim about tools, steps, costs, channels and "
+        "numbers somewhere.", want_json=True, max_tokens=8000)
+
+
+def cast_and_shots(research, plan, recipe):
+    voices, faces = cast_options()
+    ex = json.loads(example_storyboard())
+    return ai.generate(
+        f"For this film plan, define the characters and the reusable shot list.\nPLAN: {json.dumps(plan)}\n"
+        f"{RULES}\nCAST: narrator \"narr\" (name null, voice \"narrator_young_male_energetic.wav\", color "
+        "[242,232,214]). New people: \"face\": null, \"voice\": null, \"cast\": {\"face_prompt\", \"voice_brief\"}, "
+        "and a distinctive simple \"desc\" (age, hair, glasses, clothes) used in prompts.\n"
+        f"Companion style: {recipe.get('companion')}.\nFORMAT EXAMPLE: chars {json.dumps(ex['chars'])}, shots "
+        f"{json.dumps(ex['shots'])}\nReturn JSON {{\"chars\": {{...}}, \"shots\": {{id: {{\"prompt\", \"who\", "
+        "\"cam\", \"fx\"}}}}}} with 30 to 45 shots: talking close-ups of each main character in several places and "
+        "moods, places without people, and key objects/moments. Short ids like s01..s45.",
+        want_json=True, max_tokens=12000)
+
+
+def chapter(research, plan, ch, chars, shots, prev_end, recipe, prefix, fixes=None, old=None):
+    ex = json.loads(example_storyboard())
+    want = [c for c in research["claims"] if c["id"] in set(ch.get("claims", []))]
+    k = next((i for i, c in enumerate(plan["chapters"]) if c["n"] == ch["n"]), 0)
+    near_ids = {x for c in plan["chapters"][max(0, k - 1):k + 2] for x in c.get("claims", [])} - set(ch.get("claims", []))
+    near = [c for c in research["claims"] if c["id"] in near_ids][:40]  # keeps each request small for free AIs
+    ask = (f"Write chapter {ch['n']} of the film \"{plan['title']}\" about {research['subject']}.\n{RULES}\n"
+           f"FORMAT: {json.dumps(recipe)}\nCHAPTER PLAN: {json.dumps(ch)}\nTHE WHOLE PLAN (for context): "
+           f"{json.dumps([{k: c[k] for k in ('n', 'title', 'goal')} for c in plan['chapters']])}\n"
+           f"PREVIOUS CHAPTER ENDED WITH: {prev_end or 'this is the opening - start with the hook: ' + plan['hook']}\n"
+           f"CHARACTERS: {json.dumps({k: {'name': v.get('name'), 'desc': v.get('desc')} for k, v in chars.items()})}\n"
+           f"SHOTS YOU MAY USE (ids): {json.dumps({k: v['prompt'][:90] for k, v in shots.items()})}\n"
+           f"CLAIMS THIS CHAPTER MUST USE:\n{claims_text({'claims': want})}\n"
+           f"OTHER CLAIMS FROM NEARBY CHAPTERS (context only):\n{claims_text({'claims': near})}\n"
+           f"FORMAT EXAMPLE (lines and beats): {json.dumps({'lines': ex['lines'], 'beats': ex['beats']})}\n")
+    if fixes:
+        ask += ("\nYOUR PREVIOUS VERSION had these problems - fix all of them, keep what was good:\n- " +
+                "\n- ".join(fixes) + f"\nPREVIOUS VERSION: {json.dumps(old, ensure_ascii=False)}\n")
+    ask += (f"\nReturn JSON {{\"lines\": [...], \"beats\": [...]}} with about {ch.get('lines', 24)} lines. Line ids "
+            f"{prefix}01, {prefix}02 ... The first beat of the chapter carries \"chapter\" as the format requires "
+            f"(numbered_cards: [{ch['n']}, title]; date_stamps: [\"\", TITLE] + caption \"{ch.get('period', '')} · "
+            f"{ch.get('place', '')}\"; progress_meter: [\"\", title] + meter).")
+    return ai.generate(ask, want_json=True, max_tokens=16000)
+
+
+CH_EDITOR = """You are the story editor of a documentary YouTube channel. Score this chapter 1-10 honestly:
+- Depth: does it explain exactly what they did (tools, order, time, cost, channels) as far as the claims allow?
+- Dialogue: real people talking to each other, not reading facts aloud?
+- Clarity: would a 14-year-old follow it? Technical terms explained in one line?
+- Honesty: no instructions/advice to the viewer, no invented facts or quotes?
+Return JSON {"score": n, "problems": ["specific fix naming line ids", ...]} (at most 8)."""
+
+FILM_EDITOR = """You are the head editor. This is the whole film's script (chapter titles and lines). Score 1-10:
+- Do the first 4 lines hook a viewer? Does every chapter make you want the next one?
+- Is the journey complete (before, spark, building, launch, growth, setbacks, after)?
+- Is it the right pace for 12-16 minutes: no padding, no repetition?
+- Does the ending land (follows the format's ending)?
+Return JSON {"score": n, "problems": [{"chapter": n, "fix": "..."}]} (at most 10)."""
+
+
+def renumber(lines, beats, prefix):
+    m = {}
+    for i, l in enumerate(lines, 1):
+        new = f"{prefix}{i:02d}"
+        m[l["id"]] = new
+        l["id"] = new
+    for b in beats:
+        b["lines"] = [m.get(x, x) for x in b.get("lines", [])]
+    return lines, beats
+
+
+def chapter_problems(sb_part, research, ch, chars, shots):
+    probs = []
+    ids = {l["id"] for l in sb_part["lines"]}
+    for b in sb_part["beats"]:
+        for x in b.get("lines", []):
+            if x not in ids:
+                probs.append(f"beat uses unknown line id {x}")
+        for s in b.get("shots", []):
+            for one in (s[5:].split("|") if s.startswith("call:") else [s]):
+                if one not in shots:
+                    probs.append(f"beat uses unknown shot {one}; use only the listed shot ids")
+    for l in sb_part["lines"]:
+        if l.get("spk") not in chars:
+            probs.append(f"{l['id']}: unknown speaker {l.get('spk')}")
+        if re.search(r"\byou (can|could|should|need to|have to)\b|\btry this\b|follow (these|this)|playbook|"
+                     r"steal the|here'?s how you", (l.get("text") or "") + " " + (l.get("sub") or ""), re.I):
+            probs.append(f"{l['id']}: speaks to the viewer with instructions/advice - describe what they did instead")
+    used = " ".join((l.get("sub") or "") + " " + l.get("text", "") for l in sb_part["lines"]).lower()
+    if ch.get("process") and not re.search(r"\d", used):
+        probs.append("this process chapter has no concrete numbers (time, cost, users...) although claims have them")
+    return probs
+
+
+def write(slug, notes=""):
+    research = json.load(open(os.path.join(ROOT, "episodes", slug, "research.json"), encoding="utf-8"))
+    led = variety.load_ledger()
+    recipe = variety.choose(led)
+    lessons = "; ".join(led.get("lessons", [])[-8:]) or "none yet"
+    log = {"made": datetime.datetime.utcnow().isoformat(), "recipe": recipe, "steps": []}
+
+    plan = outline(research, recipe, notes, lessons)
+    plan["chapters"] = plan["chapters"][:TARGET["chapters"][1]]
+    log["outline"] = plan
+    cs = cast_and_shots(research, plan, recipe)
+    chars = cs["chars"]
+    chars.setdefault("narr", {})
+    shots = cs["shots"]
+    sb = {"slug": slug, "title": plan["title"], "subject": research["subject"], "kind": "long", "recipe": recipe,
+          "film": re.sub(r"[^a-z0-9]+", "_", plan["title"].lower()).strip("_"), "chars": chars, "shots": shots}
+    fix_cast(sb)
+
+    lines, beats, prev_end = [], [], ""
+    for i, ch in enumerate(plan["chapters"]):
+        prefix = chr(ord("A") + i)
+        part, fixes, edits = None, None, 0
+        for rnd in range(4):
+            part = chapter(research, plan, ch, chars, shots, prev_end, recipe, prefix, fixes, part)
+            part["lines"], part["beats"] = renumber(part.get("lines", []), part.get("beats", []), prefix)
+            fixes = chapter_problems(part, research, ch, chars, shots)
+            fixes += [p for p in fact_gate({"lines": part["lines"], "beats": part["beats"]}, research)]
+            if not fixes and edits < 1:
+                edits += 1
+                try:
+                    rev = ai.generate(CH_EDITOR + "\nCHAPTER: " + json.dumps(
+                        [{"id": l["id"], "spk": l["spk"], "line": l.get("sub") or l["text"]} for l in part["lines"]],
+                        ensure_ascii=False) + "\nCLAIMS IT SHOULD USE:\n" + claims_text(
+                        {"claims": [c for c in research["claims"] if c["id"] in set(ch.get("claims", []))]}),
+                        want_json=True, max_tokens=2000)
+                    log["steps"].append({"chapter": ch["n"], "editor": rev})
+                    if rev.get("score", 10) < 8:
+                        fixes = [f"editor: {p}" for p in rev.get("problems", [])]
+                except Exception as e:
+                    print(f"[longform] chapter editor unavailable: {e}", flush=True)
+            log["steps"].append({"chapter": ch["n"], "round": rnd + 1, "model": ai.last_model, "problems": fixes})
+            print(f"[longform] chapter {ch['n']} round {rnd + 1}: {len(fixes)} problems ({ai.last_model})",
+                  flush=True)
+            if not fixes:
+                break
+        lines += part["lines"]
+        beats += part["beats"]
+        prev_end = " / ".join((l.get("sub") or l["text"]) for l in part["lines"][-3:])
+
+    sb.update(lines=lines, beats=beats)
+    # whole-film editor: rewrite the chapters it flags (once)
+    try:
+        rev = ai.generate(FILM_EDITOR + "\n" + "\n".join(
+            f"[{b['chapter'][1] if b.get('chapter') else ''}] " + " ".join(
+                (next(l for l in lines if l["id"] == x).get("sub") or "") for x in b.get("lines", []))
+            for b in beats)[:30000], want_json=True, max_tokens=3000)
+        log["film_editor"] = rev
+        if rev.get("score", 10) < 8:
+            for p in rev.get("problems", [])[:4]:
+                n = int(p.get("chapter", 0))
+                if 1 <= n <= len(plan["chapters"]):
+                    prefix = chr(ord("A") + n - 1)
+                    old = {"lines": [l for l in lines if l["id"].startswith(prefix)],
+                           "beats": [b for b in beats if b.get("lines") and b["lines"][0].startswith(prefix)]}
+                    new = chapter(research, plan, plan["chapters"][n - 1], chars, shots, "", recipe, prefix,
+                                  [p.get("fix", "")], old)
+                    new["lines"], new["beats"] = renumber(new.get("lines", []), new.get("beats", []), prefix)
+                    if not chapter_problems(new, research, plan["chapters"][n - 1], chars, shots) and \
+                            not fact_gate(new, research):
+                        lines = [l for l in lines if not l["id"].startswith(prefix)]
+                        beats = [b for b in beats if not (b.get("lines") and b["lines"][0].startswith(prefix))]
+                        # put the chapter back in order
+                        lines = sorted(lines + new["lines"], key=lambda l: l["id"])
+                        beats = sorted(beats + new["beats"], key=lambda b: b["lines"][0] if b.get("lines") else "")
+            sb.update(lines=lines, beats=beats)
+    except Exception as e:
+        print(f"[longform] film editor unavailable: {e}", flush=True)
+
+    # recap, trailer, labels
+    extra = ai.generate(
+        "For this film, return JSON {\"recap\": [3-6 short past-tense items about what the person did], "
+        "\"trailer\": {\"hook\": \"top text, max 9 words\", \"segments\": [[[line ids], \"crop\", 0.5, null], ...]} "
+        "(5-8 segments of the most gripping lines), \"label\": \"short on-screen note, e.g. 'Dramatised · real "
+        "story · facts from public sources'\", \"disclaimer\": \"one sentence: dramatised, real people shown as "
+        "generic animated characters, facts from public sources\", \"seed\": 4000-9000, \"sources\": [urls]}.\n"
+        "LINES: " + json.dumps([{"id": l["id"], "line": l.get("sub") or l["text"]} for l in sb["lines"]],
+                               ensure_ascii=False)[:30000], want_json=True, max_tokens=3000)
+    sb.update({k: extra[k] for k in ("recap", "trailer", "label", "disclaimer", "seed", "sources") if k in extra})
+    problems = SB.check(sb, draft=True) + fact_gate(sb, research)
+    n = len(sb["lines"])
+    if not TARGET["lines"][0] <= n <= TARGET["lines"][1] + 15:
+        problems.append(f"{n} lines (target {TARGET['lines'][0]}-{TARGET['lines'][1]})")
+    log["final_problems"] = problems
+    d = os.path.join(ROOT, "episodes", slug)
+    json.dump(sb, open(os.path.join(d, "storyboard.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    json.dump(log, open(os.path.join(d, "writer_log.json"), "w"), indent=1, ensure_ascii=False)
+    print(f"[longform] {n} lines, {len(sb['shots'])} shots, {len(plan['chapters'])} chapters; "
+          f"problems left: {problems[:10] or 'none'}", flush=True)
+    return sb, problems
+
+
+if __name__ == "__main__":
+    s, left = write(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "")
+    from studio.writer import script_text
+    print(script_text(s))
