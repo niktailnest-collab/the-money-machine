@@ -326,15 +326,27 @@ def advance(st, slug):
 
 
 # ---------------------------------------------------------------- owner commands
-def current(st):
+def current(st, arg=""):
+    """The video a command is about: one named in the command (/approve notebooklm), else the current one if it is
+    waiting for the owner, else the one that has waited longest. Lets a Short and a film wait at the same time."""
+    vids = st["videos"]
+    words = arg.lower().split()
+    named = [s for s in vids if words and any(w in s for w in words) and vids[s].get("step") not in ("done", "stopped")]
+    if named:
+        return named[0], vids[named[0]]
     c = st.get("current")
-    return (c, st["videos"][c]) if c and c in st["videos"] else (None, None)
+    if c in vids and vids[c].get("waiting"):
+        return c, vids[c]
+    waiting = sorted((x.get("since", ""), s) for s, x in vids.items() if x.get("waiting"))
+    if waiting:
+        return waiting[0][1], vids[waiting[0][1]]
+    return (c, vids[c]) if c in vids else (None, None)
 
 
 def cmd(st, text):
     parts = text.strip().split(maxsplit=1)
     c, arg = parts[0].lower().split("@")[0], (parts[1] if len(parts) > 1 else "")
-    slug, v = current(st)
+    slug, v = current(st, arg if c in ("/approve", "/stop") else "")
     if c in ("/help", "/start"):
         say(__doc__.split("Owner commands (Telegram):")[1].strip())
     elif c == "/status":
@@ -456,7 +468,7 @@ def cmd(st, text):
         st["tools_run"] = dispatch("studio_step.yml")
         say("🔎 Looking for AI tools worth an honest Short. List in a few minutes.")
     elif c == "/toolshort":
-        if v and v["step"] not in ("done", "stopped"):
+        if v and v["step"] not in ("done", "stopped", "film_review", "script_review"):
             say(f"Already working on {v.get('title', slug)} ({v['step']}). Send /stop first to drop it.")
             return
         tools = st.get("tools", [])
@@ -605,8 +617,29 @@ def shorts_day(st):
         "until Google's audit of the YouTube project lets uploads go public).")
 
 
+def adopt_requests(st):
+    """ops/ADD_VIDEOS.json: videos prepared outside the conductor (e.g. a rebuilt film, a written Short) to take
+    over at a given step. Each: {"slug", "name", "product", "title", "kind", "step", "waiting", tags..., "say"}."""
+    p = os.path.join(ROOT, "ops", "ADD_VIDEOS.json")
+    if not os.path.exists(p):
+        return
+    for x in json.load(open(p)):
+        slug = x.pop("slug")
+        msg = x.pop("say", None)
+        st["videos"][slug] = {"history": [], **x, "since": NOW}
+        st["current"] = st.get("current") or slug
+        if msg:
+            say(msg)
+    os.remove(p)
+    subprocess.run(["git", "rm", "-q", "--cached", "ops/ADD_VIDEOS.json"], cwd=ROOT)
+
+
 def main():
     st = load_state()
+    try:
+        adopt_requests(st)
+    except Exception as e:
+        print(f"[conductor] add videos: {e}", flush=True)
     try:
         msgs = read_telegram(st)
     except Exception as e:
