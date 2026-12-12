@@ -38,7 +38,15 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: python studio/picker.py "$EP" /tmp/kk/out/shots /tmp/face.task $DRY
+        run: |
+          if [ -f /tmp/kk/out/kaggle_pick.json ]; then  # already judged on the Kaggle GPU (no outside AI quota needed)
+            echo "Using the picks made on the Kaggle GPU"
+            if [ "$DRY" = "dry" ]; then cp /tmp/kk/out/kaggle_pick.json episodes/$EP/pick_ai.json
+            else cp /tmp/kk/out/kaggle_pick.json episodes/$EP/pick.json; fi
+            cp /tmp/kk/out/kaggle_pick_report.md episodes/$EP/pick_report.md
+          else
+            python studio/picker.py "$EP" /tmp/kk/out/shots /tmp/face.task $DRY
+          fi
       - name: Save, and start the cut if asked
         run: |
           git config user.name "money-machines-bot"; git config user.email "bot@users.noreply.github.com"

@@ -140,6 +140,18 @@ def _retry_after(e, raw):
 def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192, retries=2):
     global last_model
     tried = []
+    if images and os.environ.get("LOCAL_VL") == "1" and "local" not in _spent:  # on Kaggle: the GPU's own vision AI
+        try:
+            from studio import local_vl
+            text = local_vl.generate(prompt, images, max_tokens)
+            last_model = f"local:{local_vl.name()}"
+            return parse_json(text) if want_json else text
+        except (json.JSONDecodeError, KeyError, IndexError) as e:
+            tried.append(f"local bad answer ({type(e).__name__})")
+        except Exception as e:
+            tried.append(f"local {type(e).__name__}")
+            if "no local vision model" in str(e):
+                _spent.add("local")
     order = [("gemini", m) for m in models("gemini")]
     if not search and not images:  # backups can't search Google
         order += [("groq", m) for m in models("groq")] + [("openrouter", m) for m in models("openrouter")]

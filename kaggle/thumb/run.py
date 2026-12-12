@@ -75,6 +75,21 @@ def main():
             kind = next((x["kind"] for x in plan["paint"] if x["id"] == iid), "bg")
             if kind in sess and f.endswith(".png"):
                 remove(Image.open(f"{OUT}/thumb/{f}"), session=sess[kind]).save(f"{OUT}/thumb/{f[:-4]}_cut.png")
+    # build the thumbnails right here, judged by the GPU's own vision AI (no outside quota)
+    W = "/kaggle/working"
+    try:
+        subprocess.run("pip install -q -U bitsandbytes accelerate 'transformers>=4.57' opencv-python-headless",
+                       shell=True)
+        subprocess.run(f"rm -rf {W}/repo && git clone -q --depth 1 https://github.com/niktailnest-collab/"
+                       f"the-money-machine {W}/repo", shell=True)
+        env = dict(os.environ, LOCAL_VL="1", PYTHONPATH=f"{W}/repo")
+        for ep in EPISODE.split(","):
+            OUT = f"{W}/out/{ep}"
+            subprocess.run(f"cd {W}/repo && python studio/thumbnail.py {ep} {OUT} {OUT}/built && "
+                           f"cp episodes/{ep}/thumb_choice.json {OUT}/built/", shell=True, env=env)
+        subprocess.run(f"rm -rf {W}/repo", shell=True)
+    except Exception as e:  # GitHub builds them instead
+        print("building on the GPU failed:", e, flush=True)
     stats["total_s"] = round(time.time() - t0, 1)
     json.dump(stats, open("/kaggle/working/out/stats.json", "w"))
 

@@ -70,6 +70,27 @@ for j in jobs:
 '''
 
 
+def pick_on_gpu(W, OUT):
+    """Judge every painted take right here with the GPU's own vision AI (studio/local_vl.py): no outside quota.
+    Writes OUT/kaggle_pick.json + kaggle_pick_report.md for the pick workflow."""
+    import os
+    import subprocess
+
+    def sh(cmd):
+        subprocess.run(cmd, shell=True)
+    sh("pip install -q -U bitsandbytes accelerate 'transformers>=4.57' mediapipe")
+    sh(f"rm -rf {W}/repo && git clone -q --depth 1 https://github.com/niktailnest-collab/the-money-machine {W}/repo")
+    face = f"{W}/face.task"
+    sh(f"curl -sSL -o {face} https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/"
+       "float16/1/face_landmarker.task")
+    env = dict(os.environ, LOCAL_VL="1", PYTHONPATH=f"{W}/repo")
+    r = subprocess.run(f"cd {W}/repo && python studio/picker.py {EPISODE} {OUT}/shots {face}", shell=True, env=env)
+    ep = f"{W}/repo/episodes/{EPISODE}"
+    if r.returncode == 0 and os.path.exists(f"{ep}/pick.json"):
+        sh(f"cp {ep}/pick.json {OUT}/kaggle_pick.json && cp {ep}/pick_report.md {OUT}/kaggle_pick_report.md")
+    sh(f"rm -rf {W}/repo")
+
+
 def main():
     sb, NEW_SHOTS, LINES, VOICE_REF, CHARS = storyboard()
     import gc
@@ -166,6 +187,13 @@ def main():
         log("voices_s", round(time.time() - tv, 1))
     vlog.close()
     print(open(f"{OUT}/voice/voice.log").read()[-4000:], flush=True)
+    if os.listdir(f"{OUT}/shots"):
+        tp = time.time()
+        try:
+            pick_on_gpu(W, OUT)
+        except Exception as e:  # the GitHub picker (online AIs) is the backup
+            print("GPU picker failed:", type(e).__name__, e, flush=True)
+        log("pick_s", round(time.time() - tp, 1))
     log("total_s", round(time.time() - t0, 1))
     sh(f"rm -rf {W}/cbenv /root/.cache/uv {W}/*.py {W}/*.json {W}/*.wav {W}/*.png")
 

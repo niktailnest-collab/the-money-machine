@@ -463,5 +463,22 @@ def make(slug, pdir, out):
     return choice
 
 
+def adopt(slug, built, out):
+    """Take thumbnails already built on the Kaggle GPU: copy them and record the chosen one in the history."""
+    import shutil
+    os.makedirs(out, exist_ok=True)
+    for f in os.listdir(built):
+        if f.endswith((".png", ".jpg")):
+            shutil.copy(os.path.join(built, f), out)
+    choice = json.load(open(os.path.join(built, "thumb_choice.json")))
+    json.dump(choice, open(os.path.join(ROOT, "episodes", slug, "thumb_choice.json"), "w"), indent=1)
+    o = choice["options"][choice["chosen"] - 1]
+    remember(slug, Image.open(os.path.join(out, "thumbnail.png")).convert("RGB"), o)
+    return choice
+
+
 if __name__ == "__main__":
-    print(json.dumps(make(sys.argv[1], sys.argv[2], sys.argv[3]), indent=1))
+    if len(sys.argv) > 4 and sys.argv[4] == "adopt":
+        print(json.dumps(adopt(sys.argv[1], os.path.join(sys.argv[2], "built"), sys.argv[3]), indent=1))
+    else:
+        print(json.dumps(make(sys.argv[1], sys.argv[2], sys.argv[3]), indent=1))

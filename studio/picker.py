@@ -130,7 +130,9 @@ def judge_batch(sb, batch, talk):
     return out
 
 
-def pick(slug, shots_dir, face_model=None, takes=4, dry=False, per_call=3):
+def pick(slug, shots_dir, face_model=None, takes=4, dry=False, per_call=None):
+    if per_call is None:  # the local GPU model judges best one shot at a time; free online AIs get 3 per request
+        per_call = 1 if os.environ.get("LOCAL_VL") == "1" else 3
     sb = SB.load(slug)
     talk = talking_shots(sb)
     old = {}
@@ -216,6 +218,7 @@ def _finish(sid, best, files, talk, face_model, old, picks, report, redo, r):
 
 
 if __name__ == "__main__":
-    p, r = pick(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None,
+    fm = sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] not in ("none", "") else None
+    p, r = pick(sys.argv[1], sys.argv[2], fm,
                 dry=len(sys.argv) > 4 and sys.argv[4] == "dry")
     print("redo:", r or "none")

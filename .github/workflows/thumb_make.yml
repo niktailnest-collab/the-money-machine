@@ -33,7 +33,11 @@ jobs:
           mkdir -p k && gh release download "$TAG" --repo ${{ github.repository }} -D k -p outputs.zip
           cd k && unzip -q outputs.zip && cd ..
           SRC=$(dirname $(find k -path "*$EP/thumbnail.json" | head -1))
-          python studio/thumbnail.py "$EP" "$SRC" thumbs_out
+          if [ -f "$SRC/built/thumb_choice.json" ]; then  # already built on the Kaggle GPU
+            python studio/thumbnail.py "$EP" "$SRC" thumbs_out adopt
+          else
+            python studio/thumbnail.py "$EP" "$SRC" thumbs_out
+          fi
       - name: Publish
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
