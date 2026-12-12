@@ -11,3 +11,10 @@
 | Telegram test message refused | The chat ID is wrong or the bot was never started | Use your own ID from @userinfobot in `TELEGRAM_CHAT_ID`, and press Start on the bot |
 | Groq says 403 | Groq blocks requests with no program name | Send a User-Agent header (already done in the key check) |
 | A voice sounds like the wrong gender | Pitch numbers can mislead | The owner picks by ear; recast with more seeds |
+
+## "AI busy or out of free quota" when picking takes or thumbnails
+Google's free vision AI allows only a few requests a day, and free OpenRouter vision models are often overloaded.
+So paintings are now judged on the Kaggle GPU itself by an open model (Qwen3-VL, `studio/local_vl.py`), right after
+painting: the film job writes `kaggle_pick.json`, the thumbnail job builds the thumbnails, and the GitHub
+workflows just use them. The online AIs are only a backup. If the Kaggle picker failed, the pick workflow falls
+back to the online AIs; if those are out too, the conductor retries after 30, 90 and 240 minutes.
