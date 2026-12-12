@@ -1,0 +1,51 @@
+name: Shorts - rebuild a film's Shorts and release everything for upload
+
+# ops/REBUILD: line 1 = slug, line 2 = the film release to start from (film-<slug>-N).
+# Builds the trailer + every Short in the storyboard from the film's clean picture and mix, makes the description,
+# and publishes a new film release (film + Shorts + description). If episodes/<slug>/thumbs/ exists (thumbnails
+# chosen by hand), it also publishes them as a thumbs release. Writes both tags to ops/REBUILD_DONE.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["ops/REBUILD"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "EP=$(sed -n 1p ops/REBUILD | tr -d '[:space:]')" >> $GITHUB_ENV
+          echo "SRC=$(sed -n 2p ops/REBUILD | tr -d '[:space:]')" >> $GITHUB_ENV
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - run: pip install -q numpy scipy opencv-python-headless pillow soundfile
+      - name: Build
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p f out
+          gh release download "$SRC" --repo ${{ github.repository }} -D f
+          FILM=$(python -c "import json;print(json.load(open('episodes/$EP/storyboard.json'))['film'])")
+          python studio/trailer.py "$EP" f out all
+          cp f/$FILM.mp4 f/timeline.json out/
+          if [ -f episodes/$EP/description.md ]; then python studio/describe.py "$EP" f/timeline.json out/description.txt > /dev/null; fi
+          ls -la out
+      - name: Publish
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          FT="film-${EP}-r${{ github.run_number }}"
+          gh release create "$FT" out/* --prerelease --repo ${{ github.repository }} --title "$EP: film + Shorts (rebuild ${{ github.run_number }})" --notes "Film, trailer Short, cut-down Shorts, description."
+          TT=""
+          if [ -d episodes/$EP/thumbs ]; then
+            TT="thumbs-${EP}-r${{ github.run_number }}"
+            gh release create "$TT" episodes/$EP/thumbs/* --prerelease --repo ${{ github.repository }} --title "Thumbnails $EP (chosen)" --notes "thumbnail.png = the chosen one"
+          fi
+          printf "%s\n%s\n%s\n" "$EP" "$FT" "$TT" > ops/REBUILD_DONE
+          git config user.name "money-machines-bot"; git config user.email "bot@users.noreply.github.com"
+          git add ops/REBUILD_DONE && git commit -q -m "Rebuilt $EP: $FT $TT" && git pull -q --rebase && git push -q

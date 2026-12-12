@@ -2,7 +2,7 @@ TITLE
 He Lost His Business Overnight. Then He Built an AI App in One Weekend. | Money & Machines
 
 DESCRIPTION
-Tony Dinh spent two years building Black Magic, a Twitter tool making about $14,000 a month. Then Twitter's new API price made it impossible to run, and he had to sell. Weeks later, OpenAI opened ChatGPT to developers, and in one weekend he built TypingMind. This is his story in order: the perfect app nobody used, the first $9 sale, quitting his job, the crash, the weekend, launch week, and the climb to $1 million a year.
+Tony Dinh spent two years building Black Magic, a Twitter tool making about $14,000 a month. Then Twitter's new API price made it impossible to run, and he had to sell. Weeks later, OpenAI opened ChatGPT to developers, and in one weekend he built TypingMind. This is his story in order: the perfect app nobody used, the first $9 sale, quitting his job, the crash, the weekend, launch week, and the climb past $1 million in a single year.
 
 This is a dramatised animated story based on Tony Dinh's public interviews and posts. Mai is a fictional friend, and most dialogue is dramatised. Lines in quotes are his own published words: "That was my first dollar earned through the internet!", "I would have totally paid $5K/month if this had been announced one month earlier", "The biggest and most successful product I've ever built" and "Decouple your input from your output". The voices are original AI voices, not real people's. Revenue figures are self-reported. This video shows what one person did; it is not financial advice.
 

@@ -419,10 +419,9 @@ def cmd(st, text):
                 write_file("episodes/UPLOAD", f"{slug}\n{v['film_tag']}\n{v.get('thumbs_tag', '')}\n# {NOW}\n")
                 commit_push(f"Conductor: upload {slug}")
                 set_step(v, "upload", dispatch("film_upload.yml"))
-            else:
-                say("✅ Film approved. YouTube isn't connected yet, so upload it yourself from the link above "
-                    "(the description file has the title, text and settings).")
-                set_step(v, "done")
+            else:  # keep it waiting: once the YouTube keys are in, /approve again uploads it
+                say("✅ Film approved, but YouTube isn't connected yet (secrets YT_CLIENT_ID, YT_CLIENT_SECRET, "
+                    "YT_REFRESH_TOKEN). Add them, then send /approve again and I'll upload it.")
         elif v["step"] == "cast_review":
             say("Pick faces and voices first, e.g. /cast tony 2 1")
     elif c == "/change":
