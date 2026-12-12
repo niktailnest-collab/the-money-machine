@@ -159,7 +159,20 @@ def recipe_for(seed=None):
     rng = random.Random(seed)
     shorts = [v for v in variety.load_ledger()["videos"] if v.get("short_kind") == "tool"]
     last = shorts[-1].get("recipe", {}) if shorts else {}
-    short = {d: rng.choice([o for o in opts if o != last.get(d)] or list(opts)) for d, opts in FORMATS.items()}
+    # learn from results: Shorts that people watched further (average view %) count as wins for their formats
+    scored = [v for v in shorts if v.get("results", {}).get("avg_view_pct") is not None]
+    med = sorted(v["results"]["avg_view_pct"] for v in scored)[len(scored) // 2] if scored else None
+    beta = {d: {o: [1.0, 1.0] for o in opts} for d, opts in FORMATS.items()}
+    for v in scored:
+        win = 1.0 if v["results"]["avg_view_pct"] >= med else 0.0
+        for d, o in v.get("recipe", {}).items():
+            if d in beta and o in beta[d]:
+                beta[d][o][0] += win
+                beta[d][o][1] += 1 - win
+    short = {}
+    for d, opts in FORMATS.items():
+        pool = [o for o in opts if o != last.get(d)] or list(opts)
+        short[d] = rng.choice(pool) if rng.random() < 0.3 else max(pool, key=lambda o: rng.betavariate(*beta[d][o]))
     fm = variety.FORMATS["dimensions"]
     film = {"structure": "chronological", "voice_of_story": "narrator", "companion": "solo",
             "chapter_style": "numbered_cards", "ending": "callback",

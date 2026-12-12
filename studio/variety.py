@@ -84,9 +84,9 @@ def option_scores(ledger):
     sc = {d: {o: [1.0, 1.0] for o in opts} for d, opts in FORMATS["dimensions"].items()}
     for v in ledger["videos"]:
         s = v.get("results", {}).get("score")
-        if s is None:
+        if s is None or v.get("kind", "long") != "long":  # Shorts learn separately (tool_shorts / shorts_plan)
             continue
-        for d, o in v["recipe"].items():
+        for d, o in v.get("recipe", {}).items():
             if d in sc and o in sc[d]:
                 sc[d][o][0] += s
                 sc[d][o][1] += 1 - s
@@ -111,7 +111,8 @@ def choose(ledger, seed=None, tries=500):
 
 def learn(ledger):
     """Turn raw results into a 0..1 score per video, relative to the channel's own median (needs 2+ videos)."""
-    vids = [v for v in ledger["videos"] if v.get("results", {}).get("views", 0) >= 100]
+    vids = [v for v in ledger["videos"] if v.get("results", {}).get("views", 0) >= 100
+            and v.get("kind", "long") == "long"]  # long videos are compared with long videos only
     if len(vids) < 2:
         return ledger
 

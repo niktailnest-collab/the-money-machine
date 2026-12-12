@@ -131,6 +131,8 @@ def main():
                 continue
             try:
                 v["results"] = results_for(tok, v["youtube_id"], v.get("published", v["made"]))
+                if v.get("kind", "long") != "long":
+                    continue  # Shorts: their results feed tool_shorts' format learning, not the film lessons
                 lesson = drop_lessons(v, v["results"])
                 if lesson and lesson.strip() not in led.setdefault("lessons", []):
                     led["lessons"].append(lesson.strip())
