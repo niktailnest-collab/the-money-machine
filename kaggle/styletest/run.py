@@ -13,9 +13,8 @@ REPO_RAW = "https://raw.githubusercontent.com/niktailnest-collab/the-money-machi
 SHOTS = ["o1", "s1", "s2", "x1", "d2", "l1"]
 OLD_STYLE = ("anime film still, cel shaded, clean line art, soft cinematic lighting, high detail, "
              "beautiful anime background art")
-NEW_STYLE = ("masterpiece, high score, great score, absurdres, anime screencap, modern anime illustration, detailed "
-             "clean line art, cel shading with soft gradients, highly detailed background, dramatic cumulus clouds, "
-             "beautiful harmonious colours, expressive eyes, subtle film grain")
+NEW_STYLE = ("anime illustration, clean line art, soft cel shading, detailed background, expressive eyes, "
+             "masterpiece, high score, great score, absurdres")
 NEG = ("lowres, bad anatomy, bad hands, extra fingers, missing fingers, extra arms, deformed, blurry, text, "
        "watermark, logo, signature, worst quality, low quality, jpeg artifacts, 3d, realistic photo")
 
@@ -38,8 +37,7 @@ def main():
     blank = Image.new("RGB", (224, 224), (128, 128, 128))
     enc = CLIPVisionModelWithProjection.from_pretrained("h94/IP-Adapter", subfolder="models/image_encoder",
                                                         torch_dtype=torch.float16)
-    for name, model, style, scale in (("old_sdxl", "stabilityai/stable-diffusion-xl-base-1.0", OLD_STYLE, 0.45),
-                                      ("animagine4", "cagliostrolab/animagine-xl-4.0", NEW_STYLE, 0.4)):
+    for name, model, style, scale in (("animagine4", "cagliostrolab/animagine-xl-4.0", NEW_STYLE, 0.4),):
         pipe = StableDiffusionXLPipeline.from_pretrained(model, image_encoder=enc, torch_dtype=torch.float16,
                                                          use_safetensors=True).to("cuda")
         pipe.scheduler = DPMSolverMultistepScheduler.from_config(pipe.scheduler.config, use_karras_sigmas=True)
@@ -54,7 +52,8 @@ def main():
                 pr = pr.replace("{" + k + "}", c.get("desc", k))
             pipe.set_ip_adapter_scale(scale if who else 0.0)
             for k in range(2):
-                pipe(f"{style}, {pr}", negative_prompt=NEG, ip_adapter_image=faces.get(who, blank) if who else blank,
+                text = f"{pr}, {style}" if name == "animagine4" else f"{style}, {pr}"
+                pipe(text, negative_prompt=NEG, ip_adapter_image=faces.get(who, blank) if who else blank,
                      width=1344, height=768, num_inference_steps=28, guidance_scale=6.0,
                      generator=torch.Generator("cuda").manual_seed(3100 + 17 * i + k)
                      ).images[0].save(f"/kaggle/working/out/{name}/{sid}_{k}.png")
