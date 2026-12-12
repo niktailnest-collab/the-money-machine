@@ -16,7 +16,9 @@ def all_storyboards():
 def test_every_storyboard_passes():
     assert all_storyboards(), "no storyboards found"
     for p in all_storyboards():
-        assert SB.check(SB.load(p)) == [], p
+        sb = SB.load(p)
+        draft = any(c.get("cast") and not c.get("face") for c in sb["chars"].values())  # still waiting for casting
+        assert SB.check(sb, draft=draft) == [], p
 
 
 def test_gate_catches_mistakes():
@@ -39,9 +41,10 @@ def test_prompt_fills_in_characters():
 
 
 def test_variety_gate_blocks_a_copy():
-    sb = copy.deepcopy(SB.load(all_storyboards()[0]))
+    from studio import variety
+    made = {v["slug"] for v in variety.load_ledger()["videos"]}
+    sb = copy.deepcopy(SB.load(next(p for p in all_storyboards() if os.path.basename(os.path.dirname(p)) in made)))
     sb["slug"] = "a-new-video"
     assert any("too close" in p for p in SB.check(sb))
-    from studio import variety
     sb["recipe"] = variety.choose(variety.load_ledger(), seed=1)
     assert not any("too close" in p for p in SB.check(sb))
