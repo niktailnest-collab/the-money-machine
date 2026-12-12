@@ -42,8 +42,11 @@ RULES = """SHORT RULES (owner, locked):
 - 9 to 14 lines, 110 to 150 spoken words in total (about 40-50 seconds). Line 1 is the hook and must work in 2 seconds.
 - ONE idea. Plain words a 14-year-old understands. The host speaks most lines to the viewer; the narrator "narr"
   may say at most 2 short lines.
-- Only facts from the CLAIMS list; any number in 'sub' must come from a claim. Prices and limits: say "as of
-  {month}". Include ONE honest limitation or downside from the claims.
+- Only facts from the CLAIMS list; any number in 'sub' must come from a claim. Prices, limits, plans and model
+  names change fast: use them ONLY from claims marked RECENT, and say "as of {month}". Never present an OLD claim
+  as current. Include ONE honest limitation or downside from the claims.
+- ONE idea, told as a tiny story or a clear contrast, not a list of features. Pick the single most surprising
+  true thing and build the Short around it.
 - No hype words (insane, game-changer, crazy), no "this will make you money", no advice to buy, not sponsored-
   sounding. Never claim we tested it ourselves unless a claim says so; say what reviewers or the makers report.
 - The last line loops back to the hook (a viewer re-watching should feel it connect) or asks one honest question.
@@ -55,6 +58,15 @@ FORMAT RULES (locked look):
   show the use case (a desk, a city, a document, a studio).
 - Every beat uses 1 shot; a line with "talk": "<shot id>" only when the host's face is in that shot.
 - Moods: intro lift build hype tension outro. Sound effects: pop ping click whoosh chime."""
+
+
+EDITOR = """You are the editor of a YouTube Shorts channel. Judge this Short script honestly (score 1-10):
+- Would the first line stop a scroll in 2 seconds? (a question, a surprise or a contrast - not a dry fact)
+- Is it ONE idea told as a tiny story or contrast, not a list of features?
+- Does every line earn its place? Plain words? Does the last line loop back or ask one honest question?
+- Honesty: is anything presented as current that comes from an OLD claim? Any hype or advice?
+Return JSON {"score": n, "problems": ["specific fix", ...]}. Score 8+ only if you would watch it to the end.
+SCRIPT: """
 
 
 def topics(n=5):
@@ -164,6 +176,9 @@ def finish(sb, slug):
     sb["disclaimer"] = (f"Not sponsored. Mai is a fictional animated host. Facts are from the tool's public pages and "
                         f"reviews as of {datetime.date.today():%B %Y}; prices and features change.")
     sb["shorts"] = []  # it IS the Short: no extra cut-downs
+    from studio.storyboard import FX
+    for sh in sb.get("shots", {}).values():  # sound effects sometimes land in the picture effects: drop them
+        sh["fx"] = [f for f in sh.get("fx", []) if f in FX]
     if not sb.get("recap"):
         sb["recap"] = [sb.get("title", slug)]  # only used by the 16:9 by-product, never by the Short
     talk = {l["id"]: l.get("talk") for l in sb.get("lines", [])}
@@ -182,7 +197,12 @@ def write(slug, notes=""):
     d = os.path.join(ROOT, "episodes", slug)
     research = json.load(open(os.path.join(d, "research.json"), encoding="utf-8"))
     recipe, film_recipe = recipe_for()
-    claims = "\n".join(f"{c['id']} [{c.get('date', '')}] {c['claim']} | quote: \"{c['quote']}\""
+    year = datetime.date.today().year
+
+    def age(c):
+        m = re.match(r"(\d{4})", str(c.get("date") or ""))
+        return "RECENT" if m and int(m.group(1)) >= year - 1 else ("OLD" if m else "undated")
+    claims = "\n".join(f"{c['id']} [{c.get('date') or ''} {age(c)}] {c['claim']} | quote: \"{c['quote']}\""
                        + (" (self-reported)" if c.get("self_reported") else "") for c in research["claims"])
     rules = RULES.replace("{month}", f"{datetime.date.today():%B %Y}")
     ex = json.loads(writer.example_storyboard())
@@ -196,7 +216,8 @@ def write(slug, notes=""):
               "words), seed (4000-9000), shots, lines, beats, sources (URLs used).")
     sb = ai.generate(prompt, want_json=True, max_tokens=12000)
     log = {"made": datetime.datetime.utcnow().isoformat(), "recipe": recipe, "rounds": []}
-    for rnd in range(5):
+    edits = 0
+    for rnd in range(7):
         sb = finish(sb, slug)
         sb["recipe"], sb["short_recipe"], sb["kind"] = film_recipe, recipe, "tool_short"
         problems = SB.check(sb, draft=True) + writer.fact_gate(sb, research)
@@ -208,6 +229,17 @@ def write(slug, notes=""):
             problems.append(f"{len(sb.get('lines', []))} lines; a Short needs 9-14")
         if re.search(r"insane|game.?changer|crazy|make money|get rich|you should buy", json.dumps(sb["lines"]), re.I):
             problems.append("hype or advice words in the lines (rules forbid them)")
+        if not problems and edits < 2:  # mechanically fine: an editor judges it as a Short people would watch
+            edits += 1
+            try:
+                rev = ai.generate(EDITOR + json.dumps({"hook": sb.get("hook"), "lines": [
+                    {"spk": l["spk"], "text": l.get("sub") or l["text"]} for l in sb["lines"]]}, ensure_ascii=False)
+                    + "\nCLAIMS WITH DATES:\n" + claims[:8000], want_json=True, max_tokens=2000)
+                log.setdefault("editor", []).append(rev)
+                if rev.get("score", 10) < 8:
+                    problems = [f"editor: {p}" for p in rev.get("problems", [])]
+            except Exception as e:
+                print(f"[tool] editor unavailable: {e}", flush=True)
         log["rounds"].append({"model": ai.last_model, "problems": problems})
         print(f"[tool] round {rnd + 1}: {len(problems)} problems ({ai.last_model})", flush=True)
         if not problems:
