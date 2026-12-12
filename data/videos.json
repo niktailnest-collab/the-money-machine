@@ -56,7 +56,14 @@
      "tony"
     ]
    },
-   "results": {}
+   "results": {},
+   "thumb": {
+    "layout": "before_after",
+    "emotion": "proud_grin",
+    "text": "short",
+    "light": "golden",
+    "accent": "lime"
+   }
   }
  ],
  "lessons": []
