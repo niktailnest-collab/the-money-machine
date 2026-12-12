@@ -33,6 +33,8 @@ def framing(sb, tl, ids, pick):
     beat = next((b for b in tl if any(l[0] == ids[0] for l in b["lines"])), None)
     if beat and any(s.startswith("call:") for s in beat["shots"]):
         return "call", 0.5
+    if beat and beat["shots"][0].startswith("media:"):
+        return "full", 0.5  # app footage is shown whole, not cropped
     sid = beat["shots"][0] if beat else None
     face = pick.get(sid, {}).get("face") if sid else None
     if face:

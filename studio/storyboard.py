@@ -12,7 +12,7 @@ Format (all keys required unless marked optional):
                 cam (optional: push pull panr panl rise still), fx (optional list), amb (optional: rain waves crowd room)}}
   lines:  [{id, spk (char id), text (spoken, numbers in words), sub (optional subtitle), ex, cfg (voice settings),
             inner (optional: a thought), talk (optional: shot id, or "L"/"R" side of a call), face (optional extras)}]
-  beats:  [{lines [ids] or pause (seconds), shots ["id" | "call:LEFT|RIGHT" | "end"], mood,
+  beats:  [{lines [ids] or pause (seconds), shots ["id" | "call:LEFT|RIGHT" | "media:<file>" | "end"], mood,
             optional: chapter [num, title], caption, badges [[text, at]], chips [[text, at, note]],
             sfx [[kind, at]], bigtitle, recap (bool), label (bool),
             chat [[char id, text, at 0..1]] (chat bubbles), meter [label, value] (progress counter)}]
@@ -108,6 +108,13 @@ def check(sb, repo=ROOT, draft=False):
         sides = set()
         for sh in b["shots"]:
             if sh == "end":
+                continue
+            if sh.startswith("media:"):  # official press-kit material (studio/press_kit.py)
+                mp = os.path.join(ROOT, "episodes", sb.get("slug", ""), "media", "media.json")
+                ok = os.path.exists(mp) and any(m["file"] == sh[6:] and m.get("allowed")
+                                                for m in json.load(open(mp))["items"])
+                if not ok:
+                    errs.append(f"beat {i}: '{sh}' is not an approved press-kit file in media/media.json")
                 continue
             parts = sh[5:].split("|") if sh.startswith("call:") else [sh]
             if sh.startswith("call:"):

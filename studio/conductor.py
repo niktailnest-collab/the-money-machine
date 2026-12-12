@@ -250,7 +250,26 @@ def advance(st, slug):
         problems = SB.check(sb, draft=True) + writer.fact_gate(sb, json.load(open(os.path.join(d, "research.json"))))
         v["title"] = sb.get("title", slug)
         script = writer.script_text(sb)
-        say(f"📝 Script ready: {v['title']}\n\n{script}")
+        write_file(f"episodes/{slug}/script.md", script)
+        commit_push(f"Conductor: script for {slug}")
+        if v.get("kind") == "tool_short":
+            say(f"📝 Script ready: {v['title']}\n\n{script}")
+            mp = os.path.join(d, "media", "media.json")
+            if os.path.exists(mp):
+                m = json.load(open(mp))
+                if m["items"]:
+                    say("🖼 Official material from the maker's press kit will be shown ("
+                        + ", ".join(i["file"] for i in m["items"]) + "). Their terms say:\n\"" +
+                        m["items"][0]["terms_quote"] + f"\"\n{m['items'][0]['page']}")
+                else:
+                    say("🖼 No official app material whose terms allow media use was found, so the Short uses "
+                        "only our own animation.")
+        else:
+            n = len(sb["lines"])
+            chapters = [b["chapter"][1] for b in sb["beats"] if b.get("chapter")]
+            say(f"📝 Script ready: {v['title']}\n{n} lines, about {round(n * 4.6 / 60)} minutes, "
+                f"{len(chapters)} chapters:\n" + "\n".join(f"{i}. {c}" for i, c in enumerate(chapters, 1)) +
+                f"\n\nRead the whole script: https://github.com/{REPO}/blob/main/episodes/{slug}/script.md")
         if problems:
             say("Problems the checker still sees:\n" + "\n".join(f"- {p}" for p in problems[:15]))
         say("Reply /approve to make it, or /change <what to change>.")

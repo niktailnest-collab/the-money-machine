@@ -144,6 +144,11 @@ def research(tool, slug, max_pages=10):
     os.makedirs(d, exist_ok=True)
     json.dump(out, open(os.path.join(d, "research.json"), "w"), indent=1, ensure_ascii=False)
     print(f"[tool] {len(claims)} verified claims from {len(pages)} pages ({rejected} dropped)", flush=True)
+    try:  # official screenshots / demo clips / logo, only if the maker's published terms allow media use
+        from studio import press_kit
+        press_kit.gather(tool, slug)
+    except Exception as e:
+        print(f"[tool] press kit: {type(e).__name__} {e}", flush=True)
     return out
 
 
@@ -206,10 +211,16 @@ def write(slug, notes=""):
     rules = RULES.replace("{month}", f"{datetime.date.today():%B %Y}")
     ex = json.loads(writer.example_storyboard())
     example = {k: ex[k] for k in ("shots", "lines", "beats")}
+    mp = os.path.join(d, "media", "media.json")
+    media = [m for m in json.load(open(mp))["items"] if m.get("allowed")] if os.path.exists(mp) else []
+    media_txt = ("OFFICIAL MEDIA you may show (the maker's press kit allows media use): " + "; ".join(
+        f"media:{m['file']} = {m['kind']}: {m.get('what', '')}" for m in media) + ". Use 1 to 3 beats with shots "
+        "[\"media:<file>\"] where seeing the real app helps (the host's voice continues over it; no \"talk\" "
+        "on those lines). Logos only as a brief identifying shot.") if media else "No official media available."
     prompt = (f"Write a YouTube Short storyboard (JSON) for Money & Machines about the AI tool {research['subject']}."
               f"\nFORMAT: structure = {FORMATS['structure'][recipe['structure']]}; hook = "
               f"{FORMATS['hook'][recipe['hook']]}.\n{rules}\nHOST: \"{HOST}\" (Mai, the channel's host). Narrator: "
-              f"\"narr\".\nOWNER NOTES: {notes or 'none'}\nCLAIMS (the only facts allowed):\n{claims}\n\n"
+              f"\"narr\".\nOWNER NOTES: {notes or 'none'}\n{media_txt}\nCLAIMS (the only facts allowed):\n{claims}\n\n"
               f"JSON STRUCTURE EXAMPLE (from a film; copy the structure, not the content): {json.dumps(example)}\n"
               "Return ONLY JSON with keys: title (under 60 chars, true), hook (top text for the first seconds, max 8 "
               "words), seed (4000-9000), shots, lines, beats, sources (URLs used).")

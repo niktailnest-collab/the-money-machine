@@ -199,6 +199,60 @@ class Panel:
         return cv2.resize(img[:, x0:x0 + cw], (pw, ph), interpolation=cv2.INTER_AREA)
 
 
+class Media:
+    """Official material from the maker's press kit (screenshot, logo or demo clip; episodes/<slug>/media/), shown
+    as a framed screen over a blurred copy of itself, with a slow push-in and the source credit (studio/press_kit.py
+    only lets in files whose published terms allow media use)."""
+
+    def __init__(self, name):
+        meta = {m["file"]: m for m in json.load(open(os.path.join(EPDIR, "media", "media.json")))["items"]}
+        self.m = meta.get(name, {"file": name, "credit": ""})
+        self.path = os.path.join(EPDIR, "media", name)
+        self.video = name.lower().endswith((".mp4", ".webm", ".mov"))
+        self.cap = cv2.VideoCapture(self.path) if self.video else None
+        self.vfps = (self.cap.get(cv2.CAP_PROP_FPS) or 30) if self.video else 30
+        self.vlen = int(self.cap.get(cv2.CAP_PROP_FRAME_COUNT) or 1) if self.video else 1
+        self.last, self.last_i = None, -1
+        self.still = None if self.video else np.asarray(Image.open(self.path).convert("RGB"))
+
+    def source(self, t0):
+        if not self.video:
+            return self.still
+        i = int(t0 * self.vfps) % max(1, self.vlen)
+        if i != self.last_i + 1:
+            self.cap.set(cv2.CAP_PROP_POS_FRAMES, i)
+        ok, fr = self.cap.read()
+        if ok:
+            self.last, self.last_i = cv2.cvtColor(fr, cv2.COLOR_BGR2RGB), i
+        return self.last if self.last is not None else np.zeros((H, W, 3), np.uint8)
+
+    def render(self, u, t_local):
+        src = self.source(t_local)
+        h, w = src.shape[:2]
+        bg = cv2.resize(src, (W, H), interpolation=cv2.INTER_AREA)
+        bg = cv2.GaussianBlur(bg, (0, 0), H * 0.03).astype(np.float32) / 255 * 0.35
+        s = min(W * 0.84 / w, H * 0.80 / h) * (1 + 0.04 * u)  # slow push-in
+        fw, fh = int(w * s), int(h * s)
+        fg = cv2.resize(src, (fw, fh), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+        x0, y0 = (W - fw) // 2, (H - fh) // 2
+        sh = np.zeros((H, W), np.float32)
+        sh[y0 + 14:y0 + fh + 14, x0 + 10:x0 + fw + 10] = 0.6
+        sh = cv2.GaussianBlur(sh, (0, 0), 18)[..., None]
+        img = bg * (1 - sh)
+        img[y0:y0 + fh, x0:x0 + fw] = fg
+        if self.m.get("credit"):
+            pil = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8))
+            dr = ImageDraw.Draw(pil, "RGBA")
+            f = font(FONT_M, H * 0.02)
+            txt = self.m["credit"]
+            tw = dr.textlength(txt, font=f)
+            dr.rounded_rectangle([W - tw - H * 0.05, H * 0.86, W - H * 0.02, H * 0.9], radius=int(H * 0.01),
+                                 fill=(0, 0, 0, 150))
+            dr.text((W - tw - H * 0.035, H * 0.865), txt, font=f, fill=(235, 235, 235))
+            img = np.asarray(pil).astype(np.float32) / 255
+        return img
+
+
 def rounded_mask(pw, ph, r):
     m = Image.new("L", (pw, ph), 0)
     ImageDraw.Draw(m).rounded_rectangle([0, 0, pw - 1, ph - 1], radius=r, fill=255)
@@ -359,6 +413,8 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
                 clips.append([a, e, "call", (obj, bgimg), bi, lead])
             elif sid == "sheet":
                 clips.append([a, e, "sheet", None, bi, lead])
+            elif sid.startswith("media:"):
+                clips.append([a, e, "media", Media(sid[6:]), bi, lead])
             elif sid == "end":
                 clips.append([a, e, "end", end_card(), bi, lead])
             else:
@@ -465,6 +521,8 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
                 img = np.asarray(pil).astype(np.float32) / 255
             elif kind == "sheet":
                 img = sheet_frame(u, t)
+            elif kind == "media":
+                img = obj.render(u, t - a)
             else:
                 img = obj
             w = 1.0 if not layers else min(1.0, max(0.0, (t - (a - lead)) / lead))
