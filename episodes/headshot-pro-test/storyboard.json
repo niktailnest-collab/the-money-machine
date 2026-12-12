@@ -1,0 +1,1151 @@
+{
+ "slug": "headshot-pro-test",
+ "title": "The Three Decisions Behind HeadshotPro",
+ "film": "headshot_pro_test",
+ "subject": "Danny Postma / HeadshotPro",
+ "label": "Dramatised story  ·  based on Danny Postma's public interviews and posts  ·  the voices are not real people's",
+ "disclaimer": "Dramatised story based on Danny Postma's public interviews and posts. Lars is a fictional friend looking back, and Danny's spoken lines in quotes are his real public words. Figures are self-reported where noted. Not business advice.",
+ "seed": 5520,
+ "recipe": {
+  "structure": "three_decisions",
+  "voice_of_story": "friend_tells_it",
+  "companion": "solo",
+  "chapter_style": "numbered_cards",
+  "palette": "neon_night",
+  "music": "lofi",
+  "ending": "question_to_viewers"
+ },
+ "chars": {
+  "narr": {
+   "name": null,
+   "color": [
+    242,
+    232,
+    214
+   ],
+   "voice": "narrator_young_male_energetic.wav"
+  },
+  "lars": {
+   "name": "Lars",
+   "color": [
+    160,
+    210,
+    255
+   ],
+   "voice": null,
+   "cast": {
+    "face_prompt": "close-up portrait of a thoughtful Dutch man in his early 30s, short brown hair, wearing a dark navy rain jacket against neon city lights",
+    "voice_brief": "early 30s, male, Dutch/European accent, reflective, warm, storytelling pace"
+   },
+   "desc": "a thoughtful Dutch man in his early 30s with short neat brown hair and a dark navy jacket",
+   "fictional": true,
+   "face": null
+  },
+  "danny": {
+   "name": "Danny",
+   "color": [
+    255,
+    205,
+    140
+   ],
+   "voice": null,
+   "face": null,
+   "cast": {
+    "face_prompt": "portrait of Danny Postma, a friendly Dutch man in his late 20s with short light brown hair, slight stubble, wearing a black t-shirt",
+    "voice_brief": "late 20s, male, Dutch accent, clear, practical, calm"
+   },
+   "desc": "a Dutch man in his late 20s with short light brown hair and a plain black t-shirt"
+  }
+ },
+ "shots": {
+  "s01": {
+   "prompt": "{danny} sitting at a wooden desk at night in Bali, blue ambient light and rain outside the window, side view, waist up",
+   "who": "danny",
+   "cam": "push",
+   "fx": [
+    "glow",
+    "dust"
+   ]
+  },
+  "s02": {
+   "prompt": "wet neon-lit street in Bali at night, rain reflections on dark asphalt, palm trees under blue and magenta streetlights, no people",
+   "who": null,
+   "cam": "panr",
+   "fx": [
+    "glow"
+   ]
+  },
+  "s03": {
+   "prompt": "{danny} looking thoughtfully at a glowing laptop in a dim room at night, three-quarter view, waist up",
+   "who": "danny",
+   "cam": "push",
+   "fx": [
+    "glow"
+   ]
+  },
+  "s04": {
+   "prompt": "close-up of {danny} with a faint smile, blue screen glow on his face against a dark neon background, head and shoulders",
+   "who": "danny",
+   "cam": "push",
+   "fx": [
+    "glow"
+   ]
+  },
+  "s05": {
+   "prompt": "glowing cyan neon sign reflecting in rain puddles along a quiet Asian alleyway at night, no people",
+   "who": null,
+   "cam": "panl",
+   "fx": [
+    "glow",
+    "flicker"
+   ]
+  },
+  "s06": {
+   "prompt": "{danny} typing focused on a keyboard at night, intense expression, blue room glow, waist up",
+   "who": "danny",
+   "cam": "push",
+   "fx": [
+    "glow"
+   ]
+  },
+  "s07": {
+   "prompt": "{danny} leaning back in an office chair looking at the ceiling, tired but energized, waist up",
+   "who": "danny",
+   "cam": "push",
+   "fx": [
+    "dust"
+   ]
+  },
+  "s08": {
+   "prompt": "close-up of {danny} frowning slightly in thought, dark blue shadow and cool lighting, head and shoulders",
+   "who": "danny",
+   "cam": "push",
+   "fx": [
+    "glow"
+   ]
+  },
+  "s09": {
+   "prompt": "high-angle view of a modern tropical desk at night, coffee cup and laptop illuminated in cyan neon, no people",
+   "who": null,
+   "cam": "panr",
+   "fx": [
+    "glow"
+   ]
+  },
+  "s10": {
+   "prompt": "{danny} standing by a glass balcony door overlooking distant city lights at night, side view, waist up",
+   "who": "danny",
+   "cam": "push",
+   "fx": [
+    "glow",
+    "dust"
+   ]
+  },
+  "s11": {
+   "prompt": "sleek server rack glowing with subtle blue and cyan LEDs in a dark room, rain on glass behind it, no people",
+   "who": null,
+   "cam": "panl",
+   "fx": [
+    "glow",
+    "flicker"
+   ]
+  },
+  "s12": {
+   "prompt": "{danny} sitting close to his laptop, rubbing his eyes in the early morning darkness, waist up",
+   "who": "danny",
+   "cam": "push",
+   "fx": [
+    "glow"
+   ]
+  },
+  "s13": {
+   "prompt": "close-up of {danny} looking straight ahead with determination, neon rim light tracing his profile, head and shoulders",
+   "who": "danny",
+   "cam": "push",
+   "fx": [
+    "glow"
+   ]
+  },
+  "s14": {
+   "prompt": "wide rainy window overlooking high-rise neon lights shrouded in night mist, raindrops streaming down glass, no people",
+   "who": null,
+   "cam": "panr",
+   "fx": [
+    "glow"
+   ]
+  },
+  "s15": {
+   "prompt": "{danny} resting his chin on his hand, thoughtfully studying a notebook under an indigo lamp, waist up",
+   "who": "danny",
+   "cam": "push",
+   "fx": [
+    "glow"
+   ]
+  },
+  "s16": {
+   "prompt": "{danny} speaking calmly while looking slightly toward the viewer, three-quarter portrait, waist up",
+   "who": "danny",
+   "cam": "push",
+   "fx": [
+    "glow"
+   ]
+  },
+  "s17": {
+   "prompt": "quiet modern room bathed in deep indigo and neon teal light, tropical plants outside the window, no people",
+   "who": null,
+   "cam": "panr",
+   "fx": [
+    "glow"
+   ]
+  },
+  "s18": {
+   "prompt": "{danny} leaning against a balcony railing at night, cool breeze, looking out over neon rooftops, waist up",
+   "who": "danny",
+   "cam": "push",
+   "fx": [
+    "dust"
+   ]
+  },
+  "s19": {
+   "prompt": "close-up portrait of {danny} speaking with a candid, reflective expression, soft blue backlight, head and shoulders",
+   "who": "danny",
+   "cam": "push",
+   "fx": [
+    "glow"
+   ]
+  },
+  "s20": {
+   "prompt": "{danny} gesturing toward a whiteboard with abstract flowchart sketches in a softly lit office, waist up",
+   "who": "danny",
+   "cam": "push",
+   "fx": [
+    "glow"
+   ]
+  },
+  "s21": {
+   "prompt": "minimalist workspace with monitors in deep blue glow, potted fern on the desk, no people",
+   "who": null,
+   "cam": "panl",
+   "fx": [
+    "glow"
+   ]
+  },
+  "s22": {
+   "prompt": "close-up of {danny} looking confident and relaxed, warm indoor light mixing with blue window glow, head and shoulders",
+   "who": "danny",
+   "cam": "push",
+   "fx": [
+    "glow"
+   ]
+  },
+  "s23": {
+   "prompt": "{danny} walking through a quiet glass-walled terrace garden at dusk under glowing lanterns, waist up",
+   "who": "danny",
+   "cam": "push",
+   "fx": [
+    "dust"
+   ]
+  },
+  "s24": {
+   "prompt": "quiet neon-drenched tropical street under heavy rain at midnight, reflections of cyan and violet neon signs, no people",
+   "who": null,
+   "cam": "panl",
+   "fx": [
+    "glow",
+    "flicker"
+   ]
+  }
+ },
+ "lines": [
+  {
+   "id": "E01",
+   "spk": "lars",
+   "text": "Danny, you sold Headlime to Jasper for seven figures in twenty twenty-one.",
+   "ex": 0.65,
+   "cfg": 0.35,
+   "sub": "Danny, you sold Headlime to Jasper for seven figures in 2021."
+  },
+  {
+   "id": "E02",
+   "spk": "danny",
+   "text": "I did. Then I moved to Bali and kept building.",
+   "ex": 0.5,
+   "cfg": 0.4,
+   "talk": "s04",
+   "sub": "I did. Then I moved to Bali and kept building."
+  },
+  {
+   "id": "E03",
+   "spk": "lars",
+   "text": "Within thirty hours, ProfilePicture.ai made six figures. Then the avatar wave died.",
+   "ex": 0.65,
+   "cfg": 0.35,
+   "sub": "Within 30 hours, ProfilePicture.ai made 6 figures. Then the avatar wave died. [self-reported]"
+  },
+  {
+   "id": "E04",
+   "spk": "lars",
+   "text": "Stable Diffusion dropped in August twenty twenty-two. You moved fast.",
+   "ex": 0.55,
+   "cfg": 0.35,
+   "sub": "Stable Diffusion dropped in August 2022. You moved fast."
+  },
+  {
+   "id": "E05",
+   "spk": "lars",
+   "text": "August twenty twenty-two. Stable Diffusion just released its open weights.",
+   "ex": 0.5,
+   "cfg": 0.35,
+   "sub": "August 2022. Stable Diffusion just released its open weights."
+  },
+  {
+   "id": "E06",
+   "spk": "lars",
+   "text": "Thirty hours later, ProfilePicture.ai was live.",
+   "ex": 0.55,
+   "cfg": 0.35,
+   "sub": "30 hours later, ProfilePicture.ai was live."
+  },
+  {
+   "id": "E07",
+   "spk": "lars",
+   "text": "First week sales: six figures. Self-reported.",
+   "ex": 0.65,
+   "cfg": 0.35,
+   "sub": "First week sales: 6 figures. [self-reported]"
+  },
+  {
+   "id": "E08",
+   "spk": "danny",
+   "text": "Viral avatars are everywhere right now.",
+   "ex": 0.5,
+   "cfg": 0.4,
+   "talk": "s13",
+   "sub": "Viral avatars are everywhere right now."
+  },
+  {
+   "id": "E09",
+   "spk": "lars",
+   "text": "By late twenty twenty-two, sales plunged.",
+   "ex": 0.55,
+   "cfg": 0.35,
+   "sub": "By late 2022, sales plunged."
+  },
+  {
+   "id": "E10",
+   "spk": "lars",
+   "text": "You tested Deep Agency and HeadshotPro side by side.",
+   "ex": 0.55,
+   "cfg": 0.35,
+   "sub": "You tested Deep Agency and HeadshotPro side by side."
+  },
+  {
+   "id": "E11",
+   "spk": "lars",
+   "text": "Deep Agency got massive press.",
+   "ex": 0.6,
+   "cfg": 0.35,
+   "sub": "Deep Agency got massive press."
+  },
+  {
+   "id": "E12",
+   "spk": "danny",
+   "text": "Press does not pay for GPUs.",
+   "ex": 0.55,
+   "cfg": 0.4,
+   "talk": "s03",
+   "sub": "Press does not pay for GPUs."
+  },
+  {
+   "id": "E13",
+   "spk": "lars",
+   "text": "Decision one: kill the flashy demo.",
+   "ex": 0.65,
+   "cfg": 0.35,
+   "sub": "Decision one: kill the flashy demo."
+  },
+  {
+   "id": "E14",
+   "spk": "danny",
+   "text": "I shelved Deep Agency completely.",
+   "ex": 0.6,
+   "cfg": 0.4,
+   "talk": "s04",
+   "sub": "I shelved Deep Agency completely."
+  },
+  {
+   "id": "E15",
+   "spk": "lars",
+   "text": "All energy went into HeadshotPro: corporate headshots for remote professionals.",
+   "ex": 0.6,
+   "cfg": 0.35,
+   "sub": "All energy went into HeadshotPro: corporate headshots for remote professionals."
+  },
+  {
+   "id": "E16",
+   "spk": "lars",
+   "text": "No fantasy art. Just a boring use case with an obvious buyer.",
+   "ex": 0.55,
+   "cfg": 0.35,
+   "sub": "No fantasy art. Just a boring use case with an obvious buyer."
+  },
+  {
+   "id": "E17",
+   "spk": "lars",
+   "text": "That was decision one.",
+   "ex": 0.55,
+   "cfg": 0.35,
+   "sub": "That was decision one."
+  },
+  {
+   "id": "E18",
+   "spk": "lars",
+   "text": "Decision two: automate distribution without paying for ads.",
+   "ex": 0.6,
+   "cfg": 0.35,
+   "sub": "Decision two: automate distribution without paying for ads."
+  },
+  {
+   "id": "E19",
+   "spk": "lars",
+   "text": "You bought HeadshotPro dot com for three thousand dollars. Self-reported.",
+   "ex": 0.55,
+   "cfg": 0.35,
+   "sub": "You bought HeadshotPro.com for $3,000. [self-reported]"
+  },
+  {
+   "id": "E20",
+   "spk": "lars",
+   "text": "March twenty twenty-three. You announced the launch on X.",
+   "ex": 0.6,
+   "cfg": 0.35,
+   "sub": "March 2023. You announced the launch on X."
+  },
+  {
+   "id": "E21",
+   "spk": "danny",
+   "text": "These headshots? Made entirely by AI. Introducing HeadshotPro: professional headshots for remote teams or yourself. Details in the next tweets.",
+   "ex": 0.6,
+   "cfg": 0.4,
+   "talk": "s16",
+   "sub": "“These headshots? Made entirely by AI. Introducing HeadshotPro: professional headshots for remote teams (or yourself). Details in the next tweets ↓”"
+  },
+  {
+   "id": "E22",
+   "spk": "lars",
+   "text": "Traffic flooded in. Servers crashed at three a.m.",
+   "ex": 0.65,
+   "cfg": 0.35,
+   "sub": "Traffic flooded in. Servers crashed at 3 a.m."
+  },
+  {
+   "id": "E23",
+   "spk": "danny",
+   "text": "Three a.m. Server down. Reboot and keep moving.",
+   "ex": 0.5,
+   "cfg": 0.4,
+   "talk": "s12",
+   "sub": "3 a.m. Server down. Reboot and keep moving."
+  },
+  {
+   "id": "E24",
+   "spk": "lars",
+   "text": "Within fourteen days, HeadshotPro hit one hundred thousand dollars annualized revenue. Self-reported.",
+   "ex": 0.65,
+   "cfg": 0.35,
+   "sub": "Within 14 days of launch, HeadshotPro hit $100K ARR. [self-reported]"
+  },
+  {
+   "id": "E25",
+   "spk": "lars",
+   "text": "No monthly subscriptions. Simple one-time packages.",
+   "ex": 0.55,
+   "cfg": 0.35,
+   "sub": "No monthly subscriptions. Simple one-time packages."
+  },
+  {
+   "id": "E26",
+   "spk": "danny",
+   "text": "Twenty-nine, thirty-nine, fifty-nine dollars.",
+   "ex": 0.55,
+   "cfg": 0.35,
+   "talk": "s15",
+   "sub": "Tiers priced at $29, $39, and $59."
+  },
+  {
+   "id": "E27",
+   "spk": "lars",
+   "text": "To keep demand coming, you built over two hundred location pages.",
+   "ex": 0.6,
+   "cfg": 0.35,
+   "sub": "To keep demand coming, you built over 200 location pages."
+  },
+  {
+   "id": "E28",
+   "spk": "lars",
+   "text": "Programmatic SEO for city-specific searches.",
+   "ex": 0.55,
+   "cfg": 0.35,
+   "sub": "Programmatic SEO for city-specific searches."
+  },
+  {
+   "id": "E29",
+   "spk": "lars",
+   "text": "Within three months, it ranked top ten for professional headshots.",
+   "ex": 0.65,
+   "cfg": 0.35,
+   "sub": "Within 3 months, it ranked in the top 10 for \"professional headshots\"."
+  },
+  {
+   "id": "E30",
+   "spk": "lars",
+   "text": "Then came Rewardful. Integrated onto Stripe in five minutes.",
+   "ex": 0.6,
+   "cfg": 0.35,
+   "sub": "Then came Rewardful. Integrated onto Stripe in 5 minutes."
+  },
+  {
+   "id": "E31",
+   "spk": "danny",
+   "text": "Without a commission, nobody has a reason to write about you.",
+   "ex": 0.6,
+   "cfg": 0.4,
+   "talk": "s22",
+   "sub": "“without a commission, nobody has a reason to write about you.”"
+  },
+  {
+   "id": "E32",
+   "spk": "lars",
+   "text": "Affiliates began paying over fifty thousand dollars a month.",
+   "ex": 0.65,
+   "cfg": 0.35,
+   "sub": "Affiliates began paying over $50,000 a month."
+  },
+  {
+   "id": "E33",
+   "spk": "lars",
+   "text": "That was more than fifteen percent of monthly revenue.",
+   "ex": 0.6,
+   "cfg": 0.35,
+   "sub": "That accounted for more than 15% of the company's total monthly revenue."
+  },
+  {
+   "id": "E34",
+   "spk": "lars",
+   "text": "By twenty twenty-four, secondary sources estimated revenue at three hundred thousand dollars a month.",
+   "ex": 0.6,
+   "cfg": 0.35,
+   "sub": "By 2024, secondary sources estimated revenue at around $300,000 a month."
+  },
+  {
+   "id": "E35",
+   "spk": "lars",
+   "text": "One person in Bali. Three point six million a year.",
+   "ex": 0.6,
+   "cfg": 0.35,
+   "sub": "One person in Bali pulling ~$3.6M a year."
+  },
+  {
+   "id": "E36",
+   "spk": "danny",
+   "text": "But the photos still looked synthetic.",
+   "ex": 0.55,
+   "cfg": 0.4,
+   "talk": "s18",
+   "sub": "But the photos still looked synthetic."
+  },
+  {
+   "id": "E37",
+   "spk": "lars",
+   "text": "Corporate clients would leave if the output looked fake.",
+   "ex": 0.55,
+   "cfg": 0.35,
+   "sub": "Corporate clients would leave if the output looked fake."
+  },
+  {
+   "id": "E38",
+   "spk": "danny",
+   "text": "We needed studio realism.",
+   "ex": 0.55,
+   "cfg": 0.4,
+   "talk": "s08",
+   "sub": "We needed studio realism."
+  },
+  {
+   "id": "E39",
+   "spk": "lars",
+   "text": "You had always worked alone, afraid to hire.",
+   "ex": 0.55,
+   "cfg": 0.35,
+   "sub": "You had always worked alone, afraid to hire."
+  },
+  {
+   "id": "E40",
+   "spk": "lars",
+   "text": "That brought decision three: break the solo myth.",
+   "ex": 0.65,
+   "cfg": 0.35,
+   "sub": "That brought decision three: break the solo myth."
+  },
+  {
+   "id": "E41",
+   "spk": "danny",
+   "text": "Looking back, I should have started a team way earlier.",
+   "ex": 0.6,
+   "cfg": 0.4,
+   "talk": "s19",
+   "sub": "“Looking back, I should have started a team way earlier.”"
+  },
+  {
+   "id": "E42",
+   "spk": "lars",
+   "text": "You hired machine learning specialists and spent nearly a year on custom models.",
+   "ex": 0.6,
+   "cfg": 0.35,
+   "sub": "You hired ML specialists and spent nearly a full year on custom models."
+  },
+  {
+   "id": "E43",
+   "spk": "lars",
+   "text": "LLaVA filtered bad uploads. CodeFormer removed face artifacts.",
+   "ex": 0.55,
+   "cfg": 0.35,
+   "sub": "They added LLaVA to filter bad uploads. CodeFormer removed AI artifacts from faces."
+  },
+  {
+   "id": "E44",
+   "spk": "lars",
+   "text": "Fifteen to seventeen photos per order became the magic number. Self-reported.",
+   "ex": 0.55,
+   "cfg": 0.35,
+   "sub": "15 to 17 customer photos was the magic number for quality. [self-reported]"
+  },
+  {
+   "id": "E45",
+   "spk": "lars",
+   "text": "Quality finally felt real.",
+   "ex": 0.55,
+   "cfg": 0.35,
+   "sub": "Quality finally felt real."
+  },
+  {
+   "id": "E46",
+   "spk": "lars",
+   "text": "By February twenty twenty-four, the team had spent a full year on custom models. Self-reported.",
+   "ex": 0.6,
+   "cfg": 0.35,
+   "sub": "By February 2024, the team had spent a full year on custom models. [self-reported]"
+  },
+  {
+   "id": "E47",
+   "spk": "lars",
+   "text": "By early twenty twenty-five, output was clean enough for everyday corporate use.",
+   "ex": 0.6,
+   "cfg": 0.35,
+   "sub": "By early 2025, quality was good enough for everyday professional use."
+  },
+  {
+   "id": "E48",
+   "spk": "lars",
+   "text": "Fortune five hundred teams adopted it, including HubSpot sales. Self-reported.",
+   "ex": 0.6,
+   "cfg": 0.35,
+   "sub": "Fortune 500 teams adopted it, including HubSpot's sales team. [self-reported]"
+  },
+  {
+   "id": "E49",
+   "spk": "lars",
+   "text": "Seventeen million headshots generated. Self-reported.",
+   "ex": 0.65,
+   "cfg": 0.35,
+   "sub": "HeadshotPro has generated 17 million+ headshots. [self-reported]"
+  },
+  {
+   "id": "E50",
+   "spk": "lars",
+   "text": "More than two hundred fifty thousand customer orders. Self-reported.",
+   "ex": 0.6,
+   "cfg": 0.35,
+   "sub": "It has served 250,000+ customer orders. [self-reported]"
+  },
+  {
+   "id": "E51",
+   "spk": "lars",
+   "text": "Total revenue since launch surpassed ten million dollars. Self-reported.",
+   "ex": 0.7,
+   "cfg": 0.35,
+   "sub": "Total revenue since launch surpassed $10 million+. [self-reported]"
+  },
+  {
+   "id": "E52",
+   "spk": "lars",
+   "text": "Zero outside venture money.",
+   "ex": 0.6,
+   "cfg": 0.35,
+   "sub": "All of it built without taking a single dime of outside venture capital."
+  },
+  {
+   "id": "E53",
+   "spk": "lars",
+   "text": "Three disciplined choices beat every hype cycle.",
+   "ex": 0.6,
+   "cfg": 0.35,
+   "sub": "Danny showed three disciplined choices matter far more than jumping on every hype cycle."
+  },
+  {
+   "id": "E54",
+   "spk": "lars",
+   "text": "Which founder should we break down next? Comment below.",
+   "ex": 0.65,
+   "cfg": 0.35,
+   "sub": "Which founder should we break down next? Comment below."
+  },
+  {
+   "id": "E55",
+   "spk": "lars",
+   "text": "Tell us who you want to see.",
+   "ex": 0.6,
+   "cfg": 0.35,
+   "sub": "Tell us who you want to see."
+  }
+ ],
+ "beats": [
+  {
+   "shots": [
+    "s04"
+   ],
+   "mood": "intro",
+   "lines": [
+    "E01",
+    "E02"
+   ],
+   "label": true
+  },
+  {
+   "shots": [
+    "s01"
+   ],
+   "mood": "intro",
+   "lines": [
+    "E03",
+    "E04"
+   ],
+   "caption": "Bali · 2021-2022"
+  },
+  {
+   "shots": [
+    "s02"
+   ],
+   "mood": "lift",
+   "pause": 2.5,
+   "bigtitle": "THE THREE DECISIONS OF HEADSHOTPRO",
+   "sfx": [
+    [
+     "boom",
+     0.1
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "s06"
+   ],
+   "mood": "build",
+   "lines": [
+    "E05",
+    "E06"
+   ],
+   "chapter": [
+    "1",
+    "KILL THE SHINY TOY"
+   ],
+   "caption": "August 2022"
+  },
+  {
+   "shots": [
+    "s13"
+   ],
+   "mood": "hype",
+   "lines": [
+    "E07",
+    "E08"
+   ],
+   "sfx": [
+    [
+     "chime",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "s08"
+   ],
+   "mood": "tension",
+   "lines": [
+    "E09",
+    "E10"
+   ]
+  },
+  {
+   "shots": [
+    "s03"
+   ],
+   "mood": "low",
+   "lines": [
+    "E11",
+    "E12"
+   ]
+  },
+  {
+   "shots": [
+    "s10"
+   ],
+   "mood": "tension",
+   "lines": [
+    "E13"
+   ]
+  },
+  {
+   "shots": [
+    "s04"
+   ],
+   "mood": "lift",
+   "lines": [
+    "E14",
+    "E15"
+   ],
+   "sfx": [
+    [
+     "click",
+     0.1
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "s05"
+   ],
+   "mood": "lift",
+   "lines": [
+    "E16",
+    "E17"
+   ]
+  },
+  {
+   "shots": [
+    "s11"
+   ],
+   "mood": "build",
+   "lines": [
+    "E18",
+    "E19"
+   ],
+   "chapter": [
+    "2",
+    "AUTOMATE THE CROWDS"
+   ],
+   "caption": "March 2023"
+  },
+  {
+   "shots": [
+    "s16"
+   ],
+   "mood": "hype",
+   "lines": [
+    "E20",
+    "E21"
+   ],
+   "sfx": [
+    [
+     "ping",
+     0.1
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "s12"
+   ],
+   "mood": "grind",
+   "lines": [
+    "E22",
+    "E23"
+   ]
+  },
+  {
+   "shots": [
+    "s14"
+   ],
+   "mood": "lift",
+   "lines": [
+    "E24"
+   ],
+   "sfx": [
+    [
+     "chime",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "s15"
+   ],
+   "mood": "low",
+   "lines": [
+    "E25",
+    "E26"
+   ]
+  },
+  {
+   "shots": [
+    "s09"
+   ],
+   "mood": "build",
+   "lines": [
+    "E27",
+    "E28"
+   ]
+  },
+  {
+   "shots": [
+    "s03"
+   ],
+   "mood": "climb",
+   "lines": [
+    "E29"
+   ],
+   "sfx": [
+    [
+     "pop",
+     0.1
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "s17"
+   ],
+   "mood": "build",
+   "lines": [
+    "E30"
+   ]
+  },
+  {
+   "shots": [
+    "s22"
+   ],
+   "mood": "hype",
+   "lines": [
+    "E31",
+    "E32",
+    "E33"
+   ],
+   "sfx": [
+    [
+     "ring",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "s18"
+   ],
+   "mood": "build",
+   "lines": [
+    "E34",
+    "E35",
+    "E36"
+   ],
+   "chapter": [
+    "3",
+    "BREAK THE SOLO MYTH"
+   ],
+   "caption": "Early 2024"
+  },
+  {
+   "shots": [
+    "s08"
+   ],
+   "mood": "tension",
+   "lines": [
+    "E37",
+    "E38"
+   ]
+  },
+  {
+   "shots": [
+    "s01"
+   ],
+   "mood": "low",
+   "lines": [
+    "E39",
+    "E40"
+   ]
+  },
+  {
+   "shots": [
+    "s19"
+   ],
+   "mood": "lift",
+   "lines": [
+    "E41"
+   ],
+   "sfx": [
+    [
+     "click",
+     0.1
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "s20"
+   ],
+   "mood": "grind",
+   "lines": [
+    "E42",
+    "E43"
+   ]
+  },
+  {
+   "shots": [
+    "s21"
+   ],
+   "mood": "grind",
+   "lines": [
+    "E44",
+    "E45"
+   ]
+  },
+  {
+   "shots": [
+    "s22"
+   ],
+   "mood": "climb",
+   "lines": [
+    "E46",
+    "E47"
+   ]
+  },
+  {
+   "shots": [
+    "s04"
+   ],
+   "mood": "hype",
+   "lines": [
+    "E48",
+    "E49"
+   ],
+   "sfx": [
+    [
+     "chime",
+     0.1
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "s23"
+   ],
+   "mood": "hype",
+   "lines": [
+    "E50",
+    "E51",
+    "E52"
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.2
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "s24"
+   ],
+   "mood": "outro",
+   "lines": [
+    "E53",
+    "E54",
+    "E55"
+   ]
+  }
+ ],
+ "recap": [
+  "Shelved flashy viral experiments to solve corporate headshots",
+  "Automated growth via programmatic SEO and high-paying affiliates",
+  "Overcame fear of hiring to engineer custom deep learning pipelines",
+  "Generated over seventeen million headshots with zero venture capital"
+ ],
+ "trailer": {
+  "hook": "He built an eight-figure AI photography empire from three ruthless decisions.",
+  "segments": [
+   [
+    [
+     "E04"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
+     "E07"
+    ],
+    "crop",
+    0.45,
+    null
+   ],
+   [
+    [
+     "E14"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
+     "E21"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
+     "E31"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
+     "E41"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
+     "E51"
+    ],
+    "crop",
+    0.5,
+    null
+   ]
+  ]
+ },
+ "sources": [
+  "https://indiehackers.com",
+  "https://twitter.com/dannypostmaa",
+  "https://rewardful.com/case-studies/headshotpro",
+  "https://techcrunch.com"
+ ]
+}

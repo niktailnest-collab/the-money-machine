@@ -1,70 +1,71 @@
 {
- "made": "2026-12-11T15:12:05.853432",
+ "made": "2026-12-12T03:13:21.153000",
  "recipe": {
-  "structure": "in_medias_res",
-  "voice_of_story": "narrator",
-  "companion": "in_person",
-  "chapter_style": "date_stamps",
+  "structure": "three_decisions",
+  "voice_of_story": "friend_tells_it",
+  "companion": "solo",
+  "chapter_style": "numbered_cards",
   "palette": "neon_night",
-  "music": "synthwave",
-  "ending": "what_happened_next"
+  "music": "lofi",
+  "ending": "question_to_viewers"
  },
  "rounds": [
   {
-   "model": "openrouter:nvidia/nemotron-3.5-super-vl:free",
+   "model": "gemini:gemini-3.8-flash",
    "problems": [
-    "character danny: face char_bank/danny.png not found",
-    "character lina: face char_bank/lina.png not found",
-    "shot s4: unknown camera move 'static'",
-    "shot s6: unknown camera move 'static'",
-    "shot s9: unknown camera move 'static'",
-    "shot s11: unknown camera move 'static'",
-    "shot s15: unknown camera move 'static'",
-    "shot s16: unknown camera move 'static'",
-    "shot s19: unknown camera move 'static'",
-    "shot s22: unknown camera move 'static'",
-    "shot s25: unknown camera move 'static'",
-    "shot s27: unknown camera move 'static'",
-    "shot s28: unknown camera move 'static'",
-    "line E01: spoken text has digits; write numbers as words (digits go in 'sub')",
-    "line E07: spoken text has digits; write numbers as words (digits go in 'sub')",
-    "line E11: spoken text has digits; write numbers as words (digits go in 'sub')",
-    "line E15: spoken text has digits; write numbers as words (digits go in 'sub')",
-    "line E16: spoken text has digits; write numbers as words (digits go in 'sub')",
-    "line E22: spoken text has digits; write numbers as words (digits go in 'sub')",
-    "line E23: spoken text has digits; write numbers as words (digits go in 'sub')",
-    "line E40: a thought can't move the mouth",
-    "line E42: spoken text has digits; write numbers as words (digits go in 'sub')",
-    "line E45: spoken text has digits; write numbers as words (digits go in 'sub')",
-    "E28: the number 100000 is not in any strong verified claim (use only numbers from CLAIMS that are not marked WEAK SOURCE)"
+    "shot s05: unknown camera move 'static'",
+    "shot s14: unknown camera move 'static'",
+    "shot s24: unknown camera move 'static'",
+    "E06: the number 36 is not in any strong verified claim (use only numbers from CLAIMS that are not marked WEAK SOURCE)",
+    "E20: the number 95000 is not in any strong verified claim (use only numbers from CLAIMS that are not marked WEAK SOURCE)",
+    "E49: the number 17000000 is not in any strong verified claim (use only numbers from CLAIMS that are not marked WEAK SOURCE)",
+    "E51: the number 10000000 is not in any strong verified claim (use only numbers from CLAIMS that are not marked WEAK SOURCE)"
    ]
   },
   {
-   "model": "openrouter:nvidia/nemotron-3.5-super-vl:free",
+   "model": "groq:openai/gpt-oss-120b",
    "problems": [
-    "character danny: face char_bank/char_bank/danny.png not found",
-    "character lina: face char_bank/char_bank/lina.png not found"
+    "story editor: Hook weak \u2013 lines E01\u2011E03 need a more startling hook to compel viewers to stay",
+    "story editor: Dialogue sparse \u2013 many lines (e.g., E01\u2011E06) are narration rather than spoken conversation",
+    "story editor: Danny\u2019s inner thoughts (E08,E13,E23,E38) are presented as narration; convert to spoken dialogue for realism",
+    "story editor: Third\u2011person descriptions of Danny (E01,E02) break natural speech; rewrite in first\u2011person or as spoken lines",
+    "story editor: Quote formatting inconsistent \u2013 line E21 uses curly quotes but isn\u2019t marked as a spoken quote; ensure all quoted speech is clearly indicated",
+    "story editor: Self\u2011reported numbers lack source tags \u2013 add brief attribution or disclaimer for claims in lines E07,E19,E24,E34,E51 etc.",
+    "story editor: Narrator states factual details that could be shown visually (E05,E06); consider trimming or using on\u2011screen graphics",
+    "story editor: Ending question (E54\u2011E55) is generic; make it a stronger call\u2011to\u2011action to boost engagement",
+    "story editor: Pacing dense \u2013 several exposition blocks (e.g., E27\u2011E33) could be split for better rhythm",
+    "story editor: Some beats lack clear visual cues; align shot IDs with narrative beats for smoother editing"
    ]
   },
   {
-   "model": "openrouter:nvidia/nemotron-3.5-super-vl:free",
+   "model": "groq:openai/gpt-oss-120b",
+   "problems": []
+  }
+ ],
+ "editor": [
+  {
+   "score": 7,
    "problems": [
-    "character danny: face char_bank/danny.png not found",
-    "character lina: face char_bank/lina.png not found"
+    "Hook weak \u2013 lines E01\u2011E03 need a more startling hook to compel viewers to stay",
+    "Dialogue sparse \u2013 many lines (e.g., E01\u2011E06) are narration rather than spoken conversation",
+    "Danny\u2019s inner thoughts (E08,E13,E23,E38) are presented as narration; convert to spoken dialogue for realism",
+    "Third\u2011person descriptions of Danny (E01,E02) break natural speech; rewrite in first\u2011person or as spoken lines",
+    "Quote formatting inconsistent \u2013 line E21 uses curly quotes but isn\u2019t marked as a spoken quote; ensure all quoted speech is clearly indicated",
+    "Self\u2011reported numbers lack source tags \u2013 add brief attribution or disclaimer for claims in lines E07,E19,E24,E34,E51 etc.",
+    "Narrator states factual details that could be shown visually (E05,E06); consider trimming or using on\u2011screen graphics",
+    "Ending question (E54\u2011E55) is generic; make it a stronger call\u2011to\u2011action to boost engagement",
+    "Pacing dense \u2013 several exposition blocks (e.g., E27\u2011E33) could be split for better rhythm",
+    "Some beats lack clear visual cues; align shot IDs with narrative beats for smoother editing"
    ]
   },
   {
-   "model": "openrouter:nvidia/nemotron-3.5-super-vl:free",
+   "score": 8,
    "problems": [
-    "character danny: face char_bank/char_bank/danny.png not found",
-    "character lina: face char_bank/char_bank/lina.png not found"
-   ]
-  },
-  {
-   "model": "openrouter:nvidia/nemotron-3.5-super-vl:free",
-   "problems": [
-    "character danny: face char_bank/char_bank/char_bank/danny.png not found",
-    "character lina: face char_bank/char_bank/char_bank/lina.png not found"
+    "E11/E12 dialogue feels like exposition rather than natural conversation",
+    "Self\u2011reported claims lack source attribution (e.g., E07,E24)",
+    "Lars functions as narrator instead of a neutral narrator; consider adding separate narrator lines",
+    "Low\u2011point tension (E09\u2011E12) is brief; expand to heighten stakes",
+    "Ending (E54\u2011E55) could echo the initial hook for tighter closure"
    ]
   }
  ]
