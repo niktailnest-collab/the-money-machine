@@ -106,9 +106,12 @@ def run_status(run_id):
     return r["status"], r.get("conclusion")
 
 
-def latest_release(prefix):
-    rels = json.loads(gh("release", "list", "--repo", REPO, "--limit", "60", "--json", "tagName,createdAt"))
-    rels = [r for r in rels if r["tagName"].startswith(prefix)]
+def latest_release(prefix, since=None):
+    """Newest release named exactly <prefix>-<number> (or -r<number>), made after `since` if given - so another
+    video whose name starts the same way, or an older run, is never picked up by mistake."""
+    rels = json.loads(gh("release", "list", "--repo", REPO, "--limit", "100", "--json", "tagName,createdAt"))
+    rels = [r for r in rels if re.fullmatch(re.escape(prefix) + r"-r?\d+", r["tagName"])
+            and (not since or r["createdAt"] >= since)]
     return max(rels, key=lambda r: r["createdAt"])["tagName"] if rels else None
 
 
@@ -275,7 +278,7 @@ def advance(st, slug):
         say("Reply /approve to make it, or /change <what to change>.")
         set_step(v, "script_review", waiting="your OK on the script")
     elif v["step"] == "cast":
-        tag = latest_release(f"kaggle-cast-{slug}")
+        tag = latest_release(f"kaggle-cast-{slug}", v.get("since"))
         v["cast_tag"] = tag
         url = f"https://github.com/{REPO}/releases/tag/{tag}"
         chars = needs_casting(slug)
@@ -284,7 +287,7 @@ def advance(st, slug):
             f"Then reply, for example: /cast {chars[0]} 2 1  (face 2, voice 1) for each person.")
         set_step(v, "cast_review", waiting="face and voice picks")
     elif v["step"] == "paint":
-        tag = latest_release(f"kaggle-film-{slug}")
+        tag = latest_release(f"kaggle-film-{slug}", v.get("since"))
         v.setdefault("kaggle_tags", [])
         if tag not in v["kaggle_tags"]:
             v["kaggle_tags"].append(tag)
@@ -328,7 +331,7 @@ def advance(st, slug):
     elif v["step"] == "thumb_plan":
         start_kaggle(st, slug, "thumb")
     elif v["step"] == "thumb_paint":
-        v["thumb_kaggle_tag"] = latest_release(f"kaggle-thumb-{slug}")
+        v["thumb_kaggle_tag"] = latest_release(f"kaggle-thumb-{slug}", v.get("since"))
         start_thumb_make(st, slug)
     elif v["step"] == "thumb_make":
         v["thumbs_tag"] = latest_release(f"thumbs-{slug}")
