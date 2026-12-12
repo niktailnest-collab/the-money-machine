@@ -35,7 +35,7 @@ jobs:
           python studio/trailer.py "$EP" f out all
           cp f/$FILM.mp4 f/timeline.json out/
           if [ -f episodes/$EP/description.md ]; then python studio/describe.py "$EP" f/timeline.json out/description.txt > /dev/null; fi
-          ls -la out
+          rm -rf out/_t; ls -la out
       - name: Publish
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
