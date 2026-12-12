@@ -25,3 +25,8 @@ Every video must look like it came from the same studio. Change nothing here wit
 - Font: Poppins Bold (titles, captions) and Medium (body). White captions with dark outline; character lines in warm yellow in Shorts.
 - Long videos 1920x1080 with letterbox; Shorts 1080x1920 with big 3-word captions, hook line at the top, closing "full story on our channel" card.
 - Cards: dark rounded card, warm orange title, dot bullets. Prices and limits always come with a date and a source.
+
+## Owner's style direction (December 2026)
+Target look: polished modern anime illustration - clean sharp line art, soft cel shading, rich detailed backgrounds,
+dramatic skies, expressive faces, warm skin tones. Colours just need to look good together: one dominant colour is
+NOT required (owner, 12 Dec 2026). Style is described in words in the prompts; no outside artwork is used as input.

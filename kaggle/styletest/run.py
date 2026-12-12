@@ -15,7 +15,7 @@ OLD_STYLE = ("anime film still, cel shaded, clean line art, soft cinematic light
              "beautiful anime background art")
 NEW_STYLE = ("masterpiece, high score, great score, absurdres, anime screencap, modern anime illustration, detailed "
              "clean line art, cel shading with soft gradients, highly detailed background, dramatic cumulus clouds, "
-             "harmonious limited colour palette, expressive eyes, subtle film grain")
+             "beautiful harmonious colours, expressive eyes, subtle film grain")
 NEG = ("lowres, bad anatomy, bad hands, extra fingers, missing fingers, extra arms, deformed, blurry, text, "
        "watermark, logo, signature, worst quality, low quality, jpeg artifacts, 3d, realistic photo")
 
