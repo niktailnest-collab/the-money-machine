@@ -408,6 +408,11 @@ def make(slug, pdir, out):
         best, judge = ai_choose([m[1] for m in ok], plan["title"])
     except Exception as e:
         best, judge = 0, {"why": f"AI judge unavailable ({type(e).__name__}); first clean option"}
+    sbp = os.path.join(ROOT, "episodes", slug, "storyboard.json")
+    pick = json.load(open(sbp, encoding="utf-8")).get("thumbnail_pick") if os.path.exists(sbp) else None
+    if pick and 1 <= pick <= len(made):  # the owner's choice wins over the AI's
+        best, judge = 0, {"why": f"the owner picked option {pick}"}
+        ok = [made[pick - 1]]
     c, im, _ = ok[best]
     im.save(os.path.join(out, "thumbnail.png"))
     sheet = Image.new("RGB", (640 * len(made), 360))
