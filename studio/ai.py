@@ -116,6 +116,27 @@ def parse_json(text):
     return json.loads(text[start:])
 
 
+def _per_day(raw, why):
+    """Is this 429 about today's allowance (skip the model) or only this minute's (wait and retry)?
+    Gemini says "exceeded your current quota" for both; the details name the limit (...PerDay... / ...PerMinute...)."""
+    if re.search(r"PerDay|per day|daily|free-models-per-day|credits", raw or why, re.I):
+        return True
+    if re.search(r"PerMinute|per minute|retryDelay|rate.?limit", raw or "", re.I):
+        return False
+    return bool(re.search(r"quota", why, re.I)) and "retryDelay" not in (raw or "")
+
+
+def _retry_after(e, raw):
+    try:
+        h = e.headers.get("retry-after") if e.headers else None
+        if h:
+            return float(h)
+        m = re.search(r'"retryDelay":\s*"(\d+(?:\.\d+)?)s"', raw or "")
+        return float(m.group(1)) + 1 if m else None
+    except Exception:
+        return None
+
+
 def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192, retries=2):
     global last_model
     tried = []
@@ -142,17 +163,21 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
                 last_model = f"{kind}:{model}"
                 return parse_json(text) if want_json else text
             except urllib.error.HTTPError as e:
+                raw = ""
                 try:
-                    why = json.loads(e.read()).get("error", {})
+                    raw = e.read().decode("utf-8", "replace")
+                    why = json.loads(raw).get("error", {})
                     why = (why.get("message") if isinstance(why, dict) else str(why))[:120]
                 except Exception:
                     why = ""
                 tried.append(f"{kind}:{model} HTTP {e.code} {why}")
-                if e.code == 429 and re.search(r"quota|per day|daily|credits", why, re.I):
+                wait = _retry_after(e, raw)
+                if e.code == 429 and _per_day(raw, why):
                     _spent.add((kind, model))  # today's free allowance is used up: go straight to the next model
                     break
                 if e.code in (429, 500, 503) and attempt < retries:
-                    time.sleep(15 * (attempt + 1))  # per-minute limit or busy: short wait, then retry
+                    # per-minute limit or busy: wait as long as the service asks (up to 70 s), then retry
+                    time.sleep(min(70, wait or 15 * (attempt + 1)))
                     continue
                 break
             except (json.JSONDecodeError, KeyError, IndexError) as e:
