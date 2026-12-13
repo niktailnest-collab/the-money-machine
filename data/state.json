@@ -6,11 +6,12 @@
    "product": "TypingMind",
    "title": "The Weekend App",
    "kind": "long",
-   "step": "film_review",
-   "waiting": "YouTube keys, then your /approve",
+   "step": "stopped",
+   "waiting": null,
    "film_tag": "film-the-weekend-app-r2",
    "thumbs_tag": "thumbs-the-weekend-app-r2",
-   "since": "2026-12-12T06:31:04Z"
+   "since": "2026-12-12T06:31:04Z",
+   "note": "replaced by the full remake (owner, 13 Dec 2026)"
   },
   "short-notebooklm": {
    "history": [],
@@ -18,13 +19,38 @@
    "product": "NotebookLM",
    "title": "Can Two AI Hosts Read Your Notes?",
    "kind": "tool_short",
-   "step": "script_review",
-   "waiting": "your OK on the script",
-   "since": "2026-12-12T06:31:04Z"
+   "step": "stopped",
+   "waiting": null,
+   "since": "2026-12-12T06:31:04Z",
+   "note": "replaced by the remake with the new painter and press kit"
+  },
+  "typingmind": {
+   "name": "Tony Dinh",
+   "product": "TypingMind",
+   "kind": "long",
+   "title": "Tony Dinh (TypingMind)",
+   "history": [
+    "2026-12-13T00:00:27Z research"
+   ],
+   "step": "research",
+   "since": "2026-12-13T00:00:27Z",
+   "run": 49043247889,
+   "waiting": null
   }
  },
  "offset": 49724869,
  "paused": false,
- "current": "the-weekend-app",
- "topics": []
+ "current": "typingmind",
+ "topics": [],
+ "queue": [
+  {
+   "kind": "long",
+   "name": "Pieter Levels",
+   "product": "Photo AI"
+  },
+  {
+   "kind": "tool_short",
+   "name": "NotebookLM"
+  }
+ ]
 }
