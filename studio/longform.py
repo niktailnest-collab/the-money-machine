@@ -273,6 +273,33 @@ def renumber(lines, beats, prefix):
     return lines, beats
 
 
+def autofix(part):
+    """Fixes that need no AI (saves the free daily allowance): drop spoken chapter titles, drop unknown line ids
+    from beats, and put any line that is in no beat into the beat of the line before it (story order kept)."""
+    part["lines"] = [l for l in part["lines"]
+                     if not re.match(r"\s*(chapter|part)\b", l.get("sub") or l.get("text") or "", re.I)]
+    order = [l["id"] for l in part["lines"]]
+    ids = set(order)
+    for b in part["beats"]:
+        b["lines"] = [x for x in b.get("lines", []) if x in ids]
+    beats = [b for b in part["beats"] if b.get("shots")]
+    if not beats:
+        return part
+    where = {x: n for n, b in enumerate(beats) for x in b["lines"]}
+    cur = None
+    for x in order:
+        if x in where:
+            cur = where[x]
+            continue
+        target = cur if cur is not None else next((where[y] for y in order if y in where), 0)
+        beats[target]["lines"].append(x)
+        where[x] = cur = target
+    for b in beats:  # keep each beat's lines in story order
+        b["lines"].sort(key=order.index)
+    part["beats"] = [b for b in beats if b["lines"]]
+    return part
+
+
 def chapter_problems(sb_part, research, ch, chars, shots):
     probs = []
     ids = {l["id"] for l in sb_part["lines"]}
@@ -382,11 +409,18 @@ def write(slug, notes=""):
     for i, ch in enumerate(plan["chapters"]):
         prefix = chr(ord("A") + i)
         reuse = progress.get("done", {}).get(str(i))
+        settled = progress.get("settled", {}).get(str(i))  # problems left when this chapter was last finished
+        old_part, old_fixes = None, None
         if reuse:  # finished in an earlier run: reuse it if it still passes today's checks
-            reuse = tidy(reuse)
-            if chapter_problems(reuse, research, ch, chars, shots):
-                print(f"[longform] chapter {ch['n']}: earlier version fails the checks; rewriting", flush=True)
-                reuse = None
+            reuse = autofix(tidy(reuse))
+            probs = chapter_problems(reuse, research, ch, chars, shots)
+            if probs and settled is not None and len(probs) <= settled:
+                print(f"[longform] chapter {ch['n']}: kept (already given its rewrite rounds; {len(probs)} small "
+                      f"problems left, the film editor looks again)", flush=True)
+            elif probs:
+                # don't start over: fix the saved version (starting from scratch wasted the day's free AI)
+                print(f"[longform] chapter {ch['n']}: earlier version has {len(probs)} problems; fixing it", flush=True)
+                old_part, old_fixes, reuse = reuse, probs, None
         if reuse:
             part = reuse
             lines += part["lines"]
@@ -394,8 +428,11 @@ def write(slug, notes=""):
             prev_end = " / ".join((l.get("sub") or l["text"]) for l in part["lines"][-3:])
             print(f"[longform] chapter {ch['n']}: reused from the earlier run", flush=True)
             continue
-        part, fixes, edits, best = None, None, 0, None
-        for rnd in range(4):
+        part, fixes, edits, best = old_part, old_fixes, 0, None
+        if old_part:
+            best = (len(old_fixes), json.loads(json.dumps(old_part)))
+        start = progress.get("rounds", {}).get(str(i), 0) if old_part else 0
+        for rnd in range(start, 4):
             try:
                 part = tidy(chapter(research, plan, ch, chars, shots, prev_end, recipe, prefix, fixes, part))
             except ai.AIUnavailable:
@@ -405,6 +442,7 @@ def write(slug, notes=""):
                 fixes = ["your previous answer was not valid JSON with lines and beats"]
                 part = part or {"lines": [], "beats": []}
                 continue
+            part = autofix(part)
             part["lines"], part["beats"] = renumber(part["lines"], part["beats"], prefix)
             fixes = chapter_problems(part, research, ch, chars, shots)
             fixes += [p for p in fact_gate({"lines": part["lines"], "beats": part["beats"]}, research)]
@@ -423,6 +461,10 @@ def write(slug, notes=""):
                     print(f"[longform] chapter editor unavailable: {e}", flush=True)
             if best is None or len(fixes) < best[0]:
                 best = (len(fixes), json.loads(json.dumps(part)))  # never end on a worse version than one we had
+            # save after every round, so a free-AI cut-off mid-chapter loses nothing
+            progress.setdefault("done", {})[str(i)] = best[1]
+            progress.setdefault("rounds", {})[str(i)] = rnd + 1
+            json.dump(progress, open(prog_p, "w", encoding="utf-8"), ensure_ascii=False)
             log["steps"].append({"chapter": ch["n"], "round": rnd + 1, "model": ai.last_model, "problems": fixes})
             print(f"[longform] chapter {ch['n']} round {rnd + 1}: {len(fixes)} problems ({ai.last_model})",
                   flush=True)
@@ -434,6 +476,7 @@ def write(slug, notes=""):
         beats += part["beats"]
         prev_end = " / ".join((l.get("sub") or l["text"]) for l in part["lines"][-3:])
         progress.setdefault("done", {})[str(i)] = part
+        progress.setdefault("settled", {})[str(i)] = len(chapter_problems(part, research, ch, chars, shots))
         json.dump(progress, open(prog_p, "w", encoding="utf-8"), ensure_ascii=False)
 
     sb.update(lines=lines, beats=beats)
