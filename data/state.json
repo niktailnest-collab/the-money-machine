@@ -83,5 +83,6 @@
    "kind": "tool_short",
    "name": "NotebookLM"
   }
- ]
+ ],
+ "bot": "moneymachinestudio_bot"
 }
