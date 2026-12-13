@@ -168,7 +168,8 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
     if not search and not images:  # backups can't search Google
         order += [("mistral", m) for m in models("mistral")]
         order += [("groq", m) for m in models("groq") if size + min(max_tokens, 8000) < 8000 or "120b" not in m]
-        order += [("github", m) for m in models("github") if size < 7500]  # 8k in / 4k out per request
+        if os.environ.get("GITHUB_MODELS_ON") == "1":  # off: the service answered with web pages, not AI (13 Dec 2026)
+            order += [("github", m) for m in models("github") if size < 7500]  # 8k in / 4k out per request
         order += [("openrouter", m) for m in models("openrouter")]
     elif images and not search:  # pictures: OpenRouter's free vision models as the backup
         order += [("openrouter", m) for m in models("openrouter") if re.search(r"vl|vision|gemma|llama-4", m)]
