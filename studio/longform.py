@@ -132,6 +132,33 @@ FILM_EDITOR = """You are the head editor. This is the whole film's script (chapt
 Return JSON {"score": n, "problems": [{"chapter": n, "fix": "..."}]} (at most 10)."""
 
 
+def tidy(part):
+    """Free AI models sometimes return odd shapes (a number where text belongs, a missing id or list): make the
+    chapter well-formed before checking it, so one odd answer never crashes the whole script."""
+    if not isinstance(part, dict):
+        part = {}
+    lines = [l for l in part.get("lines", []) if isinstance(l, dict) and (l.get("text") or l.get("sub"))]
+    for i, l in enumerate(lines, 1):
+        l.setdefault("id", f"X{i:02d}")
+        l["id"] = str(l["id"])
+        for k in ("text", "sub"):
+            if k in l and l[k] is not None:
+                l[k] = str(l[k])
+        l.setdefault("text", l.get("sub", ""))
+    beats = []
+    for b in part.get("beats", []):
+        if not isinstance(b, dict):
+            continue
+        b["lines"] = [str(x) for x in (b.get("lines") or []) if x is not None]
+        b["shots"] = [str(x) for x in (b.get("shots") or [])] or []
+        for k in ("chips", "badges"):
+            b[k] = [x if isinstance(x, list) else [str(x), 0.2] for x in b.get(k, [])]
+            for x in b[k]:
+                x[0] = str(x[0])
+        beats.append(b)
+    return {"lines": lines, "beats": beats}
+
+
 def renumber(lines, beats, prefix):
     m = {}
     for i, l in enumerate(lines, 1):
@@ -171,12 +198,29 @@ def write(slug, notes=""):
     led = variety.load_ledger()
     recipe = variety.choose(led)
     lessons = "; ".join(led.get("lessons", [])[-8:]) or "none yet"
-    log = {"made": datetime.datetime.utcnow().isoformat(), "recipe": recipe, "steps": []}
+    log = {"made": datetime.datetime.now(datetime.timezone.utc).isoformat(), "recipe": recipe, "steps": []}
 
-    plan = outline(research, recipe, notes, lessons)
+    for attempt in range(3):  # the outline and cast must come back well-formed before anything is written
+        plan = outline(research, recipe, notes, lessons)
+        if isinstance(plan, dict) and isinstance(plan.get("chapters"), list) and len(plan["chapters"]) >= 5:
+            break
+    else:
+        raise RuntimeError("no usable outline after 3 tries")
+    plan.setdefault("title", research["subject"])
+    plan.setdefault("hook", "")
+    for i, c in enumerate(plan["chapters"], 1):
+        c["n"] = i
+        c.setdefault("title", f"Part {i}")
+        c["claims"] = [str(x) for x in c.get("claims", [])]
     plan["chapters"] = plan["chapters"][:TARGET["chapters"][1]]
     log["outline"] = plan
-    cs = cast_and_shots(research, plan, recipe)
+    for attempt in range(3):
+        cs = cast_and_shots(research, plan, recipe)
+        if isinstance(cs, dict) and isinstance(cs.get("chars"), dict) and isinstance(cs.get("shots"), dict) \
+                and len(cs["shots"]) >= 15:
+            break
+    else:
+        raise RuntimeError("no usable cast and shot list after 3 tries")
     chars = cs["chars"]
     chars.setdefault("narr", {})
     shots = cs["shots"]
@@ -189,8 +233,16 @@ def write(slug, notes=""):
         prefix = chr(ord("A") + i)
         part, fixes, edits = None, None, 0
         for rnd in range(4):
-            part = chapter(research, plan, ch, chars, shots, prev_end, recipe, prefix, fixes, part)
-            part["lines"], part["beats"] = renumber(part.get("lines", []), part.get("beats", []), prefix)
+            try:
+                part = tidy(chapter(research, plan, ch, chars, shots, prev_end, recipe, prefix, fixes, part))
+            except ai.AIUnavailable:
+                raise
+            except Exception as e:  # an unreadable answer: ask again
+                print(f"[longform] chapter {ch['n']}: unreadable answer ({type(e).__name__}); asking again", flush=True)
+                fixes = ["your previous answer was not valid JSON with lines and beats"]
+                part = part or {"lines": [], "beats": []}
+                continue
+            part["lines"], part["beats"] = renumber(part["lines"], part["beats"], prefix)
             fixes = chapter_problems(part, research, ch, chars, shots)
             fixes += [p for p in fact_gate({"lines": part["lines"], "beats": part["beats"]}, research)]
             if not fixes and edits < 1:
@@ -225,13 +277,16 @@ def write(slug, notes=""):
         log["film_editor"] = rev
         if rev.get("score", 10) < 8:
             for p in rev.get("problems", [])[:4]:
-                n = int(p.get("chapter", 0))
+                try:
+                    n = int(p.get("chapter", 0)) if isinstance(p, dict) else 0
+                except (TypeError, ValueError):
+                    n = 0
                 if 1 <= n <= len(plan["chapters"]):
                     prefix = chr(ord("A") + n - 1)
                     old = {"lines": [l for l in lines if l["id"].startswith(prefix)],
                            "beats": [b for b in beats if b.get("lines") and b["lines"][0].startswith(prefix)]}
-                    new = chapter(research, plan, plan["chapters"][n - 1], chars, shots, "", recipe, prefix,
-                                  [p.get("fix", "")], old)
+                    new = tidy(chapter(research, plan, plan["chapters"][n - 1], chars, shots, "", recipe, prefix,
+                                       [p.get("fix", "") if isinstance(p, dict) else str(p)], old))
                     new["lines"], new["beats"] = renumber(new.get("lines", []), new.get("beats", []), prefix)
                     if not chapter_problems(new, research, plan["chapters"][n - 1], chars, shots) and \
                             not fact_gate(new, research):

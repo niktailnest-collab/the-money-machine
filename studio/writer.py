@@ -63,6 +63,7 @@ def cast_options():
 
 
 def numbers_in(s):
+    s = "" if s is None else str(s)  # AI output sometimes gives a bare number instead of text
     return {re.sub(r"[,$]", "", m).rstrip(".") for m in re.findall(r"\$?\d[\d,]*(?:\.\d+)?", s)}
 
 
@@ -76,7 +77,7 @@ def fact_gate(sb, research):
     errs = []
     texts = [(l["id"], l.get("sub") or "") for l in sb["lines"]]
     for i, b in enumerate(sb["beats"], 1):
-        texts += [(f"beat {i}", x[0]) for x in b.get("chips", []) + b.get("badges", [])]
+        texts += [(f"beat {i}", x[0] if isinstance(x, list) and x else x) for x in b.get("chips", []) + b.get("badges", [])]
         if b.get("meter"):
             texts.append((f"beat {i}", b["meter"][1]))
     for where, t in texts:
