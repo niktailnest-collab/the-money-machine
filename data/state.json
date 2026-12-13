@@ -46,18 +46,26 @@
    "waiting": "a fix",
    "fails": 4,
    "notes": ""
+  },
+  "photo-ai": {
+   "name": "Pieter Levels",
+   "product": "Photo AI",
+   "kind": "long",
+   "title": "Pieter Levels (Photo AI)",
+   "history": [
+    "2026-12-13T04:09:54Z research"
+   ],
+   "step": "research",
+   "since": "2026-12-13T04:09:54Z",
+   "run": 49065204987,
+   "waiting": null
   }
  },
  "offset": 49724869,
  "paused": false,
- "current": "typingmind",
+ "current": "photo-ai",
  "topics": [],
  "queue": [
-  {
-   "kind": "long",
-   "name": "Pieter Levels",
-   "product": "Photo AI"
-  },
   {
    "kind": "tool_short",
    "name": "NotebookLM"
