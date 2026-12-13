@@ -10,6 +10,7 @@ on:
     paths: ["episodes/THUMB"]
 
 permissions:
+  models: read
   contents: write
 
 jobs:
@@ -26,6 +27,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          GITHUB_MODELS_TOKEN: ${{ github.token }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           EP=$(sed -n 1p episodes/THUMB | tr -d '[:space:]'); TAG=$(sed -n 2p episodes/THUMB | tr -d '[:space:]')

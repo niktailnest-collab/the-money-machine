@@ -1,4 +1,4 @@
-"""One door to the free AI services: Gemini first, then Groq, then OpenRouter's free models.
+"""One door to the free AI services: Gemini, Mistral (if its free key is set), Groq, GitHub Models, OpenRouter.
 
 generate(prompt, want_json=False, search=False, images=None, max_tokens=8192) -> text (or parsed JSON)
   search=True  lets Gemini look things up on Google and returns the sources it used (see last_sources)
@@ -49,6 +49,15 @@ def models(kind):
             r = _get("https://api.groq.com/openai/v1/models", {"Authorization": f"Bearer {os.environ['GROQ_API_KEY']}"})
             names = [m["id"] for m in r.get("data", []) if m.get("active", True)
                      and not re.search(r"whisper|tts|guard|playai|orpheus|compound", m["id"])]
+        elif kind == "mistral" and os.environ.get("MISTRAL_API_KEY"):
+            r = _get("https://api.mistral.ai/v1/models", {"Authorization": f"Bearer {os.environ['MISTRAL_API_KEY']}"})
+            names = [m["id"] for m in r.get("data", []) if m.get("capabilities", {}).get("completion_chat", True)]
+        elif kind == "github" and os.environ.get("GITHUB_MODELS_TOKEN"):
+            req = urllib.request.Request("https://models.github.ai/catalog/models", headers={
+                **UA, "Authorization": f"Bearer {os.environ['GITHUB_MODELS_TOKEN']}", "Accept": "application/json"})
+            r = json.loads(urllib.request.urlopen(req, timeout=60).read())
+            names = [m["id"] for m in (r if isinstance(r, list) else r.get("data", []))
+                     if "text" in (m.get("supported_output_modalities") or ["text"])]
         elif kind == "openrouter" and os.environ.get("OPENROUTER_API_KEY"):
             r = _get("https://openrouter.ai/api/v1/models", {"Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}"})
             names = [m["id"] for m in r.get("data", []) if m["id"].endswith(":free")]
@@ -62,7 +71,7 @@ def models(kind):
 
     ordered = []
     for pat in PREFS[kind]:
-        ordered += newest_first([n for n in names if re.search(pat, n) and n not in ordered])
+        ordered += newest_first([n for n in names if re.search(pat, n, re.I) and n not in ordered])
     _live[kind] = ordered[:4]
     return _live[kind]
 
@@ -153,13 +162,18 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
             if "no local vision model" in str(e):
                 _spent.add("local")
     order = [("gemini", m) for m in models("gemini")]
+    size = len(prompt) // 3.5  # rough token count of the question
     if not search and not images:  # backups can't search Google
-        order += [("groq", m) for m in models("groq")] + [("openrouter", m) for m in models("openrouter")]
+        order += [("mistral", m) for m in models("mistral")]
+        order += [("groq", m) for m in models("groq") if size + min(max_tokens, 8000) < 8000 or "120b" not in m]
+        order += [("github", m) for m in models("github") if size < 7500]  # 8k in / 4k out per request
+        order += [("openrouter", m) for m in models("openrouter")]
     elif images and not search:  # pictures: OpenRouter's free vision models as the backup
         order += [("openrouter", m) for m in models("openrouter") if re.search(r"vl|vision|gemma|llama-4", m)]
     order = [o for o in order if o not in _spent]
     for kind, model in order:
-        key = {"gemini": "GEMINI_API_KEY", "groq": "GROQ_API_KEY", "openrouter": "OPENROUTER_API_KEY"}[kind]
+        key = {"gemini": "GEMINI_API_KEY", "groq": "GROQ_API_KEY", "openrouter": "OPENROUTER_API_KEY",
+               "mistral": "MISTRAL_API_KEY", "github": "GITHUB_MODELS_TOKEN"}[kind]
         if not os.environ.get(key):
             continue
         for attempt in range(retries + 1):
@@ -169,6 +183,12 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
                 elif kind == "groq":
                     text = _openai_style("https://api.groq.com/openai/v1/chat/completions", os.environ[key], model,
                                          prompt, want_json, min(max_tokens, 8000))
+                elif kind == "mistral":
+                    text = _openai_style("https://api.mistral.ai/v1/chat/completions", os.environ[key], model,
+                                         prompt, want_json, max_tokens)
+                elif kind == "github":
+                    text = _openai_style("https://models.github.ai/inference/chat/completions", os.environ[key],
+                                         model, prompt, want_json, min(max_tokens, 4000))
                 else:
                     text = _openai_style("https://openrouter.ai/api/v1/chat/completions", os.environ[key], model,
                                          prompt, want_json, max_tokens, images)
@@ -184,6 +204,8 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
                     why = ""
                 tried.append(f"{kind}:{model} HTTP {e.code} {why}")
                 wait = _retry_after(e, raw)
+                if re.search(r"too large|too long|maximum context|tokens_limit|context length", why + raw, re.I):
+                    break  # this model can't take a request this size: next model, no waiting
                 if e.code == 429 and _per_day(raw, why):
                     _spent.add((kind, model))  # today's free allowance is used up: go straight to the next model
                     break
@@ -200,4 +222,10 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
             except Exception as e:
                 tried.append(f"{kind}:{model} {type(e).__name__}")
                 break
+    try:  # tell the conductor this is "free quota used up", so it waits for the daily reset instead of failing
+        import datetime
+        json.dump({"at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                   "tried": tried[-12:]}, open(os.path.join(ROOT, "data", "ai_exhausted.json"), "w"), indent=1)
+    except Exception:
+        pass
     raise AIUnavailable("no free AI answered: " + "; ".join(tried))

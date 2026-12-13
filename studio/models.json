@@ -1,6 +1,40 @@
 {
  "_about": "Which free AI models to prefer, as name patterns in order. The live model lists are read at run time, so renamed or retired models are skipped automatically. Probe: push ops/AI_PROBE.",
- "gemini": ["^gemini-3(\\.\\d)?-flash(-preview)?$", "^gemini-flash-latest$", "^gemini-2\\.5-flash$", "^gemini-3(\\.\\d)?-flash-lite(-preview)?$", "^gemini-flash-lite-latest$", "^gemini-2\\.5-flash-lite$"],
- "groq": ["gpt-oss-120b", "llama-4-maverick", "llama-3\\.3-70b", "qwen", "gpt-oss-20b", "llama"],
- "openrouter": ["deepseek.*:free$", "qwen.*:free$", "llama.*:free$", "gemma.*:free$", ":free$"]
+ "gemini": [
+  "^gemini-3(\\.\\d)?-flash(-preview)?$",
+  "^gemini-flash-latest$",
+  "^gemini-2\\.5-flash$",
+  "^gemini-3(\\.\\d)?-flash-lite(-preview)?$",
+  "^gemini-flash-lite-latest$",
+  "^gemini-2\\.5-flash-lite$"
+ ],
+ "groq": [
+  "gpt-oss-120b",
+  "llama-4-maverick",
+  "llama-3\\.3-70b",
+  "qwen",
+  "gpt-oss-20b",
+  "llama"
+ ],
+ "openrouter": [
+  "deepseek.*:free$",
+  "qwen.*:free$",
+  "llama.*:free$",
+  "gemma.*:free$",
+  ":free$"
+ ],
+ "mistral": [
+  "^mistral-large-latest$",
+  "^mistral-medium-latest$",
+  "^magistral-medium-latest$",
+  "^mistral-small-latest$"
+ ],
+ "github": [
+  "^openai/gpt-4\\.1$",
+  "^openai/gpt-4o$",
+  "deepseek-v3",
+  "llama-4-maverick",
+  "^openai/gpt-4\\.1-mini$",
+  "^openai/gpt-4o-mini$"
+ ]
 }

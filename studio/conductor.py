@@ -222,6 +222,23 @@ def advance(st, slug):
         return
     subprocess.run(["git", "pull", "-q"], cwd=ROOT)
     if concl != "success":
+        ex_p = os.path.join(ROOT, "data", "ai_exhausted.json")
+        ex = json.load(open(ex_p)) if os.path.exists(ex_p) else {}
+        if ex.get("at", "") >= v.get("since", "9"):
+            # the free AIs' daily allowance ran out: not a failure. Saved progress is kept; continue after the reset
+            # (Groq and Gemini reset at midnight UTC, OpenRouter daily). Retried without counting as a failure.
+            now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+            nxt = (now + datetime.timedelta(days=1)).replace(hour=0, minute=20, second=0, microsecond=0)
+            if (nxt - now).total_seconds() > 6 * 3600:
+                nxt = now + datetime.timedelta(hours=6)  # some limits are rolling: also try in 6 hours
+            v["retry_at"] = nxt.isoformat() + "Z"
+            v["retry_step"] = v["step"]
+            if not v.get("quota_told"):
+                say(f"⏳ {v.get('title', slug)}: today's free AI allowance is used up during {v['step']}. The work "
+                    f"so far is saved; I'll continue at {nxt:%H:%M} UTC. (/retry to try sooner.)")
+                v["quota_told"] = True
+            set_step(v, "waiting_retry")
+            return
         v["fails"] = v.get("fails", 0) + 1
         if v["fails"] <= 3:  # usually a hiccup or the free AI's daily limit: wait, then try again
             wait = [0, 30, 90, 240][v["fails"]]
@@ -239,6 +256,7 @@ def advance(st, slug):
             set_step(v, v["step"] + "_failed", waiting="a fix")
         return
     v["fails"] = 0
+    v.pop("quota_told", None)
     d = os.path.join(ROOT, "episodes", slug)
     if v["step"] == "research":
         r = json.load(open(os.path.join(d, "research.json")))
@@ -378,6 +396,16 @@ def queue_or_start(st, item):
     return start_video(st, item)
 
 
+def revive(v):
+    """Run a waiting or failed step again now (fresh failure count)."""
+    if str(v.get("step", "")).endswith("_failed"):
+        v["retry_step"] = v["step"][:-len("_failed")]
+        v["step"], v["waiting"] = "waiting_retry", None
+    if v.get("step") == "waiting_retry":
+        v["retry_at"] = NOW
+        v["fails"] = 0
+
+
 def busy(st):
     """The video the studio is actively making (not one that only waits for the owner), if any. One at a time keeps
     the free GPU and AI quotas for that video."""
@@ -443,12 +471,13 @@ def cmd(st, text):
             name, product = (x.strip() for x in arg.split("|", 1))
         queue_or_start(st, {"kind": "long", "name": name, "product": product})
     elif c == "/retry":
-        w = [(s_, x) for s_, x in st["videos"].items() if x.get("step") == "waiting_retry"]
+        w = [(s_, x) for s_, x in st["videos"].items()
+             if x.get("step") == "waiting_retry" or str(x.get("step", "")).endswith("_failed")]
         if not w:
             say("Nothing is waiting for a retry.")
             return
         for s_, x in w:
-            x["retry_at"] = NOW
+            revive(x)
         say("🔁 Retrying now: " + ", ".join(x.get("title", s_) for s_, x in w))
     elif c == "/queue":
         q = st.get("queue", [])
@@ -684,10 +713,10 @@ def adopt_requests(st):
     if not os.path.exists(p):
         return
     for x in json.load(open(p)):
-        if x.get("retry_now"):  # {"retry_now": slug} -> a waiting retry runs at once (after a fix)
+        if x.get("retry_now"):  # {"retry_now": slug} -> a waiting or failed step runs again at once (after a fix)
             v = st["videos"].get(x["retry_now"])
-            if v and v.get("step") == "waiting_retry":
-                v["retry_at"] = NOW
+            if v:
+                revive(v)
             continue
         if x.get("stop"):  # {"stop": slug, "why": "..."} -> retire a video (e.g. replaced by a remake)
             v = st["videos"].get(x["stop"])

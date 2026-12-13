@@ -8,11 +8,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from studio import ai  # noqa: E402
 
-for kind in ("gemini", "groq", "openrouter"):
+KINDS = ("gemini", "mistral", "groq", "github", "openrouter")
+for kind in KINDS:
     print(f"{kind} candidates:", ai.models(kind))
     for m in list(ai.models(kind)):
         saved = dict(ai._live)
-        ai._live.update({k: ([m] if k == kind else []) for k in ("gemini", "groq", "openrouter")})
+        ai._live.update({k: ([m] if k == kind else []) for k in KINDS})
         try:
             r = ai.generate('Reply with JSON {"ok": true}', want_json=True, max_tokens=200, retries=0)
             print(f"  {kind}:{m}: OK {r}")

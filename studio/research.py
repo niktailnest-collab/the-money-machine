@@ -103,7 +103,17 @@ def gather(name, product, max_pages=30):
     return pages
 
 
-def extract(name, product, url, text):
+def extract(name, product, url, text, chunk=14000):
+    """Long pages are read in pieces of about 14,000 characters, so every free AI can take the request (Groq and
+    GitHub Models accept about 8,000 tokens per request). Up to 3 pieces per page (the useful part is usually early)."""
+    out = []
+    pieces = [text[i:i + chunk] for i in range(0, min(len(text), chunk * 3), chunk)] or [text]
+    for n, piece in enumerate(pieces):
+        out += _extract(name, product, url + (f" (part {n + 1})" if len(pieces) > 1 else ""), piece)
+    return out
+
+
+def _extract(name, product, url, text):
     prompt = (
         f"Below is the text of a web page about {name} and {product}. List every useful fact for telling their "
         "story in time order: background, jobs, earlier projects, money situation before, low points, decisions, "
@@ -115,9 +125,9 @@ def extract(name, product, url, text):
         "Never add facts that are not on the page. Mark self_reported=true when the number comes from the person.\n"
         "Return JSON: {\"claims\": [{\"claim\" (short, in your words), \"quote\", \"date\" (YYYY or YYYY-MM if "
         "known, else \"\"), \"kind\" (event|number|tool|step|channel|cost|quote|background), \"self_reported\" (true/false)}]}\n\n"
-        f"PAGE ({url}):\n{text[:45000]}")
+        f"PAGE ({url}):\n{text}")
     try:
-        r = ai.generate(prompt, want_json=True, max_tokens=8000)
+        r = ai.generate(prompt, want_json=True, max_tokens=3000)
         return r.get("claims", []) if isinstance(r, dict) else []
     except ai.AIUnavailable:
         raise
@@ -156,19 +166,37 @@ def corroborate(claims):
 
 
 def dossier(name, product, slug):
-    pages = gather(name, product)
+    """Pages read and facts extracted are saved as they go (research_progress.json), so when the free AIs run out
+    the next try continues with the pages not yet done instead of starting over."""
+    d = os.path.join(ROOT, "episodes", slug)
+    os.makedirs(d, exist_ok=True)
+    prog_p = os.path.join(d, "research_progress.json")
+    prog = json.load(open(prog_p, encoding="utf-8")) if os.path.exists(prog_p) else {}
+    if prog.get("who") != [name, product]:
+        prog = {"who": [name, product]}
+    if not prog.get("pages"):
+        prog["pages"] = gather(name, product)
+        json.dump(prog, open(prog_p, "w", encoding="utf-8"), ensure_ascii=False)
+    pages = prog["pages"]
     print(f"[research] read {len(pages)} pages", flush=True)
-    claims, rejected = [], 0
+    done = prog.setdefault("done", {})  # url -> [claims verified on that page, rejected count]
     for url, text in pages.items():
+        if url in done:
+            continue
         nt = norm(text)
+        got, rej = [], 0
         for c in extract(name, product, url, text):
             q = norm(c.get("quote", ""))
             if len(q) >= 12 and q in nt:
                 c["url"] = url
-                claims.append(c)
+                got.append(c)
             else:
-                rejected += 1
+                rej += 1
+        done[url] = [got, rej]
+        json.dump(prog, open(prog_p, "w", encoding="utf-8"), ensure_ascii=False)
         time.sleep(3)
+    claims = [c for url in pages for c in done.get(url, [[], 0])[0]]
+    rejected = sum(done.get(url, [[], 0])[1] for url in pages)
     tiers = rate_sources(name, list(pages))
     for i, c in enumerate(claims, 1):
         c["id"] = f"C{i:03d}"
@@ -176,8 +204,6 @@ def dossier(name, product, slug):
     corroborate(claims)
     out = {"subject": name, "product": product, "made": datetime.date.today().isoformat(), "ai": ai.last_model,
            "pages": list(pages), "claims": claims, "rejected_unverified": rejected}
-    d = os.path.join(ROOT, "episodes", slug)
-    os.makedirs(d, exist_ok=True)
     json.dump(out, open(os.path.join(d, "research.json"), "w"), indent=1, ensure_ascii=False)
     print(f"[research] {len(claims)} verified claims, {rejected} dropped (quote not found on the page)", flush=True)
     return out
