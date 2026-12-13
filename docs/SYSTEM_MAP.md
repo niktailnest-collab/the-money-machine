@@ -8,10 +8,10 @@ This is the whole studio on one page. Everything runs on free services and is dr
 |---|---|---|
 | Long video, 12–16 min: a real person's full journey and exactly how they did it | 2 | `studio/longform.py` |
 | Trailer Short (one per long video, uploaded with it) | 2 | `studio/trailer.py` |
-| Cut-down Shorts (3 standalone moments per long video) | 6 | `studio/shorts_plan.py` + `trailer.py` |
+| Cut-down Short (at most 1 per long video, only if it scores 8/10+) | 0–2 | `studio/shorts_plan.py` + `trailer.py` |
 | AI-tool Shorts (about 45 s, presented by Mai, official app material when allowed) | about 8 | `studio/tool_shorts.py` + `press_kit.py` |
 
-Shorts go out 4 days a week from the Shorts calendar (`studio/shorts_queue.py`).
+Shorts go out 3 days a week (Mon, Wed, Fri) from the Shorts calendar (`studio/shorts_queue.py`).
 
 ## Long video, step by step (the conductor runs this; you answer on Telegram)
 
@@ -24,7 +24,7 @@ Shorts go out 4 days a week from the Shorts calendar (`studio/shorts_queue.py`).
 | Casting | New characters: 6 faces and 3 voices each; you choose with `/cast id face voice` | `kaggle/cast` | Kaggle GPU |
 | Painting + voices | Z-Image Turbo paints every shot twice (both free GPUs); voices recorded and checked by Whisper | `kaggle/film` + `kaggle/common/painter.py` | Kaggle GPU |
 | Picking | The open vision AI on the same GPU rejects broken hands and faces, wrong people, extra people and stray text; one repaint round for rejected shots | `picker.py` + `local_vl.py` | Kaggle GPU |
-| Cut | Film with camera moves, lip movement, captions, music and sound; trailer, 3 cut-down Shorts and description | `film.py`, `trailer.py`, `shorts_plan.py`, `describe.py` | GitHub |
+| Cut | Film with camera moves, lip movement, captions, music and sound; trailer, at most 1 cut-down Short and description | `film.py`, `trailer.py`, `shorts_plan.py`, `describe.py` | GitHub |
 | Thumbnails | 3 painted from scratch in different layouts, checked at phone size and against past thumbnails; the AI picks one | `thumb_plan.py`, `kaggle/thumb`, `thumbnail.py` | Kaggle + GitHub |
 | Your OK | Film and thumbnail links. `/thumb N`, `/approve` or `/change …` | conductor | Telegram |
 | Upload | Film and trailer go up (private until Google's audit); the 3 Shorts join the calendar | `upload.py`, `shorts_queue.py` | GitHub |

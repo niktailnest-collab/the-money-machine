@@ -174,13 +174,35 @@ def place(frame, mode, cx=0.5):
         pic = cv2.resize(frame, (W, nh), interpolation=cv2.INTER_AREA)
         y = int(H * 0.44 - nh / 2)
         out[y:y + nh] = pic
-    else:
-        cw = int(h * 0.8)
+    else:  # 'crop': a true full-screen 9:16 window, the whole height of the picture, centred on cx (a face)
+        cw = int(round(h * W / H))
         x0 = int(min(max(cx * w - cw / 2, 0), w - cw))
-        pic = cv2.resize(frame[:, x0:x0 + cw], (W, int(W * 1.25)), interpolation=cv2.INTER_CUBIC)
-        y = int(H * 0.15)
-        out[y:y + pic.shape[0]] = pic
+        pic = cv2.resize(frame[:, x0:x0 + cw], (W, H), interpolation=cv2.INTER_LANCZOS4)
+        soft = cv2.GaussianBlur(pic, (0, 0), 2.0)
+        out = np.clip(cv2.addWeighted(pic, 1.45, soft, -0.45, 0), 0, 1)  # gentle sharpen after the blow-up
     return out
+
+
+_CASC = None
+
+
+def face_cx(frame):
+    """Centre (0-1 of the width) of the biggest anime face in a frame, or None. frame: float RGB 0-1."""
+    global _CASC
+    if _CASC is None:
+        _CASC = cv2.CascadeClassifier(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                                   "assets", "lbpcascade_animeface.xml"))
+    g = cv2.cvtColor((frame * 255).astype(np.uint8), cv2.COLOR_RGB2GRAY)
+    for hh, mn in ((480, 3), (640, 3), (360, 2)):  # a few sizes: close-ups and small faces need different ones
+        s = hh / g.shape[0]
+        gg = cv2.equalizeHist(cv2.resize(g, None, fx=s, fy=s))
+        # padding on top: close-ups often cut the forehead, and the detector needs the whole head shape
+        gg = cv2.copyMakeBorder(gg, int(hh * 0.3), 0, 0, 0, cv2.BORDER_REPLICATE)
+        faces = _CASC.detectMultiScale(gg, 1.05, mn, minSize=(30, 30))
+        if len(faces):
+            x, y, fw, fh = max(faces, key=lambda f: f[2] * f[3])
+            return (x + fw / 2) / gg.shape[1]
+    return None
 
 
 class Writer:

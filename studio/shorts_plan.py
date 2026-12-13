@@ -1,4 +1,5 @@
-"""Pick 3 extra Shorts from a finished film: moments that work on their own (besides the trailer).
+"""Pick at most ONE extra Short from a finished film, and only if a moment is truly strong on its own (owner, 13 Dec
+2026: long videos come first; one great clip beats three average ones). The trailer is separate.
 
 python studio/shorts_plan.py <slug> <timeline.json>   -> storyboard "shorts": [...] (built by trailer.py ... all)
 
@@ -17,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from studio import storyboard as SB  # noqa: E402
 
-RULES = """You pick standalone YouTube Shorts from an animated true-story film. Choose {n} different moments. Each:
+RULES = """You pick standalone YouTube Shorts from an animated true-story film. Propose {n} different moments. Each:
 - understandable with NO context (the first line must set it up: who, what is at stake);
 - a hook in the first 2 seconds: the first line or the top text must create a question;
 - 20-55 seconds of the film's own lines, in order, consecutive or nearly (you may skip a line that needs context);
@@ -25,7 +26,8 @@ RULES = """You pick standalone YouTube Shorts from an animated true-story film. 
 - honest: never cut a line so it changes its meaning; no "copy this", no advice, no promises of money.
 Avoid the trailer's lines where possible: {trailer}.
 Return JSON {{"shorts": [{{"title": "under 60 characters, true, curious", "hook": "top text, max 9 words",
-"lines": ["line ids in order"], "why": "why this works alone"}}]}}"""
+"lines": ["line ids in order"], "why": "why this works alone",
+"score": "1-10, honest: would a stranger scrolling stop AND watch to the end? 8+ only if clearly yes"}}]}}"""
 
 
 def framing(sb, tl, ids, pick):
@@ -42,7 +44,10 @@ def framing(sb, tl, ids, pick):
     return "crop", 0.5
 
 
-def plan(slug, tl_path, n=3):
+MIN_SCORE = 8
+
+
+def plan(slug, tl_path, n=1):
     from studio import ai
     p = os.path.join(ROOT, "episodes", slug, "storyboard.json")
     sb = json.load(open(p, encoding="utf-8"))
@@ -58,7 +63,16 @@ def plan(slug, tl_path, n=3):
     cands = r.get("shorts", []) if isinstance(r, dict) else r
     order = [l["id"] for l in sb["lines"]]
     out, used = [], set()
+    def num(x):
+        try:
+            return float(x)
+        except (TypeError, ValueError):
+            return 0
+    cands = sorted([c for c in cands if isinstance(c, dict)], key=lambda c: -num(c.get("score")))
     for c in cands:
+        if num(c.get("score")) < MIN_SCORE:
+            print(f"[shorts] skipped '{c.get('title')}': score {c.get('score')} (needs {MIN_SCORE})", flush=True)
+            continue
         ids = [i for i in c.get("lines", []) if i in lt]
         ids = sorted(dict.fromkeys(ids), key=order.index)
         if not ids:

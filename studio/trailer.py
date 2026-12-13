@@ -20,7 +20,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "engine"))
 from studio import storyboard as SB  # noqa: E402
-from shorts import FPS, H, SR, Writer, caption_groups, draw_caption, draw_hook, end_card, finish, place  # noqa: E402
+from shorts import FPS, H, SR, Writer, caption_groups, draw_caption, draw_hook, end_card, face_cx, finish, place  # noqa: E402
 from ep1 import score, sfx  # noqa: E402
 
 
@@ -45,10 +45,33 @@ def build(slug, film_dir, out_dir, spec=None, name="trailer_short"):
         f = cv2.cvtColor(f, cv2.COLOR_BGR2RGB)[bar:1080 - bar]
         return f.astype(np.float32) / 255
 
+    probe = cv2.VideoCapture(os.path.join(film_dir, "clean_no_text.mp4"))
+
+    def track(s, e, cx0):
+        """Follow the main face through a segment (the film's camera moves, so the face moves): smoothed centres."""
+        ts = np.arange(s, e, 0.4)
+        found = []
+        for t in ts:
+            probe.set(cv2.CAP_PROP_POS_FRAMES, int(round(t * FPS)))
+            ok, f = probe.read()
+            c = face_cx(cv2.cvtColor(f, cv2.COLOR_BGR2RGB)[bar:1080 - bar].astype(np.float32) / 255) if ok else None
+            found.append(c)
+        if not any(c is not None for c in found):
+            return lambda t: cx0
+        last = next(c for c in found if c is not None)
+        vals = []
+        for c in found:
+            last = c if c is not None else last
+            vals.append(last)
+        k = np.ones(3) / 3  # smooth, so the window glides instead of jumping
+        vals = np.convolve(np.pad(vals, 1, mode="edge"), k, mode="valid")
+        return lambda t: float(np.interp(t, ts, vals))
+
     plan, t = [], 0.0
     for ids, mode, cx, ttl in tr["segments"]:
         s, e = lt[ids[0]][0] - 0.12, lt[ids[-1]][1] + 0.15  # stop before the film fades to its next scene
-        plan.append(((s, e), mode, cx, ttl, ids, t))
+        cxf = track(s, e, cx) if mode == "crop" else (lambda t, c=cx: c)
+        plan.append(((s, e), mode, cxf, ttl, ids, t))
         t += e - s
     end_t, total = t, t + 2.2
     print(f"[trailer] {slug}: {total:.1f}s", flush=True)
@@ -69,7 +92,7 @@ def build(slug, film_dir, out_dir, spec=None, name="trailer_short"):
         if tt >= end_t:
             img = end_card(last, tr.get("end", "Full story on our channel"), "Money & Machines")
         else:
-            last = place(frame_at(s + (tt - t0)), mode, cx)
+            last = place(frame_at(s + (tt - t0)), mode, cx(s + (tt - t0)))
             img = Image.fromarray((np.clip(last, 0, 1) * 255).astype(np.uint8))
             if tt < 3.5:
                 draw_hook(img, tr["hook"], min(1, (3.5 - tt) / 0.4))

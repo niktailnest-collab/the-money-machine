@@ -10,7 +10,7 @@ The channel makes:
 Planned output:
 
 - 2 long videos per month (12-16 minutes: a real person's full journey and exactly how they did it)
-- about 16 Shorts per month (trailers, standalone moments from the films, honest AI-tool Shorts), 4 days a week
+- about 12 Shorts per month (a trailer per film, at most one strong moment per film, honest AI-tool Shorts), 3 days a week
 
 Visual style: polished modern anime illustration (painted with Z-Image Turbo), characters who speak to each other, camera moves and lip movement. It must feel like a real animated story, not a charts-and-text explainer.
 

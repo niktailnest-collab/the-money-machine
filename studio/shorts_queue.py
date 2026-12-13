@@ -5,10 +5,10 @@ python studio/shorts_queue.py next                -> prints the next due item as
 python studio/shorts_queue.py upload <id> <file>  -> uploads it (private until Google's audit) and records it
 
 Queue: data/shorts_queue.json. Items come from:
-  - each film's extra cut-down Shorts (storyboard "shorts", built as <film>_short_N.mp4 in the film release),
+  - each film's extra cut-down Short (at most one) (storyboard "shorts", built as <film>_short_N.mp4 in the film release),
     added when the film is uploaded (the trailer goes up with the film itself);
   - AI-tool Shorts (studio/tool_shorts.py), added when they are approved.
-Per week: data/settings.json "shorts_per_week" (default 4, owner decision D2: 3-5), on fixed spread-out days.
+Per week: data/settings.json "shorts_per_week" (set to 3; owner decision D2 allows 3-5), on fixed spread-out days.
 Never two cut-downs of the same film in a row when something else is waiting, so the feed doesn't feel repetitive.
 """
 import datetime
