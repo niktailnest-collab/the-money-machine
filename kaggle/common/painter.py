@@ -10,7 +10,8 @@ look good together). Turbo models ignore negative prompts, so "no people" goes i
 import os
 
 STYLE = ("Polished modern anime illustration, clean sharp line art, soft cel shading, rich detailed background, "
-         "beautiful cinematic lighting, expressive eyes, warm skin tones, harmonious colours. ")
+         "beautiful cinematic lighting, expressive eyes, warm skin tones, harmonious colours, signs and screens "
+         "without readable text. ")
 EMPTY = "An empty scene with no people at all, nobody in sight: "
 SDXL_STYLE = "anime film still, cel shaded, clean line art, cinematic lighting, highly detailed background"
 SDXL_NEG = ("bad anatomy, extra fingers, deformed hands, mutated, disfigured face, two heads, blurry, lowres, text, "
@@ -38,7 +39,9 @@ class Painter:
         torch = self.torch
         from diffusers import DiffusionPipeline
         from diffusers.quantizers import PipelineQuantizationConfig
-        dt = torch.float16 if os.environ.get("PAINTER_FP16") == "1" else torch.bfloat16
+        # Measured on the free T4 (13 Dec 2026): fp16 overflows (black pictures), bf16 is emulated (203 s a picture),
+        # fp32 maths over 4-bit weights is correct and fastest (126 s at 1280x720). PAINTER_DTYPE overrides.
+        dt = {"bf16": torch.bfloat16, "fp16": torch.float16}.get(os.environ.get("PAINTER_DTYPE", ""), torch.float32)
         q = PipelineQuantizationConfig(quant_backend="bitsandbytes_4bit",
                                        quant_kwargs={"load_in_4bit": True, "bnb_4bit_quant_type": "nf4",
                                                      "bnb_4bit_compute_dtype": dt},
