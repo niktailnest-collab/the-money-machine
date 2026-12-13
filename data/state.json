@@ -31,14 +31,17 @@
    "title": "Tony Dinh (TypingMind)",
    "history": [
     "2026-12-13T00:00:27Z research",
-    "2026-12-13T00:23:09Z write"
+    "2026-12-13T00:23:09Z write",
+    "2026-12-13T00:27:25Z waiting_retry"
    ],
-   "step": "write",
-   "since": "2026-12-13T00:23:09Z",
-   "run": 49045349107,
+   "step": "waiting_retry",
+   "since": "2026-12-13T00:27:25Z",
+   "run": null,
    "waiting": null,
-   "fails": 0,
-   "notes": ""
+   "fails": 1,
+   "notes": "",
+   "retry_at": "2026-12-13T00:57:26.799097Z",
+   "retry_step": "write"
   }
  },
  "offset": 49724869,
