@@ -32,16 +32,15 @@
    "history": [
     "2026-12-13T00:00:27Z research",
     "2026-12-13T00:23:09Z write",
-    "2026-12-13T00:27:25Z waiting_retry"
+    "2026-12-13T00:27:25Z waiting_retry",
+    "2026-12-13T00:57:57Z write"
    ],
-   "step": "waiting_retry",
-   "since": "2026-12-13T00:27:25Z",
-   "run": null,
+   "step": "write",
+   "since": "2026-12-13T00:57:57Z",
+   "run": 49048494682,
    "waiting": null,
    "fails": 1,
-   "notes": "",
-   "retry_at": "2026-12-13T00:57:26.799097Z",
-   "retry_step": "write"
+   "notes": ""
   }
  },
  "offset": 49724869,
