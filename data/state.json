@@ -38,13 +38,14 @@
     "2026-12-13T03:04:29Z write",
     "2026-12-13T03:29:11Z waiting_retry",
     "2026-12-13T03:57:27Z write",
-    "2026-12-13T04:07:51Z write_failed"
+    "2026-12-13T04:07:51Z write_failed",
+    "2026-12-13T06:04:37Z write"
    ],
-   "step": "write_failed",
-   "since": "2026-12-13T04:07:51Z",
-   "run": null,
-   "waiting": "a fix",
-   "fails": 4,
+   "step": "write",
+   "since": "2026-12-13T06:04:37Z",
+   "run": 49074807973,
+   "waiting": null,
+   "fails": 0,
    "notes": ""
   },
   "photo-ai": {
