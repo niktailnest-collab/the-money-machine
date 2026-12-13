@@ -53,12 +53,16 @@
    "kind": "long",
    "title": "Pieter Levels (Photo AI)",
    "history": [
-    "2026-12-13T04:09:54Z research"
+    "2026-12-13T04:09:54Z research",
+    "2026-12-13T04:22:19Z waiting_retry"
    ],
-   "step": "research",
-   "since": "2026-12-13T04:09:54Z",
-   "run": 49065204987,
-   "waiting": null
+   "step": "waiting_retry",
+   "since": "2026-12-13T04:22:19Z",
+   "run": null,
+   "waiting": null,
+   "fails": 1,
+   "retry_at": "2026-12-13T04:52:21.041306Z",
+   "retry_step": "research"
   }
  },
  "offset": 49724869,
