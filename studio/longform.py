@@ -62,19 +62,29 @@ def claims_text(research):
                      for c in research["claims"])
 
 
+def compact_claims(research, n=110):
+    """Strong claims, oldest first, as short one-liners (id, date, kind, claim): enough to plan a film, small
+    enough for the free models (no quotes - the chapters get the full quotes for the claims they use)."""
+    cs = sorted([c for c in research["claims"] if c.get("strong", True)], key=lambda c: str(c.get("date") or "9999"))
+    pri = {"step": 0, "tool": 0, "cost": 0, "channel": 0, "number": 1, "event": 1}
+    cs = sorted(cs, key=lambda c: pri.get(c.get("kind"), 2))[:n]
+    cs = sorted(cs, key=lambda c: str(c.get("date") or "9999"))
+    return "\n".join(f"{c['id']} [{c.get('date') or ''}] ({c.get('kind', '')}) {c['claim'][:110]}" for c in cs)
+
+
 def outline(research, recipe, notes, lessons):
     fm = variety.FORMATS["dimensions"]
     return ai.generate(
         f"Plan a 12-16 minute animated documentary about {research['subject']} ({research['product']}) for the "
         "YouTube channel Money & Machines.\n" + RULES + "\nTHIS VIDEO'S FORMAT: " +
         "; ".join(f"{d} = {o} ({fm[d][o]})" for d, o in recipe.items()) +
-        f"\nLESSONS FROM VIEWERS: {lessons}\nOWNER NOTES: {notes or 'none'}\n\nCLAIMS:\n{claims_text(research)}\n\n"
+        f"\nLESSONS FROM VIEWERS: {lessons}\nOWNER NOTES: {notes or 'none'}\n\nCLAIMS:\n{compact_claims(research)}\n\n"
         "Return JSON {\"title\": \"...\", \"hook\": \"the opening idea in one sentence\", \"chapters\": [{\"n\": 1, "
         "\"title\", \"period\" (dates), \"place\", \"goal\" (what this chapter shows), \"process\": true if it "
         "explains how they did something, \"claims\": [claim ids it MUST use], \"scenes\": [\"short scene "
         "ideas\"], \"lines\": target number of lines (15-35)}]}. 7 to 9 chapters, total 150-210 lines; process "
         "chapters get at least 45% of the lines. Use every strong claim about tools, steps, costs, channels and "
-        "numbers somewhere.", want_json=True, max_tokens=8000)
+        "numbers somewhere.", want_json=True, max_tokens=3500)
 
 
 def cast_and_shots(research, plan, recipe):
@@ -88,33 +98,38 @@ def cast_and_shots(research, plan, recipe):
         f"Companion style: {recipe.get('companion')}.\nFORMAT EXAMPLE: chars {json.dumps(ex['chars'])}, shots "
         f"{json.dumps(ex['shots'])}\nReturn JSON {{\"chars\": {{...}}, \"shots\": {{id: {{\"prompt\", \"who\", "
         "\"cam\", \"fx\"}}}}}} with 30 to 45 shots: talking close-ups of each main character in several places and "
-        "moods, places without people, and key objects/moments. Short ids like s01..s45.",
-        want_json=True, max_tokens=12000)
+        "moods, places without people, and key objects/moments. Short ids like s01..s45. Prompts under 40 words.",
+        want_json=True, max_tokens=5000)
 
 
 def chapter(research, plan, ch, chars, shots, prev_end, recipe, prefix, fixes=None, old=None):
-    ex = json.loads(example_storyboard())
-    want = [c for c in research["claims"] if c["id"] in set(ch.get("claims", []))]
+    """One chapter. Kept under about 6,000 tokens: the free Groq models refuse bigger requests."""
+    want = [c for c in research["claims"] if c["id"] in set(ch.get("claims", []))][:(16 if fixes else 26)]
     k = next((i for i, c in enumerate(plan["chapters"]) if c["n"] == ch["n"]), 0)
     near_ids = {x for c in plan["chapters"][max(0, k - 1):k + 2] for x in c.get("claims", [])} - set(ch.get("claims", []))
-    near = [c for c in research["claims"] if c["id"] in near_ids][:40]  # keeps each request small for free AIs
+    near = [] if fixes else [c for c in research["claims"] if c["id"] in near_ids][:8]
     ask = (f"Write chapter {ch['n']} of the film \"{plan['title']}\" about {research['subject']}.\n{RULES}\n"
-           f"FORMAT: {json.dumps(recipe)}\nCHAPTER PLAN: {json.dumps(ch)}\nTHE WHOLE PLAN (for context): "
-           f"{json.dumps([{k: c[k] for k in ('n', 'title', 'goal')} for c in plan['chapters']])}\n"
-           f"PREVIOUS CHAPTER ENDED WITH: {prev_end or 'this is the opening - start with the hook: ' + plan['hook']}\n"
-           f"CHARACTERS: {json.dumps({k: {'name': v.get('name'), 'desc': v.get('desc')} for k, v in chars.items()})}\n"
-           f"SHOTS YOU MAY USE (ids): {json.dumps({k: v['prompt'][:90] for k, v in shots.items()})}\n"
+           f"FORMAT: {json.dumps(recipe)}\nCHAPTER PLAN: {json.dumps(ch)}\nCHAPTERS: "
+           f"{' | '.join(str(c['n']) + '. ' + c['title'] for c in plan['chapters'])}\n"
+           f"PREVIOUS CHAPTER ENDED WITH: {prev_end or 'this is the opening - start with the hook: ' + plan.get('hook', '')}\n"
+           f"CHARACTERS: {json.dumps({k_: v.get('name') for k_, v in chars.items()})}\n"
+           f"SHOT IDS: {json.dumps({k_: v['prompt'][:(25 if fixes else 50)] for k_, v in shots.items()})}\n"
            f"CLAIMS THIS CHAPTER MUST USE:\n{claims_text({'claims': want})}\n"
-           f"OTHER CLAIMS FROM NEARBY CHAPTERS (context only):\n{claims_text({'claims': near})}\n"
-           f"FORMAT EXAMPLE (lines and beats): {json.dumps({'lines': ex['lines'], 'beats': ex['beats']})}\n")
-    if fixes:
+           f"NEARBY CLAIMS (context):\n{claims_text({'claims': near})}\n")
+    if fixes and old:
         ask += ("\nYOUR PREVIOUS VERSION had these problems - fix all of them, keep what was good:\n- " +
-                "\n- ".join(fixes) + f"\nPREVIOUS VERSION: {json.dumps(old, ensure_ascii=False)}\n")
+                "\n- ".join(str(f) for f in fixes[:12]) + "\nPREVIOUS VERSION: " +
+                json.dumps({"lines": [{k_: l.get(k_) for k_ in ("id", "spk", "text", "sub", "talk", "inner") if l.get(k_)}
+                                      for l in old.get("lines", [])], "beats": old.get("beats", [])},
+                           ensure_ascii=False) + "\n")
+    else:
+        ex = json.loads(example_storyboard())
+        ask += f"FORMAT EXAMPLE: {json.dumps({'lines': ex['lines'][:3], 'beats': ex['beats'][:2]})}\n"
     ask += (f"\nReturn JSON {{\"lines\": [...], \"beats\": [...]}} with about {ch.get('lines', 24)} lines. Line ids "
             f"{prefix}01, {prefix}02 ... The first beat of the chapter carries \"chapter\" as the format requires "
             f"(numbered_cards: [{ch['n']}, title]; date_stamps: [\"\", TITLE] + caption \"{ch.get('period', '')} · "
             f"{ch.get('place', '')}\"; progress_meter: [\"\", title] + meter).")
-    return ai.generate(ask, want_json=True, max_tokens=16000)
+    return ai.generate(ask, want_json=True, max_tokens=3300 if fixes else 3800)
 
 
 CH_EDITOR = """You are the story editor of a documentary YouTube channel. Score this chapter 1-10 honestly:
@@ -199,13 +214,25 @@ def write(slug, notes=""):
     recipe = variety.choose(led)
     lessons = "; ".join(led.get("lessons", [])[-8:]) or "none yet"
     log = {"made": datetime.datetime.now(datetime.timezone.utc).isoformat(), "recipe": recipe, "steps": []}
+    # progress is saved after every stage, so a retry (free AI limits) continues instead of starting over
+    prog_p = os.path.join(ROOT, "episodes", slug, "writer_progress.json")
+    progress = json.load(open(prog_p, encoding="utf-8")) if os.path.exists(prog_p) else {}
+    if progress.get("notes", notes) != notes:
+        progress = {}
+    progress["notes"] = notes
+    if progress.get("recipe"):
+        recipe = progress["recipe"]
+    progress["recipe"] = recipe
+    log["recipe"] = recipe
 
-    for attempt in range(3):  # the outline and cast must come back well-formed before anything is written
+    for attempt in range(0 if progress.get("plan") else 3):  # outline and cast must come back well-formed
         plan = outline(research, recipe, notes, lessons)
         if isinstance(plan, dict) and isinstance(plan.get("chapters"), list) and len(plan["chapters"]) >= 5:
             break
     else:
-        raise RuntimeError("no usable outline after 3 tries")
+        if not progress.get("plan"):
+            raise RuntimeError("no usable outline after 3 tries")
+    plan = progress.get("plan") or plan
     plan.setdefault("title", research["subject"])
     plan.setdefault("hook", "")
     for i, c in enumerate(plan["chapters"], 1):
@@ -214,13 +241,19 @@ def write(slug, notes=""):
         c["claims"] = [str(x) for x in c.get("claims", [])]
     plan["chapters"] = plan["chapters"][:TARGET["chapters"][1]]
     log["outline"] = plan
-    for attempt in range(3):
+    progress["plan"] = plan
+    json.dump(progress, open(prog_p, "w", encoding="utf-8"), ensure_ascii=False)
+    for attempt in range(0 if progress.get("cast") else 3):
         cs = cast_and_shots(research, plan, recipe)
         if isinstance(cs, dict) and isinstance(cs.get("chars"), dict) and isinstance(cs.get("shots"), dict) \
                 and len(cs["shots"]) >= 15:
             break
     else:
-        raise RuntimeError("no usable cast and shot list after 3 tries")
+        if not progress.get("cast"):
+            raise RuntimeError("no usable cast and shot list after 3 tries")
+    cs = progress.get("cast") or cs
+    progress["cast"] = cs
+    json.dump(progress, open(prog_p, "w", encoding="utf-8"), ensure_ascii=False)
     chars = cs["chars"]
     chars.setdefault("narr", {})
     shots = cs["shots"]
@@ -231,7 +264,14 @@ def write(slug, notes=""):
     lines, beats, prev_end = [], [], ""
     for i, ch in enumerate(plan["chapters"]):
         prefix = chr(ord("A") + i)
-        part, fixes, edits = None, None, 0
+        if str(i) in progress.get("done", {}):  # finished in an earlier run: reuse it
+            part = progress["done"][str(i)]
+            lines += part["lines"]
+            beats += part["beats"]
+            prev_end = " / ".join((l.get("sub") or l["text"]) for l in part["lines"][-3:])
+            print(f"[longform] chapter {ch['n']}: reused from the earlier run", flush=True)
+            continue
+        part, fixes, edits, best = None, None, 0, None
         for rnd in range(4):
             try:
                 part = tidy(chapter(research, plan, ch, chars, shots, prev_end, recipe, prefix, fixes, part))
@@ -252,20 +292,26 @@ def write(slug, notes=""):
                         [{"id": l["id"], "spk": l["spk"], "line": l.get("sub") or l["text"]} for l in part["lines"]],
                         ensure_ascii=False) + "\nCLAIMS IT SHOULD USE:\n" + claims_text(
                         {"claims": [c for c in research["claims"] if c["id"] in set(ch.get("claims", []))]}),
-                        want_json=True, max_tokens=2000)
+                        want_json=True, max_tokens=1200)
                     log["steps"].append({"chapter": ch["n"], "editor": rev})
                     if rev.get("score", 10) < 8:
                         fixes = [f"editor: {p}" for p in rev.get("problems", [])]
                 except Exception as e:
                     print(f"[longform] chapter editor unavailable: {e}", flush=True)
+            if best is None or len(fixes) < best[0]:
+                best = (len(fixes), json.loads(json.dumps(part)))  # never end on a worse version than one we had
             log["steps"].append({"chapter": ch["n"], "round": rnd + 1, "model": ai.last_model, "problems": fixes})
             print(f"[longform] chapter {ch['n']} round {rnd + 1}: {len(fixes)} problems ({ai.last_model})",
                   flush=True)
             if not fixes:
                 break
+        if best and best[0] < len(fixes or []):
+            part = best[1]
         lines += part["lines"]
         beats += part["beats"]
         prev_end = " / ".join((l.get("sub") or l["text"]) for l in part["lines"][-3:])
+        progress.setdefault("done", {})[str(i)] = part
+        json.dump(progress, open(prog_p, "w", encoding="utf-8"), ensure_ascii=False)
 
     sb.update(lines=lines, beats=beats)
     # whole-film editor: rewrite the chapters it flags (once)
@@ -273,7 +319,7 @@ def write(slug, notes=""):
         rev = ai.generate(FILM_EDITOR + "\n" + "\n".join(
             f"[{b['chapter'][1] if b.get('chapter') else ''}] " + " ".join(
                 (next(l for l in lines if l["id"] == x).get("sub") or "") for x in b.get("lines", []))
-            for b in beats)[:30000], want_json=True, max_tokens=3000)
+            for b in beats)[:16000], want_json=True, max_tokens=1500)
         log["film_editor"] = rev
         if rev.get("score", 10) < 8:
             for p in rev.get("problems", [])[:4]:
@@ -306,8 +352,8 @@ def write(slug, notes=""):
         "(5-8 segments of the most gripping lines), \"label\": \"short on-screen note, e.g. 'Dramatised · real "
         "story · facts from public sources'\", \"disclaimer\": \"one sentence: dramatised, real people shown as "
         "generic animated characters, facts from public sources\", \"seed\": 4000-9000, \"sources\": [urls]}.\n"
-        "LINES: " + json.dumps([{"id": l["id"], "line": l.get("sub") or l["text"]} for l in sb["lines"]],
-                               ensure_ascii=False)[:30000], want_json=True, max_tokens=3000)
+        "LINES: " + json.dumps([{"id": l["id"], "line": (l.get("sub") or l["text"])[:70]} for l in sb["lines"]],
+                               ensure_ascii=False)[:15000], want_json=True, max_tokens=1500)
     sb.update({k: extra[k] for k in ("recap", "trailer", "label", "disclaimer", "seed", "sources") if k in extra})
     problems = SB.check(sb, draft=True) + fact_gate(sb, research)
     n = len(sb["lines"])
