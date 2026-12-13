@@ -57,3 +57,14 @@ calendar.
 ## Your Telegram commands
 `/topics` `/pick N` `/make Name | Product` `/approve` `/change …` `/cast id face voice` `/thumb N`
 `/tools` `/toolshort N` `/shorts` `/status` `/publish` `/pause` `/resume` `/stop` `/help`
+
+## The studio website
+`site/index.html`, published on GitHub Pages by `.github/workflows/site.yml` (built by `studio/site_build.py`):
+https://niktailnest-collab.github.io/the-money-machine/
+- Live status: the page reads `data/state.json` and `data/shorts_queue.json` from the repository when opened.
+- Review: whatever waits for the owner (film, Shorts, thumbnails, cast faces and voices) is copied in small review
+  versions at build time; every build replaces the whole site, so nothing is stored for long.
+- Buttons open `t.me/<bot>?start=<command in base64url>`; the conductor turns `/start <that>` back into the command
+  (`from_site`). Only the owner's chat is obeyed. Every Telegram message has an "Open the studio" button.
+- The conductor rebuilds the site whenever a video's step or waiting state changes.
+

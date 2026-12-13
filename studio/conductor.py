@@ -27,6 +27,7 @@ Owner commands (Telegram):
   /publish                    make the last uploaded film and its Short public
   /stop                       stop the current video
   /pause  /resume             pause or resume the whole studio
+  /site                       the link to the studio website (every message also has an "Open the studio" button)
 """
 import datetime
 import json
@@ -45,6 +46,8 @@ from studio import notify  # noqa: E402
 STATE = os.path.join(ROOT, "data", "state.json")
 REPO = os.environ.get("GITHUB_REPOSITORY", "niktailnest-collab/the-money-machine")
 NOW = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0, tzinfo=None).isoformat() + "Z"
+SITE = "https://niktailnest-collab.github.io/the-money-machine/"  # the owner's studio website (site/, GitHub Pages)
+SITE_DIRTY = {"on": False}  # something new to review: rebuild the website at the end of this round
 STEP_TIMEOUT_H = {"write": 5, "thumb_plan": 1, "thumb_paint": 4, "thumb_make": 1, "research": 3, "cast": 8, "paint": 12, "pick": 2, "cut": 6, "upload": 2}
 
 
@@ -67,7 +70,7 @@ def save_state(st):
 
 def say(text):
     print("[telegram]", text[:200].replace("\n", " "), flush=True)
-    notify.telegram(text)
+    notify.telegram(text, button=("Open the studio", SITE))
 
 
 def gh(*args, check=True):
@@ -122,6 +125,8 @@ def slugify(s):
 
 
 def set_step(v, step, run=None, waiting=None):
+    if waiting != v.get("waiting") or step != v.get("step"):
+        SITE_DIRTY["on"] = True
     v.update({"step": step, "since": NOW, "run": run, "waiting": waiting})
     v.setdefault("history", []).append(f"{NOW} {step}")
 
@@ -450,6 +455,9 @@ def cmd(st, text):
     slug, v = current(st, arg if c in ("/approve", "/stop") else "")
     if c in ("/help", "/start"):
         say(__doc__.split("Owner commands (Telegram):")[1].strip())
+    elif c == "/site":
+        SITE_DIRTY["on"] = True  # also refresh the review files
+        say(f"🔗 The studio website: {SITE}")
     elif c == "/status":
         lines = [f"Studio {'PAUSED' if st['paused'] else 'running'}."]
         for s, x in st["videos"].items():
@@ -664,10 +672,31 @@ def topics_done(st):
                                         enumerate(t, 1)) + "\n\nReply /pick <number>.")
 
 
+def from_site(text):
+    """A button on the studio website opens t.me/<bot>?start=<command, base64url>; Telegram then sends
+    '/start <that>'. Turn it back into the command (e.g. '/approve typingmind')."""
+    import base64
+    m = re.fullmatch(r"/start(?:@\w+)?\s+([A-Za-z0-9_-]+)", text.strip())
+    if not m:
+        return text
+    try:
+        c = base64.urlsafe_b64decode(m.group(1) + "=" * (-len(m.group(1)) % 4)).decode()
+    except Exception:
+        return text
+    return c if c.startswith("/") else text
+
+
 def read_telegram(st):
     tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
     if not tok:
         return []
+    if not st.get("bot"):  # the bot's public @username, so the website's buttons can open this chat
+        try:
+            me = json.loads(urllib.request.urlopen(urllib.request.Request(
+                f"https://api.telegram.org/bot{tok}/getMe", headers={"User-Agent": "mm"}), timeout=30).read())
+            st["bot"] = me["result"]["username"]
+        except Exception as e:
+            print(f"[conductor] getMe: {type(e).__name__}", flush=True)
     url = f"https://api.telegram.org/bot{tok}/getUpdates?" + urllib.parse.urlencode(
         {"offset": st.get("offset", 0) + 1, "timeout": 0})
     r = {}
@@ -684,7 +713,7 @@ def read_telegram(st):
         st["offset"] = max(st.get("offset", 0), u["update_id"])
         m = u.get("message") or {}
         if str(m.get("chat", {}).get("id")) == chat and m.get("text", "").startswith("/"):
-            msgs.append(m["text"])  # only the owner's chat is obeyed
+            msgs.append(from_site(m["text"]))  # only the owner's chat is obeyed
     return msgs
 
 
@@ -790,6 +819,12 @@ def main():
                 print(f"[conductor] {slug}: {type(e).__name__} {e}", flush=True)
     save_state(st)
     commit_push(f"Conductor {NOW}")
+    if SITE_DIRTY["on"]:  # a new review (or a finished one): rebuild the website with the files to watch
+        SITE_DIRTY["on"] = False
+        try:
+            dispatch("site.yml")
+        except Exception as e:
+            print(f"[conductor] site: {e}", flush=True)
 
 
 def loop(minutes):

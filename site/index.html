@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Money &amp; Machines studio</title>
+<style>
+  :root { --bg:#0f1117; --card:#181b24; --line:#262a36; --text:#ece8df; --dim:#9a9caa; --gold:#f2c27b;
+          --green:#5fd39a; --red:#ff7a7a; --blue:#7fb2ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  header { position:sticky; top:0; z-index:5; background:rgba(15,17,23,.94); backdrop-filter:blur(8px);
+           border-bottom:1px solid var(--line); padding:12px 16px; display:flex; align-items:center; gap:10px; }
+  header h1 { font-size:17px; margin:0; flex:1; }
+  header h1 span { color:var(--gold); }
+  .pill { font-size:12px; padding:3px 10px; border-radius:20px; background:var(--line); color:var(--dim); white-space:nowrap; }
+  .pill.ok { background:rgba(95,211,154,.15); color:var(--green); }
+  .pill.warn { background:rgba(255,122,122,.15); color:var(--red); }
+  main { max-width:880px; margin:0 auto; padding:16px; }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); margin:26px 0 10px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:14px; }
+  .card.need { border-color:rgba(242,194,123,.55); }
+  .title { font-size:17px; font-weight:650; margin:0 0 2px; }
+  .sub { color:var(--dim); font-size:13px; }
+  .state { margin:10px 0 4px; font-weight:600; }
+  .state.need { color:var(--gold); } .state.bad { color:var(--red); } .state.ok { color:var(--green); }
+  .btns { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  button, .btn { appearance:none; border:1px solid var(--line); background:#222634; color:var(--text); border-radius:10px;
+                 padding:10px 14px; font:inherit; font-weight:600; cursor:pointer; text-decoration:none; }
+  button.main { background:var(--gold); color:#1b1408; border-color:var(--gold); }
+  button:active { transform:scale(.98); }
+  textarea { width:100%; min-height:70px; background:#11141b; color:var(--text); border:1px solid var(--line);
+             border-radius:10px; padding:10px; font:inherit; margin-top:10px; }
+  video { width:100%; border-radius:10px; background:#000; display:block; }
+  .shorts { display:flex; gap:12px; overflow-x:auto; padding-bottom:6px; }
+  .shorts figure { margin:0; flex:0 0 200px; }
+  .shorts video { aspect-ratio:9/16; }
+  figcaption { font-size:12px; color:var(--dim); margin-top:4px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; }
+  .pick { position:relative; border:2px solid transparent; border-radius:10px; overflow:hidden; cursor:pointer; background:#000; }
+  .pick img { width:100%; display:block; }
+  .pick.sel { border-color:var(--gold); }
+  .pick span { position:absolute; left:6px; top:6px; background:rgba(0,0,0,.7); border-radius:6px; padding:1px 7px; font-size:12px; }
+  .thumbs .pick { aspect-ratio:16/9; }
+  details { margin-top:12px; }
+  summary { cursor:pointer; color:var(--blue); font-weight:600; }
+  .script { max-height:60vh; overflow:auto; background:#11141b; border-radius:10px; padding:12px 14px; margin-top:8px; font-size:14px; }
+  .script h1,.script h2,.script h3 { font-size:15px; color:var(--gold); text-transform:none; letter-spacing:0; margin:14px 0 4px; }
+  pre.desc { white-space:pre-wrap; background:#11141b; border-radius:10px; padding:12px; font:13px/1.5 inherit; color:var(--dim); }
+  .row { display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-top:1px solid var(--line); font-size:14px; }
+  .row:first-child { border-top:0; }
+  .muted { color:var(--dim); }
+  .toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:#222634; border:1px solid var(--gold);
+           padding:10px 16px; border-radius:12px; display:none; max-width:92vw; z-index:9; }
+  .voices label { display:flex; align-items:center; gap:8px; margin:6px 0; }
+  .voices audio { height:34px; flex:1; }
+  .err { color:var(--red); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Money <span>&amp;</span> Machines</h1>
+  <span id="pill" class="pill">loading…</span>
+  <button onclick="load()" title="Refresh" style="padding:6px 10px">↻</button>
+</header>
+<main>
+  <div id="needs"></div>
+  <h2>In progress</h2><div id="work"></div>
+  <h2>Up next</h2><div id="next" class="card"></div>
+  <h2>Shorts calendar</h2><div id="shorts" class="card"></div>
+  <h2>Quick actions</h2>
+  <div class="card"><div class="btns" style="margin:0">
+    <button onclick="send('/status')">Status in Telegram</button>
+    <button onclick="send('/topics')">Find story ideas</button>
+    <button onclick="send('/tools')">Find AI tools</button>
+    <button onclick="send('/retry')">Retry now</button>
+    <button onclick="send('/shorts')">Shorts calendar</button>
+    <button id="pausebtn" onclick="send('/pause')">Pause studio</button>
+  </div>
+  <p class="sub" style="margin:12px 0 0">Every button opens Telegram with the command ready: tap <b>Start</b> (or send) once and the
+  studio does it. Only your own Telegram account is obeyed.</p></div>
+  <p class="sub" id="updated" style="text-align:center;margin:24px 0"></p>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const REPO = "niktailnest-collab/the-money-machine";
+let ST = {}, REVIEW = {};
+const STEP = {
+  research: ["Researching the story", ""], write: ["Writing the script", ""],
+  script_review: ["Script ready: needs your OK", "need"], cast: ["Making faces and voices", ""],
+  cast_review: ["Pick faces and voices", "need"], paint: ["Painting scenes and recording voices", ""],
+  pick: ["Choosing the best pictures", ""], cut: ["Editing the film", ""],
+  thumb_plan: ["Planning thumbnails", ""], thumb_paint: ["Painting thumbnails", ""], thumb_make: ["Making thumbnails", ""],
+  film_review: ["Ready to watch: needs your OK", "need"], upload: ["Uploading to YouTube", ""],
+  done: ["Done", "ok"], stopped: ["Stopped", ""], waiting_retry: ["Paused: the free AI limit for today ran out", ""],
+};
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const when = iso => { if (!iso) return ""; const d = new Date(iso.replace(/\.\d+Z$/, "Z"));
+  return d.toLocaleString([], {weekday:"short", hour:"2-digit", minute:"2-digit"}); };
+const ago = iso => { if (!iso) return ""; const m = Math.round((Date.now() - new Date(iso)) / 60000);
+  return m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m/60)} h ago` : `${Math.round(m/1440)} days ago`; };
+
+async function getRepoFile(path) {
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}?ref=main`,
+                          {headers: {Accept: "application/vnd.github.raw+json"}, cache: "no-store"});
+    if (r.status === 404) return null;
+    if (r.ok) return await r.text();
+  } catch (e) {}
+  const r = await fetch(`https://raw.githubusercontent.com/${REPO}/main/${path}?t=${Date.now()}`, {cache: "no-store"});
+  return r.ok ? await r.text() : null;
+}
+
+function toast(t) { const el = document.getElementById("toast"); el.innerHTML = t; el.style.display = "block";
+  clearTimeout(toast.t); toast.t = setTimeout(() => el.style.display = "none", 4500); }
+
+function b64url(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+
+function send(cmd) {
+  const bot = ST.bot;
+  if (!bot) { navigator.clipboard?.writeText(cmd); toast(`Copied <b>${esc(cmd)}</b>. Paste it to the bot in Telegram.`); return; }
+  const p = b64url(cmd);
+  if (p.length <= 64) { window.location.href = `https://t.me/${bot}?start=${p}`; return; }
+  navigator.clipboard?.writeText(cmd);
+  toast("Copied your message. Telegram is opening: paste it and send.");
+  setTimeout(() => window.location.href = `https://t.me/${bot}`, 900);
+}
+
+function changeBox(slug, what) {
+  return `<details><summary>Ask for changes</summary>
+    <textarea id="chg-${slug}" placeholder="What should change in the ${what}? e.g. make the ending shorter"></textarea>
+    <div class="btns"><button onclick="sendChange('${slug}')">Send changes</button></div></details>`;
+}
+function sendChange(slug) {
+  const t = document.getElementById("chg-" + slug).value.trim();
+  if (!t) { toast("Write what to change first."); return; }
+  send("/change " + t);
+}
+
+function md(text) {
+  return esc(text).split(/\n{2,}/).map(b => {
+    const h = b.match(/^(#{1,3})\s+(.*)/);
+    if (h) return `<h3>${h[2]}</h3>`;
+    return "<p>" + b.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>").replace(/\n/g, "<br>") + "</p>";
+  }).join("");
+}
+
+async function scriptPanel(slug) {
+  const el = document.getElementById("script-" + slug);
+  const t = await getRepoFile(`episodes/${slug}/script.md`);
+  el.innerHTML = t ? md(t) : '<p class="muted">The script file isn\'t there yet.</p>';
+}
+
+function reviewHtml(slug, v) {
+  const r = REVIEW[slug] || {};
+  const name = esc(v.title || slug);
+  let h = "";
+  if (r.error) h += `<p class="err">${esc(r.error)}</p>`;
+  if (v.step === "script_review") {
+    h += `<details open><summary>Read the script</summary><div class="script" id="script-${slug}">Loading…</div></details>
+      <div class="btns"><button class="main" onclick="send('/approve ${slug}')">Approve script</button></div>${changeBox(slug, "script")}`;
+    setTimeout(() => scriptPanel(slug));
+  } else if (v.step === "cast_review") {
+    if (!r.cast) h += `<p class="muted">Preparing the faces and voices… (refresh in a few minutes)</p>`;
+    for (const [cid, c] of Object.entries(r.cast || {})) {
+      h += `<p class="state">${esc(cid)}</p><div class="grid">` + c.faces.map((f, i) =>
+        `<div class="pick" data-g="face-${cid}" data-v="${i+1}" onclick="sel(this)"><img loading="lazy" src="review/${slug}/${f}"><span>Face ${i+1}</span></div>`).join("") +
+        `</div><div class="voices">` + c.voices.map((f, i) =>
+        `<label><input type="radio" name="voice-${cid}" value="${i+1}" ${i ? "" : "checked"}> Voice ${i+1}
+         <audio controls preload="none" src="review/${slug}/${f}"></audio></label>`).join("") +
+        `</div><div class="btns"><button class="main" onclick="sendCast('${cid}')">Use this face and voice for ${esc(cid)}</button></div>`;
+    }
+  } else if (v.step === "film_review") {
+    if (!r.film && !(r.shorts || []).length && !r.error)
+      h += `<p class="muted">Preparing the videos to watch here… (refresh in a few minutes)</p>`;
+    if (r.film) h += `<p class="state">The film</p><video controls preload="metadata" src="review/${slug}/${r.film}"></video>`;
+    if ((r.shorts || []).length) h += `<p class="state">Shorts</p><div class="shorts">` + r.shorts.map(s =>
+        `<figure><video controls preload="metadata" playsinline src="review/${slug}/${s.file}"></video><figcaption>${esc(s.label)}</figcaption></figure>`).join("") + `</div>`;
+    if ((r.thumbs || []).length) {
+      h += `<p class="state">Thumbnail</p>${r.thumb_why ? `<p class="sub">AI pick: ${esc(r.thumb_why)}</p>` : ""}<div class="grid thumbs">` +
+        r.thumbs.map(t => `<div class="pick ${t.chosen ? "sel" : ""}" onclick="send('/thumb ${t.n}')"><img loading="lazy" src="review/${slug}/${t.file}">
+          <span>${t.chosen ? "✓ " : ""}${t.n}${t.label ? " · " + esc(t.label) : ""}</span></div>`).join("") +
+        `</div><p class="sub">Tap a thumbnail to use it.</p>`;
+    }
+    if (r.description) h += `<details><summary>YouTube description</summary><pre class="desc">${esc(r.description)}</pre></details>`;
+    const what = v.kind === "tool_short" ? "Short" : "film";
+    h += `<div class="btns"><button class="main" onclick="send('/approve ${slug}')">Approve ${what}</button></div>${changeBox(slug, what)}`;
+  } else if (/_failed$/.test(v.step)) {
+    h += `<div class="btns"><button class="main" onclick="send('/retry')">Retry</button><button onclick="send('/stop ${slug}')">Stop this video</button></div>`;
+  }
+  return h;
+}
+
+function sel(el) { document.querySelectorAll(`[data-g="${el.dataset.g}"]`).forEach(x => x.classList.remove("sel")); el.classList.add("sel"); }
+function sendCast(cid) {
+  const f = document.querySelector(`.pick.sel[data-g="face-${cid}"]`);
+  if (!f) { toast("Tap a face first."); return; }
+  const v = document.querySelector(`input[name="voice-${cid}"]:checked`)?.value || 1;
+  send(`/cast ${cid} ${f.dataset.v} ${v}`);
+}
+
+function stateLine(v) {
+  if (v.step === "waiting_retry")
+    return [`Paused: today's free AI limit ran out. It continues by itself ${v.retry_at ? "at " + when(v.retry_at) : "later"}.`, ""];
+  if (/_failed$/.test(v.step)) return ["Stuck: a step failed. Tap Retry, or it is retried automatically.", "bad"];
+  const s = STEP[v.step] || [v.step, ""];
+  return [s[0], s[1]];
+}
+
+function videoCard(slug, v) {
+  const [txt, cls] = stateLine(v);
+  const need = !!v.waiting;
+  const kind = v.kind === "tool_short" ? "AI-tool Short" : "Long video";
+  return `<div class="card ${need ? "need" : ""}"><p class="title">${esc(v.title || v.name || slug)}</p>
+    <div class="sub">${kind}${v.since ? " · since " + ago(v.since) : ""}</div>
+    <p class="state ${cls}">${esc(txt)}</p>${need || /_failed$/.test(v.step) ? reviewHtml(slug, v) : ""}</div>`;
+}
+
+async function load() {
+  document.getElementById("pill").textContent = "loading…";
+  const [s, q, r] = await Promise.all([
+    getRepoFile("data/state.json"), getRepoFile("data/shorts_queue.json"),
+    fetch("review/index.json", {cache: "no-store"}).then(x => x.ok ? x.json() : {}).catch(() => ({}))]);
+  ST = s ? JSON.parse(s) : {videos: {}}; REVIEW = r || {};
+  const vids = Object.entries(ST.videos || {});
+  const need = vids.filter(([, v]) => v.waiting || /_failed$/.test(v.step));
+  const work = vids.filter(([, v]) => !v.waiting && !/_failed$/.test(v.step) && !["done", "stopped"].includes(v.step));
+  document.getElementById("needs").innerHTML = need.length
+    ? `<h2 style="margin-top:6px">Needs you</h2>` + need.map(([k, v]) => videoCard(k, v)).join("")
+    : `<h2 style="margin-top:6px">Needs you</h2><div class="card muted">Nothing is waiting for you right now.</div>`;
+  document.getElementById("work").innerHTML = work.length ? work.map(([k, v]) => videoCard(k, v)).join("")
+    : `<div class="card muted">Nothing is being made right now.</div>`;
+  const qq = ST.queue || [];
+  document.getElementById("next").innerHTML = qq.length ? qq.map((x, i) =>
+    `<div class="row"><span>${i + 1}. ${esc(x.name)}</span><span class="muted">${x.kind === "tool_short" ? "AI-tool Short" : "Long video"}</span></div>`).join("")
+    : `<span class="muted">Nothing queued.</span>`;
+  const items = q ? (JSON.parse(q).items || []) : [];
+  const waiting = items.filter(i => i.status === "queued"), sent = items.filter(i => i.status !== "queued").slice(-3).reverse();
+  document.getElementById("shorts").innerHTML = (waiting.length || sent.length)
+    ? waiting.map(i => `<div class="row"><span>${esc(i.title)}</span><span class="muted">waiting</span></div>`).join("") +
+      sent.map(i => `<div class="row"><span>${esc(i.title)}</span><span class="muted">${esc(i.status)}${i.published ? " · " + esc(i.published) : ""}</span></div>`).join("")
+    : `<span class="muted">No Shorts waiting yet. They go out Mon, Wed and Fri.</span>`;
+  const pill = document.getElementById("pill");
+  pill.textContent = ST.paused ? "Paused" : need.length ? `${need.length} need${need.length > 1 ? "" : "s"} you` : "Running";
+  pill.className = "pill " + (ST.paused ? "warn" : need.length ? "" : "ok");
+  const pb = document.getElementById("pausebtn");
+  pb.textContent = ST.paused ? "Resume studio" : "Pause studio";
+  pb.onclick = () => send(ST.paused ? "/resume" : "/pause");
+  document.getElementById("updated").textContent = "Checked " + new Date().toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"});
+}
+load();
+function busyUI() {  // never refresh under the owner's hands: playing media, or a half-written change note
+  return [...document.querySelectorAll("video, audio")].some(m => !m.paused) ||
+         [...document.querySelectorAll("textarea")].some(t => t.value.trim()) || document.querySelector(".pick.sel[data-g]");
+}
+setInterval(() => { if (!document.hidden && !busyUI()) load(); }, 120000);
+</script>
+</body>
+</html>

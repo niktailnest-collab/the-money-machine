@@ -7,14 +7,17 @@ import urllib.parse
 import urllib.request
 
 
-def telegram(text):
+def telegram(text, button=None):
+    """button: (label, url) shown under the message (the last part, if the text is split)."""
     tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     if not tok or not chat:
         print("[notify] no Telegram secrets; message was:\n" + text)
         return False
     for i in range(0, len(text), 3900):  # Telegram's limit is 4096 characters per message
-        data = urllib.parse.urlencode({"chat_id": chat.strip(), "text": text[i:i + 3900],
-                                       "disable_web_page_preview": "true"}).encode()
+        fields = {"chat_id": chat.strip(), "text": text[i:i + 3900], "disable_web_page_preview": "true"}
+        if button and i + 3900 >= len(text):
+            fields["reply_markup"] = json.dumps({"inline_keyboard": [[{"text": button[0], "url": button[1]}]]})
+        data = urllib.parse.urlencode(fields).encode()
         req = urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage", data=data,
                                      headers={"User-Agent": "money-machines/1.0"})
         for attempt in range(4):  # Telegram sometimes drops the connection: retry, never crash the job
