@@ -40,16 +40,15 @@
     "2026-12-13T03:57:27Z write",
     "2026-12-13T04:07:51Z write_failed",
     "2026-12-13T06:04:37Z write",
-    "2026-12-13T06:10:58Z waiting_retry"
+    "2026-12-13T06:10:58Z waiting_retry",
+    "2026-12-13T12:11:39Z write"
    ],
-   "step": "waiting_retry",
-   "since": "2026-12-13T06:10:58Z",
-   "run": null,
+   "step": "write",
+   "since": "2026-12-13T12:11:39Z",
+   "run": 49107956206,
    "waiting": null,
    "fails": 0,
    "notes": "",
-   "retry_at": "2026-12-13T12:11:00.070862Z",
-   "retry_step": "write",
    "quota_told": true
   },
   "photo-ai": {
