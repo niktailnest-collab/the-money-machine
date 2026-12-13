@@ -1,0 +1,7 @@
+[
+ {"stop": "the-weekend-app", "why": "replaced by the full remake (owner, 13 Dec 2026)"},
+ {"stop": "short-notebooklm", "why": "replaced by the remake with the new painter and press kit"},
+ {"queue": true, "kind": "long", "name": "Tony Dinh", "product": "TypingMind"},
+ {"queue": true, "kind": "long", "name": "Pieter Levels", "product": "Photo AI"},
+ {"queue": true, "kind": "tool_short", "name": "NotebookLM"}
+]
