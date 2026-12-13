@@ -63,6 +63,8 @@ def models(kind):
             names = [m["id"] for m in r.get("data", []) if m["id"].endswith(":free")]
     except Exception as e:
         print(f"[ai] could not list {kind} models: {type(e).__name__}", flush=True)
+        if kind == "github" and os.environ.get("GITHUB_MODELS_TOKEN"):  # catalog unreadable: try well-known ids
+            names = ["openai/gpt-4.1", "openai/gpt-4o", "openai/gpt-4.1-mini", "openai/gpt-4o-mini"]
     def newest_first(ns):  # e.g. gemini-3.6-flash before gemini-3-flash-preview; stable releases before previews
         def key(n):
             v = [float(x) for x in re.findall(r"(\d+(?:\.\d+)?)", n)[:1]] or [0.0]
