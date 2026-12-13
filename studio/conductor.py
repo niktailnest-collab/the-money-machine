@@ -208,6 +208,9 @@ def advance(st, slug):
     v = st["videos"][slug]
     if v["step"] == "waiting_retry":
         if NOW >= v.get("retry_at", NOW):
+            other = ai_step_running(st, slug)
+            if v.get("retry_step") in AI_STEPS and other:
+                return  # one AI-heavy step at a time, so two jobs don't drain the same free allowance
             retry(st, slug)
         return
     if not v.get("run") or v["step"] in ("script_review", "cast_review", "film_review", "done", "stopped"):
@@ -394,6 +397,14 @@ def queue_or_start(st, item):
             f"{st['videos'][b].get('title', b)} and starts this one as soon as it reaches your review.")
         return None
     return start_video(st, item)
+
+
+AI_STEPS = ("research", "write", "thumb_plan")
+
+
+def ai_step_running(st, me):
+    """Another video currently running an AI-heavy step (research, script writing, thumbnail planning)?"""
+    return next((s_ for s_, x in st["videos"].items() if s_ != me and x.get("step") in AI_STEPS), None)
 
 
 def revive(v):

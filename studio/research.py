@@ -65,7 +65,7 @@ def topics(n=8):
     return data
 
 
-def gather(name, product, max_pages=30):
+def gather(name, product, max_pages=24):
     """Long videos explain exactly how they did it, so look for the process too: tools, stack, marketing, first
     customers, mistakes - ideally in the person's own words (blog, newsletter, podcast transcripts)."""
     queries = [f"{name} {product} story", f"{name} interview", f"{product} revenue", f"{name} {product} how I built",
@@ -108,6 +108,9 @@ def extract(name, product, url, text, chunk=14000):
     GitHub Models accept about 8,000 tokens per request). Up to 3 pieces per page (the useful part is usually early)."""
     out = []
     pieces = [text[i:i + chunk] for i in range(0, min(len(text), chunk * 3), chunk)] or [text]
+    keys = [k.lower() for k in (name.split()[-1], product.split()[0]) if len(k) > 2]
+    # pieces that never mention the person or the product rarely hold their story: skip them (saves free quota)
+    pieces = [p for i, p in enumerate(pieces) if i == 0 or any(k in p.lower() for k in keys)]
     for n, piece in enumerate(pieces):
         out += _extract(name, product, url + (f" (part {n + 1})" if len(pieces) > 1 else ""), piece)
     return out
