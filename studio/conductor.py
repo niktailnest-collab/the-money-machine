@@ -21,6 +21,7 @@ Owner commands (Telegram):
   /thumb 2                    use thumbnail option 2 for the waiting film
   /tools                      AI tools worth an honest Short
   /toolshort N|name           make that Short
+  /retry                      run a waiting retry now
   /queue                      videos waiting to be started
   /shorts                     the Shorts calendar
   /publish                    make the last uploaded film and its Short public
@@ -441,6 +442,14 @@ def cmd(st, text):
                 return
             name, product = (x.strip() for x in arg.split("|", 1))
         queue_or_start(st, {"kind": "long", "name": name, "product": product})
+    elif c == "/retry":
+        w = [(s_, x) for s_, x in st["videos"].items() if x.get("step") == "waiting_retry"]
+        if not w:
+            say("Nothing is waiting for a retry.")
+            return
+        for s_, x in w:
+            x["retry_at"] = NOW
+        say("🔁 Retrying now: " + ", ".join(x.get("title", s_) for s_, x in w))
     elif c == "/queue":
         q = st.get("queue", [])
         say("🗂 Queue: " + ("empty" if not q else "\n" + "\n".join(
@@ -675,6 +684,11 @@ def adopt_requests(st):
     if not os.path.exists(p):
         return
     for x in json.load(open(p)):
+        if x.get("retry_now"):  # {"retry_now": slug} -> a waiting retry runs at once (after a fix)
+            v = st["videos"].get(x["retry_now"])
+            if v and v.get("step") == "waiting_retry":
+                v["retry_at"] = NOW
+            continue
         if x.get("stop"):  # {"stop": slug, "why": "..."} -> retire a video (e.g. replaced by a remake)
             v = st["videos"].get(x["stop"])
             if v:

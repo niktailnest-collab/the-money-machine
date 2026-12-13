@@ -43,6 +43,11 @@ RULES = """STORY RULES (owner, locked):
   exactly from a claim quote and shown in quotes in 'sub'. One fictional side character (friend) is allowed,
   marked "fictional": true. The narrator only sets time and place and links scenes.
 - Clear, plain language a 14-year-old understands; explain any technical term in one short line.
+- It must sound like a film, not like notes: NEVER paste or paraphrase a claim word for word; people say things
+  the way people talk. A character never says their own name or talks about themselves in the third person. No
+  diary or log lines ("Mar 6: ships the MVP"). No line that only repeats the chapter title (a title card shows
+  it). No filler mood lines: every line moves the story or explains a step. The narrator says at most a third of
+  the lines; the people carry the story in dialogue.
 - Spoken 'text' writes numbers as words; 'sub' may use digits. Lines are short and natural (most under 22 words).
 - "inner": true for thoughts. "talk" only when that character's face is clearly visible in the shot.
 FORMAT RULES (locked look):
@@ -147,12 +152,76 @@ FILM_EDITOR = """You are the head editor. This is the whole film's script (chapt
 Return JSON {"score": n, "problems": [{"chapter": n, "fix": "..."}]} (at most 10)."""
 
 
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen " \
+       "seventeen eighteen nineteen".split()
+TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def words(n):
+    """Integer to English words (spoken lines must not contain digits)."""
+    n = int(n)
+    if n < 20:
+        return ONES[n]
+    if n < 100:
+        return TENS[n // 10] + ("-" + ONES[n % 10] if n % 10 else "")
+    if n < 1000:
+        return ONES[n // 100] + " hundred" + (" " + words(n % 100) if n % 100 else "")
+    for size, name in ((10 ** 9, "billion"), (10 ** 6, "million"), (1000, "thousand")):
+        if n >= size:
+            return words(n // size) + " " + name + (" " + words(n % size) if n % size else "")
+    return str(n)
+
+
+def ordinal(n):
+    w = words(n)
+    last = w.split("-")[-1].split(" ")[-1]
+    special = {"one": "first", "two": "second", "three": "third", "five": "fifth", "eight": "eighth", "nine": "ninth",
+               "twelve": "twelfth"}
+    new = special.get(last, last[:-1] + "ieth" if last.endswith("y") else last + "th")
+    return w[: len(w) - len(last)] + new
+
+
+def speak_numbers(t):
+    """'$22,000 in 2023, 95%' -> 'twenty-two thousand dollars in twenty twenty-three, ninety-five percent'."""
+    def year(m):
+        y = int(m.group(0))
+        return words(y // 100) + " " + (words(y % 100) if y % 100 >= 10 else "oh " + words(y % 100)
+                                         if y % 100 else "hundred")
+
+    def money(m):
+        v = float(m.group(1).replace(",", ""))
+        mult = {"k": 1000, "m": 10 ** 6, "b": 10 ** 9}.get((m.group(2) or "").lower(), 1)
+        v *= mult
+        return (words(v) if v == int(v) else words(int(v)) + " point " + " ".join(ONES[int(d)] for d in
+                                                                                  str(v).split(".")[1][:2])) + " dollars"
+    t = re.sub(r"\$(\d[\d,]*(?:\.\d+)?)\s+(thousand|million|billion)\b",
+               lambda m: speak_numbers(m.group(1)) + " " + m.group(2) + " dollars", t)
+    t = re.sub(r"\$(\d[\d,]*(?:\.\d+)?)(?:\s?([kKmMbB])\b)?", money, t)
+    t = re.sub(r"\b(\d+)(st|nd|rd|th)\b", lambda m: ordinal(int(m.group(1))), t)
+    t = re.sub(r"\b(19|20)\d\d\b", year, t)
+    t = re.sub(r"(\d[\d,]*)\s*%", lambda m: words(m.group(1).replace(",", "")) + " percent", t)
+    t = re.sub(r"\b(\d+)\.(\d+)\b", lambda m: words(m.group(1)) + " point " + " ".join(ONES[int(d)] for d in
+                                                                                    m.group(2)), t)
+    t = re.sub(r"\d[\d,]*", lambda m: words(m.group(0).replace(",", "")), t)
+    return t
+
+
+def fix_shot(sh):
+    """Unknown camera moves and effects from the AI become the nearest allowed ones (mechanical, no AI needed)."""
+    cam = str(sh.get("cam", "push"))
+    sh["cam"] = cam if cam in SB.CAMS else {"static": "still", "tiltup": "rise", "tilt": "rise", "zoom": "push",
+                                            "zoomin": "push", "zoomout": "pull", "pan": "panr"}.get(cam, "push")
+    sh["fx"] = [f for f in (sh.get("fx") or []) if f in SB.FX]
+    return sh
+
+
 def tidy(part):
     """Free AI models sometimes return odd shapes (a number where text belongs, a missing id or list): make the
     chapter well-formed before checking it, so one odd answer never crashes the whole script."""
     if not isinstance(part, dict):
         part = {}
-    lines = [l for l in part.get("lines", []) if isinstance(l, dict) and (l.get("text") or l.get("sub"))]
+    lines = [l for l in part.get("lines", []) if isinstance(l, dict) and (l.get("text") or l.get("sub"))
+             and l.get("spk") not in ("sfx", "music", "sound")]  # sound cues belong in beats, not lines
     for i, l in enumerate(lines, 1):
         l.setdefault("id", f"X{i:02d}")
         l["id"] = str(l["id"])
@@ -160,18 +229,37 @@ def tidy(part):
             if k in l and l[k] is not None:
                 l[k] = str(l[k])
         l.setdefault("text", l.get("sub", ""))
+    for l in lines:
+        if re.search(r"\d", l["text"]):
+            l["text"] = speak_numbers(l["text"])
     beats = []
     for b in part.get("beats", []):
         if not isinstance(b, dict):
             continue
         b["lines"] = [str(x) for x in (b.get("lines") or []) if x is not None]
-        b["shots"] = [str(x) for x in (b.get("shots") or [])] or []
+        shots_ = b.get("shots") or b.get("shot") or []  # some models write "shot": "s01"
+        b.pop("shot", None)
+        b["shots"] = [str(x) for x in (shots_ if isinstance(shots_, list) else [shots_])]
+        if b.get("mood") not in SB.MOODS:
+            b["mood"] = "build"
+        sfx = b.get("sfx") if isinstance(b.get("sfx"), list) else []
+        b["sfx"] = [x if isinstance(x, list) else [x, 0.0] for x in sfx
+                    if (x[0] if isinstance(x, list) and x else x) in SB.SFX]  # format: [[name, seconds]]
+        if not b["sfx"]:
+            b.pop("sfx")
         for k in ("chips", "badges"):
             b[k] = [x if isinstance(x, list) else [str(x), 0.2] for x in b.get(k, [])]
             for x in b[k]:
                 x[0] = str(x[0])
         beats.append(b)
     return {"lines": lines, "beats": beats}
+
+
+def chapter_name(b):
+    c = b.get("chapter")
+    if isinstance(c, (list, tuple)) and len(c) > 1:
+        return str(c[1])
+    return str(c) if c else ""
 
 
 def renumber(lines, beats, prefix):
@@ -188,6 +276,16 @@ def renumber(lines, beats, prefix):
 def chapter_problems(sb_part, research, ch, chars, shots):
     probs = []
     ids = {l["id"] for l in sb_part["lines"]}
+    used = [x for b in sb_part["beats"] for x in b.get("lines", [])]
+    if len(sb_part["lines"]) < 0.6 * ch.get("lines", 20):
+        probs.append(f"only {len(sb_part['lines'])} lines; this chapter needs about {ch.get('lines', 20)}")
+    missing = [i for i in ids if i not in used]
+    if missing:
+        probs.append(f"lines not placed in any beat: {', '.join(sorted(missing)[:15])} - every line must be in a "
+                     "beat (\"beats\": [{\"shots\": [\"s01\"], \"mood\": \"build\", \"lines\": [ids]}])")
+    for i, b in enumerate(sb_part["beats"]):
+        if not b.get("shots"):
+            probs.append(f"beat {i + 1} has no \"shots\" list")
     for b in sb_part["beats"]:
         for x in b.get("lines", []):
             if x not in ids:
@@ -202,6 +300,25 @@ def chapter_problems(sb_part, research, ch, chars, shots):
         if re.search(r"\byou (can|could|should|need to|have to)\b|\btry this\b|follow (these|this)|playbook|"
                      r"steal the|here'?s how you", (l.get("text") or "") + " " + (l.get("sub") or ""), re.I):
             probs.append(f"{l['id']}: speaks to the viewer with instructions/advice - describe what they did instead")
+    claim_words = [set(re.findall(r"[a-z]{3,}", (c.get("claim") or "").lower())) for c in research["claims"]]
+    names = {k: (v.get("name") or "").split()[0].lower() for k, v in chars.items() if v.get("name")}
+    narr = 0
+    for l in sb_part["lines"]:
+        t = (l.get("sub") or l.get("text") or "")
+        w = set(re.findall(r"[a-z]{3,}", t.lower()))
+        if len(w) >= 6 and any(len(w & cw) / len(w) >= 0.7 for cw in claim_words if cw):
+            probs.append(f"{l['id']}: reads a research note aloud - rewrite it as natural speech")
+        own = names.get(l.get("spk"))
+        if own and re.search(rf"\b{re.escape(own)}\b", t.lower()):
+            probs.append(f"{l['id']}: the speaker says their own name / talks about themselves in the third person")
+        if re.match(r"\s*(chapter|part)\b", t, re.I):
+            probs.append(f"{l['id']}: reads the chapter title (the title card shows it) - remove this line")
+        if re.match(r"\s*(day \d+|[A-Z][a-z]{2}\.? \d{1,2}):", t):
+            probs.append(f"{l['id']}: a diary/log line - say it as a person would")
+        narr += l.get("spk") == "narr"
+    if sb_part["lines"] and narr / len(sb_part["lines"]) > 0.4:
+        probs.append(f"the narrator has {narr} of {len(sb_part['lines'])} lines; give most of the story to the "
+                     "people in dialogue (narrator at most a third)")
     used = " ".join((l.get("sub") or "") + " " + l.get("text", "") for l in sb_part["lines"]).lower()
     if ch.get("process") and not re.search(r"\d", used):
         probs.append("this process chapter has no concrete numbers (time, cost, users...) although claims have them")
@@ -256,7 +373,7 @@ def write(slug, notes=""):
     json.dump(progress, open(prog_p, "w", encoding="utf-8"), ensure_ascii=False)
     chars = cs["chars"]
     chars.setdefault("narr", {})
-    shots = cs["shots"]
+    shots = {k: fix_shot(v) for k, v in cs["shots"].items() if isinstance(v, dict) and v.get("prompt")}
     sb = {"slug": slug, "title": plan["title"], "subject": research["subject"], "kind": "long", "recipe": recipe,
           "film": re.sub(r"[^a-z0-9]+", "_", plan["title"].lower()).strip("_"), "chars": chars, "shots": shots}
     fix_cast(sb)
@@ -264,8 +381,14 @@ def write(slug, notes=""):
     lines, beats, prev_end = [], [], ""
     for i, ch in enumerate(plan["chapters"]):
         prefix = chr(ord("A") + i)
-        if str(i) in progress.get("done", {}):  # finished in an earlier run: reuse it
-            part = progress["done"][str(i)]
+        reuse = progress.get("done", {}).get(str(i))
+        if reuse:  # finished in an earlier run: reuse it if it still passes today's checks
+            reuse = tidy(reuse)
+            if chapter_problems(reuse, research, ch, chars, shots):
+                print(f"[longform] chapter {ch['n']}: earlier version fails the checks; rewriting", flush=True)
+                reuse = None
+        if reuse:
+            part = reuse
             lines += part["lines"]
             beats += part["beats"]
             prev_end = " / ".join((l.get("sub") or l["text"]) for l in part["lines"][-3:])
@@ -317,9 +440,11 @@ def write(slug, notes=""):
     # whole-film editor: rewrite the chapters it flags (once)
     try:
         rev = ai.generate(FILM_EDITOR + "\n" + "\n".join(
-            f"[{b['chapter'][1] if b.get('chapter') else ''}] " + " ".join(
-                (next(l for l in lines if l["id"] == x).get("sub") or "") for x in b.get("lines", []))
+            f"[{chapter_name(b)}] " + " ".join(
+                (next((l for l in lines if l["id"] == x), {}).get("sub") or "") for x in b.get("lines", []))
             for b in beats)[:16000], want_json=True, max_tokens=1500)
+        if isinstance(rev, list):
+            rev = rev[0] if rev and isinstance(rev[0], dict) else {}
         log["film_editor"] = rev
         if rev.get("score", 10) < 8:
             for p in rev.get("problems", [])[:4]:
@@ -354,7 +479,14 @@ def write(slug, notes=""):
         "generic animated characters, facts from public sources\", \"seed\": 4000-9000, \"sources\": [urls]}.\n"
         "LINES: " + json.dumps([{"id": l["id"], "line": (l.get("sub") or l["text"])[:70]} for l in sb["lines"]],
                                ensure_ascii=False)[:15000], want_json=True, max_tokens=1500)
+    if isinstance(extra, list):  # some models wrap the answer in a list
+        extra = next((x for x in extra if isinstance(x, dict)), {})
     sb.update({k: extra[k] for k in ("recap", "trailer", "label", "disclaimer", "seed", "sources") if k in extra})
+    sb.setdefault("recap", [f"{research['subject']} built {research['product']}"])
+    sb.setdefault("label", "Dramatised · real story · facts from public sources")
+    sb.setdefault("disclaimer", "Dramatised retelling: real people are shown as generic animated characters; facts "
+                                "come from public sources.")
+    sb.setdefault("seed", 5100)
     problems = SB.check(sb, draft=True) + fact_gate(sb, research)
     n = len(sb["lines"])
     if not TARGET["lines"][0] <= n <= TARGET["lines"][1] + 15:
