@@ -30,12 +30,15 @@
    "kind": "long",
    "title": "Tony Dinh (TypingMind)",
    "history": [
-    "2026-12-13T00:00:27Z research"
+    "2026-12-13T00:00:27Z research",
+    "2026-12-13T00:23:09Z write"
    ],
-   "step": "research",
-   "since": "2026-12-13T00:00:27Z",
-   "run": 49043247889,
-   "waiting": null
+   "step": "write",
+   "since": "2026-12-13T00:23:09Z",
+   "run": 49045349107,
+   "waiting": null,
+   "fails": 0,
+   "notes": ""
   }
  },
  "offset": 49724869,
