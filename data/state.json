@@ -85,14 +85,18 @@
     "2026-12-14T00:28:51Z research",
     "2026-12-14T00:37:20Z waiting_retry",
     "2026-12-14T06:37:52Z research",
-    "2026-12-14T06:42:17Z write"
+    "2026-12-14T06:42:17Z write",
+    "2026-12-14T06:44:41Z waiting_retry"
    ],
-   "step": "write",
-   "since": "2026-12-14T06:42:17Z",
-   "run": 49229144582,
+   "step": "waiting_retry",
+   "since": "2026-12-14T06:44:41Z",
+   "run": null,
    "waiting": null,
    "fails": 0,
-   "notes": ""
+   "notes": "",
+   "retry_at": "2026-12-14T12:44:42.445876Z",
+   "retry_step": "write",
+   "quota_told": true
   }
  },
  "offset": 49724869,
