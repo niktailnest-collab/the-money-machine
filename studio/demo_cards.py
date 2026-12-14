@@ -1,6 +1,7 @@
-"""Illustrated "how it works" screens for AI-tool Shorts, used when the maker's press kit allows no media use.
+"""Illustrated "how it works" cards for AI-tool Shorts, used when the maker's press kit allows no media use.
 
-They are drawn in the channel's own design, NOT the tool's: no logo, no copied interface. The tool's name only
+They are explainer cards in the channel's own design, deliberately not app screens: no logo, no window, no
+buttons, no copied interface. The tool's name only
 appears as plain text, and every screen carries an "ILLUSTRATION" tag, so nobody mistakes it for the real app
 (owner, 14 Dec 2026). What the screens show comes only from the verified research claims.
 
@@ -71,98 +72,67 @@ def upload_icon(d, cx, cy, size, fill):
            fill=fill, width=w)
 
 
+def icon(d, kind, cx, cy, r):
+    """A simple drawn symbol for each step (no app imagery)."""
+    d.ellipse([(cx - r) * S, (cy - r) * S, (cx + r) * S, (cy + r) * S], fill=GOLD)
+    k = r * 0.5
+    if kind == "upload":
+        upload_icon(d, cx, cy, r * 1.0, NAVY)
+    elif kind == "chat":
+        box(d, cx - k * 1.2, cy - k * 0.9, cx + k * 1.2, cy + k * 0.6, k * 0.35, fill=NAVY)
+        d.polygon([((cx - k * 0.6) * S, (cy + k * 0.5) * S), ((cx - k * 0.9) * S, (cy + k * 1.2) * S),
+                   ((cx - k * 0.1) * S, (cy + k * 0.5) * S)], fill=NAVY)
+    elif kind == "audio":
+        for i, hh in enumerate((0.5, 1.0, 1.4, 0.8, 1.2, 0.6)):
+            x = cx - k * 1.25 + i * k * 0.5
+            box(d, x, cy - k * hh * 0.7, x + k * 0.28, cy + k * hh * 0.7, k * 0.12, fill=NAVY)
+    else:
+        tick(d, cx - k * 0.8, cy - k * 0.7, k * 1.6, NAVY)
+
+
 def screen(tool, sc, n, total):
+    """An explainer card, deliberately NOT an app screen: no window, no buttons, no copied layout. It says in
+    words what happens in each step, so nobody can take it for the real app (owner, 14 Dec 2026)."""
     img = Image.new("RGB", (W * S, H * S), NAVY)
     d = ImageDraw.Draw(img)
-    for y in range(H * S):  # soft vertical gradient
+    for y in range(H * S):
         t = y / (H * S)
         d.line([(0, y), (W * S, y)], fill=tuple(int(a + (b - a) * t) for a, b in zip(NAVY, NAVY2)))
-    # step caption above the window: what the viewer should read
-    d.text((70 * S, 70 * S), f"STEP {n} OF {total}", font=font("Bold", 30), fill=GOLD)
-    text_block(d, (70, 112), sc.get("step", ""), font("ExtraBold", 56), 940, (255, 255, 255), gap=1.15, max_lines=2)
-    # window with soft shadow
-    x0, y0, x1, y1 = 60, 290, W - 60, H - 70
-    sh = Image.new("L", img.size, 0)
-    ImageDraw.Draw(sh).rounded_rectangle([(x0 + 6) * S, (y0 + 18) * S, (x1 + 6) * S, (y1 + 18) * S], radius=36 * S,
-                                         fill=150)
-    img.paste((0, 0, 0), (0, 0), sh.filter(ImageFilter.GaussianBlur(24 * S)))
-    d = ImageDraw.Draw(img)
-    box(d, x0, y0, x1, y1, 36, fill=PANEL)
-    box(d, x0, y0, x1, y0 + 86, 36, fill=(238, 235, 228))
-    d.rectangle([x0 * S, (y0 + 50) * S, x1 * S, (y0 + 86) * S], fill=(238, 235, 228))
-    for i, c in enumerate(((236, 106, 94), (244, 191, 79), (98, 197, 84))):
-        d.ellipse([(x0 + 34 + i * 30) * S, (y0 + 34) * S, (x0 + 52 + i * 30) * S, (y0 + 52) * S], fill=c)
-    d.text(((x0 + 140) * S, (y0 + 24) * S), str(tool)[:28], font=font("Bold", 30), fill=INK)
-    tag = "ILLUSTRATION"
-    tf = font("Bold", 20)
-    tw = d.textlength(tag, font=tf) / S
-    box(d, x1 - tw - 64, y0 + 24, x1 - 30, y0 + 62, 19, fill=NAVY)
-    d.text(((x1 - tw - 47) * S, (y0 + 31) * S), tag, font=tf, fill=GOLD)
-    cx0, cy, cw = x0 + 44, y0 + 130, x1 - x0 - 88
     kind = sc.get("type") if sc.get("type") in TYPES else "steps"
-    body, small = font("Medium", 32), font("Medium", 26)
-    if sc.get("title"):
-        cy = text_block(d, (cx0, cy), sc["title"], font("Bold", 38), cw, INK, max_lines=2) + 18
-    items = [str(i) for i in (sc.get("items") or [])][:4]
-    if kind == "upload":
-        box(d, cx0, cy, cx0 + cw, cy + 300, 26, outline=(190, 185, 175), width=3)
-        upload_icon(d, cx0 + cw / 2, cy + 120, 110, (170, 165, 155))
-        tf2 = font("Medium", 28)
-        t = "Drop files here"
-        d.text(((cx0 + cw / 2) * S - d.textlength(t, font=tf2) / 2, (cy + 200) * S), t, font=tf2, fill=DIM)
-        cy += 340
-        for it in items:
-            box(d, cx0, cy, cx0 + cw, cy + 84, 18, fill=(255, 255, 255), outline=LINE, width=2)
-            box(d, cx0 + 20, cy + 20, cx0 + 64, cy + 64, 8, fill=GOLD)
-            d.text(((cx0 + 86) * S, (cy + 22) * S), it[:40], font=small, fill=INK)
-            tick(d, cx0 + cw - 62, cy + 26, 32, (80, 170, 110))
-            cy += 100
-    elif kind == "chat":
-        if sc.get("user"):
-            f = body
-            lines = wrap(d, sc["user"], f, cw * 0.7)[:4]
-            bw = max(d.textlength(ln, font=f) for ln in lines) / S + 56
-            bh = len(lines) * 44 + 40
-            box(d, cx0 + cw - bw, cy, cx0 + cw, cy + bh, 26, fill=GOLD)
-            text_block(d, (cx0 + cw - bw + 28, cy + 18), sc["user"], f, cw * 0.7, (40, 28, 8), max_lines=4)
-            cy += bh + 30
-        if sc.get("reply"):
-            f = body
-            lines = wrap(d, sc["reply"], f, cw * 0.82)[:7]
-            bh = len(lines) * 44 + 40
-            box(d, cx0, cy, cx0 + cw * 0.9, cy + bh, 26, fill=(255, 255, 255), outline=LINE, width=2)
-            text_block(d, (cx0 + 28, cy + 18), sc["reply"], f, cw * 0.82, INK, max_lines=7)
-            cy += bh + 30
-        box(d, cx0, y1 - 120, cx0 + cw, y1 - 44, 38, fill=(255, 255, 255), outline=LINE, width=2)
-        d.text(((cx0 + 30) * S, (y1 - 102) * S), "Ask anything…", font=small, fill=DIM)
-    elif kind == "audio":
-        box(d, cx0, cy, cx0 + cw, cy + 330, 28, fill=NAVY)
-        import math
-        for i in range(44):
-            hgt = 30 + 110 * abs(math.sin(i * 0.55) * math.cos(i * 0.21))
-            x = cx0 + 40 + i * (cw - 80) / 44
-            box(d, x, cy + 150 - hgt / 2, x + 9, cy + 150 + hgt / 2, 4, fill=GOLD if i < 18 else (90, 96, 120))
-        d.ellipse([(cx0 + 40) * S, (cy + 240) * S, (cx0 + 110) * S, (cy + 310) * S], fill=GOLD)
-        d.polygon([((cx0 + 66) * S, (cy + 258) * S), ((cx0 + 66) * S, (cy + 292) * S), ((cx0 + 94) * S, (cy + 275) * S)],
-                  fill=NAVY)
-        box(d, cx0 + 140, cy + 268, cx0 + cw - 40, cy + 280, 6, fill=(90, 96, 120))
-        box(d, cx0 + 140, cy + 268, cx0 + 140 + (cw - 180) * 0.4, cy + 280, 6, fill=GOLD)
-        cy += 370
-        for it in items:
-            cy = text_block(d, (cx0, cy), "•  " + it, body, cw, INK, max_lines=2) + 8
-    else:  # steps / result: a clean list
-        for i, it in enumerate(items, 1):
-            box(d, cx0, cy, cx0 + cw, cy + 110, 22, fill=(255, 255, 255), outline=LINE, width=2)
-            d.ellipse([(cx0 + 24) * S, (cy + 30) * S, (cx0 + 74) * S, (cy + 80) * S],
-                      fill=GOLD if kind == "steps" else (80, 170, 110))
-            if kind == "steps":
-                mf = font("Bold", 28)
-                d.text(((cx0 + 49) * S - d.textlength(str(i), font=mf) / 2, (cy + 36) * S), str(i), font=mf, fill=NAVY)
-            else:
-                tick(d, cx0 + 36, cy + 42, 26, (255, 255, 255))
-            nl = min(2, len(wrap(d, it, small, cw - 130)))
-            text_block(d, (cx0 + 96, cy + (110 - nl * 32.5) / 2 - 4), it, small, cw - 130, INK, gap=1.25, max_lines=2)
-            cy += 128
+    d.text((80 * S, 80 * S), f"HOW {str(tool).upper()[:22]} WORKS", font=font("Bold", 30), fill=GOLD)
+    # step dots
+    for i in range(total):
+        x = 80 + i * 44
+        d.ellipse([x * S, 136 * S, (x + 24) * S, 160 * S], fill=GOLD if i < n else (70, 76, 100))
+    icon(d, kind, W / 2, 360, 120)
+    f = font("ExtraBold", 64)
+    lines = wrap(d, sc.get("step", ""), f, 920)[:2]
+    y = 540
+    for ln in lines:
+        d.text(((W / 2) * S - d.textlength(ln, font=f) / 2, y * S), ln, font=f, fill=(255, 255, 255))
+        y += 80
+    y += 30
+    items = [str(i) for i in (sc.get("items") or [])][:3]
+    if kind == "chat":
+        items = [x for x in (sc.get("user"), sc.get("reply")) if x][:2] or items
+    small = font("Medium", 34)
+    for it in items:
+        ls = wrap(d, it, small, 820)[:3]
+        bh = len(ls) * 46 + 44
+        box(d, 110, y, W - 110, y + bh, 24, fill=(36, 42, 66))
+        yy = y + 22
+        for ln in ls:
+            d.text((140 * S, yy * S), ln, font=small, fill=(230, 228, 220))
+            yy += 46
+        y += bh + 20
+        if y > H - 260:
+            break
+    # unmistakable label, big enough to read on a phone
+    lab = "Our illustration, not the real app"
+    lf = font("Bold", 30)
+    tw = d.textlength(lab, font=lf) / S
+    box(d, W / 2 - tw / 2 - 30, H - 150, W / 2 + tw / 2 + 30, H - 90, 30, outline=GOLD, width=3)
+    d.text(((W / 2 - tw / 2) * S, (H - 140) * S), lab, font=lf, fill=GOLD)
     return img.resize((W, H), Image.LANCZOS)
 
 
@@ -170,7 +140,7 @@ PLAN = """Plan {n} simple app-style screens that ILLUSTRATE how a person uses th
 Short. Use ONLY features stated in these verified facts; never invent a feature, number or result.
 FACTS:
 {facts}
-Each screen is one step. Types: upload (files going in: items = 2-4 short file names), chat (user = a realistic
+Each card is one step, explained in words (these are explainer cards, not pictures of the app). Types: upload (files going in: items = 2-4 short file names), chat (user = a realistic
 short request, reply = a short answer the tool could give), steps (items = 2-4 short actions), result (items = 2-4
 short things you get), audio (an audio output: items = 1-3 short notes).
 Keep every text short (step: max 7 words; items: max 6 words each; user: max 14 words; reply: max 30 words).

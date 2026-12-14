@@ -236,7 +236,7 @@ def write(slug, notes=""):
     mp = os.path.join(d, "media", "media.json")
     media = [m for m in json.load(open(mp))["items"] if m.get("allowed")] if os.path.exists(mp) else []
     media_txt = ("MEDIA you may show (official files the maker's press kit allows, or our own labelled "
-                 "illustrations of how the tool is used; show illustrations in step order): " + "; ".join(
+                 "explainer cards of how the tool is used; show the cards in step order, and never call a card the app, its screen or its interface): " + "; ".join(
         f"media:{m['file']} = {m['kind']}: {m.get('what', '')}" for m in media) + ". Use 1 to 3 beats with shots "
         "[\"media:<file>\"] where seeing the real app helps (the host's voice continues over it; no \"talk\" "
         "on those lines). Logos only as a brief identifying shot.") if media else "No official media available."

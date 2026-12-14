@@ -4,7 +4,7 @@
   {
    "file": "illus_1.png",
    "kind": "illustration",
-   "what": "step 1: Upload your sources",
+   "what": "explainer card, step 1: Upload your sources",
    "allowed": true,
    "credit": "Illustration, not the real app",
    "screen": {
@@ -23,7 +23,7 @@
   {
    "file": "illus_2.png",
    "kind": "illustration",
-   "what": "step 2: Ask for summary",
+   "what": "explainer card, step 2: Ask for summary",
    "allowed": true,
    "credit": "Illustration, not the real app",
    "screen": {
@@ -38,7 +38,7 @@
   {
    "file": "illus_3.png",
    "kind": "illustration",
-   "what": "step 3: Create audio overview",
+   "what": "explainer card, step 3: Create audio overview",
    "allowed": true,
    "credit": "Illustration, not the real app",
    "screen": {
