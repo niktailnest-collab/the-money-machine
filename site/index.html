@@ -127,15 +127,22 @@ function send(cmd) {
   setTimeout(() => window.location.href = `https://t.me/${bot}`, 900);
 }
 
-function changeBox(slug, what) {
-  return `<details><summary>Ask for changes</summary>
-    <textarea id="chg-${slug}" placeholder="What should change in the ${what}? e.g. make the ending shorter"></textarea>
-    <div class="btns"><button onclick="sendChange('${slug}')">Send changes</button></div></details>`;
+function changeBox(slug, what, needNote) {
+  // the owner's three choices: Approve (main button, added by the caller), Make it again, No
+  return `<div class="btns"><button onclick="document.getElementById('again-${slug}').open = true">Make it again</button>
+    <button onclick="sayNo('${slug}', '${what}')">No</button></div>
+    <details id="again-${slug}"><summary>Make it again</summary>
+    <textarea id="chg-${slug}" placeholder="${needNote ? "What should be different? e.g. the ending is too long"
+      : "Optional: what should be better? Leave empty for a fresh, better version."}"></textarea>
+    <div class="btns"><button class="main" onclick="sendChange('${slug}', ${needNote ? "true" : "false"})">Make it again</button></div></details>`;
 }
-function sendChange(slug) {
+function sendChange(slug, needNote) {
   const t = document.getElementById("chg-" + slug).value.trim();
-  if (!t) { toast("Write what to change first."); return; }
-  send("/change " + t);
+  if (!t && needNote) { toast("Say briefly what should be different, so the right parts are redone."); return; }
+  send("/change " + (t || "Write it again from scratch: a fresher, better version that still passes every check."));
+}
+function sayNo(slug, what) {
+  if (confirm(`Drop this ${what}? It won't be made or posted.`)) send("/stop " + slug);
 }
 
 function md(text) {
@@ -159,7 +166,7 @@ function reviewHtml(slug, v) {
   if (r.error) h += `<p class="err">${esc(r.error)}</p>`;
   if (v.step === "script_review") {
     h += `<details open><summary>Read the script</summary><div class="script" id="script-${slug}">Loading…</div></details>
-      <div class="btns"><button class="main" onclick="send('/approve ${slug}')">Approve script</button></div>${changeBox(slug, "script")}`;
+      <div class="btns"><button class="main" onclick="send('/approve ${slug}')">Approve script</button></div>${changeBox(slug, "script", false)}`;
     setTimeout(() => scriptPanel(slug));
   } else if (v.step === "cast_review") {
     if (!r.cast) h += `<p class="muted">Preparing the faces and voices… (refresh in a few minutes)</p>`;
@@ -185,7 +192,7 @@ function reviewHtml(slug, v) {
     }
     if (r.description) h += `<details><summary>YouTube description</summary><pre class="desc">${esc(r.description)}</pre></details>`;
     const what = v.kind === "tool_short" ? "Short" : "film";
-    h += `<div class="btns"><button class="main" onclick="send('/approve ${slug}')">Approve ${what}</button></div>${changeBox(slug, what)}`;
+    h += `<div class="btns"><button class="main" onclick="send('/approve ${slug}')">Approve ${what}</button></div>${changeBox(slug, what, true)}`;
   } else if (/_failed$/.test(v.step)) {
     h += `<div class="btns"><button class="main" onclick="send('/retry')">Retry</button><button onclick="send('/stop ${slug}')">Stop this video</button></div>`;
   }

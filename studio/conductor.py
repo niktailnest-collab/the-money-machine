@@ -800,6 +800,12 @@ def adopt_requests(st):
             if v:
                 v.update(step="stopped", waiting=None, note=x.get("why", ""))
             continue
+        if x.get("change"):  # {"change": slug, "note": "..."} -> rewrite a script waiting for review, like /change
+            v = st["videos"].get(x["change"])
+            if v and v.get("step") == "script_review":
+                say(f"✏️ Rewriting {v.get('title', x['change'])}: {x.get('note', '')}")
+                start_write(st, x["change"], x.get("note", ""))
+            continue
         if x.get("queue"):  # {"queue": true, "kind", "name", "product", "slug"} -> into the queue
             x.pop("queue")
             st.setdefault("queue", []).append(x)
