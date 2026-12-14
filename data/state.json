@@ -19,12 +19,15 @@
    "kind": "tool_short",
    "title": "Short: NotebookLM",
    "history": [
-    "2026-12-14T02:30:32Z research"
+    "2026-12-14T02:30:32Z research",
+    "2026-12-14T02:37:13Z write"
    ],
-   "step": "research",
-   "since": "2026-12-14T02:30:32Z",
-   "run": 49198901825,
-   "waiting": null
+   "step": "write",
+   "since": "2026-12-14T02:37:13Z",
+   "run": 49199665856,
+   "waiting": null,
+   "fails": 0,
+   "notes": ""
   },
   "typingmind": {
    "name": "Tony Dinh",
