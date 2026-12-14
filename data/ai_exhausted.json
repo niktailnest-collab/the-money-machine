@@ -1,8 +1,17 @@
 {
- "at": "2026-12-14T13:08:53Z",
+ "at": "2026-12-14T14:25:31Z",
  "tried": [
-  "groq:openai/gpt-oss-120b HTTP 429 Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m64adzbrek5ts484kgxajyv5` service tier `on_dem",
-  "groq:openai/gpt-oss-120b HTTP 429 Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m64adzbrek5ts484kgxajyv5` service tier `on_dem",
-  "groq:openai/gpt-oss-120b HTTP 400 Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details."
+  "openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider returned error",
+  "openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider returned error",
+  "openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider returned error",
+  "openrouter:google/gemma-4-31b-it:free HTTP 429 Provider returned error",
+  "openrouter:google/gemma-4-31b-it:free HTTP 429 Provider returned error",
+  "openrouter:google/gemma-4-31b-it:free HTTP 429 Provider returned error",
+  "openrouter:z-ai/glm-5.3:free HTTP 429 Provider returned error",
+  "openrouter:z-ai/glm-5.3:free HTTP 429 Provider returned error",
+  "openrouter:z-ai/glm-5.3:free HTTP 429 Provider returned error",
+  "openrouter:nvidia/nemotron-3.5-super-vl:free bad answer (JSONDecodeError)",
+  "openrouter:nvidia/nemotron-3.5-super-vl:free bad answer (JSONDecodeError)",
+  "openrouter:nvidia/nemotron-3.5-super-vl:free AttributeError"
  ]
 }
