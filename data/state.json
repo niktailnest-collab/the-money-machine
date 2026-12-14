@@ -100,15 +100,18 @@
     "2026-12-14T06:44:41Z waiting_retry",
     "2026-12-14T12:47:13Z write",
     "2026-12-14T13:10:30Z waiting_retry",
-    "2026-12-14T19:11:03Z write"
+    "2026-12-14T19:11:03Z write",
+    "2026-12-14T19:21:36Z waiting_retry"
    ],
-   "step": "write",
-   "since": "2026-12-14T19:11:03Z",
-   "run": 49369361445,
+   "step": "waiting_retry",
+   "since": "2026-12-14T19:21:36Z",
+   "run": null,
    "waiting": null,
    "fails": 0,
    "notes": "",
-   "quota_told": true
+   "quota_told": true,
+   "retry_at": "2026-12-15T00:20:00Z",
+   "retry_step": "write"
   }
  },
  "offset": 49724869,
