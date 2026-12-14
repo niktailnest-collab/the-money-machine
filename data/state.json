@@ -14,15 +14,17 @@
    "note": "replaced by the full remake (owner, 13 Dec 2026)"
   },
   "short-notebooklm": {
-   "history": [],
    "name": "NotebookLM",
    "product": "NotebookLM",
-   "title": "Can Two AI Hosts Read Your Notes?",
    "kind": "tool_short",
-   "step": "stopped",
-   "waiting": null,
-   "since": "2026-12-12T06:31:04Z",
-   "note": "replaced by the remake with the new painter and press kit"
+   "title": "Short: NotebookLM",
+   "history": [
+    "2026-12-14T02:30:32Z research"
+   ],
+   "step": "research",
+   "since": "2026-12-14T02:30:32Z",
+   "run": 49198901825,
+   "waiting": null
   },
   "typingmind": {
    "name": "Tony Dinh",
@@ -89,13 +91,11 @@
  },
  "offset": 49724869,
  "paused": false,
- "current": "photo-ai",
+ "current": "short-notebooklm",
  "topics": [],
- "queue": [
-  {
-   "kind": "tool_short",
-   "name": "NotebookLM"
-  }
- ],
- "bot": "moneymachinestudio_bot"
+ "queue": [],
+ "bot": "moneymachinestudio_bot",
+ "tools_auto_day": "2026-12-14",
+ "tools_auto": true,
+ "tools_run": 49198925587
 }
