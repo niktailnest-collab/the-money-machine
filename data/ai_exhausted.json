@@ -1,9 +1,6 @@
 {
- "at": "2026-12-14T06:29:27Z",
+ "at": "2026-12-14T06:42:38Z",
  "tried": [
-  "gemini:gemini-3.8-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
-  "gemini:gemini-3.7-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
-  "gemini:gemini-3.6-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
-  "gemini:gemini-3.5-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to"
+  "groq:openai/gpt-oss-120b HTTP 429 Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m64adzbrek5ts484kgxajyv5` service tier `on_dem"
  ]
 }
