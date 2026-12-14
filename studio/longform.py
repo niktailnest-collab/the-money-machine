@@ -60,6 +60,11 @@ FORMAT RULES (locked look):
 """
 
 
+
+def gen(*a, **k):
+    """Every writing call uses only the strongest free models; if they are spent for today, the step waits."""
+    return ai.generate(*a, strong=True, **k)
+
 def claims_text(research):
     return "\n".join(f"{c['id']} [{c.get('date') or ''}] ({c.get('kind', '')}) {c['claim']} | quote: \"{c['quote']}\""
                      + (" (self-reported)" if c.get("self_reported") else "")
@@ -79,7 +84,7 @@ def compact_claims(research, n=110):
 
 def outline(research, recipe, notes, lessons):
     fm = variety.FORMATS["dimensions"]
-    return ai.generate(
+    return gen(
         f"Plan a 12-16 minute animated documentary about {research['subject']} ({research['product']}) for the "
         "YouTube channel Money & Machines.\n" + RULES + "\nTHIS VIDEO'S FORMAT: " +
         "; ".join(f"{d} = {o} ({fm[d][o]})" for d, o in recipe.items()) +
@@ -95,7 +100,7 @@ def outline(research, recipe, notes, lessons):
 def cast_and_shots(research, plan, recipe):
     voices, faces = cast_options()
     ex = json.loads(example_storyboard())
-    return ai.generate(
+    return gen(
         f"For this film plan, define the characters and the reusable shot list.\nPLAN: {json.dumps(plan)}\n"
         f"{RULES}\nCAST: narrator \"narr\" (name null, voice \"narrator_young_male_energetic.wav\", color "
         "[242,232,214]). New people: \"face\": null, \"voice\": null, \"cast\": {\"face_prompt\", \"voice_brief\"}, "
@@ -134,7 +139,7 @@ def chapter(research, plan, ch, chars, shots, prev_end, recipe, prefix, fixes=No
             f"{prefix}01, {prefix}02 ... The first beat of the chapter carries \"chapter\" as the format requires "
             f"(numbered_cards: [{ch['n']}, title]; date_stamps: [\"\", TITLE] + caption \"{ch.get('period', '')} · "
             f"{ch.get('place', '')}\"; progress_meter: [\"\", title] + meter).")
-    return ai.generate(ask, want_json=True, max_tokens=3300 if fixes else 3800)
+    return gen(ask, want_json=True, max_tokens=3300 if fixes else 3800)
 
 
 CH_EDITOR = """You are the story editor of a documentary YouTube channel. Score this chapter 1-10 honestly:
@@ -451,7 +456,7 @@ def write(slug, notes=""):
             if not fixes and edits < 1:
                 edits += 1
                 try:
-                    rev = ai.generate(CH_EDITOR + "\nCHAPTER: " + json.dumps(
+                    rev = gen(CH_EDITOR + "\nCHAPTER: " + json.dumps(
                         [{"id": l["id"], "spk": l["spk"], "line": l.get("sub") or l["text"]} for l in part["lines"]],
                         ensure_ascii=False) + "\nCLAIMS IT SHOULD USE:\n" + claims_text(
                         {"claims": [c for c in research["claims"] if c["id"] in set(ch.get("claims", []))]}),
@@ -484,7 +489,7 @@ def write(slug, notes=""):
     sb.update(lines=lines, beats=beats)
     # whole-film editor: rewrite the chapters it flags (once)
     try:
-        rev = ai.generate(FILM_EDITOR + "\n" + "\n".join(
+        rev = gen(FILM_EDITOR + "\n" + "\n".join(
             f"[{chapter_name(b)}] " + " ".join(
                 (next((l for l in lines if l["id"] == x), {}).get("sub") or "") for x in b.get("lines", []))
             for b in beats)[:16000], want_json=True, max_tokens=1500)
@@ -516,7 +521,7 @@ def write(slug, notes=""):
         print(f"[longform] film editor unavailable: {e}", flush=True)
 
     # recap, trailer, labels
-    extra = ai.generate(
+    extra = gen(
         "For this film, return JSON {\"recap\": [3-6 short past-tense items about what the person did], "
         "\"trailer\": {\"hook\": \"top text, max 9 words\", \"segments\": [[[line ids], \"crop\", 0.5, null], ...]} "
         "(5-8 segments of the most gripping lines), \"label\": \"short on-screen note, e.g. 'Dramatised · real "

@@ -148,7 +148,10 @@ def _retry_after(e, raw):
         return None
 
 
-def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192, retries=2):
+def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192, retries=2, strong=False):
+    """strong=True: only the best free models (Gemini, Groq's gpt-oss-120b). For writing the films: when only
+    weaker models are left for the day, it is better to wait for tomorrow than to write worse (owner, 14 Dec 2026:
+    no rush, results must be good)."""
     global last_model
     tried = []
     if images and os.environ.get("LOCAL_VL") == "1" and "local" not in _spent:  # on Kaggle: the GPU's own vision AI
@@ -173,6 +176,8 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
         order += [("openrouter", m) for m in models("openrouter")]
     elif images and not search:  # pictures: OpenRouter's free vision models as the backup
         order += [("openrouter", m) for m in models("openrouter") if re.search(r"vl|vision|gemma|llama-4", m)]
+    if strong:
+        order = [o for o in order if o[0] == "gemini" or "120b" in o[1]]
     order = [o for o in order if o not in _spent]
     for kind, model in order:
         key = {"gemini": "GEMINI_API_KEY", "groq": "GROQ_API_KEY", "openrouter": "OPENROUTER_API_KEY",
