@@ -17,15 +17,16 @@
    "name": "NotebookLM",
    "product": "NotebookLM",
    "kind": "tool_short",
-   "title": "Short: NotebookLM",
+   "title": "How NotebookLM Stops AI Hallucinations",
    "history": [
     "2026-12-14T02:30:32Z research",
-    "2026-12-14T02:37:13Z write"
+    "2026-12-14T02:37:13Z write",
+    "2026-12-14T02:47:47Z script_review"
    ],
-   "step": "write",
-   "since": "2026-12-14T02:37:13Z",
-   "run": 49199665856,
-   "waiting": null,
+   "step": "script_review",
+   "since": "2026-12-14T02:47:47Z",
+   "run": null,
+   "waiting": "your OK on the script",
    "fails": 0,
    "notes": ""
   },
