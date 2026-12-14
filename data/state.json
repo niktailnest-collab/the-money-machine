@@ -17,7 +17,7 @@
    "name": "NotebookLM",
    "product": "NotebookLM",
    "kind": "tool_short",
-   "title": "How NotebookLM Stops AI Hallucinations",
+   "title": "NotebookLM: Read It, Don't Guess It",
    "history": [
     "2026-12-14T02:30:32Z research",
     "2026-12-14T02:37:13Z write",
@@ -26,15 +26,15 @@
     "2026-12-14T08:01:47Z waiting_retry",
     "2026-12-14T14:01:50Z write",
     "2026-12-14T14:26:47Z waiting_retry",
-    "2026-12-14T20:26:51Z write"
+    "2026-12-14T20:26:51Z write",
+    "2026-12-14T20:33:19Z script_review"
    ],
-   "step": "write",
-   "since": "2026-12-14T20:26:51Z",
-   "run": 49384869066,
-   "waiting": null,
+   "step": "script_review",
+   "since": "2026-12-14T20:33:19Z",
+   "run": null,
+   "waiting": "your OK on the script",
    "fails": 0,
-   "notes": "Use the explainer cards in media/ (media:illus_1.png, media:illus_2.png, media:illus_3.png) in step order while Mai explains how it works. They are our illustrations, never call them the app or its screen.",
-   "quota_told": true
+   "notes": "Use the explainer cards in media/ (media:illus_1.png, media:illus_2.png, media:illus_3.png) in step order while Mai explains how it works. They are our illustrations, never call them the app or its screen."
   },
   "typingmind": {
    "name": "Tony Dinh",
