@@ -75,8 +75,9 @@ def upload(iid, path):
     from studio import upload as U, variety
     q = load()
     item = next(i for i in q["items"] if i["id"] == iid)
-    tok = U.token()
-    if not tok:
+    from studio import zapier
+    tok = U.token() if U.api_upload_allowed() else None
+    if not tok and not zapier.available():
         raise SystemExit("YouTube is not connected yet")
     led = variety.load_ledger()
     film = next((v for v in led["videos"] if v["slug"] == item.get("film")), {})
@@ -86,7 +87,7 @@ def upload(iid, path):
         item.get("disclaimer", "")
     title = item["title"][:85] + " #shorts"
     body = f"{item.get('hook', '')}{link}\n{disc}\n\n#shorts #ai #startup"
-    vid = U.upload_video(tok, path, title, body, ["AI", "startup", "Shorts"], short=True)
+    vid = U.upload_video(tok, path, title, body, ["AI", "startup", "Shorts"], short=True, video_tag=item.get("tag"))
     today = datetime.date.today().isoformat()
     item.update(status="uploaded", youtube_id=vid, uploaded=today)
     save(q)
@@ -94,7 +95,7 @@ def upload(iid, path):
                           "title": title, "made": today, "youtube_id": vid, "published": today,
                           "recipe": item.get("recipe", {}), "results": {}})
     variety.save_ledger(led)
-    print(f"[shorts] uploaded {iid}: https://youtu.be/{vid} (private)", flush=True)
+    print(f"[shorts] uploaded {iid}: https://youtu.be/{vid}", flush=True)
     return vid
 
 

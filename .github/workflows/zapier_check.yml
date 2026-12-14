@@ -1,0 +1,21 @@
+name: Check the Zapier connection
+
+# Read-only: confirms the studio can reach the owner's Zapier MCP server and that YouTube upload is enabled there.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["ops/ZAPIER_CHECK"]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - env:
+          ZAPIER_MCP_URL: ${{ secrets.ZAPIER_MCP_URL }}
+          ZAPIER_MCP_TOKEN: ${{ secrets.ZAPIER_MCP_TOKEN }}
+        run: python studio/zapier.py check

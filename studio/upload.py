@@ -65,13 +65,20 @@ def api_upload_allowed():
     return bool(json.load(open(p)).get("youtube_audit_passed")) if os.path.exists(p) else False
 
 
-def upload_video(tok, path, title, description, tags, short=False):
+def upload_video(tok, path, title, description, tags, short=False, privacy="public", thumb=None, video_tag=None,
+                 thumb_tag=None):
+    """privacy: what the video should end as. The owner already watched and approved it, so by default it goes
+    public (owner, 14 Dec 2026: approve = it goes ahead)."""
     if not api_upload_allowed():
+        from studio import zapier
+        if zapier.available():  # owner's choice while the audit is pending (studio/zapier.py)
+            return zapier.upload(path, title, description, tags, privacy=privacy, thumb=thumb, video_tag=video_tag,
+                                 thumb_tag=thumb_tag)
         raise SystemExit("Not uploading: the YouTube API project has not passed YouTube's audit yet, and YouTube "
                          "would lock this video as private for good. See docs/YOUTUBE_SETUP.md.")
     meta = {"snippet": {"title": title, "description": description, "tags": tags, "categoryId": "27",
                         "defaultLanguage": "en", "defaultAudioLanguage": "en"},
-            "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True,
+            "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True,
                        "embeddable": True}}
     size = os.path.getsize(path)
     hdr, _ = call("POST", f"{API}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", tok, meta,
@@ -109,22 +116,26 @@ def main(slug, film_dir):
     held = next((v.get("hold") for v in led["videos"] if v["slug"] == slug), None)
     if held:
         raise SystemExit(f"{slug} is on hold and won't be uploaded: {held}")
-    tok = token()
-    if not tok:
-        raise SystemExit("YouTube is not connected yet (secrets YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN)")
+    from studio import zapier
+    tok = token() if api_upload_allowed() else None
+    if not tok and not zapier.available():
+        raise SystemExit("YouTube is not connected yet (Zapier: secret ZAPIER_MCP_URL; or our own API project "
+                         "after YouTube's audit: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN)")
     sb = json.load(open(os.path.join(ROOT, "episodes", slug, "storyboard.json"), encoding="utf-8"))
     desc = os.path.join(film_dir, "description.txt")
     title, body = description_for(desc)
     tags = ["AI", "startup", "solo founder", "indie hacker", "business story", sb.get("subject", "").split("/")[0].strip()]
     film = os.path.join(film_dir, f"{sb['film']}.mp4")
     out = {"slug": slug, "uploaded": datetime.date.today().isoformat()}
-    out["film_id"] = upload_video(tok, film, title or sb["title"], body, [t for t in tags if t])
-    print(f"[upload] film: https://youtu.be/{out['film_id']} (private)", flush=True)
     pick = sb.get("thumbnail_pick")  # owner's choice (/thumb N); otherwise the one the AI chose
     thumb = os.path.join(film_dir, f"thumbnail_{pick}.png" if pick else "thumbnail.png")
     if not os.path.exists(thumb):
         thumb = os.path.join(film_dir, "thumbnail.png")
-    if os.path.exists(thumb):
+    tag, ttag = os.environ.get("TAG"), os.environ.get("TTAG")
+    out["film_id"] = upload_video(tok, film, title or sb["title"], body, [t for t in tags if t], thumb=thumb,
+                                  video_tag=tag, thumb_tag=ttag if ttag and "thumbnail_" in thumb else tag)
+    print(f"[upload] film: https://youtu.be/{out['film_id']}", flush=True)
+    if tok and os.path.exists(thumb):  # (through Zapier the thumbnail goes with the upload)
         out["thumbnail"] = set_thumbnail(tok, out["film_id"], thumb)
     trailer = os.path.join(film_dir, f"{sb['film']}_trailer_short.mp4")
     if os.path.exists(trailer):
@@ -132,8 +143,8 @@ def main(slug, film_dir):
         t_title = (hook[:85] + " #shorts") if hook else f"{sb['title']} #shorts"
         t_body = (f"{hook}\nWatch the full story: https://youtu.be/{out['film_id']}\n\n"
                   f"{sb.get('disclaimer', '')}\n\n#shorts #ai #startup")
-        out["short_id"] = upload_video(tok, trailer, t_title, t_body, tags[:5], short=True)
-        print(f"[upload] trailer Short: https://youtu.be/{out['short_id']} (private)", flush=True)
+        out["short_id"] = upload_video(tok, trailer, t_title, t_body, tags[:5], short=True, video_tag=tag)
+        print(f"[upload] trailer Short: https://youtu.be/{out['short_id']}", flush=True)
     led = variety.load_ledger()
     for v in led["videos"]:
         if v["slug"] == slug:

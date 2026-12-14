@@ -1,5 +1,21 @@
 # Connecting YouTube (owner, one time)
 
+## Now: uploads through Zapier (owner's choice, 14 Dec 2026)
+Zapier's YouTube app is connected to the Money & Machines channel (connection "YouTube #2") and uploads through it
+are not locked (tested: an unlisted test upload stayed unlisted, then was deleted). The studio reaches Zapier through
+the owner's Zapier MCP server:
+1. Open the Zapier MCP server settings (mcp.zapier.com -> your server) and find its connection / server URL for
+   "other" MCP clients. It contains a secret key: treat it like a password.
+2. Add it as GitHub secret `ZAPIER_MCP_URL` (if Zapier gives a separate token, also `ZAPIER_MCP_TOKEN`).
+3. Run the workflow "Check the Zapier connection" (or push `ops/ZAPIER_CHECK`).
+Each upload uses 2 Zapier calls (upload, then category/language/"altered or synthetic content" + going public).
+Long films are big: Zapier can time out on large files; if a film fails, the studio says so and the film can be
+uploaded by hand from the website (the Shorts are small and fine).
+The channel must be phone-verified on YouTube: unverified channels can't upload videos over 15 minutes or set
+custom thumbnails.
+
+## Later: our own API project (after YouTube's audit)
+
 The studio needs 3 GitHub secrets: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`.
 Do this on a computer, signed in to the Google account that owns the channel. About 20 minutes. All free.
 

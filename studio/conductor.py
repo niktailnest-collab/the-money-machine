@@ -344,9 +344,9 @@ def advance(st, slug):
             say(f"📱 {slug}'s extra Shorts are in the Shorts calendar ({n} in the queue).")
         except Exception as e:
             print(f"[conductor] shorts queue: {e}", flush=True)
-        say(f"📺 Uploaded as PRIVATE:\nFilm: https://youtu.be/{up['film_id']}\n"
+        say(f"📺 It's on YouTube:\nFilm: https://youtu.be/{up['film_id']}\n"
             + (f"Trailer Short: https://youtu.be/{up['short_id']}\n" if up.get("short_id") else "")
-            + "Check them in YouTube Studio, then reply /publish to make them public (or publish them in Studio).")
+            + "(marked as altered/synthetic content, as YouTube asks for AI voices and dramatised scenes)")
         set_step(v, "done")
     elif v["step"] == "cut":
         v["film_tag"] = latest_release(f"film-{slug}")
@@ -549,13 +549,13 @@ def cmd(st, text):
                         x["thumb"] = {k: o[k] for k in ("layout", "emotion", "text", "light", "accent")}
             variety.save_ledger(led)
             if os.environ.get("YT_READY"):
-                say("✅ Film approved. Uploading the film and its trailer Short to YouTube as private videos...")
+                say("✅ Film approved. Uploading the film and its trailer Short to YouTube...")
                 write_file("episodes/UPLOAD", f"{slug}\n{v['film_tag']}\n{v.get('thumbs_tag', '')}\n# {NOW}\n")
                 commit_push(f"Conductor: upload {slug}")
                 set_step(v, "upload", dispatch("film_upload.yml"))
             else:  # keep it waiting: once the YouTube keys are in, /approve again uploads it
-                say("✅ Film approved, but YouTube isn't connected yet (secrets YT_CLIENT_ID, YT_CLIENT_SECRET, "
-                    "YT_REFRESH_TOKEN). Add them, then send /approve again and I'll upload it.")
+                say("✅ Film approved, but YouTube isn't connected yet (GitHub secret ZAPIER_MCP_URL, see "
+                    "docs/YOUTUBE_SETUP.md). Add it, then approve again and I'll upload it.")
         elif v["step"] == "cast_review":
             say("Pick faces and voices first, e.g. /cast tony 2 1")
     elif c == "/change":

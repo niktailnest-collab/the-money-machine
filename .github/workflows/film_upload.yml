@@ -1,4 +1,4 @@
-name: Film - upload to YouTube (private)
+name: Film - upload to YouTube
 
 # episodes/UPLOAD: line 1 = episode slug, line 2 = film release tag (film-<slug>-N),
 # line 3 = thumbnails release tag (thumbs-<slug>-N, optional).
@@ -30,8 +30,11 @@ jobs:
           gh release download "$TAG" --repo ${{ github.repository }} -D film -p "*.mp4" -p "*.txt" -p "*.png" -p "timeline.json"
           if [ -n "$TTAG" ]; then gh release download "$TTAG" --repo ${{ github.repository }} -D film -p "thumbnail*.png" --clobber; fi
           ls -la film
-      - name: Upload (private)
+      - name: Upload
         env:
+          GH_TOKEN: ${{ github.token }}
+          ZAPIER_MCP_URL: ${{ secrets.ZAPIER_MCP_URL }}
+          ZAPIER_MCP_TOKEN: ${{ secrets.ZAPIER_MCP_TOKEN }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}

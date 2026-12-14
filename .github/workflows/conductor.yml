@@ -42,9 +42,10 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          ZAPIER_MCP_URL: ${{ secrets.ZAPIER_MCP_URL }}
         run: |
           git config user.name "money-machines-bot"; git config user.email "bot@users.noreply.github.com"
-          if [ -n "$YT_REFRESH_TOKEN" ]; then export YT_READY=1; fi
+          if [ -n "$YT_REFRESH_TOKEN" ] || [ -n "$ZAPIER_MCP_URL" ]; then export YT_READY=1; fi
           RUNNING=$(gh run list --repo ${{ github.repository }} --workflow conductor_duty.yml --json status -q '[.[] | select(.status=="in_progress" or .status=="queued")] | length')
           if [ "$RUNNING" = "0" ]; then
             python studio/conductor.py   # one round now, then restart the on-duty loop

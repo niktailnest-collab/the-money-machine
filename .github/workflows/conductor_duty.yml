@@ -37,9 +37,10 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          ZAPIER_MCP_URL: ${{ secrets.ZAPIER_MCP_URL }}
         run: |
           git config user.name "money-machines-bot"; git config user.email "bot@users.noreply.github.com"
-          if [ -n "$YT_REFRESH_TOKEN" ]; then export YT_READY=1; fi
+          if [ -n "$YT_REFRESH_TOKEN" ] || [ -n "$ZAPIER_MCP_URL" ]; then export YT_READY=1; fi
           python studio/conductor.py --loop 320
       - name: Start the next shift
         if: always()

@@ -1,0 +1,132 @@
+"""Uploading to YouTube through Zapier (owner's choice, 14 Dec 2026), while YouTube's audit of our own API project
+is pending. Uploads from our own unaudited project would be locked private for good; Zapier's YouTube app is not
+(tested 14 Dec 2026: an unlisted test upload stayed unlisted after processing, then was deleted).
+
+The studio talks to the owner's Zapier MCP server (secret ZAPIER_MCP_URL; ZAPIER_MCP_TOKEN if the URL needs a bearer
+token). The YouTube app on that server uses the owner's connection to the Money & Machines channel.
+Zapier fetches the video from a public URL (our GitHub release asset), so nothing is sent from here but the link.
+Each upload costs 2 Zapier calls: the upload, then category / language / "altered or synthetic content".
+"""
+import json
+import os
+import subprocess
+import urllib.request
+
+YT = "YouTubeV4CLIAPI"
+REPO = os.environ.get("GITHUB_REPOSITORY", "niktailnest-collab/the-money-machine")
+
+
+def available():
+    return bool(os.environ.get("ZAPIER_MCP_URL"))
+
+
+def _post(payload, sid=None):
+    h = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream"}
+    if sid:
+        h["Mcp-Session-Id"] = sid
+    if os.environ.get("ZAPIER_MCP_TOKEN"):
+        h["Authorization"] = "Bearer " + os.environ["ZAPIER_MCP_TOKEN"]
+    req = urllib.request.Request(os.environ["ZAPIER_MCP_URL"], data=json.dumps(payload).encode(), headers=h)
+    with urllib.request.urlopen(req, timeout=900) as r:
+        sid = r.headers.get("Mcp-Session-Id") or sid
+        body = r.read().decode("utf-8", "replace")
+    if not body.strip():
+        return sid, None
+    if body.lstrip().startswith("{"):
+        return sid, json.loads(body)
+    msgs = [json.loads(ln[5:]) for ln in body.splitlines() if ln.startswith("data:") and ln[5:].strip()]
+    return sid, next((m for m in reversed(msgs) if "result" in m or "error" in m), None)
+
+
+def _first_json(text):
+    i = text.find("{")
+    if i < 0:
+        raise RuntimeError(f"Zapier: no data in reply: {text[:300]}")
+    return json.JSONDecoder().raw_decode(text[i:])[0]
+
+
+def tool(name, args):
+    sid, _ = _post({"jsonrpc": "2.0", "id": 1, "method": "initialize",
+                    "params": {"protocolVersion": "2025-06-18", "capabilities": {},
+                               "clientInfo": {"name": "money-machines-studio", "version": "1"}}})
+    _post({"jsonrpc": "2.0", "method": "notifications/initialized"}, sid)
+    sid, r = _post({"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": name, "arguments": args}},
+                   sid)
+    if not r or "error" in r:
+        raise RuntimeError(f"Zapier: {(r or {}).get('error')}")
+    res = r["result"]
+    text = "".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text")
+    if res.get("isError") or text.lstrip().startswith('{"error"'):
+        raise RuntimeError(f"Zapier: {text[:500]}")
+    return _first_json(text)
+
+
+def _write(action, tool_name, params):
+    return tool("execute_zapier_write_action",
+                {"selected_api": YT, "action": action, "tool_name": tool_name, "params": params})
+
+
+def youtube_api(method, url, query=None, body=None):
+    params = {"fail_on_errors": "true", "method": method, "url": url, "querystring": query or {},
+              "headers": {"Content-Type": "application/json"}}
+    if body is not None:
+        params["body"] = json.dumps(body)
+    r = _write("_zap_raw_request", "youtube_make_api_mutating_request", params)
+    res = (r.get("results") or [{}])[0]
+    if res.get("status", 200) >= 300:
+        raise RuntimeError(f"YouTube via Zapier: HTTP {res.get('status')} {str(res.get('body'))[:300]}")
+    return res.get("body")
+
+
+def public_url(path, tag=None):
+    """The public download link of a file we already published in a GitHub release: in release `tag` when given
+    (file names like thumbnail_2.png repeat across videos), else the newest release that has that file name."""
+    name = os.path.basename(path)
+    if tag:
+        cmd = ["gh", "api", f"repos/{REPO}/releases/tags/{tag}", "--jq",
+               f'[.assets[] | select(.name=="{name}") | .browser_download_url][0]']
+    else:
+        cmd = ["gh", "api", f"repos/{REPO}/releases?per_page=60", "--jq",
+               f'[.[] | .assets[] | select(.name=="{name}") | .browser_download_url][0]']
+    out = subprocess.run(cmd, capture_output=True, text=True, check=True).stdout.strip()
+    if not out or out == "null":
+        raise RuntimeError(f"{name} isn't in a GitHub release, so Zapier can't fetch it")
+    return out
+
+
+def upload(path, title, description, tags, privacy="private", thumb=None, video_tag=None, thumb_tag=None):
+    """Uploads through Zapier and returns the YouTube video id. It is uploaded private and switched to `privacy`
+    together with its labels, so it never shows publicly without the "altered or synthetic content" label."""
+    params = {"title": title[:100], "description": description[:4900], "video": public_url(path, video_tag),
+              "privacy_status": "private", "tags": tags, "made_for_kids": "false",
+              "notify_subscribers": "true" if privacy == "public" else "false", "default_language": "en",
+              "default_audio_language": "en"}
+    if thumb and os.path.exists(thumb) and os.path.getsize(thumb) < 2_000_000:
+        try:
+            params["thumbnail"] = public_url(thumb, thumb_tag)
+        except RuntimeError:
+            pass
+    r = _write("upload_video", "youtube_upload_video", params)
+    vid = (r.get("results") or [{}])[0].get("id")
+    if not vid:
+        raise RuntimeError(f"Zapier upload returned no video id: {str(r)[:300]}")
+    # category Education, language, and YouTube's "altered or synthetic content" label (our stories are animated
+    # dramatisations with AI voices). Zapier's upload action has no field for these, so they are set right after.
+    youtube_api("PUT", "https://www.googleapis.com/youtube/v3/videos", {"part": "snippet,status"},
+                {"id": vid, "snippet": {"title": title[:100], "description": description[:4900], "tags": tags,
+                                        "categoryId": "27", "defaultLanguage": "en", "defaultAudioLanguage": "en"},
+                 "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False,
+                            "containsSyntheticMedia": True, "embeddable": True}})
+    return vid
+
+
+def set_privacy(vid, privacy):
+    youtube_api("PUT", "https://www.googleapis.com/youtube/v3/videos", {"part": "status"},
+                {"id": vid, "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False,
+                                       "containsSyntheticMedia": True, "embeddable": True}})
+
+
+if __name__ == "__main__":  # python studio/zapier.py check  -> is the Zapier connection working? (read-only)
+    r = tool("inspect_zapier_actions", {"selected_api": YT, "action": "upload_video"})
+    print("Zapier connection works; YouTube upload is enabled." if "upload_video" in json.dumps(r)
+          else f"Connected, but YouTube upload isn't enabled on this Zapier server: {str(r)[:300]}")
