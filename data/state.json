@@ -64,15 +64,18 @@
     "2026-12-14T06:31:37Z waiting_retry",
     "2026-12-14T12:32:29Z write",
     "2026-12-14T12:47:13Z waiting_retry",
-    "2026-12-14T18:48:04Z write"
+    "2026-12-14T18:48:04Z write",
+    "2026-12-14T18:58:41Z waiting_retry"
    ],
-   "step": "write",
-   "since": "2026-12-14T18:48:04Z",
-   "run": 49364638541,
+   "step": "waiting_retry",
+   "since": "2026-12-14T18:58:41Z",
+   "run": null,
    "waiting": null,
    "fails": 0,
    "notes": "",
-   "quota_told": true
+   "quota_told": true,
+   "retry_at": "2026-12-15T00:20:00Z",
+   "retry_step": "write"
   },
   "photo-ai": {
    "name": "Pieter Levels",
