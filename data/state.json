@@ -21,14 +21,15 @@
    "history": [
     "2026-12-14T02:30:32Z research",
     "2026-12-14T02:37:13Z write",
-    "2026-12-14T02:47:47Z script_review"
+    "2026-12-14T02:47:47Z script_review",
+    "2026-12-14T07:55:17Z write"
    ],
-   "step": "script_review",
-   "since": "2026-12-14T02:47:47Z",
-   "run": null,
-   "waiting": "your OK on the script",
+   "step": "write",
+   "since": "2026-12-14T07:55:17Z",
+   "run": 49239373094,
+   "waiting": null,
    "fails": 0,
-   "notes": ""
+   "notes": "Use the explainer cards in media/ (media:illus_1.png, media:illus_2.png, media:illus_3.png) in step order while Mai explains how it works. They are our illustrations, never call them the app or its screen."
   },
   "typingmind": {
    "name": "Tony Dinh",
