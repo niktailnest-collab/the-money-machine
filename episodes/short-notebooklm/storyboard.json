@@ -1,0 +1,346 @@
+{
+ "title": "How NotebookLM Stops AI Hallucinations",
+ "hook": "Can an AI really stop making things up?",
+ "seed": 7421,
+ "shots": {
+  "s1": {
+   "prompt": "anime film still, a quiet modern wooden study desk at dawn, stacks of printed research papers and notebooks neatly aligned, warm morning sun streaming through blinds, no people",
+   "who": null,
+   "cam": "panr",
+   "fx": [
+    "glow",
+    "dust"
+   ]
+  },
+  "m1": {
+   "prompt": "anime film still, {mai} standing in a sunlit modern library facing the viewer, waist up, neutral curious expression, hands out of frame",
+   "who": "mai",
+   "cam": "push",
+   "fx": [
+    "glow"
+   ]
+  },
+  "s2": {
+   "prompt": "anime film still, close-up of an open notebook with handwritten study notes beside a steaming ceramic mug on an oak desk, soft cinematic lighting, no people",
+   "who": null,
+   "cam": "pull",
+   "fx": [
+    "dust"
+   ]
+  },
+  "m2": {
+   "prompt": "anime film still, {mai} seated at a wooden desk in a cozy home study facing the viewer, waist up, focused clear expression, hands out of frame",
+   "who": "mai",
+   "cam": "push",
+   "fx": [
+    "glow"
+   ]
+  },
+  "m3": {
+   "prompt": "anime film still, {mai} standing on an open balcony overlooking a green university campus facing the viewer, waist up, thoughtful honest expression, hands out of frame",
+   "who": "mai",
+   "cam": "panr",
+   "fx": [
+    "glow"
+   ]
+  }
+ },
+ "lines": [
+  {
+   "id": "E01",
+   "spk": "mai",
+   "text": "Can an AI really stop making things up when you need accurate research?",
+   "ex": 0.8,
+   "cfg": 0.35,
+   "talk": "m1",
+   "sub": "Can an AI really stop making things up when you need accurate research?"
+  },
+  {
+   "id": "E02",
+   "spk": "mai",
+   "text": "Most chatbots pull answers from everywhere on the web, blending facts with imagination.",
+   "ex": 0.7,
+   "cfg": 0.3,
+   "talk": "m1",
+   "sub": "Most chatbots pull answers from everywhere on the web, blending facts with imagination."
+  },
+  {
+   "id": "E03",
+   "spk": "mai",
+   "text": "When you feed them complex research documents, they often make up fake facts and quotes.",
+   "ex": 0.65,
+   "cfg": 0.35,
+   "sub": "When you feed them complex research documents, they often make up fake facts and quotes."
+  },
+  {
+   "id": "E04",
+   "spk": "narr",
+   "text": "You end up with confident lies hiding right inside your study notes.",
+   "ex": 0.7,
+   "cfg": 0.4,
+   "sub": "You end up with confident lies hiding right inside your study notes."
+  },
+  {
+   "id": "E05",
+   "spk": "mai",
+   "text": "NotebookLM stops this by sticking strictly to the documents and notes you upload.",
+   "ex": 0.75,
+   "cfg": 0.3,
+   "talk": "m2",
+   "sub": "NotebookLM stops this by sticking strictly to the documents and notes you upload."
+  },
+  {
+   "id": "E06",
+   "spk": "narr",
+   "text": "It uses only your provided materials and refuses to guess beyond what you give it.",
+   "ex": 0.7,
+   "cfg": 0.35,
+   "sub": "It uses only your provided materials and refuses to guess beyond what you give it."
+  },
+  {
+   "id": "E07",
+   "spk": "mai",
+   "text": "The real catch is that it cannot fix or rescue bad or incomplete material.",
+   "ex": 0.6,
+   "cfg": 0.35,
+   "talk": "m3",
+   "sub": "The real catch is that it cannot fix or rescue bad or incomplete material."
+  },
+  {
+   "id": "E08",
+   "spk": "mai",
+   "text": "Because it never looks outside, it will not tell you if important information is missing.",
+   "ex": 0.6,
+   "cfg": 0.35,
+   "talk": "m3",
+   "sub": "Because it never looks outside, it will not tell you if important information is missing."
+  },
+  {
+   "id": "E09",
+   "spk": "mai",
+   "text": "Would you trust an AI tool that strictly refuses to make things up?",
+   "ex": 0.75,
+   "cfg": 0.3,
+   "talk": "m3",
+   "sub": "Would you trust an AI tool that strictly refuses to make things up?"
+  }
+ ],
+ "beats": [
+  {
+   "shots": [
+    "m1"
+   ],
+   "mood": "intro",
+   "lines": [
+    "E01",
+    "E02"
+   ],
+   "sfx": [
+    [
+     "pop",
+     0.0
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "s1"
+   ],
+   "mood": "tension",
+   "lines": [
+    "E03",
+    "E04"
+   ],
+   "sfx": [
+    [
+     "click",
+     0.1
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "m2"
+   ],
+   "mood": "build",
+   "lines": [
+    "E05"
+   ],
+   "sfx": [
+    [
+     "ping",
+     0.0
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "s2"
+   ],
+   "mood": "lift",
+   "lines": [
+    "E06"
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.1
+    ]
+   ]
+  },
+  {
+   "shots": [
+    "m3"
+   ],
+   "mood": "tension",
+   "lines": [
+    "E07",
+    "E08"
+   ]
+  },
+  {
+   "shots": [
+    "m3"
+   ],
+   "mood": "outro",
+   "lines": [
+    "E09"
+   ],
+   "sfx": [
+    [
+     "chime",
+     0.2
+    ]
+   ]
+  }
+ ],
+ "sources": [
+  "https://notebooklm.google/"
+ ],
+ "chars": {
+  "narr": {
+   "name": null,
+   "color": [
+    242,
+    232,
+    214
+   ],
+   "voice": "narrator_young_male_energetic.wav"
+  },
+  "mai": {
+   "name": "Mai",
+   "color": [
+    160,
+    210,
+    255
+   ],
+   "voice": "woman_late20s_direct.wav",
+   "face": "mai.png",
+   "desc": "a young Vietnamese woman with long dark hair in a side braid, wearing a tan baseball cap and an olive green overshirt",
+   "fictional": true,
+   "role": "channel host for AI-tool Shorts (fictional)"
+  }
+ },
+ "slug": "short-notebooklm",
+ "film": "short_notebooklm",
+ "label": "Mai is the channel's animated host  ·  facts from public sources  ·  not sponsored",
+ "disclaimer": "Not sponsored. Mai is a fictional animated host. Facts are from the tool's public pages and reviews as of December 2026; prices and features change.",
+ "shorts": [],
+ "recap": [
+  "How NotebookLM Stops AI Hallucinations"
+ ],
+ "trailer": {
+  "hook": "Can an AI really stop making things up?",
+  "end": "More honest AI tools on our channel",
+  "segments": [
+   [
+    [
+     "E01"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
+     "E02"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
+     "E03"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
+     "E04"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
+     "E05"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
+     "E06"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
+     "E07"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
+     "E08"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
+     "E09"
+    ],
+    "crop",
+    0.5,
+    null
+   ]
+  ]
+ },
+ "recipe": {
+  "structure": "chronological",
+  "voice_of_story": "narrator",
+  "companion": "solo",
+  "chapter_style": "numbered_cards",
+  "ending": "callback",
+  "palette": "pastel_day",
+  "music": "lofi"
+ },
+ "short_recipe": {
+  "structure": "one_trick",
+  "hook": "number",
+  "palette": "pastel_day",
+  "music": "lofi"
+ },
+ "kind": "tool_short"
+}
