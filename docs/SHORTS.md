@@ -42,3 +42,9 @@ Telegram commands:
 - `/shorts`: show the calendar.
 - `/tools`: get AI-tool ideas.
 - `/toolshort 2` or `/toolshort Perplexity`: make one.
+
+## Keeping the calendar fed (automatic)
+The conductor counts the Shorts ready in the calendar plus the AI-tool Shorts being made. Below 4, it looks for new
+AI tools by itself (at most once a day) and queues the best one not already covered. A tool Short may start while a
+long video only waits for the next day's free AI, so Shorts don't stall behind a long script. The owner still
+watches and approves every Short before it enters the calendar (`/stop short-<tool>` skips one).

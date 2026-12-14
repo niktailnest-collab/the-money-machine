@@ -717,6 +717,27 @@ def read_telegram(st):
     return msgs
 
 
+SHORTS_AHEAD = 4  # keep about this many Shorts ready or being made (about 1-2 weeks at 3 a week)
+
+
+def keep_shorts_fed(st):
+    """Owner, 14 Dec 2026: the studio must run without help. When the Shorts calendar plus the AI-tool Shorts in
+    the works drop below SHORTS_AHEAD, look for a new AI tool (at most once a day) and queue the best one. The owner
+    still watches and approves every Short before it goes into the calendar."""
+    from studio import shorts_queue
+    ready = sum(i["status"] == "queued" for i in shorts_queue.load()["items"])
+    making = sum(x.get("kind") == "tool_short" for x in st.get("queue", [])) + \
+        sum(x.get("kind") == "tool_short" and x.get("step") not in ("done", "stopped") for x in st["videos"].values())
+    today = datetime.date.today().isoformat()
+    if ready + making >= SHORTS_AHEAD or st.get("tools_run") or st.get("tools_auto_day") == today:
+        return
+    st["tools_auto_day"] = today
+    st["tools_auto"] = True
+    write_file("ops/STEP", f"tool_shorts.py topics\n# {NOW}\n")
+    commit_push("Conductor: Shorts calendar low - find AI tools")
+    st["tools_run"] = dispatch("studio_step.yml")
+
+
 def tools_done(st):
     run = st.get("tools_run")
     if not run or run_status(run)[0] != "completed":
@@ -726,7 +747,17 @@ def tools_done(st):
     p = os.path.join(ROOT, "data", "tool_topics.json")
     st["tools"] = json.load(open(p)).get("tools", []) if os.path.exists(p) else []
     if not st["tools"]:
-        say("I couldn't find good AI tools this time. Try /tools later, or /toolshort <tool name>.")
+        if not st.pop("tools_auto", False):
+            say("I couldn't find good AI tools this time. Try /tools later, or /toolshort <tool name>.")
+        return
+    if st.pop("tools_auto", False):  # the studio looked by itself: queue the top tool not already queued
+        taken = {x.get("name", "").lower() for x in st.get("queue", [])} | \
+                {x.get("name", x.get("title", "")).lower() for x in st["videos"].values()}
+        pick = next((t for t in st["tools"] if t.get("tool", "").lower() not in taken), None)
+        if pick:
+            say(f"🧰 The Shorts calendar is running low, so I'm making an AI-tool Short about {pick['tool']}: "
+                f"{pick.get('hook', '')}\nYou'll get it to watch and approve. (/stop short-{slugify(pick['tool'])} to skip it)")
+            queue_or_start(st, {"kind": "tool_short", "name": pick["tool"]})
         return
     say("🧰 AI tools for Shorts:\n" + "\n".join(f"{i}. {t['tool']}: {t.get('hook', '')}"
                                               for i, t in enumerate(st["tools"], 1)) + "\n\nReply /toolshort <number>.")
@@ -799,7 +830,13 @@ def main():
     except Exception as e:
         print(f"[conductor] topics: {e}", flush=True)
     try:
-        if st.get("queue") and not busy(st) and not st["paused"]:
+        b = busy(st)
+        if st.get("queue") and not st["paused"] and (
+                not b or (st["videos"][b].get("step") == "waiting_retry"
+                          and st["queue"][0].get("kind") == "tool_short"
+                          and not any(x.get("kind") == "tool_short" and x.get("step") not in ("done", "stopped")
+                                      for x in st["videos"].values()))):
+            # a short tool Short may go ahead while a long video only waits for tomorrow's free AI
             start_video(st, st["queue"].pop(0))
     except Exception as e:
         print(f"[conductor] queue: {e}", flush=True)
@@ -807,6 +844,11 @@ def main():
         tools_done(st)
     except Exception as e:
         print(f"[conductor] tools: {e}", flush=True)
+    try:
+        if not st["paused"]:
+            keep_shorts_fed(st)
+    except Exception as e:
+        print(f"[conductor] shorts feed: {e}", flush=True)
     try:
         shorts_day(st)
     except Exception as e:
