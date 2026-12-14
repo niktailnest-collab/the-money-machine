@@ -1,6 +1,60 @@
 {
  "tool": "NotebookLM",
- "items": [],
+ "items": [
+  {
+   "file": "illus_1.png",
+   "kind": "illustration",
+   "what": "step 1: Upload your sources",
+   "allowed": true,
+   "credit": "Illustration, not the real app",
+   "screen": {
+    "type": "upload",
+    "step": "Upload your sources",
+    "title": "Start Notebook",
+    "items": [
+     "AI_guide.pdf",
+     "YouTube_link.txt",
+     "Notes.docx"
+    ],
+    "user": "",
+    "reply": ""
+   }
+  },
+  {
+   "file": "illus_2.png",
+   "kind": "illustration",
+   "what": "step 2: Ask for summary",
+   "allowed": true,
+   "credit": "Illustration, not the real app",
+   "screen": {
+    "type": "chat",
+    "step": "Ask for summary",
+    "title": "Get key points",
+    "items": [],
+    "user": "Summarize the main ideas in 2 minutes",
+    "reply": "Here’s a concise summary: the video explains AI basics, highlights three practical uses, and cites the uploaded PDF for reference."
+   }
+  },
+  {
+   "file": "illus_3.png",
+   "kind": "illustration",
+   "what": "step 3: Create audio overview",
+   "allowed": true,
+   "credit": "Illustration, not the real app",
+   "screen": {
+    "type": "audio",
+    "step": "Create audio overview",
+    "title": "Podcast style",
+    "items": [
+     "Intro",
+     "Key points",
+     "Conclusion"
+    ],
+    "user": "",
+    "reply": ""
+   }
+  }
+ ],
  "checked": [
   {
    "url": "https://scpress.org/googles-notebooklm-your-ai-powered-research-and-writing-assistant",
