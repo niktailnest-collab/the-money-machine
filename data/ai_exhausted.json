@@ -1,6 +1,15 @@
 {
- "at": "2026-12-14T06:42:38Z",
+ "at": "2026-12-14T08:01:14Z",
  "tried": [
-  "groq:openai/gpt-oss-120b HTTP 429 Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m64adzbrek5ts484kgxajyv5` service tier `on_dem"
+  "groq:qwen/qwen3.8-27b HTTP 429 Request too large for model `qwen/qwen3.8-27b` in organization `org_01m64adzbrek5ts484kgxajyv5` service tier `on_demand`",
+  "groq:openai/gpt-oss-20b HTTP 413 Request too large for model `openai/gpt-oss-20b` in organization `org_01m64adzbrek5ts484kgxajyv5` service tier `on_deman",
+  "openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider returned error",
+  "openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider returned error",
+  "openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider returned error",
+  "openrouter:google/gemma-4-31b-it:free HTTP 429 Provider returned error",
+  "openrouter:google/gemma-4-31b-it:free HTTP 429 Provider returned error",
+  "openrouter:google/gemma-4-31b-it:free HTTP 429 Provider returned error",
+  "openrouter:nvidia/nemotron-3.5-super-vl:free AttributeError",
+  "openrouter:nvidia/nemotron-3.5-lightning:free AttributeError"
  ]
 }
