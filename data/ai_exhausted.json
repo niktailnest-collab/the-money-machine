@@ -1,15 +1,9 @@
 {
- "at": "2026-12-14T00:36:20Z",
+ "at": "2026-12-14T06:29:27Z",
  "tried": [
-  "groq:qwen/qwen3.8-27b HTTP 429 Request too large for model `qwen/qwen3.8-27b` in organization `org_01m64adzbrek5ts484kgxajyv5` service tier `on_demand`",
-  "groq:openai/gpt-oss-20b HTTP 400 Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.",
-  "openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider returned error",
-  "openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider returned error",
-  "openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider returned error",
-  "openrouter:google/gemma-4-31b-it:free HTTP 429 Provider returned error",
-  "openrouter:google/gemma-4-31b-it:free HTTP 429 Provider returned error",
-  "openrouter:google/gemma-4-31b-it:free HTTP 429 Provider returned error",
-  "openrouter:nvidia/nemotron-3.5-super-vl:free AttributeError",
-  "openrouter:nvidia/nemotron-3.5-lightning:free AttributeError"
+  "gemini:gemini-3.8-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
+  "gemini:gemini-3.7-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
+  "gemini:gemini-3.6-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
+  "gemini:gemini-3.5-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to"
  ]
 }
