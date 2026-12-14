@@ -303,16 +303,16 @@ def advance(st, slug):
                 f"\n\nRead the whole script: https://github.com/{REPO}/blob/main/episodes/{slug}/script.md")
         if problems:
             say("Problems the checker still sees:\n" + "\n".join(f"- {p}" for p in problems[:15]))
-        say("Reply /approve to make it, or /change <what to change>.")
+        say(f"👉 Read and approve it here: {SITE}\n(or reply /approve, or /change <what to change>)")
         set_step(v, "script_review", waiting="your OK on the script")
     elif v["step"] == "cast":
         tag = latest_release(f"kaggle-cast-{slug}", v.get("since"))
         v["cast_tag"] = tag
         url = f"https://github.com/{REPO}/releases/tag/{tag}"
         chars = needs_casting(slug)
-        say(f"🎭 Casting ready for {', '.join(chars)}: 6 faces and 3 voices each. Download outputs.zip here:\n{url}\n"
-            f"(faces/<name>_0..5.png = faces 1-6, voice/test_<name>.wav, _b, _c = voices 1-3)\n"
-            f"Then reply, for example: /cast {chars[0]} 2 1  (face 2, voice 1) for each person.")
+        say(f"🎭 Casting ready for {', '.join(chars)}: 6 faces and 3 voices each.\n"
+            f"👉 See, listen and pick here (ready in a few minutes): {SITE}\n"
+            f"(or download outputs.zip: {url} and reply e.g. /cast {chars[0]} 2 1 = face 2, voice 1)")
         set_step(v, "cast_review", waiting="face and voice picks")
     elif v["step"] == "paint":
         tag = latest_release(f"kaggle-film-{slug}", v.get("since"))
@@ -345,16 +345,17 @@ def advance(st, slug):
     elif v["step"] == "cut":
         v["film_tag"] = latest_release(f"film-{slug}")
         if v.get("kind") == "tool_short":  # the Short is the deliverable (YouTube picks Shorts covers from frames)
-            say(f"📱 Short ready: {v.get('title', slug)}\nhttps://github.com/{REPO}/releases/tag/{v['film_tag']}\n"
-                "(the file ending in _trailer_short.mp4)\n\nReply /approve to put it in the Shorts calendar, or "
-                "/change <what to change>.")
+            say(f"📱 Short ready: {v.get('title', slug)}\n"
+                f"👉 Watch and approve it here (ready in a few minutes): {SITE}\n"
+                "(or reply /approve to put it in the Shorts calendar, or /change <what to change>)")
             set_step(v, "film_review", waiting="your OK on the Short")
             return
         if not v.get("thumbs_tag"):
             start_thumb_plan(st, slug)  # thumbnails are painted fresh for every video, after the film is cut
             return
         say(f"🎬 {v.get('title', slug)} was cut again with your changes:\n"
-            f"https://github.com/{REPO}/releases/tag/{v['film_tag']}\n\nReply /approve, or /change <what to change>.")
+            f"👉 Watch and approve it here (ready in a few minutes): {SITE}\n"
+            "(or reply /approve, or /change <what to change>)")
         set_step(v, "film_review", waiting="your OK on the film")
     elif v["step"] == "thumb_plan":
         start_kaggle(st, slug, "thumb")
@@ -368,10 +369,9 @@ def advance(st, slug):
         say(f"🖼 Thumbnails ready (AI pick: {ch['chosen']} - {ch['judge'].get('why', '')}):\n"
             f"https://github.com/{REPO}/releases/tag/{v['thumbs_tag']}\n"
             + "\n".join(f"{o['n']}. {o['layout']}: {o.get('words') or '(no text)'}" for o in ch["options"]))
-        say(f"🎬 {v.get('title', slug)} is ready to watch (film, trailer Short and description):\n"
-            f"https://github.com/{REPO}/releases/tag/{tag}\n\n"
-            "Reply /thumb 1, 2 or 3 to choose another thumbnail.\n"
-            "Then /approve, or /change <what to change>.")
+        say(f"🎬 {v.get('title', slug)} is ready to watch: the film, its Shorts, thumbnails and description.\n"
+            f"👉 Watch and approve it here (ready in a few minutes): {SITE}\n"
+            f"(originals: https://github.com/{REPO}/releases/tag/{tag})")
         set_step(v, "film_review", waiting="your OK on the film")
 
 
