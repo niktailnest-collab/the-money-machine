@@ -414,7 +414,7 @@ def write(slug, notes=""):
         if reuse:  # finished in an earlier run: reuse it if it still passes today's checks
             reuse = autofix(tidy(reuse))
             probs = chapter_problems(reuse, research, ch, chars, shots)
-            if probs and settled is not None and len(probs) <= settled:
+            if probs and settled is not None and len(probs) <= min(settled, 3):  # only small leftovers may stay
                 print(f"[longform] chapter {ch['n']}: kept (already given its rewrite rounds; {len(probs)} small "
                       f"problems left, the film editor looks again)", flush=True)
             elif probs:
@@ -432,6 +432,8 @@ def write(slug, notes=""):
         if old_part:
             best = (len(old_fixes), json.loads(json.dumps(old_part)))
         start = progress.get("rounds", {}).get(str(i), 0) if old_part else 0
+        if start >= 4:  # it had its rounds and is still not good enough: another full set of rounds today
+            start = 0
         for rnd in range(start, 4):
             try:
                 part = tidy(chapter(research, plan, ch, chars, shots, prev_end, recipe, prefix, fixes, part))
