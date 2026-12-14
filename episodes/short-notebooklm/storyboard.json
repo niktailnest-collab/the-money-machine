@@ -1,35 +1,16 @@
 {
- "title": "How NotebookLM Stops AI Hallucinations",
- "hook": "Can an AI really stop making things up?",
- "seed": 7421,
+ "title": "NotebookLM: Read It, Don't Guess It",
+ "hook": "AI doesn't need to know everything.",
+ "seed": 47291,
  "shots": {
-  "s1": {
-   "prompt": "anime film still, a quiet modern wooden study desk at dawn, stacks of printed research papers and notebooks neatly aligned, warm morning sun streaming through blinds, no people",
-   "who": null,
-   "cam": "panr",
-   "fx": [
-    "glow",
-    "dust"
-   ]
-  },
   "m1": {
-   "prompt": "anime film still, {mai} standing in a sunlit modern library facing the viewer, waist up, neutral curious expression, hands out of frame",
+   "prompt": "{mai} standing in a bright modern study, holding a stack of papers, looking directly at camera, waist up, natural lighting",
    "who": "mai",
-   "cam": "push",
-   "fx": [
-    "glow"
-   ]
-  },
-  "s2": {
-   "prompt": "anime film still, close-up of an open notebook with handwritten study notes beside a steaming ceramic mug on an oak desk, soft cinematic lighting, no people",
-   "who": null,
    "cam": "pull",
-   "fx": [
-    "dust"
-   ]
+   "fx": []
   },
   "m2": {
-   "prompt": "anime film still, {mai} seated at a wooden desk in a cozy home study facing the viewer, waist up, focused clear expression, hands out of frame",
+   "prompt": "{mai} sitting at a desk with a laptop, pointing at a document on screen, side profile, waist up, focused expression",
    "who": "mai",
    "cam": "push",
    "fx": [
@@ -37,11 +18,11 @@
    ]
   },
   "m3": {
-   "prompt": "anime film still, {mai} standing on an open balcony overlooking a green university campus facing the viewer, waist up, thoughtful honest expression, hands out of frame",
+   "prompt": "{mai} in a quiet library setting, holding a single notebook, looking thoughtful, waist up, soft window light",
    "who": "mai",
-   "cam": "panr",
+   "cam": "push",
    "fx": [
-    "glow"
+    "dust"
    ]
   }
  },
@@ -49,80 +30,72 @@
   {
    "id": "E01",
    "spk": "mai",
-   "text": "Can an AI really stop making things up when you need accurate research?",
+   "text": "You think AI needs to know everything to be useful. You are wrong.",
    "ex": 0.8,
-   "cfg": 0.35,
-   "talk": "m1",
-   "sub": "Can an AI really stop making things up when you need accurate research?"
+   "cfg": 0.3,
+   "talk": "m1"
   },
   {
    "id": "E02",
-   "spk": "mai",
-   "text": "Most chatbots pull answers from everywhere on the web, blending facts with imagination.",
+   "spk": "narr",
+   "text": "NotebookLM is different. It only answers from the files you upload.",
    "ex": 0.7,
-   "cfg": 0.3,
-   "talk": "m1",
-   "sub": "Most chatbots pull answers from everywhere on the web, blending facts with imagination."
+   "cfg": 0.4
   },
   {
    "id": "E03",
    "spk": "mai",
-   "text": "When you feed them complex research documents, they often make up fake facts and quotes.",
-   "ex": 0.65,
-   "cfg": 0.35,
-   "sub": "When you feed them complex research documents, they often make up fake facts and quotes."
+   "text": "Imagine a student who has ten long PDFs for a paper. She uploads them all into one notebook.",
+   "ex": 0.7,
+   "cfg": 0.4,
+   "talk": "m2"
   },
   {
    "id": "E04",
    "spk": "narr",
-   "text": "You end up with confident lies hiding right inside your study notes.",
-   "ex": 0.7,
+   "text": "As of December two thousand twenty-six, it runs on Gemini three point five and supports over fifty languages.",
+   "ex": 0.6,
    "cfg": 0.4,
-   "sub": "You end up with confident lies hiding right inside your study notes."
+   "sub": "As of Dec 2026, runs on Gemini 3.5, 50+ languages."
   },
   {
    "id": "E05",
    "spk": "mai",
-   "text": "NotebookLM stops this by sticking strictly to the documents and notes you upload.",
-   "ex": 0.75,
-   "cfg": 0.3,
-   "talk": "m2",
-   "sub": "NotebookLM stops this by sticking strictly to the documents and notes you upload."
+   "text": "She asks for a summary. The tool gives it, with citations that jump to the exact page.",
+   "ex": 0.7,
+   "cfg": 0.4,
+   "talk": "m2"
   },
   {
    "id": "E06",
    "spk": "narr",
-   "text": "It uses only your provided materials and refuses to guess beyond what you give it.",
+   "text": "This grounding reduces hallucinations. It sticks to your sources, not the open web.",
    "ex": 0.7,
-   "cfg": 0.35,
-   "sub": "It uses only your provided materials and refuses to guess beyond what you give it."
+   "cfg": 0.4
   },
   {
    "id": "E07",
    "spk": "mai",
-   "text": "The real catch is that it cannot fix or rescue bad or incomplete material.",
-   "ex": 0.6,
-   "cfg": 0.35,
-   "talk": "m3",
-   "sub": "The real catch is that it cannot fix or rescue bad or incomplete material."
+   "text": "But here is the catch. If your source is biased or incomplete, the AI cannot fix it.",
+   "ex": 0.7,
+   "cfg": 0.4,
+   "talk": "m3"
   },
   {
    "id": "E08",
    "spk": "mai",
-   "text": "Because it never looks outside, it will not tell you if important information is missing.",
-   "ex": 0.6,
-   "cfg": 0.35,
-   "talk": "m3",
-   "sub": "Because it never looks outside, it will not tell you if important information is missing."
+   "text": "So if you want a general chatbot for creative writing, skip it. It is a research tool.",
+   "ex": 0.8,
+   "cfg": 0.3,
+   "talk": "m3"
   },
   {
    "id": "E09",
    "spk": "mai",
-   "text": "Would you trust an AI tool that strictly refuses to make things up?",
-   "ex": 0.75,
+   "text": "So, do you need to know everything, or just the right things?",
+   "ex": 0.8,
    "cfg": 0.3,
-   "talk": "m3",
-   "sub": "Would you trust an AI tool that strictly refuses to make things up?"
+   "talk": "m3"
   }
  ],
  "beats": [
@@ -132,9 +105,9 @@
    ],
    "mood": "intro",
    "lines": [
-    "E01",
-    "E02"
+    "E01"
    ],
+   "label": true,
    "sfx": [
     [
      "pop",
@@ -144,18 +117,11 @@
   },
   {
    "shots": [
-    "s1"
+    "media:illus_1.png"
    ],
-   "mood": "tension",
+   "mood": "lift",
    "lines": [
-    "E03",
-    "E04"
-   ],
-   "sfx": [
-    [
-     "click",
-     0.1
-    ]
+    "E02"
    ]
   },
   {
@@ -164,28 +130,35 @@
    ],
    "mood": "build",
    "lines": [
-    "E05"
-   ],
-   "sfx": [
-    [
-     "ping",
-     0.0
-    ]
+    "E03"
    ]
   },
   {
    "shots": [
-    "s2"
+    "media:illus_2.png"
    ],
-   "mood": "lift",
+   "mood": "build",
+   "lines": [
+    "E04"
+   ],
+   "sub": "As of Dec 2026, runs on Gemini 3.5, 50+ languages."
+  },
+  {
+   "shots": [
+    "m2"
+   ],
+   "mood": "build",
+   "lines": [
+    "E05"
+   ]
+  },
+  {
+   "shots": [
+    "media:illus_3.png"
+   ],
+   "mood": "hype",
    "lines": [
     "E06"
-   ],
-   "sfx": [
-    [
-     "whoosh",
-     0.1
-    ]
    ]
   },
   {
@@ -194,8 +167,7 @@
    ],
    "mood": "tension",
    "lines": [
-    "E07",
-    "E08"
+    "E07"
    ]
   },
   {
@@ -204,18 +176,25 @@
    ],
    "mood": "outro",
    "lines": [
+    "E08",
     "E09"
    ],
    "sfx": [
     [
      "chime",
-     0.2
+     0.0
     ]
    ]
   }
  ],
  "sources": [
-  "https://notebooklm.google/"
+  "C009",
+  "C006",
+  "C019",
+  "C071",
+  "C049",
+  "C048",
+  "C063"
  ],
  "chars": {
   "narr": {
@@ -247,10 +226,10 @@
  "disclaimer": "Not sponsored. Mai is a fictional animated host. Facts are from the tool's public pages and reviews as of December 2026; prices and features change.",
  "shorts": [],
  "recap": [
-  "How NotebookLM Stops AI Hallucinations"
+  "NotebookLM: Read It, Don't Guess It"
  ],
  "trailer": {
-  "hook": "Can an AI really stop making things up?",
+  "hook": "AI doesn't need to know everything.",
   "end": "More honest AI tools on our channel",
   "segments": [
    [
@@ -333,13 +312,13 @@
   "companion": "solo",
   "chapter_style": "numbered_cards",
   "ending": "callback",
-  "palette": "pastel_day",
+  "palette": "high_contrast",
   "music": "lofi"
  },
  "short_recipe": {
-  "structure": "one_trick",
-  "hook": "number",
-  "palette": "pastel_day",
+  "structure": "who_its_for",
+  "hook": "myth",
+  "palette": "high_contrast",
   "music": "lofi"
  },
  "kind": "tool_short"

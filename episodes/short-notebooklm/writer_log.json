@@ -1,55 +1,46 @@
 {
- "made": "2026-12-14T02:38:32.499805",
+ "made": "2026-12-14T20:27:19.113541",
  "recipe": {
-  "structure": "one_trick",
-  "hook": "number",
-  "palette": "pastel_day",
+  "structure": "who_its_for",
+  "hook": "myth",
+  "palette": "high_contrast",
   "music": "lofi"
  },
  "rounds": [
   {
-   "model": "gemini:gemini-3.8-flash",
+   "model": "groq:qwen/qwen3.8-27b",
    "problems": [
-    "shot s2: unknown camera move 'static'",
-    "E01: the number 1000000 is not in any strong verified claim (use only numbers from CLAIMS that are not marked WEAK SOURCE)",
-    "E02: the number 1000000 is not in any strong verified claim (use only numbers from CLAIMS that are not marked WEAK SOURCE)",
-    "E11: the number 1000000 is not in any strong verified claim (use only numbers from CLAIMS that are not marked WEAK SOURCE)"
+    "shot m1: unknown camera move 'static'",
+    "shot m3: unknown camera move 'static'",
+    "line E05: talks in shot 'm2', which is not in beat 5",
+    "line E04: spoken text has digits; write numbers as words (digits go in 'sub')"
    ]
   },
   {
-   "model": "gemini:gemini-3.8-flash",
+   "model": "openrouter:nvidia/nemotron-3.5-super-vl:free",
    "problems": [
-    "editor: Line 2 opens with an awkward, unnatural date marker ('As of December 2026...') that kills hook momentum and contradicts source claims noting an upgrade to Gemini 3.5 by June 2026.",
-    "editor: Speaker distribution is heavily lopsided: the narrator drops out after line 4, leaving Mai to deliver seven consecutive lines like a lecture.",
-    "editor: The middle section bogs down into a checklist of app features (outlines, no web browsing, numbered jump-links) instead of staying focused on the core tension between hallucination and strict grounding."
+    "shot m3: unknown camera move 'pan'",
+    "beats use the lines out of order"
    ]
   },
   {
-   "model": "gemini:gemini-3.6-flash",
+   "model": "groq:qwen/qwen3.8-27b",
    "problems": [
-    "editor: Lines 5 through 8 repeat the same concept of source grounding four times; cut lines 6 and 7 to prevent pacing from slowing down in the middle.",
-    "editor: Replace formal phrasing like 'bounded sources' and 'constraining the model' with simpler words for a more conversational tone."
+    "shot m3: unknown camera move 'static'"
    ]
   },
   {
-   "model": "gemini:gemini-3.5-flash",
+   "model": "groq:openai/gpt-oss-120b",
    "problems": []
   }
  ],
  "editor": [
   {
-   "score": 5,
+   "score": 8,
    "problems": [
-    "Line 2 opens with an awkward, unnatural date marker ('As of December 2026...') that kills hook momentum and contradicts source claims noting an upgrade to Gemini 3.5 by June 2026.",
-    "Speaker distribution is heavily lopsided: the narrator drops out after line 4, leaving Mai to deliver seven consecutive lines like a lecture.",
-    "The middle section bogs down into a checklist of app features (outlines, no web browsing, numbered jump-links) instead of staying focused on the core tension between hallucination and strict grounding."
-   ]
-  },
-  {
-   "score": 7,
-   "problems": [
-    "Lines 5 through 8 repeat the same concept of source grounding four times; cut lines 6 and 7 to prevent pacing from slowing down in the middle.",
-    "Replace formal phrasing like 'bounded sources' and 'constraining the model' with simpler words for a more conversational tone."
+    "Make the hook a direct question or surprising contrast (e.g., \"What if AI didn\u2019t have to know everything?\") to grab attention faster",
+    "Replace jargon like \u201cgrounding\u201d and \u201challucinations\u201d with simpler language for a Shorts audience",
+    "Consider removing the specific future date \u201cDec\u202f2026\u201d \u2013 a generic \u201cnow\u201d feels more immediate"
    ]
   }
  ]
