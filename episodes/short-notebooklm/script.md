@@ -1,12 +1,12 @@
-# How NotebookLM Stops AI Hallucinations
-Format: structure = chronological, voice_of_story = narrator, companion = solo, chapter_style = numbered_cards, ending = callback, palette = pastel_day, music = lofi
+# NotebookLM: Read It, Don't Guess It
+Format: structure = chronological, voice_of_story = narrator, companion = solo, chapter_style = numbered_cards, ending = callback, palette = high_contrast, music = lofi
 
-- **Mai**: Can an AI really stop making things up when you need accurate research?
-- **Mai**: Most chatbots pull answers from everywhere on the web, blending facts with imagination.
-- **Mai**: When you feed them complex research documents, they often make up fake facts and quotes.
-- **Narrator**: You end up with confident lies hiding right inside your study notes.
-- **Mai**: NotebookLM stops this by sticking strictly to the documents and notes you upload.
-- **Narrator**: It uses only your provided materials and refuses to guess beyond what you give it.
-- **Mai**: The real catch is that it cannot fix or rescue bad or incomplete material.
-- **Mai**: Because it never looks outside, it will not tell you if important information is missing.
-- **Mai**: Would you trust an AI tool that strictly refuses to make things up?
+- **Mai**: You think AI needs to know everything to be useful. You are wrong.
+- **Narrator**: NotebookLM is different. It only answers from the files you upload.
+- **Mai**: Imagine a student who has ten long PDFs for a paper. She uploads them all into one notebook.
+- **Narrator**: As of Dec 2026, runs on Gemini 3.5, 50+ languages.
+- **Mai**: She asks for a summary. The tool gives it, with citations that jump to the exact page.
+- **Narrator**: This grounding reduces hallucinations. It sticks to your sources, not the open web.
+- **Mai**: But here is the catch. If your source is biased or incomplete, the AI cannot fix it.
+- **Mai**: So if you want a general chatbot for creative writing, skip it. It is a research tool.
+- **Mai**: So, do you need to know everything, or just the right things?
