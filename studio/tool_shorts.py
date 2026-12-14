@@ -149,6 +149,15 @@ def research(tool, slug, max_pages=10):
         press_kit.gather(tool, slug)
     except Exception as e:
         print(f"[tool] press kit: {type(e).__name__} {e}", flush=True)
+    try:  # nothing official we may show: our own labelled illustrations of how it is used (studio/demo_cards.py)
+        mp = os.path.join(d, "media", "media.json")
+        official = [m for m in json.load(open(mp))["items"] if m.get("allowed") and m.get("kind") != "illustration"] \
+            if os.path.exists(mp) else []
+        if not official:
+            from studio import demo_cards
+            demo_cards.make(tool, slug)
+    except Exception as e:
+        print(f"[tool] illustrations: {type(e).__name__} {e}", flush=True)
     return out
 
 
@@ -226,7 +235,8 @@ def write(slug, notes=""):
     example = {k: ex[k] for k in ("shots", "lines", "beats")}
     mp = os.path.join(d, "media", "media.json")
     media = [m for m in json.load(open(mp))["items"] if m.get("allowed")] if os.path.exists(mp) else []
-    media_txt = ("OFFICIAL MEDIA you may show (the maker's press kit allows media use): " + "; ".join(
+    media_txt = ("MEDIA you may show (official files the maker's press kit allows, or our own labelled "
+                 "illustrations of how the tool is used; show illustrations in step order): " + "; ".join(
         f"media:{m['file']} = {m['kind']}: {m.get('what', '')}" for m in media) + ". Use 1 to 3 beats with shots "
         "[\"media:<file>\"] where seeing the real app helps (the host's voice continues over it; no \"talk\" "
         "on those lines). Logos only as a brief identifying shot.") if media else "No official media available."

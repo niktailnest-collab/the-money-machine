@@ -35,8 +35,8 @@ FAST = os.environ.get("FAST") == "1"
 W, H = (960, 540) if FAST else (1920, 1080)
 FPS, SR = 24, 48000
 FONT_SUB = os.path.join(HERE, "assets", "Lora-Italic-Variable.ttf")
-FONT_B = os.path.join(ROOT, "stage0", "assets", "fonts", "Poppins-Bold.ttf")
-FONT_M = os.path.join(ROOT, "stage0", "assets", "fonts", "Poppins-Medium.ttf")
+FONT_B = os.path.join(ROOT, "assets", "fonts", "Poppins-Bold.ttf")
+FONT_M = os.path.join(ROOT, "assets", "fonts", "Poppins-Medium.ttf")
 
 # camera per shot: (zoom start, zoom end, pan x start, end, pan y start, end) and effects
 LOOK = {

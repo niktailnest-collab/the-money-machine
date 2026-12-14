@@ -288,10 +288,16 @@ def advance(st, slug):
             mp = os.path.join(d, "media", "media.json")
             if os.path.exists(mp):
                 m = json.load(open(mp))
-                if m["items"]:
+                off = [i for i in m["items"] if i.get("kind") != "illustration"]
+                ill = [i for i in m["items"] if i.get("kind") == "illustration"]
+                if off:
                     say("🖼 Official material from the maker's press kit will be shown ("
-                        + ", ".join(i["file"] for i in m["items"]) + "). Their terms say:\n\"" +
-                        m["items"][0]["terms_quote"] + f"\"\n{m['items'][0]['page']}")
+                        + ", ".join(i["file"] for i in off) + "). Their terms say:\n\"" +
+                        off[0].get("terms_quote", "") + f"\"\n{off[0].get('page', '')}")
+                elif ill:
+                    say(f"🖼 No official app material whose terms allow media use was found, so the Short shows "
+                        f"{len(ill)} of our own illustrated screens of how it's used (our design, no logo, tagged "
+                        "\"Illustration\").")
                 else:
                     say("🖼 No official app material whose terms allow media use was found, so the Short uses "
                         "only our own animation.")

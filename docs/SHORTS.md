@@ -48,3 +48,9 @@ The conductor counts the Shorts ready in the calendar plus the AI-tool Shorts be
 AI tools by itself (at most once a day) and queues the best one not already covered. A tool Short may start while a
 long video only waits for the next day's free AI, so Shorts don't stall behind a long script. The owner still
 watches and approves every Short before it enters the calendar (`/stop short-<tool>` skips one).
+
+## Illustrated "how it works" screens
+When the maker's press kit allows no media use, `studio/demo_cards.py` draws 3 app-style screens in the channel's
+own design (not the tool's): no logo, no copied interface, the tool's name as plain text, and an "ILLUSTRATION" tag
+on every screen plus the credit "Illustration, not the real app". What they show comes only from verified research
+claims. They go into `media/media.json` like press-kit files, so the writer can use them as `media:` shots.
