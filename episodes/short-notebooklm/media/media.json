@@ -1,0 +1,60 @@
+{
+ "tool": "NotebookLM",
+ "items": [],
+ "checked": [
+  {
+   "url": "https://scpress.org/googles-notebooklm-your-ai-powered-research-and-writing-assistant",
+   "owner": "Google",
+   "permission": "none",
+   "terms_quote": "",
+   "quote_found_on_page": false,
+   "makers_own_page": false,
+   "used": false
+  },
+  {
+   "url": "https://www.kortex-notebooklm.com/use-cases/writers-and-creators",
+   "owner": "Kortex",
+   "permission": "none",
+   "terms_quote": "",
+   "quote_found_on_page": false,
+   "makers_own_page": true,
+   "used": false
+  },
+  {
+   "url": "https://pi.dev/packages/@bacnh85/pi-notebooklm",
+   "owner": "Google",
+   "permission": "none",
+   "terms_quote": "",
+   "quote_found_on_page": false,
+   "makers_own_page": false,
+   "used": false
+  },
+  {
+   "url": "https://pi.dev/packages/notebooklm-bridge?name=cursor",
+   "owner": "Google",
+   "permission": "none",
+   "terms_quote": "",
+   "quote_found_on_page": false,
+   "makers_own_page": false,
+   "used": false
+  },
+  {
+   "url": "https://jonathanmast.com/how-do-you-add-brand-assets-to-notebooklm-studio",
+   "owner": "Google",
+   "permission": "none",
+   "terms_quote": "",
+   "quote_found_on_page": false,
+   "makers_own_page": false,
+   "used": false
+  },
+  {
+   "url": "https://www.news.aakashg.com/p/complete-guide-to-notebooklm",
+   "owner": "Google",
+   "permission": "none",
+   "terms_quote": "",
+   "quote_found_on_page": false,
+   "makers_own_page": false,
+   "used": false
+  }
+ ]
+}
