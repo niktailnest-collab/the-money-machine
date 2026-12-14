@@ -36,4 +36,4 @@ maker's permission sentence if official app material is used) and the finished S
 ## Your accounts (GitHub > Settings > Secrets and variables > Actions)
 KAGGLE_USERNAME, KAGGLE_KEY, GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY, TELEGRAM_BOT_TOKEN,
 TELEGRAM_CHAT_ID, and (optional, recommended) TAVILY_API_KEY for better web search, YT_CLIENT_ID,
-YT_CLIENT_SECRET, YT_REFRESH_TOKEN for YouTube uploads and analytics.
+YT_CLIENT_SECRET, YT_REFRESH_TOKEN for YouTube uploads and analytics (step by step: docs/YOUTUBE_SETUP.md).

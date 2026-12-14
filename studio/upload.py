@@ -57,7 +57,18 @@ def call(method, url, tok, body=None, headers=None, raw=None):
         return r.headers, r.read()
 
 
+def api_upload_allowed():
+    """YouTube locks every video uploaded through an API project that has not passed YouTube's compliance audit as
+    private, for good, with no appeal (developers.google.com/youtube/v3/docs/videos/insert). So nothing is uploaded
+    until the owner's project has passed the audit: data/settings.json "youtube_audit_passed": true."""
+    p = os.path.join(ROOT, "data", "settings.json")
+    return bool(json.load(open(p)).get("youtube_audit_passed")) if os.path.exists(p) else False
+
+
 def upload_video(tok, path, title, description, tags, short=False):
+    if not api_upload_allowed():
+        raise SystemExit("Not uploading: the YouTube API project has not passed YouTube's audit yet, and YouTube "
+                         "would lock this video as private for good. See docs/YOUTUBE_SETUP.md.")
     meta = {"snippet": {"title": title, "description": description, "tags": tags, "categoryId": "27",
                         "defaultLanguage": "en", "defaultAudioLanguage": "en"},
             "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True,
