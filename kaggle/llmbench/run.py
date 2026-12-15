@@ -54,6 +54,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     stats = {"gpus": sh("nvidia-smi --query-gpu=name,memory.total --format=csv").stdout}
     t0 = time.time()
+    sh("apt-get update -qq && apt-get install -y -qq zstd")  # the installer needs zstd
     r = sh("curl -fsSL https://ollama.com/install.sh | sh")
     stats["install_s"] = round(time.time() - t0)
     stats["install_tail"] = (r.stdout + r.stderr)[-600:]
