@@ -1,0 +1,46 @@
+name: Shorts - best moment from viewers (after release)
+
+# ops/PEAK: line 1 = slug, line 2 = the film release (film-<slug>-N).
+# A week or more after a film is out, finds the moments viewers watched most (YouTube retention), asks the AI whether
+# one of them truly works as a standalone Short (8/10 or better), and if so builds it in 9:16 and publishes it as
+# release clip-<slug>-<run>. The owner approves it before it goes into the Shorts calendar.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["ops/PEAK"]
+
+permissions:
+  contents: write
+
+jobs:
+  peak:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "EP=$(sed -n 1p ops/PEAK | tr -d '[:space:]')" >> $GITHUB_ENV
+          echo "SRC=$(sed -n 2p ops/PEAK | tr -d '[:space:]')" >> $GITHUB_ENV
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - run: pip install -q numpy scipy opencv-python-headless pillow soundfile
+      - name: Find the moment and build the Short
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GITHUB_MODELS_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p f out
+          gh release download "$SRC" --repo ${{ github.repository }} -D f -p "clean_no_text.mp4" -p "mix.wav" -p "timeline.json"
+          OUT=$(python studio/shorts_plan.py "$EP" f/timeline.json peak | tail -1)
+          git config user.name "money-machines-bot"; git config user.email "bot@users.noreply.github.com"
+          git add episodes/$EP/storyboard.json && git commit -q -m "Best-moment check for $EP" && (git pull -q --rebase && git push -q) || true
+          if [ "$OUT" = "[]" ] || [ -z "$OUT" ]; then echo "No moment is strong enough: no extra Short."; exit 0; fi
+          python studio/trailer.py "$EP" f out extra
+          rm -rf out/_t; ls -la out
+          gh release create "clip-${EP}-${{ github.run_number }}" out/*.mp4 --prerelease --repo ${{ github.repository }} \
+            --title "$EP: best-moment Short" --notes "Chosen from viewer retention + AI check."

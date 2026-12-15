@@ -1,3 +1,12 @@
+# Shorts (owner, 15 Dec 2026: long videos first)
+
+**Now:** each long film gets ONE trailer Short (posted with the film). At most one more Short per film, and only
+after release: a week or more after the film is out, `studio/shorts_plan.py peak` finds the moments that held
+viewers best (YouTube retention compared with the film's usual decline), the AI checks whether one truly works on
+its own (8/10 or better; usually none does), and if so it is built in 9:16 (`shorts_peak.yml`) and sent to the owner
+to approve. AI-tool Shorts are paused (`data/settings.json` "tool_shorts": false); their code stays for later.
+Needs the YouTube analytics keys (YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN) to read retention.
+
 # Shorts
 
 Target: **3–5 Shorts a week** (owner decision D2). Set to **3** in `data/settings.json` (`shorts_per_week`), because

@@ -218,7 +218,8 @@ def advance(st, slug):
                 return  # one AI-heavy step at a time, so two jobs don't drain the same free allowance
             retry(st, slug)
         return
-    if not v.get("run") or v["step"] in ("script_review", "cast_review", "film_review", "done", "stopped"):
+    if not v.get("run") or v["step"] in ("script_review", "cast_review", "film_review", "clip_review", "done",
+                                         "stopped"):
         return
     status, concl = run_status(v["run"])
     if status != "completed":
@@ -229,6 +230,17 @@ def advance(st, slug):
             v["since"] = NOW
         return
     subprocess.run(["git", "pull", "-q"], cwd=ROOT)
+    if v["step"] == "clip":  # the after-release best-moment check (never retried in a loop: it's optional)
+        tag = latest_release(f"clip-{slug}", v["since"]) if concl == "success" else None
+        if tag:
+            v["clip_tag"] = tag
+            say(f"📱 Viewers of {v.get('title', slug)} watched one moment more than the rest, and it works as a "
+                f"Short on its own.\n👉 Watch it and approve it here (ready in a few minutes): {SITE}")
+            set_step(v, "clip_review", waiting="your OK on the extra Short")
+        else:
+            v["peak"] = "none" if concl == "success" else "failed"
+            set_step(v, "done")
+        return
     if concl != "success":
         ex_p = os.path.join(ROOT, "data", "ai_exhausted.json")
         ex = json.load(open(ex_p)) if os.path.exists(ex_p) else {}
@@ -512,6 +524,11 @@ def cmd(st, text):
     elif c == "/approve":
         if not v or not v.get("waiting"):
             say("Nothing is waiting for approval right now. /status to see where things are.")
+        elif v["step"] == "clip_review":
+            from studio import shorts_queue
+            shorts_queue.enqueue_film(slug, v["clip_tag"])
+            say(f"✅ The extra Short from {v.get('title', slug)} is in the Shorts calendar.")
+            set_step(v, "done")
         elif v["step"] == "script_review":
             chars = needs_casting(slug)
             if chars:
@@ -629,7 +646,10 @@ def cmd(st, text):
             apply_cast(st, slug)
             start_kaggle(st, slug, "film")
     elif c == "/stop":
-        if v:
+        if v and v.get("step") == "clip_review":  # "No" to the extra Short: the film itself stays as it is
+            set_step(v, "done")
+            say(f"👍 Skipped the extra Short from {v.get('title', slug)}.")
+        elif v:
             set_step(v, "stopped")
             st["current"] = None
             say(f"🛑 Stopped {v.get('title', slug)}.")
@@ -726,10 +746,50 @@ def read_telegram(st):
 SHORTS_AHEAD = 4  # keep about this many Shorts ready or being made (about 1-2 weeks at 3 a week)
 
 
+PEAK_AFTER_DAYS, PEAK_GIVE_UP_DAYS = 7, 30
+
+
+def check_peaks(st):
+    """A week after a film is out, look for the moment viewers watched most and test it as a Short (owner, 15 Dec
+    2026: an extra Short only when it is truly the best moment). Once per film; needs YouTube retention data."""
+    if busy(st):
+        return
+    from studio import variety
+    led = {x["slug"]: x for x in variety.load_ledger()["videos"]}
+    today = datetime.date.today()
+    for slug, v in st["videos"].items():
+        x = led.get(slug, {})
+        if v.get("kind", "long") != "long" or v.get("step") != "done" or v.get("peak") or not v.get("film_tag") \
+                or not x.get("youtube_id") or not x.get("published"):
+            continue
+        age = (today - datetime.date.fromisoformat(x["published"][:10])).days
+        res = x.get("results", {})
+        if age < PEAK_AFTER_DAYS:
+            continue
+        if len(res.get("retention", [])) < 40 or res.get("views", 0) < 300:
+            if age > PEAK_GIVE_UP_DAYS:
+                v["peak"] = "not enough viewers"
+            continue
+        v["peak"] = "checking"
+        write_file("ops/PEAK", f"{slug}\n{v['film_tag']}\n# {NOW}\n")
+        commit_push(f"Conductor: best-moment check for {slug}")
+        set_step(v, "clip", dispatch("shorts_peak.yml"))
+        return
+
+
+def tool_shorts_on():
+    """Owner, 15 Dec 2026: long videos only for now; AI-tool Shorts are paused (data/settings.json "tool_shorts")."""
+    p = os.path.join(ROOT, "data", "settings.json")
+    return bool(json.load(open(p)).get("tool_shorts", True)) if os.path.exists(p) else True
+
+
 def keep_shorts_fed(st):
     """Owner, 14 Dec 2026: the studio must run without help. When the Shorts calendar plus the AI-tool Shorts in
     the works drop below SHORTS_AHEAD, look for a new AI tool (at most once a day) and queue the best one. The owner
     still watches and approves every Short before it goes into the calendar."""
+    if not tool_shorts_on():
+        st["queue"] = [x for x in st.get("queue", []) if x.get("kind") != "tool_short"]
+        return
     from studio import shorts_queue
     ready = sum(i["status"] == "queued" for i in shorts_queue.load()["items"])
     making = sum(x.get("kind") == "tool_short" for x in st.get("queue", [])) + \
@@ -859,6 +919,7 @@ def main():
     try:
         if not st["paused"]:
             keep_shorts_fed(st)
+            check_peaks(st)
     except Exception as e:
         print(f"[conductor] shorts feed: {e}", flush=True)
     try:

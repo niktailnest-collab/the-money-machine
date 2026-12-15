@@ -141,7 +141,11 @@ def build_all(slug, film_dir, out_dir):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 4 and sys.argv[4] == "all":
+    if len(sys.argv) > 4 and sys.argv[4] == "extra":  # only the extra Short(s), not the trailer again
+        sb_ = SB.load(sys.argv[1])
+        for i, spec in enumerate(sb_.get("shorts", []), 1):
+            build(*sys.argv[1:4], spec, f"short_{i}")
+    elif len(sys.argv) > 4 and sys.argv[4] == "all":
         build_all(*sys.argv[1:4])
     else:
         build(*sys.argv[1:4])

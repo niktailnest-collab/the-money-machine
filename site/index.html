@@ -93,6 +93,7 @@ const STEP = {
   pick: ["Choosing the best pictures", ""], cut: ["Editing the film", ""],
   thumb_plan: ["Planning thumbnails", ""], thumb_paint: ["Painting thumbnails", ""], thumb_make: ["Making thumbnails", ""],
   film_review: ["Ready to watch: needs your OK", "need"], upload: ["Uploading to YouTube", ""],
+  clip: ["Checking which moment viewers liked most", ""], clip_review: ["Extra Short from viewers' favourite moment: needs your OK", "need"],
   done: ["Done", "ok"], stopped: ["Stopped", ""], waiting_retry: ["Paused: the free AI limit for today ran out", ""],
 };
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -193,6 +194,12 @@ function reviewHtml(slug, v) {
     if (r.description) h += `<details><summary>YouTube description</summary><pre class="desc">${esc(r.description)}</pre></details>`;
     const what = v.kind === "tool_short" ? "Short" : "film";
     h += `<div class="btns"><button class="main" onclick="send('/approve ${slug}')">Approve ${what}</button></div>${changeBox(slug, what, true)}`;
+  } else if (v.step === "clip_review") {
+    if (!(r.shorts || []).length) h += `<p class="muted">Preparing the Short… (refresh in a few minutes)</p>`;
+    h += `<div class="shorts">` + (r.shorts || []).map(s =>
+        `<figure><video controls preload="metadata" playsinline src="review/${slug}/${s.file}"></video><figcaption>${esc(s.label)}</figcaption></figure>`).join("") + `</div>
+      <div class="btns"><button class="main" onclick="send('/approve ${slug}')">Approve: post it</button>
+      <button onclick="send('/stop ${slug}')">No, skip it</button></div>`;
   } else if (/_failed$/.test(v.step)) {
     h += `<div class="btns"><button class="main" onclick="send('/retry')">Retry</button><button onclick="send('/stop ${slug}')">Stop this video</button></div>`;
   }

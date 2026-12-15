@@ -1,1 +1,4 @@
-{"shorts_per_week": 3}
+{
+ "shorts_per_week": 3,
+ "tool_shorts": false
+}

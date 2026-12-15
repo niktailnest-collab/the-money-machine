@@ -123,8 +123,114 @@ def reframe(slug, tl_path):
     return segs
 
 
+PEAK_RULES = """This animated true-story film is already on YouTube. Viewers watched the moments below more than the
+rest of the film (they kept watching or went back to them). Decide whether ONE of them makes a great standalone
+YouTube Short that brings new viewers to the full film. Be strict: most films have no such moment.
+A great one: understandable with no context (the first line sets up who and what is at stake), grabs in 2 seconds,
+20-55 seconds, ends on a punch, a twist or an open question, honest (never cut a line so it changes its meaning,
+no advice, no promises of money). You may drop a few lines at the start or end of a moment, never add any.
+Return JSON {{"pick": {{"moment": 1, "lines": ["line ids in order"], "title": "under 60 characters, true, curious",
+"hook": "top text, max 9 words", "why": "why this works alone", "score": "1-10; 8+ only if clearly great"}}}}
+or {{"pick": null, "why": "..."}} if none is clearly great."""
+
+
+def peak(slug, tl_path, min_views=300):
+    """Owner, 15 Dec 2026: an extra Short only if it is truly the best moment, chosen AFTER release from what viewers
+    watched most, and the AI agrees it works alone. Uses the film's YouTube retention curve (studio/analytics.py):
+    the moments that hold viewers best compared with the film's usual decline."""
+    import math
+    from studio import ai, variety
+    p = os.path.join(ROOT, "episodes", slug, "storyboard.json")
+    sb = json.load(open(p, encoding="utf-8"))
+    led = next((v for v in variety.load_ledger()["videos"] if v["slug"] == slug), {})
+    res = led.get("results", {})
+    curve = [(float(x), float(y)) for x, y in res.get("retention", []) if y]
+    if len(curve) < 40 or res.get("views", 0) < min_views:
+        print(f"[peak] not enough viewer data yet ({res.get('views', 0)} views, {len(curve)} points)", flush=True)
+        return []
+    tl = json.load(open(tl_path))
+    lines = [(l[0], l[1], l[2]) for b in tl for l in b["lines"]]
+    total = max(e for _, _, e in lines)
+    # the film's usual decline: a smooth fit of log(watch ratio); a moment "holds" when it is above that line
+    pts = [(x, math.log(max(y, 1e-3))) for x, y in curve if 0.04 <= x <= 0.97]
+    n = len(pts)
+    mx = sum(x for x, _ in pts) / n
+    my = sum(y for _, y in pts) / n
+    k = sum((x - mx) * (y - my) for x, y in pts) / max(1e-9, sum((x - mx) ** 2 for x, _ in pts))
+    hold = {round(x, 3): y - (my + k * (x - mx)) for x, y in pts}
+
+    def score(s, e):
+        v = [h for x, h in hold.items() if s / total <= x <= e / total]
+        return sum(v) / len(v) if v else -9
+
+    trailer_ids = {i for seg in sb.get("trailer", {}).get("segments", []) for i in seg[0]}
+    wins = []
+    for i in range(len(lines)):
+        for j in range(i, len(lines)):
+            dur = lines[j][2] - lines[i][1]
+            if dur > 55:
+                break
+            if dur >= 20:
+                ids = [x[0] for x in lines[i:j + 1]]
+                if len(set(ids) & trailer_ids) / len(ids) <= 0.45:
+                    wins.append((score(lines[i][1], lines[j][2]), ids))
+    wins.sort(key=lambda w: -w[0])
+    top = []
+    for sc, ids in wins:  # the 3 best moments that don't overlap
+        if all(not set(ids) & set(t) for _, t in top):
+            top.append((sc, ids))
+        if len(top) == 3:
+            break
+    if not top:
+        return []
+    text = {l["id"]: f"{sb['chars'].get(l['spk'], {}).get('name') or 'Narrator'}: {l.get('sub') or l['text']}"
+            for l in sb["lines"]}
+    prompt = PEAK_RULES + f"\n\nFILM: {sb['title']}\n" + "\n\n".join(
+        f"MOMENT {m} (held viewers {sc:+.2f} above the film's usual curve):\n" +
+        "\n".join(f"{i} {text.get(i, '')}" for i in ids) for m, (sc, ids) in enumerate(top, 1))
+    r = ai.generate(prompt, want_json=True, max_tokens=1500)
+    pk = (r or {}).get("pick") if isinstance(r, dict) else None
+    try:
+        good = pk and float(pk.get("score", 0)) >= MIN_SCORE
+    except (TypeError, ValueError):
+        good = False
+    if not good:
+        print(f"[peak] no moment is strong enough on its own: {(r or {}).get('why', '') if isinstance(r, dict) else ''}",
+              flush=True)
+        sb["peak_checked"] = True
+        json.dump(sb, open(p, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+        return []
+    allowed = set(top[int(pk.get("moment", 1)) - 1][1]) if str(pk.get("moment", "1")).isdigit() and \
+        1 <= int(pk.get("moment", 1)) <= len(top) else set()
+    order = [l[0] for l in lines]
+    ids = sorted({i for i in pk.get("lines", []) if i in allowed}, key=order.index)
+    lt = {l[0]: (l[1], l[2]) for l in lines}
+    if not ids or not 18 <= sum(lt[i][1] - lt[i][0] + 0.3 for i in ids) <= 58:
+        print("[peak] the chosen lines don't make a 18-58 s Short", flush=True)
+        return []
+    pick_p = os.path.join(ROOT, "episodes", slug, "pick.json")
+    pick = json.load(open(pick_p)) if os.path.exists(pick_p) else {}
+    segs, run = [], [ids[0]]
+    for a, b in zip(ids, ids[1:]):
+        if order.index(b) == order.index(a) + 1 and framing(sb, tl, [a], pick) == framing(sb, tl, [b], pick):
+            run.append(b)
+        else:
+            segs.append(run)
+            run = [b]
+    segs.append(run)
+    sb["shorts"] = [{"title": str(pk.get("title", ""))[:70], "hook": str(pk.get("hook", ""))[:70],
+                     "end": "Full story on our channel", "why": pk.get("why", ""), "from": "viewers",
+                     "segments": [[s, *framing(sb, tl, s, pick), None] for s in segs]}]
+    sb["peak_checked"] = True
+    json.dump(sb, open(p, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    print(f"[peak] {pk.get('title')} ({pk.get('score')}/10): {pk.get('why')}", flush=True)
+    return sb["shorts"]
+
+
 if __name__ == "__main__":
-    if len(sys.argv) > 3 and sys.argv[3] == "reframe":
+    if len(sys.argv) > 3 and sys.argv[3] == "peak":
+        print(json.dumps(peak(sys.argv[1], sys.argv[2]), ensure_ascii=False))
+    elif len(sys.argv) > 3 and sys.argv[3] == "reframe":
         print(json.dumps(reframe(sys.argv[1], sys.argv[2])))
     else:
         print(json.dumps(plan(sys.argv[1], sys.argv[2]), indent=1, ensure_ascii=False))

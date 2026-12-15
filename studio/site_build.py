@@ -106,6 +106,12 @@ def main(out):
         try:
             if v["step"] == "film_review" and v.get("film_tag"):
                 index[slug] = film_review(slug, v, d, tmp)
+            elif v["step"] == "clip_review" and v.get("clip_tag"):
+                download(v["clip_tag"], ["*_short_*.mp4"], tmp)
+                index[slug] = {"shorts": []}
+                for f in sorted(glob.glob(os.path.join(tmp, "*_short_*.mp4"))):
+                    review_copy(f, os.path.join(d, os.path.basename(f)), 1280)
+                    index[slug]["shorts"].append({"file": os.path.basename(f), "label": "Best moment (from viewers)"})
             elif v["step"] == "cast_review" and v.get("cast_tag"):
                 index[slug] = cast_review(slug, v, d, tmp)
         except Exception as ex:  # one broken review must not stop the website
