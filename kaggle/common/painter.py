@@ -9,9 +9,10 @@ look good together). Turbo models ignore negative prompts, so "no people" goes i
 """
 import os
 
-STYLE = ("Polished modern anime illustration, clean sharp line art, soft cel shading, rich detailed background, "
-         "beautiful cinematic lighting, expressive eyes, warm skin tones, harmonious colours, signs and screens "
-         "without readable text. ")
+STYLE = ("Premium modern anime film still, thin even clean line weight, two-tone cel shading with soft gradient "
+         "highlights, hand-painted gouache-style background with real depth, motivated cinematic light, subtle rim "
+         "light, natural proportions and well-drawn hands, characters on-model, generous headroom, signs and screens "
+         "without readable text, no logos. ")
 EMPTY = "An empty scene with no people at all, nobody in sight: "
 SDXL_STYLE = "anime film still, cel shaded, clean line art, cinematic lighting, highly detailed background"
 SDXL_NEG = ("bad anatomy, extra fingers, deformed hands, mutated, disfigured face, two heads, blurry, lowres, text, "

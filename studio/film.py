@@ -484,8 +484,8 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
     vig = (1 - 0.35 * np.clip(dd - 0.45, 0, 1) ** 1.4)[..., None].astype(np.float32)
     rng = np.random.default_rng(2)
     grains = [rng.normal(0, 0.009, (H, W, 1)).astype(np.float32) for _ in range(6)]
-    bar = int(H * 0.09)
-    f_sub = font(FONT_SUB, H * 0.042)
+    bar = int(H * 0.045)  # thin cinema bars (9% hid 18% of the picture and cut off heads)
+    f_sub = font(FONT_M, H * 0.040)  # Poppins: readable on bright skies and screens (Lora italic wasn't)
     f_tag = font(FONT_B, H * 0.026)
     f_cap = font(FONT_M, H * 0.026)
     f_lab = font(FONT_M, H * 0.019)
@@ -626,8 +626,11 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
                     tagw = d.textlength(tag, font=f_tag)
                     d.text(((W - tagw) / 2, ytxt - H * 0.045), tag, font=f_tag, fill=col + (230,),
                            stroke_width=2, stroke_fill=(18, 12, 8))
-                d.text(((W - lw) / 2, ytxt), tx, font=f_sub, fill=col if not inner else (225, 225, 235),
-                       stroke_width=3, stroke_fill=(18, 12, 8))
+                pad = H * 0.012  # soft backing plate: white text stays readable on any picture
+                d.rounded_rectangle([(W - lw) / 2 - pad * 2, ytxt - pad * 0.6, (W + lw) / 2 + pad * 2,
+                                     ytxt + H * 0.040 + pad * 1.4], radius=pad * 1.5, fill=(10, 10, 16, 120))
+                d.text(((W - lw) / 2, ytxt), tx, font=f_sub, fill=(255, 255, 255) if not inner else (215, 220, 235),
+                       stroke_width=2, stroke_fill=(10, 10, 16))
         ff.stdin.write(out.convert("RGB").tobytes())
         if fi % 240 == 0:
             print(f"[film] frame {fi}/{nf} ({time.time() - t_start:.0f}s)", flush=True)
