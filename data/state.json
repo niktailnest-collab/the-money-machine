@@ -69,15 +69,18 @@
     "2026-12-15T00:23:53Z waiting_retry",
     "2026-12-15T06:25:20Z write",
     "2026-12-15T06:29:46Z waiting_retry",
-    "2026-12-15T12:30:59Z write"
+    "2026-12-15T12:30:59Z write",
+    "2026-12-15T12:41:37Z waiting_retry"
    ],
-   "step": "write",
-   "since": "2026-12-15T12:30:59Z",
-   "run": 49540496891,
+   "step": "waiting_retry",
+   "since": "2026-12-15T12:41:37Z",
+   "run": null,
    "waiting": null,
    "fails": 0,
    "notes": "",
-   "quota_told": true
+   "quota_told": true,
+   "retry_at": "2026-12-15T18:41:38.891276Z",
+   "retry_step": "write"
   },
   "photo-ai": {
    "name": "Pieter Levels",
@@ -107,17 +110,16 @@
     "2026-12-15T00:23:53Z write",
     "2026-12-15T00:28:19Z waiting_retry",
     "2026-12-15T06:29:46Z write",
-    "2026-12-15T06:32:10Z waiting_retry"
+    "2026-12-15T06:32:10Z waiting_retry",
+    "2026-12-15T12:41:37Z write"
    ],
-   "step": "waiting_retry",
-   "since": "2026-12-15T06:32:10Z",
-   "run": null,
+   "step": "write",
+   "since": "2026-12-15T12:41:37Z",
+   "run": 49542396491,
    "waiting": null,
    "fails": 0,
    "notes": "",
-   "quota_told": true,
-   "retry_at": "2026-12-15T12:32:12.025500Z",
-   "retry_step": "write"
+   "quota_told": true
   }
  },
  "offset": 49724869,
