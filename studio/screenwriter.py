@@ -46,7 +46,18 @@ CRAFT = """HOW WE WRITE (non-negotiable):
   changed, the rest is history, buckle up, let's dive in, in today's fast-paced world, at the end of the day,
   only time will tell, it's not just X it's Y, moreover, notably.
 - Only facts from the FACTS list, each line that uses one cites it [C012]. No invented numbers, names, dates or events.
-  Visual ideas are for pictures only, never facts."""
+  Visual ideas are for pictures only, never facts.
+- Rhythm: write for the ear. Mix short punchy lines with fuller ones (most lines 8-25 words); lines answer and push
+  each other; never a string of fragments. Humour from real moments.
+STYLE EXAMPLE (fictional people - copy the rhythm, never the content):
+NARRATOR: Phoenix, January 2024. Three hours a night, Mara fixed the claims insurers bounced back - one in six. [C001]
+DEV: Three hours? For forms?
+MARA: For forms that pay the clinic. Every rejected claim is money that doesn't arrive. [C002]
+DEV: So what does your script actually do?
+MARA: It reads the rejection code and drafts the fix. I check it, I hit send. [C004]
+NARRATOR: The first version took eleven evenings. It broke on the very first scanned PDF. [C005]
+DEV: And you're telling me this is worth quitting a steady job for.
+MARA: I'm telling you it took my three hours down to forty minutes. [C006]"""
 
 BANNED = re.compile(
     r"testament to|pivotal|\bdelve|tapestry|\blandscape\b|\brealm\b|\bembark|game[- ]changer|revolutioni[sz]|"
@@ -223,6 +234,9 @@ def spine_problems(sp, research):
     chars = sp.get("characters", []) if isinstance(sp, dict) else []
     if not any(c.get("real") for c in chars):
         errs.append("the real person must be a character")
+    if not any(not c.get("real") for c in chars) and sp.get("_companion", "solo") != "solo":
+        errs.append("add the companion: a fictional sceptical friend (with name, look, voice) who asks how exactly, "
+                    "what it cost and why - the scenes are conversations with them")
     if not (sp.get("present_day", {}) or {}).get("ids"):
         errs.append("present day needs dated fact ids")
     return errs
@@ -245,6 +259,7 @@ def make_spine(research, recipe, lessons, notes):
         except Exception as e:
             print(f"[screenwriter] spine: {type(e).__name__} {e}", flush=True)
             continue
+        sp["_companion"] = recipe.get("companion", "video_calls")
         e = spine_problems(sp, research)
         if best is None or len(e) < len(errs):
             best, errs = sp, e
@@ -307,6 +322,7 @@ def parse_screenplay(text, name_to_id):
             continue
         cites = re.findall(r"C\d{3}", " ".join(re.findall(r"\[([^\]]*)\]", body)))
         body = re.sub(r"\s*\[[^\]]*\]\s*", " ", body).strip()
+        body = re.sub(r"\s+([.,!?;:])", r"\1", body)
         if not body:
             continue
         rows.append({"who": who, "spk": name_to_id.get(who), "mode": mode, "line": body.strip(), "src": cites})
@@ -331,8 +347,8 @@ def norm(s):
     return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
 
 
-def chapter_problems(rows, ch, research, used, last):
-    """[(weight, text)] - weight 3 = must fix, 1 = should fix."""
+def chapter_problems(rows, ch, research, used, last, avoid=()):
+    """[(weight, text)] - weight 3 = must fix, 1 = should fix. avoid: plan texts that must not be read out."""
     by_id = {c["id"]: c for c in research["claims"]}
     p = []
     target = as_int(ch.get("lines"), 24)
@@ -349,6 +365,10 @@ def chapter_problems(rows, ch, research, used, last):
     asks = sum(1 for r in rows if r["spk"] not in ("narr", None) and ASK.search(r["line"]))
     if len(rows) >= 12 and asks < 2:
         p.append((1, "nobody asks how / why / what it cost: the companion should press for specifics"))
+    short = sum(1 for r in rows if len(r["line"].split()) < 6)
+    if rows and short / len(rows) > 0.35:
+        p.append((1, f"{short} of {len(rows)} lines are fragments under 6 words: write fuller lines that flow (8-25 "
+                     "words), answer and push each other"))
     years = [int(y) for r in rows for y in re.findall(r"\b(19\d\d|20\d\d)\b", r["line"])]
     per = re.findall(r"(19\d\d|20\d\d)", str(ch.get("period", "")))
     for r in rows:
@@ -397,6 +417,9 @@ def chapter_problems(rows, ch, research, used, last):
         p.append((1, f"uses only {len(set(planned) & cited)} of the {len(planned)} planned facts"))
     if not last and rows and not any(re.search(r"\bbut\b|\?|\.\.\.$|—$", r["line"], re.I) for r in rows[-2:]):
         p.append((1, "doesn't end on a turn ('but...' or an open question between the characters)"))
+    for a in avoid:
+        if a and any(len(norm(a)) > 30 and norm(a)[:60] in norm(r["line"]) for r in rows):
+            p.append((3, f"reads the plan out loud ('{a[:50]}...'): show it in a scene instead"))
     seen = set()
     for r in rows:
         k = norm(r["line"])
@@ -417,7 +440,8 @@ def write_chapter(sp, research, ch, so_far, used, voices, outline, name_to_id, l
     if ch["n"] == 1:
         co = sp.get("cold_open", {})
         special = (f"This chapter OPENS WITH THE COLD OPEN: {co.get('scene')} ({co.get('date')}, {co.get('number')}, "
-                   f"facts {co.get('ids')}). Then the promise: {sp.get('promise')}")
+                   f"facts {co.get('ids')}). Then let the characters make clear what this story will show (in their own "
+                   f"words, never reading this sentence): {sp.get('promise')}")
     if last:
         pdy, end = sp.get("present_day", {}), sp.get("ending", {})
         special = (f"This is the LAST chapter: where they are now ({pdy.get('date')}: {pdy.get('status')}, facts "
@@ -449,7 +473,8 @@ def write_chapter(sp, research, ch, so_far, used, voices, outline, name_to_id, l
             print(f"[screenwriter] chapter {ch['n']}: {type(e).__name__}", flush=True)
             continue
         rows, caps = parse_screenplay(draft, name_to_id)
-        probs = chapter_problems(rows, ch, research, used, last)
+        probs = chapter_problems(rows, ch, research, used, last,
+                                 avoid=(sp.get("promise", ""), sp.get("main_question", ""), ch.get("question", "")))
         sc = score(probs, rows, target)
         print(f"[screenwriter] chapter {ch['n']} round {rnd + 1}: {len(rows)} lines, score {sc} "
               f"({sum(1 for w, _ in probs if w == 3)} must-fix) [{ai.last_model}]", flush=True)
@@ -542,8 +567,9 @@ LIBRARY (existing shots): {library}
 LINES:
 {lines}
 CAPTIONS (time/place cards, show on the first beat after them): {captions}
-Return JSON {{"beats": [{{"lines": ["A01", "A02"], "shots": ["a01", "a02"], "mood": "build", "caption": "optional"}}],
-"new_shots": {{"a01": {{"prompt": "...", "who": "tony", "cam": "push"}}}}}}"""
+Use exactly the line ids above (they start with {first}) and new shot ids starting with "{sp}".
+Return JSON {{"beats": [{{"lines": ["{first}", "{second}"], "shots": ["{sp}01", "{sp}02"], "mood": "build",
+"caption": "optional"}}], "new_shots": {{"{sp}01": {{"prompt": "...", "who": "<char id or null>", "cam": "push"}}}}}}"""
 
 
 def layout(ch, rows, caps, chars, library, prefix):
@@ -554,7 +580,8 @@ def layout(ch, rows, caps, chars, library, prefix):
     ids = [r["id"] for r in rows]
     for attempt in range(3):
         try:
-            r = gen(LAYOUT.format(chars=ch_desc, library=lib, lines=lines, captions=capt), want_json=True,
+            r = gen(LAYOUT.format(chars=ch_desc, library=lib, lines=lines, captions=capt, first=ids[0],
+                                  second=ids[1] if len(ids) > 1 else ids[0], sp=prefix.lower()), want_json=True,
                     max_tokens=6000, job="layout")
         except ai.AIUnavailable:
             raise
@@ -571,10 +598,16 @@ def layout(ch, rows, caps, chars, library, prefix):
                 new[kid] = fix_shot({"prompt": str(v["prompt"]), "who": v["who"], "cam": v.get("cam", "push"),
                                      "fx": v.get("fx", [])})
         known = set(library) | set(new)
+        raw_beats = [b for b in (r.get("beats") or []) if isinstance(b, dict)] if isinstance(r.get("beats"), list) else []
+        if raw_beats and not any(x in ids for b in raw_beats for x in b.get("lines", [])) and \
+                sum(len(b.get("lines", [])) for b in raw_beats) == len(ids):
+            k = 0  # the model used made-up line ids but the right number of lines: map them in order
+            for b in raw_beats:
+                n = len(b.get("lines", []))
+                b["lines"] = ids[k:k + n]
+                k += n
         beats, placed = [], []
-        for b in r.get("beats", []) if isinstance(r.get("beats"), list) else []:
-            if not isinstance(b, dict):
-                continue
+        for b in raw_beats:
             bl = [x for x in b.get("lines", []) if x in ids and x not in placed]
             bs = [x for x in b.get("shots", []) if x in known][:3]
             if not bl or not bs:
@@ -584,7 +617,17 @@ def layout(ch, rows, caps, chars, library, prefix):
             if b.get("caption"):
                 beat["caption"] = str(b["caption"])[:60]
             beats.append(beat)
-        if placed == ids:
+        missing = [x for x in ids if x not in placed]
+        if beats and len(missing) <= max(2, len(ids) // 8):  # a few forgotten lines join the beat before them
+            for x in missing:
+                i = ids.index(x)
+                prev = next((b for b in reversed(beats) if any(ids.index(y) < i for y in b["lines"])), beats[0])
+                prev["lines"] = sorted(prev["lines"] + [x], key=ids.index)
+            placed = [x for b in beats for x in b["lines"]]
+        if sorted(placed, key=ids.index) == ids:
+            for b in beats:
+                b["lines"] = sorted(b["lines"], key=ids.index)
+            beats.sort(key=lambda b: ids.index(b["lines"][0]))
             return beats, new
         print(f"[screenwriter] layout {ch['n']} try {attempt + 1}: placed {len(placed)}/{len(ids)} lines", flush=True)
     raise RuntimeError(f"chapter {ch['n']}: no complete layout")
