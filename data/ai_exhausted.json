@@ -1,11 +1,17 @@
 {
- "at": "2026-12-15T06:30:19Z",
+ "at": "2026-12-15T12:41:32Z",
  "tried": [
-  "gemini:gemini-3.8-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
-  "gemini:gemini-3.7-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
+  "gemini:gemini-3.8-flash HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+  "gemini:gemini-3.8-flash bad answer (JSONDecodeError)",
+  "gemini:gemini-3.8-flash HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+  "gemini:gemini-3.7-flash HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+  "gemini:gemini-3.7-flash bad answer (JSONDecodeError)",
+  "gemini:gemini-3.7-flash HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+  "gemini:gemini-3.6-flash HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
   "gemini:gemini-3.6-flash bad answer (JSONDecodeError)",
-  "gemini:gemini-3.6-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
-  "gemini:gemini-3.5-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
-  "groq:openai/gpt-oss-120b HTTP 400 Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details."
+  "gemini:gemini-3.6-flash bad answer (JSONDecodeError)",
+  "gemini:gemini-3.5-flash bad answer (JSONDecodeError)",
+  "gemini:gemini-3.5-flash bad answer (JSONDecodeError)",
+  "gemini:gemini-3.5-flash bad answer (JSONDecodeError)"
  ]
 }
