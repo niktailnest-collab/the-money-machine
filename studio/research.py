@@ -154,6 +154,8 @@ def crawl_own(root, name, product, limit=16):
         u, a = item
         t = (u + " " + a).lower()
         return (3 * any(k and k in squash(t) for k in keys)) + len(KEYWORDS.findall(t)) - (u.rstrip("/") == root.rstrip("/"))
+    cands = {u: a for u, a in cands.items() if not re.search(r"/(skills?|templates?|prompts?|docs|help|pricing|"
+                                                             r"legal|careers|jobs|affiliates?)/", u, re.I)}
     ranked = sorted(cands.items(), key=score, reverse=True)
     return [u for u, _ in ranked if score((u, cands[u])) > 0][:limit]
 
@@ -165,6 +167,9 @@ def gather(name, product, max_primary=18, max_reputable=8, max_other=3):
     prod = squash(product)
 
     def add(url, text, tier):
+        url = url.split("?")[0].split("#")[0].rstrip("/") if "ycombinator" not in url else url
+        if url in pages:
+            return False
         # it must be about THIS person's story: the product is named (a surname alone matched a different
         # "Tony Dinh" talking about home loans), unless it is their own site or their own HN history
         about = prod in squash(text[:60000]) or (tier == "primary" and squash(name) in squash(text[:60000]))
