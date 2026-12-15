@@ -63,6 +63,27 @@ VAGUE = re.compile(r"\bcountless\b|\bmassive (growth|success)\b|\ba lot of money
 ASK = re.compile(r"\b(how|why|what did|how much|how long|cost|exactly|which)\b.*\?", re.I)
 
 
+def as_int(x, default=0):
+    """Models sometimes give a number as text, a range ("18-24") or a list: take the sensible number."""
+    if isinstance(x, bool):
+        return default
+    if isinstance(x, (int, float)):
+        return int(x)
+    if isinstance(x, list):
+        return len(x) if x and isinstance(x[0], str) and not x[0].strip().isdigit() else \
+            (as_int(x[0], default) if x else default)
+    m = re.findall(r"\d+", str(x or ""))
+    return int(sum(map(int, m)) / len(m)) if m else default
+
+
+def as_list(x):
+    if isinstance(x, list):
+        return [str(i) for i in x if isinstance(i, (str, int))]
+    if isinstance(x, str):
+        return re.findall(r"C\d{3}", x) or [x]
+    return []
+
+
 def gen(prompt, **k):
     return ai.generate(prompt, strong=not os.environ.get("LOCAL_LLM_URL"), **k)
 
@@ -145,13 +166,38 @@ Rules for the plan: {ch_min}-{ch_max} chapters; total lines {l_min}-{l_max}; the
 is "narr" (don't list it); one fictional companion at most, plus real people from the research only."""
 
 
+def clean_spine(sp):
+    """Make the plan well-formed whatever shape the model returned."""
+    if isinstance(sp, list):
+        sp = next((x for x in sp if isinstance(x, dict)), {})
+    if not isinstance(sp, dict):
+        sp = {}
+    for k in ("cold_open", "present_day", "ending"):
+        if not isinstance(sp.get(k), dict):
+            sp[k] = {"scene": str(sp.get(k) or "")}
+        sp[k]["ids"] = as_list(sp[k].get("ids"))
+    sp["characters"] = [c for c in sp.get("characters", []) if isinstance(c, dict)] \
+        if isinstance(sp.get("characters"), list) else []
+    chs = [c for c in sp.get("chapters", []) if isinstance(c, dict)] if isinstance(sp.get("chapters"), list) else []
+    for i, c in enumerate(chs, 1):
+        c["n"] = i
+        c["ids"] = as_list(c.get("ids"))
+        c["lines"] = 24 if isinstance(c.get("lines"), list) else min(40, max(12, as_int(c.get("lines"), 24)))
+        for k in ("title", "period", "question", "turn", "place"):
+            c[k] = str(c.get(k) or "")
+    sp["chapters"] = chs
+    for k in ("title", "promise", "main_question"):
+        sp[k] = str(sp.get(k) or "")
+    return sp
+
+
 def spine_problems(sp, research):
     ids = {c["id"] for c in research["claims"]}
     errs = []
     chs = sp.get("chapters", []) if isinstance(sp, dict) else []
     if not CHAPTERS[0] <= len(chs) <= CHAPTERS[1]:
         errs.append(f"{len(chs)} chapters (need {CHAPTERS[0]}-{CHAPTERS[1]})")
-    total = sum(int(c.get("lines", 0) or 0) for c in chs)
+    total = sum(as_int(c.get("lines"), 0) for c in chs)
     if not TARGET_LINES[0] <= total <= TARGET_LINES[1] + 20:
         errs.append(f"{total} planned lines (need {TARGET_LINES[0]}-{TARGET_LINES[1]})")
     for c in chs:
@@ -171,7 +217,7 @@ def spine_problems(sp, research):
     if not re.search(r"\d", str(co.get("number", ""))) or not co.get("ids"):
         errs.append("cold open needs a real number and its fact ids")
     build_ids = {c["id"] for c in research["claims"] if c.get("phase") in ("build", "launch", "first_product")}
-    build_lines = sum(int(c.get("lines", 0) or 0) for c in chs if set(c.get("ids", [])) & build_ids)
+    build_lines = sum(as_int(c.get("lines"), 0) for c in chs if set(c.get("ids", [])) & build_ids)
     if total and build_lines / total < 0.35:
         errs.append(f"the build/launch chapters get only {build_lines * 100 // max(1, total)}% of the lines (need 40%)")
     chars = sp.get("characters", []) if isinstance(sp, dict) else []
@@ -190,16 +236,22 @@ def make_spine(research, recipe, lessons, notes):
                           sheets=sheets_text(research), ch_min=CHAPTERS[0], ch_max=CHAPTERS[1],
                           l_min=TARGET_LINES[0], l_max=TARGET_LINES[1])
     best, errs = None, ["no answer"]
-    for _ in range(3):
-        sp = gen(prompt + (f"\n\nYOUR LAST PLAN HAD THESE PROBLEMS, FIX THEM: {errs}" if best else ""),
-                 want_json=True, max_tokens=6000)
-        if isinstance(sp, list):
-            sp = next((x for x in sp if isinstance(x, dict)), {})
+    for _ in range(4):
+        try:
+            sp = clean_spine(gen(prompt + (f"\n\nYOUR LAST PLAN HAD THESE PROBLEMS, FIX THEM: {errs}" if best else ""),
+                                 want_json=True, max_tokens=6000))
+        except ai.AIUnavailable:
+            raise
+        except Exception as e:
+            print(f"[screenwriter] spine: {type(e).__name__} {e}", flush=True)
+            continue
         e = spine_problems(sp, research)
         if best is None or len(e) < len(errs):
             best, errs = sp, e
         if not e:
             break
+    if best is None:
+        raise RuntimeError("no usable story plan from the model")
     print(f"[screenwriter] spine: {len(best.get('chapters', []))} chapters, problems left: {errs or 'none'}",
           flush=True)
     return best, errs
@@ -283,7 +335,7 @@ def chapter_problems(rows, ch, research, used, last):
     """[(weight, text)] - weight 3 = must fix, 1 = should fix."""
     by_id = {c["id"]: c for c in research["claims"]}
     p = []
-    target = int(ch.get("lines", 24) or 24)
+    target = as_int(ch.get("lines"), 24)
     if len(rows) < 0.7 * target:
         p.append((3, f"too short: {len(rows)} lines, the plan needs about {target}"))
     if len(rows) > 1.5 * target:
@@ -383,7 +435,7 @@ def write_chapter(sp, research, ch, so_far, used, voices, outline, name_to_id, l
                             period=ch.get("period", ""), place=ch.get("place", ""), ch_question=ch.get("question", ""),
                             turn=ch.get("turn", ""), next=nxt, special=special, lines=ch.get("lines", 24),
                             facts=facts_text(research, ids + near, limit=45), example_name=ex_name)
-    target = int(ch.get("lines", 24) or 24)
+    target = as_int(ch.get("lines"), 24)
     best, draft, probs = None, None, []
     for rnd in range(4):
         ask = prompt if draft is None else (
