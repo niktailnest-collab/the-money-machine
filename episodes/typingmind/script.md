@@ -1,0 +1,185 @@
+# Tony Dinh: The 36-Hour Interface
+Format: structure = chronological, voice_of_story = minimal_narration, companion = in_person, chapter_style = date_stamps, palette = high_contrast, music = orchestral, ending = question_to_viewers
+
+
+## The Corporate Safety Net (March 11, 2023 · Ho Chi Minh City)
+- **Narrator**: Tony stares at the Stripe dashboard. The numbers are climbing.
+- **Tony Dinh**: $22,000.
+- **Leo**: In seven days? How exactly?
+- **Tony Dinh**: I launched on Product Hunt and hit #1 product of the day.
+- **Leo**: That is a lot for a wrapper. What is the actual tool?
+- **Tony Dinh**: A static web app. No backend, no server, and no database.
+- **Leo**: So you just put a skin on someone else's AI.
+- **Tony Dinh**: I built a profitable one-man business by leveraging an audience on Twitter.
+- **Narrator**: Two years earlier, the dashboard didn't exist. Tony was a software engineer in Singapore.
+- **Leo**: You had a corporate salary. Why gamble that?
+- **Tony Dinh**: I've been creating software since I was 15.
+- **Narrator**: He started in high school, writing code with Visual Basic 6.0.
+- **Leo**: High school projects don't pay the rent.
+- **Tony Dinh**: No, but at 19, my internship paid me $345 a month.
+- **Leo**: That's a start, but you were making way more by the end.
+- **Narrator**: By 2021, his monthly salary had climbed to $8,800.
+- **Leo**: Nearly nine thousand a month. You're insane to walk away from that.
+- **Tony Dinh**: Seven years in the industry is enough.
+- **Leo**: And if the products fail? You've got no foundation for a business.
+- **Tony Dinh**: "It's the story of how I quit my job ($100k/year) with no experience, foundation or advantage to build a profitable one-man business 3 years later."
+- **Narrator**: He quit his job on 20 September 2021.
+- **Leo**: So you just jumped off a cliff?
+- **Narrator**: Not exactly; he had enough savings to survive for two years without a paycheck.
+
+## The Lean Experiment (October 2021 · Home office)
+- **Narrator**: Tony spent two weeks building DevUtils, a toolbox for macOS developers.
+- **Leo**: Two weeks? What's the business model?
+- **Tony Dinh**: A $9 one-time purchase.
+- **Leo**: Nine dollars. You're selling a tool for the price of a sandwich. How does that scale?
+- **Tony Dinh**: I don't need a subscription to make a profit if the volume is there.
+- **Narrator**: He moved on to Black Magic, a tool for Twitter.
+- **Leo**: Another tool for a social network. What happens if the platform changes the rules?
+- **Tony Dinh**: I'll worry about that when it happens. For now, it's growing.
+- **Narrator**: By 2022, Black Magic hit $5,000 per month.
+- **Tony Dinh**: "When I first reached $5,000/month in 2022 from my previous product, Black Magic, I thought I was free, so I started spending more time traveling".
+- **Leo**: So you just stopped working?
+- **Tony Dinh**: I cut my hours to about 4 per day.
+- **Leo**: That's a dangerous game. You're relying on one stream of income.
+- **Tony Dinh**: That's why I built Xnapper.
+- **Narrator**: Xnapper turned boring macOS screenshots into social media assets.
+- **Leo**: Another one-time purchase?
+- **Tony Dinh**: It averaged $4,000 MRR.
+- **Narrator**: He eventually sold Black Magic for $128,000 and Xnapper for $150,000.
+- **Leo**: You got lucky with the exits. But can you actually build a brand without a corporate machine?
+- **Tony Dinh**: I have the cash now. I can afford to experiment.
+- **Narrator**: He tried posting apps to various websites to trigger viral growth.
+- **Leo**: And? Did the traffic keep coming?
+- **Tony Dinh**: No.
+- **Narrator**: The traffic spikes from app stores weren't sustainable.
+
+## Building in Public (2022-01 · Cafe)
+- **Narrator**: Tony spent two years documenting every failure and win on Twitter.
+- **Leo**: Why post the guts of your business? You're just giving your competitors a map.
+- **Tony Dinh**: It's not a map, it's an audience. When I launch something, I don't have to pray for traffic.
+- **Leo**: But does it actually make money, or just get likes?
+- **Tony Dinh**: In December, I built voicedual.com for fun. It lets you change your voice using AI.
+- **Leo**: How exactly did you build the voice part?
+- **Tony Dinh**: I used a private API from ElevenLabs for speech-to-speech.
+- **Leo**: And that just worked?
+- **Tony Dinh**: No. They hadn't released a public API, so I had to modify the app to use resemble.ai instead.
+- **Leo**: So you finally have a product. What's the price?
+- **Tony Dinh**: I added Stripe. It was $5 to remove the watermark.
+- **Leo**: Simple. So you're in the green?
+- **Tony Dinh**: Not even close. 900 videos were created in a week, but I was at a loss of about $200 for API fees and servers.
+- **Leo**: You're paying for the privilege of letting people use your app. That's a liability, not a strategy.
+- **Narrator**: But the transparency worked. By January 2023, the visibility attracted a buyer.
+- **Tony Dinh**: "Jan 2023: I got a $500K acquisition offer!"
+- **Leo**: $500K? You're insane if you don't take that. You could stop gambling on APIs.
+- **Tony Dinh**: I wanted to see if I could build something bigger on my own.
+- **Narrator**: He walked away from the deal, but a $500K offer wasn't enough to stop him from trying something new.
+
+## The 36-Hour Sprint
+- **Narrator**: Early March. OpenAI releases the ChatGPT API, and the internet goes viral.
+- **Tony Dinh**: I've been using ChatGPT heavily, but the default interface is frustrating.
+- **Leo**: It's a free tool from the biggest AI company in the world. What could be wrong with the UI?
+- **Tony Dinh**: Everything. You can't organize chats into folders or search your history.
+- **Leo**: So you want to build a better skin for someone else's brain?
+- **Tony Dinh**: Exactly. A tool that gives the user more control.
+- **Narrator**: On 2 March 2023, Tony registers the domain typingmind.com.
+- **Tony Dinh**: "On 2nd March, I registered the domain name typingmind.com (suggested by ChatGPT 😂)"
+- **Leo**: How exactly are you building this? You can't out-engineer OpenAI.
+- **Tony Dinh**: I'm not. I'm building a static web app with no backend, no server, and no database.
+- **Leo**: No server? Then where does the data go?
+- **Tony Dinh**: Nowhere. People bring their own API keys and store them locally on their device.
+- **Narrator**: He uses NextJS and TailwindCSS to build the interface.
+- **Leo**: That sounds like a weekend project, not a business.
+- **Tony Dinh**: That's the point. I can ship it in hours.
+- **Narrator**: He works for about one day, pushing the code through the night.
+- **Leo**: And you think people will actually pay for a wrapper?
+- **Tony Dinh**: If it solves the pain points of the official app, they will.
+- **Narrator**: On 6 March 2023, five days after the API announcement, the first version is live on Twitter.
+- **Leo**: It's out. Now what?
+- **Tony Dinh**: Now we see if the audience wants it.
+- **Narrator**: The attention is instant, but the first version had no way to collect money.
+
+## The First Seven Days (6 March 2023 · Home Office)
+- **Narrator**: The prototype was live, but Tony had no way to collect money.
+- **Leo**: A free tool is just a hobby. How exactly do you turn this into cash?
+- **Tony Dinh**: I integrated Stripe to charge $5 to remove the watermark.
+- **Leo**: Five dollars? That's a tip, not a business.
+- **Tony Dinh**: It's enough to see if people will pay.
+- **Narrator**: The first sale hit that day, and by 7 March, he hit $1,000 in revenue.
+- **Leo**: You're just milking your Twitter followers.
+- **Tony Dinh**: Maybe, but by 10 March, he hit $10,000.
+- **Leo**: Why are people paying for a skin when the brain is free?
+- **Tony Dinh**: "In the beginning, Typing Mind started with a one-time purchase. It was one of the reasons why the app sold so well in the beginning."
+- **Leo**: So it's a novelty. What happens when the hype dies?
+- **Narrator**: 11 March. He launched on Product Hunt and took the #1 spot for the day.
+- **Leo**: Did that actually move the needle?
+- **Tony Dinh**: Revenue jumped from $10K to $22K in a day.
+- **Leo**: That's a massive spike. Why aren't you locking this behind a monthly subscription?
+- **Tony Dinh**: The static version costs almost nothing to host and run.
+- **Tony Dinh**: "That’s why I can afford to (and decided to) charge a one-time purchase."
+- **Leo**: You're leaving money on the table. One-time payments are a dead end.
+- **Tony Dinh**: It gets the product into more hands quickly.
+- **Narrator**: Within the first 7 days, he reached $22,000.
+- **Leo**: So you're set. You can stop now.
+- **Tony Dinh**: I'm not done. I need to figure out how to make this sustainable.
+- **Narrator**: He had the cash, but the one-time purchase model created a revenue cliff.
+
+## The B2B Pivot (January 2024 · Home Office)
+- **Narrator**: One-time payments were great for a start, but they create a revenue cliff.
+- **Leo**: So you just keep hoping a new batch of users arrives every month?
+- **Tony Dinh**: No. I'm converting customers to a Team version to build internal AI platforms.
+- **Leo**: "Team version." That sounds like a fancy word for a subscription.
+- **Tony Dinh**: It is. I added a Cloud Sync & Backup server so users can sync data across devices.
+- **Leo**: Why the shift? You're a dev, not a salesman.
+- **Tony Dinh**: Because B2B means big contract values and potentially super low churn.
+- **Narrator**: But enterprise clients don't just click a "buy" button.
+- **Leo**: Exactly. How do you handle a corporate legal department alone?
+- **Tony Dinh**: I don't. I brought on a freelancer to help.
+- **Leo**: A freelancer doesn't fix the bureaucracy. What about security?
+- **Tony Dinh**: I spent over $20,000 on SOC2, HIPAA, GDPR, and security audits.
+- **Leo**: Twenty thousand dollars just for certificates?
+- **Tony Dinh**: "I’ve spent at least $20K+ on getting all the compliance and certificates needed to make B2B sales easier" (quote).
+- **Narrator**: The sales cycle stretched into months of long video calls and lawyer-drafted contracts.
+- **Leo**: All that effort for a few more seats?
+- **Tony Dinh**: I closed a 3,000-seat enterprise deal and several 1,000-seat deals using TypingMind Custom.
+- **Leo**: And the money actually hit the account?
+- **Tony Dinh**: I moved the subscription revenue from Lemon Squeezy to Stripe.
+- **Narrator**: In November 2024, the PnL showed TypingMind reached $1 million in annual revenue.
+- **Leo**: One million. In 20 months.
+- **Tony Dinh**: It took 20 months to get here.
+- **Leo**: So the "wrapper" survived the corporate test.
+- **Tony Dinh**: It did, but the high cost of compliance was the price of admission.
+
+## The AI Ecosystem (2025 · Da Nang)
+- **Narrator**: Tony splits his time between the ocean and the screen.
+- **Leo**: Surfing is a hobby. The AI models change every month. How do you stop a new update from killing your business?
+- **Tony Dinh**: I stop betting on one brain.
+- **Leo**: How exactly?
+- **Tony Dinh**: I integrated OpenRouter, DeepInfra, DeepSeek, Groq, Mistral, Moonshot, Perplexity, xAI, and Z.ai.
+- **Leo**: That's just a list. Why would a user pay you for that?
+- **Tony Dinh**: Because I built a parallel chat mode. You can query multiple models at once.
+- **Narrator**: He kept adding providers: Gemini 3.7 Flash, Kimi K3, and GLM-5.3.
+- **Leo**: And the money? Are you still praying for viral tweets?
+- **Tony Dinh**: TypingMind makes $130,000 to $160,000 per month.
+- **Leo**: That's a lot of one-time licenses. One bad month and you're back to zero.
+- **Tony Dinh**: Not anymore. The recurring revenue from the B2B Team version is over 50% of the monthly total.
+- **Narrator**: He is no longer dependent on the one-time purchase of the personal version.
+- **Leo**: So you're set. You can finally stop.
+- **Tony Dinh**: "With TypingMind making more than $1M a year, I now have an option to stop working entirely" (quote).
+- **Narrator**: Tony gathers ten indie hackers in a villa to build together.
+- **Leo**: Why the residency? You're a millionaire.
+- **Tony Dinh**: I'm building an email client called Midday. I've been prototyping it for a year.
+- **Leo**: How are you building it? More manual coding?
+- **Tony Dinh**: I bought a Mac Mini and gave Claude Code full permission to the machine.
+- **Leo**: What does "full permission" mean?
+- **Tony Dinh**: It controls the mouse, keyboard, and screen. I gave it a Google account to register GitHub and Vercel.
+- **Leo**: You're letting a bot run your hardware?
+- **Tony Dinh**: I use a Telegram MCP to talk to the bot from my phone. I've pushed several apps end-to-end to the App Store this way.
+- **Narrator**: While he hacked, the industry shifted again. GPT-6 Sol and Luna launched.
+- **Leo**: There it is. The giants just moved the goalposts again.
+- **Tony Dinh**: So I plugged them in. I added support for Fireworks, Chutes, and Xiaomi.
+- **Leo**: So the "wrapper" survives because it's a chameleon?
+- **Tony Dinh**: It survives because the user wants a cockpit, not just an engine.
+- **Narrator**: He built a platform that could plug into any brain.
+- **Narrator**: December 2026. A million-dollar annual run rate and a massive following.
+- **Narrator**: He opens the Stripe dashboard. No more $5 spikes. Just the steady, recurring climb of B2B revenue.
+- **Narrator**: Who should we follow next?
