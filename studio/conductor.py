@@ -155,7 +155,12 @@ def start_write(st, slug, notes=""):
     v = st["videos"][slug]
     v["notes"] = notes
     notes = notes.replace('"', "'")
-    tool = "tool_shorts.py write" if v.get("kind") == "tool_short" else "longform.py"
+    if v.get("kind") == "tool_short":
+        tool = "tool_shorts.py write"
+    else:  # research v2 -> screenwriter v2 (docs/REBUILD_PLAN.md); older research keeps the old writer
+        rp = os.path.join(ROOT, "episodes", slug, "research.json")
+        v2 = os.path.exists(rp) and json.load(open(rp)).get("version") == 2
+        tool = "screenwriter.py" if v2 else "longform.py"
     write_file("ops/STEP", f'{tool} {slug} "{notes}"\n# {NOW}\n')
     commit_push(f"Conductor: write {slug}")
     set_step(v, "write", dispatch("studio_step.yml"))
@@ -312,7 +317,11 @@ def advance(st, slug):
     elif v["step"] == "write":
         from studio import storyboard as SB, writer
         sb = json.load(open(os.path.join(d, "storyboard.json")))
-        problems = SB.check(sb, draft=True) + writer.fact_gate(sb, json.load(open(os.path.join(d, "research.json"))))
+        lg = os.path.join(d, "writer_log.json")
+        if sb.get("kind") == "long" and os.path.exists(lg):  # screenwriter v2: its own checks + the judge decide
+            problems = SB.check(sb, draft=True) + json.load(open(lg)).get("problems", [])
+        else:
+            problems = SB.check(sb, draft=True) + writer.fact_gate(sb, json.load(open(os.path.join(d, "research.json"))))
         v["title"] = sb.get("title", slug)
         script = writer.script_text(sb)
         write_file(f"episodes/{slug}/script.md", script)
