@@ -333,6 +333,12 @@ def advance(st, slug):
             if src:
                 open(os.path.join(d, f), "wb").write(z.read(src))
                 got.append(f)
+        if "writer_progress.json" in got and "storyboard.json" not in got and v.get("fails", 0) < 3:
+            # the draft stopped part-way (e.g. at the shot layout): keep its progress and let Kaggle continue it
+            v["fails"] = v.get("fails", 0) + 1
+            commit_push(f"Conductor: partial draft for {slug} from {tag}, continuing")
+            start_kaggle(st, slug, "write")
+            return
         if "writer_progress.json" not in got:
             v["fails"] = v.get("fails", 0) + 1
             print(f"[conductor] {slug}: the Kaggle writer returned no script ({tag})", flush=True)

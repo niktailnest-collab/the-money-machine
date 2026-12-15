@@ -46,6 +46,7 @@ CRAFT = """HOW WE WRITE (non-negotiable):
   changed, the rest is history, buckle up, let's dive in, in today's fast-paced world, at the end of the day,
   only time will tell, it's not just X it's Y, moreover, notably.
 - Only facts from the FACTS list, each line that uses one cites it [C012]. No invented numbers, names, dates or events.
+- Facts about the person's OTHER products stay with those products: never credit them to the film's product.
   Visual ideas are for pictures only, never facts.
 - Rhythm: write for the ear. Mix short punchy lines with fuller ones (most lines 8-25 words); lines answer and push
   each other; never a string of fragments. Humour from real moments.
@@ -259,7 +260,7 @@ def make_spine(research, recipe, lessons, notes):
         except Exception as e:
             print(f"[screenwriter] spine: {type(e).__name__} {e}", flush=True)
             continue
-        sp["_companion"] = recipe.get("companion", "video_calls")
+        sp["_companion"] = "in_person" if recipe.get("companion") == "solo" else recipe.get("companion", "video_calls")
         e = spine_problems(sp, research)
         if best is None or len(e) < len(errs):
             best, errs = sp, e
@@ -499,6 +500,11 @@ def write_chapter(sp, research, ch, so_far, used, voices, outline, name_to_id, l
 # 3. judge (a different model family scores and patches)
 
 RUBRIC = """You are the executive producer of a premium documentary YouTube channel. Judge this film script hard.
+The facts were researched from real, dated sources (the person's own posts, changelogs, interviews) and verified;
+some are newer than your training data (late-2025/2026 products and model names are real). Each line shows the
+facts it cites. Judge grounding ONLY against those facts: flag a line if it says more than or differently from its
+cited facts, mixes in facts about a different product, or contradicts another line - never because a product or
+model name is unfamiliar to you.
 Score 1-10 each:
 1 factual grounding (numbers sourced & dated, nothing invented, real quotes)
 2 hook and promise (cold open in a real scene, promise delivered)
@@ -516,19 +522,27 @@ Return JSON {"scores": {"grounding": n, "hook": n, "causality": n, "process": n,
 "weak_chapters": [{"n": 3, "notes": "..."}], "verdict": "one paragraph"}"""
 
 
-def script_for_judge(chapters, chars):
+def script_for_judge(chapters, chars, research=None):
     out = []
+    by_id = {c["id"]: c for c in (research or {}).get("claims", [])}
+    cited = []
     for ch, rows in chapters:
         out.append(f"\n## Chapter {ch['n']}: {ch['title']}")
         for r in rows:
             who = (chars.get(r["spk"], {}) or {}).get("name") or "Narrator"
-            out.append(f"{r['id']} {who}{' (thinking)' if r['mode'] == 'thinking' else ''}: {r['line']}")
+            out.append(f"{r['id']} {who}{' (thinking)' if r['mode'] == 'thinking' else ''}: {r['line']}"
+                       + (f" [{', '.join(r['src'])}]" if r.get("src") else ""))
+            cited += [i for i in r.get("src", []) if i in by_id and i not in cited]
+    if cited:
+        out.append("\n## FACTS CITED (verified research)")
+        out += [f"{i} ({by_id[i].get('date') or by_id[i].get('page_date') or 'undated'}): {by_id[i]['claim']}"
+                for i in cited]
     return "\n".join(out)
 
 
 def judge(text):
     try:
-        r = ai.generate(RUBRIC + "\n\nSCRIPT:\n" + text[:30000], want_json=True, max_tokens=4000, job="judge")
+        r = ai.generate(RUBRIC + "\n\nSCRIPT:\n" + text[:60000], want_json=True, max_tokens=4000, job="judge")
     except ai.AIUnavailable:
         raise
     except Exception as e:
@@ -584,14 +598,26 @@ Return JSON {{"beats": [{{"lines": ["{first}", "{second}"], "shots": ["{sp}01", 
 "caption": "optional"}}], "new_shots": {{"{sp}01": {{"prompt": "...", "who": "<char id or null>", "cam": "push"}}}}}}"""
 
 
-def layout(ch, rows, caps, chars, library, prefix):
+def layout(ch, rows, caps, chars, library, prefix, size=10):
+    """Lays out a chapter in batches of up to `size` lines (the fast model drops lines from long batches)."""
+    beats, new_all = [], {}
+    for k in range(0, len(rows), size):
+        part = rows[k:k + size]
+        cap_part = [(i - k, c) for i, c in caps if k <= i < k + size or (k == 0 and i == 0)]
+        b, n = _layout(ch, part, cap_part, chars, dict(library, **new_all), prefix,
+                       cap=max(3, round(len(part) / 2.6)))
+        beats += b
+        new_all.update(n)
+    return beats, new_all
+
+
+def _layout(ch, rows, caps, chars, library, prefix, cap):
     lines = "\n".join(f"{r['id']} {(chars.get(r['spk'], {}) or {}).get('name') or 'Narrator'}: {r['line']}" for r in rows)
     capt = "; ".join(f"before {rows[i]['id'] if i < len(rows) else 'end'}: {c}" for i, c in caps) or "none"
     lib = "; ".join(f"{k}: {v['prompt'][:70]}" for k, v in list(library.items())[-40:]) or "empty"
     ch_desc = "; ".join(f"{k} = {v.get('name') or 'Narrator'} ({v.get('desc', '')[:60]})" for k, v in chars.items())
     ids = [r["id"] for r in rows]
-    cap = max(6, round(len(rows) / 2.6))  # ~70 pictures for a 180-line film
-    for attempt in range(3):
+    for attempt in range(4):
         try:
             r = gen(LAYOUT.format(chars=ch_desc, library=lib, lines=lines, captions=capt, cap=cap, first=ids[0],
                                   second=ids[1] if len(ids) > 1 else ids[0], sp=prefix.lower()), want_json=True,
@@ -603,10 +629,16 @@ def layout(ch, rows, caps, chars, library, prefix):
             continue
         if isinstance(r, list):
             r = next((x for x in r if isinstance(x, dict)), {})
-        new = {}
+        new, rename = {}, {}
         for k, v in list((r.get("new_shots") or {}).items())[:cap + 2]:
             if isinstance(v, dict) and v.get("prompt"):
-                kid = k if k.startswith(prefix.lower()) else f"{prefix.lower()}{len(library) + len(new) + 1:02d}"
+                kid = k
+                if not k.startswith(prefix.lower()) or k in library or k in new:  # never overwrite an existing shot
+                    n = len(library) + len(new) + 1
+                    while f"{prefix.lower()}{n:02d}" in library or f"{prefix.lower()}{n:02d}" in new:
+                        n += 1
+                    kid = f"{prefix.lower()}{n:02d}"
+                    rename[k] = kid
                 v["who"] = v.get("who") if v.get("who") in chars else None
                 new[kid] = fix_shot({"prompt": str(v["prompt"]), "who": v["who"], "cam": v.get("cam", "push"),
                                      "fx": v.get("fx", [])})
@@ -622,7 +654,8 @@ def layout(ch, rows, caps, chars, library, prefix):
         beats, placed = [], []
         for b in raw_beats:
             bl = [x for x in b.get("lines", []) if x in ids and x not in placed]
-            bs = [x for x in b.get("shots", []) if x in known][:3]
+            bs = [rename.get(x, x) for x in b.get("shots", [])]
+            bs = [x for x in bs if x in known or x in new][:3]
             if not bl or not bs:
                 continue
             placed += bl
@@ -631,7 +664,7 @@ def layout(ch, rows, caps, chars, library, prefix):
                 beat["caption"] = str(b["caption"])[:60]
             beats.append(beat)
         missing = [x for x in ids if x not in placed]
-        if beats and len(missing) <= max(2, len(ids) // 8):  # a few forgotten lines join the beat before them
+        if beats and (len(missing) <= max(2, len(ids) // 4) or attempt == 3):  # a few forgotten lines join the beat before them
             for x in missing:
                 i = ids.index(x)
                 prev = next((b for b in reversed(beats) if any(ids.index(y) < i for y in b["lines"])), beats[0])
@@ -660,6 +693,7 @@ def to_line(r, chars):
 
 
 def write(slug, notes="", judge_mode="inline"):
+    # (long films always have a companion: with "solo" the narrator turned into a pushy interviewer, 15 Dec 2026)
     """judge_mode: "inline" (draft and judge here), "skip" (draft only: on Kaggle, where only our own model runs),
     "only" (judge an existing draft here, patch it, and if it fails mark the weak chapters for a rewrite)."""
     d = os.path.join(ROOT, "episodes", slug)
@@ -673,6 +707,8 @@ def write(slug, notes="", judge_mode="inline"):
     save = lambda: json.dump(prog, open(prog_p, "w", encoding="utf-8"), ensure_ascii=False)  # noqa: E731
     led = variety.load_ledger()
     prog.setdefault("recipe", variety.choose(led))
+    if prog["recipe"].get("companion") == "solo":
+        prog["recipe"]["companion"] = "in_person"
     lessons = "; ".join(led.get("lessons", [])[-8:]) or "none yet"
     log = {"made": datetime.datetime.now(datetime.timezone.utc).isoformat(), "recipe": prog["recipe"]}
 
@@ -748,7 +784,7 @@ def write(slug, notes="", judge_mode="inline"):
         if prog.get("judge", {}).get("round") == rnd + 1:
             j = prog["judge"]
         else:
-            j = judge(script_for_judge(chapters, chars))
+            j = judge(script_for_judge(chapters, chars, research))
             if j:
                 j["round"] = rnd + 1
                 prog["judge"] = j
