@@ -121,7 +121,7 @@ def _openai_style(url, key, model, prompt, want_json, max_tokens, images=None, t
         body["reasoning_effort"] = effort
     if want_json:
         body["response_format"] = {"type": "json_object"}
-    r = _post(url, body, {"Authorization": f"Bearer {key}"})
+    r = _post(url, body, {"Authorization": f"Bearer {key}"}, timeout=3600 if key == "local" else 180)
     last_finish = r["choices"][0].get("finish_reason", "")
     if last_finish == "length":
         print(f"[ai] {model}: answer cut off at {max_tokens} tokens", flush=True)
@@ -199,16 +199,23 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
         lite = [o for o in order if o[0] == "gemini" and "lite" in o[1]]
         flash = [o for o in order if o[0] == "gemini" and "lite" not in o[1]]
         order = lite + [o for o in order if o[0] != "gemini"] + flash
+    if os.environ.get("LOCAL_LLM_URL") and not images and not search and job != "judge":
+        # on Kaggle: our own open model on the GPU (no daily limit). Judging stays with a different model family.
+        order = [("local", os.environ.get("LOCAL_LLM_MODEL", "local"))] + order
     order = [o for o in order if o not in _spent]
     effort = "low" if (job == "bulk" or want_json) else "medium"
     for kind, model in order:
         key = {"gemini": "GEMINI_API_KEY", "groq": "GROQ_API_KEY", "openrouter": "OPENROUTER_API_KEY",
-               "mistral": "MISTRAL_API_KEY", "github": "GITHUB_MODELS_TOKEN"}[kind]
+               "mistral": "MISTRAL_API_KEY", "github": "GITHUB_MODELS_TOKEN", "local": "LOCAL_LLM_URL"}[kind]
         if not os.environ.get(key):
             continue
         for attempt in range(retries + 1):
             try:
-                if kind == "gemini":
+                if kind == "local":
+                    text = _openai_style(os.environ["LOCAL_LLM_URL"].rstrip("/") + "/chat/completions", "local",
+                                         model, prompt, want_json, max_tokens, temperature=temperature)
+                    text = re.sub(r"<think>.*?</think>", "", text, flags=re.S).strip()
+                elif kind == "gemini":
                     text = _gemini(model, prompt, want_json, search, images, max_tokens, temperature)
                 elif kind == "groq":
                     text = _openai_style("https://api.groq.com/openai/v1/chat/completions", os.environ[key], model,
