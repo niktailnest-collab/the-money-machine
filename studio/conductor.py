@@ -140,12 +140,13 @@ def set_step(v, step, run=None, waiting=None):
 
 
 # ---------------------------------------------------------------- starting each step
-def start_research(st, slug):
+def start_research(st, slug, deepen=False):
     v = st["videos"][slug]
     if v.get("kind") == "tool_short":
         write_file("ops/STEP", f'tool_shorts.py research "{v["name"]}" {slug}\n# {NOW}\n')
     else:
-        write_file("ops/STEP", f'research.py dossier "{v["name"]}" "{v["product"]}" {slug}\n# {NOW}\n')
+        write_file("ops/STEP", f'research.py dossier "{v["name"]}" "{v["product"]}" {slug}'
+                               f'{" deepen" if deepen else ""}\n# {NOW}\n')
     commit_push(f"Conductor: research {slug}")
     set_step(v, "research", dispatch("studio_step.yml"))
 
@@ -288,6 +289,19 @@ def advance(st, slug):
     d = os.path.join(ROOT, "episodes", slug)
     if v["step"] == "research":
         r = json.load(open(os.path.join(d, "research.json")))
+        if r.get("version") == 2:  # coverage check: can this research carry an exact "how they did it" film?
+            gaps = r.get("gaps", [])
+            if gaps and not v.get("deepened"):
+                v["deepened"] = True
+                start_research(st, slug, deepen=True)
+                return
+            if gaps:
+                say(f"ℹ️ {v['name']}'s story isn't documented well enough for a detailed film ({'; '.join(gaps)}). "
+                    "Skipping it; the studio will pick another story.")
+                set_step(v, "stopped")
+                return
+            start_write(st, slug)
+            return
         strong = sum(1 for c in r["claims"] if c.get("strong"))
         if strong < (6 if v.get("kind") == "tool_short" else 35):
             say(f"⚠️ Only {strong} well-sourced facts found for {v['name']}. That's too thin for a detailed 12-16 minute story. "
@@ -713,6 +727,31 @@ def apply_cast(st, slug):
     commit_push(f"Cast for {slug}")
 
 
+FILMS_PER_MONTH = 2
+
+
+def keep_films_coming(st):
+    """Owner, 15 Dec 2026: fully automatic. When no long film is being made and fewer than FILMS_PER_MONTH were
+    started this month, find stories and start the best documented one by itself."""
+    sp = os.path.join(ROOT, "data", "settings.json")
+    if not (json.load(open(sp)).get("films_autopilot") if os.path.exists(sp) else False):
+        return  # off while the long-video pipeline is being rebuilt (docs/REBUILD_PLAN.md)
+    active = [v for v in st["videos"].values() if v.get("kind", "long") == "long"
+              and v.get("step") not in ("done", "stopped")]
+    if active or st.get("queue") or st.get("topics_run"):
+        return
+    month = NOW[:7]
+    started = sum(1 for v in st["videos"].values() if v.get("kind", "long") == "long"
+                  and (v.get("history") or [""])[0][:7] == month and v.get("step") != "stopped")
+    if started >= FILMS_PER_MONTH or st.get("films_auto_day") == NOW[:10]:
+        return
+    st["films_auto_day"] = NOW[:10]  # at most one story search a day
+    st["topics_auto"] = True
+    write_file("ops/STEP", f"research.py topics\n# {NOW}\n")
+    commit_push("Conductor: find the next story")
+    st["topics_run"] = dispatch("studio_step.yml")
+
+
 def topics_done(st):
     run = st.get("topics_run")
     if not run:
@@ -725,6 +764,12 @@ def topics_done(st):
     p = os.path.join(ROOT, "data", "topics.json")
     t = json.load(open(p)).get("topics", []) if os.path.exists(p) else []
     st["topics"] = t
+    if st.pop("topics_auto", False):  # the studio looked by itself: start the first story not tried before
+        tried = {(v.get("name", "").lower()) for v in st["videos"].values()}
+        pick = next((x for x in t if x["name"].lower() not in tried), None)
+        if pick:
+            queue_or_start(st, {"kind": "long", "name": pick["name"], "product": pick["product"]})
+        return
     if not t:
         say("I couldn't find good new stories this time. Try /topics later, or /make Name | Product.")
         return
@@ -1004,6 +1049,7 @@ def main():
     try:
         if not st["paused"]:
             keep_shorts_fed(st)
+            keep_films_coming(st)
             check_peaks(st)
     except Exception as e:
         print(f"[conductor] shorts feed: {e}", flush=True)

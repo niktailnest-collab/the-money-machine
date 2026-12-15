@@ -21,6 +21,7 @@ _live = {}
 UA = {"User-Agent": "money-machines/1.0", "Content-Type": "application/json"}
 last_sources = []  # [{"title", "url"}] from the last search=True call
 _spent = set()  # models whose daily free quota ran out during this run: skipped from then on
+last_finish = ""
 last_model = None
 
 
@@ -83,13 +84,13 @@ def _post(url, body, headers, timeout=180):
     return json.loads(urllib.request.urlopen(req, timeout=timeout).read())
 
 
-def _gemini(model, prompt, want_json, search, images, max_tokens):
-    global last_sources
+def _gemini(model, prompt, want_json, search, images, max_tokens, temperature=0.7):
+    global last_sources, last_finish
     parts = [{"text": prompt}]
     for img in images or []:
         parts.append({"inline_data": {"mime_type": "image/jpeg" if img[:2] == b"\xff\xd8" else "image/png",
                                       "data": base64.b64encode(img).decode()}})
-    body = {"contents": [{"parts": parts}], "generationConfig": {"maxOutputTokens": max_tokens, "temperature": 0.7}}
+    body = {"contents": [{"parts": parts}], "generationConfig": {"maxOutputTokens": max_tokens, "temperature": temperature}}
     if search:
         body["tools"] = [{"google_search": {}}]  # JSON mode can't be combined with search; parsed from text below
     elif want_json:
@@ -97,6 +98,9 @@ def _gemini(model, prompt, want_json, search, images, max_tokens):
     r = _post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", body,
               {"x-goog-api-key": os.environ["GEMINI_API_KEY"]})
     cand = r["candidates"][0]
+    last_finish = cand.get("finishReason", "")
+    if last_finish == "MAX_TOKENS":
+        print(f"[ai] {model}: answer cut off at {max_tokens} tokens", flush=True)
     text = "".join(p.get("text", "") for p in cand["content"]["parts"])
     gm = cand.get("groundingMetadata", {})
     last_sources = [{"title": c["web"].get("title", ""), "url": c["web"].get("uri", "")}
@@ -104,17 +108,23 @@ def _gemini(model, prompt, want_json, search, images, max_tokens):
     return text
 
 
-def _openai_style(url, key, model, prompt, want_json, max_tokens, images=None):
+def _openai_style(url, key, model, prompt, want_json, max_tokens, images=None, temperature=0.7, effort=None):
+    global last_finish
     content = prompt
     if images:  # vision models on OpenRouter take pictures as data URLs
         content = [{"type": "text", "text": prompt}] + [
             {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(i).decode()}}
             for i in images]
-    body = {"model": model, "max_tokens": max_tokens, "temperature": 0.7,
+    body = {"model": model, "max_tokens": max_tokens, "temperature": temperature,
             "messages": [{"role": "user", "content": content}]}
+    if effort:  # gpt-oss counts its reasoning inside max_tokens: keep it short so the answer isn't cut off
+        body["reasoning_effort"] = effort
     if want_json:
         body["response_format"] = {"type": "json_object"}
     r = _post(url, body, {"Authorization": f"Bearer {key}"})
+    last_finish = r["choices"][0].get("finish_reason", "")
+    if last_finish == "length":
+        print(f"[ai] {model}: answer cut off at {max_tokens} tokens", flush=True)
     return r["choices"][0]["message"]["content"]
 
 
@@ -148,11 +158,18 @@ def _retry_after(e, raw):
         return None
 
 
-def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192, retries=2, strong=False):
+def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192, retries=2, strong=False,
+             job=None, temperature=None):
     """strong=True: only the best free models (Gemini, Groq's gpt-oss-120b). For writing the films: when only
     weaker models are left for the day, it is better to wait for tomorrow than to write worse (owner, 14 Dec 2026:
-    no rush, results must be good)."""
-    global last_model
+    no rush, results must be good).
+    job="bulk": reading/extracting web pages and other high-volume work. Uses the free models with the largest daily
+    allowances (Gemini Flash-Lite ~500/day, Groq, OpenRouter) and keeps Gemini Flash (~20/day free, Dec 2026) for
+    writing and judging. Low temperature, low reasoning effort.
+    temperature: defaults to 0.3 for JSON / bulk work and 0.8 for free writing."""
+    global last_model, last_finish
+    if temperature is None:
+        temperature = 0.3 if (want_json or job == "bulk") else 0.8
     tried = []
     if images and os.environ.get("LOCAL_VL") == "1" and "local" not in _spent:  # on Kaggle: the GPU's own vision AI
         try:
@@ -178,7 +195,12 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
         order += [("openrouter", m) for m in models("openrouter") if re.search(r"vl|vision|gemma|llama-4", m)]
     if strong:
         order = [o for o in order if o[0] == "gemini" or "120b" in o[1]]
+    if job == "bulk" and not search and not images:  # Flash-Lite first, full Flash last (it's the scarce one)
+        lite = [o for o in order if o[0] == "gemini" and "lite" in o[1]]
+        flash = [o for o in order if o[0] == "gemini" and "lite" not in o[1]]
+        order = lite + [o for o in order if o[0] != "gemini"] + flash
     order = [o for o in order if o not in _spent]
+    effort = "low" if (job == "bulk" or want_json) else "medium"
     for kind, model in order:
         key = {"gemini": "GEMINI_API_KEY", "groq": "GROQ_API_KEY", "openrouter": "OPENROUTER_API_KEY",
                "mistral": "MISTRAL_API_KEY", "github": "GITHUB_MODELS_TOKEN"}[kind]
@@ -187,10 +209,11 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
         for attempt in range(retries + 1):
             try:
                 if kind == "gemini":
-                    text = _gemini(model, prompt, want_json, search, images, max_tokens)
+                    text = _gemini(model, prompt, want_json, search, images, max_tokens, temperature)
                 elif kind == "groq":
                     text = _openai_style("https://api.groq.com/openai/v1/chat/completions", os.environ[key], model,
-                                         prompt, want_json, min(max_tokens, 8000))
+                                         prompt, want_json, min(max_tokens, 8000), temperature=temperature,
+                                         effort=effort if "gpt-oss" in model else None)
                 elif kind == "mistral":
                     text = _openai_style("https://api.mistral.ai/v1/chat/completions", os.environ[key], model,
                                          prompt, want_json, max_tokens)
@@ -199,7 +222,7 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
                                          model, prompt, want_json, min(max_tokens, 4000))
                 else:
                     text = _openai_style("https://openrouter.ai/api/v1/chat/completions", os.environ[key], model,
-                                         prompt, want_json, max_tokens, images)
+                                         prompt, want_json, max_tokens, images, temperature=temperature)
                 last_model = f"{kind}:{model}"
                 return parse_json(text) if want_json else text
             except urllib.error.HTTPError as e:

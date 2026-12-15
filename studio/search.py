@@ -140,3 +140,87 @@ def _read_direct(url, limit):
     lines = [re.sub(r"\s+", " ", _strip(b[1])) for b in blocks]
     text = "\n".join(ln for ln in lines if len(ln) > 25)
     return text[:limit]
+
+
+def links(url):
+    """[(absolute url, anchor text)] of the links on a page that stay on the same site (for crawling a founder's own
+    blog / newsletter archive)."""
+    try:
+        page = _get(url)
+    except Exception as e:
+        print(f"[search] links {url[:60]}: {type(e).__name__}", flush=True)
+        return []
+    host = urllib.parse.urlparse(url).netloc.replace("www.", "")
+    out, seen = [], set()
+    for href, txt in re.findall(r'<a\s[^>]*href="([^"#]+)"[^>]*>(.*?)</a>', page, re.S | re.I):
+        u = urllib.parse.urljoin(url, html.unescape(href)).split("?")[0].rstrip("/")
+        if urllib.parse.urlparse(u).netloc.replace("www.", "") != host or u in seen:
+            continue
+        if re.search(r"\.(png|jpe?g|gif|svg|webp|pdf|zip|mp3|mp4|css|js|xml)$|/(tag|tags|category|author|page)/|"
+                     r"/(login|signup|subscribe|privacy|terms|cart|search)\b", u, re.I):
+            continue
+        seen.add(u)
+        out.append((u, re.sub(r"\s+", " ", _strip(txt))[:120]))
+    return out
+
+
+def sitemap(root):
+    """Page urls from <root>/sitemap.xml (and one level of nested sitemaps)."""
+    urls = []
+    for sm in (root.rstrip("/") + "/sitemap.xml",):
+        try:
+            x = _get(sm)
+        except Exception:
+            continue
+        locs = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", x)
+        for loc in locs[:20]:
+            if loc.endswith(".xml"):
+                try:
+                    urls += re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", _get(loc))
+                except Exception:
+                    pass
+            else:
+                urls.append(loc)
+    return urls[:2000]
+
+
+def hn_authors(query, n=20):
+    """Usernames that posted stories matching the query (finds a founder's HN account from their product name)."""
+    url = "https://hn.algolia.com/api/v1/search?" + urllib.parse.urlencode({"query": query, "tags": "story",
+                                                                           "hitsPerPage": n})
+    try:
+        return [h.get("author") for h in json.loads(_get(url))["hits"] if h.get("author")]
+    except Exception:
+        return []
+
+
+def hn_by(user, query="", n=60):
+    """A person's own Hacker News comments and stories (first-person, dated): [{"date", "text", "url"}]."""
+    out = []
+    for tag in ("comment", "story"):
+        url = "https://hn.algolia.com/api/v1/search?" + urllib.parse.urlencode(
+            {"query": query, "tags": f"{tag},author_{user}", "hitsPerPage": n})
+        try:
+            for h in json.loads(_get(url))["hits"]:
+                t = _strip(h.get("comment_text") or h.get("story_text") or h.get("title") or "")
+                if len(t) > 60 or tag == "story":
+                    out.append({"date": h.get("created_at", "")[:10], "text": t,
+                                "url": f"https://news.ycombinator.com/item?id={h['objectID']}"})
+        except Exception as e:
+            print(f"[search] hn_by {user}: {type(e).__name__}", flush=True)
+    return out
+
+
+def yt_transcript(url):
+    """Spoken words of a YouTube interview (needs the youtube-transcript-api package; '' if unavailable)."""
+    m = re.search(r"(?:v=|youtu\.be/|/shorts/)([\w-]{11})", url)
+    if not m:
+        return ""
+    try:
+        from youtube_transcript_api import YouTubeTranscriptApi
+        api = YouTubeTranscriptApi()
+        parts = api.fetch(m.group(1), languages=["en"])
+        return " ".join(getattr(p, "text", "") for p in parts)
+    except Exception as e:
+        print(f"[search] transcript {m.group(1)}: {type(e).__name__}", flush=True)
+        return ""

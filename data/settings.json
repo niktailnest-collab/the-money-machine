@@ -1,5 +1,6 @@
 {
  "shorts_per_week": 3,
  "tool_shorts": false,
- "owner_reviews": "film"
+ "owner_reviews": "film",
+ "films_autopilot": false
 }
