@@ -50,7 +50,7 @@ EPDIR = ""
 
 def use(slug):
     """Load episodes/<slug>/storyboard.json into the tables the cutter uses."""
-    global LINES, NAME, INNER, LOOK, AMB, EDIT, RECAP, TALK, EXTRA, LABEL, DISCLAIMER, FILM, CALL_NAMES, EPDIR, RECIPE
+    global LINES, NAME, INNER, LOOK, AMB, EDIT, RECAP, TALK, EXTRA, LABEL, DISCLAIMER, FILM, CALL_NAMES, EPDIR, RECIPE, WHO
     sb = SB.load(slug)
     problems = SB.check(sb)
     if problems:
@@ -63,6 +63,7 @@ def use(slug):
     EXTRA = {l["id"]: l["face"] for l in sb["lines"] if l.get("face")}
     LOOK = {sid: (s.get("cam", "push"), s.get("fx", ["glow"])) for sid, s in sb["shots"].items()}
     AMB = {sid: s["amb"] for sid, s in sb["shots"].items() if s.get("amb")}
+    WHO = {sid: s.get("who") for sid, s in sb["shots"].items()}
     EDIT = []
     for bt in sb["beats"]:
         ex = {k: v for k, v in bt.items() if k not in ("lines", "pause", "shots", "mood")}
@@ -164,6 +165,7 @@ class Still:
         self.shot = Shot({"cam": CAM[cam], "fx": fx}, img, dep, W, H)
         self.base = self.shot.img
         self.path = img
+        self.sid = sid
         self.talk = []  # (start time, frames)
 
     def render(self, u, t):
@@ -401,9 +403,16 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
         scene_change = bi == 0 or any(k in b["ex"] for k in ("caption", "bigtitle")) or \
             b["shots"][0].startswith("call:") != beats[bi - 1]["shots"][-1].startswith("call:") or \
             b["shots"][0] == "end" or b["lines"] and LINES[b["lines"][0][0]][1] == "narr"
+        # several shots in a beat cut on line starts (nearest to an even split), so a cut never lands mid-sentence
+        cuts = [b["t0"]]
+        starts = [vs for _, vs, _ in b["lines"][1:]] if b["lines"] else []
+        for j in range(1, n):
+            want = b["t0"] + (b["t1"] - b["t0"]) * j / n
+            free = [s for s in starts if s > cuts[-1] + 0.8]
+            cuts.append(min(free, key=lambda s: abs(s - want)) if free else max(cuts[-1] + 0.01, want))
+        cuts.append(b["t1"])
         for j, sid in enumerate(b["shots"]):
-            a = b["t0"] + (b["t1"] - b["t0"]) * j / n
-            e = b["t0"] + (b["t1"] - b["t0"]) * (j + 1) / n
+            a, e = cuts[j], cuts[j + 1]
             lead = 0.6 if (j == 0 and scene_change) else 0.12  # soft fade between scenes, quick cut inside one
             if sid.startswith("call:"):
                 ls, rs = sid[5:].split("|")
@@ -427,15 +436,24 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
         for bi, b in enumerate(beats):
             for lid, vs, ve in b["lines"]:
                 who = TALK.get(lid)
-                if not who:
-                    continue
+                mid = (vs + ve) / 2
+                if not who:  # no talk shot named: animate the speaker if their own shot is on screen at that moment
+                    vis = next((c for c in clips if c[4] == bi and c[2] == "still" and c[0] <= mid < c[1]), None)
+                    if vis and WHO.get(vis[3].sid) and WHO.get(vis[3].sid) == LINES[lid][1]:
+                        who = vis[3].sid
+                    else:
+                        continue
                 if who in ("L", "R"):
-                    call = next(c for c in clips if c[4] == bi and c[2] == "call")
+                    call = next((c for c in clips if c[4] == bi and c[2] == "call"), None)
+                    if not call:
+                        continue
                     target = call[3][0][0 if who == "L" else 1]
                     img_path, box = target.path, target.face
                 else:
-                    target = next(c[3] for c in clips if c[4] == bi and c[2] == "still" and
-                                  os.path.basename(c[3].path).startswith(who))
+                    target = next((c[3] for c in clips if c[4] == bi and c[2] == "still" and c[3].sid == who), None)
+                    if target is None:  # the named shot isn't in this beat: skip, never crash the render
+                        print(f"[film] {lid}: talk shot {who} not in its beat", flush=True)
+                        continue
                     img_path, box = target.path, pick.get(who, {}).get("face")
                 img = np.asarray(Image.open(img_path).convert("RGB"))
                 if not talker.prepare(img, tuple(box) if box else None):
