@@ -1,0 +1,41 @@
+{
+ "made": "2026-12-15T22:47:06.950749+00:00",
+ "recipe": {
+  "structure": "chronological",
+  "voice_of_story": "minimal_narration",
+  "companion": "in_person",
+  "chapter_style": "date_stamps",
+  "palette": "high_contrast",
+  "music": "orchestral",
+  "ending": "question_to_viewers"
+ },
+ "judge": null,
+ "problems": [],
+ "chapter_problems": {
+  "0": [],
+  "1": [
+   "nobody asks how / why / what it cost: the companion should press for specifics",
+   "doesn't end on a turn ('but...' or an open question between the characters)"
+  ],
+  "2": [],
+  "3": [
+   "nobody asks how / why / what it cost: the companion should press for specifics",
+   "quote must be a complete spoken sentence (no trailing colon, link or emoji): \"On 2nd March, I registered the domain name typingmind.com ( - pick a cleaner part of their words or say it as a normal line"
+  ],
+  "4": [
+   "retells facts from earlier chapters ['C008', 'C014', 'C024', 'C025', 'C127']: move forward instead"
+  ],
+  "5": [],
+  "6": [
+   "uses only 14 of the 36 planned facts"
+  ]
+ },
+ "notes": [
+  "nobody asks how / why / what it cost: the companion should press for specifics",
+  "doesn't end on a turn ('but...' or an open question between the characters)",
+  "nobody asks how / why / what it cost: the companion should press for specifics",
+  "quote must be a complete spoken sentence (no trailing colon, link or emoji): \"On 2nd March, I registered the domain name typingmind.com ( - pick a cleaner part of their words or say it as a normal line",
+  "retells facts from earlier chapters ['C008', 'C014', 'C024', 'C025', 'C127']: move forward instead",
+  "uses only 14 of the 36 planned facts"
+ ]
+}
