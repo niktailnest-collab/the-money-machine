@@ -40,7 +40,7 @@
    "name": "Tony Dinh",
    "product": "TypingMind",
    "kind": "long",
-   "title": "Tony Dinh (TypingMind)",
+   "title": "Tony Dinh: The 36-Hour Interface",
    "history": [
     "2026-12-13T00:00:27Z research",
     "2026-12-13T00:23:09Z write",
@@ -77,17 +77,19 @@
     "2026-12-15T21:22:18Z judge",
     "2026-12-15T21:24:43Z waiting_retry",
     "2026-12-15T22:40:22Z draft",
-    "2026-12-15T23:37:51Z judge"
+    "2026-12-15T23:37:51Z judge",
+    "2026-12-15T23:40:18Z draft"
    ],
-   "step": "judge",
-   "since": "2026-12-15T23:37:51Z",
-   "run": 49675649653,
+   "step": "draft",
+   "since": "2026-12-15T23:40:18Z",
+   "run": 49676042120,
    "waiting": null,
    "notes": "",
    "note": "rebuilding the research and script writer first (audit 15 Dec)",
    "retry_at": "2026-12-15T22:54:44.936153Z",
    "retry_step": "judge",
-   "fails": 0
+   "fails": 0,
+   "auto_rewrites": 1
   },
   "photo-ai": {
    "name": "Pieter Levels",
