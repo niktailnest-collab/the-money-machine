@@ -411,7 +411,55 @@ def score(beats, total):
     return out / (np.abs(out).max() + 1e-9)
 
 
+_LIB = {}
+
+
+def library_clip(kind, rng):
+    """A real CC0 recording from assets/sfx/<kind>/ (studio/sound_library.py), or None."""
+    d = os.path.join(os.path.dirname(HERE), "assets", "sfx", kind)
+    if kind not in _LIB:
+        files = sorted(f for f in os.listdir(d) if f.endswith(".wav")) if os.path.isdir(d) else []
+        _LIB[kind] = files
+    if not _LIB[kind]:
+        return None
+    import soundfile as _sf
+    a, sr = _sf.read(os.path.join(d, _LIB[kind][int(rng.integers(len(_LIB[kind])))]), dtype="float32")
+    a = a.reshape(-1) if a.ndim == 1 else a.mean(axis=1)
+    if sr != SR:
+        from math import gcd
+        from scipy.signal import resample_poly
+        g = gcd(SR, sr)
+        a = resample_poly(a, SR // g, sr // g).astype(np.float32)
+    return a
+
+
+def loop_to(a, n, fade=None):
+    """Loop a recording to n samples with crossfades (no clicks at the joins)."""
+    fade = fade or min(len(a) // 4, SR)
+    if len(a) >= n:
+        return a[:n]
+    out = np.zeros(n, np.float32)
+    ramp = np.linspace(0, 1, fade, dtype=np.float32)
+    pos = 0
+    while pos < n:
+        seg = a.copy()
+        if pos:
+            seg[:fade] *= ramp
+        seg[-fade:] *= ramp[::-1]
+        e = min(n, pos + len(seg))
+        out[pos:e] += seg[:e - pos]
+        pos += len(seg) - fade
+    return out
+
+
+AMB_LEVEL = {"room": 0.35, "rain": 0.6, "crowd": 0.5, "city": 0.45, "night": 0.45, "waves": 0.55}
+
+
 def ambience(kind, n, rng):
+    rec = library_clip(kind, rng)
+    if rec is not None and len(rec) > SR:  # a real place sounds like a real place
+        start = int(rng.integers(max(1, len(rec) // 2)))
+        return loop_to(np.roll(rec, -start), n) * AMB_LEVEL.get(kind, 0.4)
     noise = rng.normal(0, 1, n).astype(np.float32)
     tt = np.arange(n) / SR
     if kind == "rain":
@@ -427,6 +475,10 @@ def ambience(kind, n, rng):
 
 
 def sfx(kind, rng):
+    rec = library_clip(kind, rng)
+    if rec is not None:
+        rec = rec[: int(3 * SR)]
+        return rec * np.minimum(1, (len(rec) - np.arange(len(rec))) / (0.05 * SR)) * 0.6
     if kind == "chime":
         n = int(1.2 * SR)
         t = np.arange(n) / SR
