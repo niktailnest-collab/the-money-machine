@@ -551,7 +551,9 @@ def to_line(r, chars):
     return line
 
 
-def write(slug, notes=""):
+def write(slug, notes="", judge_mode="inline"):
+    """judge_mode: "inline" (draft and judge here), "skip" (draft only: on Kaggle, where only our own model runs),
+    "only" (judge an existing draft here, patch it, and if it fails mark the weak chapters for a rewrite)."""
     d = os.path.join(ROOT, "episodes", slug)
     research = json.load(open(os.path.join(d, "research.json"), encoding="utf-8"))
     if research.get("version") != 2:
@@ -601,14 +603,23 @@ def write(slug, notes=""):
     # chapters
     chapters, used = [], set()
     done = prog.setdefault("chapters", {})
+    rewrite = prog.pop("rewrite", {}) if judge_mode != "only" else {}
+    for k, why in rewrite.items():  # the last judge asked for these chapters to be rewritten
+        if k in done:
+            done[k]["notes"] = why
+            done[k]["old_score"] = done[k]["score"]
+            del done[k]["rows"]
     for i, ch in enumerate(sp["chapters"]):
         prefix = chr(ord("A") + i)
         last = i == len(sp["chapters"]) - 1
-        if str(i) not in done:
+        if str(i) not in done or "rows" not in done[str(i)]:
+            if judge_mode == "only":
+                raise SystemExit(f"chapter {i + 1} isn't written yet")
             so_far = "\n".join(f"{c['n']}. {c['title']}: {done[str(j)]['summary']}" for j, c in enumerate(sp["chapters"][:i])
                                if str(j) in done)
             nxt = sp["chapters"][i + 1]["title"] + ": " + sp["chapters"][i + 1].get("question", "") if not last else "(end)"
-            best = write_chapter(sp, research, ch, so_far, used, voices, outline, name_to_id, last, nxt)
+            best = write_chapter(sp, research, ch, so_far, used, voices, outline, name_to_id, last, nxt,
+                                 notes=done.get(str(i), {}).get("notes", ""))
             if not best:
                 raise RuntimeError(f"chapter {ch['n']}: no draft")
             sc, rows, caps, probs, _ = best
@@ -623,7 +634,7 @@ def write(slug, notes=""):
         chapters.append((ch, rows))
 
     # judge and improve (at most 2 rounds of chapter rewrites)
-    for rnd in range(3):
+    for rnd in range(3 if judge_mode == "inline" else (1 if judge_mode == "only" else 0)):
         if prog.get("judge", {}).get("round") == rnd + 1:
             j = prog["judge"]
         else:
@@ -648,6 +659,15 @@ def write(slug, notes=""):
         if passes(j) or rnd == 2:
             break
         weak = [w for w in (j.get("weak_chapters") or []) if isinstance(w, dict)][:2]
+        if judge_mode == "only":  # the rewrite happens on Kaggle: leave the notes for the next writing run
+            for w in weak:
+                try:
+                    prog.setdefault("rewrite", {})[str(int(w.get("n", 0)) - 1)] = str(w.get("notes", ""))
+                except (TypeError, ValueError):
+                    pass
+            prog["judge_rounds"] = prog.get("judge_rounds", 0) + 1
+            save()
+            break
         for w in weak:
             try:
                 n = int(w.get("n", 0))
@@ -678,9 +698,10 @@ def write(slug, notes=""):
     lay = prog.setdefault("layout", {})
     for i, (ch, rows) in enumerate(chapters):
         prefix = chr(ord("A") + i)
-        if str(i) not in lay or lay[str(i)].get("ids") != [r["id"] for r in rows]:
+        key = [r["id"] + " " + r["spk"] for r in rows]  # same lines and speakers -> the layout still fits
+        if str(i) not in lay or lay[str(i)].get("ids") != key:
             bts, new = layout(ch, rows, done[str(i)]["caps"], chars, library, prefix)
-            lay[str(i)] = {"beats": bts, "shots": new, "ids": [r["id"] for r in rows]}
+            lay[str(i)] = {"beats": bts, "shots": new, "ids": key}
             save()
         library.update(lay[str(i)]["shots"])
         bts = json.loads(json.dumps(lay[str(i)]["beats"]))
@@ -712,7 +733,10 @@ def write(slug, notes=""):
     sb = fix_cast(sb)
     problems = SB.check(sb, draft=True)
     j = prog.get("judge")
-    if not passes(j):
+    if judge_mode == "skip":
+        prog["needs_judge"] = True
+        save()
+    elif not passes(j):
         problems.append(f"the script didn't reach the quality bar (judge average {j and j.get('average')}, lowest "
                         f"{j and j.get('min')}, policy {j and j.get('scores', {}).get('policy')})")
     must = [t for k in done for t in done[k]["problems"] if not t.startswith(("too long", "line too long"))]
@@ -729,7 +753,13 @@ def write(slug, notes=""):
 
 
 if __name__ == "__main__":
-    s, left = write(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "")
+    mode = "inline"
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if "--draft-only" in sys.argv:
+        mode = "skip"
+    if "--judge-only" in sys.argv:
+        mode = "only"
+    s, left = write(args[0], args[1] if len(args) > 1 else "", judge_mode=mode)
     from studio.writer import script_text
     print(script_text(s))
     print("\nproblems left:", left or "none")

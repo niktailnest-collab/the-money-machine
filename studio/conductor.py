@@ -354,7 +354,10 @@ def advance(st, slug):
             if problems and v.get("auto_rewrites", 0) < 3:  # the studio's own checks decide: rewrite, don't ask
                 v["auto_rewrites"] = v.get("auto_rewrites", 0) + 1
                 print(f"[conductor] {slug}: script has {len(problems)} problems, rewrite {v['auto_rewrites']}", flush=True)
-                start_write(st, slug, "Fix these problems: " + "; ".join(problems[:15]))
+                if os.path.exists(os.path.join(d, "writer_log.json")) and sb.get("kind") == "long":
+                    start_write(st, slug, v.get("notes", ""))  # screenwriter v2 keeps its progress; the judge's
+                else:                                          # notes mark the chapters to rewrite
+                    start_write(st, slug, "Fix these problems: " + "; ".join(problems[:15]))
                 return
             if problems:
                 say(f"⚠️ {v.get('title', slug)}: after 3 rewrites the script still doesn't meet the quality bar, so "
