@@ -121,37 +121,40 @@
   {
    "kind": "tool_short",
    "name": "SpeakZ.ai"
+  },
+  {
+   "kind": "tool_short",
+   "name": "Speakz"
   }
  ],
  "bot": "moneymachinestudio_bot",
  "tools_auto_day": "2026-12-15",
- "tools_run": 49425019855,
+ "tools_run": null,
  "tools": [
   {
-   "tool": "SpeakZ.ai",
-   "hook": "Instantly dub any video into any language so you and your kids can enjoy foreign content together",
+   "tool": "Speakz",
+   "hook": "Dubs foreign language videos in real time so you and your kids can watch any content easily.",
    "url": "https://speakz.ai"
   },
   {
    "tool": "Privacy Parrot",
-   "hook": "Let an AI read privacy policies and reveal which sites are selling your data",
+   "hook": "Instantly reads complex privacy policies to warn you if a site sells your personal data.",
    "url": "http://www.privacyparrot.com"
   },
   {
    "tool": "Offlane AI",
-   "hook": "Run powerful AI models locally in your browser with WebGPU—no uploads, full privacy",
+   "hook": "Runs powerful AI tools directly in your browser completely offline with zero data uploads.",
    "url": "https://offlaneai.com/"
   },
   {
-   "tool": "Ruminate",
-   "hook": "Break down dense articles and research papers with an AI reading assistant that explains the tough parts",
-   "url": "https://tryruminate.com/"
+   "tool": "WikiTimeline",
+   "hook": "Automatically creates and compares interactive visual timelines for any historical topic or event.",
+   "url": "https://wiki-timeline.com"
   },
   {
-   "tool": "Pods.ee",
-   "hook": "Turn any podcast into searchable snippets and quick summaries, perfect for busy listeners",
+   "tool": "Podsee",
+   "hook": "Summarizes long podcast episodes and lets you search for key insights instantly.",
    "url": "https://pods.ee/"
   }
- ],
- "tools_auto": true
+ ]
 }
