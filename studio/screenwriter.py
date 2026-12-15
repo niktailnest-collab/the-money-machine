@@ -503,7 +503,7 @@ def layout(ch, rows, caps, chars, library, prefix):
     for attempt in range(3):
         try:
             r = gen(LAYOUT.format(chars=ch_desc, library=lib, lines=lines, captions=capt), want_json=True,
-                    max_tokens=6000)
+                    max_tokens=6000, job="layout")
         except ai.AIUnavailable:
             raise
         except Exception as e:

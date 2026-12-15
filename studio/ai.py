@@ -108,6 +108,24 @@ def _gemini(model, prompt, want_json, search, images, max_tokens, temperature=0.
     return text
 
 
+def _ollama(model, prompt, want_json, max_tokens, temperature):
+    """Our own model on the Kaggle GPU (Ollama's native API). Thinking is switched off: in the 15 Dec 2026 test two
+    models spent the whole answer budget thinking and returned nothing."""
+    global last_finish
+    body = {"model": model, "stream": False, "think": False,
+            "messages": [{"role": "user", "content": prompt}],
+            "options": {"num_ctx": int(os.environ.get("LOCAL_LLM_CTX", "16384")), "temperature": temperature,
+                        "num_predict": max_tokens}}
+    if want_json:
+        body["format"] = "json"
+    r = _post(os.environ["LOCAL_LLM_URL"].rstrip("/") + "/api/chat", body, {}, timeout=3600)
+    last_finish = r.get("done_reason", "")
+    if last_finish == "length":
+        print(f"[ai] {model}: answer cut off at {max_tokens} tokens", flush=True)
+    text = r.get("message", {}).get("content", "")
+    return re.sub(r"<think>.*?</think>", "", text, flags=re.S).strip()
+
+
 def _openai_style(url, key, model, prompt, want_json, max_tokens, images=None, temperature=0.7, effort=None):
     global last_finish
     content = prompt
@@ -200,8 +218,12 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
         flash = [o for o in order if o[0] == "gemini" and "lite" not in o[1]]
         order = lite + [o for o in order if o[0] != "gemini"] + flash
     if os.environ.get("LOCAL_LLM_URL") and not images and not search and job != "judge":
-        # on Kaggle: our own open model on the GPU (no daily limit). Judging stays with a different model family.
-        order = [("local", os.environ.get("LOCAL_LLM_MODEL", "local"))] + order
+        # on Kaggle: our own open models on the GPU (no daily limit). Judging stays with a different model family.
+        # Writing: LOCAL_LLM_MODEL (Gemma 4 31B, best in the 15 Dec 2026 test); structured layout work:
+        # LOCAL_LLM_FAST (Qwen3 30B-A3B, 7x faster).
+        m = os.environ.get("LOCAL_LLM_FAST") if job == "layout" and os.environ.get("LOCAL_LLM_FAST") else \
+            os.environ.get("LOCAL_LLM_MODEL", "local")
+        order = [("local", m)] + order
     order = [o for o in order if o not in _spent]
     effort = "low" if (job == "bulk" or want_json) else "medium"
     for kind, model in order:
@@ -212,9 +234,7 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
         for attempt in range(retries + 1):
             try:
                 if kind == "local":
-                    text = _openai_style(os.environ["LOCAL_LLM_URL"].rstrip("/") + "/chat/completions", "local",
-                                         model, prompt, want_json, max_tokens, temperature=temperature)
-                    text = re.sub(r"<think>.*?</think>", "", text, flags=re.S).strip()
+                    text = _ollama(model, prompt, want_json, max_tokens, temperature)
                 elif kind == "gemini":
                     text = _gemini(model, prompt, want_json, search, images, max_tokens, temperature)
                 elif kind == "groq":

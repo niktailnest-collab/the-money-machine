@@ -48,7 +48,7 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "niktailnest-collab/the-money-machine
 NOW = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0, tzinfo=None).isoformat() + "Z"
 SITE = "https://niktailnest-collab.github.io/the-money-machine/"  # the owner's studio website (site/, GitHub Pages)
 SITE_DIRTY = {"on": False}  # something new to review: rebuild the website at the end of this round
-STEP_TIMEOUT_H = {"write": 5, "thumb_plan": 1, "thumb_paint": 4, "thumb_make": 1, "research": 3, "cast": 8, "paint": 12, "pick": 2, "cut": 6, "upload": 2}
+STEP_TIMEOUT_H = {"draft": 13, "judge": 2, "write": 5, "thumb_plan": 1, "thumb_paint": 4, "thumb_make": 1, "research": 3, "cast": 8, "paint": 12, "pick": 2, "cut": 6, "upload": 2}
 
 
 # ---------------------------------------------------------------- small helpers
@@ -161,6 +161,9 @@ def start_write(st, slug, notes=""):
         rp = os.path.join(ROOT, "episodes", slug, "research.json")
         v2 = os.path.exists(rp) and json.load(open(rp)).get("version") == 2
         tool = "screenwriter.py" if v2 else "longform.py"
+        if v2:  # drafted on the Kaggle GPU (our own model, no daily limit), then judged online (step "judge")
+            start_kaggle(st, slug, "write")
+            return
     write_file("ops/STEP", f'{tool} {slug} "{notes}"\n# {NOW}\n')
     commit_push(f"Conductor: write {slug}")
     set_step(v, "write", dispatch("studio_step.yml"))
@@ -170,7 +173,7 @@ def start_kaggle(st, slug, job, lines="", shots=""):
     v = st["videos"][slug]
     write_file("kaggle/RUN", f"{job}\n{slug}\n{lines}\n{shots}\n")
     commit_push(f"Conductor: Kaggle {job} for {slug}")
-    set_step(v, {"cast": "cast", "thumb": "thumb_paint"}.get(job, "paint"), dispatch("kaggle_run.yml"))
+    set_step(v, {"cast": "cast", "thumb": "thumb_paint", "write": "draft"}.get(job, "paint"), dispatch("kaggle_run.yml"))
 
 
 def start_pick(st, slug, tag):
@@ -214,6 +217,9 @@ def retry(st, slug):
     step = v.pop("retry_step")
     v.pop("retry_at", None)
     {"research": lambda: start_research(st, slug), "write": lambda: start_write(st, slug, v.get("notes", "")),
+     "draft": lambda: start_kaggle(st, slug, "write"),
+     "judge": lambda: (write_file("ops/STEP", f"screenwriter.py {slug} --judge-only\n# {NOW}\n"),
+                       commit_push(f"Conductor: judge {slug}"), set_step(v, "judge", dispatch("studio_step.yml"))),
      "pick": lambda: start_pick(st, slug, v["kaggle_tag"]), "cut": lambda: start_cut(st, slug),
      "cast": lambda: start_kaggle(st, slug, "cast"), "paint": lambda: start_kaggle(st, slug, "film"),
      "thumb_plan": lambda: start_thumb_plan(st, slug), "thumb_paint": lambda: start_kaggle(st, slug, "thumb"),
@@ -314,7 +320,34 @@ def advance(st, slug):
             set_step(v, "stopped")
             return
         start_write(st, slug)
-    elif v["step"] == "write":
+    elif v["step"] == "draft":
+        import zipfile
+        tag = latest_release(f"kaggle-write-{slug}", v.get("since"))
+        tmp = "/tmp/draft_dl"
+        gh("release", "download", tag, "--repo", REPO, "-p", "outputs.zip", "-D", tmp, "--clobber")
+        z = zipfile.ZipFile(os.path.join(tmp, "outputs.zip"))
+        names = set(z.namelist())
+        got = []
+        for f in ("storyboard.json", "writer_progress.json", "writer_log.json"):
+            src = next((n for n in (f"out/{f}", f) if n in names), None)
+            if src:
+                open(os.path.join(d, f), "wb").write(z.read(src))
+                got.append(f)
+        if "writer_progress.json" not in got:
+            v["fails"] = v.get("fails", 0) + 1
+            print(f"[conductor] {slug}: the Kaggle writer returned no script ({tag})", flush=True)
+            if v["fails"] <= 2:
+                start_kaggle(st, slug, "write")
+            else:
+                say(f"❌ {v.get('title', slug)}: the script writer on Kaggle failed 3 times. Details: "
+                    f"https://github.com/{REPO}/releases/tag/{tag}")
+                set_step(v, "write_failed")
+            return
+        commit_push(f"Conductor: draft for {slug} from {tag}")
+        write_file("ops/STEP", f"screenwriter.py {slug} --judge-only\n# {NOW}\n")
+        commit_push(f"Conductor: judge {slug}")
+        set_step(v, "judge", dispatch("studio_step.yml"))
+    elif v["step"] in ("write", "judge"):
         from studio import storyboard as SB, writer
         sb = json.load(open(os.path.join(d, "storyboard.json")))
         lg = os.path.join(d, "writer_log.json")
@@ -473,7 +506,7 @@ def queue_or_start(st, item):
     return start_video(st, item)
 
 
-AI_STEPS = ("research", "write", "thumb_plan")
+AI_STEPS = ("research", "write", "judge", "thumb_plan")
 
 
 def ai_step_running(st, me):
