@@ -87,6 +87,52 @@ for j in jobs:
 '''
 
 
+def upscale_picked(W, OUT, factor=2):
+    """Crisp line art (audit, 15 Dec 2026: the soft upscaled look was the main 'AI video' tell): the chosen take of
+    every shot goes through Real-ESRGAN x4plus_anime_6B (BSD-3) and is saved at 2x (2560x1440 from 1280x720);
+    its depth map is resized to match and the picker's face boxes (pixels) are scaled with it."""
+    import json
+    import os
+    import subprocess
+    import cv2
+    import numpy as np
+    import torch
+    pp = f"{OUT}/kaggle_pick.json"
+    if not os.path.exists(pp):
+        return
+    subprocess.run("pip install -q spandrel", shell=True)
+    wpath = f"{W}/anime6b.pth"
+    subprocess.run(f"wget -q -O {wpath} https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.2.4/"
+                   "RealESRGAN_x4plus_anime_6B.pth", shell=True)
+    import spandrel
+    model = spandrel.ModelLoader().load_from_file(wpath).model.cuda().eval().half()
+    pick = json.load(open(pp))
+    done = 0
+    for sid, p in pick.items():
+        if not isinstance(p, dict) or str(p.get("take", "")) in ("", "x") or p.get("src"):
+            continue
+        f = f"{OUT}/shots/{sid}_{p['take']}.png"
+        if not os.path.exists(f):
+            continue
+        img = cv2.imread(f)
+        h, w = img.shape[:2]
+        with torch.no_grad():
+            x = torch.from_numpy(img[:, :, ::-1].copy()).permute(2, 0, 1)[None].cuda().half() / 255
+            y = model(x).clamp(0, 1)[0].permute(1, 2, 0).float().cpu().numpy()
+        y = cv2.resize((y[:, :, ::-1] * 255).astype(np.uint8), (w * factor, h * factor), interpolation=cv2.INTER_AREA)
+        cv2.imwrite(f, y)
+        d = f"{OUT}/shots/{sid}_{p['take']}_depth.png"
+        if os.path.exists(d):
+            dm = cv2.imread(d, cv2.IMREAD_UNCHANGED)
+            cv2.imwrite(d, cv2.resize(dm, (w * factor, h * factor), interpolation=cv2.INTER_CUBIC))
+        if isinstance(p.get("face"), list):
+            p["face"] = [v * factor for v in p["face"]]
+        p["upscaled"] = factor
+        done += 1
+    json.dump(pick, open(pp, "w"), indent=1)
+    print(f"upscaled {done} chosen pictures x{factor}", flush=True)
+
+
 def pick_on_gpu(W, OUT):
     """Judge every painted take right here with the GPU's own vision AI (studio/local_vl.py): no outside quota.
     Writes OUT/kaggle_pick.json + kaggle_pick_report.md for the pick workflow."""
@@ -211,6 +257,12 @@ def main():
             pick_on_gpu(W, OUT)
         except Exception as e:  # the GitHub picker (online AIs) is the backup
             print("GPU picker failed:", type(e).__name__, e, flush=True)
+        try:
+            tu = time.time()
+            upscale_picked(W, OUT)
+            log("upscale_s", round(time.time() - tu, 1))
+        except Exception as e:  # never lose the film over the upscaler: the original pictures are kept
+            print("upscaler failed:", type(e).__name__, e, flush=True)
         log("pick_s", round(time.time() - tp, 1))
     log("total_s", round(time.time() - t0, 1))
     sh(f"rm -rf {W}/cbenv /root/.cache/uv {W}/*.py {W}/*.json {W}/*.wav {W}/*.png")
