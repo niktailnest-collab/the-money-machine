@@ -3199,20 +3199,28 @@
   "https://www.starterstory.com/typingmind-breakdown"
  ],
  "recap": [
-  "Quit a high-paying corporate job with two years of savings.",
-  "Built and sold several small macOS and Twitter tools.",
-  "Launched TypingMind as a static web app wrapper for AI.",
-  "Scaled the business from one-time payments to B2B subscriptions.",
-  "Reached a million-dollar annual revenue run rate.",
-  "Started prototyping a new email client using AI agents."
+  "Tony resigned from his software engineering job to build independent products.",
+  "He launched and sold multiple micro-SaaS tools like DevUtils and Black Magic.",
+  "He built TypingMind in a single day after OpenAI released their API.",
+  "TypingMind grew rapidly through viral traction and a B2B team model.",
+  "The business scaled beyond $1 million in annual recurring revenue."
  ],
  "trailer": {
-  "hook": "From corporate salary to million-dollar AI business",
+  "hook": "How a one-man AI wrapper hit $1 million",
   "segments": [
    [
     [
-     "D07",
-     "D08"
+     "D01",
+     "D02"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
+     "D05",
+     "D06"
     ],
     "crop",
     0.5,
@@ -3230,9 +3238,9 @@
    ],
    [
     [
-     "D19",
-     "D20",
-     "D21"
+     "E06",
+     "E07",
+     "E08"
     ],
     "crop",
     0.5,
@@ -3240,9 +3248,17 @@
    ],
    [
     [
-     "E06",
-     "E08",
-     "E14"
+     "E14",
+     "E15"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
+     "F17",
+     "F18"
     ],
     "crop",
     0.5,
@@ -3252,15 +3268,6 @@
     [
      "F20",
      "F21"
-    ],
-    "crop",
-    0.5,
-    null
-   ],
-   [
-    [
-     "G29",
-     "G30"
     ],
     "crop",
     0.5,
