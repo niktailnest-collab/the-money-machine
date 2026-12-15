@@ -5,6 +5,13 @@ real info on the journey and exactly how it was done, current, with good looks a
 great script. Shorts: one trailer per film; one extra Short only after release if viewers' data and the AI agree it
 is truly the best moment (done: `shorts_plan.py peak`, `shorts_peak.yml`). AI-tool Shorts paused.
 
+Owner, 15 Dec 2026 (later): fully automatic until the finished film. The owner only gets a Telegram link when a film
+is ready, watches it, picks the thumbnail, and approves / asks for a remake / says no. No script or cast review:
+the studio's own checks decide (script rewritten up to 3 times, else stopped; faces picked by a vision judge, voices
+by the cast job's ranking). Telegram only sends finished work, uploads and real problems (`say()` filter).
+`data/settings.json` "owner_reviews": "all" brings the old reviews back. So the script checks must be strong enough
+to ship without a human reading the script: that is the core of Phase 2.
+
 Four reviews were run (script-craft research, script-pipeline audit, visuals/audio audit, free-AI capacity). Both
 long videos (typingmind, photo-ai) are stopped until the rebuild is done; their research is redone from scratch.
 

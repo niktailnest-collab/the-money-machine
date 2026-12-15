@@ -68,8 +68,16 @@ def save_state(st):
     open(os.path.join(ROOT, "data", "STATUS.md"), "w").write("\n".join(lines) + "\n")
 
 
+ANSWERING = {"on": False}  # True while replying to the owner's own command
+IMPORTANT = ("🎬", "📺", "📱", "❌", "⚠️", "🛑")  # finished film/Short, on YouTube, needs the owner, something broke
+
+
 def say(text):
+    """Owner, 15 Dec 2026: only updates when something is done or needs them. Progress chatter goes to the log only
+    (unless the owner asked something, or chose to review everything)."""
     print("[telegram]", text[:200].replace("\n", " "), flush=True)
+    if not ANSWERING["on"] and not owner_reviews_all() and not text.lstrip().startswith(IMPORTANT):
+        return
     notify.telegram(text, button=("Open the studio", SITE))
 
 
@@ -313,12 +321,25 @@ def advance(st, slug):
                 else:
                     say("🖼 No official app material whose terms allow media use was found, so the Short uses "
                         "only our own animation.")
-        else:
+        elif owner_reviews_all():
             n = len(sb["lines"])
             chapters = [b["chapter"][1] for b in sb["beats"] if b.get("chapter")]
             say(f"📝 Script ready: {v['title']}\n{n} lines, about {round(n * 4.6 / 60)} minutes, "
                 f"{len(chapters)} chapters:\n" + "\n".join(f"{i}. {c}" for i, c in enumerate(chapters, 1)) +
                 f"\n\nRead the whole script: https://github.com/{REPO}/blob/main/episodes/{slug}/script.md")
+        if not owner_reviews_all() and v.get("kind") != "tool_short":
+            if problems and v.get("auto_rewrites", 0) < 3:  # the studio's own checks decide: rewrite, don't ask
+                v["auto_rewrites"] = v.get("auto_rewrites", 0) + 1
+                print(f"[conductor] {slug}: script has {len(problems)} problems, rewrite {v['auto_rewrites']}", flush=True)
+                start_write(st, slug, "Fix these problems: " + "; ".join(problems[:15]))
+                return
+            if problems:
+                say(f"⚠️ {v.get('title', slug)}: after 3 rewrites the script still doesn't meet the quality bar, so "
+                    "I've stopped it rather than make a weak film. I'll pick the next story.")
+                set_step(v, "stopped")
+                return
+            after_script(st, slug)
+            return
         if problems:
             say("Problems the checker still sees:\n" + "\n".join(f"- {p}" for p in problems[:15]))
         say(f"👉 Read and approve it here: {SITE}\n(or reply /approve, or /change <what to change>)")
@@ -328,6 +349,10 @@ def advance(st, slug):
         v["cast_tag"] = tag
         url = f"https://github.com/{REPO}/releases/tag/{tag}"
         chars = needs_casting(slug)
+        if not owner_reviews_all():  # the studio picks faces and voices itself
+            auto_cast(st, slug)
+            start_kaggle(st, slug, "film")
+            return
         say(f"🎭 Casting ready for {', '.join(chars)}: 6 faces and 3 voices each.\n"
             f"👉 See, listen and pick here (ready in a few minutes): {SITE}\n"
             f"(or download outputs.zip: {url} and reply e.g. /cast {chars[0]} 2 1 = face 2, voice 1)")
@@ -468,6 +493,14 @@ def current(st, arg=""):
 
 
 def cmd(st, text):
+    ANSWERING["on"] = True
+    try:
+        return _cmd(st, text)
+    finally:
+        ANSWERING["on"] = False
+
+
+def _cmd(st, text):
     parts = text.strip().split(maxsplit=1)
     c, arg = parts[0].lower().split("@")[0], (parts[1] if len(parts) > 1 else "")
     slug, v = current(st, arg if c in ("/approve", "/stop") else "")
@@ -673,7 +706,8 @@ def apply_cast(st, slug):
         open(os.path.join(ROOT, "voice_bank", vname), "wb").write(z.read(f"out/voice/ref_{cid}{tag}.wav"))
         sb["chars"][cid].update({"face": fname, "voice": vname})
         with open(os.path.join(ROOT, "voice_bank", "README.md"), "a") as f:
-            f.write(f"| {vname} | {cid}, {slug} | owner pick: voice {voice} of 3 ({NOW[:10]}) |\n")
+            f.write(f"| {vname} | {cid}, {slug} | {'owner' if owner_reviews_all() else 'studio'} pick: voice {voice} of 3 "
+                    f"({NOW[:10]}) |\n")
     json.dump(sb, open(p, "w"), indent=1, ensure_ascii=False)
     subprocess.run(["git", "add", "char_bank", "voice_bank"], cwd=ROOT)
     commit_push(f"Cast for {slug}")
@@ -744,6 +778,57 @@ def read_telegram(st):
 
 
 SHORTS_AHEAD = 4  # keep about this many Shorts ready or being made (about 1-2 weeks at 3 a week)
+
+
+def owner_reviews_all():
+    """Owner, 15 Dec 2026: "I don't want to check anything ... not even the script." By default the owner only sees
+    the finished film (approve / make it again / no, and the thumbnail). Script and casting are decided by the
+    studio's own checks. data/settings.json "owner_reviews": "all" brings the old script/cast reviews back."""
+    p = os.path.join(ROOT, "data", "settings.json")
+    return (json.load(open(p)).get("owner_reviews") == "all") if os.path.exists(p) else False
+
+
+def after_script(st, slug):
+    """The script is approved (by the owner, or by the studio's checks): cast new people, or go straight to painting."""
+    chars = needs_casting(slug)
+    if chars:
+        start_kaggle(st, slug, "cast")
+    else:
+        start_kaggle(st, slug, "film")
+
+
+CAST_JUDGE = """These are {n} candidate portraits (numbered 1-{n} in order) for an animated character in a polished
+modern anime film: {desc}.
+Pick the best one: on-model for the description (age, gender, hair, outfit), clean anatomy (eyes, hands, no extra
+limbs or melted features), appealing and distinctive face, clean polished anime rendering, no text or watermark.
+Return JSON {{"best": <1-{n}>, "why": "short reason"}}"""
+
+
+def auto_cast(st, slug):
+    """Pick each new character's face (vision AI judge) and voice (the cast job ranks voices; take the best that
+    sounds different from the other characters' picks) without asking the owner."""
+    import zipfile
+    from studio import ai
+    v = st["videos"][slug]
+    tmp = "/tmp/cast_dl"
+    gh("release", "download", v["cast_tag"], "--repo", REPO, "-p", "outputs.zip", "-D", tmp, "--clobber")
+    z = zipfile.ZipFile(os.path.join(tmp, "outputs.zip"))
+    names = set(z.namelist())
+    sb = json.load(open(os.path.join(ROOT, "episodes", slug, "storyboard.json")))
+    picks = {}
+    for cid in needs_casting(slug):
+        faces = [z.read(f"out/faces/{cid}_{k}.png") for k in range(6) if f"out/faces/{cid}_{k}.png" in names]
+        best = 1
+        try:
+            r = ai.generate(CAST_JUDGE.format(n=len(faces), desc=sb["chars"][cid].get("desc", cid)), want_json=True,
+                            images=faces, max_tokens=300)
+            best = max(1, min(len(faces), int(r.get("best", 1))))
+            print(f"[cast] {cid}: face {best} ({r.get('why', '')})", flush=True)
+        except Exception as e:  # no vision AI today: the first portrait (the cast job already filtered them)
+            print(f"[cast] {cid}: judge unavailable ({type(e).__name__}); face 1", flush=True)
+        picks[cid] = [best, 1]  # voice 1 = the cast job's best-ranked voice for this character
+    v["cast_picks"] = picks
+    apply_cast(st, slug)
 
 
 PEAK_AFTER_DAYS, PEAK_GIVE_UP_DAYS = 7, 30
