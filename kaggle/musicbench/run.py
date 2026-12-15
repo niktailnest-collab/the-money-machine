@@ -13,7 +13,7 @@ ONLY_LINES = ""
 ONLY_SHOTS = ""
 W = "/kaggle/working"
 OUT = f"{W}/out"
-SRC = f"{W}/ace"
+SRC = "/tmp/ace"  # outside /kaggle/working, so the big model files are not part of the outputs
 MOODS = {
     "intro": "warm cinematic documentary underscore, soft felt piano, light strings, gentle pulse, hopeful, 84 bpm, "
              "instrumental, no vocals, background music for narration",
