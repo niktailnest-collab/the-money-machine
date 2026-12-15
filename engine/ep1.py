@@ -298,8 +298,9 @@ def end_card():
     return np.asarray(img).astype(np.float32) / 255
 
 
-def caption_chunks(text, vs, ve):
-    """Split a line into short caption chunks timed by word count."""
+def caption_chunks(text, vs, ve, times=None):
+    """Split a line into short caption chunks. Timed by the real spoken words when `times` is given (start of each
+    spoken word, seconds from vs), else by word count."""
     words = text.split()
     chunks, cur = [], []
     for w in words:
@@ -314,6 +315,17 @@ def caption_chunks(text, vs, ve):
             chunks.append(cur)
     n = sum(len(c) for c in chunks)
     out, t = [], vs
+    if times and len(times) >= 2:
+        # chunk k starts when the same share of the spoken words has been said (subtitle and spoken words differ:
+        # "$1,000" is said as "one thousand dollars"), so pauses in the voice move the captions too
+        done = 0
+        for k, c in enumerate(chunks):
+            f0 = done / n
+            done += len(c)
+            s = vs + times[min(len(times) - 1, int(f0 * len(times)))] if k else vs
+            e = vs + times[min(len(times) - 1, int(done / n * len(times)))] if done < n else ve
+            out.append((s, max(e, s + 0.4), " ".join(c)))
+        return out
     for c in chunks:
         d = (ve - vs) * len(c) / n
         out.append((t, t + d, " ".join(c)))

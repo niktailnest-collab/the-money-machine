@@ -81,7 +81,15 @@ for j in jobs:
         if score > 0.97:
             break
     sf.write(f"{OUT}/{j['name']}.wav", best[1], m.sr)
-    qc[j["name"]] = {"score": round(best[0], 3), "heard": best[2], "take": best[3], "s": round(time.time() - t, 1)}
+    words = []
+    try:  # when each word is spoken, so subtitles follow the voice (pauses included)
+        ch = asr({"raw": best[1], "sampling_rate": m.sr}, return_timestamps="word").get("chunks", [])
+        words = [[round(c["timestamp"][0], 2), round(c["timestamp"][1] or c["timestamp"][0], 2)] for c in ch
+                 if c.get("timestamp") and c["timestamp"][0] is not None]
+    except Exception as e:
+        print("word timing failed:", type(e).__name__, flush=True)
+    qc[j["name"]] = {"score": round(best[0], 3), "heard": best[2], "take": best[3], "s": round(time.time() - t, 1),
+                     "words": words}
     print(j["name"], qc[j["name"]], flush=True)
     json.dump(qc, open(f"{OUT}/qc.json", "w"), indent=1)
 '''

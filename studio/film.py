@@ -118,6 +118,10 @@ def clean_voice(a, level=0.11):
     return np.tanh(a * 1.1) / np.tanh(1.1)  # soft safety limiter
 
 
+TRIM = {}
+QC = {}  # voice QC from the Kaggle job (word timings per line)
+
+
 def load_voices(kdir, variants=None):
     out = {}
     for lid in LINES:
@@ -128,6 +132,7 @@ def load_voices(kdir, variants=None):
         a, sr = sf.read(p if os.path.exists(p) else os.path.join(kdir, "voice", f"{lid}.wav"), dtype="float32")
         a = np.asarray(a, np.float32).reshape(-1)
         idx = np.where(np.abs(a) > 0.012)[0]
+        TRIM[lid] = max(0, idx[0] - int(0.03 * sr)) / sr  # seconds cut from the start (for word timings)
         a = a[max(0, idx[0] - int(0.03 * sr)): idx[-1] + int(0.12 * sr)]
         if sr != SR:  # proper band-limited resampling (linear interpolation dulled the voices' top end)
             from math import gcd
@@ -402,6 +407,9 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
     os.makedirs(tmp, exist_ok=True)
     pick = json.load(open(os.path.join(EPDIR, "pick.json")))
     voices = load_voices(kdir, pick.get("voices"))
+    global QC
+    qp = os.path.join(kdir, "voice", "qc.json")
+    QC = json.load(open(qp)) if os.path.exists(qp) else {}
     beats, total = build_timeline(voices)
     print(f"[film] {len(beats)} beats, {total:.1f}s", flush=True)
 
@@ -504,7 +512,8 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
     for b in beats:
         for lid, vs, ve in b["lines"]:
             spk = LINES[lid][1]
-            for s, e, tx in caption_chunks(LINES[lid][3] or LINES[lid][2], vs, ve + 0.25):
+            wt = [max(0.0, w[0] - TRIM.get(lid, 0)) for w in QC.get(lid, {}).get("words", [])]
+            for s, e, tx in caption_chunks(LINES[lid][3] or LINES[lid][2], vs, ve + 0.25, wt or None):
                 subs.append((s, e, tx, spk, lid in INNER))
     silent = os.path.join(tmp, "silent.mp4")
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
