@@ -96,8 +96,8 @@ def more_sfx(kind, rng):
     return sfx(kind, rng)
 
 
-def clean_voice(a):
-    """Every line at the same loudness and clarity: rumble cut, gentle compression, level match, presence lift."""
+def clean_voice(a, level=0.11):
+    """Clear, even voices: rumble cut, gentle compression, level match (per line emotion), presence lift."""
     # high-pass 80 Hz: removes rumble that muddies small speakers
     from scipy.signal import butter, sosfilt
     a = sosfilt(butter(2, 80, "highpass", fs=SR, output="sos"), a).astype(np.float32)
@@ -114,7 +114,7 @@ def clean_voice(a):
     env = np.sqrt(cv2.GaussianBlur((a * a).reshape(1, -1), (0, 0), 0.05 * SR).ravel())
     voiced = env > env.max() * 0.1
     rms = np.sqrt(np.mean(a[voiced] ** 2)) if voiced.any() else 0.05
-    a = a * (0.11 / (rms + 1e-9))
+    a = a * (level / (rms + 1e-9))
     return np.tanh(a * 1.1) / np.tanh(1.1)  # soft safety limiter
 
 
@@ -129,9 +129,17 @@ def load_voices(kdir, variants=None):
         a = np.asarray(a, np.float32).reshape(-1)
         idx = np.where(np.abs(a) > 0.012)[0]
         a = a[max(0, idx[0] - int(0.03 * sr)): idx[-1] + int(0.12 * sr)]
-        if sr != SR:
-            a = np.interp(np.arange(int(len(a) * SR / sr)) * sr / SR, np.arange(len(a)), a).astype(np.float32)
-        out[lid] = clean_voice(a)
+        if sr != SR:  # proper band-limited resampling (linear interpolation dulled the voices' top end)
+            from math import gcd
+            from scipy.signal import resample_poly
+            g = gcd(SR, sr)
+            a = resample_poly(a, SR // g, sr // g).astype(np.float32)
+        level = 0.11
+        if lid in INNER:
+            level *= 0.63  # thoughts sit quieter than speech (about -4 dB)
+        elif LINES[lid][4] >= 0.8:
+            level *= 1.15  # big emotional lines a little louder (+1.2 dB): keeps the film from sounding flat
+        out[lid] = clean_voice(a, level)
     return out
 
 
@@ -651,7 +659,11 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
             mix[s:e, 0] += a[: e - s] * 0.9  # every voice centred and equally loud
             mix[s:e, 1] += a[: e - s] * 0.9
             duck[max(0, s - SR // 4): min(N, e + SR // 4)] = 0.12
-    duck = np.convolve(duck, np.ones(SR // 3) / (SR // 3), mode="same")
+    k = SR // 3  # moving average via a running sum (the direct convolution took minutes on long films)
+    c = np.concatenate([[0.0], np.cumsum(duck, dtype=np.float64)])
+    lo = np.clip(np.arange(N) - k // 2, 0, N)
+    hi = np.clip(np.arange(N) + k - k // 2, 0, N)
+    duck = ((c[hi] - c[lo]) / np.maximum(1, hi - lo)).astype(np.float32)
     sc_beats = [{"mood": "lift" if b["mood"] == "title" else b["mood"], "t0": b["t0"], "t1": b["t1"]} for b in beats]
     mix += score(sc_beats, total)[:N] * duck[:, None]
     srng = np.random.default_rng(9)
@@ -671,10 +683,19 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
     wav = os.path.join(tmp, "mix.wav")
     sf.write(wav, np.clip(mix, -0.98, 0.98), SR)
     final = os.path.join(out_dir, FILM + ("_preview" if os.environ.get("FAST") == "1" else "") + ".mp4")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", wav, "-af",
-                    "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:v", "libx264", "-preset", "veryfast",
-                    "-crf", "19", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", final],
-                   check=True)
+    # two-pass loudness (measure, then apply linearly): -14 LUFS without squashing the film's dynamics
+    norm = "loudnorm=I=-14:TP=-1.5:LRA=11"
+    try:
+        m = subprocess.run(["ffmpeg", "-hide_banner", "-i", wav, "-af", norm + ":print_format=json", "-f", "null", "-"],
+                           capture_output=True, text=True).stderr
+        j = json.loads(m[m.rindex("{"):m.rindex("}") + 1])
+        norm += (f":measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}"
+                 f":measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
+    except Exception as e:
+        print(f"[film] loudness measure failed ({type(e).__name__}); single pass", flush=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", wav, "-af", norm, "-ar", "48000",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", final],
+                   check=True)  # picture copied as is (it was already encoded once)
     json.dump([{k: v for k, v in b.items() if k != "ex"} for b in beats],
               open(os.path.join(out_dir, "timeline.json"), "w"), indent=1)
     print(f"[film] done: {final} ({total:.1f}s) in {time.time() - t_start:.0f}s", flush=True)
