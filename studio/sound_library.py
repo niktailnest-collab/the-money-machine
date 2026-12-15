@@ -82,7 +82,7 @@ def main():
                 raw = os.path.join("/tmp", r["id"])
                 try:
                     with urllib.request.urlopen(urllib.request.Request(r["url"], headers=UA), timeout=60) as f:
-                        open(raw, "wb").write(f.read(30_000_000))
+                        open(raw, "wb").write(f.read(9_000_000))  # ~45-90 s is plenty for a loop
                     cut = ["-t", "90"] if min_s >= 10 else ["-t", "8"]
                     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, *cut, "-ac", "1", "-ar", "48000",
                                     "-af", "loudnorm=I=-23", os.path.join(LIB, name)], check=True)
@@ -95,11 +95,18 @@ def main():
                 got += 1
                 print(f"[sound] {name}: {r.get('title', '')[:50]} ({dur:.0f}s, {r.get('provider')})", flush=True)
                 time.sleep(1)
+        save(lic_p, rows)  # after every category, so a time-out keeps what was found
+        subprocess.run("git add assets/sfx && git commit -q -m 'Sound library: " + cat + "' && "
+                       "(git pull -q --rebase && git push -q) || true", shell=True, cwd=ROOT)
+    save(lic_p, rows)
+    print(f"[sound] library: {len(rows)} clips", flush=True)
+
+
+def save(lic_p, rows):
     with open(lic_p, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["file", "title", "creator", "source", "provider", "license"])
         w.writeheader()
         w.writerows(rows)
-    print(f"[sound] library: {len(rows)} clips", flush=True)
 
 
 if __name__ == "__main__":
