@@ -129,16 +129,7 @@
  "paused": false,
  "current": "short-notebooklm",
  "topics": [],
- "queue": [
-  {
-   "kind": "tool_short",
-   "name": "SpeakZ.ai"
-  },
-  {
-   "kind": "tool_short",
-   "name": "Speakz"
-  }
- ],
+ "queue": [],
  "bot": "moneymachinestudio_bot",
  "tools_auto_day": "2026-12-15",
  "tools_run": null,
