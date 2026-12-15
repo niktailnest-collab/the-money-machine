@@ -95,6 +95,90 @@ for j in jobs:
 '''
 
 
+MUSIC_STYLE = {
+    "lofi": "lo-fi hip hop, mellow Rhodes piano, soft brushed drums, warm bass, vinyl texture",
+    "orchestral": "cinematic orchestral, felt piano, strings, soft timpani, film score",
+    "synthwave": "modern synthwave, warm analog synths, soft arpeggios, gated drums",
+    "acoustic": "acoustic guitar, light percussion, warm upright bass, intimate",
+}
+MUSIC_MOOD = {
+    "intro": "curious, hopeful opening, gentle pulse, 84 bpm", "title": "bold title theme, confident, 96 bpm",
+    "low": "melancholic, sparse, slow, reflective, 66 bpm", "lift": "warm, rising, optimistic, 88 bpm",
+    "build": "steady build, focused, momentum, 92 bpm", "hype": "triumphant, driving, energetic, 118 bpm",
+    "tension": "tense, uncertain, minimal, low pulse, ticking, 90 bpm", "grind": "focused late-night work, "
+    "steady groove, 80 bpm", "climb": "determined, growing, layered build, 100 bpm",
+    "outro": "reflective resolution, warm, calm ending, 76 bpm",
+}
+MUSIC_SCRIPT = r'''
+import inspect, json, sys
+sys.path.insert(0, "/tmp/ace")
+from acestep.handler import AceStepHandler
+from acestep.llm_inference import LLMHandler
+from acestep.inference import GenerationParams, GenerationConfig, generate_music
+jobs = json.load(open(sys.argv[1]))
+dit = AceStepHandler()
+sig = inspect.signature(dit.initialize_service).parameters
+kw = dict(project_root="/tmp/ace", config_path="acestep-v15-turbo", device="cuda", offload_to_cpu=False)
+dit.initialize_service(**{k: v for k, v in kw.items() if k in sig})
+llm = LLMHandler()
+lsig = inspect.signature(llm.initialize).parameters
+lkw = dict(checkpoint_dir="/tmp/ace/checkpoints", lm_model_path="acestep-5Hz-lm-0.6B", backend="pt", device="cuda")
+llm.initialize(**{k: v for k, v in lkw.items() if k in lsig})
+gsig = inspect.signature(generate_music).parameters
+for mood, (cap, secs, seed, out) in jobs.items():
+    p = GenerationParams(caption=cap, lyrics="[Instrumental]", instrumental=True, duration=secs, inference_steps=8, seed=seed)
+    try:
+        p.shift = 3.0
+    except Exception:
+        pass
+    c = GenerationConfig(batch_size=1, audio_format="wav")
+    args = {}
+    for name in gsig:
+        if name in ("dit_handler", "handler", "dit"): args[name] = dit
+        elif name in ("llm_handler", "llm", "lm_handler"): args[name] = llm
+        elif name in ("params", "generation_params"): args[name] = p
+        elif name in ("config", "generation_config"): args[name] = c
+        elif name == "save_dir": args[name] = out
+    try:
+        r = generate_music(**args)
+        print("music", mood, [a.get("path") for a in getattr(r, "audios", [])], flush=True)
+    except Exception as e:
+        print("music", mood, "failed", type(e).__name__, str(e)[:300], flush=True)
+'''
+
+
+def make_music(sb, OUT):
+    """Original background music for this film with ACE-Step 1.5 (MIT; its outputs may be used commercially): one
+    instrumental track per mood used in the film, in the film's music style (recipe). ~10 s per track on a T4.
+    Saved as OUT/music/<mood>.wav; the cutter (studio/film.py) mixes them under the voices."""
+    import json
+    import os
+    import shutil
+    import subprocess
+    moods = sorted({b.get("mood", "build") for b in sb["beats"]} | {"intro", "outro"})
+    style = MUSIC_STYLE.get(sb.get("recipe", {}).get("music", "lofi"), MUSIC_STYLE["lofi"])
+    seed = int(sb.get("seed", 3100))
+    jobs = {m: (f"{style}, {MUSIC_MOOD.get(m, 'documentary underscore')}, instrumental, no vocals, background music "
+                f"for a documentary, leaves room for dialogue", 120, seed + i, f"/tmp/music/{m}")
+            for i, m in enumerate(moods)}
+    subprocess.run("pip install -q uv", shell=True)
+    if not os.path.exists("/tmp/ace"):
+        subprocess.run("git clone -q --depth 1 https://github.com/ACE-Step/ACE-Step-1.5.git /tmp/ace && cd /tmp/ace && "
+                       "uv sync -q", shell=True, timeout=3000)
+    json.dump(jobs, open("/tmp/music_jobs.json", "w"))
+    open("/tmp/music_gen.py", "w").write(MUSIC_SCRIPT)
+    subprocess.run("cd /tmp/ace && uv run python /tmp/music_gen.py /tmp/music_jobs.json", shell=True, timeout=3600)
+    os.makedirs(f"{OUT}/music", exist_ok=True)
+    n = 0
+    for m in moods:
+        d = f"/tmp/music/{m}"
+        wavs = sorted(f for f in os.listdir(d) if f.endswith(".wav")) if os.path.isdir(d) else []
+        if wavs:
+            shutil.copy(os.path.join(d, wavs[0]), f"{OUT}/music/{m}.wav")
+            n += 1
+    print(f"music: {n} of {len(moods)} moods", flush=True)
+
+
 def upscale_picked(W, OUT, factor=2):
     """Crisp line art (audit, 15 Dec 2026: the soft upscaled look was the main 'AI video' tell): the chosen take of
     every shot goes through Real-ESRGAN x4plus_anime_6B (BSD-3) and is saved at 2x (2560x1440 from 1280x720);
@@ -271,6 +355,13 @@ def main():
             log("upscale_s", round(time.time() - tu, 1))
         except Exception as e:  # never lose the film over the upscaler: the original pictures are kept
             print("upscaler failed:", type(e).__name__, e, flush=True)
+    if not ONLY_LINES and not ONLY_SHOTS:  # a full film: original music for it (skipped on partial redos)
+        try:
+            tm = time.time()
+            make_music(sb, OUT)
+            log("music_s", round(time.time() - tm, 1))
+        except Exception as e:  # the cutter falls back to its own simple score
+            print("music failed:", type(e).__name__, e, flush=True)
         log("pick_s", round(time.time() - tp, 1))
     log("total_s", round(time.time() - t0, 1))
     sh(f"rm -rf {W}/cbenv /root/.cache/uv {W}/*.py {W}/*.json {W}/*.wav {W}/*.png")

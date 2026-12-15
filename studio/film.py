@@ -118,6 +118,54 @@ def clean_voice(a, level=0.11):
     return np.tanh(a * 1.1) / np.tanh(1.1)  # soft safety limiter
 
 
+def music_track(sc_beats, total, kdir, fade=1.5, level=0.22):
+    """The film's own music (ACE-Step tracks from the Kaggle job, kdir/music/<mood>.wav): each run of beats plays
+    its mood's track, continuing where that track left off last time, with crossfades between moods.
+    None if the job made no music (the cutter then uses its simple built-in score)."""
+    d = os.path.join(kdir, "music")
+    if not os.path.isdir(d) or not any(f.endswith(".wav") for f in os.listdir(d)):
+        return None
+    tracks = {}
+
+    def track(m):
+        if m not in tracks:
+            p = os.path.join(d, f"{m}.wav")
+            if not os.path.exists(p):
+                alt = {"title": "lift", "climb": "build", "grind": "build", "outro": "intro"}.get(m, "build")
+                p = os.path.join(d, f"{alt}.wav")
+            if not os.path.exists(p):
+                p = os.path.join(d, sorted(f for f in os.listdir(d) if f.endswith(".wav"))[0])
+            a, sr = sf.read(p, dtype="float32")
+            a = a if a.ndim == 2 else np.stack([a, a], 1)
+            if sr != SR:
+                from math import gcd
+                from scipy.signal import resample_poly
+                g = gcd(SR, sr)
+                a = resample_poly(a, SR // g, sr // g, axis=0).astype(np.float32)
+            a *= level / (np.sqrt(np.mean(a ** 2)) + 1e-9)
+            tracks[m] = [a, 0]
+        return tracks[m]
+    N = int(total * SR)
+    out = np.zeros((N, 2), np.float32)
+    runs = []
+    for b in sc_beats:
+        if runs and runs[-1][0] == b["mood"]:
+            runs[-1][2] = b["t1"]
+        else:
+            runs.append([b["mood"], b["t0"], b["t1"]])
+    f = int(fade * SR)
+    for i, (m, t0, t1) in enumerate(runs):
+        s = max(0, int(t0 * SR) - (f if i else 0))
+        e = min(N, int(t1 * SR) + f)
+        a, pos = track(m)
+        idx = (pos + np.arange(e - s)) % len(a)  # loops the track if a mood lasts longer than it
+        seg = a[idx].copy()
+        ramp = np.minimum(1, np.minimum(np.arange(e - s), np.arange(e - s)[::-1]) / max(1, f))[:, None]
+        out[s:e] += seg * ramp
+        tracks[m][1] = (pos + e - s - f) % len(a)
+    return out
+
+
 TRIM = {}
 QC = {}  # voice QC from the Kaggle job (word timings per line)
 
@@ -674,7 +722,11 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
     hi = np.clip(np.arange(N) + k - k // 2, 0, N)
     duck = ((c[hi] - c[lo]) / np.maximum(1, hi - lo)).astype(np.float32)
     sc_beats = [{"mood": "lift" if b["mood"] == "title" else b["mood"], "t0": b["t0"], "t1": b["t1"]} for b in beats]
-    mix += score(sc_beats, total)[:N] * duck[:, None]
+    mus = music_track(sc_beats, total, kdir)
+    if mus is None:
+        print("[film] no music from the Kaggle job: using the built-in score", flush=True)
+        mus = score(sc_beats, total)
+    mix += mus[:N] * duck[:, None]
     srng = np.random.default_rng(9)
     for b in beats:
         s, e = int(b["t0"] * SR), min(N, int(b["t1"] * SR))

@@ -347,6 +347,9 @@ def norm(s):
     return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
 
 
+REAL_NAMES = {}  # char id -> first name of real people (filled in write())
+
+
 def chapter_problems(rows, ch, research, used, last, avoid=()):
     """[(weight, text)] - weight 3 = must fix, 1 = should fix. avoid: plan texts that must not be read out."""
     by_id = {c["id"]: c for c in research["claims"]}
@@ -397,6 +400,13 @@ def chapter_problems(rows, ch, research, used, last, avoid=()):
         bad = [i for i in r["src"] if i not in by_id]
         if bad:
             p.append((3, f"cites facts that don't exist {bad}"))
+        if r["mode"] == "quote" or re.match(r'^\s*["“]', ln):
+            if re.search(r":\s*[\"”]?\s*$|https?://|\.com\b|[\U0001F300-\U0001FAFF]|\.\.\.", ln):
+                p.append((1, f"quote must be a complete spoken sentence (no trailing colon, link or emoji): {ln[:60]} - "
+                             "pick a cleaner part of their words or say it as a normal line"))
+        real_first = REAL_NAMES.get(r["spk"])
+        if real_first and re.search(rf"\b{re.escape(real_first)}\b", ln) and r["mode"] != "quote":
+            p.append((1, f"{real_first} talks about himself in the third person: {ln[:60]}"))
         if r["mode"] == "quote":
             ok = any(by_id.get(i, {}).get("first_person") and norm(ln.strip('"“”'))[:60] in norm(by_id[i]["quote"])
                      for i in r["src"])
@@ -556,7 +566,9 @@ illustration, cinematic). Turn this chapter's lines into beats and shots.
   for emotion, inserts (hands on a keyboard, a screen glow, a receipt, a coffee cup), and reaction shots of the
   listener. Average about one new picture every 3-4 seconds (a line is about 4 seconds). Vary angles; never the same
   shot twice in a row.
-- Reuse a shot id from the LIBRARY when the same place and framing returns; otherwise define a new one.
+- Reuse a shot id from the LIBRARY when the same place and framing returns; otherwise define a new one. Define AT MOST
+  {cap} new shots for this chapter (pictures are costly to paint): reuse your own new shots across beats and use
+  the library.
 - New shot prompts: 40-80 words of concrete art direction: who (as {{charid}}) doing what, pose and expression matching
   the line, setting details, time of day and light, colour mood, camera angle and lens (low angle, over-the-shoulder,
   35mm wide, close-up), generous headroom. Screens and signs show no readable text. No real logos.
@@ -578,9 +590,10 @@ def layout(ch, rows, caps, chars, library, prefix):
     lib = "; ".join(f"{k}: {v['prompt'][:70]}" for k, v in list(library.items())[-40:]) or "empty"
     ch_desc = "; ".join(f"{k} = {v.get('name') or 'Narrator'} ({v.get('desc', '')[:60]})" for k, v in chars.items())
     ids = [r["id"] for r in rows]
+    cap = max(6, round(len(rows) / 2.6))  # ~70 pictures for a 180-line film
     for attempt in range(3):
         try:
-            r = gen(LAYOUT.format(chars=ch_desc, library=lib, lines=lines, captions=capt, first=ids[0],
+            r = gen(LAYOUT.format(chars=ch_desc, library=lib, lines=lines, captions=capt, cap=cap, first=ids[0],
                                   second=ids[1] if len(ids) > 1 else ids[0], sp=prefix.lower()), want_json=True,
                     max_tokens=6000, job="layout")
         except ai.AIUnavailable:
@@ -591,7 +604,7 @@ def layout(ch, rows, caps, chars, library, prefix):
         if isinstance(r, list):
             r = next((x for x in r if isinstance(x, dict)), {})
         new = {}
-        for k, v in (r.get("new_shots") or {}).items():
+        for k, v in list((r.get("new_shots") or {}).items())[:cap + 2]:
             if isinstance(v, dict) and v.get("prompt"):
                 kid = k if k.startswith(prefix.lower()) else f"{prefix.lower()}{len(library) + len(new) + 1:02d}"
                 v["who"] = v.get("who") if v.get("who") in chars else None
@@ -683,6 +696,8 @@ def write(slug, notes="", judge_mode="inline"):
                       "fictional": not c.get("real"), "face": None, "voice": None,
                       "cast": {"face_prompt": c.get("look", ""), "voice_brief": c.get("voice", "")}}
         name_to_id[str(c.get("name", cid)).upper()] = cid
+        if c.get("real"):
+            REAL_NAMES[cid] = str(c.get("name", cid)).split()[0]
         name_to_id[str(c.get("name", cid)).split()[0].upper()] = cid
     for f in os.listdir(os.path.join(ROOT, "char_bank")):  # people cast before keep their face and voice
         cid = os.path.splitext(f)[0]
@@ -795,6 +810,8 @@ def write(slug, notes="", judge_mode="inline"):
         prefix = chr(ord("A") + i)
         key = [r["id"] + " " + r["spk"] for r in rows]  # same lines and speakers -> the layout still fits
         if str(i) not in lay or lay[str(i)].get("ids") != key:
+            if judge_mode == "only":  # layout is done on the Kaggle GPU; the judge only patches lines
+                raise SystemExit(f"chapter {i + 1} has no layout yet")
             bts, new = layout(ch, rows, done[str(i)]["caps"], chars, library, prefix)
             lay[str(i)] = {"beats": bts, "shots": new, "ids": key}
             save()
