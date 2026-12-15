@@ -72,7 +72,7 @@
     "2026-12-15T12:30:59Z write",
     "2026-12-15T12:41:37Z waiting_retry"
    ],
-   "step": "waiting_retry",
+   "step": "stopped",
    "since": "2026-12-15T12:41:37Z",
    "run": null,
    "waiting": null,
@@ -80,7 +80,8 @@
    "notes": "",
    "quota_told": true,
    "retry_at": "2026-12-15T18:41:38.891276Z",
-   "retry_step": "write"
+   "retry_step": "write",
+   "note": "rebuilding the research and script writer first (audit 15 Dec)"
   },
   "photo-ai": {
    "name": "Pieter Levels",
@@ -114,7 +115,7 @@
     "2026-12-15T12:41:37Z write",
     "2026-12-15T13:04:29Z waiting_retry"
    ],
-   "step": "waiting_retry",
+   "step": "stopped",
    "since": "2026-12-15T13:04:29Z",
    "run": null,
    "waiting": null,
@@ -122,7 +123,8 @@
    "notes": "",
    "quota_told": true,
    "retry_at": "2026-12-15T19:04:30.555529Z",
-   "retry_step": "write"
+   "retry_step": "write",
+   "note": "rebuilding the research and script writer first (audit 15 Dec)"
   }
  },
  "offset": 49724869,
