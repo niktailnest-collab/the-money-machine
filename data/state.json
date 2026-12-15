@@ -124,8 +124,8 @@
   }
  ],
  "bot": "moneymachinestudio_bot",
- "tools_auto_day": "2026-12-14",
- "tools_run": null,
+ "tools_auto_day": "2026-12-15",
+ "tools_run": 49425019855,
  "tools": [
   {
    "tool": "SpeakZ.ai",
@@ -152,5 +152,6 @@
    "hook": "Turn any podcast into searchable snippets and quick summaries, perfect for busy listeners",
    "url": "https://pods.ee/"
   }
- ]
+ ],
+ "tools_auto": true
 }
