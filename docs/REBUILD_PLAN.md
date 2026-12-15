@@ -97,3 +97,25 @@ references per character, casting that keeps characters distinct.
 ### Phase 5 - Prove it
 Rebuild TypingMind end to end on the new pipeline; review the script against the rubric before any GPU time; then
 the film. Pieter Levels (Photo AI) next.
+
+## Status (16 Dec 2026)
+Done:
+- Research v2 (`studio/research.py`): TypingMind test = 24 pages (16 primary: his newsletter archive incl. yearly
+  recaps, "first million", 2025-2026 updates, TypingMind changelog, his HN history), 306 facts (222 primary,
+  146 in his own words), process sheets for 8 phases, coverage gate passed. Content farms blocked; Google-grounded
+  discovery has a plain-search fallback (the free Gemini allowance often can't do grounding).
+- Writing engine test on Kaggle 2x T4 (`kaggle/llmbench`): Gemma 4 31B wrote the best scene (format kept, real
+  scepticism, process in dialogue) at ~11 tokens/s; Qwen3 30B-A3B is 7x faster and fine for structured work;
+  Qwen3.8 27B and Gemma 4 26B returned nothing with thinking on (now off).
+- Screenwriter v2 (`studio/screenwriter.py`): spine -> screenplay chapters with code checks and rewrites -> rubric
+  judge (different model family, online) with line patches -> shot layout (2-3 shots per beat, 40-80-word art
+  direction). Drafts run on Kaggle (`kaggle/write`), judging on GitHub (`--judge-only`); conductor steps
+  draft -> judge.
+- Owner sees only finished films; Telegram filtered to finished work and real problems; film autopilot (off until
+  the rebuild is proven).
+- Looks/sound so far: cuts on line starts, talking mouth on the visible shot, anime upscaler (Real-ESRGAN anime,
+  BSD-3), thin bars, readable subtitles, concrete style text, proper voice resampling and levels, two-pass loudness,
+  no double encode, BiRefNet thumbnail cut-outs.
+In progress: TypingMind script on Kaggle; ACE-Step 1.5 (MIT) music test on Kaggle.
+Next: judge + review the TypingMind script; music in the film; CC0 ambience/foley; voice emotion references;
+character face-similarity check; caption timing from Whisper words; then the full TypingMind film.
