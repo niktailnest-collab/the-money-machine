@@ -72,17 +72,18 @@
     "2026-12-15T12:30:59Z write",
     "2026-12-15T12:41:37Z waiting_retry",
     "2026-12-15T20:01:35Z draft",
-    "2026-12-15T20:47:03Z judge"
+    "2026-12-15T20:47:03Z judge",
+    "2026-12-15T20:51:34Z waiting_retry"
    ],
-   "step": "judge",
-   "since": "2026-12-15T20:47:03Z",
-   "run": 49643613705,
+   "step": "waiting_retry",
+   "since": "2026-12-15T20:51:34Z",
+   "run": null,
    "waiting": null,
    "notes": "",
-   "retry_at": "2026-12-15T18:41:38.891276Z",
-   "retry_step": "write",
+   "retry_at": "2026-12-15T21:21:36.130586Z",
+   "retry_step": "judge",
    "note": "rebuilding the research and script writer first (audit 15 Dec)",
-   "fails": 0
+   "fails": 1
   },
   "photo-ai": {
    "name": "Pieter Levels",
