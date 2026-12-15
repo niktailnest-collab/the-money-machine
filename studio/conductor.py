@@ -1035,6 +1035,14 @@ def adopt_requests(st):
             if v:
                 v.update(step="stopped", waiting=None, note=x.get("why", ""))
             continue
+        if x.get("restart"):  # {"restart": slug, "step": "research"|"write"} -> pick a stopped video up again there
+            v = st["videos"].get(x["restart"])
+            if v:
+                v.pop("fails", None)
+                v.pop("auto_rewrites", None)
+                st["current"] = x["restart"]
+                (start_research if x.get("step") == "research" else start_write)(st, x["restart"])
+            continue
         if x.get("change"):  # {"change": slug, "note": "..."} -> rewrite a script waiting for review, like /change
             v = st["videos"].get(x["change"])
             if v and v.get("step") == "script_review":
