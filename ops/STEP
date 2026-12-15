@@ -1,2 +1,2 @@
-research.py dossier "Tony Dinh" "TypingMind" typingmind
-# 2026-12-15T16:00:46Z rebuild test 3
+screenwriter.py typingmind --judge-only
+# 2026-12-15T20:47:03Z
