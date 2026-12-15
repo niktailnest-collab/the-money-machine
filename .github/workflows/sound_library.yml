@@ -1,0 +1,25 @@
+name: Sound library (CC0 ambience and effects)
+
+# Builds/extends assets/sfx/ with CC0 recordings found through the Openverse API (studio/sound_library.py).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["ops/SOUND_LIBRARY"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - run: python studio/sound_library.py
+      - run: |
+          git config user.name "money-machines-bot"; git config user.email "bot@users.noreply.github.com"
+          git add assets/sfx && git commit -q -m "Sound library: CC0 ambience and effects" && (git pull -q --rebase && git push -q) || echo "nothing new"
