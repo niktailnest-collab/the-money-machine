@@ -186,8 +186,26 @@ def ordinal(n):
     return w[: len(w) - len(last)] + new
 
 
+SAY = {"n8n": "n-eight-n", "gpt-4o": "G P T four-oh", "gpt-4": "G P T four", "gpt-5": "G P T five", "gpt-3.5":
+       "G P T three point five", "soc2": "sock two", "soc 2": "sock two", "b2b": "B to B", "b2c": "B to C",
+       "1password": "one password", "mp4": "M P four", "mp3": "M P three", "web3": "web three", "24/7": "twenty-four seven"}
+MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|" \
+         "Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec"
+
+
 def speak_numbers(t):
-    """'$22,000 in 2023, 95%' -> 'twenty-two thousand dollars in twenty twenty-three, ninety-five percent'."""
+    """'$22,000 in 2023, 95%' -> 'twenty-two thousand dollars in twenty twenty-three, ninety-five percent'.
+    Names with digits inside (n8n, GPT-4o, Qwen3) are read as names, not as numbers."""
+    for k, v in SAY.items():
+        t = re.sub(r"(?<![\w-])" + re.escape(k) + r"(?![\w-])", v, t, flags=re.I)
+    t = re.sub(r"\b(?:US|A|C|NZ|S|HK)\$", "$", t)
+    t = t.replace("~", "about ").replace("≈", "about ")
+    t = re.sub(r"\b(" + MONTHS + r")\.? (\d{1,2})\b(?!,? ?\d{3})", lambda m: m.group(1) + " " + ordinal(int(m.group(2))), t)
+    t = re.sub(r"\b(" + MONTHS + r")\.? (\d{1,2}), (\d{4})", lambda m: f"{m.group(1)} {ordinal(int(m.group(2)))}, {m.group(3)}", t)
+    # letters+digits tokens (Qwen3, GPT4, M2): keep the letters, read the digits one by one
+    t = re.sub(r"\b([A-Za-z]+)[-]?(\d+)([A-Za-z]*)\b",
+               lambda m: m.group(1) + " " + " ".join(ONES[int(d)] for d in m.group(2)) + (" " + m.group(3) if m.group(3) else ""), t)
+    t = t.replace("€", "$EUR").replace("£", "$GBP")
     def year(m):
         y = int(m.group(0))
         return words(y // 100) + " " + (words(y % 100) if y % 100 >= 10 else "oh " + words(y % 100)
@@ -195,19 +213,22 @@ def speak_numbers(t):
 
     def money(m):
         v = float(m.group(1).replace(",", ""))
+        cur = "dollars"
         mult = {"k": 1000, "m": 10 ** 6, "b": 10 ** 9}.get((m.group(2) or "").lower(), 1)
         v *= mult
         return (words(v) if v == int(v) else words(int(v)) + " point " + " ".join(ONES[int(d)] for d in
                                                                                   str(v).split(".")[1][:2])) + " dollars"
-    t = re.sub(r"\$(\d[\d,]*(?:\.\d+)?)\s+(thousand|million|billion)\b",
+    t = re.sub(r"\$EUR(\d(?:[\d,]*\d)?(?:\.\d+)?)", lambda m: speak_numbers(m.group(1)) + " euros", t)
+    t = re.sub(r"\$GBP(\d(?:[\d,]*\d)?(?:\.\d+)?)", lambda m: speak_numbers(m.group(1)) + " pounds", t)
+    t = re.sub(r"\$(\d(?:[\d,]*\d)?(?:\.\d+)?)\s+(thousand|million|billion)\b",
                lambda m: speak_numbers(m.group(1)) + " " + m.group(2) + " dollars", t)
-    t = re.sub(r"\$(\d[\d,]*(?:\.\d+)?)(?:\s?([kKmMbB])\b)?", money, t)
+    t = re.sub(r"\$(\d(?:[\d,]*\d)?(?:\.\d+)?)(?:\s?([kKmMbB])\b)?", money, t)
     t = re.sub(r"\b(\d+)(st|nd|rd|th)\b", lambda m: ordinal(int(m.group(1))), t)
     t = re.sub(r"\b(19|20)\d\d\b", year, t)
-    t = re.sub(r"(\d[\d,]*)\s*%", lambda m: words(m.group(1).replace(",", "")) + " percent", t)
+    t = re.sub(r"(\d(?:[\d,]*\d)?)\s*%", lambda m: words(m.group(1).replace(",", "")) + " percent", t)
     t = re.sub(r"\b(\d+)\.(\d+)\b", lambda m: words(m.group(1)) + " point " + " ".join(ONES[int(d)] for d in
                                                                                     m.group(2)), t)
-    t = re.sub(r"\d[\d,]*", lambda m: words(m.group(0).replace(",", "")), t)
+    t = re.sub(r"\d(?:[\d,]*\d)?", lambda m: words(m.group(0).replace(",", "")), t)
     return t
 
 

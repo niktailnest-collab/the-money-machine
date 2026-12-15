@@ -1,0 +1,735 @@
+"""Long-video screenwriter v2 (rebuild of 15 Dec 2026, docs/REBUILD_PLAN.md).
+
+python studio/screenwriter.py <slug> [notes]   -> episodes/<slug>/storyboard.json + writer_log.json
+
+No human reads the script before the film (owner, 15 Dec 2026), so the script has to pass the studio's own bar:
+  1. spine     : the story plan from the research process sheets (cold open, promise, one main question,
+                 7-9 chapters with a dramatic question and a turn each, voice sheets, present day, callback ending)
+  2. chapters  : each written as a plain screenplay ("TONY: line [C012]"), checked in code (facts, numbers, dates,
+                 banned phrases, viewer address, dialogue share, endings...) and rewritten until it passes
+  3. judge     : a different AI scores the whole film on the 8-part rubric and patches weak lines; weak chapters
+                 are rewritten; the film must reach an average of 7.5+, nothing below 6, policy 10
+  4. layout    : beats, 2-4 shots per beat (wide / medium / close / insert / reaction) with detailed art direction
+Progress is saved after every step (episodes/<slug>/writer_progress.json).
+"""
+import datetime
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from studio import ai, variety  # noqa: E402
+from studio import storyboard as SB  # noqa: E402
+from studio.longform import speak_numbers, fix_shot  # noqa: E402
+from studio.writer import fix_cast  # noqa: E402
+
+TARGET_LINES = (170, 230)  # about 14-18 minutes with the film's pauses
+CHAPTERS = (7, 9)
+
+CRAFT = """HOW WE WRITE (non-negotiable):
+- A film, not notes. Scenes with a place, a time and people doing something. Every event is caused by the one before
+  it ("but..." / "so..."), never "and then".
+- Exact process: the real steps in order, the tools by name and what each was for, time taken, money spent, prices
+  "at the time", what broke and what they changed. Numbers with their month or year.
+- Characters speak like real people: short, specific, sometimes funny. Every line shows a want, a fear or a decision.
+  The companion is the sceptic who asks "how exactly?", "what did it cost?", "why that tool?" and pushes back.
+- The real person's own words: put a line in quotes with (quote) only when it is their exact words from a fact marked
+  "their words". Everything else they say is dramatised and must stay true to what they did and said - never give them
+  advice, opinions or claims they didn't express.
+- Narrator: a storyteller, at most a third of the lines, short sentences, never an expert or adviser.
+- Never talk to the viewer: no questions to "you", no "imagine", no instructions, no "you can do this too", no promises
+  of money. We show what they did; viewers decide for themselves.
+- Banned (sounds AI-written): testament to, pivotal, delve, tapestry, landscape, realm, embark, game-changer,
+  revolutionize, unlock, harness, skyrocket, seamless, cutting-edge, supercharge, little did he know, everything
+  changed, the rest is history, buckle up, let's dive in, in today's fast-paced world, at the end of the day,
+  only time will tell, it's not just X it's Y, moreover, notably.
+- Only facts from the FACTS list, each line that uses one cites it [C012]. No invented numbers, names, dates or events.
+  Visual ideas are for pictures only, never facts."""
+
+BANNED = re.compile(
+    r"testament to|pivotal|\bdelve|tapestry|\blandscape\b|\brealm\b|\bembark|game[- ]changer|revolutioni[sz]|"
+    r"\bunlock|\bharness|skyrocket|seamless|cutting[- ]edge|supercharge|little did (he|she|they) know|"
+    r"everything changed|rest is history|buckle up|dive in|fast[- ]paced world|ever[- ]evolving|at the end of the day|"
+    r"only time will tell|one thing is clear|\bmoreover\b|\bnotably\b|it'?s not just .{2,40}, it'?s|"
+    r"without further ado|stay tuned|in this video", re.I)
+VIEWER = re.compile(r"\bwould you\b|\bwhat would you\b|\bask yourself\b|\bimagine (you|if)\b|\byou (should|could|can) "
+                    r"(do|try|start|build|copy)\b|\bif you'?re watching\b|\bfollow these\b|\bhere'?s how you\b|"
+                    r"\bwhat will you\b|\bcould you\b.*\?$", re.I)
+ADVICE = re.compile(r"\bsteal\b|\bplaybook\b|copy this|get rich|passive income|guarantee|quit your job|"
+                    r"you can do (it|this) too", re.I)
+VAGUE = re.compile(r"\bcountless\b|\bmassive (growth|success)\b|\ba lot of money\b|\bhuge amounts?\b", re.I)
+ASK = re.compile(r"\b(how|why|what did|how much|how long|cost|exactly|which)\b.*\?", re.I)
+
+
+def gen(prompt, **k):
+    return ai.generate(prompt, strong=not os.environ.get("LOCAL_LLM_URL"), **k)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# research -> compact text
+
+def facts_text(research, ids=None, limit=60):
+    cl = research["claims"]
+    if ids is not None:
+        want = set(ids)
+        cl = [c for c in cl if c["id"] in want]
+    cl = sorted(cl, key=lambda c: (c.get("date") or c.get("page_date") or "9999", c["id"]))[:limit]
+    out = []
+    for c in cl:
+        tag = "their words" if c.get("first_person") else c["source"]
+        line = f"{c['id']} ({c.get('date') or 'undated'}, {tag}): {c['claim']}"
+        if c.get("first_person"):
+            line += f' | their words: "{c["quote"]}"'
+        out.append(line)
+    return "\n".join(out)
+
+
+def sheets_text(research, max_chars=16000):
+    parts = []
+    for ph, s in research.get("sheets", {}).items():
+        p = [f"## {ph.upper()}: {s.get('summary', '')}"]
+        for t in s.get("timeline", [])[:10]:
+            p.append(f"- {t.get('date', '')} {t.get('what', '')} {t.get('ids', [])}")
+        for st in s.get("steps", [])[:10]:
+            p.append(f"- step {st.get('order', '')}: {st.get('what', '')} | tool {st.get('tool', '')} "
+                     f"({st.get('purpose', '')}) | {st.get('time', '')} {st.get('cost', '')} -> {st.get('result', '')} "
+                     f"{st.get('ids', [])}")
+        for n in s.get("numbers", [])[:8]:
+            p.append(f"- number: {n.get('metric', '')} = {n.get('value', '')} ({n.get('date', '')}) {n.get('ids', [])}")
+        for sb in s.get("setbacks", [])[:4]:
+            p.append(f"- setback: {sb.get('what', '')} | cost: {sb.get('cost', '')} {sb.get('ids', [])}")
+        for q in s.get("quotes", [])[:5]:
+            p.append(f'- their words: "{q.get("text", "")}" {q.get("ids", [])}')
+        parts.append("\n".join(p))
+    return "\n\n".join(parts)[:max_chars]
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# 1. spine
+
+SPINE = """You are the head writer of "Money & Machines", premium animated documentaries about real people's journeys in
+the AI era. Plan a {mins}-minute film about {name} and {product} from the research below.
+{craft}
+
+FORMAT OF THIS EPISODE (each film is built differently; follow it): {recipe}
+LESSONS FROM EARLIER FILMS' VIEWERS: {lessons}
+{notes}
+EPISODE TEMPLATE (adapt to the format above):
+cold open inside the most tense real moment (a date and a number) -> the promise of what this film shows and ONE main
+question (answered only near the end) -> who they were before (a real scene) -> the trigger and the decision (what
+they gave up) -> the first attempt / build, exact steps and tools -> a real setback with what it cost (midpoint jolt)
+-> the fix and the build part 2 -> verified results (including something that got worse or stayed hard) -> where
+they are now (dated) and what has changed since -> ending: a callback to the cold open, last words theirs if possible.
+
+RESEARCH (process sheets per phase; ids cite facts):
+{sheets}
+
+Return JSON:
+{{"title": "under 60 characters, true, specific, no clickbait",
+ "promise": "one sentence: exactly what this film shows",
+ "main_question": "the question the whole film answers",
+ "cold_open": {{"scene": "...", "date": "...", "number": "...", "ids": ["C..."]}},
+ "characters": [{{"id": "short lowercase id", "name": "Name", "real": true/false,
+   "role": "the subject / their sceptical friend (fictional) / ...", "want": "...", "fear": "...",
+   "speech": "how they talk: rhythm, words they use, humour", "look": "age, hair, glasses, clothes (for pictures)",
+   "voice": "voice brief: age, gender, accent, energy"}}],
+ "chapters": [{{"n": 1, "title": "a story beat, not 'Introduction'", "period": "YYYY-MM to YYYY-MM",
+   "question": "the dramatic question of this chapter", "turn": "how it ends on 'but...' (last chapter: the payoff)",
+   "place": "where the scenes happen", "ids": ["fact ids this chapter must use"], "lines": 18-30}}],
+ "present_day": {{"status": "...", "date": "...", "ids": []}},
+ "ending": {{"callback": "the cold-open image or line it returns to", "last_line": "..."}}}}
+Rules for the plan: {ch_min}-{ch_max} chapters; total lines {l_min}-{l_max}; the build/launch chapters get at least
+40% of the lines; every important dated event appears once, in time order (the cold open may jump ahead); the narrator
+is "narr" (don't list it); one fictional companion at most, plus real people from the research only."""
+
+
+def spine_problems(sp, research):
+    ids = {c["id"] for c in research["claims"]}
+    errs = []
+    chs = sp.get("chapters", []) if isinstance(sp, dict) else []
+    if not CHAPTERS[0] <= len(chs) <= CHAPTERS[1]:
+        errs.append(f"{len(chs)} chapters (need {CHAPTERS[0]}-{CHAPTERS[1]})")
+    total = sum(int(c.get("lines", 0) or 0) for c in chs)
+    if not TARGET_LINES[0] <= total <= TARGET_LINES[1] + 20:
+        errs.append(f"{total} planned lines (need {TARGET_LINES[0]}-{TARGET_LINES[1]})")
+    for c in chs:
+        bad = [i for i in c.get("ids", []) if i not in ids]
+        if bad:
+            errs.append(f"chapter {c.get('n')}: unknown fact ids {bad[:5]}")
+        if len([i for i in c.get("ids", []) if i in ids]) < 2:
+            errs.append(f"chapter {c.get('n')}: fewer than 2 facts")
+        if not c.get("question") or not c.get("turn"):
+            errs.append(f"chapter {c.get('n')}: needs a dramatic question and a turn")
+        if re.search(r"^(introduction|intro|conclusion|part \d)$", str(c.get("title", "")), re.I):
+            errs.append(f"chapter {c.get('n')}: title is a label, not a story beat")
+    periods = [str(c.get("period", ""))[:7] for c in chs[1:-1]]
+    if any(a and b and b < a for a, b in zip(periods, periods[1:])):
+        errs.append("chapters are not in time order")
+    co = sp.get("cold_open", {}) if isinstance(sp, dict) else {}
+    if not re.search(r"\d", str(co.get("number", ""))) or not co.get("ids"):
+        errs.append("cold open needs a real number and its fact ids")
+    build_ids = {c["id"] for c in research["claims"] if c.get("phase") in ("build", "launch", "first_product")}
+    build_lines = sum(int(c.get("lines", 0) or 0) for c in chs if set(c.get("ids", [])) & build_ids)
+    if total and build_lines / total < 0.35:
+        errs.append(f"the build/launch chapters get only {build_lines * 100 // max(1, total)}% of the lines (need 40%)")
+    chars = sp.get("characters", []) if isinstance(sp, dict) else []
+    if not any(c.get("real") for c in chars):
+        errs.append("the real person must be a character")
+    if not (sp.get("present_day", {}) or {}).get("ids"):
+        errs.append("present day needs dated fact ids")
+    return errs
+
+
+def make_spine(research, recipe, lessons, notes):
+    fmt = json.load(open(os.path.join(ROOT, "studio", "formats.json")))["dimensions"]
+    rtxt = "; ".join(f"{k} = {v}: {fmt.get(k, {}).get(v, '')}" for k, v in recipe.items())
+    prompt = SPINE.format(mins=16, name=research["subject"], product=research["product"], craft=CRAFT, recipe=rtxt,
+                          lessons=lessons, notes=f"NOTES FROM THE LAST REVIEW: {notes}" if notes else "",
+                          sheets=sheets_text(research), ch_min=CHAPTERS[0], ch_max=CHAPTERS[1],
+                          l_min=TARGET_LINES[0], l_max=TARGET_LINES[1])
+    best, errs = None, ["no answer"]
+    for _ in range(3):
+        sp = gen(prompt + (f"\n\nYOUR LAST PLAN HAD THESE PROBLEMS, FIX THEM: {errs}" if best else ""),
+                 want_json=True, max_tokens=6000)
+        if isinstance(sp, list):
+            sp = next((x for x in sp if isinstance(x, dict)), {})
+        e = spine_problems(sp, research)
+        if best is None or len(e) < len(errs):
+            best, errs = sp, e
+        if not e:
+            break
+    print(f"[screenwriter] spine: {len(best.get('chapters', []))} chapters, problems left: {errs or 'none'}",
+          flush=True)
+    return best, errs
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# 2. chapters as screenplays
+
+CHAPTER = """{craft}
+
+FILM: "{title}" - {promise}
+MAIN QUESTION (answered only at the end): {question}
+CHARACTERS (voice sheets - keep each voice consistent):
+{voices}
+NARRATOR: NARRATOR (storyteller; sets time and place in few words).
+
+THE WHOLE FILM:
+{outline}
+
+STORY SO FAR:
+{so_far}
+
+WRITE CHAPTER {n}: "{ch_title}" ({period}, {place})
+Dramatic question: {ch_question}
+It must end on: {turn}
+Next chapter will be about: {next}
+{special}
+Length: about {lines} lines.
+
+FACTS for this chapter (cite them; don't reuse facts already told unless it's a deliberate callback):
+{facts}
+
+Write the chapter as a screenplay, one line per row, nothing else:
+CAPTION: <date · place>            (only when time or place changes; at most 2)
+NARRATOR: <line> [C012]
+{example_name}: <line> [C033, C040]
+{example_name} (thinking): <line>
+{example_name} (quote): "<their exact words>" [C044]
+Numbers as digits ($1,400, 2023). Cite the facts each line relies on in [brackets]."""
+
+LINE_RE = re.compile(r"^\s*\**([A-Za-z][A-Za-z .'\-]{0,30}?)\**\s*(?:\((thinking|quote)\))?\s*:\s*(.+?)\s*$")
+
+
+def parse_screenplay(text, name_to_id):
+    rows, captions = [], []
+    for raw in text.splitlines():
+        m = LINE_RE.match(raw)
+        if not m:
+            continue
+        who, mode, body = m.group(1).strip().upper(), m.group(2), m.group(3)
+        if who == "CAPTION":
+            captions.append((len(rows), body.strip(" []")))
+            continue
+        cites = re.findall(r"C\d{3}", " ".join(re.findall(r"\[([^\]]*)\]", body)))
+        body = re.sub(r"\s*\[[^\]]*\]\s*", " ", body).strip()
+        if not body:
+            continue
+        rows.append({"who": who, "spk": name_to_id.get(who), "mode": mode, "line": body.strip(), "src": cites})
+    return rows, captions
+
+
+def numbers_of(text):
+    out = set()
+    for n in re.findall(r"\d[\d,]*(?:\.\d+)?", text or ""):
+        v = n.replace(",", "")
+        try:
+            f = float(v)
+        except ValueError:
+            continue
+        if f <= 12 or (1900 <= f <= 2100 and "." not in v):
+            continue
+        out.add(v.rstrip("0").rstrip(".") if "." in v else v)
+    return out
+
+
+def norm(s):
+    return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
+
+
+def chapter_problems(rows, ch, research, used, last):
+    """[(weight, text)] - weight 3 = must fix, 1 = should fix."""
+    by_id = {c["id"]: c for c in research["claims"]}
+    p = []
+    target = int(ch.get("lines", 24) or 24)
+    if len(rows) < 0.7 * target:
+        p.append((3, f"too short: {len(rows)} lines, the plan needs about {target}"))
+    if len(rows) > 1.5 * target:
+        p.append((1, f"too long: {len(rows)} lines for about {target}"))
+    unknown = sorted({r["who"] for r in rows if not r["spk"]})
+    if unknown:
+        p.append((3, f"unknown speakers {unknown}: use only the characters listed"))
+    narr = sum(1 for r in rows if r["spk"] == "narr")
+    if rows and narr / len(rows) > 0.4:
+        p.append((1, f"narrator has {narr} of {len(rows)} lines: let the characters carry the scenes"))
+    asks = sum(1 for r in rows if r["spk"] not in ("narr", None) and ASK.search(r["line"]))
+    if len(rows) >= 12 and asks < 2:
+        p.append((1, "nobody asks how / why / what it cost: the companion should press for specifics"))
+    years = [int(y) for r in rows for y in re.findall(r"\b(19\d\d|20\d\d)\b", r["line"])]
+    per = re.findall(r"(19\d\d|20\d\d)", str(ch.get("period", "")))
+    for r in rows:
+        ln = r["line"]
+        if BANNED.search(ln):
+            p.append((3, f'cliché "{BANNED.search(ln).group(0)}" in: {ln[:70]}'))
+        if VIEWER.search(ln) or (r["spk"] == "narr" and re.search(r"\byou\b", ln, re.I) and ln.rstrip().endswith("?")):
+            p.append((3, f"talks to the viewer: {ln[:70]}"))
+        if ADVICE.search(ln):
+            p.append((3, f"advice / money-promise framing: {ln[:70]}"))
+        if VAGUE.search(ln) and not re.search(r"\d", ln):
+            p.append((1, f"vague (give the number): {ln[:70]}"))
+        if re.search(r"[Ѐ-ӿ؀-ۿऀ-ॿ぀-ヿ㐀-鿿가-힯]", ln):
+            p.append((3, f"not English: {ln[:40]}"))
+        if len(ln.split()) > 45:
+            p.append((1, f"line too long ({len(ln.split())} words): {ln[:50]}"))
+        nums = numbers_of(ln)
+        if nums:
+            src = " ".join(f"{by_id[i]['claim']} {by_id[i]['quote']}" for i in r["src"] if i in by_id)
+            have = numbers_of(src)
+            miss = [n for n in nums if n not in have]
+            if not r["src"]:
+                p.append((3, f"numbers without a cited fact: {ln[:70]}"))
+            elif miss:
+                p.append((3, f"numbers {miss} are not in the cited facts {r['src']}: {ln[:60]}"))
+        bad = [i for i in r["src"] if i not in by_id]
+        if bad:
+            p.append((3, f"cites facts that don't exist {bad}"))
+        if r["mode"] == "quote":
+            ok = any(by_id.get(i, {}).get("first_person") and norm(ln.strip('"“”'))[:60] in norm(by_id[i]["quote"])
+                     for i in r["src"])
+            if not ok:
+                p.append((3, f"(quote) must be their exact words from a 'their words' fact: {ln[:60]}"))
+    if per and years and not last:
+        lo, hi = int(per[0]), int(per[-1])
+        off = [y for y in years if not lo - 1 <= y <= hi + 1]
+        if off:
+            p.append((1, f"years {sorted(set(off))} are outside this chapter's period {ch.get('period')}: keep the "
+                         "story in time order"))
+    reused = sorted({i for r in rows for i in r["src"]} & used)
+    if len(reused) > 3:
+        p.append((1, f"retells facts from earlier chapters {reused[:6]}: move forward instead"))
+    cited = {i for r in rows for i in r["src"]}
+    planned = [i for i in ch.get("ids", []) if i in by_id]
+    if planned and len(set(planned) & cited) < 0.5 * len(planned):
+        p.append((1, f"uses only {len(set(planned) & cited)} of the {len(planned)} planned facts"))
+    if not last and rows and not any(re.search(r"\bbut\b|\?|\.\.\.$|—$", r["line"], re.I) for r in rows[-2:]):
+        p.append((1, "doesn't end on a turn ('but...' or an open question between the characters)"))
+    seen = set()
+    for r in rows:
+        k = norm(r["line"])
+        if k in seen:
+            p.append((1, f"repeated line: {r['line'][:50]}"))
+        seen.add(k)
+    return p
+
+
+def score(problems, rows, target):
+    s = sum(w for w, _ in problems)
+    return s + (100 if len(rows) < 0.5 * target else 0)
+
+
+def write_chapter(sp, research, ch, so_far, used, voices, outline, name_to_id, last, nxt, notes=""):
+    ex_name = next((c["name"].upper() for c in sp["characters"] if c.get("real")), "TONY")
+    special = ""
+    if ch["n"] == 1:
+        co = sp.get("cold_open", {})
+        special = (f"This chapter OPENS WITH THE COLD OPEN: {co.get('scene')} ({co.get('date')}, {co.get('number')}, "
+                   f"facts {co.get('ids')}). Then the promise: {sp.get('promise')}")
+    if last:
+        pdy, end = sp.get("present_day", {}), sp.get("ending", {})
+        special = (f"This is the LAST chapter: where they are now ({pdy.get('date')}: {pdy.get('status')}, facts "
+                   f"{pdy.get('ids')}), what has changed since, answer the main question, and end on the callback: "
+                   f"{end.get('callback')} - last line: {end.get('last_line')}")
+    if notes:
+        special += f"\nEDITOR'S NOTES FOR THIS CHAPTER: {notes}"
+    ids = list(dict.fromkeys(ch.get("ids", []) + (sp.get("cold_open", {}).get("ids", []) if ch["n"] == 1 else [])
+                             + (sp.get("present_day", {}).get("ids", []) if last else [])))
+    near = [c["id"] for c in research["claims"] if c["id"] not in used and c["id"] not in ids
+            and str(c.get("date", ""))[:4] in str(ch.get("period", ""))][:15]
+    prompt = CHAPTER.format(craft=CRAFT, title=sp["title"], promise=sp.get("promise", ""),
+                            question=sp.get("main_question", ""), voices=voices, outline=outline,
+                            so_far=so_far or "(this is the start)", n=ch["n"], ch_title=ch["title"],
+                            period=ch.get("period", ""), place=ch.get("place", ""), ch_question=ch.get("question", ""),
+                            turn=ch.get("turn", ""), next=nxt, special=special, lines=ch.get("lines", 24),
+                            facts=facts_text(research, ids + near, limit=45), example_name=ex_name)
+    target = int(ch.get("lines", 24) or 24)
+    best, draft, probs = None, None, []
+    for rnd in range(4):
+        ask = prompt if draft is None else (
+            prompt + "\n\nYOUR DRAFT:\n" + draft + "\n\nTHE EDITOR FOUND THESE PROBLEMS. Rewrite the whole chapter "
+            "fixing every one of them, keep what works:\n" + "\n".join(f"- {t}" for _, t in probs[:20]))
+        try:
+            draft = gen(ask, max_tokens=5000)
+        except ai.AIUnavailable:
+            raise
+        except Exception as e:
+            print(f"[screenwriter] chapter {ch['n']}: {type(e).__name__}", flush=True)
+            continue
+        rows, caps = parse_screenplay(draft, name_to_id)
+        probs = chapter_problems(rows, ch, research, used, last)
+        sc = score(probs, rows, target)
+        print(f"[screenwriter] chapter {ch['n']} round {rnd + 1}: {len(rows)} lines, score {sc} "
+              f"({sum(1 for w, _ in probs if w == 3)} must-fix) [{ai.last_model}]", flush=True)
+        if best is None or sc < best[0]:
+            best = (sc, rows, caps, probs, draft)
+        if not any(w == 3 for w, _ in probs) and sc <= 3:
+            break
+    return best
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# 3. judge (a different model family scores and patches)
+
+RUBRIC = """You are the executive producer of a premium documentary YouTube channel. Judge this film script hard.
+Score 1-10 each:
+1 factual grounding (numbers sourced & dated, nothing invented, real quotes)
+2 hook and promise (cold open in a real scene, promise delivered)
+3 causality and tension (but/therefore, a real low point, chapters turn, the main question is answered)
+4 process specificity (tools, steps, costs, times: you could follow the decisions)
+5 character and scene (wants, fears, real dialogue, humour, scenes not summaries)
+6 voice and originality (no clichés, nothing generic, distinct voices)
+7 present-era relevance (dated present day, what changed since)
+8 policy (no advice or money promises to viewers, no words put in the real person's mouth they wouldn't say, narrator
+  not an expert) - 10 or fail
+Then give up to 15 line patches that would most improve it (rewrite a line, keep its meaning true to the facts; you
+may not add numbers), and name the weakest chapters with concrete notes.
+Return JSON {"scores": {"grounding": n, "hook": n, "causality": n, "process": n, "character": n, "voice": n,
+"present": n, "policy": n}, "patches": [{"id": "B07", "line": "new line", "why": "..."}],
+"weak_chapters": [{"n": 3, "notes": "..."}], "verdict": "one paragraph"}"""
+
+
+def script_for_judge(chapters, chars):
+    out = []
+    for ch, rows in chapters:
+        out.append(f"\n## Chapter {ch['n']}: {ch['title']}")
+        for r in rows:
+            who = (chars.get(r["spk"], {}) or {}).get("name") or "Narrator"
+            out.append(f"{r['id']} {who}{' (thinking)' if r['mode'] == 'thinking' else ''}: {r['line']}")
+    return "\n".join(out)
+
+
+def judge(text):
+    try:
+        r = ai.generate(RUBRIC + "\n\nSCRIPT:\n" + text[:30000], want_json=True, max_tokens=4000, job="judge")
+    except ai.AIUnavailable:
+        raise
+    except Exception as e:
+        print(f"[screenwriter] judge: {type(e).__name__} {e}", flush=True)
+        return None
+    if isinstance(r, list):
+        r = next((x for x in r if isinstance(x, dict)), {})
+    sc = r.get("scores", {}) if isinstance(r, dict) else {}
+    vals = []
+    for v in sc.values():
+        try:
+            vals.append(float(v))
+        except (TypeError, ValueError):
+            pass
+    r["average"] = round(sum(vals) / len(vals), 2) if vals else 0
+    r["min"] = min(vals) if vals else 0
+    r["judge_model"] = ai.last_model
+    return r
+
+
+def passes(j):
+    try:
+        return j and j["average"] >= 7.5 and j["min"] >= 6 and float(j["scores"].get("policy", 0)) >= 10
+    except (TypeError, ValueError, KeyError):
+        return False
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# 4. layout: beats and shots
+
+LAYOUT = """You are the director and storyboard artist of a premium anime documentary (polished modern anime
+illustration, cinematic). Turn this chapter's lines into beats and shots.
+- A beat = 1-4 consecutive lines in one place/moment. Every line is in exactly one beat, in order.
+- Each beat has 1-3 shots that cut on the lines: an establishing wide when a place first appears, medium shots, close-ups
+  for emotion, inserts (hands on a keyboard, a screen glow, a receipt, a coffee cup), and reaction shots of the
+  listener. Average about one new picture every 3-4 seconds (a line is about 4 seconds). Vary angles; never the same
+  shot twice in a row.
+- Reuse a shot id from the LIBRARY when the same place and framing returns; otherwise define a new one.
+- New shot prompts: 40-80 words of concrete art direction: who (as {{charid}}) doing what, pose and expression matching
+  the line, setting details, time of day and light, colour mood, camera angle and lens (low angle, over-the-shoulder,
+  35mm wide, close-up), generous headroom. Screens and signs show no readable text. No real logos.
+- "who": the character id in the shot, or null for places/objects. "cam": push, pull, panr, panl, rise or still.
+- mood per beat: intro, low, lift, build, hype, tension, grind, climb, outro.
+CHARACTERS: {chars}
+LIBRARY (existing shots): {library}
+LINES:
+{lines}
+CAPTIONS (time/place cards, show on the first beat after them): {captions}
+Return JSON {{"beats": [{{"lines": ["A01", "A02"], "shots": ["a01", "a02"], "mood": "build", "caption": "optional"}}],
+"new_shots": {{"a01": {{"prompt": "...", "who": "tony", "cam": "push"}}}}}}"""
+
+
+def layout(ch, rows, caps, chars, library, prefix):
+    lines = "\n".join(f"{r['id']} {(chars.get(r['spk'], {}) or {}).get('name') or 'Narrator'}: {r['line']}" for r in rows)
+    capt = "; ".join(f"before {rows[i]['id'] if i < len(rows) else 'end'}: {c}" for i, c in caps) or "none"
+    lib = "; ".join(f"{k}: {v['prompt'][:70]}" for k, v in list(library.items())[-40:]) or "empty"
+    ch_desc = "; ".join(f"{k} = {v.get('name') or 'Narrator'} ({v.get('desc', '')[:60]})" for k, v in chars.items())
+    ids = [r["id"] for r in rows]
+    for attempt in range(3):
+        try:
+            r = gen(LAYOUT.format(chars=ch_desc, library=lib, lines=lines, captions=capt), want_json=True,
+                    max_tokens=6000)
+        except ai.AIUnavailable:
+            raise
+        except Exception as e:
+            print(f"[screenwriter] layout {ch['n']}: {type(e).__name__}", flush=True)
+            continue
+        if isinstance(r, list):
+            r = next((x for x in r if isinstance(x, dict)), {})
+        new = {}
+        for k, v in (r.get("new_shots") or {}).items():
+            if isinstance(v, dict) and v.get("prompt"):
+                kid = k if k.startswith(prefix.lower()) else f"{prefix.lower()}{len(library) + len(new) + 1:02d}"
+                v["who"] = v.get("who") if v.get("who") in chars else None
+                new[kid] = fix_shot({"prompt": str(v["prompt"]), "who": v["who"], "cam": v.get("cam", "push"),
+                                     "fx": v.get("fx", [])})
+        known = set(library) | set(new)
+        beats, placed = [], []
+        for b in r.get("beats", []) if isinstance(r.get("beats"), list) else []:
+            if not isinstance(b, dict):
+                continue
+            bl = [x for x in b.get("lines", []) if x in ids and x not in placed]
+            bs = [x for x in b.get("shots", []) if x in known][:3]
+            if not bl or not bs:
+                continue
+            placed += bl
+            beat = {"lines": bl, "shots": bs, "mood": b.get("mood") if b.get("mood") in SB.MOODS else "build"}
+            if b.get("caption"):
+                beat["caption"] = str(b["caption"])[:60]
+            beats.append(beat)
+        if placed == ids:
+            return beats, new
+        print(f"[screenwriter] layout {ch['n']} try {attempt + 1}: placed {len(placed)}/{len(ids)} lines", flush=True)
+    raise RuntimeError(f"chapter {ch['n']}: no complete layout")
+
+
+# ---------------------------------------------------------------------------------------------------------------
+
+def to_line(r, chars):
+    sub = r["line"].strip()
+    line = {"id": r["id"], "spk": r["spk"], "text": speak_numbers(sub.strip('"“”')), "sub": sub,
+            "ex": 0.75 if r["spk"] != "narr" else 0.6, "cfg": 0.35, "src": r["src"]}
+    if r["mode"] == "thinking":
+        line["inner"] = True
+    if r["mode"] == "quote":
+        line["quote"] = True
+    return line
+
+
+def write(slug, notes=""):
+    d = os.path.join(ROOT, "episodes", slug)
+    research = json.load(open(os.path.join(d, "research.json"), encoding="utf-8"))
+    if research.get("version") != 2:
+        raise SystemExit("research.json is from the old research; run research again")
+    prog_p = os.path.join(d, "writer_progress.json")
+    prog = json.load(open(prog_p, encoding="utf-8")) if os.path.exists(prog_p) else {}
+    if prog.get("version") != 2 or prog.get("notes", notes) != notes:
+        prog = {"version": 2, "notes": notes}
+    save = lambda: json.dump(prog, open(prog_p, "w", encoding="utf-8"), ensure_ascii=False)  # noqa: E731
+    led = variety.load_ledger()
+    prog.setdefault("recipe", variety.choose(led))
+    lessons = "; ".join(led.get("lessons", [])[-8:]) or "none yet"
+    log = {"made": datetime.datetime.now(datetime.timezone.utc).isoformat(), "recipe": prog["recipe"]}
+
+    if not prog.get("spine"):
+        prog["spine"], prog["spine_problems"] = make_spine(research, prog["recipe"], lessons, notes)
+        save()
+    sp = prog["spine"]
+    if len(prog.get("spine_problems", [])) > 2:
+        raise RuntimeError(f"the story plan doesn't hold together: {prog['spine_problems']}")
+    for i, c in enumerate(sp["chapters"], 1):
+        c["n"] = i
+    # characters
+    chars = {"narr": {"name": None, "color": [242, 232, 214], "voice": "narrator_young_male_energetic.wav"}}
+    palette = [[255, 205, 140], [150, 210, 255], [200, 170, 255], [170, 235, 180], [255, 170, 190]]
+    name_to_id = {"NARRATOR": "narr"}
+    for k, c in enumerate(sp.get("characters", [])):
+        cid = re.sub(r"[^a-z0-9]", "", str(c.get("id") or c.get("name", "x")).lower())[:12] or f"c{k}"
+        if cid == "narr":
+            continue
+        chars[cid] = {"name": c.get("name", cid.title()), "color": palette[k % len(palette)], "desc": c.get("look", ""),
+                      "fictional": not c.get("real"), "face": None, "voice": None,
+                      "cast": {"face_prompt": c.get("look", ""), "voice_brief": c.get("voice", "")}}
+        name_to_id[str(c.get("name", cid)).upper()] = cid
+        name_to_id[str(c.get("name", cid)).split()[0].upper()] = cid
+    for f in os.listdir(os.path.join(ROOT, "char_bank")):  # people cast before keep their face and voice
+        cid = os.path.splitext(f)[0]
+        if cid in chars and os.path.exists(os.path.join(ROOT, "voice_bank", cid + ".wav")):
+            chars[cid].update(face=f, voice=cid + ".wav")
+            chars[cid].pop("cast", None)
+    voices = "\n".join(f"{(c.get('name') or '').upper()} ({c.get('role', '')}; {'real person' if c.get('real') else 'fictional'})"
+                       f": wants {c.get('want', '')}; fears {c.get('fear', '')}; speaks: {c.get('speech', '')}"
+                       for c in sp.get("characters", []))
+    outline = "\n".join(f"{c['n']}. {c['title']} ({c.get('period', '')}): {c.get('question', '')}"
+                        for c in sp["chapters"])
+
+    # chapters
+    chapters, used = [], set()
+    done = prog.setdefault("chapters", {})
+    for i, ch in enumerate(sp["chapters"]):
+        prefix = chr(ord("A") + i)
+        last = i == len(sp["chapters"]) - 1
+        if str(i) not in done:
+            so_far = "\n".join(f"{c['n']}. {c['title']}: {done[str(j)]['summary']}" for j, c in enumerate(sp["chapters"][:i])
+                               if str(j) in done)
+            nxt = sp["chapters"][i + 1]["title"] + ": " + sp["chapters"][i + 1].get("question", "") if not last else "(end)"
+            best = write_chapter(sp, research, ch, so_far, used, voices, outline, name_to_id, last, nxt)
+            if not best:
+                raise RuntimeError(f"chapter {ch['n']}: no draft")
+            sc, rows, caps, probs, _ = best
+            for k, r in enumerate(rows, 1):
+                r["id"] = f"{prefix}{k:02d}"
+            summary = " ".join(r["line"] for r in rows[-4:])[:300]
+            done[str(i)] = {"rows": rows, "caps": caps, "score": sc, "problems": [t for _, t in probs],
+                            "summary": summary}
+            save()
+        rows = done[str(i)]["rows"]
+        used |= {x for r in rows for x in r["src"]}
+        chapters.append((ch, rows))
+
+    # judge and improve (at most 2 rounds of chapter rewrites)
+    for rnd in range(3):
+        if prog.get("judge", {}).get("round") == rnd + 1:
+            j = prog["judge"]
+        else:
+            j = judge(script_for_judge(chapters, chars))
+            if j:
+                j["round"] = rnd + 1
+                prog["judge"] = j
+                save()
+        if not j:
+            break
+        print(f"[screenwriter] judge round {rnd + 1}: average {j['average']}, lowest {j['min']} "
+              f"({j.get('judge_model')}): {j.get('scores')}", flush=True)
+        # apply line patches (numbers must still be in the cited facts)
+        rows_by_id = {r["id"]: (ch, r) for ch, rows in chapters for r in rows}
+        for ptch in (j.get("patches") or [])[:15]:
+            if not isinstance(ptch, dict) or ptch.get("id") not in rows_by_id or not ptch.get("line"):
+                continue
+            ch, r = rows_by_id[ptch["id"]]
+            new = dict(r, line=str(ptch["line"]))
+            if not any(w == 3 for w, _ in chapter_problems([new], dict(ch, lines=1), research, set(), True)):
+                r["line"] = new["line"]
+        if passes(j) or rnd == 2:
+            break
+        weak = [w for w in (j.get("weak_chapters") or []) if isinstance(w, dict)][:2]
+        for w in weak:
+            try:
+                n = int(w.get("n", 0))
+            except (TypeError, ValueError):
+                continue
+            if not 1 <= n <= len(chapters):
+                continue
+            i = n - 1
+            ch = sp["chapters"][i]
+            prefix = chr(ord("A") + i)
+            used_before = {x for c2, rows in chapters[:i] for r in rows for x in r["src"]}
+            so_far = "\n".join(f"{c['n']}. {c['title']}: {done[str(k)]['summary']}" for k, c in enumerate(sp["chapters"][:i]))
+            nxt = sp["chapters"][i + 1]["title"] if i + 1 < len(sp["chapters"]) else "(end)"
+            best = write_chapter(sp, research, ch, so_far, used_before, voices, outline, name_to_id,
+                                 i == len(sp["chapters"]) - 1, nxt, notes=w.get("notes", ""))
+            if best and best[0] <= done[str(i)]["score"] + 2:
+                sc, rows, caps, probs, _ = best
+                for k, r in enumerate(rows, 1):
+                    r["id"] = f"{prefix}{k:02d}"
+                done[str(i)].update(rows=rows, caps=caps, score=sc, problems=[t for _, t in probs])
+                chapters[i] = (ch, rows)
+        save()
+    log["judge"] = prog.get("judge")
+
+    # layout
+    library = {}
+    beats = []
+    lay = prog.setdefault("layout", {})
+    for i, (ch, rows) in enumerate(chapters):
+        prefix = chr(ord("A") + i)
+        if str(i) not in lay or lay[str(i)].get("ids") != [r["id"] for r in rows]:
+            bts, new = layout(ch, rows, done[str(i)]["caps"], chars, library, prefix)
+            lay[str(i)] = {"beats": bts, "shots": new, "ids": [r["id"] for r in rows]}
+            save()
+        library.update(lay[str(i)]["shots"])
+        bts = json.loads(json.dumps(lay[str(i)]["beats"]))
+        bts[0]["chapter"] = [ch["n"], ch["title"]]
+        beats += bts
+    beats[0]["label"] = True
+
+    lines = [to_line(r, chars) for _, rows in chapters for r in rows]
+    sb = {"slug": slug, "title": sp["title"][:90], "film": re.sub(r"[^a-z0-9]+", "_", slug.lower()).strip("_"),
+          "subject": f"{research['subject']} / {research['product']}", "kind": "long", "recipe": prog["recipe"],
+          "chars": chars, "shots": library, "lines": lines, "beats": beats, "promise": sp.get("promise", ""),
+          "main_question": sp.get("main_question", ""),
+          "label": "Dramatised · real story · facts from public sources",
+          "disclaimer": (f"Dramatised retelling of {research['subject']}'s public story: people are shown as animated "
+                         "characters; lines marked as quotes are their own words, other dialogue is dramatised. "
+                         "Figures are as reported at the time. Not financial advice."),
+          "seed": 4000 + sum(map(ord, slug)) % 5000,
+          "sources": [u for u, t in research.get("pages", {}).items() if t in ("primary", "reputable")]}
+    extra = gen("For this film, return JSON {\"recap\": [4-6 short past-tense items about what they did], "
+                "\"trailer\": {\"hook\": \"top text, max 9 words, true\", \"segments\": [[[line ids], \"crop\", 0.5, "
+                "null], ...]} (5-8 segments of the most gripping consecutive lines, in film order, 40-55 seconds in "
+                "total)}.\nLINES: " + json.dumps([{"id": l["id"], "line": l["sub"][:80]} for l in lines],
+                                                 ensure_ascii=False)[:14000], want_json=True, max_tokens=2000)
+    if isinstance(extra, list):
+        extra = next((x for x in extra if isinstance(x, dict)), {})
+    sb["recap"] = [str(x) for x in extra.get("recap", [])][:6] or [f"Built {research['product']}"]
+    if isinstance(extra.get("trailer"), dict):
+        sb["trailer"] = extra["trailer"]
+    sb = fix_cast(sb)
+    problems = SB.check(sb, draft=True)
+    j = prog.get("judge")
+    if not passes(j):
+        problems.append(f"the script didn't reach the quality bar (judge average {j and j.get('average')}, lowest "
+                        f"{j and j.get('min')}, policy {j and j.get('scores', {}).get('policy')})")
+    must = [t for k in done for t in done[k]["problems"] if not t.startswith(("too long", "line too long"))]
+    hard = [f"chapter {int(k) + 1}: {t}" for k in done for w, t in
+            [(3, x) for x in done[k]["problems"]] if re.search(r"numbers|talks to the viewer|advice|not English|"
+                                                                r"unknown speakers|exact words|cliché|too short", t)]
+    problems += hard
+    log.update(problems=problems, chapter_problems={k: v["problems"] for k, v in done.items()}, notes=must[:50])
+    json.dump(sb, open(os.path.join(d, "storyboard.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    json.dump(log, open(os.path.join(d, "writer_log.json"), "w"), indent=1, ensure_ascii=False)
+    print(f"[screenwriter] {len(lines)} lines, {len(library)} pictures, {len(chapters)} chapters; judge "
+          f"{j and j.get('average')}; problems: {problems[:8] or 'none'}", flush=True)
+    return sb, problems
+
+
+if __name__ == "__main__":
+    s, left = write(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "")
+    from studio.writer import script_text
+    print(script_text(s))
+    print("\nproblems left:", left or "none")
