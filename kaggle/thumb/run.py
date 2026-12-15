@@ -59,7 +59,11 @@ def main():
     # cut out characters and objects (transparent background) so they can be placed exactly where they belong
     try:
         from rembg import new_session, remove
-        sess = {"char": new_session("isnet-anime"), "object": new_session("isnet-general-use")}
+        try:  # BiRefNet (MIT) cuts objects without the halos isnet left (audit, 15 Dec 2026)
+            obj = new_session("birefnet-general")
+        except Exception:
+            obj = new_session("isnet-general-use")
+        sess = {"char": new_session("isnet-anime"), "object": obj}
     except Exception as e:  # cutouts can also be made later on GitHub (studio/thumbnail.py)
         print("rembg unavailable:", e, flush=True)
         sess = {}
