@@ -148,7 +148,7 @@ if __name__ == "__main__":  # python studio/zapier.py check  -> is the Zapier co
                 ch = tool("execute_zapier_read_action", {
                     "selected_api": YT, "action": "_zap_raw_request", "tool_name": "youtube_make_api_request",
                     "connection_id": c["id"],
-                    "params": {"method": "GET", "url": "https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true"}})
+                    "params": {"method": "GET", "fail_on_errors": True, "url": "https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true"}})
                 t = json.dumps(ch)
                 import re as _re
                 print(f"connection '{c['title']}' -> channel titles:", _re.findall(r'"title": "([^"]+)"', t)[:3])
