@@ -304,153 +304,141 @@
    "fx": []
   },
   "e01": {
-   "prompt": "Tony Dinh (Late 20s, Vietnamese, casual attire, glasses) staring at a laptop screen showing a blank interface, hands resting on keyboard. Home office at dusk, soft blue light from screen illuminates his focused expression. Low angle, 35mm wide, headroom.",
-   "who": "tony",
+   "prompt": "Leo (Late 20s, messy hair, t-shirt) leaning forward in a chair, eyes narrowed in skepticism, hands gesturing toward Tony. Cafe setting at golden hour, warm amber light, muted blues and browns. 35mm wide, low angle.",
+   "who": "leo",
    "cam": "still",
    "fx": []
   },
   "e02": {
-   "prompt": "Leo (Late 20s, messy hair, t-shirt) leaning forward in a chair, eyes wide with skepticism, hands gesturing toward Tony's laptop. Home office, warm evening light from a window. Medium shot, 35mm, headroom.",
-   "who": "leo",
-   "cam": "still",
-   "fx": []
-  },
-  "e03": {
-   "prompt": "Tony Dinh (Late 20s, Vietnamese, casual attire, glasses) gesturing toward his laptop showing Stripe dashboard, eyes confident. Home office, soft evening light. Over-the-shoulder shot, 35mm, headroom.",
-   "who": "tony",
-   "cam": "still",
-   "fx": []
-  },
-  "e04": {
-   "prompt": "Leo (Late 20s, messy hair, t-shirt) squinting at Tony's laptop screen showing Stripe pricing, thumb scrolling on his phone. Home office, warm light. Close-up, 35mm, headroom.",
-   "who": "leo",
-   "cam": "still",
-   "fx": []
-  },
-  "e05": {
-   "prompt": "Tony Dinh (Late 20s, Vietnamese, casual attire, glasses) holding up a single finger, pointing to laptop screen showing $5 price tag. Home office, focused expression. Close-up, 35mm, headroom.",
-   "who": "tony",
-   "cam": "still",
-   "fx": []
-  },
-  "e06": {
-   "prompt": "Leo (Late 20s, messy hair, t-shirt) leaning back in chair, arms crossed, eyes narrowed in disbelief. Home office, dim evening light. Medium shot, 35mm, headroom.",
-   "who": "leo",
-   "cam": "still",
-   "fx": []
-  },
-  "e48": {
-   "prompt": "Leo (Late 20s, messy hair, t-shirt) leaning across cafe table, pointing at Tony's laptop screen with a smirk, eyes squinting in playful skepticism, late afternoon sun casting warm shadows, muted orange tones, 35mm wide shot, low angle",
-   "who": "leo",
-   "cam": "still",
-   "fx": []
-  },
-  "e49": {
-   "prompt": "Close-up of Tony's laptop screen showing Stripe dashboard with climbing numbers: $10,000 to $22,000, screen glow illuminating Tony's focused face, soft blue light, 35mm close-up, still",
+   "prompt": "Establishing shot of Product Hunt homepage on a laptop screen, glowing with subtle UI elements. Tony's workspace at a cluttered desk, morning light through window. 35mm wide, over-the-shoulder angle.",
    "who": null,
    "cam": "still",
    "fx": []
   },
-  "e50": {
-   "prompt": "Tony Dinh (Late 20s, Vietnamese, casual attire, glasses) gesturing with hand toward laptop showing hosting costs, brow furrowed in concern, dim cafe lighting with warm overhead bulbs, earthy brown tones, 35mm medium shot, panr",
-   "who": "tony",
-   "cam": "panr",
-   "fx": []
-  },
-  "e51": {
-   "prompt": "Close-up of Tony's face showing calm confidence as he speaks, eyes meeting Leo's, soft focus on background cafe, cool blue evening light, 35mm close-up, still",
-   "who": "tony",
-   "cam": "still",
-   "fx": []
-  },
-  "e52": {
-   "prompt": "Leo (Late 20s, messy hair, t-shirt) leaning forward in chair, hands gesturing emphatically toward Tony, eyes wide with skepticism, late afternoon cafe light through window, golden hour, 35mm medium shot, rise",
+  "e44": {
+   "prompt": "Leo (Late 20s, messy hair, t-shirt) leaning across cafe table, pointing at Tony's laptop screen showing $22K, eyes wide with excitement, coffee cup half-empty beside him, late afternoon sun casting warm golden light through cafe window, 35mm wide angle, headroom for screen glow",
    "who": "leo",
-   "cam": "rise",
+   "cam": "still",
    "fx": []
   },
-  "e53": {
-   "prompt": "Tony Dinh (Late 20s, Vietnamese, casual attire, glasses) typing rapidly on keyboard, fingers moving with precision, focused expression, soft desk lamp light, warm amber tones, 35mm close-up, push",
-   "who": "tony",
-   "cam": "push",
-   "fx": []
-  },
-  "e54": {
-   "prompt": "Tony Dinh (Late 20s, Vietnamese, casual attire, glasses) staring intently at his laptop screen, fingers paused mid-typing. Setting: dimly lit home office at dusk, soft blue screen glow illuminating his focused expression. Mood: tension. Camera angle: low angle, 35mm wide, capturing his determination.",
+  "e45": {
+   "prompt": "Tony Dinh (Late 20s, Vietnamese, casual attire, glasses) staring intently at laptop screen showing Stripe dashboard with climbing numbers, fingers paused mid-typing, focused expression, dim office lighting with blue screen glow illuminating his face, low angle shot emphasizing his concentration, 50mm close-up",
    "who": "tony",
    "cam": "still",
    "fx": []
   },
-  "e55": {
-   "prompt": "Close-up of Tony's laptop screen showing Stripe dashboard with climbing numbers: $22,000. Screen glow illuminates his face. Setting: home office, dusk. Mood: lift. Camera angle: over-the-shoulder, 35mm close-up.",
+  "e03": {
+   "prompt": "Close-up of faded high school notebook with handwritten code snippet, pages slightly torn at edges, soft morning light filtering through window, muted blue and beige color palette, shallow depth of field, 35mm wide",
    "who": null,
    "cam": "still",
    "fx": []
   },
   "f01": {
-   "prompt": "Tony Dinh (Late 20s, Vietnamese, casual attire, glasses) sitting at a home office desk, looking at a laptop screen showing Lemon Squeezy dashboard. Soft morning light through window, warm tones. Medium shot, still.",
+   "prompt": "Tony Dinh (Late 20s, Vietnamese, casual attire, glasses) staring intently at a laptop screen showing a revenue chart with a sharp downward trend. Home office setting, late afternoon light through window, muted blues and grays. Close-up on his focused expression, head slightly tilted. Camera angle: eye-level, 35mm wide.",
    "who": "tony",
    "cam": "still",
    "fx": []
   },
   "f02": {
-   "prompt": "Leo (Late 20s, messy hair, t-shirt) leaning across the cafe table, pointing at Tony's laptop screen with a skeptical expression. Cafe background with soft bokeh, golden hour light. Medium close-up, panr.",
+   "prompt": "Leo (Late 20s, messy hair, t-shirt) leaning forward in a chair, eyes wide with skepticism, hand gesturing toward Tony's laptop. Home office, same lighting, coffee cup on table. Medium shot, low angle emphasizing Leo's questioning expression. Camera angle: low angle, 50mm.",
    "who": "leo",
-   "cam": "panr",
+   "cam": "still",
    "fx": []
   },
   "f03": {
-   "prompt": "Tony Dinh (Late 20s, Vietnamese, casual attire, glasses) gesturing with hand toward a laptop screen showing Stripe dashboard. Focus on his determined expression, office setting with natural light. Medium shot, rise.",
+   "prompt": "Tony Dinh (Late 20s, Vietnamese, casual attire, glasses) gesturing toward his laptop showing a subscription dashboard. Home office, warm evening light, focused expression. Medium shot, over-the-shoulder angle from Leo's perspective. Camera angle: over-the-shoulder, 35mm.",
    "who": "tony",
-   "cam": "rise",
+   "cam": "still",
    "fx": []
   },
   "f04": {
-   "prompt": "Leo (Late 20s, messy hair, t-shirt) squinting at his phone, thumb scrolling through a subscription model document. Close-up, low angle, soft evening light from window. Insert shot.",
+   "prompt": "Leo (Late 20s, messy hair, t-shirt) squinting at his phone, thumb scrolling through Product Hunt, eyes narrowed in confusion. Home office, same lighting, laptop screen glow on face. Close-up on his face, head slightly tilted. Camera angle: close-up, 85mm.",
    "who": "leo",
    "cam": "still",
    "fx": []
   },
   "f05": {
-   "prompt": "Tony Dinh (Late 20s, Vietnamese, casual attire, glasses) holding up a phone showing Stripe dashboard with climbing numbers. Close-up on his confident smile, office setting with warm lighting. Close-up, still.",
+   "prompt": "Tony Dinh (Late 20s, Vietnamese, casual attire, glasses) holding up a single finger, pointing to a laptop screen showing server architecture diagrams. Home office, late afternoon light, determined expression. Medium shot, side angle. Camera angle: side angle, 50mm.",
    "who": "tony",
    "cam": "still",
    "fx": []
   },
   "f06": {
-   "prompt": "Close-up of Tony's laptop screen showing Stripe dashboard numbers climbing: $22,000. Screen glow illuminates his face, blue and white color mood. Insert shot.",
-   "who": null,
+   "prompt": "Leo (Late 20s, messy hair, t-shirt) leaning back in chair, arms crossed, eyes narrowed in concern. Home office, same lighting, coffee cup empty. Medium shot, low angle emphasizing his skepticism. Camera angle: low angle, 35mm.",
+   "who": "leo",
+   "cam": "still",
+   "fx": []
+  },
+  "f53": {
+   "prompt": "Leo (Late 20s, messy hair, t-shirt) leaning across cafe table, eyes wide with disbelief, pointing at Tony's laptop screen showing blurred compliance certificates. Cafe interior with warm afternoon light, wooden tables, soft bokeh background. Low angle shot, 35mm lens, headroom for Leo's gesture.",
+   "who": "leo",
+   "cam": "still",
+   "fx": []
+  },
+  "f54": {
+   "prompt": "Tony Dinh (Late 20s, Vietnamese, casual attire, glasses) calmly typing on laptop, fingers steady, eyes focused on screen. Close-up on his hands and screen glow, showing blurred legal documents. Evening blue hour lighting, cool tones, shallow depth of field. Close-up, 50mm lens.",
+   "who": "tony",
+   "cam": "still",
+   "fx": []
+  },
+  "f55": {
+   "prompt": "Leo (Late 20s, messy hair, t-shirt) squinting at phone screen, thumb scrolling through legal terms, face showing skepticism. Close-up on his expression, phone screen glow illuminating his eyes. Dim cafe lighting, orange tones from nearby lamps. Close-up, 35mm lens.",
+   "who": "leo",
+   "cam": "still",
+   "fx": []
+  },
+  "f56": {
+   "prompt": "Tony Dinh (Late 20s, Vietnamese, casual attire, glasses) gesturing toward Leo with a calm, confident hand motion, glasses reflecting screen light. Medium shot from Leo's perspective, showing Tony's focused expression. Cafe interior with warm overhead lighting, soft shadows. Medium shot, 35mm lens.",
+   "who": "tony",
+   "cam": "still",
+   "fx": []
+  },
+  "f57": {
+   "prompt": "Leo (Late 20s, messy hair, t-shirt) leaning forward in chair, arms crossed, eyes narrowed in frustration. Medium shot showing his tense posture against cafe background. Late afternoon sun casting long shadows, golden hour lighting. Medium shot, 35mm lens.",
+   "who": "leo",
+   "cam": "still",
+   "fx": []
+  },
+  "f58": {
+   "prompt": "Tony Dinh (Late 20s, Vietnamese, casual attire, glasses) nodding confidently while typing, screen showing large contract numbers. Close-up on his face and screen, highlighting his calm assurance. Cafe with soft natural light, warm color palette. Close-up, 50mm lens.",
+   "who": "tony",
+   "cam": "still",
+   "fx": []
+  },
+  "f59": {
+   "prompt": "Leo (Late 20s, messy hair, t-shirt) leaning across cafe table, pointing at Tony's laptop screen with a finger, eyes narrowed in skepticism, setting: dimly lit cafe at dusk, warm amber lighting, color mood: tense amber, camera angle: low angle looking up at Leo, 35mm wide",
+   "who": "leo",
+   "cam": "still",
+   "fx": []
+  },
+  "f60": {
+   "prompt": "Tony Dinh (Late 20s, Vietnamese, casual attire, glasses) typing rapidly on a laptop, fingers moving fast, face focused with slight furrowed brow, setting: same cafe, laptop screen glow illuminating his face, time: dusk, color mood: cool blue screen light against warm cafe, camera angle: close-up on hands and screen, 50mm",
+   "who": "tony",
+   "cam": "still",
+   "fx": []
+  },
+  "f61": {
+   "prompt": "Leo (Late 20s, messy hair, t-shirt) squinting at his phone screen, thumb scrolling, expression skeptical, setting: cafe table with coffee cup, time: dusk, color mood: warm amber, camera angle: over-the-shoulder from Tony's perspective, 35mm",
+   "who": "leo",
    "cam": "still",
    "fx": []
   },
   "f62": {
-   "prompt": "Leo (Late 20s, messy hair, t-shirt) leaning across a cafe table, pointing at Tony's laptop screen, eyes wide with curiosity, soft morning light through cafe windows, warm golden tones, 35mm wide shot, low angle looking up at Leo's gesture",
-   "who": "leo",
+   "prompt": "Tony Dinh (Late 20s, Vietnamese, casual attire, glasses) looking up from laptop, eyes wide with surprise, mouth slightly open, setting: cafe, laptop screen glow, time: dusk, color mood: cool blue screen light, camera angle: medium close-up, 35mm",
+   "who": "tony",
    "cam": "still",
    "fx": []
   },
   "f63": {
-   "prompt": "Tony Dinh (Late 20s, Vietnamese, casual attire, glasses) typing rapidly on a keyboard, fingers moving fast, focused expression, close-up on hands and keyboard with laptop screen glow illuminating his face, cool blue evening light, 50mm close-up, still",
-   "who": "tony",
+   "prompt": "Leo (Late 20s, messy hair, t-shirt) leaning forward in chair, arms crossed, expression questioning, setting: cafe, time: dusk, color mood: warm amber, camera angle: medium shot, 35mm",
+   "who": "leo",
    "cam": "still",
    "fx": []
   },
   "f64": {
-   "prompt": "Leo (Late 20s, messy hair, t-shirt) leaning back in chair, arms crossed, squinting at Tony with skeptical expression, dim cafe lighting with warm overhead bulbs, muted earth tones, 35mm medium shot, still",
-   "who": "leo",
-   "cam": "still",
-   "fx": []
-  },
-  "f65": {
-   "prompt": "Tony Dinh (Late 20s, Vietnamese, casual attire, glasses) looking up from keyboard with calm confidence, eyes meeting Leo's gaze, close-up on face showing quiet assurance, soft focus on cafe background, warm amber lighting, 50mm close-up, still",
+   "prompt": "Tony Dinh (Late 20s, Vietnamese, casual attire, glasses) gesturing toward Leo with one hand, head slightly tilted, expression thoughtful, setting: cafe, time: dusk, color mood: warm amber, camera angle: low angle, 35mm",
    "who": "tony",
    "cam": "still",
-   "fx": []
-  },
-  "f66": {
-   "prompt": "Leo (Late 20s, messy hair, t-shirt) gesturing toward Tony's laptop screen with hand, eyes narrowed in question, medium shot from behind Leo showing cafe table setup, late afternoon sun casting long shadows, rich orange hues, 35mm medium shot, panl",
-   "who": "leo",
-   "cam": "panl",
    "fx": []
   },
   "g01": {
@@ -1491,8 +1479,8 @@
   {
    "id": "E01",
    "spk": "narr",
-   "text": "The prototype was live, but it had no way to collect money.",
-   "sub": "The prototype was live, but it had no way to collect money.",
+   "text": "The prototype was live, but it couldn't collect a dime.",
+   "sub": "The prototype was live, but it couldn't collect a dime.",
    "ex": 0.6,
    "cfg": 0.35,
    "src": [
@@ -1502,8 +1490,8 @@
   {
    "id": "E02",
    "spk": "leo",
-   "text": "So it's just a free tool. How do you actually make this a business?",
-   "sub": "So it's just a free tool. How do you actually make this a business?",
+   "text": "So you have a crowd of people wanting this, and you're giving it away for free?",
+   "sub": "So you have a crowd of people wanting this, and you're giving it away for free?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -1511,20 +1499,19 @@
   {
    "id": "E03",
    "spk": "tony",
-   "text": "I integrated Stripe to charge for a license.",
-   "sub": "I integrated Stripe to charge for a license.",
+   "text": "Not for long. I spent the morning adding Stripe.",
+   "sub": "Not for long. I spent the morning adding Stripe.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
-    "C014",
-    "C047"
+    "C014"
    ]
   },
   {
    "id": "E04",
    "spk": "leo",
-   "text": "What's the price?",
-   "sub": "What's the price?",
+   "text": "What are you charging? A monthly fee?",
+   "sub": "What are you charging? A monthly fee?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -1532,73 +1519,72 @@
   {
    "id": "E05",
    "spk": "tony",
-   "text": "The business model was simple: five dollars to remove the watermark.",
-   "sub": "\"The business model was simple: $5 to remove the watermark.\"",
+   "text": "No. A one-time purchase.",
+   "sub": "No. A one-time purchase.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
-    "C008"
-   ],
-   "quote": true
-  },
-  {
-   "id": "E06",
-   "spk": "narr",
-   "text": "The first sale hit on six March. By seven March, he had one thousand dollars.",
-   "sub": "The first sale hit on 6 March. By 7 March, he had $1,000.",
-   "ex": 0.6,
-   "cfg": 0.35,
-   "src": [
-    "C014",
-    "C015"
+    "C047"
    ]
   },
   {
-   "id": "E07",
+   "id": "E06",
    "spk": "leo",
-   "text": "A thousand dollars? Who is paying for a skin of someone else's AI?",
-   "sub": "A thousand dollars? Who is paying for a skin of someone else's AI?",
+   "text": "That's suicide for a software business. How do you survive on one payment?",
+   "sub": "That's suicide for a software business. How do you survive on one payment?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
   },
   {
-   "id": "E08",
+   "id": "E07",
    "spk": "tony",
-   "text": "My existing Twitter audience.",
-   "sub": "My existing Twitter audience.",
+   "text": "The static version costs almost nothing to host and run, so I can afford it.",
+   "sub": "The static version costs almost nothing to host and run, so I can afford it.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
+    "C105",
+    "C020"
+   ]
+  },
+  {
+   "id": "E08",
+   "spk": "narr",
+   "text": "He hit publish. By seven March, the first one thousand dollars had arrived from his Twitter audience.",
+   "sub": "He hit publish. By 7 March, the first $1,000 had arrived from his Twitter audience.",
+   "ex": 0.6,
+   "cfg": 0.35,
+   "src": [
+    "C015",
     "C280"
    ]
   },
   {
    "id": "E09",
    "spk": "leo",
-   "text": "That's a small circle. You'll hit a ceiling in a week.",
-   "sub": "That's a small circle. You'll hit a ceiling in a week.",
+   "text": "A thousand bucks? That's just the hype. It'll dip tomorrow.",
+   "sub": "A thousand bucks? That's just the hype. It'll dip tomorrow.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
   },
   {
    "id": "E10",
-   "spk": "narr",
-   "text": "On eleven March, he launched on Product Hunt and hit #one product of the day.",
-   "sub": "On 11 March, he launched on Product Hunt and hit #1 product of the day.",
-   "ex": 0.6,
+   "spk": "tony",
+   "text": "By ten March, it hit ten thousand dollars.",
+   "sub": "By 10 March, it hit $10,000.",
+   "ex": 0.75,
    "cfg": 0.35,
    "src": [
-    "C127",
-    "C224"
+    "C016"
    ]
   },
   {
    "id": "E11",
    "spk": "leo",
-   "text": "Great, you're famous for a day. Did the revenue actually spike?",
-   "sub": "Great, you're famous for a day. Did the revenue actually spike?",
+   "text": "Okay, so your followers like you. But does the rest of the world actually want a 'skin' for an AI?",
+   "sub": "Okay, so your followers like you. But does the rest of the world actually want a 'skin' for an AI?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -1606,20 +1592,52 @@
   {
    "id": "E12",
    "spk": "narr",
-   "text": "It did. Revenue was ten thousand dollars on ten March and jumped to twenty-two thousand dollars by twelve March.",
-   "sub": "It did. Revenue was $10,000 on 10 March and jumped to $22,000 by 12 March.",
+   "text": "eleven March. Tony launched on Product Hunt.",
+   "sub": "11 March. Tony launched on Product Hunt.",
    "ex": 0.6,
    "cfg": 0.35,
    "src": [
-    "C016",
-    "C018"
+    "C127"
    ]
   },
   {
    "id": "E13",
+   "spk": "tony",
+   "text": "With a lot of help from my audience on Twitter and in this newsletter, TypingMind got to #one product of the day.",
+   "sub": "\"With a lot of help from my audience on Twitter and in this newsletter, TypingMind got to #1 product of the day.\"",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "src": [
+    "C127",
+    "C224"
+   ],
+   "quote": true
+  },
+  {
+   "id": "E14",
    "spk": "leo",
-   "text": "twenty-two thousand dollars in seven days is a lot of money, but your hosting bills will eat it.",
-   "sub": "$22,000 in seven days is a lot of money, but your hosting bills will eat it.",
+   "text": "Being #one on a leaderboard doesn't pay the rent. Did the money actually jump?",
+   "sub": "Being #1 on a leaderboard doesn't pay the rent. Did the money actually jump?",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "src": []
+  },
+  {
+   "id": "E15",
+   "spk": "tony",
+   "text": "It went from ten thousand dollars to twenty-two thousand dollars in a day.",
+   "sub": "It went from $10K to $22K in a day.",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "src": [
+    "C018"
+   ]
+  },
+  {
+   "id": "E16",
+   "spk": "leo",
+   "text": "twenty-two thousand dollars in a week. You're rich. Why keep tweaking it?",
+   "sub": "$22,000 in a week. You're rich. Why keep tweaking it?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -1627,64 +1645,21 @@
    ]
   },
   {
-   "id": "E14",
-   "spk": "tony",
-   "text": "That means it costs me almost nothing to host and run the app\".",
-   "sub": "\"That means it costs me almost nothing to host and run the app\".",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": [
-    "C105"
-   ],
-   "quote": true
-  },
-  {
-   "id": "E15",
-   "spk": "leo",
-   "text": "Because it's a static site. But you can't build a company on one-time fees.",
-   "sub": "Because it's a static site. But you can't build a company on one-time fees.",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": []
-  },
-  {
-   "id": "E16",
-   "spk": "tony",
-   "text": "So I added a Cloud Sync & Backup server and a version for teams.",
-   "sub": "So I added a Cloud Sync & Backup server and a version for teams.",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": [
-    "C106",
-    "C107"
-   ]
-  },
-  {
    "id": "E17",
-   "spk": "leo",
-   "text": "Why bother with those?",
-   "sub": "Why bother with those?",
+   "spk": "tony",
+   "text": "Because I'm not thinking about a week. I'm thinking about years.",
+   "sub": "Because I'm not thinking about a week. I'm thinking about years.",
    "ex": 0.75,
    "cfg": 0.35,
-   "src": []
+   "src": [
+    "C004"
+   ]
   },
   {
    "id": "E18",
-   "spk": "tony",
-   "text": "Because they require servers and databases, so I charge a subscription for them.",
-   "sub": "Because they require servers and databases, so I charge a subscription for them.",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": [
-    "C106",
-    "C107"
-   ]
-  },
-  {
-   "id": "E19",
    "spk": "narr",
-   "text": "In April twenty twenty-three, Tony sold his previous business, Black Magic, for one hundred twenty-eight thousand dollars.",
-   "sub": "In April 2023, Tony sold his previous business, Black Magic, for $128K.",
+   "text": "In April twenty twenty-three, he sold his previous business, Black Magic, for one hundred twenty-eight thousand dollars.",
+   "sub": "In April 2023, he sold his previous business, Black Magic, for $128K.",
    "ex": 0.6,
    "cfg": 0.35,
    "src": [
@@ -1693,28 +1668,52 @@
    ]
   },
   {
-   "id": "E20",
+   "id": "E19",
    "spk": "leo",
-   "text": "Now you have a massive cushion. You can just coast on these license sales.",
-   "sub": "Now you have a massive cushion. You can just coast on these license sales.",
+   "text": "Now you have a massive cushion. You can keep the one-time payment and just relax.",
+   "sub": "Now you have a massive cushion. You can keep the one-time payment and just relax.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
+  },
+  {
+   "id": "E20",
+   "spk": "tony",
+   "text": "I can't. I'm already seeing the problem.",
+   "sub": "I can't. I'm already seeing the problem.",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "src": [
+    "C047"
+   ]
   },
   {
    "id": "E21",
-   "spk": "tony",
-   "text": "I can't coast.",
-   "sub": "I can't coast.",
+   "spk": "leo",
+   "text": "What problem? You just made twenty-two thousand dollars in seven days.",
+   "sub": "What problem? You just made $22K in seven days.",
    "ex": 0.75,
    "cfg": 0.35,
-   "src": []
+   "src": [
+    "C025"
+   ]
   },
   {
    "id": "E22",
+   "spk": "tony",
+   "text": "The money is great, but it's a spike.",
+   "sub": "The money is great, but it's a spike.",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "src": [
+    "C104"
+   ]
+  },
+  {
+   "id": "E23",
    "spk": "narr",
-   "text": "The app sold well initially because of the one-time fee, but the one-time purchase model created a revenue cliff.",
-   "sub": "The app sold well initially because of the one-time fee, but the one-time purchase model created a revenue cliff.",
+   "text": "The initial surge was massive, but the one-time purchase model created a revenue cliff.",
+   "sub": "The initial surge was massive, but the one-time purchase model created a revenue cliff.",
    "ex": 0.6,
    "cfg": 0.35,
    "src": [
@@ -1724,20 +1723,19 @@
   {
    "id": "F01",
    "spk": "narr",
-   "text": "One-time payments kept the lights on, but they weren't a sustainable engine.",
-   "sub": "One-time payments kept the lights on, but they weren't a sustainable engine.",
+   "text": "The one-time payment spikes were gone. To stop the revenue cliff, Tony shifted toward the Team version.",
+   "sub": "The one-time payment spikes were gone. To stop the revenue cliff, Tony shifted toward the Team version.",
    "ex": 0.6,
    "cfg": 0.35,
    "src": [
-    "C020",
-    "C027"
+    "C048"
    ]
   },
   {
    "id": "F02",
    "spk": "leo",
-   "text": "So you're ditching the \"buy it once\" model?",
-   "sub": "So you're ditching the \"buy it once\" model?",
+   "text": "You're a solo dev. Since when do you do \"Team\" versions?",
+   "sub": "You're a solo dev. Since when do you do \"Team\" versions?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -1745,8 +1743,8 @@
   {
    "id": "F03",
    "spk": "tony",
-   "text": "For the individuals, no. But I'm converting customers to a Team version to build internal AI platforms.",
-   "sub": "For the individuals, no. But I'm converting customers to a Team version to build internal AI platforms.",
+   "text": "Since I realized I needed subscription revenue.",
+   "sub": "Since I realized I needed subscription revenue.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -1756,8 +1754,8 @@
   {
    "id": "F04",
    "spk": "leo",
-   "text": "A \"Team version\" sounds like a fancy way to say subscription.",
-   "sub": "A \"Team version\" sounds like a fancy way to say subscription.",
+   "text": "So you just add a \"Buy\" button for companies?",
+   "sub": "So you just add a \"Buy\" button for companies?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -1765,39 +1763,29 @@
   {
    "id": "F05",
    "spk": "tony",
-   "text": "It is. It brings subscription revenue.",
-   "sub": "It is. It brings subscription revenue.",
+   "text": "No. I had to build TypingMind Custom. It needs its own servers and databases, so I charge a subscription.",
+   "sub": "No. I had to build TypingMind Custom. It needs its own servers and databases, so I charge a subscription.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
-    "C048"
+    "C029",
+    "C107"
    ]
   },
   {
    "id": "F06",
-   "spk": "narr",
-   "text": "He moved that recurring revenue from Lemon Squeezy to Stripe.",
-   "sub": "He moved that recurring revenue from Lemon Squeezy to Stripe.",
-   "ex": 0.6,
-   "cfg": 0.35,
-   "src": [
-    "C098"
-   ]
-  },
-  {
-   "id": "F07",
    "spk": "leo",
-   "text": "You're a solo dev. How do you handle a corporate sales cycle?",
-   "sub": "You're a solo dev. How do you handle a corporate sales cycle?",
+   "text": "That sounds like a lot of maintenance for one person.",
+   "sub": "That sounds like a lot of maintenance for one person.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
   },
   {
-   "id": "F08",
+   "id": "F07",
    "spk": "tony",
-   "text": "I don't. I hired a freelancer to help.",
-   "sub": "I don't. I hired a freelancer to help.",
+   "text": "It is. I hired a freelancer to help me.",
+   "sub": "It is. I hired a freelancer to help me.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -1805,10 +1793,21 @@
    ]
   },
   {
+   "id": "F08",
+   "spk": "narr",
+   "text": "But B to B isn't just about the code. It's about the red tape.",
+   "sub": "But B2B isn't just about the code. It's about the red tape.",
+   "ex": 0.6,
+   "cfg": 0.35,
+   "src": [
+    "C049"
+   ]
+  },
+  {
    "id": "F09",
    "spk": "leo",
-   "text": "A freelancer doesn't fix the bureaucracy. What happens when a bank or a hospital asks for a contract?",
-   "sub": "A freelancer doesn't fix the bureaucracy. What happens when a bank or a hospital asks for a contract?",
+   "text": "What does \"red tape\" mean in dollars?",
+   "sub": "What does \"red tape\" mean in dollars?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -1816,79 +1815,8 @@
   {
    "id": "F10",
    "spk": "tony",
-   "text": "I get on a lot of video calls.",
-   "sub": "I get on a lot of video calls.",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": [
-    "C049"
-   ]
-  },
-  {
-   "id": "F11",
-   "spk": "leo",
-   "text": "And they just sign?",
-   "sub": "And they just sign?",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": []
-  },
-  {
-   "id": "F12",
-   "spk": "tony",
-   "text": "No. The sales cycle can take a few months.",
-   "sub": "No. The sales cycle can take a few months.",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": [
-    "C049"
-   ]
-  },
-  {
-   "id": "F13",
-   "spk": "narr",
-   "text": "To close those deals, Tony stopped being just a coder and started paying for certificates.",
-   "sub": "To close those deals, Tony stopped being just a coder and started paying for certificates.",
-   "ex": 0.6,
-   "cfg": 0.35,
-   "src": [
-    "C050"
-   ]
-  },
-  {
-   "id": "F14",
-   "spk": "leo",
-   "text": "Certificates for what?",
-   "sub": "Certificates for what?",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": []
-  },
-  {
-   "id": "F15",
-   "spk": "tony",
-   "text": "sock two Type II, HIPAA, and GDPR.",
-   "sub": "SOC 2 Type II, HIPAA, and GDPR.",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": [
-    "C051"
-   ]
-  },
-  {
-   "id": "F16",
-   "spk": "leo",
-   "text": "That sounds expensive.",
-   "sub": "That sounds expensive.",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": []
-  },
-  {
-   "id": "F17",
-   "spk": "tony",
-   "text": "I’ve spent at least twenty thousand dollars+ on getting all the compliance and certificates needed to make B to B sales easier",
-   "sub": "\"I’ve spent at least $20K+ on getting all the compliance and certificates needed to make B2B sales easier\"",
+   "text": "I’ve spent at least twenty thousand dollars+ on getting all the compliance and certificates needed to make B to B sales easier\".",
+   "sub": "\"I’ve spent at least $20K+ on getting all the compliance and certificates needed to make B2B sales easier\".",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -1897,10 +1825,83 @@
    "quote": true
   },
   {
+   "id": "F11",
+   "spk": "leo",
+   "text": "Twenty thousand? On certificates? What exactly did you buy?",
+   "sub": "Twenty thousand? On certificates? What exactly did you buy?",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "src": []
+  },
+  {
+   "id": "F12",
+   "spk": "tony",
+   "text": "sock two Type II, HIPAA, and GDPR compliance. Plus lawyers to draft the contracts.",
+   "sub": "SOC 2 Type II, HIPAA, and GDPR compliance. Plus lawyers to draft the contracts.",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "src": [
+    "C051",
+    "C050"
+   ]
+  },
+  {
+   "id": "F13",
+   "spk": "leo",
+   "text": "You're paying lawyers for a wrapper?",
+   "sub": "You're paying lawyers for a wrapper?",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "src": []
+  },
+  {
+   "id": "F14",
+   "spk": "tony",
+   "text": "I'm paying them so big enterprises will actually sign.",
+   "sub": "I'm paying them so big enterprises will actually sign.",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "src": [
+    "C049"
+   ]
+  },
+  {
+   "id": "F15",
+   "spk": "narr",
+   "text": "The sales cycle slowed down. One deal could take a few months of long video calls.",
+   "sub": "The sales cycle slowed down. One deal could take a few months of long video calls.",
+   "ex": 0.6,
+   "cfg": 0.35,
+   "src": [
+    "C049"
+   ]
+  },
+  {
+   "id": "F16",
+   "spk": "leo",
+   "text": "Why put up with the bureaucracy?",
+   "sub": "Why put up with the bureaucracy?",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "src": []
+  },
+  {
+   "id": "F17",
+   "spk": "tony",
+   "text": "Because the contracts are huge. I closed a three thousand-seat deal and several one thousand-seat deals.",
+   "sub": "Because the contracts are huge. I closed a 3,000-seat deal and several 1,000-seat deals.",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "src": [
+    "C049",
+    "C030"
+   ]
+  },
+  {
    "id": "F18",
    "spk": "leo",
-   "text": "Twenty thousand dollars just for paperwork?",
-   "sub": "Twenty thousand dollars just for paperwork?",
+   "text": "And they just use it as a skin?",
+   "sub": "And they just use it as a skin?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -1908,19 +1909,19 @@
   {
    "id": "F19",
    "spk": "tony",
-   "text": "For paperwork, security audits, and lawyers to review contracts.",
-   "sub": "For paperwork, security audits, and lawyers to review contracts.",
+   "text": "They use it as the front end for their internal AI platforms.",
+   "sub": "They use it as the front end for their internal AI platforms.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
-    "C050"
+    "C031"
    ]
   },
   {
    "id": "F20",
    "spk": "narr",
-   "text": "The investment paid off in November twenty twenty-four.",
-   "sub": "The investment paid off in November 2024.",
+   "text": "By November twenty twenty-four, the shift paid off.",
+   "sub": "By November 2024, the shift paid off.",
    "ex": 0.6,
    "cfg": 0.35,
    "src": [
@@ -1930,8 +1931,8 @@
   {
    "id": "F21",
    "spk": "leo",
-   "text": "How much?",
-   "sub": "How much?",
+   "text": "Give me the number.",
+   "sub": "Give me the number.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -1950,8 +1951,8 @@
   {
    "id": "F23",
    "spk": "leo",
-   "text": "In twenty months?",
-   "sub": "In 20 months?",
+   "text": "In twenty months. That's a lot of money for a \"skin.",
+   "sub": "In 20 months. That's a lot of money for a \"skin.\"",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -1961,61 +1962,70 @@
   {
    "id": "F24",
    "spk": "tony",
-   "text": "Exactly.",
-   "sub": "Exactly.",
+   "text": "It is. But one-off sales still make up about fifty percent of the monthly total.",
+   "sub": "It is. But one-off sales still make up about 50% of the monthly total.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
-    "C026"
+    "C027"
    ]
   },
   {
    "id": "F25",
+   "spk": "narr",
+   "text": "Tony moved his subscription billing from Lemon Squeezy to Stripe to handle the growth.",
+   "sub": "Tony moved his subscription billing from Lemon Squeezy to Stripe to handle the growth.",
+   "ex": 0.6,
+   "cfg": 0.35,
+   "src": [
+    "C098"
+   ]
+  },
+  {
+   "id": "F26",
    "spk": "leo",
-   "text": "What's the actual deal size for these companies?",
-   "sub": "What's the actual deal size for these companies?",
+   "text": "So you're a corporate executive now?",
+   "sub": "So you're a corporate executive now?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
   },
   {
-   "id": "F26",
+   "id": "F27",
    "spk": "tony",
-   "text": "We closed one three thousand-seat deal and several one thousand-seat deals.",
-   "sub": "We closed one 3,000-seat deal and several 1,000-seat deals.",
+   "text": "Not yet. I'm still on a \"side quest\" trying to sell in Vietnam through resellers.",
+   "sub": "Not yet. I'm still on a \"side quest\" trying to sell in Vietnam through resellers.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
-    "C030"
-   ]
-  },
-  {
-   "id": "F27",
-   "spk": "narr",
-   "text": "They wanted TypingMind Custom as the front end for their internal AI platforms.",
-   "sub": "They wanted TypingMind Custom as the front end for their internal AI platforms.",
-   "ex": 0.6,
-   "cfg": 0.35,
-   "src": [
-    "C029",
-    "C031"
+    "C032",
+    "C033"
    ]
   },
   {
    "id": "F28",
-   "spk": "leo",
-   "text": "So the \"wrapper\" is now enterprise software.",
-   "sub": "So the \"wrapper\" is now enterprise software.",
-   "ex": 0.75,
+   "spk": "narr",
+   "text": "He was no longer just fighting the AI giants, but the legal requirements of the boardroom.",
+   "sub": "He was no longer just fighting the AI giants, but the legal requirements of the boardroom.",
+   "ex": 0.6,
    "cfg": 0.35,
    "src": []
   },
   {
    "id": "F29",
    "spk": "tony",
-   "text": "It is, but the high cost of compliance was the price of admission.",
-   "sub": "It is, but the high cost of compliance was the price of admission.",
+   "text": "It's a different game.",
+   "sub": "It's a different game.",
    "ex": 0.75,
+   "cfg": 0.35,
+   "src": []
+  },
+  {
+   "id": "F30",
+   "spk": "narr",
+   "text": "The revenue was stable, but the high cost of compliance was the price of admission.",
+   "sub": "The revenue was stable, but the high cost of compliance was the price of admission.",
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C050"
@@ -2828,11 +2838,11 @@
     "E02"
    ],
    "shots": [
-    "e01",
-    "e02"
+    "a02",
+    "a03"
    ],
    "mood": "low",
-   "caption": "March 2023 · Home Office",
+   "caption": "6 March 2023 · Home Office",
    "chapter": [
     5,
     "The First Seven Days"
@@ -2844,29 +2854,21 @@
     "E04"
    ],
    "shots": [
-    "e03",
-    "e04"
+    "a04",
+    "a05"
    ],
    "mood": "lift"
   },
   {
    "lines": [
-    "E05"
-   ],
-   "shots": [
-    "e05"
-   ],
-   "mood": "build"
-  },
-  {
-   "lines": [
+    "E05",
     "E06"
    ],
    "shots": [
-    "a01",
-    "a02"
+    "a06",
+    "a07"
    ],
-   "mood": "climb"
+   "mood": "tension"
   },
   {
    "lines": [
@@ -2874,28 +2876,21 @@
     "E08"
    ],
    "shots": [
-    "e06"
+    "a08",
+    "a09"
    ],
-   "mood": "tension"
+   "mood": "climb"
   },
   {
    "lines": [
-    "E09"
-   ],
-   "shots": [
-    "d03"
-   ],
-   "mood": "tension"
-  },
-  {
-   "lines": [
+    "E09",
     "E10"
    ],
    "shots": [
-    "c01",
-    "c02"
+    "a10",
+    "a11"
    ],
-   "mood": "hype"
+   "mood": "tension"
   },
   {
    "lines": [
@@ -2903,36 +2898,62 @@
     "E12"
    ],
    "shots": [
-    "e48",
-    "e49"
+    "e01",
+    "e02"
    ],
-   "mood": "build"
+   "mood": "build",
+   "caption": "11 March"
   },
   {
    "lines": [
-    "E13",
-    "E14"
+    "E13"
    ],
    "shots": [
-    "e50",
-    "e51"
+    "a03"
+   ],
+   "mood": "lift"
+  },
+  {
+   "lines": [
+    "E14",
+    "E15"
+   ],
+   "shots": [
+    "a04",
+    "a01"
    ],
    "mood": "tension"
   },
   {
    "lines": [
-    "E15",
     "E16",
-    "E17",
+    "E17"
+   ],
+   "shots": [
+    "c04",
+    "a07"
+   ],
+   "mood": "climb"
+  },
+  {
+   "lines": [
     "E18",
-    "E19",
+    "E19"
+   ],
+   "shots": [
+    "d01",
+    "c02"
+   ],
+   "mood": "low"
+  },
+  {
+   "lines": [
     "E20"
    ],
    "shots": [
-    "e52",
-    "e53"
+    "d05"
    ],
-   "mood": "climb"
+   "mood": "tension"
   },
   {
    "lines": [
@@ -2940,11 +2961,19 @@
     "E22"
    ],
    "shots": [
-    "e54",
-    "e55"
+    "e44",
+    "e45"
    ],
-   "mood": "build",
-   "caption": "none"
+   "mood": "build"
+  },
+  {
+   "lines": [
+    "E23"
+   ],
+   "shots": [
+    "e03"
+   ],
+   "mood": "climb"
   },
   {
    "lines": [
@@ -2955,7 +2984,7 @@
     "f01",
     "f02"
    ],
-   "mood": "intro",
+   "mood": "build",
    "caption": "2024 · Home Office",
    "chapter": [
     6,
@@ -2971,7 +3000,7 @@
     "f03",
     "f04"
    ],
-   "mood": "low"
+   "mood": "lift"
   },
   {
    "lines": [
@@ -2986,7 +3015,7 @@
     "f05",
     "f06"
    ],
-   "mood": "lift"
+   "mood": "tension"
   },
   {
    "lines": [
@@ -2994,50 +3023,41 @@
     "F12"
    ],
    "shots": [
-    "c26",
-    "c23"
-   ],
-   "mood": "build"
-  },
-  {
-   "lines": [
-    "F13"
-   ],
-   "shots": [
-    "c24"
-   ],
-   "mood": "low"
-  },
-  {
-   "lines": [
-    "F14",
-    "F15"
-   ],
-   "shots": [
-    "c26",
-    "c23"
+    "f53",
+    "f54"
    ],
    "mood": "tension"
   },
   {
    "lines": [
-    "F16",
-    "F17"
+    "F13",
+    "F14"
    ],
    "shots": [
-    "c24",
-    "e49"
+    "f55",
+    "f56"
+   ],
+   "mood": "tension"
+  },
+  {
+   "lines": [
+    "F15"
+   ],
+   "shots": [
+    "c01"
    ],
    "mood": "grind"
   },
   {
    "lines": [
+    "F16",
+    "F17",
     "F18",
     "F19"
    ],
    "shots": [
-    "c26",
-    "d38"
+    "f57",
+    "f58"
    ],
    "mood": "tension"
   },
@@ -3046,9 +3066,9 @@
     "F20"
    ],
    "shots": [
-    "e55"
+    "d34"
    ],
-   "mood": "lift"
+   "mood": "outro"
   },
   {
    "lines": [
@@ -3056,10 +3076,10 @@
     "F22"
    ],
    "shots": [
-    "f62",
-    "f63"
+    "f59",
+    "f60"
    ],
-   "mood": "build"
+   "mood": "tension"
   },
   {
    "lines": [
@@ -3067,34 +3087,41 @@
     "F24"
    ],
    "shots": [
-    "f64",
-    "f65"
+    "f61",
+    "f62"
    ],
    "mood": "tension"
   },
   {
    "lines": [
-    "F25",
-    "F26"
+    "F25"
    ],
    "shots": [
-    "f66",
-    "f06"
+    "d02"
    ],
-   "mood": "lift"
+   "mood": "low"
   },
   {
    "lines": [
+    "F26",
     "F27",
     "F28",
     "F29"
    ],
    "shots": [
-    "c23",
-    "e04",
-    "e05"
+    "f63",
+    "f64"
    ],
-   "mood": "climb"
+   "mood": "tension"
+  },
+  {
+   "lines": [
+    "F30"
+   ],
+   "shots": [
+    "d01"
+   ],
+   "mood": "outro"
   },
   {
    "lines": [
@@ -3281,42 +3308,19 @@
   "https://www.starterstory.com/typingmind-breakdown"
  ],
  "recap": [
-  "Tony quit his $100k/year job and built a static web app.",
-  "He launched TypingMind, hit $22,000 in revenue in seven days.",
-  "He added subscription features and secured enterprise compliance.",
-  "TypingMind grew to over $1 million annual revenue."
+  "Quit a high-paying corporate job to build indie software.",
+  "Launched several small tools and sold them for hundreds of thousands.",
+  "Built TypingMind as a professional interface for AI APIs.",
+  "Scaled the business from a viral launch to $1M in annual revenue.",
+  "Shifted to a B2B subscription model to ensure long-term stability."
  ],
  "trailer": {
-  "hook": "From solo dev to $1M AI startup",
+  "hook": "From corporate salary to $1M AI business",
   "segments": [
    [
     [
-     "A04",
-     "A05",
-     "A06",
-     "A07"
-    ],
-    "crop",
-    0.5,
-    null
-   ],
-   [
-    [
-     "B09",
-     "B10",
-     "B11",
-     "B12"
-    ],
-    "crop",
-    0.5,
-    null
-   ],
-   [
-    [
      "D07",
-     "D08",
-     "D09",
-     "D10"
+     "D08"
     ],
     "crop",
     0.5,
@@ -3324,10 +3328,29 @@
    ],
    [
     [
+     "D10",
+     "D11",
+     "D12"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
+     "D19",
+     "D20",
+     "D21"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
+     "E08",
      "E10",
-     "E11",
-     "E12",
-     "E13"
+     "E15"
     ],
     "crop",
     0.5,
@@ -3335,10 +3358,8 @@
    ],
    [
     [
-     "F20",
      "F21",
-     "F22",
-     "F23"
+     "F22"
     ],
     "crop",
     0.5,
@@ -3346,10 +3367,7 @@
    ],
    [
     [
-     "G10",
-     "G11",
-     "G12",
-     "G13"
+     "G10"
     ],
     "crop",
     0.5,
