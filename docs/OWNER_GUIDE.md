@@ -1,39 +1,40 @@
-# Owner guide: running Money & Machines from your phone
+# Owner guide: Money & Machines runs by itself
 
-Everything runs by itself on free services. You talk to it through your Telegram bot.
+You don't need to do anything for the studio to work. It finds stories, researches them, writes, paints,
+records voices, edits, makes thumbnails and uploads to YouTube on free services, and it improves itself.
 
-## Making a long video
-1. `/topics` - the studio finds real, well-documented stories and sends you a numbered list (a few minutes).
-   Or choose someone yourself: `/make Danny Postma | HeadshotPro`.
-2. `/pick 2` - research starts (1-2 hours, about 30 pages). Only facts it can prove with a quote from a real page are kept.
-3. You get the **script** (12-16 minutes, 7-9 chapters: the list on Telegram, the full text as a link). Reply `/approve`, or `/change <what you want different>`.
-4. If there are new people, you get a link with **6 faces and 3 voices** each. Reply `/cast danny 2 1`
-   (face 2, voice 1) for each person.
-5. Pictures and voices are made (2-4 hours on the free GPUs), the best pictures are picked automatically, and the
-   film, its trailer Short, 3 more Shorts and the description are cut (2-4 hours). Then **3 thumbnails** are painted from scratch with the same
-   characters and built in 3 different layouts (about 40 minutes); the AI picks one and says why.
-6. You get links to **the thumbnails** and **the film**. `/thumb 2` picks a different thumbnail. Reply `/approve`, or `/change <notes>` - only the affected lines and
-   pictures are redone.
-7. After approval it uploads the film and the trailer Short to YouTube as **private** videos and sends you the links.
-   `/publish` makes them public (until Google's audit passes, publish them in YouTube Studio instead).
+## Your part (the only thing you do)
+1. A Telegram message arrives with a link when a **film is finished**.
+2. Open the link, watch the film, and if you like, pick one of the thumbnails.
+3. Press one button:
+   - **Approve** - it goes up on YouTube (with its trailer Short).
+   - **Make it again** - say what should be different (or leave it empty for a fresh, better version).
+   - **No** - the film is dropped and the studio moves on to the next story.
 
-Every format choice is varied automatically so no two videos feel the same, and every Sunday you get a report of
-what worked. Every Monday the studio checks YouTube's rules and tells you if anything changed.
+That's all. You never review scripts or pictures.
 
-## AI-tool Shorts
-`/tools` - ideas · `/toolshort 2` or `/toolshort Perplexity` - make one. You approve the script (and see the
-maker's permission sentence if official app material is used) and the finished Short. `/shorts` shows the calendar.
+## What Telegram sends you
+- **Daily update** (after 9:00 your time): what is being made and when the next film should reach you.
+- **A link** when a film is ready for you.
+- **Weekly report** (Sundays): how the published videos are doing and what the studio learned.
+- **Monthly trend check** (2nd of the month): what is working on similar channels.
+- **Rules check** (weekly): only if YouTube changed its monetization or AI-content rules.
+- **Problems**: only if something needs you, which should be rare. Most problems fix themselves: a failed step
+  is retried (soon, then once a day); a video that keeps failing for 3 days is dropped and the next one starts.
 
-## Other commands
-`/status` where everything is · `/pause` and `/resume` · `/stop` drop the current video · `/help`
+## How often
+About **2 long films a month**, spread out (at least 12 days apart), plus one trailer Short per film and at most
+one extra Short when viewers show a moment is truly the best. Films start by themselves once you've approved the
+first one.
 
-## When something goes wrong
-- The bot tells you. Most failures are the free AI's daily limit: it waits and retries by itself
-  (after 30 minutes, 90 minutes, then 4 hours).
-- If it says a step failed 4 times, open the link it sends; `docs/TROUBLESHOOTING.md` explains common problems.
-- Nothing ever switches to a paid plan. All costs are $0 (`docs/COSTS.md`).
+## Optional commands (you never need these)
+`/status` where everything is · `/pause` and `/resume` · `/make Name | Product` suggest a person ·
+`/stop` drop the current video · `/help`
 
 ## Your accounts (GitHub > Settings > Secrets and variables > Actions)
-KAGGLE_USERNAME, KAGGLE_KEY, GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY, TELEGRAM_BOT_TOKEN,
-TELEGRAM_CHAT_ID, and (optional, recommended) TAVILY_API_KEY for better web search, YT_CLIENT_ID,
-YT_CLIENT_SECRET, YT_REFRESH_TOKEN for YouTube uploads and analytics (step by step: docs/YOUTUBE_SETUP.md).
+KAGGLE_USERNAME, KAGGLE_KEY, GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY, TAVILY_API_KEY,
+TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, ZAPIER_MCP_URL (uploads), YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
+(YouTube stats for learning and trends; docs/YOUTUBE_SETUP.md). Everything costs $0 (docs/COSTS.md).
+
+If a key stops working (for example Google cancels the YouTube refresh token), the studio keeps making films; only
+the learning from YouTube's numbers pauses until the key is renewed.
