@@ -2,54 +2,67 @@
  "subjects": [
   {
    "name": "Jake Van Clief",
-   "product": "$753K in 3 months from a single AI‑folder system",
-   "why": "Highlights a hyper‑focused workflow that can be dramatized as a “one‑folder hack”"
+   "product": "AI‑agent workflow that generated $753K in 3 months from a single folder",
+   "why": "Concrete numbers and a simple, reproducible system attract curiosity without promising copy‑pasting"
   },
   {
    "name": "Ben Cera",
-   "product": "$250M solo AI‑driven company",
-   "why": "Illustrates extreme solo scaling, perfect for a “from zero to billions” narrative"
+   "product": "Solo founder running a $250M AI‑driven company using agents",
+   "why": "Scale‑up narrative proves a single person can manage massive revenue, fitting the “real‑people” angle"
+  },
+  {
+   "name": "Sarah Adanon",
+   "product": "CFA‑based SaaS that earns thousands without showing a face",
+   "why": "Highlights non‑English, low‑cost markets and anonymity, expanding audience diversity"
   },
   {
    "name": "Riley Brown",
-   "product": "Future AI use‑cases for 2027",
-   "why": "Provides speculative, forward‑looking hooks that can be framed as “what’s next for builders today”"
+   "product": "Future‑looking AI use‑case compilation for 2027",
+   "why": "Speculative yet grounded scenarios spark imagination while staying factual"
   },
   {
-   "name": "Dan Martell",
-   "product": "1‑person AI‑agent business",
-   "why": "Popular “solo founder” formula that aligns with our character‑driven storytelling"
+   "name": "Himanshu Singhal",
+   "product": "Step‑by‑step AI SaaS launch without funding",
+   "why": "Provides a concise roadmap that aligns with the channel’s educational, no‑advice stance"
   }
  ],
  "title_patterns": [
-  "How I Built $X ARR Using Y AI Tools in Z Months",
-  "The One [Tool/Folder/Workflow] That Generated $X in Y Days",
-  "From Zero to $X: The Real Story of a Solo AI Founder"
+  "How [Person] Built a $[Number] AI Business With [Tool/Method] in [Timeframe]",
+  "[Number] Real‑World AI Projects That Generated $[Number] in [Period]",
+  "From Zero to $[Number] ARR: The Exact AI Stack Used by [Person]"
  ],
  "hooks": [
-  "Start with a dramatic “day‑in‑the‑life” snapshot of the founder juggling AI agents.",
-  "Open with a bold claim of the final number (e.g., $750K) then promise the step‑by‑step reveal.",
-  "Begin with a short, high‑stakes conflict (“I was about to quit until an AI shortcut saved me”)."
+  "Start with a bold, verifiable metric (“$753K in 90 days”) and a quick visual of the dashboard.",
+  "Show a behind‑the‑scenes clip of the founder’s workspace or codebase before any narration.",
+  "Pose a provocative question that the video answers (“Can one person really run a $250M AI company?”)."
  ],
- "length": "25‑35 minutes (average 28 min for top‑performing long videos)",
- "thumbnails": "Bold, large‑font numbers (e.g., “$750K”) plus a clear portrait of the real person, with a simple overlay like “AI‑Agent Hack” or “Solo Founder”. Minimal text, high contrast colors, and a visual cue of a timeline or folder icon.",
+ "length": "22‑28 minutes (average of top‑performing long videos)",
+ "thumbnails": "Bold, data‑driven text (e.g., “$1.68M ARR”) paired with a real‑person portrait or a screenshot of a revenue chart; high contrast colors to highlight the monetary figure.",
  "avoid": [
-  "Click‑bait income guarantees (“Earn $10K/day”) that conflict with our non‑advice stance.",
+  "Click‑bait income guarantees or “make $X per day” promises.",
   "Using other creators’ branding, logos, or exact phrasing.",
-  "Misleading thumbnails that exaggerate results beyond the documented story."
+  "Overly sensational language that could be flagged as misinformation."
  ],
- "summary": "Focus on real‑world AI founder journeys, dramatizing their actual tools, numbers, and setbacks. Keep the tone factual, character‑driven, and free of direct advice or copycat branding.",
+ "summary": "Focus on authentic, data‑backed stories of real founders who built AI businesses from scratch. Keep the tone documentary‑like, with clear visuals of numbers and tools, and avoid any direct advice or copy‑cat titles.",
  "month": "2026-12",
  "top": [
   {
+   "id": "TbLJnf0Dsvw",
+   "channel_id": "UCcF7KdX1bmIsyQ8k8UYqsxQ",
+   "thumb": "https://i.ytimg.com/vi/TbLJnf0Dsvw/maxresdefault.jpg",
+   "published": "2026-12-06",
    "title": "How He Runs His Work From Home Business With 15 AI Agents",
    "channel": "IndiaGoesGlobal",
-   "views": 19551,
-   "subscribers": 484,
+   "views": 19639,
+   "subscribers": 486,
    "minutes": 25.8,
-   "outlier": 19.55
+   "outlier": 19.64
   },
   {
+   "id": "Sxj7gdjdmhE",
+   "channel_id": "UCxaR0VekiPSwZLVpRFlPkzg",
+   "thumb": "https://i.ytimg.com/vi/Sxj7gdjdmhE/maxresdefault.jpg",
+   "published": "2026-11-22",
    "title": "An Indie Hacker From Small-Town India Built a $1.68M AI Company (Zero Investors) @Priyam-Raj",
    "channel": "The Find Store",
    "views": 81708,
@@ -58,38 +71,58 @@
    "outlier": 15.02
   },
   {
+   "id": "9nLdsJxp3Kw",
+   "channel_id": "UCGve3nBwcbzeqe4GA0Kgz2g",
+   "thumb": "https://i.ytimg.com/vi/9nLdsJxp3Kw/maxresdefault.jpg",
+   "published": "2026-12-09",
    "title": "I Built a $2.1m ARR SaaS With 0 Employees: Here's How",
    "channel": "Henry SaaS",
-   "views": 26454,
+   "views": 26490,
    "subscribers": 3040,
    "minutes": 26.2,
-   "outlier": 8.7
+   "outlier": 8.71
   },
   {
+   "id": "IMSYKloMFrE",
+   "channel_id": "UCgscS8mBsQZ5sFRkJIFWD7Q",
+   "thumb": "https://i.ytimg.com/vi/IMSYKloMFrE/maxresdefault.jpg",
+   "published": "2026-11-23",
    "title": "Anthropic's Engineers Stopped Building AI Agents (Here's What They Build Instead)",
    "channel": "Jay E | RoboNuggets",
-   "views": 1608352,
+   "views": 1608655,
    "subscribers": 264000,
    "minutes": 16.6,
    "outlier": 6.09
   },
   {
+   "id": "KLRIjQHptxo",
+   "channel_id": "UCPR4DV8qMQVs_YBa-CQZQBQ",
+   "thumb": "https://i.ytimg.com/vi/KLRIjQHptxo/maxresdefault.jpg",
+   "published": "2026-12-10",
    "title": "Stop Building AI Agents. One Folder Helped Me Make $753,000 in 3 Months",
    "channel": "Jake Van Clief",
-   "views": 459410,
-   "subscribers": 85700,
+   "views": 459968,
+   "subscribers": 85800,
    "minutes": 39.0,
    "outlier": 5.36
   },
   {
+   "id": "6-QC_XOCDws",
+   "channel_id": "UCvONzA-juYE_H7cd9MQhXdw",
+   "thumb": "https://i.ytimg.com/vi/6-QC_XOCDws/maxresdefault.jpg",
+   "published": "2026-11-18",
    "title": "How I Use AI Agents As a $250M Solo Founder",
    "channel": "Ben Cera",
-   "views": 119633,
+   "views": 119677,
    "subscribers": 26800,
    "minutes": 14.8,
-   "outlier": 4.46
+   "outlier": 4.47
   },
   {
+   "id": "eJUb_zPKXaI",
+   "channel_id": "UCh93Vg5PMT7JuMikQsd092w",
+   "thumb": "https://i.ytimg.com/vi/eJUb_zPKXaI/maxresdefault.jpg",
+   "published": "2026-12-01",
    "title": "J’ai créé un #saas  qui m’a générer des Milliers de francs CFA sans montrer mon visage copie moi .",
    "channel": "Sarah Adanon ",
    "views": 12450,
@@ -98,6 +131,10 @@
    "outlier": 1.36
   },
   {
+   "id": "vpUoj0qHPRk",
+   "channel_id": "UCekW8nt6up6h4scko5VDB9Q",
+   "thumb": "https://i.ytimg.com/vi/vpUoj0qHPRk/maxresdefault.jpg",
+   "published": "2026-11-19",
    "title": "I Built My First SaaS Startup Using AI",
    "channel": "Pranav Mendiratta",
    "views": 1159,
@@ -106,14 +143,22 @@
    "outlier": 1.16
   },
   {
+   "id": "bkPkPmwCaU0",
+   "channel_id": "UCMcoud_ZW7cfxeIugBflSBw",
+   "thumb": "https://i.ytimg.com/vi/bkPkPmwCaU0/maxresdefault.jpg",
+   "published": "2026-12-02",
    "title": "How Smart People Use AI in 2027 (9 Insane Use Cases)",
    "channel": "Riley Brown",
-   "views": 374327,
+   "views": 374450,
    "subscribers": 327000,
    "minutes": 37.0,
-   "outlier": 1.14
+   "outlier": 1.15
   },
   {
+   "id": "fM8Gc9687ig",
+   "channel_id": "UCS2X9J6VxL1DNP1Dc7cw31g",
+   "thumb": "https://i.ytimg.com/vi/fM8Gc9687ig/maxresdefault.jpg",
+   "published": "2026-11-18",
    "title": "How to Build an AI SaaS Startup Without Funding | 4 Steps From Idea to Paying Customers",
    "channel": "Himanshu Singhal",
    "views": 914,
