@@ -1,0 +1,382 @@
+{
+ "a01": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "a02": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "a03": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "a04": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "a05": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "a06": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "a07": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "a08": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "a09": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "a10": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "a11": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "a12": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "b01": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "b02": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "b15": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "b16": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "c01": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "c02": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "c03": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "c04": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "c05": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "c06": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "c23": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "c24": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "c25": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "c26": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "c27": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "d01": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "d02": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "d03": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "d04": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "d05": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "d06": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "d34": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "d35": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "d36": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "d37": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "d38": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "d39": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "d40": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "d41": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "e01": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "e02": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "e03": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "e04": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "e05": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "e06": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "e48": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "e49": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "e50": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "e51": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "e52": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "e53": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "e54": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "e55": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "e56": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "e57": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "e58": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "f01": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "f02": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "f03": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "f04": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "f05": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "f06": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "f65": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "f66": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "f67": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "f68": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "f69": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "f70": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "f71": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "f72": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "f73": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "f74": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "f75": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "g01": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "g02": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "g03": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "g04": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "g05": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "g06": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "g73": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "g74": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "g75": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "g76": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "g77": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "g78": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "g79": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "g80": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "g81": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "g82": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "g83": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "g84": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "g85": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "g86": {
+  "take": 1,
+  "upscaled": 2
+ }
+}

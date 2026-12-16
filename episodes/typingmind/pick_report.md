@@ -1,0 +1,99 @@
+# Picks for typingmind
+
+- **a01** take 1: Take 1 correctly shows Tony Dinh with the focused expression, the laptop displaying a Stripe dashboard, and the warm late afternoon lighting as described.
+- **a02** take 0: Take 1 has a character that does not match the reference face, violating the description.
+- **a03** take 1: Both takes accurately depict Leo leaning forward with a skeptical expression, matching the reference face and scene description.
+- **a04** take 1: Take 1 correctly shows the character gesturing confidently toward the laptop with a low-angle medium shot, matching the warm late afternoon lighting and mood, while Take 0 fails to match the reference face (glasses) and has inconsistent background details.
+- **a05** take 1: Take 1 matches the description best: Leo's expression is confused, the lighting is dim from the desk lamp, and his posture and clothing match the reference face. Take 0 has a slightly different lighting and shadowing that makes the face look less natural, but both are acceptable. Since the task is to pick the best, 1 is chosen.
+- **a06** take 0: Take 0 perfectly matches the description with a medium close-up, sharp focus on the hand and screen, while Take 1 fails to show the character's face and doesn't meet the framing requirement.
+- **a07** take 1: Both takes accurately depict Tony Dinh focused on the vintage computer with Visual Basic 6.0 code, matching the reference face, lighting, and composition without any violations.
+- **a08** take 0: Take 1 has unreadable, fake-looking text on the notebook, while Take 0 has clear, readable code snippets.
+- **a09** take 1: Both takes accurately match the description: Leo is leaning forward, gesturing with both hands, showing a skeptical expression, and the scene is set in an office with natural lighting. The character's appearance (messy hair, t-shirt) and the composition are consistent with the reference face and shot requirements.
+- **a10** take 1: Both takes accurately depict Tony Dinh gesturing toward his laptop showing $22,000, with screen glow and evening blue tones, matching the reference face and description.
+- **a11** take 0: Take 0 best matches the description of Leo squinting, furrowing his brows, and scrolling on his phone.
+- **a12** take 0 (REDO: all takes rejected): All takes fail to match the reference face or the described action and composition.
+- **b01** take 1: Take 1 correctly shows the character with the reference face, proper attire, and environment matching the description, while Take 0 lacks the character's face for verification.
+- **b02** take 1: Take 1 is the only one that accurately depicts the character, the laptop content, the coffee cup, the lighting, and the setting without any deviations.
+- **b15** take 1: Take 1 correctly shows the character focused on the laptop with upward spikes visible, warm lighting, and matches the reference face.
+- **b16** take 1: Take 1 correctly depicts Leo with expressive hands, wide eyes, and the specified warm amber tones and late afternoon lighting, while Take 0 has distorted hands and inconsistent lighting.
+- **c01** take 0: Take 0 perfectly matches the description with the character in a white button-up shirt, focused expression, and cafe setting.
+- **c02** take 1: Take 1 correctly shows Leo in the cafe with the specified dim, cool blue lighting and no extra people, while Take 0 has an extra background figure.
+- **c03** take 1: Take 1 correctly shows Tony Dinh gesturing confidently, with clear hands and fingers, matching the reference face and cafe setting.
+- **c04** take 0: Both takes accurately match the description: Leo is shown in a cafe, squinting at his phone with a skeptical expression, and the background is blurred with cool blue tones. The character's appearance, including messy hair and t-shirt, matches the reference face. No extra or missing elements are present.
+- **c05** take 1: Take 1 perfectly matches the reference face, clothing, and scene description with no issues.
+- **c06** take 0: All takes correctly show Leo in a cafe, leaning forward with wide eyes and gesturing hands, matching the reference face and description.
+- **c23** take 1: Both takes accurately match the reference face and all scene details described, with no errors.
+- **c24** take 1: Take 1 correctly matches the description with Leo's curious expression, gesturing hand, cafe setting, and lighting, while Take 0 has facial distortion and potential background text/logo issues.
+- **c25** take 1: Take 1 correctly shows Tony Dinh with the described focused expression, glasses, and casual attire, staring at the laptop screen with the specified lighting and composition.
+- **c26** take 0: Take 0 perfectly matches the description with Leo pointing at the laptop, while Take 1 is also valid but less ideal due to the angle and background, and Take 2 is a close-up that doesn't match the required shot composition.
+- **c27** take 1: Take 1 perfectly matches the description with the character's expression, phone display, lighting, and composition.
+- **d01** take 1: Take 1 correctly shows the ChatGPT interface on the laptop and has no extra objects, while Take 0 has an incorrect screen content and an extra laptop in the background.
+- **d02** take 0 (REDO: all takes rejected): All takes fail because the character does not match the reference face (missing glasses) and lacks the specified blue light illumination.
+- **d03** take 1: Take 1 correctly shows Leo leaning back with arms crossed, matching the reference face's skeptical expression and messy hair, while Take 0 has him leaning forward and the angle is not low enough to emphasize skepticism.
+- **d04** take 0 (REDO: all takes rejected): All takes deviate from the reference face and fail to match the required shot description.
+- **d05** take 0: Both takes accurately match the reference face and all shot requirements.
+- **d06** take 0 (REDO: all takes rejected): All takes deviate from the specified shot composition, character action, or background details.
+- **d34** take 1: Take 2 fails to match the required composition and action, while Take 1 is the most accurate depiction of the scene.
+- **d35** take 1: Take 1 correctly shows the character with the specified hand gesture and no extra background elements, matching the reference shot.
+- **d36** take 1: Take 1 correctly shows the character with the reference face, in the described home office setting, typing with precision, and includes the required headroom.
+- **d37** take 1: Both takes accurately match the reference face, setting, and action without any violations.
+- **d38** take 1: Both takes accurately match the reference face and scene description, showing Tony Dinh focused at his laptop in a dim, blue-toned home office at night.
+- **d39** take 0 (REDO: all takes rejected): All takes fail to match the required shot composition, finger count, or character expression.
+- **d40** take 1: Take 1 correctly depicts the character with focused expression, proper lighting for a home office at dusk, and the correct cool blue tones, while Take 0 has issues with lighting, color tone, and expression.
+- **d41** take 1: Take 1 matches the description with warm amber screen glow, clear Tony's face, and no extra/missing elements.
+- **e01** take 1: Take 1 correctly shows the character, laptop, and environment as described, with the hands properly positioned over the keyboard and the scene composition matching the low angle and lighting.
+- **e02** take 0: Both takes accurately match the description: Leo is shown leaning forward with a worried expression, hands gripping the arms of his chair, in a home office setting with warm lighting. The character's appearance (messy hair, t-shirt) and the over-the-shoulder 35mm wide shot are consistent with the reference face and description.
+- **e03** take 1: Take 1 matches the reference face, clothing, and scene description perfectly, while Take 0 has a mismatched shirt color.
+- **e04** take 1: Both takes accurately match the description: Leo's skeptical expression, the phone's glow, the home office setting with cool blue tones, and the character's appearance matches the reference face.
+- **e05** take 1: Take 1 correctly matches the character's white shirt, the warm sunset lighting, and the overall composition of the home office scene, while Take 0 has an inconsistent shirt color and background.
+- **e06** take 1: Take 1 correctly shows Leo's shocked expression and gestures without any forbidden elements, while Take 0 has readable text on a monitor in the background.
+- **e48** take 0: Both takes accurately match the reference face and description, showing Tony Dinh typing with focused expression in soft morning light.
+- **e49** take 0: All takes accurately match the description and reference face, with no violations found.
+- **e50** take 1: Take 1 correctly shows the Product Hunt listing on the laptop and matches the golden hour lighting and warm tones, while Take 0 incorrectly displays a TikTok interface.
+- **e51** take 1: Take 1 matches the reference image perfectly in character pose, hair style, clothing, and background details.
+- **e52** take 0: Both takes accurately match the reference face and scene description, with no extra or missing elements.
+- **e53** take 0 (REDO: all takes rejected): All takes violate the requirement for no visible text on the screen or character mismatch with the reference face.
+- **e54** take 1: Take 2 fails to match the cafe setting and camera angle specified in the description.
+- **e55** take 1: Take 1 matches the description perfectly: character speaking with calm gestures, medium close-up, cafe background with soft focus, cool blue tones, and no extra people or elements.
+- **e56** take 0: Both takes accurately match the description: Leo is shown in a cafe with morning sunlight, leaning back with arms crossed and a skeptical expression, and both frames are consistent with the reference face.
+- **e57** take 0: Both takes accurately match the reference face and description, with no extra or missing elements.
+- **e58** take 0 (REDO: all takes rejected): Both takes include a character that was not mentioned in the description, violating the requirement for a wide establishing shot without people.
+- **f01** take 1: Take 1 correctly shows Tony Dinh in the described setting with the financial dashboard, morning light, and proper framing, while Take 0 fails to show the character's face for verification.
+- **f02** take 0: Take 0 matches the description perfectly: over-the-shoulder shot, character leaning across desk, skeptical expression, hand gesturing, golden hour lighting, and matches the reference face.
+- **f03** take 0: Take 0 matches the reference face and description perfectly, while Take 1 has a mismatched shirt color.
+- **f04** take 0: Take 0 best matches the description with Leo squinting at his phone, furrowed brow, and late afternoon lighting.
+- **f05** take 0: Take 0 matches the description perfectly: character in casual grey polo, correct glasses, pointing at the whiteboard diagram, and the office setting with large windows. Take 1 has a button-down shirt which is less casual and a different diagram, making it inconsistent.
+- **f06** take 1: Take 1 correctly shows Leo from an over-the-shoulder perspective with the specified hand gesture, facial expression, and lighting, matching the description.
+- **f65** take 1: Take 1 correctly shows the character typing on a laptop with the specified low angle, keyboard glow, and cool blue lighting with warm highlights, matching the description and reference face.
+- **f66** take 1: Take 1 matches the description perfectly with the golden hour lighting, the character's pose, and the absence of any extra or problematic elements, while Take 0 has an Apple logo on the laptop and a brown paper cup that doesn't fit the scene.
+- **f67** take 0: Take 0 matches the description perfectly with the correct name on the certificate and the character's determined expression.
+- **f68** take 0: Both takes accurately depict the two characters in the cafe setting with the specified warm amber tones and matching the reference face's appearance.
+- **f69** take 0: Both takes accurately match the reference face, setting, and action without any violations.
+- **f70** take 1: Take 2 has incorrect hand positioning and lacks the cafe background, while Take 1 is the most accurate.
+- **f71** take 1: Take 1 is the only one that perfectly matches the reference face and description without any violations.
+- **f72** take 1: Take 0 has an extra character and Take 1 has a character that doesn't match the reference face.
+- **f73** take 1: Take 1 correctly matches the character's appearance and the scene description, while Take 0 has inconsistencies in clothing and background.
+- **f74** take 0: Both takes accurately match the description: Leo's expression, the map on his phone, the soft evening lighting, and the close-up framing are consistent with the reference face and mood.
+- **f75** take 1: Take 1 correctly matches the reference description with the orange star logo, warm lighting, and proper framing, while Take 0 has an incorrect logo color.
+- **g01** take 0: Take 1 has a clothing mismatch with the reference face, while Take 0 matches perfectly.
+- **g02** take 1: Take 1 correctly shows Leo gesturing toward the laptop with natural, detailed hands, matching the reference face and scene description, while Take 0 has distorted fingers.
+- **g03** take 0: All takes accurately match the reference face and description, showing the character with glasses, casual attire, holding up a finger, and a focused expression in a close-up shot with soft natural light.
+- **g04** take 1: Both takes accurately match the reference face and scene description, with no issues found.
+- **g05** take 1: Take 1 correctly shows Tony Dinh typing with focused expression, matching the reference face, while Take 0 has an extra person and missing arms/hands.
+- **g06** take 1: Take 1 correctly shows Leo from an over-the-shoulder angle, squinting skeptically at his phone with a blurred cafe background, matching all requirements.
+- **g73** take 1: Take 1 correctly matches the character's appearance and expression from the reference, while Take 0 has significant face and hair mismatches.
+- **g74** take 0: All takes accurately match the reference face and description, showing Leo with messy hair, a t-shirt, and the specified lighting and background.
+- **g75** take 1: Take 1 matches the reference face and description perfectly, while Take 0 has a mismatched shirt color and an inconsistent background.
+- **g76** take 1: Take 1 correctly matches the cool blue tones, over-the-shoulder shot, soft focus on the screen, and the character's squinting expression.
+- **g77** take 1: Take 1 correctly depicts Tony Dinh typing on a MacBook without a visible logo, matching the reference face and scene description.
+- **g78** take 1: Both takes accurately match the reference face and scene description with no issues.
+- **g79** take 1: Take 1 matches the reference face, clothing, and scene description perfectly, while Take 0 has a mismatched shirt color and different background framing.
+- **g80** take 0: Take 0 best matches the description with correct framing, lighting, and character expression.
+- **g81** take 1: Take 1 correctly shows Tony Dinh in a medium shot, gesturing confidently at his laptop with the desk lamp visible, matching the lighting and attire description.
+- **g82** take 0 (REDO: all takes rejected): Both takes show the wrong background image on the laptop screen and lack the specified golden hour lighting and wide shot framing.
+- **g83** take 0: Both takes accurately match the description: Leo's frustrated expression, messy hair, t-shirt, dim room with blue phone light, and correct framing.
+- **g84** take 0 (REDO: all takes rejected): All takes deviate from the required standing-at-desk, low-angle, morning sunlight scene.
+- **g85** take 0: Take 0 clearly shows the required text sequence on the screen and the character's face is visible, while Take 1 has unreadable screen text and an unclear character face.
+- **g86** take 1: Take 1 correctly shows Leo with his finger pointing at the phone, while Take 0 has distorted hands.
+
+Redo: a12, d02, d04, d06, d39, e53, e58, g82, g84
