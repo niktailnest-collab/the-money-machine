@@ -1,5 +1,22 @@
 # Troubleshooting (plain language)
 
+## The owner normally does nothing
+The studio repairs itself (studio/conductor.py, `count_failure` and the error counter in `main`):
+- A failed step is retried after 0, 30 and 90 minutes, then once a day. After 3 days of failing, the video is
+  dropped and the next story starts (an approved film's upload is never dropped: it keeps retrying daily).
+- A step whose run hangs past its job's own limit is cancelled and retried. A step whose output can't be read
+  three rounds in a row is run again.
+- "Free AI allowance used up" (real HTTP 429s only) waits for the daily reset, at most 6 times in a row.
+- Kaggle: an errored/cancelled notebook is a failure (retried as the same job, not a whole new film); a finished
+  notebook whose outputs failed to publish can be published without rerunning (`{"retry_now": slug, "fetch": true}`
+  in ops/ADD_VIDEOS.json); `ops/KAGGLE_PEEK` (a notebook slug) writes its status and log tail to
+  ops/KAGGLE_PEEK_RESULT.
+- Uploads never post twice: ids are saved the moment YouTube returns them (episodes/<slug>/upload.json,
+  data/shorts_queue.json), and uploads always go to the Money & Machines channel's Zapier connection.
+- `ops/ZAPIER_CHECK` writes a secret-free connection check to ops/ZAPIER_CHECK_RESULT.
+
+## For a developer
+
 | What you see | What it means | What to do |
 |---|---|---|
 | Kaggle job "waiting" for hours | Kaggle's free GPU queue is busy | Nothing; it starts on its own. Jobs have time limits |
