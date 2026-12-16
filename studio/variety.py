@@ -74,7 +74,10 @@ def too_similar(recipe, feats, ledger, slug=None):
             if n < rules["min_changes_vs_recent"]:
                 errs.append(f"too close to '{v['slug']}': only {n} format choices differ "
                             f"(need {rules['min_changes_vs_recent']})")
-        if feats and past[-1].get("features") and feature_gap(feats, past[-1]["features"]) < 0.6:
+        if feats and past[-1].get("features") and not recipe.get("_screenwriter") \
+                and feature_gap(feats, past[-1]["features"]) < 0.6:
+            # (screenwriter films: every film shares the same on-screen mix by design - its recipe and the
+            # judge keep films different; this measure only produced rewrites that couldn't change it)
             errs.append(f"feels like '{past[-1]['slug']}' on screen (same mix of calls, narration and chapters)")
     return errs
 

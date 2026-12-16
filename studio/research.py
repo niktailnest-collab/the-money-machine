@@ -313,18 +313,10 @@ PHASES = ["before", "first_product", "audience", "build", "launch", "growth", "s
 
 
 def numbers(text):
-    """Numbers that can corroborate: not years, not small counts."""
-    out = set()
-    for n in re.findall(r"\d[\d,.]*", text or ""):
-        v = n.replace(",", "").rstrip(".")
-        try:
-            f = float(v)
-        except ValueError:
-            continue
-        if (1900 <= f <= 2100 and "." not in v) or f <= 12:
-            continue
-        out.add(v)
-    return out
+    """Numbers that can corroborate, read with their unit ("$1.2M" = "1,200,000"): the same parser the script
+    writer's number check uses, so research and script agree on what a figure is."""
+    from studio.screenwriter import numbers_of
+    return numbers_of(text)
 
 
 def words(text):
@@ -516,7 +508,9 @@ def dossier(name, product, slug, deepen_gaps=False):
         got, rej = [], 0
         for c in extract(name, product, url, pages[url]):
             q = norm(c.get("quote", ""))
-            if len(q) >= 12 and q in nt:  # the quote must really be on the page
+            # the quote must really be on the page, and every figure in the claim must be in that quote (the claim
+            # is the AI's paraphrase: it may not add numbers the person never wrote)
+            if len(q) >= 12 and q in nt and numbers(c.get("claim", "")) <= numbers(c.get("quote", "")):
                 c["url"] = url
                 got.append(c)
             else:

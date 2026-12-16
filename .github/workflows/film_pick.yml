@@ -50,6 +50,15 @@ jobs:
           else
             python studio/picker.py "$EP" /tmp/kk/out/shots /tmp/face.task $DRY
           fi
+          # voices the speech check heard badly (all takes): re-recorded once by the conductor
+          python3 - <<'PY'
+          import json, os
+          p, r = "/tmp/kk/out/voice/qc.json", os.environ["EP"]
+          qc = json.load(open(p)) if os.path.exists(p) else {}
+          low = sorted(k for k, x in qc.items() if isinstance(x, dict) and x.get("score", 1) < 0.8)
+          with open(f"episodes/{r}/pick_report.md", "a") as f:
+              f.write(f"\nRevoice: {', '.join(low) or 'none'}\n")
+          PY
       - name: Save, and start the cut if asked
         run: |
           git config user.name "money-machines-bot"; git config user.email "bot@users.noreply.github.com"

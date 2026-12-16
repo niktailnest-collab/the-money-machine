@@ -40,7 +40,8 @@ def framing(sb, tl, ids, pick):
     sid = beat["shots"][0] if beat else None
     face = pick.get(sid, {}).get("face") if sid else None
     if face:
-        return "crop", round(min(0.8, max(0.2, (face[0] + face[2] / 2) / 1344)), 2)
+        width = 2688 if pick.get(sid, {}).get("upscaled") or face[0] + face[2] > 1344 else 1344  # (2x upscaled)
+        return "crop", round(min(0.8, max(0.2, (face[0] + face[2] / 2) / width)), 2)
     return "crop", 0.5
 
 

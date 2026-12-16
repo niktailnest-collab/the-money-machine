@@ -64,6 +64,21 @@ jobs:
       - name: Cut the film
         env: { LP_DIR: tools/LivePortrait }
         run: python studio/film.py "$EP" out/k/out out/film tools/rhubarb/rhubarb tools/face_landmarker.task
+      - name: Check the finished film (length, sound, picture)
+        run: |
+          F=$(ls out/film/*.mp4 | grep -v -e _trailer -e _short -e clean_no_text | head -1)
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$F" | cut -d. -f1)
+          VD=$(ffprobe -v error -select_streams v:0 -show_entries stream=duration -of csv=p=0 "$F" | cut -d. -f1)
+          AD=$(ffprobe -v error -select_streams a:0 -show_entries stream=duration -of csv=p=0 "$F" | cut -d. -f1)
+          MV=$(ffmpeg -hide_banner -i "$F" -af volumedetect -vn -f null - 2>&1 | sed -n 's/.*mean_volume: \(-*[0-9.]*\) dB/\1/p')
+          BL=$(ffmpeg -hide_banner -i "$F" -vf "fps=1,blackdetect=d=4:pix_th=0.08" -an -f null - 2>&1 | grep -c black_start || true)
+          echo "film $F: ${D}s (video ${VD}s, audio ${AD}s), mean volume ${MV} dB, black stretches: ${BL}"
+          KIND=$(python -c "import json;print(json.load(open('episodes/$EP/storyboard.json')).get('kind','long'))")
+          MIN=$([ "$KIND" = "long" ] && echo 300 || echo 20)
+          [ "$D" -ge "$MIN" ] && [ "$D" -le 3600 ] || { echo "length out of range"; exit 1; }
+          [ $(( ${VD:-$D} - ${AD:-$D} )) -le 3 ] && [ $(( ${AD:-$D} - ${VD:-$D} )) -le 3 ] || { echo "audio and video lengths differ"; exit 1; }
+          python3 -c "import sys; sys.exit(0 if float('${MV:--99}') > -35 else 1)" || { echo "too quiet / silent"; exit 1; }
+          [ "$BL" -le 2 ] || { echo "black frames"; exit 1; }
       - name: Shorts - the trailer (an extra clip is only made after release, from what viewers watched most)
         if: success()
         env:

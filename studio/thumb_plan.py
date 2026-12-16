@@ -195,12 +195,14 @@ def plan(slug, seed=None):
         if len(words.split()) > TF["rules"]["max_words"]:
             c["words"] = " ".join(words.split()[:TF["rules"]["max_words"]])
     try:
-        for c in cs:
-            if c["id"] in fact_check(sb, cs):
-                c.pop("number", None)
-                c["words"] = sb["title"].upper() if c["layout"] != "face_only" else ""
-    except Exception as e:
-        print(f"[thumb_plan] fact check unavailable: {e}", flush=True)
+        bad = fact_check(sb, cs)
+    except Exception as e:  # can't check: no numbers or claims on the thumbnail (never risk a misleading one)
+        print(f"[thumb_plan] fact check unavailable ({e}): plain thumbnails", flush=True)
+        bad = {c["id"] for c in cs}
+    for c in cs:
+        if c["id"] in bad:
+            c.pop("number", None)
+            c["words"] = sb["title"].upper() if c["layout"] != "face_only" else ""
     out = {"slug": slug, "title": sb["title"], "seed": sb.get("seed", 3100) + 4000,
            "chars": {k: {"desc": x["desc"], "face": x["face"]} for k, x in sb["chars"].items() if x.get("face")},
            "concepts": cs}

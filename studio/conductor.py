@@ -48,7 +48,9 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "niktailnest-collab/the-money-machine
 NOW = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0, tzinfo=None).isoformat() + "Z"
 SITE = "https://niktailnest-collab.github.io/the-money-machine/"  # the owner's studio website (site/, GitHub Pages)
 SITE_DIRTY = {"on": False}  # something new to review: rebuild the website at the end of this round
-STEP_TIMEOUT_H = {"draft": 13, "judge": 2, "write": 5, "thumb_plan": 1, "thumb_paint": 4, "thumb_make": 1, "research": 3, "cast": 8, "paint": 12, "pick": 2, "cut": 6, "upload": 2}
+# the longest a step's run may take (its workflow's own limits): past this + 1 h it is cancelled and retried
+STEP_TIMEOUT_H = {"draft": 13, "judge": 6, "write": 6, "thumb_plan": 6, "thumb_paint": 13, "thumb_make": 2,
+                  "research": 6, "cast": 13, "paint": 13, "pick": 2, "cut": 6, "upload": 2, "clip": 6}
 
 
 # ---------------------------------------------------------------- small helpers
@@ -270,6 +272,27 @@ RETRYABLE = ("research", "write", "draft", "judge", "pick", "cut", "cast", "pain
              "thumb_make", "upload")
 
 
+def mark_rewrites(d, problems):
+    """Tell the screenwriter which chapters to rewrite for the checker's problems: chapters named by line id (A12 =
+    chapter 1), else the weakest chapter."""
+    p = os.path.join(d, "writer_progress.json")
+    if not os.path.exists(p):
+        return
+    prog = json.load(open(p))
+    chs = prog.get("chapters", {})
+    todo = {}
+    for pr in problems:
+        for letter in set(re.findall(r"\b([A-I])\d{2}\b", pr)):
+            k = str(ord(letter) - ord("A"))
+            if k in chs:
+                todo[k] = (todo.get(k, "") + " " + pr)[:600]
+    if not todo and chs:
+        k = min(chs, key=lambda x: chs[x].get("score", 0))
+        todo[k] = "; ".join(problems)[:600]
+    prog["rewrite"] = {**prog.get("rewrite", {}), **todo}
+    json.dump(prog, open(p, "w"), indent=1, ensure_ascii=False)
+
+
 def count_failure(v, slug):
     """A step failed: retry soon, then daily; after 3 days drop the video (nobody is there to fix it)."""
     v["fails"] = v.get("fails", 0) + 1
@@ -319,10 +342,10 @@ def advance(st, slug):
     status, concl = run_status(v["run"])
     if status != "completed":
         started = datetime.datetime.fromisoformat(v["since"].rstrip("Z"))
-        if (datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) - started).total_seconds() > 3600 * STEP_TIMEOUT_H.get(v["step"], 6):
-            say(f"⚠️ {v.get('title', slug)}: the {v['step']} step has been running for a very long time. "
-                f"I'll keep waiting; /status to check.")
-            v["since"] = NOW
+        hours = (datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) - started).total_seconds() / 3600
+        if hours > STEP_TIMEOUT_H.get(v["step"], 6) + 1:  # a run stuck past its job's own limit: stop it; the
+            gh("run", "cancel", str(v["run"]), "--repo", REPO, check=False)  # failure is then retried as usual
+            print(f"[conductor] {slug}: {v['step']} stuck for {hours:.1f} h, cancelled", flush=True)
         return
     subprocess.run(["git", "pull", "-q"], cwd=ROOT)
     if v["step"] == "clip":  # the after-release best-moment check (never retried in a loop: it's optional)
@@ -460,8 +483,9 @@ def advance(st, slug):
                 v["auto_rewrites"] = v.get("auto_rewrites", 0) + 1
                 print(f"[conductor] {slug}: script has {len(problems)} problems, rewrite {v['auto_rewrites']}", flush=True)
                 if os.path.exists(os.path.join(d, "writer_log.json")) and sb.get("kind") == "long":
-                    start_write(st, slug, v.get("notes", ""))  # screenwriter v2 keeps its progress; the judge's
-                else:                                          # notes mark the chapters to rewrite
+                    mark_rewrites(d, problems)  # screenwriter v2 keeps its progress: name the chapters to redo,
+                    start_write(st, slug, v.get("notes", ""))  # or the same script would just come back
+                else:
                     start_write(st, slug, "Fix these problems: " + "; ".join(problems[:15]))
                 return
             if problems:
@@ -498,6 +522,12 @@ def advance(st, slug):
         rep = open(os.path.join(d, "pick_report.md")).read()
         redo = re.search(r"Redo: (.*)", rep)
         redo = [] if not redo or redo.group(1).strip() == "none" else [x.strip() for x in redo.group(1).split(",")]
+        revoice = re.search(r"Revoice: (.*)", rep)
+        revoice = [] if not revoice or revoice.group(1).strip() == "none" else \
+            [x.strip() for x in revoice.group(1).split(",")][:25]
+        if revoice and not v.get("revoiced") and not v.get("redo_lines"):
+            v["revoiced"] = True  # once: a line that stays unclear after that goes in as is
+            v["redo_lines"] = ",".join(revoice)
         if v.get("pending_shots") and not redo:  # shots the first pick rejected, kept across a voice-only redo
             redo = v.pop("pending_shots")
         if v.get("redo_lines"):  # voices to redo (e.g. a line changed after the film job started)
@@ -841,6 +871,8 @@ def _cmd(st, text):
             set_step(v, "done")
             say(f"👍 Skipped the extra Short from {v.get('title', slug)}.")
         elif v:
+            if v.get("run"):  # stop its running job too (a Kaggle film job would otherwise use GPU for hours)
+                gh("run", "cancel", str(v["run"]), "--repo", REPO, check=False)
             set_step(v, "stopped")
             st["current"] = None
             say(f"🛑 Stopped {v.get('title', slug)}.")
@@ -976,12 +1008,21 @@ def topics_done(st):
     subprocess.run(["git", "pull", "-q"], cwd=ROOT)
     p = os.path.join(ROOT, "data", "topics.json")
     t = json.load(open(p)).get("topics", []) if os.path.exists(p) else []
+    if concl != "success" or (os.path.exists(p) and json.load(open(p)).get("made") != NOW[:10]):
+        t = []  # the search failed: don't treat yesterday's list as new
     st["topics"] = t
     if st.pop("topics_auto", False):  # the studio looked by itself: start the first story not tried before
-        tried = {(v.get("name", "").lower()) for v in st["videos"].values()}
-        pick = next((x for x in t if x["name"].lower() not in tried), None)
+        key = lambda n: re.sub(r"[^a-z]", "", (n or "").lower())
+        tried = {key(v.get("name")) for v in st["videos"].values()}
+        pick = next((x for x in t if key(x["name"]) not in tried), None)
         if pick:
             queue_or_start(st, {"kind": "long", "name": pick["name"], "product": pick["product"]})
+            st.pop("no_story_days", None)
+        else:  # nothing new today: the search runs again tomorrow (trend subjects rotate in monthly)
+            st["no_story_days"] = st.get("no_story_days", 0) + 1
+            if st["no_story_days"] == 5:
+                say("⚠️ For 5 days the story search found no new well-documented person. It keeps looking daily; "
+                    "if you know someone, send /make Name | Product.")
         return
     if not t:
         say("I couldn't find good new stories this time. Try /topics later, or /make Name | Product.")

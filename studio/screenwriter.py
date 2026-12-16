@@ -765,6 +765,7 @@ def write(slug, notes="", judge_mode="inline"):
     prog.setdefault("recipe", variety.choose(led))
     if prog["recipe"].get("companion") == "solo":
         prog["recipe"]["companion"] = "in_person"
+    prog["recipe"]["_screenwriter"] = True
     lessons = "; ".join(led.get("lessons", [])[-8:]) or "none yet"
     from studio import trends
     if trends.notes("writer"):
