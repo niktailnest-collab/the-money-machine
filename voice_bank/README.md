@@ -11,3 +11,5 @@ instead of casting again; cast only when a story needs a new kind of voice, and 
 | woman_late20s_teasing.wav | Sanne, One Laptop | owner picked it over two others that sounded male; Dia female voices measure ~300 Hz, so pitch ranges for casting women must be wide (180-340 Hz) and the owner should hear the top 3 |
 | man_late20s_calm.wav | Tony Dinh, Episode 2 | Dia seed 7, median ~100 Hz in casting; chosen as deepest of 3 for a calm late-20s man |
 | woman_late20s_direct.wav | Mai, Episode 2 | Dia seed 7, ~263-300 Hz; middle of the 3 options |
+| typingmind_tony.wav | tony, typingmind | studio pick: voice 1 of 3 (2026-12-16) |
+| typingmind_leo.wav | leo, typingmind | studio pick: voice 1 of 3 (2026-12-16) |

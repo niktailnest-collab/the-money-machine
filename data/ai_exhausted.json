@@ -1,17 +1,15 @@
 {
- "at": "2026-12-15T16:04:00Z",
+ "at": "2026-12-16T06:26:35Z",
  "tried": [
-  "gemini:gemini-3.8-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
-  "gemini:gemini-3.8-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
-  "gemini:gemini-3.8-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
-  "gemini:gemini-3.7-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
-  "gemini:gemini-3.7-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
+  "gemini:gemini-3.7-flash bad answer (JSONDecodeError)",
   "gemini:gemini-3.7-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
   "gemini:gemini-3.6-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
-  "gemini:gemini-3.6-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
-  "gemini:gemini-3.6-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
-  "gemini:gemini-3.5-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
-  "gemini:gemini-3.5-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
-  "gemini:gemini-3.5-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to"
+  "openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider returned error",
+  "openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider returned error",
+  "openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider returned error",
+  "openrouter:google/gemma-4-31b-it:free HTTP 429 Provider returned error",
+  "openrouter:google/gemma-4-31b-it:free HTTP 429 Provider returned error",
+  "openrouter:google/gemma-4-31b-it:free HTTP 429 Provider returned error",
+  "openrouter:nvidia/nemotron-3.5-super-vl:free AttributeError"
  ]
 }

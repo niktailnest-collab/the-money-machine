@@ -32,8 +32,8 @@
    ],
    "desc": "Late 20s, Vietnamese, casual attire, glasses, focused expression",
    "fictional": false,
-   "face": null,
-   "voice": null,
+   "face": "typingmind_tony.png",
+   "voice": "typingmind_tony.wav",
    "cast": {
     "face_prompt": "Late 20s, Vietnamese, casual attire, glasses, focused expression",
     "voice_brief": "Male, Vietnamese accent, calm, steady energy"
@@ -48,8 +48,8 @@
    ],
    "desc": "Late 20s, slightly messy hair, wearing a t-shirt, expressive hands",
    "fictional": true,
-   "face": null,
-   "voice": null,
+   "face": "typingmind_leo.png",
+   "voice": "typingmind_leo.wav",
    "cast": {
     "face_prompt": "Late 20s, slightly messy hair, wearing a t-shirt, expressive hands",
     "voice_brief": "Male, neutral accent, energetic, inquisitive"
