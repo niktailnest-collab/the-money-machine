@@ -3294,20 +3294,24 @@
   "https://www.starterstory.com/typingmind-breakdown"
  ],
  "recap": [
-  "Quit a high-paying corporate job to build independent software",
-  "Launched several small tools and sold them for hundreds of thousands",
-  "Built TypingMind as a static web app wrapper for AI APIs",
-  "Scaled the business to $1M in revenue by pivoting to B2B teams",
-  "Invested in high-level security compliance to close enterprise deals",
-  "Started a new project using AI agents to automate the coding process"
+  "Tony resigned from a $100,000 corporate software engineering job to build software independently.",
+  "He built and sold developer tools including DevUtils, Black Magic, and Xnapper.",
+  "He built a dedicated Twitter audience by transparently sharing his revenue and failures.",
+  "He launched TypingMind, a lightweight static web wrapper for AI models, in under a week.",
+  "He scaled TypingMind to enterprise clients and surpassed $1,000,000 in total revenue."
  ],
  "trailer": {
-  "hook": "From corporate employee to $1M AI entrepreneur",
+  "hook": "Can a solo developer build a million-dollar business?",
   "segments": [
    [
     [
-     "D07",
-     "D08"
+     "A01",
+     "A02",
+     "A03",
+     "A04",
+     "A05",
+     "A06",
+     "A07"
     ],
     "crop",
     0.5,
@@ -3315,9 +3319,10 @@
    ],
    [
     [
-     "D10",
-     "D11",
-     "D12"
+     "A20",
+     "A21",
+     "A22",
+     "A23"
     ],
     "crop",
     0.5,
@@ -3325,9 +3330,11 @@
    ],
    [
     [
-     "D19",
-     "D20",
-     "D21"
+     "D01",
+     "D02",
+     "D05",
+     "D06",
+     "D07"
     ],
     "crop",
     0.5,
@@ -3336,8 +3343,8 @@
    [
     [
      "E08",
-     "E09",
-     "E10"
+     "E11",
+     "E18"
     ],
     "crop",
     0.5,
@@ -3345,17 +3352,20 @@
    ],
    [
     [
-     "E18",
-     "E19"
-    ],
-    "crop",
-    0.5,
-    null
-   ],
-   [
-    [
+     "F15",
+     "F21",
      "F22",
      "F23"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
+     "G28",
+     "G29",
+     "G30"
     ],
     "crop",
     0.5,
