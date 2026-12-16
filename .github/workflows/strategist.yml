@@ -36,7 +36,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q kaggle
+      - run: pip install -q kaggle six
       - name: Scout (what to study this week)
         run: |
           python studio/strategist.py scout
