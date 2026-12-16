@@ -861,8 +861,8 @@
   {
    "id": "A23",
    "spk": "narr",
-   "text": "Not exactly; he had enough savings to survive for two years without a paycheck.",
-   "sub": "Not exactly; he had enough savings to survive for two years without a paycheck.",
+   "text": "Narrator: Not exactly; he had built up enough financial runway to leave his corporate job behind.",
+   "sub": "Narrator: Not exactly; he had built up enough financial runway to leave his corporate job behind.",
    "ex": 0.6,
    "cfg": 0.35,
    "src": []
@@ -901,8 +901,8 @@
   {
    "id": "B04",
    "spk": "leo",
-   "text": "Nine dollars. You're selling a tool for the price of a sandwich. How does that scale?",
-   "sub": "Nine dollars. You're selling a tool for the price of a sandwich. How does that scale?",
+   "text": "Leo: Nine dollars one-off. You are selling developer software for the price of a sandwich. How does that scale?",
+   "sub": "Leo: Nine dollars one-off. You are selling developer software for the price of a sandwich. How does that scale?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -1252,8 +1252,8 @@
   {
    "id": "C14",
    "spk": "leo",
-   "text": "You're paying for the privilege of letting people use your app. That's a liability, not a strategy.",
-   "sub": "You're paying for the privilege of letting people use your app. That's a liability, not a strategy.",
+   "text": "Leo: You're paying out of pocket to let strangers test AI models. That's a money pit, not a SaaS.",
+   "sub": "Leo: You're paying out of pocket to let strangers test AI models. That's a money pit, not a SaaS.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -1731,8 +1731,8 @@
   {
    "id": "E19",
    "spk": "leo",
-   "text": "twenty-two thousand dollars in the first seven days. That's a lot of money for a 'skin'.",
-   "sub": "$22,000 in the first 7 days. That's a lot of money for a 'skin'.",
+   "text": "Leo: twenty-two thousand dollars in seven days. That is a massive return for a weekend prototype.",
+   "sub": "Leo: $22,000 in seven days. That is a massive return for a weekend prototype.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -3340,78 +3340,68 @@
   "https://www.starterstory.com/typingmind-breakdown"
  ],
  "recap": [
-  "Tony quit his corporate job with two years of savings.",
-  "He built and sold several small macOS and Twitter tools.",
-  "He rejected a $500K acquisition offer to build something bigger.",
-  "He launched TypingMind, a static AI wrapper, in just a few days.",
-  "He scaled the business to $1M ARR by targeting B2B enterprises.",
-  "He invested in high-cost compliance certificates to close large deals."
+  "Tony quit his six-figure corporate engineering job to pursue building independent software products.",
+  "He created and sold several successful developer tools including DevUtils, Black Magic, and Xnapper.",
+  "When OpenAI released the ChatGPT API, Tony built TypingMind as a static web app interface wrapper in a weekend.",
+  "He scaled TypingMind from a viral single-purchase tool into an enterprise B2B platform generating over $1M per year.",
+  "Tony reinvested his earnings into multi-model AI integration and automated software development using AI agents."
  ],
  "trailer": {
-  "hook": "From corporate salary to $1M AI business",
+  "hook": "One indie developer turned a simple wrapper into millions.",
   "segments": [
    [
     [
-     "D01",
-     "D02",
-     "D03",
-     "D04"
+     "A10",
+     "A17",
+     "A20",
+     "A21"
     ],
     "crop",
-    8.0,
+    0.5,
     null
    ],
    [
     [
-     "D07",
-     "D08",
-     "D09",
+     "D01",
+     "D05",
+     "D06",
      "D10"
     ],
     "crop",
-    9.0,
-    null
-   ],
-   [
-    [
-     "D16",
-     "D17",
-     "D18",
-     "D19"
-    ],
-    "crop",
-    10.0,
+    0.5,
     null
    ],
    [
     [
      "E07",
-     "E08",
-     "E09"
+     "E09",
+     "E18",
+     "E19"
     ],
     "crop",
-    7.0,
+    0.5,
     null
    ],
    [
     [
-     "E14",
-     "E15",
-     "E16",
-     "E17",
-     "E18"
+     "F12",
+     "F17",
+     "F19",
+     "F20"
     ],
     "crop",
-    11.0,
+    0.5,
     null
    ],
    [
     [
-     "F21",
-     "F22"
+     "G10",
+     "G15",
+     "G20",
+     "G23"
     ],
     "crop",
-    6.0,
+    0.5,
     null
    ]
   ]

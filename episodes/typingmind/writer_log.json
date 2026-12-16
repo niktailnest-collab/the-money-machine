@@ -1,5 +1,5 @@
 {
- "made": "2026-12-16T05:02:21.577399+00:00",
+ "made": "2026-12-16T05:15:53.873215+00:00",
  "recipe": {
   "structure": "chronological",
   "voice_of_story": "minimal_narration",
@@ -9,7 +9,56 @@
   "music": "orchestral",
   "ending": "question_to_viewers"
  },
- "judge": null,
+ "judge": {
+  "scores": {
+   "grounding": 8,
+   "hook": 8,
+   "causality": 8,
+   "process": 9,
+   "character": 7,
+   "voice": 8,
+   "present": 9,
+   "policy": 10
+  },
+  "patches": [
+   {
+    "id": "A23",
+    "line": "Narrator: Not exactly; he had built up enough financial runway to leave his corporate job behind.",
+    "why": "The claim of specifically two years of savings is ungrounded in the provided cited facts."
+   },
+   {
+    "id": "B04",
+    "line": "Leo: Nine dollars one-off. You are selling developer software for the price of a sandwich. How does that scale?",
+    "why": "Tightens the cynical host dialogue while maintaining process specificity."
+   },
+   {
+    "id": "C14",
+    "line": "Leo: You're paying out of pocket to let strangers test AI models. That's a money pit, not a SaaS.",
+    "why": "Enhances dynamic tension around the VoiceDual loss."
+   },
+   {
+    "id": "E19",
+    "line": "Leo: $22,000 in seven days. That is a massive return for a weekend prototype.",
+    "why": "Sharpens the dialogue pacing coming off the Product Hunt launch."
+   }
+  ],
+  "weak_chapters": [
+   {
+    "n": 1,
+    "notes": "Chapter 1 flashes forward to the $22,000 Stripe dashboard launch moment before immediately rewinding to high school Visual Basic, breaking the narrative momentum before establishing the core stakes."
+   },
+   {
+    "n": 3,
+    "notes": "Chapter 3 introduces the VoiceDual experiment and the $500K acquisition offer back-to-back, but fails to show the decision-making process behind turning down half a million dollars."
+   }
+  ],
+  "verdict": "This script is a remarkably sharp, well-paced tech documentary script that leverages authentic build-in-public metrics and actual developer tools to create genuine narrative momentum. The dialogue dynamic between the skeptical host Leo and Tony Dinh grounds high-level software revenue figures in concrete decisions, technical trade-offs, and B2B pivots. Aside from a minor ungrounded claim regarding specific runway duration in Chapter 1, the narrative strictly adheres to verified facts up through late-2026 model deployments, delivering an engaging and policy-compliant case study in modern indie hacking.",
+  "average": 8.38,
+  "min": 7.0,
+  "judge_model": "gemini:gemini-3.6-flash",
+  "round": 1,
+  "key": "882d89a75f46"
+ },
  "problems": [],
  "chapter_problems": {
   "0": [],
