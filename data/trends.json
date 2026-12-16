@@ -1,0 +1,125 @@
+{
+ "subjects": [
+  {
+   "name": "Jake Van Clief",
+   "product": "$753K in 3 months from a single AI‑folder system",
+   "why": "Highlights a hyper‑focused workflow that can be dramatized as a “one‑folder hack”"
+  },
+  {
+   "name": "Ben Cera",
+   "product": "$250M solo AI‑driven company",
+   "why": "Illustrates extreme solo scaling, perfect for a “from zero to billions” narrative"
+  },
+  {
+   "name": "Riley Brown",
+   "product": "Future AI use‑cases for 2027",
+   "why": "Provides speculative, forward‑looking hooks that can be framed as “what’s next for builders today”"
+  },
+  {
+   "name": "Dan Martell",
+   "product": "1‑person AI‑agent business",
+   "why": "Popular “solo founder” formula that aligns with our character‑driven storytelling"
+  }
+ ],
+ "title_patterns": [
+  "How I Built $X ARR Using Y AI Tools in Z Months",
+  "The One [Tool/Folder/Workflow] That Generated $X in Y Days",
+  "From Zero to $X: The Real Story of a Solo AI Founder"
+ ],
+ "hooks": [
+  "Start with a dramatic “day‑in‑the‑life” snapshot of the founder juggling AI agents.",
+  "Open with a bold claim of the final number (e.g., $750K) then promise the step‑by‑step reveal.",
+  "Begin with a short, high‑stakes conflict (“I was about to quit until an AI shortcut saved me”)."
+ ],
+ "length": "25‑35 minutes (average 28 min for top‑performing long videos)",
+ "thumbnails": "Bold, large‑font numbers (e.g., “$750K”) plus a clear portrait of the real person, with a simple overlay like “AI‑Agent Hack” or “Solo Founder”. Minimal text, high contrast colors, and a visual cue of a timeline or folder icon.",
+ "avoid": [
+  "Click‑bait income guarantees (“Earn $10K/day”) that conflict with our non‑advice stance.",
+  "Using other creators’ branding, logos, or exact phrasing.",
+  "Misleading thumbnails that exaggerate results beyond the documented story."
+ ],
+ "summary": "Focus on real‑world AI founder journeys, dramatizing their actual tools, numbers, and setbacks. Keep the tone factual, character‑driven, and free of direct advice or copycat branding.",
+ "month": "2026-12",
+ "top": [
+  {
+   "title": "How He Runs His Work From Home Business With 15 AI Agents",
+   "channel": "IndiaGoesGlobal",
+   "views": 19551,
+   "subscribers": 484,
+   "minutes": 25.8,
+   "outlier": 19.55
+  },
+  {
+   "title": "An Indie Hacker From Small-Town India Built a $1.68M AI Company (Zero Investors) @Priyam-Raj",
+   "channel": "The Find Store",
+   "views": 81708,
+   "subscribers": 5440,
+   "minutes": 14.2,
+   "outlier": 15.02
+  },
+  {
+   "title": "I Built a $2.1m ARR SaaS With 0 Employees: Here's How",
+   "channel": "Henry SaaS",
+   "views": 26454,
+   "subscribers": 3040,
+   "minutes": 26.2,
+   "outlier": 8.7
+  },
+  {
+   "title": "Anthropic's Engineers Stopped Building AI Agents (Here's What They Build Instead)",
+   "channel": "Jay E | RoboNuggets",
+   "views": 1608352,
+   "subscribers": 264000,
+   "minutes": 16.6,
+   "outlier": 6.09
+  },
+  {
+   "title": "Stop Building AI Agents. One Folder Helped Me Make $753,000 in 3 Months",
+   "channel": "Jake Van Clief",
+   "views": 459410,
+   "subscribers": 85700,
+   "minutes": 39.0,
+   "outlier": 5.36
+  },
+  {
+   "title": "How I Use AI Agents As a $250M Solo Founder",
+   "channel": "Ben Cera",
+   "views": 119633,
+   "subscribers": 26800,
+   "minutes": 14.8,
+   "outlier": 4.46
+  },
+  {
+   "title": "J’ai créé un #saas  qui m’a générer des Milliers de francs CFA sans montrer mon visage copie moi .",
+   "channel": "Sarah Adanon ",
+   "views": 12450,
+   "subscribers": 9150,
+   "minutes": 14.0,
+   "outlier": 1.36
+  },
+  {
+   "title": "I Built My First SaaS Startup Using AI",
+   "channel": "Pranav Mendiratta",
+   "views": 1159,
+   "subscribers": 959,
+   "minutes": 6.6,
+   "outlier": 1.16
+  },
+  {
+   "title": "How Smart People Use AI in 2027 (9 Insane Use Cases)",
+   "channel": "Riley Brown",
+   "views": 374327,
+   "subscribers": 327000,
+   "minutes": 37.0,
+   "outlier": 1.14
+  },
+  {
+   "title": "How to Build an AI SaaS Startup Without Funding | 4 Steps From Idea to Paying Customers",
+   "channel": "Himanshu Singhal",
+   "views": 914,
+   "subscribers": 874,
+   "minutes": 1.6,
+   "outlier": 0.91
+  }
+ ]
+}
