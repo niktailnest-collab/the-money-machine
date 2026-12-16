@@ -1,0 +1,56 @@
+{
+ "rules": [
+  {
+   "id": "R001",
+   "area": "hook",
+   "rule": "Open the animated scene within the first 20 seconds on the protagonist's operational breaking point, displaying their exact starting budget and the manual bottleneck on screen before cutting back to the origin story.",
+   "why": "Top videos immediately hook viewers by contrasting extreme constraints or bottlenecks against real financial and operational stakes within the first 30 seconds.",
+   "evidence": [
+    "9nLdsJxp3Kw",
+    "TbLJnf0Dsvw",
+    "Sxj7gdjdmhE"
+   ],
+   "status": "trial",
+   "added": "2026-12-16",
+   "tried_in": []
+  },
+  {
+   "id": "R002",
+   "area": "script",
+   "rule": "Whenever an AI tool or system architecture is introduced, explain its function using an everyday physical object or household routine analogy before revealing the software's name.",
+   "why": "Grounding complex software workflows in everyday physical analogies demystifies technical mechanics for general audiences without relying on hype.",
+   "evidence": [
+    "IMSYKloMFrE",
+    "6-QC_XOCDws",
+    "KLRIjQHptxo"
+   ],
+   "status": "trial",
+   "added": "2026-12-16",
+   "tried_in": []
+  },
+  {
+   "id": "R003",
+   "area": "thumbnail",
+   "rule": "Show the animated character reacting to a single glowing screen or document, paired with 2 to 4 words of high-contrast text that highlight a tangible tool or physical constraint.",
+   "why": "Thumbnails with under four high-contrast words highlighting an everyday tool or concrete constraint consistently drive high click intent without resorting to deceptive hype.",
+   "evidence": [
+    "TbLJnf0Dsvw",
+    "9nLdsJxp3Kw",
+    "KLRIjQHptxo"
+   ],
+   "status": "trial",
+   "added": "2026-12-16",
+   "tried_in": []
+  }
+ ],
+ "voice": {
+  "narr_ex": 0.6,
+  "char_ex": 0.75
+ },
+ "memos": [
+  {
+   "week": "2026-12-16",
+   "memo": "The most successful videos in our space right now show the messy, honest reality of building with AI, focusing on tight budgets, specific tools, and the bottlenecks founders faced. Audiences clearly want to see exact constraints rather than polished overnight success stories. For our upcoming films, we will test opening each story at the builder's most stressful breaking point, explaining technical tools with simple physical analogies, and keeping thumbnail text under four high-contrast words. These adjustments ensure our animated retellings remain easy for viewers of all ages to follow without slipping into technical jargon or advice. Because we are establishing our initial channel baseline today, we have no previous trials to retire yet."
+  }
+ ]
+}
