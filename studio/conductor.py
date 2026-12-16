@@ -609,6 +609,13 @@ def advance(st, slug):
                 "(or reply /approve to put it in the Shorts calendar, or /change <what to change>)")
             set_step(v, "film_review", waiting="your OK on the Short")
             return
+        qa_p = os.path.join(d, "film_qa.json")
+        qa = json.load(open(qa_p)) if os.path.exists(qa_p) else {}
+        if qa.get("repaint") and not v.get("qa_repainted"):  # the film check saw serious picture problems:
+            v["qa_repainted"] = True                         # repaint those shots once, then cut again
+            print(f"[conductor] {slug}: film check asks to repaint {qa['repaint']}", flush=True)
+            start_kaggle(st, slug, "film", lines="none", shots=",".join(qa["repaint"]))
+            return
         if not v.get("thumbs_tag"):
             start_thumb_plan(st, slug)  # thumbnails are painted fresh for every video, after the film is cut
             return
