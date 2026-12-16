@@ -61,9 +61,34 @@ def tool(name, args):
     return _first_json(text)
 
 
+CHANNEL = "Money & Machines"  # every upload goes to this channel's connection, never another one on the account
+_CONN = {}
+
+
+def connection():
+    """The Zapier YouTube connection whose channel is CHANNEL (looked up by name, so a reconnect still works).
+    The owner's Zapier also holds another channel's connection: without this an upload could go there."""
+    if "id" in _CONN:
+        return _CONN["id"]
+    cons = tool("list_zapier_connections", {"selected_api": YT}).get("connections", [])
+    for c in cons:
+        try:
+            r = tool("execute_zapier_read_action", {
+                "selected_api": YT, "action": "_zap_raw_request", "tool_name": "youtube_make_api_request",
+                "connection_id": c["id"], "params": {"method": "GET", "fail_on_errors": True,
+                                                     "url": "https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true"}})
+        except Exception:
+            continue
+        if f'"title": "{CHANNEL}"' in json.dumps(r, ensure_ascii=False):
+            _CONN["id"] = c["id"]
+            return c["id"]
+    raise RuntimeError(f"no Zapier YouTube connection for the channel '{CHANNEL}' (checked {len(cons)})")
+
+
 def _write(action, tool_name, params):
     return tool("execute_zapier_write_action",
-                {"selected_api": YT, "action": action, "tool_name": tool_name, "params": params})
+                {"selected_api": YT, "action": action, "tool_name": tool_name, "params": params,
+                 "connection_id": connection()})
 
 
 def youtube_api(method, url, query=None, body=None):
@@ -168,6 +193,10 @@ if __name__ == "__main__":  # python studio/zapier.py check  -> is the Zapier co
                 print(f"connection '{c['title']}' -> {str(e)[:200]}")
     except Exception as e:
         print("connections:", str(e)[:300])
+    try:
+        print("uploads go to connection:", "found" if connection() else "-", f"(channel '{CHANNEL}')")
+    except Exception as e:
+        print("uploads go to connection: NOT FOUND -", e)
     r = tool("inspect_zapier_actions", {"selected_api": YT, "action": "upload_video"})
     print("Zapier connection works; YouTube upload is enabled." if "upload_video" in json.dumps(r)
           else f"Connected, but YouTube upload isn't enabled on this Zapier server: {str(r)[:300]}")

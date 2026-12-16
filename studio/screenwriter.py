@@ -374,8 +374,9 @@ def numbers_of(text):
     """Numbers that make a claim, normalised so "$1.2M", "1.2 million" and "1,200,000" match. Small bare counts
     (<= 12) and years are skipped; with a currency sign or a multiplier ("$5", "9 thousand") they are kept."""
     out = set()
-    for cur, n, mult in re.findall(r"([$€£]|\b(?:US|A)\$)?\s?(\d[\d,]*(?:\.\d+)?)\s?(k|thousand|mm|m|million|bn|b|billion)?\b",
-                                   text or "", re.I):
+    for cur, n, mult, cur2 in re.findall(r"([$€£]|\b(?:US|A)\$)?\s?(\d[\d,]*(?:\.\d+)?)\s?(k|thousand|mm|m|million|bn|b|billion)?\b"
+                                         r"(\s?(?:dollars|usd|euros|pounds|bucks))?", text or "", re.I):
+        cur = cur or cur2
         v = n.replace(",", "")
         try:
             f = float(v)

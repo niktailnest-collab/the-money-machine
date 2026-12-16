@@ -35,8 +35,8 @@ def topics(n=8):
                "starter story AI business founder", "student built AI app revenue"]
     from studio import trends
     hot = trends.notes("topics")  # people similar channels are doing well with this month
-    for s in (json.load(open(trends.OUT)).get("subjects", []) if hot else [])[:4]:
-        queries.append(f"{s['name']} {s.get('product', '')} revenue interview".strip())
+    for s in [x for x in hot.split("; ") if x][:4]:
+        queries.append(f"{s.replace('(', '').replace(')', '')} revenue interview")
     found = []
     for q in queries:
         found += search.search(q, 8)

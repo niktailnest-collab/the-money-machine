@@ -116,14 +116,21 @@ def commit_push(msg):
     for attempt in range(5):
         if _git("pull", "--rebase", "-q", "-X", "theirs") != 0:  # (in a rebase "theirs" = our local commit)
             _git("rebase", "--abort")
-            # keep our files, take everything else from GitHub, and commit our files again on top
-            mine = subprocess.run(["git", "diff", "--name-only", "HEAD~1", "HEAD"], cwd=ROOT, capture_output=True,
-                                  text=True).stdout.split()
+            # keep all our unpushed changes (files written AND files deleted), take everything else from GitHub,
+            # and commit our changes again on top
+            ns = subprocess.run(["git", "diff", "--name-status", "--no-renames", "@{u}", "HEAD"], cwd=ROOT,
+                                capture_output=True, text=True).stdout.splitlines()
+            gone = [ln.split("\t", 1)[1] for ln in ns if ln.startswith("D")]
+            mine = [ln.split("\t", 1)[1] for ln in ns if ln and not ln.startswith("D")]
             saved = {f: open(os.path.join(ROOT, f), "rb").read() for f in mine if os.path.exists(os.path.join(ROOT, f))}
             _git("fetch", "-q")
             _git("reset", "-q", "--hard", "origin/main")
             for f, b in saved.items():
+                os.makedirs(os.path.dirname(os.path.join(ROOT, f)), exist_ok=True)
                 open(os.path.join(ROOT, f), "wb").write(b)
+            for f in gone:
+                if os.path.exists(os.path.join(ROOT, f)):
+                    _git("rm", "-q", "--", f)
             _git("add", "-A", *saved)
             if not _git("diff", "--cached", "--quiet"):
                 return
@@ -136,7 +143,7 @@ def commit_push(msg):
 
 def dispatch(workflow):
     """Start a workflow (files it reads were committed and pushed just before)."""
-    t0 = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    t0 = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(minutes=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
     known = {r["databaseId"] for r in json.loads(gh("run", "list", "--repo", REPO, "--workflow", workflow, "--limit",
                                                        "10", "--json", "databaseId"))}
     gh("workflow", "run", workflow, "--repo", REPO, "--ref", "main")
@@ -192,15 +199,15 @@ def start_write(st, slug, notes=""):
     v["notes"] = notes
     notes = notes.replace('"', "'")
     if v.get("kind") == "tool_short":
-        tool = "tool_shorts.py write"
+        tool = ("tool_shorts.py", "write")
     else:  # research v2 -> screenwriter v2 (docs/REBUILD_PLAN.md); older research keeps the old writer
         rp = os.path.join(ROOT, "episodes", slug, "research.json")
         v2 = os.path.exists(rp) and json.load(open(rp)).get("version") == 2
-        tool = "screenwriter.py" if v2 else "longform.py"
+        tool = ("screenwriter.py",) if v2 else ("longform.py",)
         if v2:  # drafted on the Kaggle GPU (our own model, no daily limit), then judged online (step "judge")
             start_kaggle(st, slug, "write")
             return
-    step_cmd(tool, slug, notes)
+    step_cmd(*tool, slug, notes)
     commit_push(f"Conductor: write {slug}")
     set_step(v, "write", dispatch("studio_step.yml"))
 
@@ -252,9 +259,11 @@ def needs_casting(slug):
 # ---------------------------------------------------------------- what happens when a step finishes
 def retry(st, slug):
     v = st["videos"][slug]
-    step = v.pop("retry_step")
-    v.pop("retry_at", None)
-    {"research": lambda: start_research(st, slug), "write": lambda: start_write(st, slug, v.get("notes", "")),
+    step = v.get("retry_step")
+    if step not in RETRYABLE:  # (lost or odd: take the last real step from the history)
+        past = [h.split()[-1] for h in v.get("history", []) if h.split()[-1] in RETRYABLE]
+        step = past[-1] if past else "research"
+    starts = {"research": lambda: start_research(st, slug), "write": lambda: start_write(st, slug, v.get("notes", "")),
      "draft": lambda: start_kaggle(st, slug, "write"),
      "judge": lambda: (step_cmd("screenwriter.py", slug, "--judge-only"),
                        commit_push(f"Conductor: judge {slug}"), set_step(v, "judge", dispatch("studio_step.yml"))),
@@ -265,7 +274,10 @@ def retry(st, slug):
      "thumb_make": lambda: start_thumb_make(st, slug),
      "upload": lambda: (write_file("episodes/UPLOAD", f"{slug}\n{v['film_tag']}\n{v.get('thumbs_tag', '')}\n# {NOW}\n"),
                         commit_push(f"Conductor: upload {slug}"),
-                        set_step(v, "upload", dispatch("film_upload.yml")))}[step]()
+                        set_step(v, "upload", dispatch("film_upload.yml")))}
+    starts[step]()  # if this raises, retry_step stays: the next round tries again (and counts the error)
+    v.pop("retry_step", None)
+    v.pop("retry_at", None)
 
 
 RETRYABLE = ("research", "write", "draft", "judge", "pick", "cut", "cast", "paint", "thumb_plan", "thumb_paint",
@@ -314,8 +326,8 @@ def count_failure(v, slug):
             say(f"❌ {v.get('title', slug)}: the {v['step']} step kept failing for 3 days, so this video is "
                 f"dropped and the studio moves on to the next story. (Details for a developer: "
                 f"https://github.com/{REPO}/actions/runs/{v['run']})")
-            set_step(v, "stopped")
             v["note"] = f"{v['step']} failed for 3 days"
+            set_step(v, "stopped")
             return
         v["fails"] = 0
         v["retry_step"] = v["step"]
@@ -383,6 +395,7 @@ def advance(st, slug):
         count_failure(v, slug)
         return
     v["fails"] = 0
+    v.pop("retry_crashes", None)
     v.pop("quota_told", None)
     v.pop("quota_waits", None)
     v.pop("stuck_days", None)
@@ -422,22 +435,19 @@ def advance(st, slug):
             if src:
                 open(os.path.join(d, f), "wb").write(z.read(src))
                 got.append(f)
-        if "writer_progress.json" in got and "storyboard.json" not in got and v.get("fails", 0) < 3:
-            # the draft stopped part-way (e.g. at the shot layout): keep its progress and let Kaggle continue it
-            v["fails"] = v.get("fails", 0) + 1
-            commit_push(f"Conductor: partial draft for {slug} from {tag}, continuing")
-            start_kaggle(st, slug, "write")
-            return
-        if "writer_progress.json" not in got:
-            v["fails"] = v.get("fails", 0) + 1
-            print(f"[conductor] {slug}: the Kaggle writer returned no script ({tag})", flush=True)
-            if v["fails"] <= 2:
+        if "storyboard.json" not in got:
+            # the draft stopped part-way (e.g. at the shot layout) or returned nothing: keep any progress and let
+            # Kaggle continue it, twice; then it counts as a failed step (retried daily, dropped after 3 days)
+            v["draft_tries"] = v.get("draft_tries", 0) + 1
+            if "writer_progress.json" in got:
+                commit_push(f"Conductor: partial draft for {slug} from {tag}")
+            if v["draft_tries"] <= 2:
                 start_kaggle(st, slug, "write")
             else:
-                say(f"❌ {v.get('title', slug)}: the script writer on Kaggle failed 3 times. Details: "
-                    f"https://github.com/{REPO}/releases/tag/{tag}")
-                set_step(v, "write_failed")
+                v.pop("draft_tries")
+                count_failure(v, slug)
             return
+        v.pop("draft_tries", None)
         commit_push(f"Conductor: draft for {slug} from {tag}")
         step_cmd("screenwriter.py", slug, "--judge-only")
         commit_push(f"Conductor: judge {slug}")
@@ -1267,8 +1277,9 @@ def _adopt_one(st, x):
     if x.get("restart"):  # {"restart": slug, "step": "research"|"write"} -> pick a stopped video up again there
         v = st["videos"].get(x["restart"])
         if v:
-            v.pop("fails", None)
-            v.pop("auto_rewrites", None)
+            for k in ("fails", "auto_rewrites", "stuck_days", "quota_waits", "retry_crashes", "draft_tries",
+                      "revoiced", "redone", "pending_shots", "redo_lines", "errors", "error_told"):
+                v.pop(k, None)
             st["current"] = x["restart"]
             (start_research if x.get("step") == "research" else start_write)(st, x["restart"])
         return
@@ -1350,7 +1361,16 @@ def main():
                 print(f"[conductor] {slug}: {type(e).__name__} {e}", flush=True)
                 v = st["videos"].get(slug, {})
                 v["errors"] = v.get("errors", 0) + 1
-                if v["errors"] >= 3 and v.get("step") not in ("done", "stopped", "waiting_retry"):
+                if v["errors"] >= 3 and v.get("step") == "waiting_retry":  # restarting the step itself crashes
+                    v["errors"] = 0
+                    v["retry_crashes"] = v.get("retry_crashes", 0) + 1
+                    v["retry_at"] = (datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+                                     + datetime.timedelta(hours=1)).isoformat() + "Z"
+                    if v["retry_crashes"] > 24 and v.get("retry_step") != "upload":
+                        say(f"❌ {v.get('title', slug)}: its {v.get('retry_step')} step couldn't be restarted for a "
+                            "day, so this video is dropped and the studio moves on.")
+                        set_step(v, "stopped")
+                elif v["errors"] >= 3 and v.get("step") not in ("done", "stopped", "waiting_retry"):
                     # the same crash every round (e.g. a step's output can't be read): run the step again instead
                     v["errors"] = 0
                     if v.get("step") in RETRYABLE:
@@ -1375,7 +1395,8 @@ def loop(minutes):
     end = time.time() + minutes * 60
     while time.time() < end:
         NOW = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0, tzinfo=None).isoformat() + "Z"
-        subprocess.run(["git", "pull", "-q", "--rebase"], cwd=ROOT)
+        if _git("pull", "-q", "--rebase", "-X", "theirs") != 0:  # never leave a half-done rebase behind
+            _git("rebase", "--abort")
         try:
             main()
         except Exception as e:

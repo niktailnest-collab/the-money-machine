@@ -104,7 +104,11 @@ jobs:
       - run: pip install -q kaggle
       - name: Fetch the outputs
         run: |
-          ST=$(timeout 60 kaggle kernels status "${KAGGLE_USERNAME}/${{ needs.start.outputs.slug }}" 2>&1 || true)
+          for i in 1 2 3 4 5; do  # (one failed status call must not throw away a finished film)
+            ST=$(timeout 60 kaggle kernels status "${KAGGLE_USERNAME}/${{ needs.start.outputs.slug }}" 2>&1 || true)
+            echo "$ST" | grep -qE 'KernelWorkerStatus|has status' && break
+            sleep 30
+          done
           echo "$ST"
           mkdir -p out && python kaggle/fetch_out.py "${KAGGLE_USERNAME}/${{ needs.start.outputs.slug }}" out || true
           find out -maxdepth 3 | head -80

@@ -41,3 +41,19 @@ def test_quote_must_be_their_words_entirely():
     norm = W.norm
     assert norm(ok["line"].rstrip(".")) in norm(facts["C001"]["quote"])
     assert norm(bad["line"].rstrip(".")) not in norm(facts["C001"]["quote"])
+
+
+def test_trend_notes_survive_a_bad_file(tmp_path, monkeypatch):
+    from studio import trends
+    p = tmp_path / "t.json"
+    p.write_text('{"title_patterns": [{"x": 1}, "number + outcome"], "hooks": null, "subjects": ["bad"]}')
+    monkeypatch.setattr(trends, "OUT", str(p))
+    assert "number + outcome" in trends.notes("writer")
+    assert trends.notes("topics") == ""
+    p.write_text("{broken")
+    assert trends.notes("writer") == ""
+
+
+def test_currency_words_match_symbols():
+    from studio import screenwriter as W
+    assert W.numbers_of("$5/month") == W.numbers_of("5 dollars a month")

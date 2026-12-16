@@ -104,7 +104,7 @@ def upload_video(tok, path, title, description, tags, short=False, privacy="publ
 def set_thumbnail(tok, vid, png):
     try:
         call("POST", f"{API}/upload/youtube/v3/thumbnails/set?videoId={vid}", tok, raw=open(png, "rb").read(),
-             headers={"Content-Type": "image/png"})
+             headers={"Content-Type": "image/jpeg" if png.endswith(".jpg") else "image/png"})
         return True
     except urllib.error.HTTPError as e:
         print(f"[upload] thumbnail not set (HTTP {e.code}: the channel may need phone verification)", flush=True)
@@ -183,7 +183,10 @@ def main(slug, film_dir):
     for v in led["videos"]:
         if v["slug"] == slug:
             v["youtube_id"], v["published"] = out["film_id"], out["uploaded"]
-    if out.get("short_id") and t_title and slug + "-trailer" not in {v["slug"] for v in led["videos"]}:
+    if out.get("short_id") and not t_title:
+        hook = sb.get("trailer", {}).get("hook", title)
+        t_title = (hook[:85] + " #shorts") if hook else f"{sb['title']} #shorts"
+    if out.get("short_id") and slug + "-trailer" not in {v["slug"] for v in led["videos"]}:
         led["videos"].append({"slug": slug + "-trailer", "kind": "short", "title": t_title, "made": out["uploaded"],
                               "youtube_id": out["short_id"], "published": out["uploaded"],
                               "recipe": sb.get("recipe", {}), "results": {}})

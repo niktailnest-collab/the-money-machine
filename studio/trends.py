@@ -124,9 +124,22 @@ def refresh():
 
 def notes(kind):
     """Short notes for one consumer: "topics", "writer" or "thumbnails" ('' when there are none)."""
+    try:
+        return _notes(kind)
+    except Exception as e:  # a bad trends file must never stop stories, scripts or thumbnails
+        print(f"[trends] notes unavailable: {type(e).__name__}", flush=True)
+        return ""
+
+
+def _notes(kind):
     if not os.path.exists(OUT):
         return ""
     t = json.load(open(OUT, encoding="utf-8"))
+    strs = lambda k: [x for x in (t.get(k) or []) if isinstance(x, str)]
+    t.update(title_patterns=strs("title_patterns"), hooks=strs("hooks"), avoid=strs("avoid"),
+             subjects=[x for x in (t.get("subjects") or []) if isinstance(x, dict) and x.get("name")])
+    if not isinstance(t.get("thumbnails"), str):
+        t["thumbnails"] = ""
     if kind == "topics":
         return "; ".join(f"{s['name']} ({s.get('product', '')})" for s in t.get("subjects", []))
     if kind == "writer":

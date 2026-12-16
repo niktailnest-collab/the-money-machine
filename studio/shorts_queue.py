@@ -61,7 +61,7 @@ def next_due(today=None):
     today = today or datetime.date.today()
     if today.weekday() not in DAYS[per_week()] or uploaded_on(today.isoformat()):
         return None
-    waiting = [i for i in load()["items"] if i["status"] == "queued"]
+    waiting = [i for i in load()["items"] if i["status"] in ("queued", "uploading")]  # (uploading: finish it)
     if not waiting:
         return None
     from studio import variety
@@ -87,7 +87,16 @@ def upload(iid, path):
         item.get("disclaimer", "")
     title = item["title"][:85] + " #shorts"
     body = f"{item.get('hook', '')}{link}\n{disc}\n\n#shorts #ai #startup"
-    if item.get("youtube_id"):  # already went up on an earlier try: never post a Short twice
+    if item.get("youtube_id"):  # already went up on an earlier try: never post it twice, just finish it
+        from studio import zapier
+        zapier.finish(item["youtube_id"], title, body, ["AI", "startup", "Shorts"], "public")
+        item.update(status="uploaded", uploaded=item.get("uploaded") or datetime.date.today().isoformat())
+        save(q)
+        if iid not in {v["slug"] for v in led["videos"]}:
+            led["videos"].append({"slug": iid, "kind": "short", "short_kind": item["kind"], "film": item.get("film"),
+                                  "title": title, "made": item["uploaded"], "youtube_id": item["youtube_id"],
+                                  "published": item["uploaded"], "recipe": item.get("recipe", {}), "results": {}})
+            variety.save_ledger(led)
         return item["youtube_id"]
 
     def got(v):

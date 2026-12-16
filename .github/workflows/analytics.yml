@@ -38,5 +38,5 @@ jobs:
       - name: Save what was learned
         run: |
           git config user.name "money-machines-bot"; git config user.email "bot@users.noreply.github.com"
-          git add data/videos.json data/thumb_lessons.json data/lessons*.json 2>/dev/null || git add data/videos.json
+          git add -A data/videos.json; [ -f data/thumb_lessons.json ] && git add data/thumb_lessons.json || true
           bash .github/push.sh "Weekly learning $(date -u +%F)"
