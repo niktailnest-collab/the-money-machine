@@ -1,0 +1,44 @@
+name: Studio doctor
+
+# Reads a failed run's log and, when it is a fixable bug in our code or workflows, makes the smallest safe fix,
+# proves it with the tests (sandbox included) and commits it. Rules: docs/DOCTOR_RULES.md. Started by the
+# conductor (ops/DOCTOR: line 1 run id, line 2 video slug, line 3 step).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["ops/DOCTOR"]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency: { group: doctor, cancel-in-progress: false }
+
+jobs:
+  doctor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 50 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pytest pyyaml pillow numpy
+      - name: Diagnose and, if safe, fix
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          git config user.name "money-machines-doctor"; git config user.email "bot@users.noreply.github.com"
+          python studio/doctor.py "$(sed -n 1p ops/DOCTOR | tr -d '[:space:]')" \
+            "$(sed -n 2p ops/DOCTOR | tr -d '[:space:]')" "$(sed -n 3p ops/DOCTOR | tr -d '[:space:]')"
+      - name: Save
+        if: always()
+        run: |
+          git add data/doctor_log.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -qm "Doctor: log"
+          for i in 1 2 3 4 5; do git pull --rebase -q -X theirs && git push -q && exit 0; git rebase --abort 2>/dev/null; sleep $((i*7)); done
+          exit 1

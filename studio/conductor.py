@@ -305,6 +305,40 @@ def mark_rewrites(d, problems):
     json.dump(prog, open(p, "w"), indent=1, ensure_ascii=False)
 
 
+def call_doctor(run_id, slug="", step=""):
+    """Start the studio doctor on a failed run (docs/DOCTOR_RULES.md)."""
+    try:
+        write_file("ops/DOCTOR", f"{run_id}\n{slug}\n{step}\n# {NOW}\n")
+        commit_push(f"Conductor: doctor for {slug or 'a job'} ({step or run_id})")
+        dispatch("doctor.yml")
+    except Exception as e:
+        print(f"[conductor] doctor: {type(e).__name__} {e}", flush=True)
+
+
+WATCHED = ("strategist.yml", "trends.yml", "analytics.yml", "policy_watch.yml", "shorts_upload.yml", "site.yml",
+           "shorts_peak.yml", "conductor_duty.yml")
+
+
+def watch_jobs(st):
+    """Once a day: scheduled jobs that failed since yesterday get the doctor (one visit per run)."""
+    if st.get("watch_day") == NOW[:10]:
+        return
+    st["watch_day"] = NOW[:10]
+    seen = set(st.get("doctored", []))
+    for wf in WATCHED:
+        try:
+            runs = json.loads(gh("run", "list", "--repo", REPO, "--workflow", wf, "--limit", "3", "--json",
+                                 "databaseId,conclusion,createdAt"))
+        except Exception:
+            continue
+        for r in runs[:1]:  # only the latest run of each job matters
+            if r.get("conclusion") == "failure" and r["databaseId"] not in seen:
+                seen.add(r["databaseId"])
+                call_doctor(r["databaseId"], "", wf.split(".")[0])
+                break
+    st["doctored"] = sorted(seen)[-50:]
+
+
 def count_failure(v, slug):
     """A step failed: retry soon, then daily; after 3 days drop the video (nobody is there to fix it)."""
     v["fails"] = v.get("fails", 0) + 1
@@ -314,6 +348,8 @@ def count_failure(v, slug):
                          + datetime.timedelta(minutes=wait)).isoformat() + "Z"
         v["retry_step"] = v["step"]
         print(f"[conductor] {slug}: {v['step']} failed, retry {v['fails']} in {wait} min", flush=True)
+        if v["fails"] == 2 and v.get("run"):  # failed twice: the doctor looks at it before the next try
+            call_doctor(v["run"], slug, v["step"])
         if v["fails"] == 2:
             say(f"⏳ {v.get('title', slug)}: the {v['step']} step failed again (often the free AI's daily "
                 f"limit). Trying again in {wait} minutes.")
@@ -981,6 +1017,15 @@ def daily_report(st):
                          "that film should reach you about 2 days later.")
         else:
             lines.append("• Nothing being made right now.")
+    try:  # what the doctor did in the last day (fixes are normal commits; a developer can undo them)
+        dl = json.load(open(os.path.join(ROOT, "data", "doctor_log.json")))
+        since = (now - datetime.timedelta(days=1)).replace(tzinfo=None).isoformat()
+        for x in [x for x in dl["visits"] if x["at"] >= since and x.get("kind") in ("code", "config", "revert",
+                                                                                   "external")][-3:]:
+            what = "fixed" if x.get("commit") else ("needs a person" if x["kind"] == "external" else "looked at")
+            lines.append(f"• 🩺 Self-repair {what}: {x.get('diagnosis', '')[:160]}")
+    except Exception:
+        pass
     try:
         from studio import shorts_queue
         q = [i for i in shorts_queue.load()["items"] if i["status"] == "queued"]
@@ -1354,6 +1399,10 @@ def main():
             check_peaks(st)
     except Exception as e:
         print(f"[conductor] shorts feed: {e}", flush=True)
+    try:
+        watch_jobs(st)
+    except Exception as e:
+        print(f"[conductor] watch: {type(e).__name__} {e}", flush=True)
     try:
         daily_report(st)
     except Exception as e:

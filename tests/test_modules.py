@@ -69,3 +69,21 @@ def test_strategist_guard_and_notes(tmp_path, monkeypatch):
                      "voice": {"narr_ex": 0.7, "char_ex": 0.8}})
     assert "R001" in S.notes("writer") and S.notes("thumbnail") == ""
     assert S.voice_energy() == (0.7, 0.8)
+
+
+def test_doctor_only_makes_small_allowed_edits(tmp_path, monkeypatch):
+    from studio import doctor as D
+    (tmp_path / "studio").mkdir()
+    f = tmp_path / "studio" / "x.py"
+    f.write_text("a = 1\nb = 2\n")
+    monkeypatch.setattr(D, "ROOT", str(tmp_path))
+    assert D.apply([{"path": "studio/x.py", "search": "b = 2", "replace": "b = 3  # doctor: test"}]) == ["studio/x.py"]
+    import pytest
+    for bad in ([{"path": "data/state.json", "search": "x", "replace": "y"}],
+                [{"path": "studio/x.py", "search": "zzz", "replace": "y"}],
+                [{"path": "studio/doctor.py", "search": "x", "replace": "y"}]):
+        with pytest.raises(ValueError):
+            D.apply(bad)
+    log1 = "Traceback\nKeyError: 'judge' at 12:01\nError: Process completed with exit code 1."
+    log2 = "Traceback\nKeyError: 'judge' at 13:45\nError: Process completed with exit code 1."
+    assert D.signature(log1) == D.signature(log2)
