@@ -25,15 +25,37 @@ def chapters(sb, timeline):
     for b in sb["beats"]:
         if "chapter" in b and b.get("lines"):
             num, title = b["chapter"]
-            name = title.title() if not num else f"Chapter {num}: {title.title()}"
-            out.append(f"{mmss(max(0.0, first[b['lines'][0]] - 1.9))} {name}")  # the chapter card shows 1.9 s before
+            title = title if any(c.isupper() for c in title[1:]) else title.title()  # keeps "AI", "B2B"
+            name = title if not num else f"Chapter {num}: {title}"
+            t = max(0.0, first[b['lines'][0]] - 1.9)  # the chapter card shows 1.9 s before
+            if t < 10:  # YouTube: chapters start at 0:00 and are at least 10 s long
+                out = ["0:00 " + name]
+                continue
+            out.append(f"{mmss(t)} {name}")
     return "\n".join(out)
+
+
+def default_template(sb):
+    """The description when nobody wrote one: what the film covers (its own recap, which comes from cited facts),
+    chapters, sources and the dramatisation label. Plain and factual: no advice, no calls to copy anything."""
+    recap = " ".join(sb.get("recap") or [])[:900]
+    urls = list(dict.fromkeys(u.split("?")[0] for u in (sb.get("sources") or [])))
+    sources = "\n".join(f"- {u}" for u in urls[:12])
+    return "\n".join([
+        "TITLE", sb["title"], "",
+        "DESCRIPTION", (sb.get("promise") or "").strip(), "", recap, "",
+        "CHAPTERS", "{chapters}", "",
+        "SOURCES", sources or "- public interviews and the founder's own posts", "",
+        "ABOUT THIS VIDEO", f"{sb.get('label', '')}. {sb.get('disclaimer', '')}".strip(". "),
+        "Made with AI tools (pictures, voices, music); the story and figures come from the public sources above.",
+    ])
 
 
 def build(slug, timeline_path, out=None):
     sb = SB.load(slug)
     tl = json.load(open(timeline_path))
-    tpl = open(os.path.join(ROOT, "episodes", slug, "description.md"), encoding="utf-8").read()
+    p = os.path.join(ROOT, "episodes", slug, "description.md")
+    tpl = open(p, encoding="utf-8").read() if os.path.exists(p) else default_template(sb)
     text = tpl.replace("{chapters}", chapters(sb, tl))
     if out:
         open(out, "w", encoding="utf-8").write(text)

@@ -32,5 +32,4 @@ jobs:
           sed -i "s#${KAGGLE_KEY:-nokey}#<hidden>#g" /tmp/r.txt
           cp /tmp/r.txt ops/KAGGLE_PEEK_RESULT
           git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
-          git add ops/KAGGLE_PEEK_RESULT && git commit -m "Kaggle peek result" && \
-            (git pull --rebase -q && git push -q || (sleep 10; git pull --rebase -q && git push -q))
+          git add ops/KAGGLE_PEEK_RESULT && bash .github/push.sh "Kaggle peek result"

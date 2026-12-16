@@ -143,7 +143,10 @@ def _openai_style(url, key, model, prompt, want_json, max_tokens, images=None, t
     last_finish = r["choices"][0].get("finish_reason", "")
     if last_finish == "length":
         print(f"[ai] {model}: answer cut off at {max_tokens} tokens", flush=True)
-    return r["choices"][0]["message"]["content"]
+    content = r["choices"][0]["message"].get("content")
+    if not content:
+        raise KeyError("empty answer")  # counted as a bad answer and retried
+    return content
 
 
 def parse_json(text):
@@ -152,7 +155,8 @@ def parse_json(text):
     if m:
         text = m.group(1)
     start = min([i for i in (text.find("{"), text.find("[")) if i >= 0] or [0])
-    return json.loads(text[start:])
+    obj, _ = json.JSONDecoder().raw_decode(text[start:])  # ignores any chatter after the JSON
+    return obj
 
 
 def _per_day(raw, why):
@@ -280,7 +284,11 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
             except Exception as e:
                 tried.append(f"{kind}:{model} {type(e).__name__}")
                 break
-    try:  # tell the conductor this is "free quota used up", so it waits for the daily reset instead of failing
+    online = [t for t in tried if not t.startswith("local")]
+    quota = online and sum(" HTTP 429" in t for t in online) * 2 >= len(online)
+    try:  # mostly "free quota used up" (429s): the conductor waits for the daily reset instead of counting a failure
+        if not quota:
+            raise RuntimeError("not a quota problem")  # a real fault must be counted, so the owner hears of it
         import datetime
         json.dump({"at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                    "tried": tried[-12:]}, open(os.path.join(ROOT, "data", "ai_exhausted.json"), "w"), indent=1)

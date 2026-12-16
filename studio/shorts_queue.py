@@ -82,12 +82,20 @@ def upload(iid, path):
     led = variety.load_ledger()
     film = next((v for v in led["videos"] if v["slug"] == item.get("film")), {})
     link = f"\nWatch the full story: https://youtu.be/{film['youtube_id']}\n" if film.get("youtube_id") else ""
-    sb_p = os.path.join(ROOT, "episodes", item.get("film", ""), "storyboard.json")
+    sb_p = os.path.join(ROOT, "episodes", item.get("film") or "-", "storyboard.json")
     disc = json.load(open(sb_p, encoding="utf-8")).get("disclaimer", "") if os.path.exists(sb_p) else \
         item.get("disclaimer", "")
     title = item["title"][:85] + " #shorts"
     body = f"{item.get('hook', '')}{link}\n{disc}\n\n#shorts #ai #startup"
-    vid = U.upload_video(tok, path, title, body, ["AI", "startup", "Shorts"], short=True, video_tag=item.get("tag"))
+    if item.get("youtube_id"):  # already went up on an earlier try: never post a Short twice
+        return item["youtube_id"]
+
+    def got(v):
+        item.update(status="uploading", youtube_id=v)
+        save(q)
+
+    vid = U.upload_video(tok, path, title, body, ["AI", "startup", "Shorts"], short=True, video_tag=item.get("tag"),
+                         on_id=got)
     today = datetime.date.today().isoformat()
     item.update(status="uploaded", youtube_id=vid, uploaded=today)
     save(q)

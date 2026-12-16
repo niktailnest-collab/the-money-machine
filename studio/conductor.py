@@ -61,7 +61,7 @@ def load_state():
 def save_state(st):
     os.makedirs(os.path.dirname(STATE), exist_ok=True)
     json.dump(st, open(STATE, "w"), indent=1, ensure_ascii=False)
-    lines = [f"# Studio status (updated {NOW})", "", f"Paused: {'yes' if st['paused'] else 'no'}", ""]
+    lines = ["# Studio status", "", f"Paused: {'yes' if st['paused'] else 'no'}", ""]
     for slug, v in st["videos"].items():
         lines.append(f"- **{v.get('title', slug)}** ({slug}): {v['step']} since {v.get('since', '?')}"
                      + (f" - waiting for: {v['waiting']}" if v.get("waiting") else ""))
@@ -88,30 +88,65 @@ def gh(*args, check=True):
     return r.stdout
 
 
+def step_cmd(script, *args):
+    """ops/STEP for studio_step.yml: the script and its arguments as JSON (run without a shell, so names and
+    notes from the web or the owner can never be run as commands)."""
+    write_file("ops/STEP", json.dumps([script, *[str(a) for a in args]], ensure_ascii=False) + f"\n# {NOW}\n")
+
+
 def write_file(path, text):
     p = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w").write(text)
 
 
+def _git(*a):
+    return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True).returncode
+
+
 def commit_push(msg):
-    subprocess.run(["git", "add", "-A", "data", "episodes", "kaggle/RUN", "ops"], cwd=ROOT)
-    if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode:
-        subprocess.run(["git", "commit", "-qm", msg], cwd=ROOT, check=True)
-        for _ in range(3):
-            subprocess.run(["git", "pull", "--rebase", "-q"], cwd=ROOT)
-            if subprocess.run(["git", "push", "-q"], cwd=ROOT).returncode == 0:
+    """Commit and push, surviving other workflows pushing at the same time. On a conflict our own change wins for
+    the lines both touched (the conductor's state is the source of truth); a rebase is never left half-done."""
+    _git("add", "-A", "data", "episodes", "kaggle/RUN", "ops")
+    if not _git("diff", "--cached", "--quiet"):
+        return
+    _git("commit", "-qm", msg)
+    for attempt in range(5):
+        if _git("pull", "--rebase", "-q", "-X", "theirs") != 0:  # (in a rebase "theirs" = our local commit)
+            _git("rebase", "--abort")
+            # keep our files, take everything else from GitHub, and commit our files again on top
+            mine = subprocess.run(["git", "diff", "--name-only", "HEAD~1", "HEAD"], cwd=ROOT, capture_output=True,
+                                  text=True).stdout.split()
+            saved = {f: open(os.path.join(ROOT, f), "rb").read() for f in mine if os.path.exists(os.path.join(ROOT, f))}
+            _git("fetch", "-q")
+            _git("reset", "-q", "--hard", "origin/main")
+            for f, b in saved.items():
+                open(os.path.join(ROOT, f), "wb").write(b)
+            _git("add", "-A", *saved)
+            if not _git("diff", "--cached", "--quiet"):
                 return
-            time.sleep(5)
+            _git("commit", "-qm", msg + " (re-applied after a conflict)")
+        if _git("push", "-q") == 0:
+            return
+        time.sleep(5 + 5 * attempt)
+    print("[conductor] could not push this round; it will be pushed with the next one", flush=True)
 
 
 def dispatch(workflow):
     """Start a workflow (files it reads were committed and pushed just before)."""
+    t0 = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    known = {r["databaseId"] for r in json.loads(gh("run", "list", "--repo", REPO, "--workflow", workflow, "--limit",
+                                                       "10", "--json", "databaseId"))}
     gh("workflow", "run", workflow, "--repo", REPO, "--ref", "main")
-    time.sleep(8)
-    runs = json.loads(gh("run", "list", "--repo", REPO, "--workflow", workflow, "--limit", "1", "--json",
-                         "databaseId"))
-    return runs[0]["databaseId"] if runs else None
+    for _ in range(12):  # the new run appears within a few seconds; never take an older one
+        time.sleep(5)
+        runs = json.loads(gh("run", "list", "--repo", REPO, "--workflow", workflow, "--limit", "10", "--json",
+                             "databaseId,createdAt,event"))
+        new = [r for r in runs if r["databaseId"] not in known and r["event"] == "workflow_dispatch"
+               and r["createdAt"] >= t0[:17]]
+        if new:
+            return min(new, key=lambda r: r["createdAt"])["databaseId"]
+    raise RuntimeError(f"{workflow} was started but its run didn't show up")
 
 
 def run_status(run_id):
@@ -143,10 +178,9 @@ def set_step(v, step, run=None, waiting=None):
 def start_research(st, slug, deepen=False):
     v = st["videos"][slug]
     if v.get("kind") == "tool_short":
-        write_file("ops/STEP", f'tool_shorts.py research "{v["name"]}" {slug}\n# {NOW}\n')
+        step_cmd("tool_shorts.py", "research", v["name"], slug)
     else:
-        write_file("ops/STEP", f'research.py dossier "{v["name"]}" "{v["product"]}" {slug}'
-                               f'{" deepen" if deepen else ""}\n# {NOW}\n')
+        step_cmd("research.py", "dossier", v["name"], v["product"], slug, *(["deepen"] if deepen else []))
     commit_push(f"Conductor: research {slug}")
     set_step(v, "research", dispatch("studio_step.yml"))
 
@@ -164,7 +198,7 @@ def start_write(st, slug, notes=""):
         if v2:  # drafted on the Kaggle GPU (our own model, no daily limit), then judged online (step "judge")
             start_kaggle(st, slug, "write")
             return
-    write_file("ops/STEP", f'{tool} {slug} "{notes}"\n# {NOW}\n')
+    step_cmd(tool, slug, notes)
     commit_push(f"Conductor: write {slug}")
     set_step(v, "write", dispatch("studio_step.yml"))
 
@@ -173,6 +207,7 @@ def start_kaggle(st, slug, job, lines="", shots="", fetch=False):
     """fetch=True: the Kaggle notebook already finished (only publishing its outputs failed): publish, don't rerun."""
     v = st["videos"][slug]
     write_file("kaggle/RUN", f"{job}\n{slug}\n{lines}\n{shots}\n{'fetch' if fetch else ''}\n")
+    v["kaggle_args"] = [job, lines, shots]  # a retry repeats exactly this job (not a whole new film)
     commit_push(f"Conductor: Kaggle {job} for {slug}")
     set_step(v, {"cast": "cast", "thumb": "thumb_paint", "write": "draft"}.get(job, "paint"), dispatch("kaggle_run.yml"))
 
@@ -195,7 +230,7 @@ def start_cut(st, slug):
 
 def start_thumb_plan(st, slug):
     v = st["videos"][slug]
-    write_file("ops/STEP", f"thumb_plan.py {slug}\n# {NOW}\n")
+    step_cmd("thumb_plan.py", slug)
     commit_push(f"Conductor: plan thumbnails for {slug}")
     set_step(v, "thumb_plan", dispatch("studio_step.yml"))
 
@@ -219,15 +254,54 @@ def retry(st, slug):
     v.pop("retry_at", None)
     {"research": lambda: start_research(st, slug), "write": lambda: start_write(st, slug, v.get("notes", "")),
      "draft": lambda: start_kaggle(st, slug, "write"),
-     "judge": lambda: (write_file("ops/STEP", f"screenwriter.py {slug} --judge-only\n# {NOW}\n"),
+     "judge": lambda: (step_cmd("screenwriter.py", slug, "--judge-only"),
                        commit_push(f"Conductor: judge {slug}"), set_step(v, "judge", dispatch("studio_step.yml"))),
      "pick": lambda: start_pick(st, slug, v["kaggle_tag"]), "cut": lambda: start_cut(st, slug),
-     "cast": lambda: start_kaggle(st, slug, "cast"), "paint": lambda: start_kaggle(st, slug, "film", fetch=v.pop("fetch_kernel", False)),
+     "cast": lambda: start_kaggle(st, slug, "cast"), "paint": lambda: start_kaggle(st, slug, *(v.get("kaggle_args") or ["film", "", ""]),
+                                   fetch=v.pop("fetch_kernel", False)),
      "thumb_plan": lambda: start_thumb_plan(st, slug), "thumb_paint": lambda: start_kaggle(st, slug, "thumb"),
      "thumb_make": lambda: start_thumb_make(st, slug),
      "upload": lambda: (write_file("episodes/UPLOAD", f"{slug}\n{v['film_tag']}\n{v.get('thumbs_tag', '')}\n# {NOW}\n"),
                         commit_push(f"Conductor: upload {slug}"),
                         set_step(v, "upload", dispatch("film_upload.yml")))}[step]()
+
+
+RETRYABLE = ("research", "write", "draft", "judge", "pick", "cut", "cast", "paint", "thumb_plan", "thumb_paint",
+             "thumb_make", "upload")
+
+
+def count_failure(v, slug):
+    """A step failed: retry soon, then daily; after 3 days drop the video (nobody is there to fix it)."""
+    v["fails"] = v.get("fails", 0) + 1
+    if v["fails"] <= 3:  # usually a hiccup or the free AI's daily limit: wait, then try again
+        wait = [0, 30, 90, 240][v["fails"]]
+        v["retry_at"] = (datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+                         + datetime.timedelta(minutes=wait)).isoformat() + "Z"
+        v["retry_step"] = v["step"]
+        print(f"[conductor] {slug}: {v['step']} failed, retry {v['fails']} in {wait} min", flush=True)
+        if v["fails"] == 2:
+            say(f"⏳ {v.get('title', slug)}: the {v['step']} step failed again (often the free AI's daily "
+                f"limit). Trying again in {wait} minutes.")
+        set_step(v, "waiting_retry")
+    else:
+        # no developer is watching: wait a day and try again (outages and upstream changes often clear by
+        # themselves); after 3 such days, give up on this video so the channel keeps moving
+        v["stuck_days"] = v.get("stuck_days", 0) + 1
+        if v["stuck_days"] > 3 and v["step"] != "upload":  # (an approved film is never dropped: keep trying)
+            say(f"❌ {v.get('title', slug)}: the {v['step']} step kept failing for 3 days, so this video is "
+                f"dropped and the studio moves on to the next story. (Details for a developer: "
+                f"https://github.com/{REPO}/actions/runs/{v['run']})")
+            set_step(v, "stopped")
+            v["note"] = f"{v['step']} failed for 3 days"
+            return
+        v["fails"] = 0
+        v["retry_step"] = v["step"]
+        v["retry_at"] = (datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+                         + datetime.timedelta(hours=24)).isoformat() + "Z"
+        if v["stuck_days"] == 1:
+            say(f"⚠️ {v.get('title', slug)}: the {v['step']} step failed 4 times today. I'll try again "
+                "tomorrow; nothing for you to do.")
+        set_step(v, "waiting_retry")
 
 
 def advance(st, slug):
@@ -265,7 +339,10 @@ def advance(st, slug):
     if concl != "success":
         ex_p = os.path.join(ROOT, "data", "ai_exhausted.json")
         ex = json.load(open(ex_p)) if os.path.exists(ex_p) else {}
-        if v["step"] in AI_STEPS + ("draft", "cast", "thumb_make") and ex.get("at", "") >= v.get("since", "9"):
+        quota = v["step"] in AI_STEPS + ("draft", "cast", "thumb_make") and ex.get("at", "") >= v.get("since", "9")
+        if quota:
+            v["quota_waits"] = v.get("quota_waits", 0) + 1
+        if quota and v["quota_waits"] <= 6:  # (more than 6 waits in a row: something else is wrong - count it)
             # the free AIs' daily allowance ran out: not a failure. Saved progress is kept; continue after the reset
             # (Groq and Gemini reset at midnight UTC, OpenRouter daily). Retried without counting as a failure.
             now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
@@ -280,24 +357,12 @@ def advance(st, slug):
                 v["quota_told"] = True
             set_step(v, "waiting_retry")
             return
-        v["fails"] = v.get("fails", 0) + 1
-        if v["fails"] <= 3:  # usually a hiccup or the free AI's daily limit: wait, then try again
-            wait = [0, 30, 90, 240][v["fails"]]
-            v["retry_at"] = (datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
-                             + datetime.timedelta(minutes=wait)).isoformat() + "Z"
-            v["retry_step"] = v["step"]
-            print(f"[conductor] {slug}: {v['step']} failed, retry {v['fails']} in {wait} min", flush=True)
-            if v["fails"] == 2:
-                say(f"⏳ {v.get('title', slug)}: the {v['step']} step failed again (often the free AI's daily "
-                    f"limit). Trying again in {wait} minutes.")
-            set_step(v, "waiting_retry")
-        else:
-            say(f"❌ {v.get('title', slug)}: the {v['step']} step failed 4 times. Details: "
-                f"https://github.com/{REPO}/actions/runs/{v['run']}  (send /status, or /stop)")
-            set_step(v, v["step"] + "_failed", waiting="a fix")
+        count_failure(v, slug)
         return
     v["fails"] = 0
     v.pop("quota_told", None)
+    v.pop("quota_waits", None)
+    v.pop("stuck_days", None)
     d = os.path.join(ROOT, "episodes", slug)
     if v["step"] == "research":
         r = json.load(open(os.path.join(d, "research.json")))
@@ -351,7 +416,7 @@ def advance(st, slug):
                 set_step(v, "write_failed")
             return
         commit_push(f"Conductor: draft for {slug} from {tag}")
-        write_file("ops/STEP", f"screenwriter.py {slug} --judge-only\n# {NOW}\n")
+        step_cmd("screenwriter.py", slug, "--judge-only")
         commit_push(f"Conductor: judge {slug}")
         set_step(v, "judge", dispatch("studio_step.yml"))
     elif v["step"] in ("write", "judge"):
@@ -554,7 +619,12 @@ def current(st, arg=""):
     """The video a command is about: one named in the command (/approve notebooklm), else the current one if it is
     waiting for the owner, else the one that has waited longest. Lets a Short and a film wait at the same time."""
     vids = st["videos"]
+    if TARGET["slug"] in vids:
+        return TARGET["slug"], vids[TARGET["slug"]]
     words = arg.lower().split()
+    exact = [s for s in vids if s in words]  # "/approve typingmind" must not pick "short-typingmind"
+    if exact:
+        return exact[0], vids[exact[0]]
     named = [s for s in vids if words and any(w in s for w in words) and vids[s].get("step") not in ("done", "stopped")]
     if named:
         return named[0], vids[named[0]]
@@ -567,12 +637,20 @@ def current(st, arg=""):
     return (c, vids[c]) if c in vids else (None, None)
 
 
+TARGET = {"slug": None}  # "@<slug>" in a command (the website adds it): exactly which video it is about
+
+
 def cmd(st, text):
     ANSWERING["on"] = True
+    words = text.split()
+    tagged = [w[1:] for w in words[1:] if w.startswith("@") and w[1:] in st["videos"]]
+    TARGET["slug"] = tagged[0] if tagged else None
+    text = " ".join(w for w in words if not (w.startswith("@") and w[1:] in st["videos"]))
     try:
         return _cmd(st, text)
     finally:
         ANSWERING["on"] = False
+        TARGET["slug"] = None
 
 
 def _cmd(st, text):
@@ -597,7 +675,7 @@ def _cmd(st, text):
         st["paused"] = False
         say("▶️ Resumed.")
     elif c == "/topics":
-        write_file("ops/STEP", f"research.py topics\n# {NOW}\n")
+        step_cmd("research.py", "topics")
         commit_push("Conductor: find topics")
         st["topics_run"] = dispatch("studio_step.yml")
         say("🔎 Looking for new story ideas. I'll send a list in a few minutes.")
@@ -710,7 +788,7 @@ def _cmd(st, text):
         from studio.publish import publish
         say(publish(json.load(open(p))))
     elif c == "/tools":
-        write_file("ops/STEP", f"tool_shorts.py topics\n# {NOW}\n")
+        step_cmd("tool_shorts.py", "topics")
         commit_push("Conductor: find AI tools for Shorts")
         st["tools_run"] = dispatch("studio_step.yml")
         say("🔎 Looking for AI tools worth an honest Short. List in a few minutes.")
@@ -808,7 +886,7 @@ def keep_films_coming(st):
         return
     st["films_auto_day"] = NOW[:10]  # at most one story search a day
     st["topics_auto"] = True
-    write_file("ops/STEP", f"research.py topics\n# {NOW}\n")
+    step_cmd("research.py", "topics")
     commit_push("Conductor: find the next story")
     st["topics_run"] = dispatch("studio_step.yml")
 
@@ -990,7 +1068,7 @@ def keep_shorts_fed(st):
         return
     st["tools_auto_day"] = today
     st["tools_auto"] = True
-    write_file("ops/STEP", f"tool_shorts.py topics\n# {NOW}\n")
+    step_cmd("tool_shorts.py", "topics")
     commit_push("Conductor: Shorts calendar low - find AI tools")
     st["tools_run"] = dispatch("studio_step.yml")
 
@@ -1030,8 +1108,7 @@ def shorts_day(st):
         return
     st["shorts_tried"] = today
     dispatch("shorts_upload.yml")
-    say(f"📱 Today's Short is uploading: {shorts_queue.next_due()['title']} (private until you publish it, or "
-        "until Google's audit of the YouTube project lets uploads go public).")
+    print(f"[conductor] today's Short is uploading: {shorts_queue.next_due()['title']}", flush=True)
 
 
 def adopt_requests(st):
@@ -1040,49 +1117,62 @@ def adopt_requests(st):
     p = os.path.join(ROOT, "ops", "ADD_VIDEOS.json")
     if not os.path.exists(p):
         return
-    for x in json.load(open(p)):
-        if x.get("retry_now"):  # {"retry_now": slug} -> a waiting or failed step runs again at once (after a fix)
-            v = st["videos"].get(x["retry_now"])  # + "fetch": true -> a finished Kaggle job is only published again
-            if v and x.get("fetch"):
-                v["fetch_kernel"] = True
-            if v and x.get("redo_lines"):  # "redo_lines": "A23,B04" -> re-record those voices after the pick
-                v["redo_lines"] = x["redo_lines"]
-            if v and x.get("pending_shots"):  # ["a12", ...] -> repaint those after the next pick
-                v["pending_shots"] = x["pending_shots"]
-            if v:
-                revive(v)
-            continue
-        if x.get("stop"):  # {"stop": slug, "why": "..."} -> retire a video (e.g. replaced by a remake)
-            v = st["videos"].get(x["stop"])
-            if v:
-                v.update(step="stopped", waiting=None, note=x.get("why", ""))
-            continue
-        if x.get("restart"):  # {"restart": slug, "step": "research"|"write"} -> pick a stopped video up again there
-            v = st["videos"].get(x["restart"])
-            if v:
-                v.pop("fails", None)
-                v.pop("auto_rewrites", None)
-                st["current"] = x["restart"]
-                (start_research if x.get("step") == "research" else start_write)(st, x["restart"])
-            continue
-        if x.get("change"):  # {"change": slug, "note": "..."} -> rewrite a script waiting for review, like /change
-            v = st["videos"].get(x["change"])
-            if v and v.get("step") == "script_review":
-                say(f"✏️ Rewriting {v.get('title', x['change'])}: {x.get('note', '')}")
-                start_write(st, x["change"], x.get("note", ""))
-            continue
-        if x.get("queue"):  # {"queue": true, "kind", "name", "product", "slug"} -> into the queue
-            x.pop("queue")
-            st.setdefault("queue", []).append(x)
-            continue
-        slug = x.pop("slug")
-        msg = x.pop("say", None)
-        st["videos"][slug] = {"history": [], **x, "since": NOW}
-        st["current"] = st.get("current") or slug
-        if msg:
-            say(msg)
+    try:
+        items = json.load(open(p))
+    except Exception as e:
+        items = []
+        say(f"⚠️ ops/ADD_VIDEOS.json couldn't be read ({type(e).__name__}); ignored.")
+    # removed before anything runs, so a bad entry can never make the earlier ones run again every round
     os.remove(p)
     subprocess.run(["git", "rm", "-q", "--cached", "ops/ADD_VIDEOS.json"], cwd=ROOT)
+    for x in items:
+        try:
+            _adopt_one(st, x)
+        except Exception as e:
+            say(f"⚠️ An ops request failed ({type(e).__name__}: {str(e)[:120]}): {json.dumps(x)[:150]}")
+
+
+def _adopt_one(st, x):
+    if x.get("retry_now"):  # {"retry_now": slug} -> a waiting or failed step runs again at once (after a fix)
+        v = st["videos"].get(x["retry_now"])  # + "fetch": true -> a finished Kaggle job is only published again
+        if v and x.get("fetch"):
+            v["fetch_kernel"] = True
+        if v and x.get("redo_lines"):  # "redo_lines": "A23,B04" -> re-record those voices after the pick
+            v["redo_lines"] = x["redo_lines"]
+        if v and x.get("pending_shots"):  # ["a12", ...] -> repaint those after the next pick
+            v["pending_shots"] = x["pending_shots"]
+        if v:
+            revive(v)
+        return
+    if x.get("stop"):  # {"stop": slug, "why": "..."} -> retire a video (e.g. replaced by a remake)
+        v = st["videos"].get(x["stop"])
+        if v:
+            v.update(step="stopped", waiting=None, note=x.get("why", ""))
+        return
+    if x.get("restart"):  # {"restart": slug, "step": "research"|"write"} -> pick a stopped video up again there
+        v = st["videos"].get(x["restart"])
+        if v:
+            v.pop("fails", None)
+            v.pop("auto_rewrites", None)
+            st["current"] = x["restart"]
+            (start_research if x.get("step") == "research" else start_write)(st, x["restart"])
+        return
+    if x.get("change"):  # {"change": slug, "note": "..."} -> rewrite a script waiting for review, like /change
+        v = st["videos"].get(x["change"])
+        if v and v.get("step") == "script_review":
+            say(f"✏️ Rewriting {v.get('title', x['change'])}: {x.get('note', '')}")
+            start_write(st, x["change"], x.get("note", ""))
+        return
+    if x.get("queue"):  # {"queue": true, "kind", "name", "product", "slug"} -> into the queue
+        x.pop("queue")
+        st.setdefault("queue", []).append(x)
+        return
+    slug = x.pop("slug")
+    msg = x.pop("say", None)
+    st["videos"][slug] = {"history": [], **x, "since": NOW}
+    st["current"] = st.get("current") or slug
+    if msg:
+        say(msg)
 
 
 def main():
@@ -1136,8 +1226,20 @@ def main():
         for slug in list(st["videos"]):
             try:
                 advance(st, slug)
+                st["videos"][slug].pop("errors", None)
             except Exception as e:
                 print(f"[conductor] {slug}: {type(e).__name__} {e}", flush=True)
+                v = st["videos"].get(slug, {})
+                v["errors"] = v.get("errors", 0) + 1
+                if v["errors"] >= 3 and v.get("step") not in ("done", "stopped", "waiting_retry"):
+                    # the same crash every round (e.g. a step's output can't be read): run the step again instead
+                    v["errors"] = 0
+                    if v.get("step") in RETRYABLE:
+                        count_failure(v, slug)
+                    elif not v.get("error_told"):
+                        v["error_told"] = True
+                        say(f"⚠️ {v.get('title', slug)}: something keeps failing at {v.get('step')} "
+                            f"({type(e).__name__}). Nothing for you to do; it keeps trying.")
     save_state(st)
     commit_push(f"Conductor {NOW}")
     if SITE_DIRTY["on"]:  # a new review (or a finished one): rebuild the website with the files to watch

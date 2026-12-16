@@ -19,3 +19,25 @@ def test_modules_complete():
         m = importlib.import_module(mod)
         missing = [f for f in fns if not hasattr(m, f)]
         assert not missing, f"{mod} is missing {missing}"
+
+
+def test_number_gate_reads_money_with_multipliers():
+    from studio import screenwriter as W
+    assert W.numbers_of("$4.5 million") == W.numbers_of("4,500,000 dollars") == {"4.5e+06"}
+    assert W.numbers_of("$2M ARR") == {"2e+06"}
+    assert W.numbers_of("3 apps in 2023") == set()
+
+
+def test_json_with_chatter_after_it():
+    from studio import ai
+    assert ai.parse_json('{"a": 1}\nHope this helps!') == {"a": 1}
+
+
+def test_quote_must_be_their_words_entirely():
+    from studio import screenwriter as W
+    facts = {"C001": {"id": "C001", "first_person": True, "quote": "I built it in a weekend and shipped it."}}
+    ok = {"spk": "tony", "mode": "quote", "line": "I built it in a weekend and shipped it.", "src": ["C001"]}
+    bad = dict(ok, line="I built it in a weekend and shipped it, and every developer should quit their job.")
+    norm = W.norm
+    assert norm(ok["line"].rstrip(".")) in norm(facts["C001"]["quote"])
+    assert norm(bad["line"].rstrip(".")) not in norm(facts["C001"]["quote"])

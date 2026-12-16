@@ -28,7 +28,7 @@ jobs:
         run: |
           mkdir -p film
           gh release download "$TAG" --repo ${{ github.repository }} -D film -p "*.mp4" -p "*.txt" -p "*.png" -p "timeline.json"
-          if [ -n "$TTAG" ]; then gh release download "$TTAG" --repo ${{ github.repository }} -D film -p "thumbnail*.png" --clobber; fi
+          if [ -n "$TTAG" ]; then gh release download "$TTAG" --repo ${{ github.repository }} -D film -p "thumbnail*.png" -p "thumbnail*.jpg" --clobber; fi
           ls -la film
       - name: Upload
         env:
@@ -40,7 +40,8 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: python studio/upload.py "$EP" film
       - name: Save the video ids
+        if: always()  # also after a failure, so a retry never uploads the same film twice
         run: |
           git config user.name "money-machines-bot"; git config user.email "bot@users.noreply.github.com"
           git add data episodes/$EP
-          git diff --cached --quiet || (git commit -m "Uploaded $EP" && git pull --rebase -q && git push)
+          bash .github/push.sh "Uploaded $EP"

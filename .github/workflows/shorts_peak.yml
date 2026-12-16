@@ -38,7 +38,7 @@ jobs:
           gh release download "$SRC" --repo ${{ github.repository }} -D f -p "clean_no_text.mp4" -p "mix.wav" -p "timeline.json"
           OUT=$(python studio/shorts_plan.py "$EP" f/timeline.json peak | tail -1)
           git config user.name "money-machines-bot"; git config user.email "bot@users.noreply.github.com"
-          git add episodes/$EP/storyboard.json && git commit -q -m "Best-moment check for $EP" && (git pull -q --rebase && git push -q) || true
+          git add episodes/$EP/storyboard.json && bash .github/push.sh "Best-moment check for $EP" || true
           if [ "$OUT" = "[]" ] || [ -z "$OUT" ]; then echo "No moment is strong enough: no extra Short."; exit 0; fi
           python studio/trailer.py "$EP" f out extra
           rm -rf out/_t; ls -la out

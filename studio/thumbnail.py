@@ -436,6 +436,7 @@ def make(slug, pdir, out):
     ok = [m for m in made if not any("looks like" in p for p in m[2])] or made
     for i, (c, im, _) in enumerate(made, 1):
         im.save(os.path.join(out, f"thumbnail_{i}.png"))
+        im.convert("RGB").save(os.path.join(out, f"thumbnail_{i}.jpg"), quality=92)  # YouTube's 2 MB limit
     try:
         best, judge = ai_choose([m[1] for m in ok], plan["title"])
     except Exception as e:
@@ -447,6 +448,7 @@ def make(slug, pdir, out):
         ok = [made[pick - 1]]
     c, im, _ = ok[best]
     im.save(os.path.join(out, "thumbnail.png"))
+    im.convert("RGB").save(os.path.join(out, "thumbnail.jpg"), quality=92)
     sheet = Image.new("RGB", (640 * len(made), 360))
     for i, (_, m, _) in enumerate(made):
         sheet.paste(m.resize((640, 360)), (640 * i, 0))

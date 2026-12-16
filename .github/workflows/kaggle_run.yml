@@ -55,8 +55,11 @@ jobs:
            "enable_gpu": true, "enable_internet": true, "machine_shape": "${SHAPE}",
            "dataset_sources": [], "kernel_sources": [], "competition_sources": []}
           META
+          NOWST=$(timeout 60 kaggle kernels status "${KAGGLE_USERNAME}/${SLUG}" 2>&1 || true)
           if [ "$(sed -n 5p kaggle/RUN | tr -d "[:space:]")" = "fetch" ]; then
             echo "Fetch only: the notebook already finished, publishing its outputs"
+          elif echo "$NOWST" | grep -qE 'has status "?(KernelWorkerStatus\.)?(RUNNING|QUEUED)'; then
+            echo "This notebook is already running (a repeated start): waiting for it instead of starting it twice"
           else
             kaggle kernels push -p push
           fi
@@ -64,7 +67,7 @@ jobs:
           echo "name=$NAME" >> $GITHUB_OUTPUT
       - name: Wait (stage 1)
         id: wait
-        run: bash .github/kaggle_wait.sh "${{ steps.push.outputs.slug }}" 340
+        run: bash .github/kaggle_wait.sh "${{ steps.push.outputs.slug }}" 320
 
   wait_more:
     needs: start
@@ -101,11 +104,15 @@ jobs:
       - run: pip install -q kaggle
       - name: Fetch the outputs
         run: |
+          ST=$(timeout 60 kaggle kernels status "${KAGGLE_USERNAME}/${{ needs.start.outputs.slug }}" 2>&1 || true)
+          echo "$ST"
           mkdir -p out && python kaggle/fetch_out.py "${KAGGLE_USERNAME}/${{ needs.start.outputs.slug }}" out || true
           find out -maxdepth 3 | head -80
           cat out/out/stats.json 2>/dev/null || cat out/stats.json 2>/dev/null || true
           tail -c 4000 out/*.log 2>/dev/null || true
           test -n "$(ls -A out)" || { echo "Kaggle returned no outputs"; exit 1; }
+          # a job that errored or was cancelled is a failure, not a release (the conductor retries it)
+          echo "$ST" | grep -q "COMPLETE" || { echo "The Kaggle job did not complete"; exit 1; }
       - name: Publish outputs
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |

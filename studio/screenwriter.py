@@ -367,17 +367,25 @@ def parse_screenplay(text, name_to_id):
     return rows, captions
 
 
+MULT = {"k": 1e3, "thousand": 1e3, "m": 1e6, "mm": 1e6, "million": 1e6, "b": 1e9, "bn": 1e9, "billion": 1e9}
+
+
 def numbers_of(text):
+    """Numbers that make a claim, normalised so "$1.2M", "1.2 million" and "1,200,000" match. Small bare counts
+    (<= 12) and years are skipped; with a currency sign or a multiplier ("$5", "9 thousand") they are kept."""
     out = set()
-    for n in re.findall(r"\d[\d,]*(?:\.\d+)?", text or ""):
+    for cur, n, mult in re.findall(r"([$€£]|\b(?:US|A)\$)?\s?(\d[\d,]*(?:\.\d+)?)\s?(k|thousand|mm|m|million|bn|b|billion)?\b",
+                                   text or "", re.I):
         v = n.replace(",", "")
         try:
             f = float(v)
         except ValueError:
             continue
-        if f <= 12 or (1900 <= f <= 2100 and "." not in v):
+        if mult:
+            f *= MULT[mult.lower()]
+        elif not cur and (f <= 12 or (1900 <= f <= 2100 and "." not in v)):
             continue
-        out.add(v.rstrip("0").rstrip(".") if "." in v else v)
+        out.add(f"{f:.6g}")
     return out
 
 
@@ -446,8 +454,9 @@ def chapter_problems(rows, ch, research, used, last, avoid=()):
         if real_first and re.search(rf"\b{re.escape(real_first)}\b", ln) and r["mode"] != "quote":
             p.append((1, f"{real_first} talks about himself in the third person: {ln[:60]}"))
         if r["mode"] == "quote":
-            ok = any(by_id.get(i, {}).get("first_person") and norm(ln.strip('"“”'))[:60] in norm(by_id[i]["quote"])
-                     for i in r["src"])
+            said = norm(ln.strip('"“”').rstrip(".!?"))  # every word must be theirs, not just the start
+            ok = bool(said) and any(by_id.get(i, {}).get("first_person") and said in norm(by_id[i]["quote"])
+                                    for i in r["src"])
             if not ok:
                 p.append((3, f"(quote) must be their exact words from a 'their words' fact: {ln[:60]}"))
     if per and years and not last:

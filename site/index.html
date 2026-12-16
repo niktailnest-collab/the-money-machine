@@ -140,7 +140,7 @@ function changeBox(slug, what, needNote) {
 function sendChange(slug, needNote) {
   const t = document.getElementById("chg-" + slug).value.trim();
   if (!t && needNote) { toast("Say briefly what should be different, so the right parts are redone."); return; }
-  send("/change " + (t || "Write it again from scratch: a fresher, better version that still passes every check."));
+  send(`/change @${slug} ` + (t || "Write it again from scratch: a fresher, better version that still passes every check."));
 }
 function sayNo(slug, what) {
   if (confirm(`Drop this ${what}? It won't be made or posted.`)) send("/stop " + slug);
@@ -187,7 +187,7 @@ function reviewHtml(slug, v) {
         `<figure><video controls preload="metadata" playsinline src="review/${slug}/${s.file}"></video><figcaption>${esc(s.label)}</figcaption></figure>`).join("") + `</div>`;
     if ((r.thumbs || []).length) {
       h += `<p class="state">Thumbnail</p>${r.thumb_why ? `<p class="sub">AI pick: ${esc(r.thumb_why)}</p>` : ""}<div class="grid thumbs">` +
-        r.thumbs.map(t => `<div class="pick ${t.chosen ? "sel" : ""}" onclick="send('/thumb ${t.n}')"><img loading="lazy" src="review/${slug}/${t.file}">
+        r.thumbs.map(t => `<div class="pick ${t.chosen ? "sel" : ""}" onclick="send('/thumb ${t.n} @${slug}')"><img loading="lazy" src="review/${slug}/${t.file}">
           <span>${t.chosen ? "✓ " : ""}${t.n}${t.label ? " · " + esc(t.label) : ""}</span></div>`).join("") +
         `</div><p class="sub">Tap a thumbnail to use it.</p>`;
     }

@@ -37,12 +37,15 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          CMD=$(sed -n 1p ops/STEP)
-          echo "Command: $CMD"
-          eval "python studio/$CMD"
+          python3 - <<'PY'
+          import json, re, subprocess, sys
+          a = json.loads(open("ops/STEP").readline())
+          assert re.fullmatch(r"[a-z_]+\.py", a[0]), a[0]
+          print("Command:", a)
+          sys.exit(subprocess.call([sys.executable, "studio/" + a[0], *a[1:]]))
+          PY
       - name: Save results
         if: always()
         run: |
-          git config user.name "money-machines-bot"; git config user.email "bot@users.noreply.github.com"
           git add data episodes || true
-          git diff --cached --quiet || (git commit -m "Studio step: $(sed -n 1p ops/STEP | cut -c1-60)" && git pull --rebase -q && git push)
+          bash .github/push.sh "Studio step: $(sed -n 1p ops/STEP | cut -c1-80)"

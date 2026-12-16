@@ -29,8 +29,15 @@ jobs:
           ID=$(echo "$ITEM" | python -c "import json,sys;print(json.load(sys.stdin)['id'])")
           TAG=$(echo "$ITEM" | python -c "import json,sys;print(json.load(sys.stdin)['tag'])")
           ASSET=$(echo "$ITEM" | python -c "import json,sys;print(json.load(sys.stdin)['asset'])")
-          mkdir -p s && gh release download "$TAG" --repo ${{ github.repository }} -p "$ASSET" -D s
-          python studio/shorts_queue.py upload "$ID" "s/$ASSET"
-          git config user.name "money-machines-bot"; git config user.email "bot@users.noreply.github.com"
+          RC=0
+          mkdir -p s && gh release download "$TAG" --repo ${{ github.repository }} -p "$ASSET" -D s || RC=2
+          if [ "$RC" = 2 ]; then  # its file is missing: take it off the calendar so it can't block the next ones
+            python -c "
+          import json; p='data/shorts_queue.json'; q=json.load(open(p))
+          [i.update(status='failed') for i in q['items'] if i['id']=='$ID']; json.dump(q, open(p,'w'), indent=1)"
+          else
+            python studio/shorts_queue.py upload "$ID" "s/$ASSET" || RC=1
+          fi
           git add data/shorts_queue.json data/videos.json
-          git commit -q -m "Short uploaded: $ID" && git pull -q --rebase && git push -q
+          bash .github/push.sh "Short $ID: $( [ $RC = 0 ] && echo uploaded || echo failed )"  # ids are saved even after a failure
+          exit $RC

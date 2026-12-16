@@ -24,4 +24,4 @@ jobs:
           python studio/sound_library.py
       - run: |
           git config user.name "money-machines-bot"; git config user.email "bot@users.noreply.github.com"
-          git add assets/sfx && git commit -q -m "Sound library: CC0 ambience and effects" && (git pull -q --rebase && git push -q) || echo "nothing new"
+          git add assets/sfx && bash .github/push.sh "Sound library: CC0 ambience and effects" || echo "nothing new"
