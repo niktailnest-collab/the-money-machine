@@ -33,6 +33,10 @@ def topics(n=8):
     queries = ["solo founder AI app revenue interview", "indie hacker AI product $ per month story",
                "built an AI tool in a weekend revenue", "AI startup bootstrapped one person million revenue",
                "starter story AI business founder", "student built AI app revenue"]
+    from studio import trends
+    hot = trends.notes("topics")  # people similar channels are doing well with this month
+    for s in (json.load(open(trends.OUT)).get("subjects", []) if hot else [])[:4]:
+        queries.append(f"{s['name']} {s.get('product', '')} revenue interview".strip())
     found = []
     for q in queries:
         found += search.search(q, 8)
@@ -53,10 +57,11 @@ def topics(n=8):
         "arcs: struggle, a turning point, specific tools, real numbers. Strongly prefer stories from the present AI era "
         "(key events in the last 2 years) with a public update in the last 6 months, and people who publish in their "
         "own words (their blog, newsletter, posts, podcast interviews) - those are the only stories we can tell "
-        "exactly. Skip these people, already covered: %s. Skip big companies, scams, get-rich-quick "
+        "exactly. %sSkip these people, already covered: %s. Skip big companies, scams, get-rich-quick "
         "and anyone under 18. Only use URLs that appear in the results.\n\nReturn JSON: {\"topics\": [{\"name\", "
         "\"product\", \"hook\" (one sentence), \"why\" (one sentence), \"urls\": [..]}]}\n\nRESULTS:\n%s"
-        % (n, ", ".join(sorted(done)) or "none",
+        % (n, f"Getting attention on similar channels this month (prefer them when well documented): {hot}. " if hot
+           else "", ", ".join(sorted(done)) or "none",
            "\n".join(f"- {i['title']} | {i['url']} | {i.get('snippet', '')[:200]}" for i in items[:80])))
     out = ai.generate(prompt, want_json=True, max_tokens=4000)
     tl = [t for t in out.get("topics", []) if t.get("name") and t["name"].lower() not in done]

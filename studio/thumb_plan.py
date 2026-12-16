@@ -138,6 +138,12 @@ def choose(ledger, n=3, seed=None):
 
 
 # ------------------------------------------------------------------ concepts
+def trend_note():
+    from studio import trends
+    n = trends.notes("thumbnails")
+    return f"ON SIMILAR CHANNELS THIS MONTH (ours keep our own look; never copy): {n}\n" if n else ""
+
+
 def concepts_ai(sb, recipes):
     from studio import ai
     rules = open(os.path.join(ROOT, "docs", "THUMBNAILS.md"), encoding="utf-8").read()[:6000]
@@ -147,6 +153,7 @@ def concepts_ai(sb, recipes):
     chars = {k: c["desc"] for k, c in sb["chars"].items() if c.get("face")}
     ask = (f"You design YouTube thumbnails for the anime channel Money & Machines.\nRULES:\n{rules}\n"
            f"LESSONS FROM OUR OWN RESULTS: {json.dumps(lessons[-8:])}\n"
+           f"{trend_note()}"
            f"VIDEO TITLE: {sb['title']}\nCHARACTERS (id: look): {json.dumps(chars)}\nSCRIPT: {lines}\n\n"
            f"Make one concept for each of these recipes, in order: {json.dumps(recipes)}\n"
            "Return JSON {\"concepts\": [...]}, each with: layout, emotion, light, text, accent (copy from the recipe), "

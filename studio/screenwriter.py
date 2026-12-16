@@ -766,6 +766,9 @@ def write(slug, notes="", judge_mode="inline"):
     if prog["recipe"].get("companion") == "solo":
         prog["recipe"]["companion"] = "in_person"
     lessons = "; ".join(led.get("lessons", [])[-8:]) or "none yet"
+    from studio import trends
+    if trends.notes("writer"):
+        lessons += ". " + trends.notes("writer")
     log = {"made": datetime.datetime.now(datetime.timezone.utc).isoformat(), "recipe": prog["recipe"]}
 
     if not prog.get("spine"):

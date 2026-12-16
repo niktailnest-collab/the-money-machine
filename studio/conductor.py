@@ -69,7 +69,7 @@ def save_state(st):
 
 
 ANSWERING = {"on": False}  # True while replying to the owner's own command
-IMPORTANT = ("🎬", "📺", "📱", "❌", "⚠️", "🛑")  # finished film/Short, on YouTube, needs the owner, something broke
+IMPORTANT = ("🎬", "📺", "📱", "❌", "⚠️", "🛑", "🗓️")  # finished film/Short, on YouTube, needs the owner, something broke
 
 
 def say(text):
@@ -751,6 +751,11 @@ def _cmd(st, text):
                     if x["slug"] == slug:
                         x["thumb"] = {k: o[k] for k in ("layout", "emotion", "text", "light", "accent")}
             variety.save_ledger(led)
+            sp = os.path.join(ROOT, "data", "settings.json")
+            cfg = json.load(open(sp)) if os.path.exists(sp) else {}
+            if v.get("kind", "long") == "long" and not cfg.get("films_autopilot"):
+                cfg["films_autopilot"] = True  # the first approved film proves the pipeline: from now on, films
+                json.dump(cfg, open(sp, "w"), indent=1)  # start by themselves (FILMS_PER_MONTH)
             if os.environ.get("YT_READY"):
                 say("✅ Film approved. Uploading the film and its trailer Short to YouTube...")
                 write_file("episodes/UPLOAD", f"{slug}\n{v['film_tag']}\n{v.get('thumbs_tag', '')}\n# {NOW}\n")
@@ -867,6 +872,71 @@ def apply_cast(st, slug):
 
 
 FILMS_PER_MONTH = 2
+FILM_GAP_DAYS = 12
+
+
+# ---------------------------------------------------------------- the owner's daily update (owner, 16 Dec 2026)
+STEP_WORDS = {"research": "researching the story", "write": "writing the script", "draft": "writing the script",
+              "judge": "checking the script", "cast": "casting faces and voices", "paint": "painting the pictures "
+              "and recording the voices", "pick": "choosing the best pictures", "cut": "editing the film",
+              "thumb_plan": "planning thumbnails", "thumb_paint": "painting thumbnails", "thumb_make": "making "
+              "thumbnails", "upload": "uploading to YouTube", "film_review": "ready: waiting for your OK",
+              "clip": "checking the best moment for a Short", "clip_review": "a Short waiting for your OK"}
+HOURS_LEFT = {"research": 26, "write": 25, "draft": 25, "judge": 17, "cast": 16, "paint": 14, "pick": 7, "cut": 6.5,
+              "thumb_plan": 3, "thumb_paint": 2.5, "thumb_make": 1, "upload": 0.5}  # typical hours until review
+IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+
+
+def daily_report(st):
+    """Once a day (after 9:00 India time): what is being made, when the next film should reach the owner, what
+    comes next. Nothing for the owner to do unless a film waits for them."""
+    now = datetime.datetime.now(datetime.timezone.utc)
+    today = now.astimezone(IST).date().isoformat()
+    if st.get("daily_sent") == today or now.astimezone(IST).hour < 9:
+        return
+    st["daily_sent"] = today
+    when = lambda t: t.astimezone(IST).strftime("%a %d %b, around %I %p").replace(" 0", " ")
+    lines = ["🗓️ Daily update"]
+    for slug, v in st["videos"].items():
+        step = v.get("step", "")
+        if step in ("done", "stopped") or (v.get("kind") == "tool_short" and step == "done"):
+            continue
+        title = v.get("title") or v.get("name") or slug
+        if step in ("script_review", "cast_review"):
+            continue  # (old pilots waiting on a step the owner no longer reviews)
+        if step in ("film_review", "clip_review"):
+            lines.append(f"• {title}: ready, waiting for your OK (link: {SITE})")
+            continue
+        s = v.get("retry_step", step) if step == "waiting_retry" else step
+        start = now
+        if step == "waiting_retry" and v.get("retry_at"):
+            start = max(now, datetime.datetime.fromisoformat(v["retry_at"].rstrip("Z")).replace(
+                tzinfo=datetime.timezone.utc))
+        elif v.get("since"):
+            start = datetime.datetime.fromisoformat(v["since"].rstrip("Z")).replace(tzinfo=datetime.timezone.utc)
+        eta = max(now + datetime.timedelta(hours=1), start + datetime.timedelta(hours=HOURS_LEFT.get(s, 4)))
+        extra = "" if step != "waiting_retry" else (" (paused for the free AI allowance; continues by itself)"
+                                                    if v.get("quota_told") else " (retrying after a hiccup)")
+        lines.append(f"• {title}: {STEP_WORDS.get(s, s)}{extra}. Ready for you: {when(eta)}.")
+    if len(lines) == 1:
+        cfg = json.load(open(os.path.join(ROOT, "data", "settings.json")))
+        if cfg.get("films_autopilot"):
+            last = max((v["history"][0][:10] for v in st["videos"].values() if v.get("kind", "long") == "long"
+                        and v.get("history") and v.get("step") != "stopped"), default=None)
+            nxt = (datetime.date.fromisoformat(last) + datetime.timedelta(days=FILM_GAP_DAYS)) if last else now.date()
+            nxt = max(nxt, now.date())
+            lines.append(f"• Nothing being made right now. The next story search starts {nxt:%a %d %b}; "
+                         "that film should reach you about 2 days later.")
+        else:
+            lines.append("• Nothing being made right now.")
+    try:
+        from studio import shorts_queue
+        q = [i for i in shorts_queue.load()["items"] if i["status"] == "queued"]
+        if q:
+            lines.append(f"• Shorts waiting to post: {len(q)} (next: {q[0]['title'][:60]})")
+    except Exception:
+        pass
+    say("\n".join(lines))
 
 
 def keep_films_coming(st):
@@ -884,6 +954,10 @@ def keep_films_coming(st):
                   and (v.get("history") or [""])[0][:7] == month and v.get("step") != "stopped")
     if started >= FILMS_PER_MONTH or st.get("films_auto_day") == NOW[:10]:
         return
+    last = max((v["history"][0][:10] for v in st["videos"].values() if v.get("kind", "long") == "long"
+                and v.get("history") and v.get("step") != "stopped"), default="")
+    if last and (datetime.date.fromisoformat(NOW[:10]) - datetime.date.fromisoformat(last)).days < FILM_GAP_DAYS:
+        return  # spread the films over the month (viewers get a steady rhythm, quotas get a rest)
     st["films_auto_day"] = NOW[:10]  # at most one story search a day
     st["topics_auto"] = True
     step_cmd("research.py", "topics")
@@ -1218,6 +1292,10 @@ def main():
             check_peaks(st)
     except Exception as e:
         print(f"[conductor] shorts feed: {e}", flush=True)
+    try:
+        daily_report(st)
+    except Exception as e:
+        print(f"[conductor] daily report: {type(e).__name__} {e}", flush=True)
     try:
         shorts_day(st)
     except Exception as e:
