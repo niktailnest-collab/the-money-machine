@@ -25,13 +25,13 @@ Format: structure = chronological, voice_of_story = minimal_narration, companion
 - **Tony Dinh**: "It's the story of how I quit my job ($100k/year) with no experience, foundation or advantage to build a profitable one-man business 3 years later."
 - **Narrator**: He quit his job on 20 September 2021.
 - **Leo**: So you just jumped off a cliff?
-- **Narrator**: Not exactly; he had enough savings to survive for two years without a paycheck.
+- **Narrator**: Narrator: Not exactly; he had built up enough financial runway to leave his corporate job behind.
 
 ## The Lean Experiment (October 2021 · Home office)
 - **Narrator**: Tony spent two weeks building DevUtils, a toolbox for macOS developers.
 - **Leo**: Two weeks? What's the business model?
 - **Tony Dinh**: A $9 one-time purchase.
-- **Leo**: Nine dollars. You're selling a tool for the price of a sandwich. How does that scale?
+- **Leo**: Leo: Nine dollars one-off. You are selling developer software for the price of a sandwich. How does that scale?
 - **Tony Dinh**: I don't need a subscription to make a profit if the volume is there.
 - **Narrator**: He moved on to Black Magic, a tool for Twitter.
 - **Leo**: Another tool for a social network. What happens if the platform changes the rules?
@@ -67,7 +67,7 @@ Format: structure = chronological, voice_of_story = minimal_narration, companion
 - **Tony Dinh**: I added Stripe. It was $5 to remove the watermark.
 - **Leo**: Simple. So you're in the green?
 - **Tony Dinh**: Not even close. 900 videos were created in a week, but I was at a loss of about $200 for API fees and servers.
-- **Leo**: You're paying for the privilege of letting people use your app. That's a liability, not a strategy.
+- **Leo**: Leo: You're paying out of pocket to let strangers test AI models. That's a money pit, not a SaaS.
 - **Narrator**: But the transparency worked. By January 2023, the visibility attracted a buyer.
 - **Tony Dinh**: "Jan 2023: I got a $500K acquisition offer!"
 - **Leo**: $500K? You're insane if you don't take that. You could stop gambling on APIs.
@@ -98,62 +98,63 @@ Format: structure = chronological, voice_of_story = minimal_narration, companion
 - **Tony Dinh**: Now we see if the audience wants it.
 - **Narrator**: The attention is instant, but the first version had no way to collect money.
 
-## The First Seven Days (6 March 2023 · Home Office)
-- **Narrator**: The prototype was live, but it couldn't collect a dime.
-- **Leo**: So you have a crowd of people wanting this, and you're giving it away for free?
-- **Tony Dinh**: Not for long. I spent the morning adding Stripe.
-- **Leo**: What are you charging? A monthly fee?
-- **Tony Dinh**: No. A one-time purchase.
-- **Leo**: That's suicide for a software business. How do you survive on one payment?
-- **Tony Dinh**: The static version costs almost nothing to host and run, so I can afford it.
-- **Narrator**: He hit publish. By 7 March, the first $1,000 had arrived from his Twitter audience.
-- **Leo**: A thousand bucks? That's just the hype. It'll dip tomorrow.
-- **Tony Dinh**: By 10 March, it hit $10,000.
-- **Leo**: Okay, so your followers like you. But does the rest of the world actually want a 'skin' for an AI?
-- **Narrator**: 11 March. Tony launched on Product Hunt.
-- **Tony Dinh**: "With a lot of help from my audience on Twitter and in this newsletter, TypingMind got to #1 product of the day."
-- **Leo**: Being #1 on a leaderboard doesn't pay the rent. Did the money actually jump?
-- **Tony Dinh**: It went from $10K to $22K in a day.
-- **Leo**: $22,000 in a week. You're rich. Why keep tweaking it?
-- **Tony Dinh**: Because I'm not thinking about a week. I'm thinking about years.
-- **Narrator**: In April 2023, he sold his previous business, Black Magic, for $128K.
-- **Leo**: Now you have a massive cushion. You can keep the one-time payment and just relax.
-- **Tony Dinh**: I can't. I'm already seeing the problem.
-- **Leo**: What problem? You just made $22K in seven days.
-- **Tony Dinh**: The money is great, but it's a spike.
+## The First Seven Days (6 March 2023 · Home office)
+- **Narrator**: The prototype was live, but there was no way to collect money.
+- **Leo**: So you have a crowd and no cash register. What now?
+- **Tony Dinh**: I add Stripe.
+- **Narrator**: He integrated the payment gateway and made the first sale that same day.
+- **Leo**: One sale is a fluke. How do you scale that?
+- **Tony Dinh**: I don't scale it. I just let the Twitter audience see it.
+- **Narrator**: Within 1 day, the revenue hit $1,000.
+- **Leo**: A thousand dollars in a day? That's just the early adopters.
+- **Tony Dinh**: "By 10th March, I hit $10K in revenue from my weekend project".
+- **Leo**: Why are they paying for a UI they can get for free from OpenAI?
+- **Tony Dinh**: "TypingMind started as a one-time purchase product".
+- **Leo**: Meaning?
+- **Tony Dinh**: "In the beginning, Typing Mind started with a one-time purchase. It was one of the reasons why the app sold so well in the beginning".
+- **Narrator**: On 11 March, Tony launched the product on Product Hunt.
+- **Leo**: Another platform. Does it actually move the needle?
+- **Narrator**: It did. TypingMind hit #1 product of the day.
+- **Leo**: And the money?
+- **Narrator**: Revenue went from $10K to $22K in a day.
+- **Leo**: Leo: $22,000 in seven days. That is a massive return for a weekend prototype.
+- **Tony Dinh**: It's a static version.
+- **Leo**: I don't follow.
+- **Tony Dinh**: "That means it costs me almost nothing to host and run the app".
+- **Leo**: So you have zero overhead and a mountain of cash. Why not just stop here?
+- **Tony Dinh**: Because I need recurring revenue to survive long term.
+- **Narrator**: To fix that, he added a Cloud Sync & Backup server and a custom version for teams.
+- **Leo**: So you're adding subscriptions after all.
+- **Tony Dinh**: For the parts that actually cost me money to run.
 - **Narrator**: The initial surge was massive, but the one-time purchase model created a revenue cliff.
 
-## The B2B Pivot (2024 · Home Office)
-- **Narrator**: The one-time payment spikes were gone. To stop the revenue cliff, Tony shifted toward the Team version.
-- **Leo**: You're a solo dev. Since when do you do "Team" versions?
-- **Tony Dinh**: Since I realized I needed subscription revenue.
-- **Leo**: So you just add a "Buy" button for companies?
-- **Tony Dinh**: No. I had to build TypingMind Custom. It needs its own servers and databases, so I charge a subscription.
-- **Leo**: That sounds like a lot of maintenance for one person.
-- **Tony Dinh**: It is. I hired a freelancer to help me.
-- **Narrator**: But B2B isn't just about the code. It's about the red tape.
-- **Leo**: What does "red tape" mean in dollars?
-- **Tony Dinh**: "I’ve spent at least $20K+ on getting all the compliance and certificates needed to make B2B sales easier".
-- **Leo**: Twenty thousand? On certificates? What exactly did you buy?
-- **Tony Dinh**: SOC 2 Type II, HIPAA, and GDPR compliance. Plus lawyers to draft the contracts.
-- **Leo**: You're paying lawyers for a wrapper?
-- **Tony Dinh**: I'm paying them so big enterprises will actually sign.
-- **Narrator**: The sales cycle slowed down. One deal could take a few months of long video calls.
-- **Leo**: Why put up with the bureaucracy?
-- **Tony Dinh**: Because the contracts are huge. I closed a 3,000-seat deal and several 1,000-seat deals.
-- **Leo**: And they just use it as a skin?
-- **Tony Dinh**: They use it as the front end for their internal AI platforms.
-- **Narrator**: By November 2024, the shift paid off.
-- **Leo**: Give me the number.
-- **Tony Dinh**: TypingMind reached $1 million in revenue in the last 12 months.
-- **Leo**: In 20 months. That's a lot of money for a "skin."
-- **Tony Dinh**: It is. But one-off sales still make up about 50% of the monthly total.
-- **Narrator**: Tony moved his subscription billing from Lemon Squeezy to Stripe to handle the growth.
-- **Leo**: So you're a corporate executive now?
-- **Tony Dinh**: Not yet. I'm still on a "side quest" trying to sell in Vietnam through resellers.
-- **Narrator**: He was no longer just fighting the AI giants, but the legal requirements of the boardroom.
-- **Tony Dinh**: It's a different game.
-- **Narrator**: The revenue was stable, but the high cost of compliance was the price of admission.
+## The B2B Pivot (2024 · Remote Office)
+- **Narrator**: The revenue cliff from one-time sales was real. One-off payments now only made up 50% of the monthly total.
+- **Leo**: So you're abandoning the one-time purchase model?
+- **Tony Dinh**: Not abandoning, but I'm converting more customers to the Team version.
+- **Leo**: How exactly does that work?
+- **Tony Dinh**: It's called TypingMind Custom. Enterprises use it as the front end for their internal AI platforms.
+- **Leo**: That sounds like a lot of one-on-one selling. You're a dev, not a salesman.
+- **Tony Dinh**: It means a lot of long video calls and sales cycles that take a few months.
+- **Tony Dinh**: "B2B sales means I have to get on a lot of video calls, long sales cycle (sometimes a few months!), but get rewarded with a big contract deal value and potentially super low churn"
+- **Leo**: And you're doing this alone?
+- **Tony Dinh**: No, I brought on a freelancer. It's not a one-man show anymore.
+- **Narrator**: To move the big fish, he switched subscription revenue from Lemon Squeezy to Stripe.
+- **Leo**: A big company isn't going to buy a "wrapper" from a guy on Stripe. They want security.
+- **Tony Dinh**: I know. So I paid for the certificates.
+- **Leo**: What certificates?
+- **Tony Dinh**: SOC 2 Type II, HIPAA, and GDPR.
+- **Leo**: That can't be cheap. What did it cost?
+- **Tony Dinh**: Over $20,000.
+- **Tony Dinh**: "I’ve spent at least $20K+ on getting all the compliance and certificates needed to make B2B sales easier: SOC2, HIPAA, GDPR, security audits, paying lawyers to draft and review contracts…"
+- **Leo**: Twenty thousand dollars just for paperwork? That's a gamble.
+- **Tony Dinh**: It worked. I closed a 3,000-seat deal and several 1,000-seat deals.
+- **Narrator**: November 2024. Twenty months after the sprint, the PnL showed $1 million in annual revenue.
+- **Leo**: A million dollars. Now you can actually stop gambling.
+- **Tony Dinh**: Now I'm trying to sell it in Vietnam through resellers.
+- **Leo**: Why resellers?
+- **Tony Dinh**: They sell TypingMind under their own brand, and I act as the technical partner.
+- **Narrator**: He had the scale and the revenue, but the high cost of compliance was the price of admission.
 
 ## The AI Ecosystem (2025 · Da Nang)
 - **Narrator**: Tony splits his time between the ocean and the screen.
@@ -170,7 +171,7 @@ Format: structure = chronological, voice_of_story = minimal_narration, companion
 - **Tony Dinh**: Not anymore. The recurring revenue from the B2B Team version is over 50% of the monthly total.
 - **Narrator**: He is no longer dependent on the one-time purchase of the personal version.
 - **Leo**: So you're set. You can finally stop.
-- **Tony Dinh**: "With TypingMind making more than $1M a year, I now have an option to stop working entirely" (quote).
+- **Tony Dinh**: With TypingMind making more than $1M a year, I now have an option to stop working entirely.
 - **Narrator**: Tony gathers ten indie hackers in a villa to build together.
 - **Leo**: Why the residency? You're a millionaire.
 - **Tony Dinh**: I'm building an email client called Midday. I've been prototyping it for a year.
