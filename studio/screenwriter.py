@@ -367,6 +367,7 @@ def parse_screenplay(text, name_to_id):
     return rows, captions
 
 
+NARR_EX, CHAR_EX = 0.6, 0.75
 MULT = {"k": 1e3, "thousand": 1e3, "m": 1e6, "mm": 1e6, "million": 1e6, "b": 1e9, "bn": 1e9, "billion": 1e9}
 
 
@@ -737,7 +738,7 @@ def _layout(ch, rows, caps, chars, library, prefix, cap):
 def to_line(r, chars):
     sub = r["line"].strip()
     line = {"id": r["id"], "spk": r["spk"], "text": speak_numbers(sub.strip('"“”')), "sub": sub,
-            "ex": 0.75 if r["spk"] != "narr" else 0.6, "cfg": 0.35, "src": r["src"]}
+            "ex": CHAR_EX if r["spk"] != "narr" else NARR_EX, "cfg": 0.35, "src": r["src"]}
     if r["mode"] == "thinking":
         line["inner"] = True
     if r["mode"] == "quote":
@@ -746,6 +747,9 @@ def to_line(r, chars):
 
 
 def write(slug, notes="", judge_mode="inline"):
+    global NARR_EX, CHAR_EX
+    from studio import strategist
+    NARR_EX, CHAR_EX = strategist.voice_energy()  # delivery energy, tuned weekly by the strategist (bounded)
     # (long films always have a companion: with "solo" the narrator turned into a pushy interviewer, 15 Dec 2026)
     """judge_mode: "inline" (draft and judge here), "skip" (draft only: on Kaggle, where only our own model runs),
     "only" (judge an existing draft here, patch it, and if it fails mark the weak chapters for a rewrite)."""
@@ -768,9 +772,10 @@ def write(slug, notes="", judge_mode="inline"):
         prog["recipe"]["companion"] = "in_person"
     prog["recipe"]["_screenwriter"] = True
     lessons = "; ".join(led.get("lessons", [])[-8:]) or "none yet"
-    from studio import trends
-    if trends.notes("writer"):
-        lessons += ". " + trends.notes("writer")
+    from studio import trends, strategist
+    for extra in (trends.notes("writer"), strategist.notes("writer"), strategist.notes("title")):
+        if extra:
+            lessons += ". " + extra
     log = {"made": datetime.datetime.now(datetime.timezone.utc).isoformat(), "recipe": prog["recipe"]}
 
     if not prog.get("spine"):

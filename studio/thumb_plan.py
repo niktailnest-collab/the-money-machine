@@ -140,8 +140,11 @@ def choose(ledger, n=3, seed=None):
 # ------------------------------------------------------------------ concepts
 def trend_note():
     from studio import trends
+    from studio import strategist
     n = trends.notes("thumbnails")
-    return f"ON SIMILAR CHANNELS THIS MONTH (ours keep our own look; never copy): {n}\n" if n else ""
+    out = f"ON SIMILAR CHANNELS THIS MONTH (ours keep our own look; never copy): {n}\n" if n else ""
+    pb = strategist.notes("thumbnail")
+    return out + (pb + "\n" if pb else "")
 
 
 def concepts_ai(sb, recipes):

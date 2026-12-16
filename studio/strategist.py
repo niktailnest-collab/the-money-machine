@@ -1,0 +1,304 @@
+"""The strategist: the studio's employee whose whole job is making this channel better every week.
+
+Owner, 16 Dec 2026: "an actual employee whose life is this channel... watches what others do - hooks, titles,
+thumbnails, which script writing really works - and works out how we can do it even better, for ourselves, without
+copying, and keeps learning because trends change."
+
+Every week (strategist.yml):
+  1. scout   - the niche's best recent videos (views relative to channel size, YouTube Data API) and our own
+               published films go into data/study_queue.json; Kaggle ("study" job) reads what is said in their first
+               5 minutes (captions, else Whisper on the audio).
+  2. study   - for each video, the free AI breaks down HOW it works (never what to copy): the hook in the first 30
+               seconds, when the promise comes, pace (words per minute, measured), sentence length, how tools and
+               numbers are explained, open loops, the narrator's stance, the title formula and, looking at the
+               thumbnail itself, its composition. Our own films get the same breakdown plus their real retention.
+  3. decide  - compares their techniques with ours and with what our own viewers did, and updates the PLAYBOOK
+               (data/playbook.json): a few concrete rules, each with its evidence and status:
+                 trial -> used in the next film; kept or dropped once our results show whether it helped.
+               At most 3 new trials a week, so every change can be measured. Identity and YouTube's rules are
+               guard-rails: never copy words, titles, characters or branding; never clickbait that the film doesn't
+               deliver; never advice or income promises.
+  4. memo    - a short weekly memo to the owner (Telegram): what's working out there, what we're trying, what our
+               last trials did.
+
+The playbook reaches the work through notes(kind): the script writer (hooks, structure, pacing, explanation),
+the title and thumbnail planner, and the voices (energy within safe bounds).
+
+python studio/strategist.py scout      -> refresh the study queue (needs YouTube keys)
+python studio/strategist.py decide     -> study the transcripts (data/study/transcripts.json) and update the playbook
+python studio/strategist.py show       -> print the playbook
+"""
+import base64
+import datetime
+import json
+import os
+import re
+import sys
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from studio import ai  # noqa: E402
+
+PLAYBOOK = os.path.join(ROOT, "data", "playbook.json")
+QUEUE = os.path.join(ROOT, "data", "study_queue.json")
+STUDY = os.path.join(ROOT, "data", "study")
+MAX_TRIALS = 3
+AREAS = ("hook", "structure", "script", "title", "thumbnail", "voice")
+
+IDENTITY = ("Money & Machines: long, animated, character-driven retellings of REAL people's journeys building with "
+            "AI in the present era - exactly how they did it, which tools, what it cost, what broke - from public "
+            "sources, labelled as dramatisation. The audience (all ages, many young) should understand everything "
+            "and feel it's a real story told by people, not an AI summary. Never advice, never 'copy this', never "
+            "income promises, never misleading titles or thumbnails, never another creator's words, characters, "
+            "titles or branding. Must stay within YouTube's monetization and AI-content rules.")
+
+
+def load_playbook():
+    if os.path.exists(PLAYBOOK):
+        try:
+            return json.load(open(PLAYBOOK, encoding="utf-8"))
+        except Exception:
+            pass
+    return {"rules": [], "voice": {"narr_ex": 0.6, "char_ex": 0.75}, "memos": []}
+
+
+def save_playbook(pb):
+    json.dump(pb, open(PLAYBOOK, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+
+
+# ------------------------------------------------------------------ 1. scout
+def scout(n=8):
+    """Best recent videos in the niche + our own published films -> data/study_queue.json."""
+    from studio import trends, variety
+    vids = []
+    try:
+        from studio.analytics import token
+        tok = token()
+        if tok:
+            vids = [v for v in trends.collect(tok) if v["minutes"] >= 4][:n]
+    except Exception as e:
+        print(f"[strategist] scouting failed: {type(e).__name__} {e}", flush=True)
+    ours = [{"id": v["youtube_id"], "title": v.get("title", ""), "channel": "ours", "slug": v["slug"]}
+            for v in variety.load_ledger()["videos"]
+            if v.get("kind", "long") == "long" and v.get("youtube_id")][-3:]
+    q = {"made": datetime.date.today().isoformat(), "videos": [
+        {k: v.get(k) for k in ("id", "title", "channel", "views", "subscribers", "minutes", "outlier", "thumb")}
+        for v in vids] + ours}
+    json.dump(q, open(QUEUE, "w"), indent=1, ensure_ascii=False)
+    print(f"[strategist] study queue: {len(vids)} niche videos + {len(ours)} of ours", flush=True)
+    return q
+
+
+# ------------------------------------------------------------------ 2. study
+BREAKDOWN = """You study YouTube craft for a channel. Break down HOW this video works - techniques only, never content to
+reuse. Be concrete and measurable where you can.
+
+VIDEO: "{title}" by {channel} ({minutes} min, {views} views, {outlier}x its channel's typical reach).
+MEASURED: {wpm} words per minute in the opening; average sentence {sent} words.
+OPENING (first minutes, with seconds):
+{opening}
+
+Return JSON:
+{{"hook": "what happens in the first 30 s and why it holds attention (one sentence)",
+  "promise_at": seconds when the viewer learns what they'll get (number or null),
+  "structure": "how the story/explanation is set up in the opening",
+  "explaining": "how tools, steps and numbers are made easy to follow",
+  "voice": "narrator stance and delivery (energy, pauses, humour, first or third person)",
+  "title_formula": "the title's pattern in general terms (no copying)",
+  "thumbnail": "composition: faces, emotion, words (count), colours, what the eye goes to first",
+  "weak_spots": "what could be better",
+  "why_it_works": "the single biggest reason, in one sentence"}}"""
+
+
+def measure(lines):
+    text = " ".join(x["text"] for x in lines)
+    words = len(text.split())
+    span = max(1.0, (lines[-1]["t"] - lines[0]["t"]) if len(lines) > 1 else 60.0)
+    sents = [s for s in re.split(r"[.!?]+", text) if s.strip()]
+    return round(words / span * 60), round(words / max(1, len(sents)), 1), text
+
+
+def study(transcripts):
+    q = json.load(open(QUEUE)) if os.path.exists(QUEUE) else {"videos": []}
+    notes = []
+    for v in q["videos"]:
+        t = transcripts.get(v["id"], {})
+        lines = t.get("lines") or []
+        if len(lines) < 5:
+            continue
+        wpm, sent, text = measure(lines)
+        opening = "\n".join(f"[{x['t']:.0f}s] {x['text']}" for x in lines)[:6000]
+        imgs = []
+        if v.get("thumb"):
+            try:
+                imgs = [urllib.request.urlopen(v["thumb"], timeout=30).read()]
+            except Exception:
+                pass
+        try:
+            b = ai.generate(BREAKDOWN.format(title=v.get("title", ""), channel=v.get("channel", ""),
+                                             minutes=v.get("minutes", "?"), views=v.get("views", "?"),
+                                             outlier=v.get("outlier", "?"), wpm=wpm, sent=sent, opening=opening),
+                            want_json=True, max_tokens=1800, images=imgs or None)
+        except Exception as e:
+            print(f"[strategist] {v['id']}: {type(e).__name__}", flush=True)
+            continue
+        if isinstance(b, dict):
+            b.update(id=v["id"], title=v.get("title"), channel=v.get("channel"), wpm=wpm, sentence_words=sent,
+                     outlier=v.get("outlier"))
+            notes.append(b)
+    return notes
+
+
+# ------------------------------------------------------------------ 3. decide
+DECIDE = """{identity}
+
+You are this channel's strategist. Its success is your whole job. Below: how this week's best videos in our niche
+work, how OUR films work and how our viewers responded, and our current playbook with the results of earlier trials.
+
+Decide what to change. Rules for you:
+- Learn from WHY things work, then design our OWN better version that fits our identity. Never copy words, titles,
+  characters, formats or branding.
+- Only concrete, testable rules a writer, voice director or designer can follow (e.g. "open on the moment of highest
+  stakes, with a date and a number, then cut back to before" - not "be engaging").
+- Prefer what makes real information easy and gripping for a general audience over hype. No clickbait the film
+  doesn't deliver, no income promises, no advice, nothing against YouTube's rules.
+- At most {max_new} NEW trial rules. Drop trials our results show didn't help; keep ones that did.
+- voice: you may nudge delivery energy within bounds (narrator 0.45-0.8, characters 0.6-0.9; default 0.6/0.75)
+  if the evidence says our delivery feels flat or over-acted.
+
+THEIR VIDEOS:
+{theirs}
+
+OUR FILMS (with what viewers did):
+{ours}
+
+CURRENT PLAYBOOK:
+{playbook}
+
+Return JSON:
+{{"new_rules": [{{"area": one of {areas}, "rule": "...", "why": "evidence in one sentence", "evidence": [video ids]}}],
+  "keep": [rule ids whose trials worked], "drop": [rule ids that didn't help or no longer fit],
+  "voice": {{"narr_ex": number, "char_ex": number}},
+  "memo": "4-6 plain sentences for the channel owner: what's working out there right now, what we will try next and
+           why, and what our last trials did. No jargon."}}"""
+
+
+def our_results():
+    from studio import variety
+    out = []
+    for v in variety.load_ledger()["videos"]:
+        if v.get("kind", "long") == "long" and v.get("youtube_id"):
+            r = v.get("results", {})
+            out.append({"slug": v["slug"], "title": v.get("title"), "rules_tried": v.get("playbook_rules", []),
+                        "views": r.get("views"), "avg_watched_pct": r.get("avg_view_pct"), "ctr": r.get("ctr"),
+                        "score": r.get("score"), "drops": r.get("drops")})
+    return out[-6:]
+
+
+def decide(transcripts):
+    pb = load_playbook()
+    notes = study(transcripts)
+    theirs = [n for n in notes if n.get("channel") != "ours"]
+    ours = [n for n in notes if n.get("channel") == "ours"]
+    if not theirs and not ours:
+        print("[strategist] nothing could be studied this week", flush=True)
+        return pb
+    os.makedirs(STUDY, exist_ok=True)
+    week = datetime.date.today().isoformat()
+    json.dump(notes, open(os.path.join(STUDY, f"{week}.json"), "w"), indent=1, ensure_ascii=False)
+    active = [r for r in pb["rules"] if r.get("status") in ("trial", "kept")]
+    r = ai.generate(DECIDE.format(identity=IDENTITY, max_new=MAX_TRIALS, areas=list(AREAS),
+                                  theirs=json.dumps(theirs, ensure_ascii=False)[:14000],
+                                  ours=json.dumps({"breakdowns": ours, "results": our_results()},
+                                                  ensure_ascii=False)[:6000],
+                                  playbook=json.dumps(active, ensure_ascii=False)[:5000]),
+                    want_json=True, max_tokens=3000, strong=True)
+    if not isinstance(r, dict):
+        return pb
+    ids = {x["id"] for x in pb["rules"]}
+    for x in pb["rules"]:
+        if x["id"] in (r.get("keep") or []) and x.get("status") == "trial" and x.get("tried_in"):
+            x["status"] = "kept"  # (only after it was actually used in a film)
+        if x["id"] in (r.get("drop") or []) and x.get("status") in ("trial", "kept"):
+            x["status"], x["dropped"] = "dropped", week
+    n = len(pb["rules"])
+    for i, nr in enumerate([x for x in (r.get("new_rules") or []) if isinstance(x, dict)][:MAX_TRIALS]):
+        if nr.get("area") not in AREAS or not str(nr.get("rule", "")).strip() or guard(nr["rule"]):
+            continue
+        rid = f"R{n + i + 1:03d}"
+        while rid in ids:
+            n += 1
+            rid = f"R{n + i + 1:03d}"
+        pb["rules"].append({"id": rid, "area": nr["area"], "rule": str(nr["rule"])[:400],
+                            "why": str(nr.get("why", ""))[:300], "evidence": nr.get("evidence", [])[:5],
+                            "status": "trial", "added": week, "tried_in": []})
+        ids.add(rid)
+    v = r.get("voice") or {}
+    try:
+        pb["voice"] = {"narr_ex": min(0.8, max(0.45, float(v.get("narr_ex", pb["voice"]["narr_ex"])))),
+                       "char_ex": min(0.9, max(0.6, float(v.get("char_ex", pb["voice"]["char_ex"]))))}
+    except (TypeError, ValueError):
+        pass
+    pb["memos"] = (pb.get("memos", []) + [{"week": week, "memo": str(r.get("memo", ""))[:1200]}])[-12:]
+    save_playbook(pb)
+    if r.get("memo"):
+        from studio import notify
+        notify.telegram("🧠 This week's strategy notes: " + str(r["memo"])[:1100])
+    return pb
+
+
+GUARD = re.compile(r"\bcopy\b|\bsame title\b|guarantee|get rich|passive income|you can (do|make)|\bsteal\b|"
+                   r"clickbait|mislead|fake|exaggerate the (numbers|results)|income claim", re.I)
+
+
+def guard(rule):
+    """True if a proposed rule crosses the channel's lines (it's then ignored)."""
+    return bool(GUARD.search(rule))
+
+
+# ------------------------------------------------------------------ 4. use
+def notes(kind):
+    """Playbook rules for one consumer ('' if none). kind: writer | title | thumbnail."""
+    try:
+        pb = load_playbook()
+        areas = {"writer": ("hook", "structure", "script", "voice"), "title": ("title",),
+                 "thumbnail": ("thumbnail",)}[kind]
+        rules = [r for r in pb["rules"] if r.get("status") in ("trial", "kept") and r.get("area") in areas]
+        if not rules:
+            return ""
+        return "OUR PLAYBOOK (learned from what works; follow these): " + " ".join(
+            f"[{r['id']}] {r['rule']}" for r in rules[-8:])
+    except Exception as e:
+        print(f"[strategist] notes unavailable: {type(e).__name__}", flush=True)
+        return ""
+
+
+def voice_energy():
+    try:
+        v = load_playbook().get("voice", {})
+        return float(v.get("narr_ex", 0.6)), float(v.get("char_ex", 0.75))
+    except Exception:
+        return 0.6, 0.75
+
+
+def record_use(slug):
+    """Called when a film is approved: which trial/kept rules it used (so results can judge them)."""
+    pb = load_playbook()
+    used = [r["id"] for r in pb["rules"] if r.get("status") in ("trial", "kept")]
+    for r in pb["rules"]:
+        if r["id"] in used and slug not in r.setdefault("tried_in", []):
+            r["tried_in"].append(slug)
+    save_playbook(pb)
+    return used
+
+
+if __name__ == "__main__":
+    a = sys.argv[1] if len(sys.argv) > 1 else "show"
+    if a == "scout":
+        scout()
+    elif a == "decide":
+        p = os.path.join(STUDY, "transcripts.json")
+        decide(json.load(open(p)) if os.path.exists(p) else {})
+    else:
+        print(json.dumps(load_playbook(), indent=1, ensure_ascii=False))

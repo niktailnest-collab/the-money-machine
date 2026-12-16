@@ -791,6 +791,16 @@ def _cmd(st, text):
                     if x["slug"] == slug:
                         x["thumb"] = {k: o[k] for k in ("layout", "emotion", "text", "light", "accent")}
             variety.save_ledger(led)
+            try:  # which playbook rules this film used, so its results can keep or drop them
+                from studio import strategist
+                used = strategist.record_use(slug)
+                led = variety.load_ledger()
+                for x in led["videos"]:
+                    if x["slug"] == slug:
+                        x["playbook_rules"] = used
+                variety.save_ledger(led)
+            except Exception as e:
+                print(f"[conductor] playbook: {type(e).__name__} {e}", flush=True)
             sp = os.path.join(ROOT, "data", "settings.json")
             cfg = json.load(open(sp)) if os.path.exists(sp) else {}
             if v.get("kind", "long") == "long" and not cfg.get("films_autopilot"):

@@ -57,3 +57,15 @@ def test_trend_notes_survive_a_bad_file(tmp_path, monkeypatch):
 def test_currency_words_match_symbols():
     from studio import screenwriter as W
     assert W.numbers_of("$5/month") == W.numbers_of("5 dollars a month")
+
+
+def test_strategist_guard_and_notes(tmp_path, monkeypatch):
+    from studio import strategist as S
+    assert S.guard("Copy their title format exactly")
+    assert not S.guard("Open on the highest-stakes moment with a date and a number")
+    monkeypatch.setattr(S, "PLAYBOOK", str(tmp_path / "pb.json"))
+    assert S.notes("writer") == ""
+    S.save_playbook({"rules": [{"id": "R001", "area": "hook", "rule": "Open on the stakes.", "status": "trial"}],
+                     "voice": {"narr_ex": 0.7, "char_ex": 0.8}})
+    assert "R001" in S.notes("writer") and S.notes("thumbnail") == ""
+    assert S.voice_energy() == (0.7, 0.8)

@@ -1,0 +1,66 @@
+name: Weekly strategist
+
+# Every Saturday the studio's strategist (studio/strategist.py) studies the niche's best recent videos and our own
+# films, and updates the playbook the writer, voices and thumbnails follow. Readings of the videos' openings come
+# from Kaggle (captions there work; GitHub's addresses are blocked by YouTube).
+on:
+  schedule:
+    - cron: "37 3 * * 6"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["ops/STRATEGIST"]
+
+permissions:
+  contents: write
+
+concurrency: { group: strategist, cancel-in-progress: false }
+
+env:
+  KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+  KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+  OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+  TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+  TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+  YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+  YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+  YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q kaggle
+      - name: Scout (what to study this week)
+        run: |
+          python studio/strategist.py scout
+          git add data/study_queue.json && bash .github/push.sh "Strategist: study queue $(date -u +%F)"
+      - name: Read the openings on Kaggle (CPU, no GPU time used)
+        run: |
+          mkdir -p push && cp kaggle/study/run.py push/
+          cat > push/kernel-metadata.json <<META
+          {"id": "${KAGGLE_USERNAME}/mm-study", "title": "mm-study", "code_file": "run.py",
+           "language": "python", "kernel_type": "script", "is_private": true,
+           "enable_gpu": false, "enable_internet": true,
+           "dataset_sources": [], "kernel_sources": [], "competition_sources": []}
+          META
+          kaggle kernels push -p push
+          sleep 60
+          bash .github/kaggle_wait.sh mm-study 90 > /tmp/wait.txt 2>&1 || true
+          mkdir -p kout && python kaggle/fetch_out.py "${KAGGLE_USERNAME}/mm-study" kout || true
+          F=$(find kout -name transcripts.json | head -1)
+          test -n "$F" && cp "$F" data/study/transcripts.json
+        env: { GITHUB_OUTPUT: /tmp/gh_out.txt }
+      - name: Study and decide
+        run: python studio/strategist.py decide
+      - name: Save
+        if: always()
+        run: |
+          git add data/playbook.json data/study 2>/dev/null || true
+          bash .github/push.sh "Strategist: playbook $(date -u +%F)"
