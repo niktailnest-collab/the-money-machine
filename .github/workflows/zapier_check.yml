@@ -7,6 +7,9 @@ on:
     branches: [main]
     paths: ["ops/ZAPIER_CHECK"]
 
+permissions:
+  contents: write
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -18,4 +21,13 @@ jobs:
       - env:
           ZAPIER_MCP_URL: ${{ secrets.ZAPIER_MCP_URL }}
           ZAPIER_MCP_TOKEN: ${{ secrets.ZAPIER_MCP_TOKEN }}
-        run: python studio/zapier.py check
+        run: |
+          if [ -z "$ZAPIER_MCP_URL" ]; then echo "No ZAPIER_MCP_URL secret found." > /tmp/r.txt
+          else python studio/zapier.py check > /tmp/r.txt 2>&1 || true; fi
+          # never write the URL or token into the result
+          sed -i "s#https://mcp.zapier.com[^ \"']*#<zapier-url>#g; s#token=[A-Za-z0-9_.:-]*#token=<hidden>#g" /tmp/r.txt
+          (date -u; tail -c 1500 /tmp/r.txt) > ops/ZAPIER_CHECK_RESULT
+          cat ops/ZAPIER_CHECK_RESULT
+          git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
+          git add ops/ZAPIER_CHECK_RESULT && git commit -m "Zapier check result" && \
+            (git pull --rebase -q && git push -q || (sleep 10; git pull --rebase -q && git push -q))
