@@ -1,5 +1,5 @@
 {
- "made": "2026-12-16T00:05:27.845825+00:00",
+ "made": "2026-12-16T00:18:39.953219+00:00",
  "recipe": {
   "structure": "chronological",
   "voice_of_story": "minimal_narration",
@@ -74,8 +74,7 @@
   "round": 1
  },
  "problems": [
-  "the script didn't reach the quality bar (judge average 6.75, lowest 5.0, policy 9)",
-  "chapter 5: numbers ['22000', '10000'] are not in the cited facts ['C018']: Revenue jumped from $10,000 to $22,000 in a day."
+  "chapter 5: numbers ['22000'] are not in the cited facts ['C016', 'C018']: It did. Revenue was $10,000 on 10 March and jumped to $22,00"
  ],
  "chapter_problems": {
   "0": [],
@@ -89,13 +88,10 @@
    "quote must be a complete spoken sentence (no trailing colon, link or emoji): \"On 2nd March, I registered the domain name typingmind.com ( - pick a cleaner part of their words or say it as a normal line"
   ],
   "4": [
-   "numbers ['22000', '10000'] are not in the cited facts ['C018']: Revenue jumped from $10,000 to $22,000 in a day.",
-   "retells facts from earlier chapters ['C014', 'C024', 'C025', 'C127']: move forward instead",
-   "uses only 5 of the 11 planned facts"
+   "numbers ['22000'] are not in the cited facts ['C016', 'C018']: It did. Revenue was $10,000 on 10 March and jumped to $22,00",
+   "retells facts from earlier chapters ['C008', 'C014', 'C025', 'C127']: move forward instead"
   ],
-  "5": [
-   "nobody asks how / why / what it cost: the companion should press for specifics"
-  ],
+  "5": [],
   "6": [
    "uses only 14 of the 36 planned facts"
   ]
@@ -105,10 +101,8 @@
   "doesn't end on a turn ('but...' or an open question between the characters)",
   "nobody asks how / why / what it cost: the companion should press for specifics",
   "quote must be a complete spoken sentence (no trailing colon, link or emoji): \"On 2nd March, I registered the domain name typingmind.com ( - pick a cleaner part of their words or say it as a normal line",
-  "numbers ['22000', '10000'] are not in the cited facts ['C018']: Revenue jumped from $10,000 to $22,000 in a day.",
-  "retells facts from earlier chapters ['C014', 'C024', 'C025', 'C127']: move forward instead",
-  "uses only 5 of the 11 planned facts",
-  "nobody asks how / why / what it cost: the companion should press for specifics",
+  "numbers ['22000'] are not in the cited facts ['C016', 'C018']: It did. Revenue was $10,000 on 10 March and jumped to $22,00",
+  "retells facts from earlier chapters ['C008', 'C014', 'C025', 'C127']: move forward instead",
   "uses only 14 of the 36 planned facts"
  ]
 }
