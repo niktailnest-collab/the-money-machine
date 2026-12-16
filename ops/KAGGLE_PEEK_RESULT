@@ -1,83 +1,29 @@
-Wed Dec 16 12:52:25 UTC 2026
+Wed Dec 16 12:57:15 UTC 2026
 status: niktailnest/mm-film-typingmind has status "KernelWorkerStatus.COMPLETE"
-out/out/kaggle_pick_report.md
-out/out/shots/c27_1.png
-out/out/shots/a11_1.png
-out/out/shots/g74_1.png
-out/out/shots/d41_1.png
-out/out/shots/c01_1_depth.png
-out/out/shots/f73_0.png
-out/out/shots/c03_0.png
-out/out/shots/c25_0_depth.png
-out/out/shots/g02_1_depth.png
-out/out/shots/f73_1.png
-out/out/shots/g78_1_depth.png
-out/out/shots/a06_0.png
-out/out/shots/c03_1_depth.png
-out/out/shots/f67_1.png
-out/out/shots/d36_0.png
-out/out/shots/e48_0.png
-out/out/shots/a08_1_depth.png
-out/out/shots/g77_1_depth.png
-out/out/shots/f03_1.png
-out/out/shots/g03_0_depth.png
-out/out/shots/f69_0_depth.png
-out/out/shots/e48_1.png
-out/out/shots/f75_0_depth.png
-out/out/shots/g84_1.png
-out/out/shots/d05_1_depth.png
-out/out/shots/a01_0_depth.png
-out/out/shots/a12_0_depth.png
-out/out/shots/c04_1.png
-out/out/shots/c02_1.png
-out/out/shots/g73_1.png
-out/out/shots/a07_1.png
-out/out/shots/f04_1_depth.png
-out/out/shots/c24_1.png
-out/out/shots/c05_0.png
-out/out/shots/g79_0_depth.png
-out/out/shots/d34_0_depth.png
-out/out/shots/g78_1.png
-out/out/shots/a12_1_depth.png
-out/out/shots/f65_1.png
+files by folder:
+      1 out
+      5 out/out
+    380 out/out/shots
+    177 out/out/voice
+369M	out
+{
+ "voice_install": [
+  true,
+  58.9
+ ],
+ "paint_s": 17700.1,
+ "paint_rc": [
+  0,
+  0
+ ],
+ "voices_rc": 0,
+ "voices_s": 17803.0,
+ "upscale_s": 242.1,
+ "music_s": 185.8,
+ "pick_s": 3176.2,
+ "total_s": 21059.6
+}
 == out/out/paint_gpu1.log
-███  | 322/398 [00:25<00:04, 15.99it/s][A
-Loading weights:  81%|████████▏ | 324/398 [00:26<00:06, 11.58it/s][A
-Loading weights:  82%|████████▏ | 328/398 [00:26<00:04, 15.45it/s][A
-Loading weights:  83%|████████▎ | 331/398 [00:26<00:03, 17.84it/s][A
-Loading weights:  84%|████████▍ | 334/398 [00:26<00:04, 14.29it/s][A
-Loading weights:  84%|████████▍ | 336/398 [00:26<00:04, 13.42it/s][A
-Loading weights:  86%|████████▌ | 341/398 [00:27<00:03, 18.14it/s][A
-Loading weights:  86%|████████▋ | 344/398 [00:27<00:03, 17.46it/s][A
-Loading weights:  87%|████████▋ | 347/398 [00:27<00:03, 13.49it/s][A
-Loading weights:  88%|████████▊ | 352/398 [00:27<00:02, 17.31it/s][A
-Loading weights:  89%|████████▉ | 355/398 [00:28<00:02, 16.48it/s][A
-Loading weights:  90%|████████▉ | 357/398 [00:28<00:03, 12.76it/s][A
-Loading weights:  91%|█████████ | 363/398 [00:28<00:01, 17.93it/s][A
-Loading weights:  92%|█████████▏| 366/398 [00:28<00:01, 16.98it/s][A
-Loading weights:  92%|█████████▏| 368/398 [00:29<00:02, 11.78it/s][A
-Loading weights:  93%|█████████▎| 372/398 [00:29<00:01, 15.50it/s][A
-Loading weights:  94%|█████████▍| 375/398 [00:29<00:01, 17.48it/s][A
-Loading weights:  95%|█████████▍| 378/398 [00:29<00:01, 12.71it/s][A
-Loading weights:  95%|█████████▌| 380/398 [00:29<00:01, 12.05it/s][A
-Loading weights:  97%|█████████▋| 385/398 [00:30<00:00, 16.03it/s][A
-Loading weights:  97%|█████████▋| 388/398 [00:30<00:00, 15.71it/s][A
-Loading weights:  98%|█████████▊| 390/398 [00:30<00:00, 11.40it/s][A
-Loading weights:  99%|█████████▉| 394/398 [00:30<00:00, 15.36it/s][A
-Loading weights: 100%|█████████▉| 397/398 [00:30<00:00, 17.75it/s][ALoading weights: 100%|██████████| 398/398 [00:30<00:00, 12.90it/s]
-
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s][AFetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 958.35it/s]
-
-Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s][AFetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1218.70it/s]
-
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s][AFetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1147.24it/s]
-Loading pipeline components...:  40%|████      | 2/5 [02:10<02:59, 59.72s/it]Loading pipeline components...:  60%|██████    | 3/5 [02:11<01:05, 32.81s/it]Loading pipeline components...: 100%|██████████| 5/5 [02:12<00:00, 14.47s/it]Loading pipeline components...: 100%|██████████| 5/5 [02:12<00:00, 26.52s/it]
-[painter] zimage on cuda:0
-a08 303.1
-a10 344.3
-a12 343.7
-b02 313.9
-b16 314.2
 c02 343.9
 c04 343.5
 c06 344.4
@@ -119,47 +65,6 @@ g81 344.2
 g83 343.1
 g85 315.1
 == out/out/paint_gpu0.log
-oading weights:  91%|█████████ | 363/398 [00:30<00:02, 15.96it/s][A
-Loading weights:  92%|█████████▏| 366/398 [00:30<00:02, 15.03it/s][A
-Loading weights:  92%|█████████▏| 368/398 [00:31<00:02, 10.74it/s][A
-Loading weights:  93%|█████████▎| 372/398 [00:31<00:01, 14.22it/s][A
-Loading weights:  94%|█████████▍| 375/398 [00:31<00:01, 16.21it/s][A
-Loading weights:  95%|█████████▍| 378/398 [00:31<00:01, 12.37it/s][A
-Loading weights:  95%|█████████▌| 380/398 [00:32<00:01, 11.80it/s][A
-Loading weights:  97%|█████████▋| 385/398 [00:32<00:00, 16.22it/s][A
-Loading weights:  97%|█████████▋| 388/398 [00:32<00:00, 15.23it/s][A
-Loading weights:  98%|█████████▊| 390/398 [00:32<00:00, 10.98it/s][A
-Loading weights:  99%|█████████▉| 396/398 [00:33<00:00, 16.22it/s][ALoading weights: 100%|██████████| 398/398 [00:33<00:00, 12.04it/s]
-
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s][A
-Fetching 7 files:  29%|██▊       | 2/7 [00:00<00:00, 17.84it/s][A
-Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00,  8.26it/s][AFetching 7 files: 100%|██████████| 7/7 [00:00<00:00,  8.65it/s]
-
-Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s][A
-Fetching 21 files:   5%|▍         | 1/21 [00:00<00:02,  8.30it/s][A
-Fetching 21 files:  48%|████▊     | 10/21 [00:00<00:00, 48.74it/s][A
-Fetching 21 files:  81%|████████  | 17/21 [00:00<00:00, 54.39it/s][AFetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 54.93it/s]
-
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s][A
-Fetching 8 files:  25%|██▌       | 2/8 [00:00<00:00, 16.73it/s][A
-Fetching 8 files:  88%|████████▊ | 7/8 [00:00<00:00, 30.37it/s][AFetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 11.32it/s]
-Loading pipeline components...:  20%|██        | 1/5 [00:40<02:42, 40.56s/it]Loading pipeline components...:  40%|████      | 2/5 [00:41<00:51, 17.21s/it]Loading pipeline components...:  60%|██████    | 3/5 [00:43<00:21, 10.52s/it]
-Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s][A
-Loading checkpoint shards:  33%|███▎      | 1/3 [00:39<01:19, 39.95s/it][A
-Loading checkpoint shards:  67%|██████▋   | 2/3 [01:19<00:39, 39.99s/it][A
-Loading checkpoint shards: 100%|██████████| 3/3 [01:38<00:00, 30.28s/it][ALoading checkpoint shards: 100%|██████████| 3/3 [01:38<00:00, 32.90s/it]
-Loading pipeline components...:  80%|████████  | 4/5 [02:23<00:45, 45.51s/it]Loading pipeline components...: 100%|██████████| 5/5 [02:23<00:00, 28.63s/it]
-[painter] zimage on cuda:0
-a01 323.2
-a02 337.4
-a03 372.2
-a04 371.4
-a05 371.4
-a06 372.3
-a07 338.1
-a09 370.2
-a11 366.1
-b01 332.1
 b15 332.4
 c01 333.0
 c03 365.6
@@ -201,7 +106,84 @@ g82 332.3
 g84 332.9
 g86 338.5
 == out/out/voice/voice.log
-79/1000 [00:02<00:27, 33.96it/s]Sampling:   8%|▊         | 83/1000 [00:02<00:27, 33.85it/s]Sampling:   9%|▊         | 87/1000 [00:02<00:27, 33.12it/s]Sampling:   9%|▉         | 91/1000 [00:02<00:27, 33.29it/s]Sampling:  10%|▉         | 95/1000 [00:02<00:27, 33.16it/s]Sampling:  10%|▉         | 99/1000 [00:03<00:30, 29.81it/s]Sampling:  10%|█         | 103/1000 [00:03<00:29, 30.51it/s]Sampling:  11%|█         | 107/1000 [00:03<00:28, 31.15it/s]Sampling:  11%|█         | 111/1000 [00:03<00:28, 31.63it/s]Sampling:  12%|█▏        | 115/1000 [00:03<00:27, 32.04it/s]Sampling:  12%|█▏        | 119/1000 [00:03<00:27, 32.33it/s]Sampling:  12%|█▏        | 123/1000 [00:03<00:27, 32.38it/s]Sampling:  13%|█▎        | 127/1000 [00:03<00:26, 32.79it/s]Sampling:  13%|█▎        | 131/1000 [00:04<00:26, 33.06it/s]Sampling:  14%|█▎        | 135/1000 [00:04<00:26, 33.15it/s]Sampling:  14%|█▍        | 139/1000 [00:04<00:26, 32.98it/s]Sampling:  14%|█▍        | 143/1000 [00:04<00:26, 31.97it/s]Sampling:  15%|█▍        | 147/1000 [00:04<00:26, 31.71it/s]Sampling:  15%|█▌        | 151/1000 [00:04<00:26, 31.56it/s]Sampling:  16%|█▌        | 155/1000 [00:04<00:27, 31.02it/s]Sampling:  16%|█▌        | 159/1000 [00:04<00:27, 30.85it/s]Sampling:  16%|█▋        | 163/1000 [00:05<00:27, 30.43it/s]Sampling:  17%|█▋        | 167/1000 [00:05<00:27, 30.32it/s]Sampling:  17%|█▋        | 171/1000 [00:05<00:27, 30.07it/s]Sampling:  18%|█▊        | 175/1000 [00:05<00:27, 30.00it/s]Sampling:  18%|█▊        | 179/1000 [00:05<00:27, 30.14it/s]Sampling:  18%|█▊        | 183/1000 [00:05<00:27, 29.89it/s]Sampling:  19%|█▊        | 186/1000 [00:05<00:27, 29.81it/s]Sampling:  19%|█▉        | 190/1000 [00:05<00:27, 29.87it/s]Sampling:  19%|█▉        | 194/1000 [00:06<00:26, 30.14it/s]Sampling:  20%|█▉        | 198/1000 [00:06<00:26, 30.19it/s]Sampling:  20%|██        | 202/1000 [00:06<00:26, 30.16it/s]Sampling:  21%|██        | 206/1000 [00:06<00:26, 29.83it/s]Sampling:  21%|██        | 210/1000 [00:06<00:26, 30.02it/s]Sampling:  21%|██        | 212/1000 [00:06<00:24, 31.71it/s]
+G22 {'score': 1.0, 'heard': ' It controls the mouse, keyboard, and screen. I gave it a Google account to register GitHub and Vercel.', 'take': 0, 's': 9.1, 'words': [[0.0, 0.3], [0.3, 0.56], [0.56, 0.76], [0.76, 1.32], [1.32, 1.8], [1.8, 1.94], [1.94, 2.7], [2.7, 2.84], [2.84, 2.98], [2.98, 3.08], [3.08, 3.18], [3.18, 3.34], [3.34, 3.72], [3.72, 3.96], [3.96, 4.22], [4.22, 4.6], [4.6, 4.98], [4.98, 5.7]]}
+WARNING:chatterbox.models.s3gen.utils.mel:Audio values outside normalized range: min=-0.9956, max=1.0013
+
+G23 {'score': 1.0, 'heard': " You're letting a bot run your hardware?", 'take': 0, 's': 6.5, 'words': [[0.0, 0.38], [0.38, 0.62], [0.62, 0.84], [0.84, 1.26], [1.26, 1.88], [1.88, 2.2], [2.2, 3.3]]}
+
+
+
+G24 {'score': 0.963, 'heard': " I use a Telegram MCP to talk to the bot for my phone. I've pushed several apps end-to-end to the App Store this way.", 'take': 1, 's': 26.3, 'words': [[0.0, 0.3], [0.3, 0.4], [0.4, 0.56], [0.56, 0.88], [0.88, 1.34], [1.34, 1.64], [1.64, 1.82], [1.82, 1.98], [1.98, 2.08], [2.08, 2.22], [2.22, 2.38], [2.38, 2.52], [2.52, 3.28], [3.28, 3.5], [3.5, 3.66], [3.66, 4.02], [4.02, 4.26], [4.26, 4.56], [4.56, 4.7], [4.7, 4.84], [4.84, 5.0], [5.0, 5.08], [5.08, 5.26], [5.26, 5.4], [5.4, 5.62], [5.62, 6.1]]}
+
+
+
+G25 {'score': 0.923, 'heard': ' While he hacked, the industry shifted again. GPT-6, Sol and Luna launched.', 'take': 0, 's': 27.1, 'words': [[0.0, 0.44], [0.44, 0.64], [0.64, 1.58], [1.58, 1.66], [1.66, 2.06], [2.06, 2.52], [2.52, 5.04], [5.04, 5.56], [5.56, 6.6], [6.6, 6.6], [6.6, 6.9], [6.9, 7.1], [7.1, 8.1]]}
+WARNING:chatterbox.models.s3gen.utils.mel:Audio values outside normalized range: min=-0.9956, max=1.0013
+
+G26 {'score': 1.0, 'heard': ' There it is. The Giants just moved the goalposts again.', 'take': 0, 's': 9.2, 'words': [[0.0, 0.52], [0.52, 0.68], [0.68, 1.72], [1.72, 2.04], [2.04, 2.46], [2.46, 3.1], [3.1, 3.72], [3.72, 4.08], [4.08, 4.92], [4.92, 6.26]]}
+
+
+
+G27 {'score': 0.923, 'heard': ' So I plugged them in, I added support for fireworks, shoots, and Xiaomi.', 'take': 0, 's': 19.0, 'words': [[0.0, 0.38], [0.38, 0.54], [0.54, 0.68], [0.68, 0.86], [0.86, 1.36], [1.36, 1.42], [1.42, 1.7], [1.7, 2.1], [2.1, 2.36], [2.36, 3.38], [3.38, 3.84], [3.84, 4.04], [4.04, 4.58]]}
+WARNING:chatterbox.models.s3gen.utils.mel:Audio values outside normalized range: min=-0.9956, max=1.0013
+
+WARNING:chatterbox.models.s3gen.utils.mel:Audio values outside normalized range: min=-0.9956, max=1.0013
+
+WARNING:chatterbox.models.s3gen.utils.mel:Audio values outside normalized range: min=-0.9956, max=1.0013
+
+G28 {'score': 0.889, 'heard': " So the rapper survives because it's a chameleon.", 'take': 0, 's': 17.8, 'words': [[0.0, 0.48], [0.48, 0.7], [0.7, 1.16], [1.16, 2.0], [2.0, 2.54], [2.54, 2.8], [2.8, 2.92], [2.92, 4.06]]}
+
+G29 {'score': 1.0, 'heard': ' It survives because the user wants a cockpit, not just an engine.', 'take': 0, 's': 6.9, 'words': [[0.0, 0.34], [0.34, 0.72], [0.72, 1.26], [1.26, 1.42], [1.42, 1.64], [1.64, 1.88], [1.88, 2.06], [2.06, 2.76], [2.76, 2.84], [2.84, 3.0], [3.0, 3.16], [3.16, 3.62]]}
+
+G30 {'score': 1.0, 'heard': ' He built a platform that could plug into any brain.', 'take': 0, 's': 6.3, 'words': [[0.0, 0.18], [0.18, 0.36], [0.36, 0.54], [0.54, 1.06], [1.06, 1.56], [1.56, 1.74], [1.74, 2.0], [2.0, 2.24], [2.24, 2.56], [2.56, 3.1]]}
+
+
+
+G31 {'score': 0.846, 'heard': ' December 2026. A million-dollar annual run rate and a massive following.', 'take': 0, 's': 27.8, 'words': [[0.0, 0.66], [0.66, 1.98], [4.04, 4.3], [4.3, 4.62], [4.62, 5.06], [5.06, 5.58], [5.58, 5.92], [5.92, 6.24], [6.24, 6.72], [6.72, 6.9], [6.9, 7.2], [7.2, 8.38]]}
+
+
+
 G32 {'score': 0.811, 'heard': ' He opens the Stripe dashboard. No more $5 spikes, just the steady recurring climb of B2B revenue.', 'take': 0, 's': 32.3, 'words': [[0.0, 0.4], [0.4, 0.82], [0.82, 1.36], [1.36, 1.56], [1.56, 2.84], [2.84, 3.12], [3.12, 3.36], [3.36, 3.86], [3.86, 5.06], [5.06, 5.36], [5.36, 5.6], [5.6, 6.1], [6.1, 6.78], [6.78, 7.26], [7.26, 7.6], [7.6, 8.26], [8.26, 9.22]]}
-Sampling:   0%|          | 0/1000 [00:00<?, ?it/s]Sampling:   0%|          | 3/1000 [00:00<00:38, 25.61it/s]Sampling:   1%|          | 7/1000 [00:00<00:33, 29.69it/s]Sampling:   1%|          | 11/1000 [00:00<00:31, 31.08it/s]Sampling:   2%|▏         | 15/1000 [00:00<00:30, 31.97it/s]Sampling:   2%|▏         | 19/1000 [00:00<00:31, 31.39it/s]Sampling:   2%|▏         | 23/1000 [00:00<00:30, 31.89it/s]Sampling:   3%|▎         | 27/1000 [00:00<00:30, 31.60it/s]Sampling:   3%|▎         | 31/1000 [00:01<00:34, 27.97it/s]Sampling:   4%|▎         | 35/1000 [00:01<00:33, 28.71it/s]Sampling:   4%|▍         | 39/1000 [00:01<00:33, 29.07it/s]Sampling:   4%|▍         | 42/1000 [00:01<00:32, 29.86it/s]
+
 G33 {'score': 1.0, 'heard': ' Who should we follow next?', 'take': 0, 's': 4.8, 'words': [[0.0, 0.32], [0.32, 0.48], [0.48, 0.64], [0.64, 0.9], [0.9, 1.66]]}
+== out/mm-film-typingmind.log
+,{"stream_name":"stderr","time":21057.096889163,"data":"    param_applied = fn(param)\n"}
+,{"stream_name":"stderr","time":21057.096892544,"data":"                    │  └ Parameter containing:\n"}
+,{"stream_name":"stderr","time":21057.096896062,"data":"                    │    tensor([[[-0.0352,  0.0732,  0.0015,  ..., -0.1138, -0.0669, -0.1318],\n"}
+,{"stream_name":"stderr","time":21057.096899773,"data":"                    │             [ 0.0393, -0.0208,  0.0...\n"}
+,{"stream_name":"stderr","time":21057.096903266,"data":"                    └ \u003cfunction Module.to.\u003clocals\u003e.convert at 0x7b6cd76b5f80\u003e\n"}
+,{"stream_name":"stderr","time":21057.096907088,"data":"  File \"/tmp/ace/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1367, in convert\n"}
+,{"stream_name":"stderr","time":21057.096910792,"data":"    return t.to(\n"}
+,{"stream_name":"stderr","time":21057.096914352,"data":"           │ └ \u003cmethod 'to' of 'torch._C.TensorBase' objects\u003e\n"}
+,{"stream_name":"stderr","time":21057.096919672,"data":"           └ Parameter containing:\n"}
+,{"stream_name":"stderr","time":21057.096923356,"data":"             tensor([[[-0.0352,  0.0732,  0.0015,  ..., -0.1138, -0.0669, -0.1318],\n"}
+,{"stream_name":"stderr","time":21057.096928822,"data":"                      [ 0.0393, -0.0208,  0.0...\n"}
+,{"stream_name":"stderr","time":21057.096933102,"data":"\n"}
+,{"stream_name":"stderr","time":21057.096937035,"data":"torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 160.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 134.81 MiB is free. Process 7 has 9.51 GiB memory in use. Including non-PyTorch memory, this process has 4.91 GiB memory in use. Of the allocated memory 4.78 GiB is allocated by PyTorch, and 20.40 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)\n"}
+,{"stream_name":"stderr","time":21057.096946622,"data":"2026-12-16 12:17:56.118 | INFO     | acestep.inference:generate_music:662 - [generate_music] LLM usage decision: thinking=True, use_cot_caption=True, use_cot_language=True, use_cot_metas=True, need_lm_for_cot=True, llm_initialized=False, use_lm=False\n"}
+,{"stream_name":"stderr","time":21057.096951708,"data":"2026-12-16 12:17:56.118 | INFO     | acestep.inference:generate_music:662 - [generate_music] LLM usage decision: thinking=True, use_cot_caption=True, use_cot_language=True, use_cot_metas=True, need_lm_for_cot=True, llm_initialized=False, use_lm=False\n"}
+,{"stream_name":"stderr","time":21057.096955886,"data":"2026-12-16 12:17:56.119 | INFO     | acestep.inference:generate_music:662 - [generate_music] LLM usage decision: thinking=True, use_cot_caption=True, use_cot_language=True, use_cot_metas=True, need_lm_for_cot=True, llm_initialized=False, use_lm=False\n"}
+,{"stream_name":"stdout","time":21057.097231164,"data":"music grind []\n"}
+,{"stream_name":"stderr","time":21057.097387499,"data":"2026-12-16 12:17:56.119 | INFO     | acestep.inference:generate_music:662 - [generate_music] LLM usage decision: thinking=True, use_cot_caption=True, use_cot_language=True, use_cot_metas=True, need_lm_for_cot=True, llm_initialized=False, use_lm=False\n"}
+,{"stream_name":"stdout","time":21057.097648315,"data":"music hype []\n"}
+,{"stream_name":"stderr","time":21057.097789724,"data":"2026-12-16 12:17:56.120 | INFO     | acestep.inference:generate_music:662 - [generate_music] LLM usage decision: thinking=True, use_cot_caption=True, use_cot_language=True, use_cot_metas=True, need_lm_for_cot=True, llm_initialized=False, use_lm=False\n"}
+,{"stream_name":"stdout","time":21057.09807601,"data":"music intro []\n"}
+,{"stream_name":"stderr","time":21057.098196237,"data":"2026-12-16 12:17:56.120 | INFO     | acestep.inference:generate_music:662 - [generate_music] LLM usage decision: thinking=True, use_cot_caption=True, use_cot_language=True, use_cot_metas=True, need_lm_for_cot=True, llm_initialized=False, use_lm=False\n"}
+,{"stream_name":"stdout","time":21057.09847661,"data":"music lift []\n"}
+,{"stream_name":"stderr","time":21057.098597246,"data":"2026-12-16 12:17:56.121 | INFO     | acestep.inference:generate_music:662 - [generate_music] LLM usage decision: thinking=True, use_cot_caption=True, use_cot_language=True, use_cot_metas=True, need_lm_for_cot=True, llm_initialized=False, use_lm=False\n"}
+,{"stream_name":"stdout","time":21057.098898277,"data":"music low []\n"}
+,{"stream_name":"stderr","time":21057.099024874,"data":"2026-12-16 12:17:56.121 | INFO     | acestep.inference:generate_music:662 - [generate_music] LLM usage decision: thinking=True, use_cot_caption=True, use_cot_language=True, use_cot_metas=True, need_lm_for_cot=True, llm_initialized=False, use_lm=False\n"}
+,{"stream_name":"stdout","time":21057.099397711,"data":"music outro []\n"}
+,{"stream_name":"stderr","time":21057.099448467,"data":"2026-12-16 12:17:56.121 | INFO     | acestep.inference:generate_music:662 - [generate_music] LLM usage decision: thinking=True, use_cot_caption=True, use_cot_language=True, use_cot_metas=True, need_lm_for_cot=True, llm_initialized=False, use_lm=False\n"}
+,{"stream_name":"stdout","time":21057.099742745,"data":"music tension []\n"}
+,{"stream_name":"stdout","time":21061.083834188,"data":"music: 0 of 9 moods\n"}
+,{"stream_name":"stdout","time":21061.084889965,"data":"music_s 185.8\n"}
+,{"stream_name":"stdout","time":21061.086987117,"data":"pick_s 3176.2\n"}
+,{"stream_name":"stdout","time":21061.087294246,"data":"total_s 21059.6\n"}
+,{"stream_name":"stderr","time":21070.948501264,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":21070.948576447,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":21071.245340305,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":21071.245366627,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":21072.919038308,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":21074.018517208,"data":"[NbConvertApp] Writing 353710 bytes to __results__.html\n"}
+]
