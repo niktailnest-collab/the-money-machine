@@ -328,7 +328,7 @@ def advance(st, slug):
         z = zipfile.ZipFile(os.path.join(tmp, "outputs.zip"))
         names = set(z.namelist())
         got = []
-        for f in ("storyboard.json", "writer_progress.json", "writer_log.json"):
+        for f in ("storyboard.json", "writer_progress.json", "writer_log.json", "research.json"):
             src = next((n for n in (f"out/{f}", f) if n in names), None)
             if src:
                 open(os.path.join(d, f), "wb").write(z.read(src))

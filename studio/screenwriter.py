@@ -13,6 +13,7 @@ No human reads the script before the film (owner, 15 Dec 2026), so the script ha
 Progress is saved after every step (episodes/<slug>/writer_progress.json).
 """
 import datetime
+import hashlib
 import json
 import os
 import re
@@ -103,6 +104,32 @@ def gen(prompt, **k):
 # ---------------------------------------------------------------------------------------------------------------
 # research -> compact text
 
+TAG = """Each fact below comes from {subject}'s own writing or coverage of it. {subject} makes several products;
+this film is about {product}. For each fact say what it is about: "{product}", another product's name, or "person"
+(their life, money, background, not one product). Facts from a yearly recap often describe other products - read
+the words, don't assume. Return JSON {{"C001": "...", ...}} for every id.
+
+{facts}"""
+
+
+def tag_products(research):
+    """Marks every fact with the product it is about, so another product's numbers can't drift into this story."""
+    todo = [c for c in research["claims"] if "about" not in c]
+    for k in range(0, len(todo), 60):
+        part = todo[k:k + 60]
+        facts = "\n".join(f"{c['id']} [{c.get('url', '')}]: {c['claim']}" + (f' | "{c["quote"]}"' if c.get("quote") else "")
+                          for c in part)
+        try:
+            r = ai.generate(TAG.format(subject=research["subject"], product=research["product"], facts=facts),
+                            want_json=True, max_tokens=3000, job="bulk")
+        except Exception as e:
+            print(f"[screenwriter] tagging: {type(e).__name__} {e}", flush=True)
+            return
+        for c in part:
+            if isinstance(r, dict) and isinstance(r.get(c["id"]), str):
+                c["about"] = r[c["id"]][:40]
+
+
 def facts_text(research, ids=None, limit=60):
     cl = research["claims"]
     if ids is not None:
@@ -112,6 +139,9 @@ def facts_text(research, ids=None, limit=60):
     out = []
     for c in cl:
         tag = "their words" if c.get("first_person") else c["source"]
+        about = c.get("about") or ""
+        if about and about.lower() not in (research["product"].lower(), "person"):
+            tag += f", ABOUT {about.upper()} - not {research['product']}"
         line = f"{c['id']} ({c.get('date') or 'undated'}, {tag}): {c['claim']}"
         if c.get("first_person"):
             line += f' | their words: "{c["quote"]}"'
@@ -324,6 +354,13 @@ def parse_screenplay(text, name_to_id):
         cites = re.findall(r"C\d{3}", " ".join(re.findall(r"\[([^\]]*)\]", body)))
         body = re.sub(r"\s*\[[^\]]*\]\s*", " ", body).strip()
         body = re.sub(r"\s+([.,!?;:])", r"\1", body)
+        tail = re.search(r"\s*\((thinking|quote)\)\s*[.!?]?\s*$", body)  # 'Tony: "..." (quote).'
+        if tail:
+            mode = mode or tail.group(1)
+            body = body[:tail.start()].strip()
+            if mode == "quote":
+                body = body.strip('"“” ')
+                body = body if body[-1:] in ".!?" else body + "."
         if not body:
             continue
         rows.append({"who": who, "spk": name_to_id.get(who), "mode": mode, "line": body.strip(), "src": cites})
@@ -530,13 +567,19 @@ def script_for_judge(chapters, chars, research=None):
         out.append(f"\n## Chapter {ch['n']}: {ch['title']}")
         for r in rows:
             who = (chars.get(r["spk"], {}) or {}).get("name") or "Narrator"
-            out.append(f"{r['id']} {who}{' (thinking)' if r['mode'] == 'thinking' else ''}: {r['line']}"
+            mark = {"thinking": " (thinking)", "quote": " (real quote, shown as such on screen)"}.get(r["mode"], "")
+            out.append(f"{r['id']} {who}{mark}: {r['line']}"
                        + (f" [{', '.join(r['src'])}]" if r.get("src") else ""))
             cited += [i for i in r.get("src", []) if i in by_id and i not in cited]
     if cited:
         out.append("\n## FACTS CITED (verified research)")
-        out += [f"{i} ({by_id[i].get('date') or by_id[i].get('page_date') or 'undated'}): {by_id[i]['claim']}"
-                for i in cited]
+        main = (research or {}).get("product", "")
+        for i in cited:
+            c = by_id[i]
+            about = c.get("about") or ""
+            out.append(f"{i} ({c.get('date') or c.get('page_date') or 'undated'}"
+                       + (f", about {about}" if about and about.lower() != main.lower() else "") + f"): {c['claim']}"
+                       + (f' | their words: "{c["quote"]}"' if c.get("quote") else ""))
     return "\n".join(out)
 
 
@@ -698,6 +741,10 @@ def write(slug, notes="", judge_mode="inline"):
     "only" (judge an existing draft here, patch it, and if it fails mark the weak chapters for a rewrite)."""
     d = os.path.join(ROOT, "episodes", slug)
     research = json.load(open(os.path.join(d, "research.json"), encoding="utf-8"))
+    if any("about" not in c for c in research["claims"]):
+        tag_products(research)
+        with open(os.path.join(d, "research.json"), "w", encoding="utf-8") as f:
+            json.dump(research, f, ensure_ascii=False, indent=1)
     if research.get("version") != 2:
         raise SystemExit("research.json is from the old research; run research again")
     prog_p = os.path.join(d, "writer_progress.json")
@@ -781,12 +828,14 @@ def write(slug, notes="", judge_mode="inline"):
 
     # judge and improve (at most 2 rounds of chapter rewrites)
     for rnd in range(3 if judge_mode == "inline" else (1 if judge_mode == "only" else 0)):
-        if prog.get("judge", {}).get("round") == rnd + 1:
-            j = prog["judge"]
+        text = script_for_judge(chapters, chars, research)
+        key = hashlib.sha1(text.encode()).hexdigest()[:12]
+        if prog.get("judge", {}).get("round") == rnd + 1 and prog["judge"].get("key") == key:
+            j = prog["judge"]  # same script as last time (resumed run)
         else:
-            j = judge(script_for_judge(chapters, chars, research))
+            j = judge(text)
             if j:
-                j["round"] = rnd + 1
+                j["round"], j["key"] = rnd + 1, key
                 prog["judge"] = j
                 save()
         if not j:

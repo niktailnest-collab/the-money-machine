@@ -47,7 +47,7 @@ def main():
                            stdout=log, stderr=subprocess.STDOUT, timeout=11 * 3600)
     print(open(f"{OUT}/write.log").read()[-6000:], flush=True)
     ep = f"{W}/repo/episodes/{EPISODE}"
-    for f in ("storyboard.json", "writer_progress.json", "writer_log.json"):
+    for f in ("storyboard.json", "writer_progress.json", "writer_log.json", "research.json"):
         if os.path.exists(f"{ep}/{f}"):
             shutil.copy(f"{ep}/{f}", f"{OUT}/{f}")
     open(f"{OUT}/rc.txt", "w").write(str(p.returncode))
