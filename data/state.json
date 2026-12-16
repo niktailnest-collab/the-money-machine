@@ -78,11 +78,12 @@
     "2026-12-15T21:24:43Z waiting_retry",
     "2026-12-15T22:40:22Z draft",
     "2026-12-15T23:37:51Z judge",
-    "2026-12-15T23:40:18Z draft"
+    "2026-12-15T23:40:18Z draft",
+    "2026-12-16T00:05:09Z judge"
    ],
-   "step": "draft",
-   "since": "2026-12-15T23:40:18Z",
-   "run": 49676042120,
+   "step": "judge",
+   "since": "2026-12-16T00:05:09Z",
+   "run": 49680025806,
    "waiting": null,
    "notes": "",
    "note": "rebuilding the research and script writer first (audit 15 Dec)",
