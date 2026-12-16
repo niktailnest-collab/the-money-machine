@@ -55,12 +55,15 @@ jobs:
           bash .github/kaggle_wait.sh mm-study 90 > /tmp/wait.txt 2>&1 || true
           mkdir -p kout && python kaggle/fetch_out.py "${KAGGLE_USERNAME}/mm-study" kout || true
           F=$(find kout -name transcripts.json | head -1)
-          test -n "$F" && cp "$F" data/study/transcripts.json
+          mkdir -p data/study
+          if [ -n "$F" ]; then cp "$F" data/study/transcripts.json; else echo "no transcripts this week"; fi
         env: { GITHUB_OUTPUT: /tmp/gh_out.txt }
       - name: Study and decide
+        if: always()
         run: python studio/strategist.py decide
       - name: Save
         if: always()
         run: |
+          rm -f data/study/transcripts.json  # (other creators' words are never published - only our breakdowns)
           git add data/playbook.json data/study 2>/dev/null || true
           bash .github/push.sh "Strategist: playbook $(date -u +%F)"

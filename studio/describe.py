@@ -23,7 +23,7 @@ def chapters(sb, timeline):
     first = {b["lines"][0][0]: b["t0"] for b in timeline if b["lines"]}
     out = ["0:00 Cold open"]
     for b in sb["beats"]:
-        if "chapter" in b and b.get("lines"):
+        if "chapter" in b and b.get("lines") and b["lines"][0] in first:
             num, title = b["chapter"]
             title = title if any(c.isupper() for c in title[1:]) else title.title()  # keeps "AI", "B2B"
             name = title if not num else f"Chapter {num}: {title}"

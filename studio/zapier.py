@@ -8,6 +8,7 @@ Zapier fetches the video from a public URL (our GitHub release asset), so nothin
 Each upload costs 2 Zapier calls: the upload, then category / language / "altered or synthetic content".
 """
 import json
+import re
 import os
 import subprocess
 import urllib.request
@@ -57,6 +58,9 @@ def tool(name, args):
     res = r["result"]
     text = "".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text")
     if res.get("isError") or text.lstrip().startswith('{"error"'):
+        if re.search(r"task (limit|quota)|plan limit|out of tasks|usage limit", text, re.I):
+            raise RuntimeError("Zapier's monthly task allowance is used up (uploads continue when it resets, "
+                               "or with a bigger Zapier plan): " + text[:200])
         raise RuntimeError(f"Zapier: {text[:500]}")
     return _first_json(text)
 
@@ -70,7 +74,15 @@ def connection():
     The owner's Zapier also holds another channel's connection: without this an upload could go there."""
     if "id" in _CONN:
         return _CONN["id"]
-    cons = tool("list_zapier_connections", {"selected_api": YT}).get("connections", [])
+    cache = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "zapier_channel.json")
+    cons = tool("list_zapier_connections", {"selected_api": YT}).get("connections", [])  # (no task cost)
+    try:  # checked before: use it if it still exists (each channel check costs Zapier tasks)
+        known = json.load(open(cache)).get("id")
+        if known and any(c["id"] == known for c in cons):
+            _CONN["id"] = known
+            return known
+    except Exception:
+        pass
     for c in cons:
         try:
             r = tool("execute_zapier_read_action", {
@@ -81,6 +93,10 @@ def connection():
             continue
         if f'"title": "{CHANNEL}"' in json.dumps(r, ensure_ascii=False):
             _CONN["id"] = c["id"]
+            try:
+                json.dump({"id": c["id"], "channel": CHANNEL}, open(cache, "w"))
+            except Exception:
+                pass
             return c["id"]
     raise RuntimeError(f"no Zapier YouTube connection for the channel '{CHANNEL}' (checked {len(cons)})")
 

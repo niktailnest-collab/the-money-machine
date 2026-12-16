@@ -56,8 +56,19 @@ jobs:
           p, r = "/tmp/kk/out/voice/qc.json", os.environ["EP"]
           qc = json.load(open(p)) if os.path.exists(p) else {}
           low = sorted(k for k, x in qc.items() if isinstance(x, dict) and x.get("score", 1) < 0.8)
+          # what this job should have made but didn't (an out-of-memory crash on one GPU, a broken voice install)
+          sb = json.load(open(f"episodes/{r}/storyboard.json"))
+          shots_dir, voice_dir = "/tmp/kk/out/shots", "/tmp/kk/out/voice"
+          have = set(os.listdir(shots_dir)) if os.path.isdir(shots_dir) else set()
+          need = sorted({s for b in sb.get("beats", []) for s in b.get("shots", [])
+                         if not str(s).startswith(("media:", "call:", "card"))})
+          miss_s = [s for s in need if not any(h.startswith(f"{s}_") and h.endswith(".png") and "depth" not in h
+                                             for h in have)]
+          vh = set(os.listdir(voice_dir)) if os.path.isdir(voice_dir) else set()
+          miss_v = [l["id"] for l in sb.get("lines", []) if f"{l['id']}.wav" not in vh]
           with open(f"episodes/{r}/pick_report.md", "a") as f:
               f.write(f"\nRevoice: {', '.join(low) or 'none'}\n")
+              f.write(f"Missing shots: {', '.join(miss_s) or 'none'}\nMissing voices: {', '.join(miss_v) or 'none'}\n")
           PY
       - name: Save, and start the cut if asked
         run: |

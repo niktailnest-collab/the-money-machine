@@ -132,6 +132,10 @@ def main():
         tok = token()
     except Exception as e:
         print(f"[analytics] YouTube sign-in failed: {type(e).__name__}", flush=True)
+        from studio import notify  # learning from results is paused until the key works again: say so plainly
+        notify.telegram(f"⚠️ YouTube refused the studio's stats key ({str(e)[:160]}). Films are still made and "
+                        "uploaded, but learning from your channel's numbers is paused until the key is renewed "
+                        "(docs/YOUTUBE_SETUP.md: YT_REFRESH_TOKEN).")
     if tok:
         for v in led["videos"]:
             if not v.get("youtube_id"):

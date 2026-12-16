@@ -122,7 +122,20 @@ if __name__ == "__main__":
         n = next_due()
         print(json.dumps(n) if n else "")
     elif a == "upload":
-        upload(sys.argv[2], sys.argv[3])
+        try:
+            upload(sys.argv[2], sys.argv[3])
+        except BaseException as e:  # count it: after 3 failed days the Short is taken off the calendar
+            q = load()
+            it = next((i for i in q["items"] if i["id"] == sys.argv[2]), None)
+            if it is not None:
+                it["fails"] = it.get("fails", 0) + 1
+                if it["fails"] >= 3:
+                    it["status"] = "failed"
+                    from studio import notify
+                    notify.telegram(f"⚠️ A Short couldn't be posted 3 times and was skipped: {it.get('title', '')[:80]} "
+                                    f"({str(e)[:150]}). The next one goes out as planned.")
+                save(q)
+            raise
     else:
         q = load()
         print(f"{per_week()} Shorts a week, on days {DAYS[per_week()]} (Mon=0)")

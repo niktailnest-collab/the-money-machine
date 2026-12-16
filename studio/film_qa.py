@@ -41,19 +41,20 @@ def sheets(film, tl, sb):
     from PIL import Image, ImageDraw
     tiles, notes = [], []
     lines = {l["id"]: l.get("sub") or l.get("text", "") for l in sb.get("lines", [])}
-    for i, b in enumerate(tl):
-        if not b.get("shots"):
-            continue
-        png = frame(film, (b["t0"] + b["t1"]) / 2)
-        if not png:
-            continue
-        im = Image.open(io.BytesIO(png)).convert("RGB").resize((480, 270))
-        sid = str(b["shots"][0])
-        ImageDraw.Draw(im).rectangle([0, 0, 150, 22], fill=(0, 0, 0))
-        ImageDraw.Draw(im).text((4, 4), f"#{i} {sid}", fill=(255, 255, 0))
-        tiles.append((i, sid, im))
+    n = 0
+    for b in tl:
+        shots = [str(s) for s in b.get("shots", [])][:3]
         first = b["lines"][0][0] if b.get("lines") else None
-        notes.append(f"#{i} {sid}: {lines.get(first, '')[:90]}")
+        for j, sid in enumerate(shots):  # every shot of the beat (they take turns on screen)
+            png = frame(film, b["t0"] + (b["t1"] - b["t0"]) * (j + 0.5) / len(shots))
+            if not png:
+                continue
+            im = Image.open(io.BytesIO(png)).convert("RGB").resize((480, 270))
+            ImageDraw.Draw(im).rectangle([0, 0, 150, 22], fill=(0, 0, 0))
+            ImageDraw.Draw(im).text((4, 4), f"#{n} {sid}", fill=(255, 255, 0))
+            tiles.append((n, sid, im))
+            notes.append(f"#{n} {sid}: {lines.get(first, '')[:90]}")
+            n += 1
     out = []
     for k in range(0, len(tiles), 12):  # 4 x 3 tiles per sheet
         sheet = Image.new("RGB", (480 * 4, 270 * 3))
@@ -70,7 +71,7 @@ def check(slug, film, timeline):
     sb = json.load(open(os.path.join(ROOT, "episodes", slug, "storyboard.json"), encoding="utf-8"))
     imgs, notes = sheets(film, tl, sb)
     problems = []
-    for k in range(0, len(imgs), 3):  # up to 3 sheets (36 frames) per request
+    for k in range(0, min(len(imgs), 12), 3):  # 3 sheets (36 frames) per request, up to 144 frames
         part = notes[k * 12:(k + 3) * 12]
         try:
             r = ai.generate(PROMPT + "\n".join(part), want_json=True, images=imgs[k:k + 3], max_tokens=2500)

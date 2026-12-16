@@ -203,7 +203,14 @@ def decide(transcripts):
     ours = [n for n in notes if n.get("channel") == "ours"]
     if not theirs and not ours:
         print("[strategist] nothing could be studied this week", flush=True)
+        pb["empty_weeks"] = pb.get("empty_weeks", 0) + 1
+        save_playbook(pb)
+        if pb["empty_weeks"] in (2, 6):  # nothing readable two weeks running: tell the owner once (and later)
+            from studio import notify
+            notify.telegram("⚠️ The strategist couldn't read any videos for 2 weeks (YouTube may be blocking the "
+                            "free servers, or the YouTube keys stopped working). Films still get made as usual.")
         return pb
+    pb["empty_weeks"] = 0
     os.makedirs(STUDY, exist_ok=True)
     week = datetime.date.today().isoformat()
     json.dump(notes, open(os.path.join(STUDY, f"{week}.json"), "w"), indent=1, ensure_ascii=False)
@@ -262,9 +269,7 @@ def notes(kind):
     """Playbook rules for one consumer ('' if none). kind: writer | title | thumbnail."""
     try:
         pb = load_playbook()
-        areas = {"writer": ("hook", "structure", "script", "voice"), "title": ("title",),
-                 "thumbnail": ("thumbnail",)}[kind]
-        rules = [r for r in pb["rules"] if r.get("status") in ("trial", "kept") and r.get("area") in areas]
+        rules = shown(pb, kind)
         if not rules:
             return ""
         return "OUR PLAYBOOK (learned from what works; follow these): " + " ".join(
@@ -272,6 +277,17 @@ def notes(kind):
     except Exception as e:
         print(f"[strategist] notes unavailable: {type(e).__name__}", flush=True)
         return ""
+
+
+def shown(pb, kind):
+    """The rules a consumer actually gets (the newest 8 of its areas) - also what a film is credited with."""
+    areas = {"writer": ("hook", "structure", "script", "voice"), "title": ("title",), "thumbnail": ("thumbnail",)}[kind]
+    return [r for r in pb["rules"] if r.get("status") in ("trial", "kept") and r.get("area") in areas][-8:]
+
+
+def shown_ids():
+    pb = load_playbook()
+    return [r["id"] for k in ("writer", "title", "thumbnail") for r in shown(pb, k)]
 
 
 def voice_energy():

@@ -38,6 +38,6 @@ jobs:
           else
             python studio/shorts_queue.py upload "$ID" "s/$ASSET" || RC=1
           fi
-          git add data/shorts_queue.json data/videos.json
+          git add data/shorts_queue.json data/videos.json; [ -f data/zapier_channel.json ] && git add data/zapier_channel.json || true
           bash .github/push.sh "Short $ID: $( [ $RC = 0 ] && echo uploaded || echo failed )"  # ids are saved even after a failure
           exit $RC

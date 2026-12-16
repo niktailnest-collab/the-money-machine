@@ -20,8 +20,14 @@ from studio import ai  # noqa: E402
 
 LOG = os.path.join(ROOT, "data", "doctor_log.json")
 REPO = os.environ.get("GITHUB_REPOSITORY", "niktailnest-collab/the-money-machine")
-ALLOWED = re.compile(r"^(studio|engine|kaggle|tests)/[\w/.-]+\.py$|^\.github/(workflows/[\w.-]+\.ya?ml|[\w.-]+\.sh)$")
-FORBIDDEN = re.compile(r"^(data|episodes|archive)/|DOCTOR_RULES|doctor\.py$")
+ALLOWED = re.compile(r"^(studio|engine|kaggle)/[\w/.-]+\.py$")
+# the parts that keep everything else alive, upload to the channel or hold secrets are for a person to change:
+# a wrong edit there would silence the studio (conductor), post to YouTube (upload/zapier) or the doctor itself
+FORBIDDEN = re.compile(r"^(data|episodes|archive|tests)/|DOCTOR_RULES|(doctor|conductor|upload|zapier|notify|"
+                       r"shorts_queue|ai)\.py$")
+# an edit may not add network access, secrets or running other programs (logs can carry text from the web)
+RISKY = re.compile(r"os\.environ|getenv|urllib|requests\b|http[s]?://|socket|subprocess|os\.system|popen|"
+                   r"base64|eval\(|exec\(|__import__|open\([^)]*['\"]w|shutil\.rmtree|os\.remove|token|secret", re.I)
 MAX_FILES, MAX_LINES, MAX_PER_DAY = 3, 80, 2
 
 
@@ -105,6 +111,8 @@ def apply(edits):
         p, s, r = e.get("path", ""), e.get("search", ""), e.get("replace", "")
         if not ALLOWED.match(p) or FORBIDDEN.search(p):
             raise ValueError(f"not allowed to change {p}")
+        if RISKY.search(r) and not RISKY.search(s):
+            raise ValueError(f"edit for {p} adds network, secret or system access")
         full = os.path.join(ROOT, p)
         src = open(full, encoding="utf-8").read()
         if not s or src.count(s) != 1:
@@ -137,7 +145,11 @@ def revert_previous(log, slug, step):
     for v in reversed(log["visits"]):
         if v.get("commit") and not v.get("reverted") and v.get("slug") == slug and v.get("step") == step \
                 and slug and v["at"] >= day:
-            r = run("git", "revert", "--no-edit", v["commit"])
+            # find the fix by its visit id (its hash changes when it is rebased onto newer commits)
+            sha = run("git", "log", "--format=%H", "-1", f"--grep=Doctor-visit: {v.get('id', '-')}").stdout.strip()
+            if not sha:
+                continue
+            r = run("git", "revert", "--no-edit", sha)
             if r.returncode == 0:
                 v["reverted"] = datetime.datetime.utcnow().isoformat()
                 return v["commit"]
@@ -150,7 +162,8 @@ def main(run_id, slug="", step=""):
     now = datetime.datetime.utcnow()
     text = failed_log(run_id)
     sig = signature(text)
-    visit = {"at": now.isoformat(timespec="seconds"), "run": str(run_id), "slug": slug, "step": step, "sig": sig}
+    visit = {"at": now.isoformat(timespec="seconds"), "run": str(run_id), "slug": slug, "step": step, "sig": sig,
+             "id": hashlib.sha1(f"{now.isoformat()}{run_id}".encode()).hexdigest()[:10]}
     undone = revert_previous(log, slug, step)
     if undone:
         visit.update(kind="revert", diagnosis=f"reverted {undone[:8]}: the step failed again after it")
@@ -180,6 +193,9 @@ def main(run_id, slug="", step=""):
     visit.update(kind=str(r.get("kind", "?"))[:12], diagnosis=str(r.get("diagnosis", ""))[:300],
                  confidence=r.get("confidence"))
     edits = [e for e in (r.get("edits") or []) if isinstance(e, dict)]
+    if not os.path.isdir(os.path.join(ROOT, "tests", "sandbox")):
+        edits = []  # no whole-lifecycle tests to prove a change: diagnose only
+        visit["note"] = "diagnosis only (no sandbox tests)"
     if r.get("kind") in ("code", "config") and edits and float(r.get("confidence") or 0) >= 0.7:
         try:
             changed = apply(edits)
@@ -204,7 +220,8 @@ def finish(log, visit, commit_msg=None, files=()):
     json.dump(log, open(LOG, "w"), indent=1, ensure_ascii=False)
     if commit_msg:
         run("git", "add", LOG, *files)
-        r = run("git", "commit", "-qm", commit_msg + "\n\nRules: docs/DOCTOR_RULES.md. Undo: git revert this commit.")
+        r = run("git", "commit", "-qm", commit_msg + "\n\nRules: docs/DOCTOR_RULES.md. Undo: git revert this commit."
+                f"\nDoctor-visit: {visit.get('id', '-')}")
         visit["commit"] = run("git", "rev-parse", "HEAD").stdout.strip() if r.returncode == 0 else None
         json.dump(log, open(LOG, "w"), indent=1, ensure_ascii=False)  # (saved by the workflow's next commit)
     print(json.dumps(visit, indent=1, ensure_ascii=False), flush=True)

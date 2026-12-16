@@ -61,7 +61,15 @@ jobs:
           elif echo "$NOWST" | grep -qE 'has status "?(KernelWorkerStatus\.)?(RUNNING|QUEUED)'; then
             echo "This notebook is already running (a repeated start): waiting for it instead of starting it twice"
           else
-            kaggle kernels push -p push
+            if ! OUTP=$(kaggle kernels push -p push 2>&1); then
+              echo "$OUTP"
+              if echo "$OUTP" | grep -qiE "quota|limit|exceed"; then  # the weekly free GPU hours are used up
+                printf '{"at": "%s"}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > data/kaggle_quota.json
+                git add data/kaggle_quota.json && bash .github/push.sh "Kaggle: weekly GPU allowance used up"
+              fi
+              exit 1
+            fi
+            echo "$OUTP"
           fi
           echo "slug=$SLUG" >> $GITHUB_OUTPUT
           echo "name=$NAME" >> $GITHUB_OUTPUT

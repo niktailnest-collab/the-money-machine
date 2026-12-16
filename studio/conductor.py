@@ -315,7 +315,7 @@ def call_doctor(run_id, slug="", step=""):
         print(f"[conductor] doctor: {type(e).__name__} {e}", flush=True)
 
 
-WATCHED = ("strategist.yml", "trends.yml", "analytics.yml", "policy_watch.yml", "shorts_upload.yml", "site.yml",
+WATCHED = ("health.yml", "strategist.yml", "trends.yml", "analytics.yml", "policy_watch.yml", "shorts_upload.yml", "site.yml",
            "shorts_peak.yml", "conductor_duty.yml")
 
 
@@ -411,6 +411,19 @@ def advance(st, slug):
         ex_p = os.path.join(ROOT, "data", "ai_exhausted.json")
         ex = json.load(open(ex_p)) if os.path.exists(ex_p) else {}
         quota = v["step"] in AI_STEPS + ("draft", "cast", "thumb_make") and ex.get("at", "") >= v.get("since", "9")
+        kq_p = os.path.join(ROOT, "data", "kaggle_quota.json")
+        kq = json.load(open(kq_p)) if os.path.exists(kq_p) else {}
+        if v["step"] in ("draft", "cast", "paint", "thumb_paint") and kq.get("at", "") >= v.get("since", "9"):
+            # Kaggle's weekly free GPU hours are used up: wait for them (not a failure), checking once a day
+            v["gpu_waits"] = v.get("gpu_waits", 0) + 1
+            if v["gpu_waits"] <= 8:
+                v["retry_step"], v["retry_at"] = v["step"], (datetime.datetime.now(datetime.timezone.utc).replace(
+                    tzinfo=None) + datetime.timedelta(hours=24)).isoformat() + "Z"
+                if v["gpu_waits"] == 1:
+                    say(f"⚠️ {v.get('title', slug)}: Kaggle's free GPU hours for this week are used up. It "
+                        "continues by itself when they refill (Kaggle resets them weekly).")
+                set_step(v, "waiting_retry")
+                return
         if quota:
             v["quota_waits"] = v.get("quota_waits", 0) + 1
         if quota and v["quota_waits"] <= 6:  # (more than 6 waits in a row: something else is wrong - count it)
@@ -432,6 +445,7 @@ def advance(st, slug):
         return
     v["fails"] = 0
     v.pop("retry_crashes", None)
+    v.pop("gpu_waits", None)
     v.pop("quota_told", None)
     v.pop("quota_waits", None)
     v.pop("stuck_days", None)
@@ -568,6 +582,15 @@ def advance(st, slug):
         rep = open(os.path.join(d, "pick_report.md")).read()
         redo = re.search(r"Redo: (.*)", rep)
         redo = [] if not redo or redo.group(1).strip() == "none" else [x.strip() for x in redo.group(1).split(",")]
+        full_run = (v.get("kaggle_args") or ["film", "", ""])[1:] == ["", ""]
+        if full_run:  # a full paint job that came back with holes: those are made again, never skipped
+            for key, add in (("Missing shots", "redo"), ("Missing voices", "voices")):
+                m = re.search(rf"{key}: (.*)", rep)
+                got = [] if not m or m.group(1).strip() == "none" else [x.strip() for x in m.group(1).split(",")]
+                if got and add == "redo":
+                    v["pending_shots"] = sorted(set(v.get("pending_shots", [])) | set(got))
+                if got and add == "voices" and not v.get("redo_lines"):
+                    v["redo_lines"] = ",".join(got[:200])
         revoice = re.search(r"Revoice: (.*)", rep)
         revoice = [] if not revoice or revoice.group(1).strip() == "none" else \
             [x.strip() for x in revoice.group(1).split(",")][:25]
@@ -896,6 +919,9 @@ def _cmd(st, text):
         if not tool:
             say("Send /tools for ideas, then /toolshort 2 - or name one: /toolshort Perplexity")
             return
+        if not tool_shorts_on():  # (paused by the owner, 15 Dec 2026: long films only)
+            say("AI-tool Shorts are paused right now; the studio is making long films only.")
+            return
         queue_or_start(st, {"kind": "tool_short", "name": tool})
     elif c == "/shorts":
         from studio import shorts_queue
@@ -1047,8 +1073,13 @@ def keep_films_coming(st):
     """Owner, 15 Dec 2026: fully automatic. When no long film is being made and fewer than FILMS_PER_MONTH were
     started this month, find stories and start the best documented one by itself."""
     sp = os.path.join(ROOT, "data", "settings.json")
-    if not (json.load(open(sp)).get("films_autopilot") if os.path.exists(sp) else False):
-        return  # off while the long-video pipeline is being rebuilt (docs/REBUILD_PLAN.md)
+    auto = json.load(open(sp)).get("films_autopilot") if os.path.exists(sp) else False
+    # also on once any film reached the owner and was decided (approved, made again, or said no to / dropped):
+    # one "no" must never stop the channel
+    decided = any(v.get("kind", "long") == "long" and any(" film_review" in h for h in v.get("history", []))
+                  and v.get("step") in ("done", "stopped", "upload") for v in st["videos"].values())
+    if not (auto or decided):
+        return
     active = [v for v in st["videos"].values() if v.get("kind", "long") == "long"
               and v.get("step") not in ("done", "stopped")]
     if active or st.get("queue") or st.get("topics_run"):
@@ -1092,7 +1123,7 @@ def topics_done(st):
             st.pop("no_story_days", None)
         else:  # nothing new today: the search runs again tomorrow (trend subjects rotate in monthly)
             st["no_story_days"] = st.get("no_story_days", 0) + 1
-            if st["no_story_days"] == 5:
+            if st["no_story_days"] % 7 == 5:  # (and again every week while it lasts)
                 say("⚠️ For 5 days the story search found no new well-documented person. It keeps looking daily; "
                     "if you know someone, send /make Name | Product.")
         return
@@ -1138,6 +1169,11 @@ def read_telegram(st):
             break
         except Exception as e:
             print(f"[conductor] telegram read attempt {attempt + 1}: {type(e).__name__}", flush=True)
+            if getattr(e, "code", None) == 409:  # a webhook was set somewhere: polling would fail forever
+                try:
+                    urllib.request.urlopen(f"https://api.telegram.org/bot{tok}/deleteWebhook", timeout=30)
+                except Exception:
+                    pass
             time.sleep(4 * (attempt + 1))
     msgs = []
     for u in r.get("result", []):
