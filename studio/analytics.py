@@ -32,8 +32,15 @@ def token():
         return None
     data = urllib.parse.urlencode({"client_id": cid, "client_secret": sec, "refresh_token": ref,
                                    "grant_type": "refresh_token"}).encode()
-    return json.loads(urllib.request.urlopen("https://oauth2.googleapis.com/token", data=data, timeout=30).read())[
-        "access_token"]
+    try:
+        return json.loads(urllib.request.urlopen("https://oauth2.googleapis.com/token", data=data, timeout=30).read())[
+            "access_token"]
+    except urllib.error.HTTPError as e:  # Google's reason (e.g. invalid_grant: the refresh token was revoked/expired)
+        try:
+            why = json.loads(e.read())
+        except Exception:
+            why = {}
+        raise RuntimeError(f"YouTube keys refused: {why.get('error')} - {why.get('error_description', '')}") from None
 
 
 def query(tok, **params):
