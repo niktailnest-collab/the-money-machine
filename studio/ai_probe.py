@@ -1,5 +1,4 @@
 """Check which free AI models answer, and whether Google search and pictures work (prints results only)."""
-import json
 import os
 import sys
 import urllib.request

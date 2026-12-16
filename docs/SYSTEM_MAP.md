@@ -6,7 +6,7 @@ This is the whole studio on one page. Everything runs on free services and is dr
 
 | Type | Per month | Made by |
 |---|---|---|
-| Long video, 12–16 min: a real person's full journey and exactly how they did it | 2 | `studio/longform.py` |
+| Long video, 12–16 min: a real person's full journey and exactly how they did it | 2 | `studio/screenwriter.py` |
 | Trailer Short (one per long video, uploaded with it) | 2 | `studio/trailer.py` |
 | Cut-down Short (at most 1 per long video, only if it scores 8/10+) | 0–2 | `studio/shorts_plan.py` + `trailer.py` |
 | AI-tool Shorts (about 45 s, presented by Mai, official app material when allowed) | about 8 | `studio/tool_shorts.py` + `press_kit.py` |
@@ -19,7 +19,7 @@ Shorts go out 3 days a week (Mon, Wed, Fri) from the Shorts calendar (`studio/sh
 |---|---|---|---|
 | Topic | Finds well-documented people who explained how they did it; you pick one with `/pick N`, or name one with `/make Name \| Product` | `research.py topics` | GitHub |
 | Research | Reads about 30 pages. A fact is kept only if its exact quote is on the page. Sources are rated; process facts (tools, steps, costs, channels) come first | `research.py dossier` | GitHub |
-| Script | Outline (7–9 chapters) → cast and 30–45 reusable shots → chapters one by one → checks → chapter editor → whole-film editor | `longform.py` | GitHub |
+| Script | Drafted on the free Kaggle GPU by our own writing model, then checked and judged online (videos with older research still use `longform.py`) | `screenwriter.py` + `kaggle/write` | Kaggle GPU + GitHub |
 | Your OK | Chapter list plus a link to the full script. `/approve` or `/change …` | conductor | Telegram |
 | Casting | New characters: 6 faces and 3 voices each; you choose with `/cast id face voice` | `kaggle/cast` | Kaggle GPU |
 | Painting + voices | Z-Image Turbo paints every shot twice (both free GPUs); voices recorded and checked by Whisper | `kaggle/film` + `kaggle/common/painter.py` | Kaggle GPU |

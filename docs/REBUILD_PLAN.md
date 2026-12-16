@@ -104,7 +104,7 @@ Done:
   recaps, "first million", 2025-2026 updates, TypingMind changelog, his HN history), 306 facts (222 primary,
   146 in his own words), process sheets for 8 phases, coverage gate passed. Content farms blocked; Google-grounded
   discovery has a plain-search fallback (the free Gemini allowance often can't do grounding).
-- Writing engine test on Kaggle 2x T4 (`kaggle/llmbench`): Gemma 4 31B wrote the best scene (format kept, real
+- Writing engine test on Kaggle 2x T4 (`archive/kaggle/llmbench`): Gemma 4 31B wrote the best scene (format kept, real
   scepticism, process in dialogue) at ~11 tokens/s; Qwen3 30B-A3B is 7x faster and fine for structured work;
   Qwen3.8 27B and Gemma 4 26B returned nothing with thinking on (now off).
 - Screenwriter v2 (`studio/screenwriter.py`): spine -> screenplay chapters with code checks and rewrites -> rubric

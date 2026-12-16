@@ -1,13 +1,12 @@
-"""Stage 3 writer: turn a verified fact ledger into a full storyboard, on the free AI services.
+"""Shared script helpers (the first one-shot script writer that lived here has been retired; long films are written by
+studio/screenwriter.py, older-research films by studio/longform.py, AI-tool Shorts by studio/tool_shorts.py).
 
-python studio/writer.py <slug> ["owner notes"]   -> episodes/<slug>/storyboard.json (+ writer_log.json)
-
-The writer gets: the verified claims (episodes/<slug>/research.json), this video's recipe (studio/variety.py picks
-one that differs from recent videos and leans towards what has worked), the locked style and tone rules, lessons
-learned from viewer drop-off, the existing cast, and one earlier storyboard as an example of the FILE FORMAT only.
-Then it loops: the storyboard checker and the fact gate list problems, the AI fixes them, up to 5 rounds.
+- fact_gate(sb, research): numbers on screen must come from a strong verified claim
+- fix_cast(sb): new people always go through casting
+- cast_options() / example_storyboard(): the voice list, face bank and a FILE FORMAT example for the writers
+- revise(slug, notes): the owner's /change notes on a finished film -> edits to specific lines and pictures
+- script_text(sb): the readable script the owner approves
 """
-import datetime
 import json
 import os
 import re
@@ -15,7 +14,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from studio import ai, storyboard as SB, variety  # noqa: E402
+from studio import ai, storyboard as SB  # noqa: E402
 
 RULES = """STORY RULES (owner, locked):
 - The story is real and told in a way people of all ages, especially young viewers, enjoy: characters SPEAK to
@@ -109,100 +108,6 @@ def fix_cast(sb):
     return sb
 
 
-EDITOR = """You are the story editor of an animated YouTube channel. Judge this storyboard honestly on:
-1. Hook: do the first 3 lines make a viewer need to keep watching?
-2. Dialogue: do characters talk like real people to each other (not reading facts aloud, not speaking about
-   themselves in the third person)? Is the narrator only setting time and place?
-3. Specifics: exact tools, prices, dates, where they learned, how they got users.
-4. Shape: clear low point, turning point, climb, and a satisfying ending that follows the format.
-5. Rules: no advice or "copy this", real quotes only where marked, numbers only from claims, 50-65 lines.
-Return JSON {"score": 1-10, "problems": ["specific fix, naming line ids", ...]} (at most 12 problems)."""
-
-
-def write(slug, notes=""):
-    research = json.load(open(os.path.join(ROOT, "episodes", slug, "research.json"), encoding="utf-8"))
-    led = variety.load_ledger()
-    recipe = variety.choose(led)
-    fm = variety.FORMATS["dimensions"]
-    recipe_text = "\n".join(f"- {d}: {o}: {fm[d][o]}" for d, o in recipe.items())
-    lessons = "\n".join(f"- {x}" for x in led.get("lessons", [])[-8:]) or "- none yet"
-    voices, faces = cast_options()
-    claims = "\n".join(f"{c['id']} [{c.get('date', '')}] {c['claim']} | quote: \"{c['quote']}\"" +
-                       (" (self-reported)" if c.get("self_reported") else "") +
-                       ("" if c.get("strong", True) else " (WEAK SOURCE: story color only, never its numbers)")
-                       for c in research["claims"])
-    prompt = f"""You write storyboards for "Money & Machines", an animated YouTube channel. Write the complete
-storyboard JSON for a video about {research['subject']} ({research['product']}).
-
-THIS VIDEO'S FORMAT (must be followed; it was chosen so this video differs from earlier ones):
-{recipe_text}
-How to apply it: structure decides the order of scenes; voice_of_story decides who speaks the framing lines
-(narrator speaker "narr"; with minimal_narration use NO narr lines and put time/place in beat "caption";
-with friend_tells_it the friend speaks the framing lines); companion decides how the friend appears
-(video_calls -> call beats; in_person -> both people in one shot; chat_messages -> beat "chat" bubbles
-[[charid, text, 0..1]] instead of calls; solo -> no friend); chapter_style: numbered_cards -> "chapter": [num, title];
-date_stamps -> "chapter": ["", "TITLE"] plus "caption": "Month Year · Place"; progress_meter -> "chapter": ["", title]
-plus "meter": [label, value] with a real number from the claims; ending decides the last beats.
-
-{RULES}
-LESSONS FROM VIEWERS (follow them):
-{lessons}
-
-OWNER NOTES: {notes or "none"}
-
-CAST: the narrator is "narr" (voice "narrator_young_male_energetic.wav", name null, color [242,232,214]).
-New characters need casting (you never invent face or voice files): give them "face": null, "voice": null and a "cast" object
-{{"face_prompt": "close-up portrait description", "voice_brief": "age, gender, personality, accent"}} and a
-"desc" (appearance used in shot prompts: age, hair, glasses, clothes; keep it distinctive and simple).
-Existing voices (reuse ONLY the narrator; new people get new voices): {voices[:600]}
-
-CLAIMS (verified, the ONLY facts you may use):
-{claims}
-
-FILE FORMAT EXAMPLE (an earlier video; copy the structure of the JSON, NOT its story, wording or format):
-{example_storyboard()}
-
-Return ONLY the JSON object with keys: slug ("{slug}"), title, film (snake_case file name), subject, label,
-disclaimer, seed (integer 4000-9000), recipe (exactly this object: {json.dumps(recipe)}), chars, shots, lines,
-beats, recap (3-6 past-tense items about what the person did), trailer (hook + 5-8 segments of the most gripping
-lines; layout "call" for call beats, else "crop" with crop centre 0.3-0.7), sources (list of the URLs used).
-"""
-    log = {"made": datetime.datetime.utcnow().isoformat(), "recipe": recipe, "rounds": []}
-    sb = ai.generate(prompt, want_json=True, max_tokens=60000)
-    edits = 0
-    for rnd in range(7):
-        sb["slug"], sb["recipe"] = slug, recipe
-        fix_cast(sb)
-        problems = SB.check(sb, draft=True) + fact_gate(sb, research)
-        n = len(sb.get("lines", []))
-        if not 50 <= n <= 70:
-            problems.append(f"the film has {n} lines; it needs 50 to 65 (about 5-6 minutes)")
-        if not problems and edits < 2:  # mechanically fine: now the editor judges the story itself
-            edits += 1
-            try:
-                rev = ai.generate(EDITOR + "\n\nSTORYBOARD:\n" + json.dumps(
-                    {k: sb[k] for k in ("recipe", "lines", "beats")}, ensure_ascii=False), want_json=True,
-                    max_tokens=3000)
-                log.setdefault("editor", []).append(rev)
-                if rev.get("score", 10) < 8:
-                    problems = [f"story editor: {p}" for p in rev.get("problems", [])]
-            except Exception as e:
-                print(f"[writer] editor unavailable: {e}", flush=True)
-        log["rounds"].append({"model": ai.last_model, "problems": problems})
-        print(f"[writer] round {rnd + 1}: {len(problems)} problems ({ai.last_model})", flush=True)
-        if not problems:
-            break
-        sb = ai.generate(
-            "Fix every problem listed below in this storyboard JSON. Keep everything else the same. Return the full "
-            "corrected JSON only.\n\nPROBLEMS:\n" + "\n".join(f"- {p}" for p in problems[:60]) +
-            "\n\nRULES REMINDER:\n" + RULES + "\nCLAIMS:\n" + claims + "\n\nSTORYBOARD:\n" +
-            json.dumps(sb, ensure_ascii=False), want_json=True, max_tokens=60000)
-    d = os.path.join(ROOT, "episodes", slug)
-    json.dump(sb, open(os.path.join(d, "storyboard.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-    json.dump(log, open(os.path.join(d, "writer_log.json"), "w"), indent=1)
-    return sb, log["rounds"][-1]["problems"]
-
-
 def revise(slug, notes):
     """Owner's notes on a finished film -> concrete edits to lines and shot prompts. Returns changed ids."""
     p = os.path.join(ROOT, "episodes", slug, "storyboard.json")
@@ -248,8 +153,3 @@ def script_text(sb):
             out.append(f"  [chat] {chars[m[0]].get('name')}: {m[1]}")
     return "\n".join(out)
 
-
-if __name__ == "__main__":
-    s, left = write(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "")
-    print(script_text(s))
-    print("\nproblems left:", left or "none")

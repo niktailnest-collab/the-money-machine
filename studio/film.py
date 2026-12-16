@@ -7,7 +7,6 @@ Stills only (no AI motion on people): depth parallax camera moves, light effects
 Talking close-ups use LivePortrait (LP_DIR) with the head held still: only the mouth and blinks move.
 FAST=1 = 960x540 preview. Also writes clean_no_text.mp4 (for the Shorts), timeline.json and the mix.
 """
-import importlib.util
 import json
 import math
 import os
@@ -26,7 +25,7 @@ HERE = os.path.join(ROOT, "engine")
 sys.path.insert(0, HERE)
 from animate import Effects, Shot, grade  # noqa: E402
 import ep1  # noqa: E402  (shared helpers: sound, captions, chips, fonts)
-from ep1 import (FONT_B, FONT_M, FONT_SUB, FPS, H, SR, W, ambience, caption_chunks, crop_img,  # noqa: E402
+from ep1 import (FONT_B, FONT_M, FPS, H, SR, W, ambience, caption_chunks, crop_img,  # noqa: E402
                  draw_chip, font, lip_cues, score, sfx)
 
 sys.path.insert(0, ROOT)

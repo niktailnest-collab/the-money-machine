@@ -138,12 +138,6 @@ def _label(vid, title, description, tags, privacy):
                             "containsSyntheticMedia": True, "embeddable": True}})
 
 
-def set_privacy(vid, privacy):
-    youtube_api("PUT", "https://www.googleapis.com/youtube/v3/videos", {"part": "status"},
-                {"id": vid, "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False,
-                                       "containsSyntheticMedia": True, "embeddable": True}})
-
-
 if __name__ == "__main__":  # python studio/zapier.py check  -> is the Zapier connection working? (read-only)
     sid, _ = _post({"jsonrpc": "2.0", "id": 1, "method": "initialize",
                     "params": {"protocolVersion": "2025-06-18", "capabilities": {},

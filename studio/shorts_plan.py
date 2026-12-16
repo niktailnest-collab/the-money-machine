@@ -16,7 +16,6 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from studio import storyboard as SB  # noqa: E402
 
 RULES = """You pick standalone YouTube Shorts from an animated true-story film. Propose {n} different moments. Each:
 - understandable with NO context (the first line must set it up: who, what is at stake);

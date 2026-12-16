@@ -1,49 +1,18 @@
-"""Bring the painted shots to life and cut the story together.
+"""Picture and music building blocks shared by the film cutter (studio/film.py) and engine/ep1.py.
 
-- depth-based parallax camera moves (near things move more than far things)
-- gentle 'breathing' sway in the foreground
-- rain, embers, dust motes, drifting mist, flickering warm light, soft bloom
-- one shared colour grade, film grain, cinematic bars, storybook subtitles
-- narrator voice (Kokoro), original music, rain/fire ambience, mixed to -14 LUFS
-
-python animate.py <paint_dir> <out_dir> <kokoro.onnx> <voices.bin> [--pick s01_town=1 ...] [--w 1920]
+- Shot / Effects: depth-based parallax camera moves, gentle 'breathing' sway, rain, embers, dust motes, mist,
+  flickering warm light, soft bloom
+- grade: one shared colour grade, film grain
+- note / piano / pad: the instruments of the original synthesised music (studio/looks.py can swap them)
 """
-import argparse
-import json
 import math
 import os
-import subprocess
-import sys
-import time
 
 import cv2
 import numpy as np
-import soundfile as sf
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-from story import SHOTS  # noqa: E402
-
-FPS = 24
 SR = 48000
-XFADE = 0.7
-
-
-# ------------------------------------------------------------------ voice
-def make_voice(shots, model, voices, out_dir):
-    from kokoro_onnx import Kokoro
-    k = Kokoro(model, voices)
-    clips = []
-    for s in shots:
-        a, sr = k.create(s["text"], voice="af_heart", speed=0.88, lang="en-us")
-        a = np.asarray(a, np.float32)
-        idx = np.where(np.abs(a) > 0.01)[0]
-        a = a[max(0, idx[0] - 600): idx[-1] + 2400]
-        # 24k -> 48k
-        a = np.interp(np.arange(len(a) * 2) / 2, np.arange(len(a)), a).astype(np.float32)
-        clips.append(a)
-    return clips
 
 
 # ------------------------------------------------------------------ music (original, synthesised)
@@ -71,65 +40,6 @@ def pad(ms, dur):
             s += np.sin(2 * np.pi * note(m) * 2 ** (d / 12) * t)
     env = np.minimum(1, t / 1.2) * np.minimum(1, (dur - t) / 1.2)
     return s * env / (len(ms) * 3) * 0.25
-
-
-def music(total, hope_at):
-    """Sad A-minor piano first, warm C-major after the idea moment."""
-    out = np.zeros((int(total * SR) + SR * 4, 2))
-    sad = [[45, 57, 60, 64], [41, 53, 57, 60], [48, 55, 60, 64], [43, 55, 59, 62]]
-    happy = [[48, 55, 64, 67], [43, 55, 62, 67], [45, 57, 64, 69], [41, 53, 65, 69]]
-    bar = 2.6
-    t = 0.0
-    k = 0
-    rng = np.random.default_rng(3)
-    while t < total:
-        prog = happy if t >= hope_at else sad
-        ch = prog[k % 4]
-        s = int(t * SR)
-        p = pad(ch, bar + 1.2)
-        out[s:s + len(p)] += p[:, None]
-        # broken-chord piano
-        pat = [0, 2, 3, 1, 2, 3] if t >= hope_at else [0, 2, 3, 2]
-        step = bar / len(pat)
-        for j, idx in enumerate(pat):
-            m = ch[idx] + 12
-            pn = piano(m, 2.5, 0.45 + 0.1 * rng.random())
-            st = int((t + j * step) * SR)
-            pan = 0.35 + 0.3 * rng.random()
-            e = min(len(out), st + len(pn))
-            out[st:e, 0] += pn[: e - st] * (1 - pan)
-            out[st:e, 1] += pn[: e - st] * pan
-        if t >= hope_at:  # low warm bass note on each bar
-            b = piano(ch[0] - 12, bar, 0.5)
-            out[s:s + len(b)] += b[:, None] * 0.6
-        t += bar
-        k += 1
-    out = out[: int(total * SR)]
-    fo = int(2.5 * SR)
-    out[-fo:] *= np.linspace(1, 0, fo)[:, None]
-    out[: SR] *= np.linspace(0, 1, SR)[:, None]
-    return out / (np.abs(out).max() + 1e-9)
-
-
-def ambience(kind, n, rng):
-    noise = rng.normal(0, 1, n)
-    if kind == "rain":
-        # filtered noise + random droplet ticks
-        x = cv2.GaussianBlur(noise.reshape(1, -1).astype(np.float32), (0, 0), 1.2).ravel()
-        drops = np.zeros(n)
-        for p in rng.integers(0, n, n // 900):
-            ln = 200
-            drops[p:p + ln] += rng.normal(0, 1, len(drops[p:p + ln])) * np.exp(-np.arange(len(drops[p:p + ln])) / 40)
-        return x * 0.10 + drops * 0.05
-    if kind == "fire":
-        x = cv2.GaussianBlur(noise.reshape(1, -1).astype(np.float32), (0, 0), 25).ravel() * 0.6
-        crack = np.zeros(n)
-        for p in rng.integers(0, n, n // 6000):
-            ln = 300
-            seg = crack[p:p + ln]
-            crack[p:p + ln] += rng.normal(0, 1, len(seg)) * np.exp(-np.arange(len(seg)) / 30)
-        return x * 0.05 + crack * 0.09
-    return cv2.GaussianBlur(noise.reshape(1, -1).astype(np.float32), (0, 0), 8).ravel() * 0.03
 
 
 # ------------------------------------------------------------------ picture
@@ -247,130 +157,3 @@ def grade(img, vig, grain):
     img = grey + (img - grey) * 1.08
     img = img / (1 + 0.25 * np.clip(img - 0.8, 0, None))             # soft highlight roll-off
     return np.clip(img * vig + grain, 0, 1)
-
-
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("paint_dir")
-    ap.add_argument("out_dir")
-    ap.add_argument("model")
-    ap.add_argument("voices")
-    ap.add_argument("--pick", nargs="*", default=[])
-    ap.add_argument("--w", type=int, default=1920)
-    a = ap.parse_args()
-    W, H = a.w, a.w * 9 // 16
-    os.makedirs(a.out_dir, exist_ok=True)
-    picks = dict(p.split("=") for p in a.pick)
-    t0 = time.time()
-    voice = make_voice(SHOTS, a.model, a.voices, a.out_dir)
-    # timing: each shot lasts at least its narration + breathing room
-    starts, t = [], 0.0
-    for s, v in zip(SHOTS, voice):
-        s["len"] = max(s["dur"], len(v) / SR + 1.6)
-        starts.append(t)
-        t += s["len"] - XFADE
-    total = t + XFADE + 0.8
-    shots = []
-    for s in SHOTS:
-        v = picks.get(s["id"], "0")
-        base = os.path.join(a.paint_dir, f"{s['id']}_v{v}")
-        shots.append(Shot(s, base + ".png", base + "_depth.png", W, H))
-    fx = Effects(W, H)
-    yy, xx = np.mgrid[0:H, 0:W]
-    dd = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2)
-    vig = (1 - 0.35 * np.clip(dd - 0.45, 0, 1) ** 1.4)[..., None].astype(np.float32)
-    rng = np.random.default_rng(2)
-    grains = [rng.normal(0, 0.012, (H, W, 1)).astype(np.float32) for _ in range(6)]
-    bar = int(H * 0.09)
-    font = ImageFont.truetype(os.path.join(HERE, "assets", "Lora-Italic-Variable.ttf"), int(H * 0.036))
-    silent = os.path.join(a.out_dir, "silent.mp4")
-    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
-                           "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
-                           "-crf", "17", "-pix_fmt", "yuv420p", silent], stdin=subprocess.PIPE)
-    n = int(total * FPS)
-    for i in range(n):
-        t = i / FPS
-        layers = []
-        for k, (s, st) in enumerate(zip(shots, starts)):
-            ln = s.spec["len"]
-            if st - 1e-6 <= t < st + ln:
-                u = (t - st) / ln
-                img, warm, depth = s.frame(u, t, W, H)
-                img = fx.apply(img, warm, depth, t, s.spec["fx"])
-                w = min(1.0, (t - st) / XFADE) if k > 0 else 1.0
-                layers.append((img, w))
-        if not layers:
-            frame = np.zeros((H, W, 3), np.float32)
-        else:
-            frame = layers[0][0]
-            for img, w in layers[1:]:
-                frame = frame * (1 - w) + img * w
-        frame = grade(frame, vig, grains[i % 6])
-        f = min(1.0, t / 1.0, (total - t) / 1.2)
-        frame = frame * max(f, 0)
-        frame[:bar] = 0
-        frame[H - bar:] = 0
-        out = Image.fromarray((frame * 255).astype(np.uint8))
-        # storybook subtitle for the current narration
-        for k, (s, st) in enumerate(zip(SHOTS, starts)):
-            vs = st + 0.5
-            ve = vs + len(voice[k]) / SR + 0.3
-            if vs <= t < ve:
-                al = min(1, (t - vs) / 0.3, (ve - t) / 0.3)
-                d = ImageDraw.Draw(out)
-                txt = s["text"]
-                tw = d.textlength(txt, font=font)
-                if tw > W * 0.9:
-                    words = txt.split()
-                    half = len(words) // 2
-                    lines = [" ".join(words[:half]), " ".join(words[half:])]
-                else:
-                    lines = [txt]
-                for j, line in enumerate(lines):
-                    lw = d.textlength(line, font=font)
-                    y = H - bar - int(H * 0.06) * (len(lines) - j) - int(H * 0.012)
-                    c = int(240 * al)
-                    d.text(((W - lw) / 2, y), line, font=font, fill=(c, int(c * 0.93), int(c * 0.82)),
-                           stroke_width=3, stroke_fill=(int(20 * al), int(14 * al), int(10 * al)))
-        ff.stdin.write(out.tobytes())
-        if i % (FPS * 4) == 0:
-            print(f"[anim] {t:.1f}/{total:.1f}s  {time.time() - t0:.0f}s", flush=True)
-            out.save(os.path.join(a.out_dir, f"preview_{i:05d}.jpg"), quality=88)
-    ff.stdin.close()
-    ff.wait()
-    # ---------------- sound
-    N = int(total * SR)
-    mix = np.zeros((N, 2), np.float32)
-    hope = starts[5]
-    mus = music(total, hope)
-    duck = np.full(N, 0.32, np.float32)
-    for k, v in enumerate(voice):
-        vs = int((starts[k] + 0.5) * SR)
-        e = min(N, vs + len(v))
-        mix[vs:e] += v[: e - vs, None] * 1.0
-        duck[max(0, vs - SR // 4):min(N, e + SR // 3)] = 0.16
-    duck = np.convolve(duck, np.ones(SR // 3) / (SR // 3), mode="same")
-    mix += mus[:N] * duck[:, None] * 0.9
-    r = np.random.default_rng(9)
-    for k, s in enumerate(SHOTS):
-        st, en = int(starts[k] * SR), int((starts[k] + s["len"]) * SR)
-        en = min(en, N)
-        kind = "rain" if "rain" in s["fx"] else ("fire" if "embers" in s["fx"] or "flicker" in s["fx"] else "room")
-        amb = ambience(kind, en - st, r)
-        env = np.minimum(1, np.minimum(np.arange(en - st), np.arange(en - st)[::-1]) / (XFADE * SR))
-        mix[st:en, 0] += amb * env
-        mix[st:en, 1] += np.roll(amb, 300) * env
-    mix = np.clip(mix, -0.98, 0.98)
-    wav = os.path.join(a.out_dir, "mix.wav")
-    sf.write(wav, mix, SR)
-    final = os.path.join(a.out_dir, "the_lantern_maker.mp4")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", wav, "-af",
-                    "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
-                    "-shortest", final], check=True)
-    json.dump({"seconds": round(total, 1), "frames": n, "render_seconds": round(time.time() - t0, 1)},
-              open(os.path.join(a.out_dir, "anim_stats.json"), "w"))
-    print("[anim] done", final, round(time.time() - t0), "s")
-
-
-if __name__ == "__main__":
-    main()

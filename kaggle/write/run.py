@@ -1,7 +1,7 @@
 """Money & Machines - script writer on Kaggle's free GPUs (no daily AI limit). Runs ON Kaggle.
 
 Installs Ollama (MIT), pulls the writing models (Apache-2.0: Gemma 4 31B for writing, Qwen3 30B-A3B for the shot
-layout - chosen in the 15 Dec 2026 test, kaggle/llmbench), clones the repo and runs
+layout - chosen in the 15 Dec 2026 test, archive/kaggle/llmbench), clones the repo and runs
     studio/screenwriter.py <EPISODE> --draft-only
 The judge (a different model family, online) runs afterwards on GitHub (--judge-only). Outputs: out/storyboard.json,
 out/writer_progress.json, out/writer_log.json, out/write.log.
