@@ -17,7 +17,10 @@ That's all. You never review scripts or pictures.
 - **Daily update** (after 9:00 your time): what is being made and when the next film should reach you.
 - **A link** when a film is ready for you.
 - **Weekly report** (Sundays): how the published videos are doing and what the studio learned.
-- **Monthly trend check** (2nd of the month): what is working on similar channels.
+- **Weekly strategy notes** (Saturdays): the studio's strategist studies the best recent videos in our niche and
+  our own films (their openings, pace, titles, thumbnails), and tells you what it will try next and how its last
+  tries did. Its rules live in `data/playbook.json` and the writer, voices and thumbnails follow them.
+- **Monthly trend check** (2nd of the month): which people and topics are getting attention on similar channels.
 - **Rules check** (weekly): only if YouTube changed its monetization or AI-content rules.
 - **Problems**: only if something needs you, which should be rare. Most problems fix themselves: a failed step
   is retried (soon, then once a day); a video that keeps failing for 3 days is dropped and the next one starts.
