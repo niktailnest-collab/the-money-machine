@@ -98,58 +98,60 @@ Format: structure = chronological, voice_of_story = minimal_narration, companion
 - **Tony Dinh**: Now we see if the audience wants it.
 - **Narrator**: The attention is instant, but the first version had no way to collect money.
 
-## The First Seven Days (March 2023 · Home office)
-- **Narrator**: The prototype was live, but Tony couldn't collect a dime.
-- **Leo**: So you have a crowd of people wanting it, and you're giving it away for free?
-- **Tony Dinh**: Not for long. I added Stripe on 6 March to start charging.
-- **Leo**: How much? If it's just a skin, people won't pay much.
-- **Tony Dinh**: I kept it simple. A one-time purchase.
-- **Narrator**: The first sale hit the dashboard on 6 March.
-- **Leo**: One sale is a fluke. When does it actually become a business?
-- **Tony Dinh**: "Within 1 day, I hit $1K in revenue."
-- **Leo**: That's fast. Where is that money coming from?
-- **Tony Dinh**: My existing Twitter audience. They were already watching me build it.
-- **Narrator**: By 10 March, the weekend project had reached $10,000 in revenue.
-- **Leo**: $10,000? You've just hit a lucky vein of hype.
-- **Tony Dinh**: Let's see what happens when I move beyond Twitter.
-- **Narrator**: On 11 March, Tony launched on Product Hunt.
-- **Leo**: Product Hunt is a lottery. You'll get a spike of traffic and then nothing.
-- **Tony Dinh**: "With a lot of help from my audience on Twitter and in this newsletter, TypingMind got to #1 product of the day."
-- **Leo**: Being #1 is a vanity metric. Did the revenue actually move?
-- **Narrator**: Revenue jumped from $10,000 to $22,000 in a day.
-- **Leo**: $22,000 in the first 7 days. Why a one-time payment? Why not a subscription?
-- **Tony Dinh**: The static version costs me almost nothing to host and run.
-- **Tony Dinh**: "That’s why I can afford to (and decided to) charge a one-time purchase."
-- **Leo**: You're leaving money on the table. You can't scale a business on a single payment per user.
-- **Tony Dinh**: I can add subscriptions for things that actually cost me money, like a Cloud Sync & Backup server.
-- **Narrator**: The app sold well initially because it was a one-time purchase, but the one-time purchase model created a revenue cliff.
+## The First Seven Days (March 2023 · Home Office)
+- **Narrator**: The prototype was live, but it had no way to collect money.
+- **Leo**: So it's just a free tool. How do you actually make this a business?
+- **Tony Dinh**: I integrated Stripe to charge for a license.
+- **Leo**: What's the price?
+- **Tony Dinh**: "The business model was simple: $5 to remove the watermark."
+- **Narrator**: The first sale hit on 6 March. By 7 March, he had $1,000.
+- **Leo**: A thousand dollars? Who is paying for a skin of someone else's AI?
+- **Tony Dinh**: My existing Twitter audience.
+- **Leo**: That's a small circle. You'll hit a ceiling in a week.
+- **Narrator**: On 11 March, he launched on Product Hunt and hit #1 product of the day.
+- **Leo**: Great, you're famous for a day. Did the revenue actually spike?
+- **Narrator**: It did. Revenue was $10,000 on 10 March and jumped to $22,000 by 12 March.
+- **Leo**: $22,000 in seven days is a lot of money, but your hosting bills will eat it.
+- **Tony Dinh**: "That means it costs me almost nothing to host and run the app".
+- **Leo**: Because it's a static site. But you can't build a company on one-time fees.
+- **Tony Dinh**: So I added a Cloud Sync & Backup server and a version for teams.
+- **Leo**: Why bother with those?
+- **Tony Dinh**: Because they require servers and databases, so I charge a subscription for them.
+- **Narrator**: In April 2023, Tony sold his previous business, Black Magic, for $128K.
+- **Leo**: Now you have a massive cushion. You can just coast on these license sales.
+- **Tony Dinh**: I can't coast.
+- **Narrator**: The app sold well initially because of the one-time fee, but the one-time purchase model created a revenue cliff.
 
 ## The B2B Pivot (2024 · Home Office)
-- **Narrator**: By 2024, the one-time payment model wasn't enough to scale.
-- **Leo**: So you just add a monthly fee to the existing users?
-- **Tony Dinh**: No, I build a separate version for teams.
-- **Tony Dinh**: I call it TypingMind Custom. It needs its own servers and databases, so it's a subscription.
-- **Leo**: A "Custom" version. That sounds like a lot of manual work for one guy.
-- **Tony Dinh**: It is. I brought on a freelancer to help.
-- **Narrator**: The shift to B2B changed the daily routine. No more just coding in silence.
-- **Leo**: What does a "sales cycle" actually look like for you?
-- **Tony Dinh**: A lot of long video calls.
-- **Leo**: And they just sign a check because the UI looks nice?
-- **Tony Dinh**: No. Big enterprises want an internal AI platform, not a wrapper.
-- **Tony Dinh**: They want to know if the data is safe.
-- **Leo**: So you tell them it is.
-- **Tony Dinh**: I can't just tell them. I had to pay for the proof.
-- **Narrator**: Tony spent over $20,000 on security audits and lawyers to draft contracts.
-- **Leo**: Twenty thousand dollars? For certificates?
-- **Tony Dinh**: For SOC 2 Type II, HIPAA, and GDPR compliance.
-- **Leo**: That is a massive bill for a solo dev.
-- **Tony Dinh**: It makes the sales easier.
+- **Narrator**: One-time payments kept the lights on, but they weren't a sustainable engine.
+- **Leo**: So you're ditching the "buy it once" model?
+- **Tony Dinh**: For the individuals, no. But I'm converting customers to a Team version to build internal AI platforms.
+- **Leo**: A "Team version" sounds like a fancy way to say subscription.
+- **Tony Dinh**: It is. It brings subscription revenue.
+- **Narrator**: He moved that recurring revenue from Lemon Squeezy to Stripe.
+- **Leo**: You're a solo dev. How do you handle a corporate sales cycle?
+- **Tony Dinh**: I don't. I hired a freelancer to help.
+- **Leo**: A freelancer doesn't fix the bureaucracy. What happens when a bank or a hospital asks for a contract?
+- **Tony Dinh**: I get on a lot of video calls.
+- **Leo**: And they just sign?
+- **Tony Dinh**: No. The sales cycle can take a few months.
+- **Narrator**: To close those deals, Tony stopped being just a coder and started paying for certificates.
+- **Leo**: Certificates for what?
+- **Tony Dinh**: SOC 2 Type II, HIPAA, and GDPR.
+- **Leo**: That sounds expensive.
+- **Tony Dinh**: "I’ve spent at least $20K+ on getting all the compliance and certificates needed to make B2B sales easier"
+- **Leo**: Twenty thousand dollars just for paperwork?
+- **Tony Dinh**: For paperwork, security audits, and lawyers to review contracts.
 - **Narrator**: The investment paid off in November 2024.
-- **Tony Dinh**: I closed a 3,000-seat deal and several others with 1,000 seats.
-- **Leo**: Which means you finally hit the million?
-- **Tony Dinh**: Yes. It took 20 months to reach $1M in revenue.
-- **Leo**: You're moving the money from Lemon Squeezy to Stripe now too?
-- **Tony Dinh**: I am. The business is growing, but the high cost of compliance was the price of admission.
+- **Leo**: How much?
+- **Tony Dinh**: TypingMind reached $1 million in revenue in the last 12 months.
+- **Leo**: In 20 months?
+- **Tony Dinh**: Exactly.
+- **Leo**: What's the actual deal size for these companies?
+- **Tony Dinh**: We closed one 3,000-seat deal and several 1,000-seat deals.
+- **Narrator**: They wanted TypingMind Custom as the front end for their internal AI platforms.
+- **Leo**: So the "wrapper" is now enterprise software.
+- **Tony Dinh**: It is, but the high cost of compliance was the price of admission.
 
 ## The AI Ecosystem (2025 · Da Nang)
 - **Narrator**: Tony splits his time between the ocean and the screen.
