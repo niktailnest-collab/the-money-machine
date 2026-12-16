@@ -82,11 +82,12 @@
     "2026-12-16T00:05:09Z judge",
     "2026-12-16T00:11:39Z draft",
     "2026-12-16T00:36:29Z judge",
-    "2026-12-16T00:38:54Z draft"
+    "2026-12-16T00:38:54Z draft",
+    "2026-12-16T01:01:41Z judge"
    ],
-   "step": "draft",
-   "since": "2026-12-16T00:38:54Z",
-   "run": 49685370929,
+   "step": "judge",
+   "since": "2026-12-16T01:01:41Z",
+   "run": 49688949402,
    "waiting": null,
    "notes": "",
    "note": "rebuilding the research and script writer first (audit 15 Dec)",
