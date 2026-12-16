@@ -55,7 +55,11 @@ jobs:
            "enable_gpu": true, "enable_internet": true, "machine_shape": "${SHAPE}",
            "dataset_sources": [], "kernel_sources": [], "competition_sources": []}
           META
-          kaggle kernels push -p push
+          if [ "$(sed -n 5p kaggle/RUN | tr -d "[:space:]")" = "fetch" ]; then
+            echo "Fetch only: the notebook already finished, publishing its outputs"
+          else
+            kaggle kernels push -p push
+          fi
           echo "slug=$SLUG" >> $GITHUB_OUTPUT
           echo "name=$NAME" >> $GITHUB_OUTPUT
       - name: Wait (stage 1)

@@ -4,7 +4,8 @@ SLUG="$1"; MINUTES="${2:-340}"
 for i in $(seq 1 "$MINUTES"); do
   S=$(kaggle kernels status "${KAGGLE_USERNAME}/${SLUG}" 2>&1 || true)
   echo "$(date +%H:%M) $S"
-  if echo "$S" | grep -qiE "complete|error|cancel"; then
+  # only the notebook's own final states count (an HTTP error from the status call is not "finished")
+  if echo "$S" | grep -qE 'has status "?(KernelWorkerStatus\.)?(COMPLETE|ERROR|CANCEL[A-Z_]*)'; then
     echo "done=true" >> "$GITHUB_OUTPUT"; exit 0
   fi
   sleep 60

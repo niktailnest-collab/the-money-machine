@@ -169,9 +169,10 @@ def start_write(st, slug, notes=""):
     set_step(v, "write", dispatch("studio_step.yml"))
 
 
-def start_kaggle(st, slug, job, lines="", shots=""):
+def start_kaggle(st, slug, job, lines="", shots="", fetch=False):
+    """fetch=True: the Kaggle notebook already finished (only publishing its outputs failed): publish, don't rerun."""
     v = st["videos"][slug]
-    write_file("kaggle/RUN", f"{job}\n{slug}\n{lines}\n{shots}\n")
+    write_file("kaggle/RUN", f"{job}\n{slug}\n{lines}\n{shots}\n{'fetch' if fetch else ''}\n")
     commit_push(f"Conductor: Kaggle {job} for {slug}")
     set_step(v, {"cast": "cast", "thumb": "thumb_paint", "write": "draft"}.get(job, "paint"), dispatch("kaggle_run.yml"))
 
@@ -221,7 +222,7 @@ def retry(st, slug):
      "judge": lambda: (write_file("ops/STEP", f"screenwriter.py {slug} --judge-only\n# {NOW}\n"),
                        commit_push(f"Conductor: judge {slug}"), set_step(v, "judge", dispatch("studio_step.yml"))),
      "pick": lambda: start_pick(st, slug, v["kaggle_tag"]), "cut": lambda: start_cut(st, slug),
-     "cast": lambda: start_kaggle(st, slug, "cast"), "paint": lambda: start_kaggle(st, slug, "film"),
+     "cast": lambda: start_kaggle(st, slug, "cast"), "paint": lambda: start_kaggle(st, slug, "film", fetch=v.pop("fetch_kernel", False)),
      "thumb_plan": lambda: start_thumb_plan(st, slug), "thumb_paint": lambda: start_kaggle(st, slug, "thumb"),
      "thumb_make": lambda: start_thumb_make(st, slug),
      "upload": lambda: (write_file("episodes/UPLOAD", f"{slug}\n{v['film_tag']}\n{v.get('thumbs_tag', '')}\n# {NOW}\n"),
@@ -264,7 +265,7 @@ def advance(st, slug):
     if concl != "success":
         ex_p = os.path.join(ROOT, "data", "ai_exhausted.json")
         ex = json.load(open(ex_p)) if os.path.exists(ex_p) else {}
-        if ex.get("at", "") >= v.get("since", "9"):
+        if v["step"] in AI_STEPS + ("draft", "cast", "thumb_make") and ex.get("at", "") >= v.get("since", "9"):
             # the free AIs' daily allowance ran out: not a failure. Saved progress is kept; continue after the reset
             # (Groq and Gemini reset at midnight UTC, OpenRouter daily). Retried without counting as a failure.
             now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
@@ -432,6 +433,11 @@ def advance(st, slug):
         rep = open(os.path.join(d, "pick_report.md")).read()
         redo = re.search(r"Redo: (.*)", rep)
         redo = [] if not redo or redo.group(1).strip() == "none" else [x.strip() for x in redo.group(1).split(",")]
+        if v.get("redo_lines"):  # voices to redo (e.g. a line changed after the film job started)
+            lines = v.pop("redo_lines")
+            say(f"🎙️ Re-recording {len(lines.split(','))} line(s): {lines}")
+            start_kaggle(st, slug, "film", lines=lines, shots="none")
+            return
         if redo and not v.get("redone"):
             v["redone"] = True
             say(f"🎨 Repainting {len(redo)} shot(s) that failed the quality check: {', '.join(redo)}")
@@ -1032,7 +1038,11 @@ def adopt_requests(st):
         return
     for x in json.load(open(p)):
         if x.get("retry_now"):  # {"retry_now": slug} -> a waiting or failed step runs again at once (after a fix)
-            v = st["videos"].get(x["retry_now"])
+            v = st["videos"].get(x["retry_now"])  # + "fetch": true -> a finished Kaggle job is only published again
+            if v and x.get("fetch"):
+                v["fetch_kernel"] = True
+            if v and x.get("redo_lines"):  # "redo_lines": "A23,B04" -> re-record those voices after the pick
+                v["redo_lines"] = x["redo_lines"]
             if v:
                 revive(v)
             continue
