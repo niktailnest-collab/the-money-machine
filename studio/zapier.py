@@ -138,6 +138,24 @@ if __name__ == "__main__":  # python studio/zapier.py check  -> is the Zapier co
             print("inspect", args, "->", json.dumps(tool("inspect_zapier_actions", args))[:600])
         except Exception as e:
             print("inspect", args, "->", e)
+    if "upload_video" not in json.dumps(tool("inspect_zapier_actions", {"selected_api": YT})):
+        # a new server starts empty: add YouTube's actions to it (uses the owner's existing YouTube connection)
+        print("enable ->", json.dumps(tool("enable_zapier_action", {"selected_api": YT, "app_display_name": "YouTube"}))[:800])
+    try:
+        cons = tool("list_zapier_connections", {"selected_api": YT})
+        for c in cons.get("connections", []):
+            try:
+                ch = tool("execute_zapier_read_action", {
+                    "selected_api": YT, "action": "_zap_raw_request", "tool_name": "youtube_make_api_request",
+                    "connection_id": c["id"],
+                    "params": {"method": "GET", "url": "https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true"}})
+                t = json.dumps(ch)
+                import re as _re
+                print(f"connection '{c['title']}' -> channel titles:", _re.findall(r'"title": "([^"]+)"', t)[:3])
+            except Exception as e:
+                print(f"connection '{c['title']}' -> {str(e)[:200]}")
+    except Exception as e:
+        print("connections:", str(e)[:300])
     r = tool("inspect_zapier_actions", {"selected_api": YT, "action": "upload_video"})
     print("Zapier connection works; YouTube upload is enabled." if "upload_video" in json.dumps(r)
           else f"Connected, but YouTube upload isn't enabled on this Zapier server: {str(r)[:300]}")
