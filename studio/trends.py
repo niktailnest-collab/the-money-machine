@@ -93,7 +93,11 @@ def collect(tok):
     for v in vids:
         views = int(v["statistics"].get("viewCount") or 0)
         sub = subs.get(v["snippet"]["channelId"], 0)
-        out.append({"title": v["snippet"]["title"], "channel": v["snippet"]["channelTitle"], "views": views,
+        th = v["snippet"].get("thumbnails", {})
+        out.append({"id": v["id"], "channel_id": v["snippet"]["channelId"],
+                    "thumb": (th.get("maxres") or th.get("high") or th.get("medium") or {}).get("url", ""),
+                    "published": v["snippet"].get("publishedAt", "")[:10],
+                    "title": v["snippet"]["title"], "channel": v["snippet"]["channelTitle"], "views": views,
                     "subscribers": sub, "minutes": minutes(v["contentDetails"]["duration"]),
                     "outlier": round(views / max(sub, 1000), 2)})
     return sorted(out, key=lambda x: -x["outlier"])
