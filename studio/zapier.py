@@ -39,7 +39,7 @@ def _post(payload, sid=None):
 
 
 def _first_json(text):
-    i = text.find("{")
+    i = min([k for k in (text.find("{"), text.find("[")) if k >= 0], default=-1)
     if i < 0:
         raise RuntimeError(f"Zapier: no data in reply: {text[:300]}")
     return json.JSONDecoder().raw_decode(text[i:])[0]
@@ -127,6 +127,17 @@ def set_privacy(vid, privacy):
 
 
 if __name__ == "__main__":  # python studio/zapier.py check  -> is the Zapier connection working? (read-only)
+    sid, _ = _post({"jsonrpc": "2.0", "id": 1, "method": "initialize",
+                    "params": {"protocolVersion": "2025-06-18", "capabilities": {},
+                               "clientInfo": {"name": "money-machines-studio", "version": "1"}}})
+    _post({"jsonrpc": "2.0", "method": "notifications/initialized"}, sid)
+    _, lst = _post({"jsonrpc": "2.0", "id": 3, "method": "tools/list"}, sid)
+    print("tools on this server:", [t["name"] for t in ((lst or {}).get("result") or {}).get("tools", [])])
+    for args in ({"selected_api": YT}, {"selected_api": YT, "action": "upload_video"}):
+        try:
+            print("inspect", args, "->", json.dumps(tool("inspect_zapier_actions", args))[:600])
+        except Exception as e:
+            print("inspect", args, "->", e)
     r = tool("inspect_zapier_actions", {"selected_api": YT, "action": "upload_video"})
     print("Zapier connection works; YouTube upload is enabled." if "upload_video" in json.dumps(r)
           else f"Connected, but YouTube upload isn't enabled on this Zapier server: {str(r)[:300]}")
