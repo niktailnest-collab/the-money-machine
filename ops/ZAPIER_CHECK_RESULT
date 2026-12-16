@@ -1,0 +1,11 @@
+Wed Dec 16 10:04:13 UTC 2026
+Traceback (most recent call last):
+  File "/home/runner/work/the-money-machine/the-money-machine/studio/zapier.py", line 130, in <module>
+    r = tool("inspect_zapier_actions", {"selected_api": YT, "action": "upload_video"})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/the-money-machine/the-money-machine/studio/zapier.py", line 61, in tool
+    return _first_json(text)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/the-money-machine/the-money-machine/studio/zapier.py", line 44, in _first_json
+    raise RuntimeError(f"Zapier: no data in reply: {text[:300]}")
+RuntimeError: Zapier: no data in reply: []
