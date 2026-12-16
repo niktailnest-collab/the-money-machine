@@ -3281,39 +3281,42 @@
   "https://www.starterstory.com/typingmind-breakdown"
  ],
  "recap": [
-  "Quit a high-paying corporate job to become an indie hacker.",
-  "Built and sold several small macOS and Twitter tools.",
-  "Launched TypingMind as a professional interface for AI APIs.",
-  "Invested in enterprise compliance to secure large B2B contracts.",
-  "Scaled the business to over $1 million in annual revenue."
+  "Tony quit his $100k/year job and built a static web app.",
+  "He launched TypingMind, hit $22,000 in revenue in seven days.",
+  "He added subscription features and secured enterprise compliance.",
+  "TypingMind grew to over $1 million annual revenue."
  ],
  "trailer": {
-  "hook": "From corporate employee to million-dollar AI founder",
+  "hook": "From solo dev to $1M AI startup",
   "segments": [
    [
     [
+     "A04",
+     "A05",
+     "A06",
+     "A07"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
+     "B09",
+     "B10",
+     "B11",
+     "B12"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
      "D07",
-     "D08"
-    ],
-    "crop",
-    0.5,
-    null
-   ],
-   [
-    [
-     "D10",
-     "D11",
-     "D12"
-    ],
-    "crop",
-    0.5,
-    null
-   ],
-   [
-    [
-     "D19",
-     "D20",
-     "D21"
+     "D08",
+     "D09",
+     "D10"
     ],
     "crop",
     0.5,
@@ -3323,7 +3326,8 @@
     [
      "E10",
      "E11",
-     "E12"
+     "E12",
+     "E13"
     ],
     "crop",
     0.5,
@@ -3331,9 +3335,10 @@
    ],
    [
     [
+     "F20",
+     "F21",
      "F22",
-     "F23",
-     "F24"
+     "F23"
     ],
     "crop",
     0.5,
@@ -3341,9 +3346,10 @@
    ],
    [
     [
-     "G28",
-     "G29",
-     "G30"
+     "G10",
+     "G11",
+     "G12",
+     "G13"
     ],
     "crop",
     0.5,

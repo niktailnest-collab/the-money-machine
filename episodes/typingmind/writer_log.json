@@ -1,5 +1,5 @@
 {
- "made": "2026-12-16T00:18:39.953219+00:00",
+ "made": "2026-12-16T00:36:46.325319+00:00",
  "recipe": {
   "structure": "chronological",
   "voice_of_story": "minimal_narration",
@@ -74,6 +74,7 @@
   "round": 1
  },
  "problems": [
+  "the script didn't reach the quality bar (judge average 6.75, lowest 5.0, policy 9)",
   "chapter 5: numbers ['22000'] are not in the cited facts ['C016', 'C018']: It did. Revenue was $10,000 on 10 March and jumped to $22,00"
  ],
  "chapter_problems": {
