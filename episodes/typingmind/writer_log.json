@@ -1,5 +1,5 @@
 {
- "made": "2026-12-16T00:46:04.819848+00:00",
+ "made": "2026-12-16T01:01:59.932929+00:00",
  "recipe": {
   "structure": "chronological",
   "voice_of_story": "minimal_narration",
@@ -73,7 +73,9 @@
   "judge_model": "gemini:gemini-3.8-flash",
   "round": 1
  },
- "problems": [],
+ "problems": [
+  "the script didn't reach the quality bar (judge average 6.75, lowest 5.0, policy 9)"
+ ],
  "chapter_problems": {
   "0": [],
   "1": [

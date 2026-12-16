@@ -3308,19 +3308,21 @@
   "https://www.starterstory.com/typingmind-breakdown"
  ],
  "recap": [
-  "Quit a high-paying corporate job to build indie software.",
-  "Launched several small tools and sold them for hundreds of thousands.",
-  "Built TypingMind as a professional interface for AI APIs.",
-  "Scaled the business from a viral launch to $1M in annual revenue.",
-  "Shifted to a B2B subscription model to ensure long-term stability."
+  "Quit his high-paying corporate software engineering job to build independent apps.",
+  "Created and successfully sold several software tools for six-figure exits.",
+  "Launched TypingMind as a static ChatGPT interface in just a few days.",
+  "Scaled TypingMind into a B2B SaaS platform generating over $1 million in annual revenue.",
+  "Automated new software projects by granting full hardware control to AI agents."
  ],
  "trailer": {
-  "hook": "From corporate salary to $1M AI business",
+  "hook": "How a solo developer built a million-dollar empire",
   "segments": [
    [
     [
-     "D07",
-     "D08"
+     "D01",
+     "D02",
+     "D03",
+     "D04"
     ],
     "crop",
     0.5,
@@ -3338,9 +3340,11 @@
    ],
    [
     [
-     "D19",
-     "D20",
-     "D21"
+     "E04",
+     "E05",
+     "E06",
+     "E07",
+     "E08"
     ],
     "crop",
     0.5,
@@ -3348,9 +3352,9 @@
    ],
    [
     [
-     "E08",
-     "E10",
-     "E15"
+     "E14",
+     "E15",
+     "E16"
     ],
     "crop",
     0.5,
@@ -3359,7 +3363,8 @@
    [
     [
      "F21",
-     "F22"
+     "F22",
+     "F23"
     ],
     "crop",
     0.5,
@@ -3367,7 +3372,10 @@
    ],
    [
     [
-     "G10"
+     "G20",
+     "G21",
+     "G22",
+     "G23"
     ],
     "crop",
     0.5,
