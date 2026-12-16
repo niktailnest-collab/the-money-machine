@@ -1,0 +1,35 @@
+name: Peek at a Kaggle job
+
+# Read-only: writes the status and the end of the log of Kaggle notebook <slug> (ops/KAGGLE_PEEK) to
+# ops/KAGGLE_PEEK_RESULT, so a failed or stuck job can be diagnosed without opening Kaggle.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["ops/KAGGLE_PEEK"]
+
+permissions:
+  contents: write
+
+jobs:
+  peek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q kaggle
+      - run: |
+          SLUG=$(head -1 ops/KAGGLE_PEEK | tr -d "[:space:]")
+          { date -u; echo "status: $(kaggle kernels status "${KAGGLE_USERNAME}/${SLUG}" 2>&1)"
+            mkdir -p out && python kaggle/fetch_out.py "${KAGGLE_USERNAME}/${SLUG}" out >/dev/null 2>&1 || true
+            find out -maxdepth 3 -type f | head -40
+            for f in $(find out -name "*.log" | head -3); do echo "== $f"; tail -c 3500 "$f"; done
+          } > /tmp/r.txt 2>&1
+          sed -i "s#${KAGGLE_KEY:-nokey}#<hidden>#g" /tmp/r.txt
+          cp /tmp/r.txt ops/KAGGLE_PEEK_RESULT
+          git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
+          git add ops/KAGGLE_PEEK_RESULT && git commit -m "Kaggle peek result" && \
+            (git pull --rebase -q && git push -q || (sleep 10; git pull --rebase -q && git push -q))
