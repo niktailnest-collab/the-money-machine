@@ -25,8 +25,9 @@ jobs:
           SLUG=$(head -1 ops/KAGGLE_PEEK | tr -d "[:space:]")
           { date -u; echo "status: $(kaggle kernels status "${KAGGLE_USERNAME}/${SLUG}" 2>&1)"
             mkdir -p out && python kaggle/fetch_out.py "${KAGGLE_USERNAME}/${SLUG}" out >/dev/null 2>&1 || true
-            find out -maxdepth 3 -type f | head -40
-            for f in $(find out -name "*.log" | head -3); do echo "== $f"; tail -c 3500 "$f"; done
+            echo "files by folder:"; find out -type f | sed 's#/[^/]*$##' | sort | uniq -c
+            du -sh out; cat out/out/stats.json 2>/dev/null | head -c 2000; echo
+            for f in $(find out -name "*.log"); do echo "== $f"; tr '\r' '\n' < "$f" | grep -v "it/s\|s/it\|Loading\|Fetching" | tail -n 40; done
           } > /tmp/r.txt 2>&1
           sed -i "s#${KAGGLE_KEY:-nokey}#<hidden>#g" /tmp/r.txt
           cp /tmp/r.txt ops/KAGGLE_PEEK_RESULT
