@@ -25,13 +25,13 @@ Format: structure = chronological, voice_of_story = minimal_narration, companion
 - **Tony Dinh**: "It's the story of how I quit my job ($100k/year) with no experience, foundation or advantage to build a profitable one-man business 3 years later."
 - **Narrator**: He quit his job on 20 September 2021.
 - **Leo**: So you just jumped off a cliff?
-- **Narrator**: Narrator: Not exactly; he had built up enough financial runway to leave his corporate job behind.
+- **Narrator**: Not exactly; he had built up enough financial runway to leave his corporate job behind.
 
 ## The Lean Experiment (October 2021 · Home office)
 - **Narrator**: Tony spent two weeks building DevUtils, a toolbox for macOS developers.
 - **Leo**: Two weeks? What's the business model?
 - **Tony Dinh**: A $9 one-time purchase.
-- **Leo**: Leo: Nine dollars one-off. You are selling developer software for the price of a sandwich. How does that scale?
+- **Leo**: Nine dollars one-off. You are selling developer software for the price of a sandwich. How does that scale?
 - **Tony Dinh**: I don't need a subscription to make a profit if the volume is there.
 - **Narrator**: He moved on to Black Magic, a tool for Twitter.
 - **Leo**: Another tool for a social network. What happens if the platform changes the rules?
@@ -67,7 +67,7 @@ Format: structure = chronological, voice_of_story = minimal_narration, companion
 - **Tony Dinh**: I added Stripe. It was $5 to remove the watermark.
 - **Leo**: Simple. So you're in the green?
 - **Tony Dinh**: Not even close. 900 videos were created in a week, but I was at a loss of about $200 for API fees and servers.
-- **Leo**: Leo: You're paying out of pocket to let strangers test AI models. That's a money pit, not a SaaS.
+- **Leo**: You're paying out of pocket to let strangers test AI models. That's a money pit, not a SaaS.
 - **Narrator**: But the transparency worked. By January 2023, the visibility attracted a buyer.
 - **Tony Dinh**: "Jan 2023: I got a $500K acquisition offer!"
 - **Leo**: $500K? You're insane if you don't take that. You could stop gambling on APIs.
@@ -117,7 +117,7 @@ Format: structure = chronological, voice_of_story = minimal_narration, companion
 - **Narrator**: It did. TypingMind hit #1 product of the day.
 - **Leo**: And the money?
 - **Narrator**: Revenue went from $10K to $22K in a day.
-- **Leo**: Leo: $22,000 in seven days. That is a massive return for a weekend prototype.
+- **Leo**: $22,000 in seven days. That is a massive return for a weekend prototype.
 - **Tony Dinh**: It's a static version.
 - **Leo**: I don't follow.
 - **Tony Dinh**: "That means it costs me almost nothing to host and run the app".

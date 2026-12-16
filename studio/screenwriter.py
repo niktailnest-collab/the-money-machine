@@ -848,7 +848,10 @@ def write(slug, notes="", judge_mode="inline"):
             if not isinstance(ptch, dict) or ptch.get("id") not in rows_by_id or not ptch.get("line"):
                 continue
             ch, r = rows_by_id[ptch["id"]]
-            new = dict(r, line=str(ptch["line"]))
+            txt = re.sub(r"\s*\[[^\]]*\]\s*", " ", str(ptch["line"])).strip()
+            while re.match(r"^[A-Z][A-Za-z .'\-]{0,30}(?:\s*\((?:thinking|quote)\))?\s*:\s", txt):  # "Leo: ..." -> "..."
+                txt = txt.split(":", 1)[1].strip()
+            new = dict(r, line=txt, src=r.get("src") or re.findall(r"C\d{3}", str(ptch["line"])))
             if not any(w == 3 for w, _ in chapter_problems([new], dict(ch, lines=1), research, set(), True)):
                 r["line"] = new["line"]
         if passes(j) or rnd == 2:

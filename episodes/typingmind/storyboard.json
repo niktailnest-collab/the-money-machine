@@ -861,8 +861,8 @@
   {
    "id": "A23",
    "spk": "narr",
-   "text": "Narrator: Not exactly; he had built up enough financial runway to leave his corporate job behind.",
-   "sub": "Narrator: Not exactly; he had built up enough financial runway to leave his corporate job behind.",
+   "text": "Not exactly; he had built up enough financial runway to leave his corporate job behind.",
+   "sub": "Not exactly; he had built up enough financial runway to leave his corporate job behind.",
    "ex": 0.6,
    "cfg": 0.35,
    "src": []
@@ -901,8 +901,8 @@
   {
    "id": "B04",
    "spk": "leo",
-   "text": "Leo: Nine dollars one-off. You are selling developer software for the price of a sandwich. How does that scale?",
-   "sub": "Leo: Nine dollars one-off. You are selling developer software for the price of a sandwich. How does that scale?",
+   "text": "Nine dollars one-off. You are selling developer software for the price of a sandwich. How does that scale?",
+   "sub": "Nine dollars one-off. You are selling developer software for the price of a sandwich. How does that scale?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -1252,8 +1252,8 @@
   {
    "id": "C14",
    "spk": "leo",
-   "text": "Leo: You're paying out of pocket to let strangers test AI models. That's a money pit, not a SaaS.",
-   "sub": "Leo: You're paying out of pocket to let strangers test AI models. That's a money pit, not a SaaS.",
+   "text": "You're paying out of pocket to let strangers test AI models. That's a money pit, not a SaaS.",
+   "sub": "You're paying out of pocket to let strangers test AI models. That's a money pit, not a SaaS.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -1731,8 +1731,8 @@
   {
    "id": "E19",
    "spk": "leo",
-   "text": "Leo: twenty-two thousand dollars in seven days. That is a massive return for a weekend prototype.",
-   "sub": "Leo: $22,000 in seven days. That is a massive return for a weekend prototype.",
+   "text": "twenty-two thousand dollars in seven days. That is a massive return for a weekend prototype.",
+   "sub": "$22,000 in seven days. That is a massive return for a weekend prototype.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
