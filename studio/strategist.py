@@ -283,9 +283,10 @@ def voice_energy():
 
 
 def record_use(slug):
-    """Called when a film is approved: which trial/kept rules it used (so results can judge them)."""
+    """Called when a film is approved: which trial/kept rules it was written with (so results can judge them)."""
     pb = load_playbook()
-    used = [r["id"] for r in pb["rules"] if r.get("status") in ("trial", "kept")]
+    p = os.path.join(ROOT, "episodes", slug, "storyboard.json")
+    used = json.load(open(p, encoding="utf-8")).get("playbook_rules", []) if os.path.exists(p) else []
     for r in pb["rules"]:
         if r["id"] in used and slug not in r.setdefault("tried_in", []):
             r["tried_in"].append(slug)

@@ -934,6 +934,7 @@ def write(slug, notes="", judge_mode="inline"):
           "chars": chars, "shots": library, "lines": lines, "beats": beats, "promise": sp.get("promise", ""),
           "main_question": sp.get("main_question", ""),
           "label": "Dramatised · real story · facts from public sources",
+          "playbook_rules": [r["id"] for r in strategist.load_playbook()["rules"] if r.get("status") in ("trial", "kept")],
           "disclaimer": (f"Dramatised retelling of {research['subject']}'s public story: people are shown as animated "
                          "characters; lines marked as quotes are their own words, other dialogue is dramatised. "
                          "Figures are as reported at the time. Not financial advice."),
