@@ -29,12 +29,13 @@
     "2026-12-14T20:26:51Z write",
     "2026-12-14T20:33:19Z script_review"
    ],
-   "step": "script_review",
+   "step": "stopped",
    "since": "2026-12-14T20:33:19Z",
    "run": null,
-   "waiting": "your OK on the script",
+   "waiting": null,
    "fails": 0,
-   "notes": "Use the explainer cards in media/ (media:illus_1.png, media:illus_2.png, media:illus_3.png) in step order while Mai explains how it works. They are our illustrations, never call them the app or its screen."
+   "notes": "Use the explainer cards in media/ (media:illus_1.png, media:illus_2.png, media:illus_3.png) in step order while Mai explains how it works. They are our illustrations, never call them the app or its screen.",
+   "note": "AI-tool Shorts are paused (owner, 15 Dec 2026)"
   },
   "typingmind": {
    "name": "Tony Dinh",
