@@ -93,11 +93,12 @@
     "2026-12-16T13:04:25Z paint",
     "2026-12-16T13:08:54Z pick",
     "2026-12-16T13:11:20Z paint",
-    "2026-12-16T13:18:00Z pick"
+    "2026-12-16T13:18:00Z pick",
+    "2026-12-16T13:20:25Z paint"
    ],
-   "step": "pick",
-   "since": "2026-12-16T13:18:00Z",
-   "run": 49805861919,
+   "step": "paint",
+   "since": "2026-12-16T13:20:25Z",
+   "run": 49806325692,
    "waiting": null,
    "notes": "",
    "note": "rebuilding the research and script writer first (audit 15 Dec)",
@@ -118,17 +119,7 @@
     "kaggle-film-typingmind-52"
    ],
    "kaggle_tag": "kaggle-film-typingmind-52",
-   "pending_shots": [
-    "a12",
-    "d02",
-    "d04",
-    "d06",
-    "d39",
-    "e53",
-    "e58",
-    "g82",
-    "g84"
-   ]
+   "redone": true
   },
   "photo-ai": {
    "name": "Pieter Levels",
