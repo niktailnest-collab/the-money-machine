@@ -1,5 +1,5 @@
 {
- "made": "2026-12-15T23:38:12.033940+00:00",
+ "made": "2026-12-15T23:47:38.071493+00:00",
  "recipe": {
   "structure": "chronological",
   "voice_of_story": "minimal_narration",
@@ -74,7 +74,7 @@
   "round": 1
  },
  "problems": [
-  "the script didn't reach the quality bar (judge average 6.75, lowest 5.0, policy 9)"
+  "chapter 5: numbers ['22000', '10000'] are not in the cited facts ['C018']: Revenue jumped from $10,000 to $22,000 in a day."
  ],
  "chapter_problems": {
   "0": [],
@@ -88,9 +88,13 @@
    "quote must be a complete spoken sentence (no trailing colon, link or emoji): \"On 2nd March, I registered the domain name typingmind.com ( - pick a cleaner part of their words or say it as a normal line"
   ],
   "4": [
-   "retells facts from earlier chapters ['C008', 'C014', 'C024', 'C025', 'C127']: move forward instead"
+   "numbers ['22000', '10000'] are not in the cited facts ['C018']: Revenue jumped from $10,000 to $22,000 in a day.",
+   "retells facts from earlier chapters ['C014', 'C024', 'C025', 'C127']: move forward instead",
+   "uses only 5 of the 11 planned facts"
   ],
-  "5": [],
+  "5": [
+   "nobody asks how / why / what it cost: the companion should press for specifics"
+  ],
   "6": [
    "uses only 14 of the 36 planned facts"
   ]
@@ -100,7 +104,10 @@
   "doesn't end on a turn ('but...' or an open question between the characters)",
   "nobody asks how / why / what it cost: the companion should press for specifics",
   "quote must be a complete spoken sentence (no trailing colon, link or emoji): \"On 2nd March, I registered the domain name typingmind.com ( - pick a cleaner part of their words or say it as a normal line",
-  "retells facts from earlier chapters ['C008', 'C014', 'C024', 'C025', 'C127']: move forward instead",
+  "numbers ['22000', '10000'] are not in the cited facts ['C018']: Revenue jumped from $10,000 to $22,000 in a day.",
+  "retells facts from earlier chapters ['C014', 'C024', 'C025', 'C127']: move forward instead",
+  "uses only 5 of the 11 planned facts",
+  "nobody asks how / why / what it cost: the companion should press for specifics",
   "uses only 14 of the 36 planned facts"
  ]
 }
