@@ -92,11 +92,12 @@
     "2026-12-16T10:42:46Z waiting_retry",
     "2026-12-16T13:04:25Z paint",
     "2026-12-16T13:08:54Z pick",
-    "2026-12-16T13:11:20Z paint"
+    "2026-12-16T13:11:20Z paint",
+    "2026-12-16T13:18:00Z pick"
    ],
-   "step": "paint",
-   "since": "2026-12-16T13:11:20Z",
-   "run": 49804585194,
+   "step": "pick",
+   "since": "2026-12-16T13:18:00Z",
+   "run": 49805861919,
    "waiting": null,
    "notes": "",
    "note": "rebuilding the research and script writer first (audit 15 Dec)",
@@ -113,9 +114,10 @@
     ]
    },
    "kaggle_tags": [
-    "kaggle-film-typingmind-51"
+    "kaggle-film-typingmind-51",
+    "kaggle-film-typingmind-52"
    ],
-   "kaggle_tag": "kaggle-film-typingmind-51",
+   "kaggle_tag": "kaggle-film-typingmind-52",
    "pending_shots": [
     "a12",
     "d02",
