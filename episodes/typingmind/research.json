@@ -47,7 +47,8 @@
    "url": "https://news.tonydinh.com/p/april-2024-updates-new-product-not-another-ai-wrapper",
    "source": "primary",
    "strong": true,
-   "id": "C001"
+   "id": "C001",
+   "about": "person"
   },
   {
    "claim": "Tony Dinh sold his previous business Black Magic in April 2023.",
@@ -65,7 +66,8 @@
    "url": "https://news.tonydinh.com/archive",
    "source": "primary",
    "strong": true,
-   "id": "C002"
+   "id": "C002",
+   "about": "Black Magic"
   },
   {
    "claim": "He received a $500K acquisition offer in January 2023.",
@@ -86,7 +88,8 @@
     "https://news.tonydinh.com/p/2023-recap"
    ],
    "strong": true,
-   "id": "C003"
+   "id": "C003",
+   "about": "person"
   },
   {
    "claim": "Tony turned 30 years old in December 2023.",
@@ -104,7 +107,8 @@
    "url": "https://news.tonydinh.com/p/2023-recap",
    "source": "primary",
    "strong": true,
-   "id": "C004"
+   "id": "C004",
+   "about": "person"
   },
   {
    "claim": "He built a new app called voicedual.com that lets users change their voice using AI.",
@@ -122,7 +126,8 @@
    "url": "https://news.tonydinh.com/p/2023-recap",
    "source": "primary",
    "strong": true,
-   "id": "C005"
+   "id": "C005",
+   "about": "voicedual.com"
   },
   {
    "claim": "The initial version used a private API from ElevenLabs for speech‑to‑speech.",
@@ -140,7 +145,8 @@
    "url": "https://news.tonydinh.com/p/2023-recap",
    "source": "primary",
    "strong": true,
-   "id": "C006"
+   "id": "C006",
+   "about": "voicedual.com"
   },
   {
    "claim": "When ElevenLabs had not released a public API, he switched to resemble.ai’s API.",
@@ -158,7 +164,8 @@
    "url": "https://news.tonydinh.com/p/2023-recap",
    "source": "primary",
    "strong": true,
-   "id": "C007"
+   "id": "C007",
+   "about": "voicedual.com"
   },
   {
    "claim": "He added Stripe payments to charge $5 to remove the watermark.",
@@ -176,7 +183,8 @@
    "url": "https://news.tonydinh.com/p/2023-recap",
    "source": "primary",
    "strong": true,
-   "id": "C008"
+   "id": "C008",
+   "about": "voicedual.com"
   },
   {
    "claim": "About 900 videos were created in a week, resulting in a $200 loss from API and server costs.",
@@ -194,7 +202,8 @@
    "url": "https://news.tonydinh.com/p/2023-recap",
    "source": "primary",
    "strong": true,
-   "id": "C009"
+   "id": "C009",
+   "about": "voicedual.com"
   },
   {
    "claim": "He sold Black Magic for $128K in April 2023.",
@@ -212,7 +221,8 @@
    "url": "https://news.tonydinh.com/p/2023-recap",
    "source": "primary",
    "strong": true,
-   "id": "C010"
+   "id": "C010",
+   "about": "Black Magic"
   },
   {
    "claim": "Tony started working on TypingMind at the beginning of March after noticing pain points with ChatGPT's UI.",
@@ -230,7 +240,8 @@
    "url": "https://news.tonydinh.com/p/making-22k-in-7-days-the-story?medium=trendsvc_indiehackers&source=trendsvc",
    "source": "primary",
    "strong": true,
-   "id": "C011"
+   "id": "C011",
+   "about": "TypingMind"
   },
   {
    "claim": "He registered the domain typingmind.com on 2 March 2023.",
@@ -251,7 +262,8 @@
     "https://news.tonydinh.com/p/making-22k-in-7-days-the-story"
    ],
    "strong": true,
-   "id": "C012"
+   "id": "C012",
+   "about": "TypingMind"
   },
   {
    "claim": "The first version of TypingMind was finished and shared on Twitter on 6 March 2023.",
@@ -272,7 +284,8 @@
     "https://news.tonydinh.com/p/making-22k-in-7-days-the-story"
    ],
    "strong": true,
-   "id": "C013"
+   "id": "C013",
+   "about": "TypingMind"
   },
   {
    "claim": "He added a payment option and made his first sale on 6 March 2023.",
@@ -290,7 +303,8 @@
    "url": "https://news.tonydinh.com/p/making-22k-in-7-days-the-story?medium=trendsvc_indiehackers&source=trendsvc",
    "source": "primary",
    "strong": true,
-   "id": "C014"
+   "id": "C014",
+   "about": "TypingMind"
   },
   {
    "claim": "Within one day of launch, TypingMind generated $1,000 in revenue.",
@@ -308,7 +322,8 @@
    "url": "https://news.tonydinh.com/p/making-22k-in-7-days-the-story?medium=trendsvc_indiehackers&source=trendsvc",
    "source": "primary",
    "strong": true,
-   "id": "C015"
+   "id": "C015",
+   "about": "TypingMind"
   },
   {
    "claim": "By 10 March 2023, revenue reached $10,000.",
@@ -329,7 +344,8 @@
     "https://news.tonydinh.com/p/making-22k-in-7-days-the-story"
    ],
    "strong": true,
-   "id": "C016"
+   "id": "C016",
+   "about": "TypingMind"
   },
   {
    "claim": "99% of sales came from his Twitter reach.",
@@ -347,7 +363,8 @@
    "url": "https://news.tonydinh.com/p/making-22k-in-7-days-the-story?medium=trendsvc_indiehackers&source=trendsvc",
    "source": "primary",
    "strong": true,
-   "id": "C017"
+   "id": "C017",
+   "about": "TypingMind"
   },
   {
    "claim": "Revenue jumped from $10K to $22K in one day after the Product Hunt launch.",
@@ -368,7 +385,8 @@
     "https://www.starterstory.com/businesses/typingmind/growth-channels"
    ],
    "strong": true,
-   "id": "C018"
+   "id": "C018",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind is a static web app with no backend, server, or database, using users' own OpenAI API keys.",
@@ -386,7 +404,8 @@
    "url": "https://news.tonydinh.com/p/making-22k-in-7-days-the-story?medium=trendsvc_indiehackers&source=trendsvc",
    "source": "primary",
    "strong": true,
-   "id": "C019"
+   "id": "C019",
+   "about": "TypingMind"
   },
   {
    "claim": "He charges a one-time purchase price for TypingMind, avoiding recurring costs.",
@@ -404,7 +423,8 @@
    "url": "https://news.tonydinh.com/p/making-22k-in-7-days-the-story?medium=trendsvc_indiehackers&source=trendsvc",
    "source": "primary",
    "strong": true,
-   "id": "C020"
+   "id": "C020",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony hired a freelancer to work on TypingMind, making it no longer a one-man show.",
@@ -422,7 +442,8 @@
    "url": "https://news.tonydinh.com/p/making-22k-in-7-days-the-story?medium=trendsvc_indiehackers&source=trendsvc",
    "source": "primary",
    "strong": true,
-   "id": "C021"
+   "id": "C021",
+   "about": "TypingMind"
   },
   {
    "claim": "Twitter announced a new minimum API price of $42,000 per month, affecting his other product Black Magic.",
@@ -443,7 +464,8 @@
     "https://news.tonydinh.com/p/making-22k-in-7-days-the-story"
    ],
    "strong": true,
-   "id": "C022"
+   "id": "C022",
+   "about": "Black Magic"
   },
   {
    "claim": "TypingMind reached $1 million in annual revenue.",
@@ -461,7 +483,8 @@
    "url": "https://news.tonydinh.com/p/nov-2024-my-first-million?ref=vanja.io",
    "source": "primary",
    "strong": true,
-   "id": "C023"
+   "id": "C023",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind was launched in March 2023.",
@@ -482,7 +505,8 @@
     "https://news.tonydinh.com/p/nov-2024-my-first-million"
    ],
    "strong": true,
-   "id": "C024"
+   "id": "C024",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind generated $22,000 in revenue during its first 7 days.",
@@ -500,7 +524,8 @@
    "url": "https://news.tonydinh.com/p/nov-2024-my-first-million?ref=vanja.io",
    "source": "primary",
    "strong": true,
-   "id": "C025"
+   "id": "C025",
+   "about": "TypingMind"
   },
   {
    "claim": "It took 20 months to reach $1 million in revenue.",
@@ -518,7 +543,8 @@
    "url": "https://news.tonydinh.com/p/nov-2024-my-first-million?ref=vanja.io",
    "source": "primary",
    "strong": true,
-   "id": "C026"
+   "id": "C026",
+   "about": "TypingMind"
   },
   {
    "claim": "One-time purchase revenue accounts for approximately 50% of monthly total revenue.",
@@ -539,7 +565,8 @@
     "https://news.tonydinh.com/p/nov-2024-my-first-million"
    ],
    "strong": true,
-   "id": "C027"
+   "id": "C027",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony Dinh previously built a startup called BlackMagic.",
@@ -557,7 +584,8 @@
    "url": "https://news.tonydinh.com/p/nov-2024-my-first-million?ref=vanja.io",
    "source": "primary",
    "strong": true,
-   "id": "C028"
+   "id": "C028",
+   "about": "BlackMagic"
   },
   {
    "claim": "TypingMind Custom is the product used for B2B sales.",
@@ -575,7 +603,8 @@
    "url": "https://news.tonydinh.com/p/nov-2024-my-first-million?ref=vanja.io",
    "source": "primary",
    "strong": true,
-   "id": "C029"
+   "id": "C029",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony Dinh closed a 3,000-seat enterprise deal.",
@@ -597,7 +626,8 @@
     "https://news.tonydinh.com/p/nov-2024-my-first-million"
    ],
    "strong": true,
-   "id": "C030"
+   "id": "C030",
+   "about": "TypingMind"
   },
   {
    "claim": "Enterprises use TypingMind as the front end for internal AI platforms.",
@@ -615,7 +645,8 @@
    "url": "https://news.tonydinh.com/p/nov-2024-my-first-million?ref=vanja.io",
    "source": "primary",
    "strong": true,
-   "id": "C031"
+   "id": "C031",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony Dinh is attempting to sell TypingMind Custom in Vietnam.",
@@ -633,7 +664,8 @@
    "url": "https://news.tonydinh.com/p/nov-2024-my-first-million?ref=vanja.io",
    "source": "primary",
    "strong": true,
-   "id": "C032"
+   "id": "C032",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony Dinh partners with resellers to sell TypingMind under their own brand.",
@@ -651,7 +683,8 @@
    "url": "https://news.tonydinh.com/p/nov-2024-my-first-million?ref=vanja.io",
    "source": "primary",
    "strong": true,
-   "id": "C033"
+   "id": "C033",
+   "about": "TypingMind"
   },
   {
    "claim": "The reseller model is currently working successfully in some regions.",
@@ -669,7 +702,8 @@
    "url": "https://news.tonydinh.com/p/nov-2024-my-first-million?ref=vanja.io",
    "source": "primary",
    "strong": true,
-   "id": "C034"
+   "id": "C034",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony Dinh spent over $20,000 on compliance and certificates for B2B sales.",
@@ -687,7 +721,8 @@
    "url": "https://news.tonydinh.com/p/nov-2024-my-first-million?ref=vanja.io",
    "source": "primary",
    "strong": true,
-   "id": "C035"
+   "id": "C035",
+   "about": "person"
   },
   {
    "claim": "TypingMind is SOC 2 Type II compliant.",
@@ -705,7 +740,8 @@
    "url": "https://news.tonydinh.com/p/nov-2024-my-first-million?ref=vanja.io",
    "source": "primary",
    "strong": true,
-   "id": "C036"
+   "id": "C036",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind is HIPAA compliant.",
@@ -723,7 +759,8 @@
    "url": "https://news.tonydinh.com/p/nov-2024-my-first-million?ref=vanja.io",
    "source": "primary",
    "strong": true,
-   "id": "C037"
+   "id": "C037",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind is GDPR compliant.",
@@ -741,7 +778,8 @@
    "url": "https://news.tonydinh.com/p/nov-2024-my-first-million?ref=vanja.io",
    "source": "primary",
    "strong": true,
-   "id": "C038"
+   "id": "C038",
+   "about": "TypingMind"
   },
   {
    "claim": "The primary growth driver is the individual version sold via one-time purchases.",
@@ -759,7 +797,8 @@
    "url": "https://news.tonydinh.com/p/nov-2024-my-first-million?ref=vanja.io",
    "source": "primary",
    "strong": true,
-   "id": "C039"
+   "id": "C039",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind is frequently mentioned positively on Reddit.",
@@ -777,7 +816,8 @@
    "url": "https://news.tonydinh.com/p/nov-2024-my-first-million?ref=vanja.io",
    "source": "primary",
    "strong": true,
-   "id": "C040"
+   "id": "C040",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony Dinh stopped running paid ads and sponsorships due to poor results.",
@@ -795,7 +835,8 @@
    "url": "https://news.tonydinh.com/p/nov-2024-my-first-million?ref=vanja.io",
    "source": "primary",
    "strong": true,
-   "id": "C041"
+   "id": "C041",
+   "about": "person"
   },
   {
    "claim": "Tony Dinh works approximately 4 hours a day.",
@@ -813,7 +854,8 @@
    "url": "https://news.tonydinh.com/p/nov-2024-my-first-million?ref=vanja.io",
    "source": "primary",
    "strong": true,
-   "id": "C042"
+   "id": "C042",
+   "about": "person"
   },
   {
    "claim": "Tony Dinh is hiring a Sales Closer.",
@@ -831,7 +873,8 @@
    "url": "https://news.tonydinh.com/p/nov-2024-my-first-million?ref=vanja.io",
    "source": "primary",
    "strong": true,
-   "id": "C043"
+   "id": "C043",
+   "about": "person"
   },
   {
    "claim": "Tony Dinh is working with a design agency for UI/UX improvements.",
@@ -849,7 +892,8 @@
    "url": "https://news.tonydinh.com/p/nov-2024-my-first-million?ref=vanja.io",
    "source": "primary",
    "strong": true,
-   "id": "C044"
+   "id": "C044",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind reached $1M in revenue in the last 12 months",
@@ -867,7 +911,8 @@
    "url": "https://news.tonydinh.com/p/nov-2024-my-first-million",
    "source": "primary",
    "strong": true,
-   "id": "C045"
+   "id": "C045",
+   "about": "TypingMind"
   },
   {
    "claim": "It took 20 months to reach $1M",
@@ -885,7 +930,8 @@
    "url": "https://news.tonydinh.com/p/nov-2024-my-first-million",
    "source": "primary",
    "strong": true,
-   "id": "C046"
+   "id": "C046",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind started as a one-time purchase product",
@@ -906,7 +952,8 @@
     "https://www.starterstory.com/businesses/typingmind"
    ],
    "strong": true,
-   "id": "C047"
+   "id": "C047",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind has been converting customers to a Team version for subscription revenue",
@@ -924,7 +971,8 @@
    "url": "https://news.tonydinh.com/p/nov-2024-my-first-million",
    "source": "primary",
    "strong": true,
-   "id": "C048"
+   "id": "C048",
+   "about": "TypingMind"
   },
   {
    "claim": "B2B sales involve long video calls and large contracts",
@@ -942,7 +990,8 @@
    "url": "https://news.tonydinh.com/p/nov-2024-my-first-million",
    "source": "primary",
    "strong": true,
-   "id": "C049"
+   "id": "C049",
+   "about": "TypingMind"
   },
   {
    "claim": "Spent over $20K on compliance and certificates",
@@ -960,7 +1009,8 @@
    "url": "https://news.tonydinh.com/p/nov-2024-my-first-million",
    "source": "primary",
    "strong": true,
-   "id": "C050"
+   "id": "C050",
+   "about": "person"
   },
   {
    "claim": "TypingMind is SOC 2 Type II, HIPAA, and GDPR compliant",
@@ -978,7 +1028,8 @@
    "url": "https://news.tonydinh.com/p/nov-2024-my-first-million",
    "source": "primary",
    "strong": true,
-   "id": "C051"
+   "id": "C051",
+   "about": "TypingMind"
   },
   {
    "claim": "Primary growth driver is individual version sales",
@@ -996,7 +1047,8 @@
    "url": "https://news.tonydinh.com/p/nov-2024-my-first-million",
    "source": "primary",
    "strong": true,
-   "id": "C052"
+   "id": "C052",
+   "about": "TypingMind"
   },
   {
    "claim": "Paid ads and sponsorships were ineffective",
@@ -1014,7 +1066,8 @@
    "url": "https://news.tonydinh.com/p/nov-2024-my-first-million",
    "source": "primary",
    "strong": true,
-   "id": "C053"
+   "id": "C053",
+   "about": "person"
   },
   {
    "claim": "Plan to hire a Sales Closer and a design agency for UI/UX audit",
@@ -1032,7 +1085,8 @@
    "url": "https://news.tonydinh.com/p/nov-2024-my-first-million",
    "source": "primary",
    "strong": true,
-   "id": "C054"
+   "id": "C054",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony Dinh co-hosted an offline event with 10 indie hackers in a villa in Da Nang city in November last year.",
@@ -1050,7 +1104,8 @@
    "url": "https://news.tonydinh.com/p/im-on-product-hunt-updates-jun-2026",
    "source": "primary",
    "strong": true,
-   "id": "C055"
+   "id": "C055",
+   "about": "person"
   },
   {
    "claim": "The Hacker Residency Group Batch 2026 was held in May 2026 in a villa in Da Nang.",
@@ -1068,7 +1123,8 @@
    "url": "https://news.tonydinh.com/p/im-on-product-hunt-updates-jun-2026",
    "source": "primary",
    "strong": true,
-   "id": "C056"
+   "id": "C056",
+   "about": "person"
   },
   {
    "claim": "The residency program included guests such as OG Tibo Maker, Eugene, Irfan, Jonathan, and Bhanu.",
@@ -1086,7 +1142,8 @@
    "url": "https://news.tonydinh.com/p/im-on-product-hunt-updates-jun-2026",
    "source": "primary",
    "strong": true,
-   "id": "C057"
+   "id": "C057",
+   "about": "person"
   },
   {
    "claim": "Tony learned a monetization strategy from Eugene’s Outrank product.",
@@ -1104,7 +1161,8 @@
    "url": "https://news.tonydinh.com/p/im-on-product-hunt-updates-jun-2026",
    "source": "primary",
    "strong": true,
-   "id": "C058"
+   "id": "C058",
+   "about": "Outrank"
   },
   {
    "claim": "Tony learned to use Claude Code to build iOS apps from Irfan.",
@@ -1122,7 +1180,8 @@
    "url": "https://news.tonydinh.com/p/im-on-product-hunt-updates-jun-2026",
    "source": "primary",
    "strong": true,
-   "id": "C059"
+   "id": "C059",
+   "about": "person"
   },
   {
    "claim": "Tony bought a Mac Mini to run Claude Code with full machine permissions.",
@@ -1140,7 +1199,8 @@
    "url": "https://news.tonydinh.com/p/im-on-product-hunt-updates-jun-2026",
    "source": "primary",
    "strong": true,
-   "id": "C060"
+   "id": "C060",
+   "about": "person"
   },
   {
    "claim": "Claude Code was given a Google account to register other accounts such as GitHub, Vercel, and Fastmail.",
@@ -1158,7 +1218,8 @@
    "url": "https://news.tonydinh.com/p/im-on-product-hunt-updates-jun-2026",
    "source": "primary",
    "strong": true,
-   "id": "C061"
+   "id": "C061",
+   "about": "person"
   },
   {
    "claim": "Tony used the official Telegram MCP to talk to Claude Code remotely from his phone.",
@@ -1176,7 +1237,8 @@
    "url": "https://news.tonydinh.com/p/im-on-product-hunt-updates-jun-2026",
    "source": "primary",
    "strong": true,
-   "id": "C062"
+   "id": "C062",
+   "about": "person"
   },
   {
    "claim": "Tony built several iOS apps end-to-end via Telegram and pushed them to the App Store.",
@@ -1194,7 +1256,8 @@
    "url": "https://news.tonydinh.com/p/im-on-product-hunt-updates-jun-2026",
    "source": "primary",
    "strong": true,
-   "id": "C063"
+   "id": "C063",
+   "about": "person"
   },
   {
    "claim": "Tony Dinh has been discussing building an email app for at least three years.",
@@ -1212,7 +1275,8 @@
    "url": "https://news.tonydinh.com/p/im-building-a-new-email-client",
    "source": "primary",
    "strong": true,
-   "id": "C064"
+   "id": "C064",
+   "about": "person"
   },
   {
    "claim": "He has been experimenting with prototypes for the past year.",
@@ -1230,7 +1294,8 @@
    "url": "https://news.tonydinh.com/p/im-building-a-new-email-client",
    "source": "primary",
    "strong": true,
-   "id": "C065"
+   "id": "C065",
+   "about": "person"
   },
   {
    "claim": "He uses the app himself and has shown it to friends for feedback.",
@@ -1248,7 +1313,8 @@
    "url": "https://news.tonydinh.com/p/im-building-a-new-email-client",
    "source": "primary",
    "strong": true,
-   "id": "C066"
+   "id": "C066",
+   "about": "person"
   },
   {
    "claim": "He plans to release a public beta version of the new email client, called Midday, in December 2025.",
@@ -1266,7 +1332,8 @@
    "url": "https://news.tonydinh.com/p/im-building-a-new-email-client",
    "source": "primary",
    "strong": true,
-   "id": "C067"
+   "id": "C067",
+   "about": "Midday"
   },
   {
    "claim": "Tony Dinh has been working on TypingMind and traveling/surfing in the past few months.",
@@ -1284,7 +1351,8 @@
    "url": "https://news.tonydinh.com/p/oct-2025-updates-code-money-and-travel",
    "source": "primary",
    "strong": true,
-   "id": "C068"
+   "id": "C068",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony Dinh added multi-model parallel chat mode to TypingMind since the beginning of the year.",
@@ -1302,7 +1370,8 @@
    "url": "https://news.tonydinh.com/p/oct-2025-updates-code-money-and-travel",
    "source": "primary",
    "strong": true,
-   "id": "C069"
+   "id": "C069",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind generates approximately $130,000 to $160,000 per month in revenue.",
@@ -1320,7 +1389,8 @@
    "url": "https://news.tonydinh.com/p/oct-2025-updates-code-money-and-travel",
    "source": "primary",
    "strong": true,
-   "id": "C070"
+   "id": "C070",
+   "about": "TypingMind"
   },
   {
    "claim": "Recurring revenue from the B2B Team version exceeds 50% of TypingMind's monthly revenue.",
@@ -1338,7 +1408,8 @@
    "url": "https://news.tonydinh.com/p/oct-2025-updates-code-money-and-travel",
    "source": "primary",
    "strong": true,
-   "id": "C071"
+   "id": "C071",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony Dinh is no longer dependent on one-time purchases of the personal version of TypingMind.",
@@ -1356,7 +1427,8 @@
    "url": "https://news.tonydinh.com/p/oct-2025-updates-code-money-and-travel",
    "source": "primary",
    "strong": true,
-   "id": "C072"
+   "id": "C072",
+   "about": "TypingMind"
   },
   {
    "claim": "Most of TypingMind's sales come from word-of-mouth.",
@@ -1374,7 +1446,8 @@
    "url": "https://news.tonydinh.com/p/oct-2025-updates-code-money-and-travel",
    "source": "primary",
    "strong": true,
-   "id": "C073"
+   "id": "C073",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony Dinh spent $600 on a paid ad campaign which resulted in only 2 conversions.",
@@ -1392,7 +1465,8 @@
    "url": "https://news.tonydinh.com/p/oct-2025-updates-code-money-and-travel",
    "source": "primary",
    "strong": true,
-   "id": "C074"
+   "id": "C074",
+   "about": "person"
   },
   {
    "claim": "Tony Dinh believes other marketing channels have not worked for him so far.",
@@ -1410,7 +1484,8 @@
    "url": "https://news.tonydinh.com/p/oct-2025-updates-code-money-and-travel",
    "source": "primary",
    "strong": true,
-   "id": "C075"
+   "id": "C075",
+   "about": "person"
   },
   {
    "claim": "TypingMind has helped Tony Dinh reach financial independence for the past 2 years.",
@@ -1428,7 +1503,8 @@
    "url": "https://news.tonydinh.com/p/oct-2025-updates-code-money-and-travel",
    "source": "primary",
    "strong": true,
-   "id": "C076"
+   "id": "C076",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony Dinh reached $5,000/month in 2022 from his previous product, Black Magic.",
@@ -1446,7 +1522,8 @@
    "url": "https://news.tonydinh.com/p/oct-2025-updates-code-money-and-travel",
    "source": "primary",
    "strong": true,
-   "id": "C077"
+   "id": "C077",
+   "about": "Black Magic"
   },
   {
    "claim": "After reaching $5,000/month in 2022, Tony Dinh reduced his working hours to about 4 hours a day.",
@@ -1464,7 +1541,8 @@
    "url": "https://news.tonydinh.com/p/oct-2025-updates-code-money-and-travel",
    "source": "primary",
    "strong": true,
-   "id": "C078"
+   "id": "C078",
+   "about": "person"
   },
   {
    "claim": "TypingMind makes more than $1 million a year.",
@@ -1482,7 +1560,8 @@
    "url": "https://news.tonydinh.com/p/oct-2025-updates-code-money-and-travel",
    "source": "primary",
    "strong": true,
-   "id": "C079"
+   "id": "C079",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony Dinh has been creating software since he was 15 years old.",
@@ -1500,7 +1579,8 @@
    "url": "https://news.tonydinh.com/p/oct-2025-updates-code-money-and-travel",
    "source": "primary",
    "strong": true,
-   "id": "C080"
+   "id": "C080",
+   "about": "person"
   },
   {
    "claim": "Tony Dinh and his wife visited Korea, Taiwan, France, Switzerland, Spain, and Australia this year.",
@@ -1518,7 +1598,8 @@
    "url": "https://news.tonydinh.com/p/oct-2025-updates-code-money-and-travel",
    "source": "primary",
    "strong": true,
-   "id": "C081"
+   "id": "C081",
+   "about": "person"
   },
   {
    "claim": "Tony Dinh met David and Travis in Da Nang, Vietnam, earlier this year.",
@@ -1536,7 +1617,8 @@
    "url": "https://news.tonydinh.com/p/oct-2025-updates-code-money-and-travel",
    "source": "primary",
    "strong": true,
-   "id": "C082"
+   "id": "C082",
+   "about": "person"
   },
   {
    "claim": "Tony Dinh joined and supported a project to run a 1-month Hacker Residency in Da Nang.",
@@ -1554,7 +1636,8 @@
    "url": "https://news.tonydinh.com/p/oct-2025-updates-code-money-and-travel",
    "source": "primary",
    "strong": true,
-   "id": "C083"
+   "id": "C083",
+   "about": "person"
   },
   {
    "claim": "The group rented a villa and invited 10 indie hackers to build products for the residency.",
@@ -1572,7 +1655,8 @@
    "url": "https://news.tonydinh.com/p/oct-2025-updates-code-money-and-travel",
    "source": "primary",
    "strong": true,
-   "id": "C084"
+   "id": "C084",
+   "about": "person"
   },
   {
    "claim": "The Hacker Residency in Da Nang is scheduled to happen in November 2025.",
@@ -1590,7 +1674,8 @@
    "url": "https://news.tonydinh.com/p/oct-2025-updates-code-money-and-travel",
    "source": "primary",
    "strong": true,
-   "id": "C085"
+   "id": "C085",
+   "about": "person"
   },
   {
    "claim": "Tony Dinh announced he is finishing his indie book.",
@@ -1608,7 +1693,8 @@
    "url": "https://news.tonydinh.com/p/jun-2025-update-finishing-my-book",
    "source": "primary",
    "strong": true,
-   "id": "C086"
+   "id": "C086",
+   "about": "person"
   },
   {
    "claim": "The book will be officially released in July 2025.",
@@ -1626,7 +1712,8 @@
    "url": "https://news.tonydinh.com/p/jun-2025-update-finishing-my-book",
    "source": "primary",
    "strong": true,
-   "id": "C087"
+   "id": "C087",
+   "about": "person"
   },
   {
    "claim": "The book is priced at $24 for pre-orders.",
@@ -1644,7 +1731,8 @@
    "url": "https://news.tonydinh.com/p/jun-2025-update-finishing-my-book",
    "source": "primary",
    "strong": true,
-   "id": "C088"
+   "id": "C088",
+   "about": "person"
   },
   {
    "claim": "Pre-order customers will receive a survey link to shape the book.",
@@ -1662,7 +1750,8 @@
    "url": "https://news.tonydinh.com/p/jun-2025-update-finishing-my-book",
    "source": "primary",
    "strong": true,
-   "id": "C089"
+   "id": "C089",
+   "about": "person"
   },
   {
    "claim": "Customers who pre-order before 21 June 2025 and submit the survey will receive a preview version by 22 June 2025.",
@@ -1680,7 +1769,8 @@
    "url": "https://news.tonydinh.com/p/jun-2025-update-finishing-my-book",
    "source": "primary",
    "strong": true,
-   "id": "C090"
+   "id": "C090",
+   "about": "person"
   },
   {
    "claim": "Tony Dinh has sent early drafts to friends for feedback and rewrote the book at least twice.",
@@ -1698,7 +1788,8 @@
    "url": "https://news.tonydinh.com/p/jun-2025-update-finishing-my-book",
    "source": "primary",
    "strong": true,
-   "id": "C091"
+   "id": "C091",
+   "about": "person"
   },
   {
    "claim": "Tony Dinh traveled to Bali and Sydney during March-April 2024.",
@@ -1716,7 +1807,8 @@
    "url": "https://news.tonydinh.com/p/april-2024-updates-new-product",
    "source": "primary",
    "strong": true,
-   "id": "C092"
+   "id": "C092",
+   "about": "person"
   },
   {
    "claim": "Tony Dinh shipped a new product while at Hackagu in Bali.",
@@ -1734,7 +1826,8 @@
    "url": "https://news.tonydinh.com/p/april-2024-updates-new-product",
    "source": "primary",
    "strong": true,
-   "id": "C093"
+   "id": "C093",
+   "about": "person"
   },
   {
    "claim": "Tony Dinh spent approximately $2,000 on a LinkedIn Ads experiment that generated $0 revenue.",
@@ -1752,7 +1845,8 @@
    "url": "https://news.tonydinh.com/p/april-2024-updates-new-product",
    "source": "primary",
    "strong": true,
-   "id": "C094"
+   "id": "C094",
+   "about": "person"
   },
   {
    "claim": "Tony Dinh concluded that LinkedIn Ads are difficult to target his desired audience.",
@@ -1770,7 +1864,8 @@
    "url": "https://news.tonydinh.com/p/april-2024-updates-new-product",
    "source": "primary",
    "strong": true,
-   "id": "C095"
+   "id": "C095",
+   "about": "person"
   },
   {
    "claim": "Tony Dinh plans to try Facebook Ads next time.",
@@ -1788,7 +1883,8 @@
    "url": "https://news.tonydinh.com/p/april-2024-updates-new-product",
    "source": "primary",
    "strong": true,
-   "id": "C096"
+   "id": "C096",
+   "about": "person"
   },
   {
    "claim": "Tony Dinh’s wife helped him start a YouTube channel for Typing Mind.",
@@ -1806,7 +1902,8 @@
    "url": "https://news.tonydinh.com/p/april-2024-updates-new-product",
    "source": "primary",
    "strong": true,
-   "id": "C097"
+   "id": "C097",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony Dinh moved subscription revenue from Lemon Squeezy to Stripe.",
@@ -1824,7 +1921,8 @@
    "url": "https://news.tonydinh.com/p/april-2024-updates-new-product",
    "source": "primary",
    "strong": true,
-   "id": "C098"
+   "id": "C098",
+   "about": "person"
   },
   {
    "claim": "Tony Dinh cited Lemon Squeezy’s limited subscription analytics as the reason for the switch.",
@@ -1842,7 +1940,8 @@
    "url": "https://news.tonydinh.com/p/april-2024-updates-new-product",
    "source": "primary",
    "strong": true,
-   "id": "C099"
+   "id": "C099",
+   "about": "person"
   },
   {
    "claim": "Tony Dinh created a new micro SaaS product called image.social to automate open‑graph image creation.",
@@ -1860,7 +1959,8 @@
    "url": "https://news.tonydinh.com/p/april-2024-updates-new-product",
    "source": "primary",
    "strong": true,
-   "id": "C100"
+   "id": "C100",
+   "about": "image.social"
   },
   {
    "claim": "image.social is currently in beta and will be launched in the next weeks.",
@@ -1878,7 +1978,8 @@
    "url": "https://news.tonydinh.com/p/april-2024-updates-new-product",
    "source": "primary",
    "strong": true,
-   "id": "C101"
+   "id": "C101",
+   "about": "image.social"
   },
   {
    "claim": "Typing Mind reached $500K in total revenue in February 2024 after one year of building.",
@@ -1896,7 +1997,8 @@
    "url": "https://news.tonydinh.com/p/500k-milestone-my-reflections-after",
    "source": "primary",
    "strong": true,
-   "id": "C102"
+   "id": "C102",
+   "about": "TypingMind"
   },
   {
    "claim": "Typing Mind was released five days after OpenAI announced the API.",
@@ -1914,7 +2016,8 @@
    "url": "https://news.tonydinh.com/p/500k-milestone-my-reflections-after",
    "source": "primary",
    "strong": true,
-   "id": "C103"
+   "id": "C103",
+   "about": "TypingMind"
   },
   {
    "claim": "The app sold well initially because it was a one‑time purchase.",
@@ -1932,7 +2035,8 @@
    "url": "https://news.tonydinh.com/p/500k-milestone-my-reflections-after",
    "source": "primary",
    "strong": true,
-   "id": "C104"
+   "id": "C104",
+   "about": "TypingMind"
   },
   {
    "claim": "The static version of Typing Mind costs almost nothing to host and run.",
@@ -1950,7 +2054,8 @@
    "url": "https://news.tonydinh.com/p/500k-milestone-my-reflections-after",
    "source": "primary",
    "strong": true,
-   "id": "C105"
+   "id": "C105",
+   "about": "TypingMind"
   },
   {
    "claim": "A Cloud Sync & Backup server was added as a subscription source.",
@@ -1968,7 +2073,8 @@
    "url": "https://news.tonydinh.com/p/500k-milestone-my-reflections-after",
    "source": "primary",
    "strong": true,
-   "id": "C106"
+   "id": "C106",
+   "about": "TypingMind"
   },
   {
    "claim": "Typing Mind Custom requires a subscription and includes an additional training data limit plan.",
@@ -1986,7 +2092,8 @@
    "url": "https://news.tonydinh.com/p/500k-milestone-my-reflections-after",
    "source": "primary",
    "strong": true,
-   "id": "C107"
+   "id": "C107",
+   "about": "TypingMind"
   },
   {
    "claim": "The subscription part of Typing Mind reached $15K MRR in February 2024.",
@@ -2004,7 +2111,8 @@
    "url": "https://news.tonydinh.com/p/500k-milestone-my-reflections-after",
    "source": "primary",
    "strong": true,
-   "id": "C108"
+   "id": "C108",
+   "about": "TypingMind"
   },
   {
    "claim": "The author sold Xnapper to a buyer in February 2024.",
@@ -2022,7 +2130,8 @@
    "url": "https://news.tonydinh.com/p/500k-milestone-my-reflections-after",
    "source": "primary",
    "strong": true,
-   "id": "C109"
+   "id": "C109",
+   "about": "Xnapper"
   },
   {
    "claim": "The author works remotely from a coffee shop in Bangkok.",
@@ -2037,7 +2146,8 @@
    "url": "https://news.tonydinh.com/p/500k-milestone-my-reflections-after",
    "source": "primary",
    "strong": true,
-   "id": "C110"
+   "id": "C110",
+   "about": "person"
   },
   {
    "claim": "Tony Dinh built a macOS screenshot app called Xnapper that generates beautiful screenshots for social media",
@@ -2055,7 +2165,8 @@
    "url": "https://news.ycombinator.com/threads?id=trungdq88",
    "source": "primary",
    "strong": true,
-   "id": "C111"
+   "id": "C111",
+   "about": "Xnapper"
   },
   {
    "claim": "The app is a static web app that can be hosted by the user and stores data locally",
@@ -2073,7 +2184,8 @@
    "url": "https://news.ycombinator.com/threads?id=trungdq88",
    "source": "primary",
    "strong": true,
-   "id": "C112"
+   "id": "C112",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony Dinh sold a $14K MRR business for $128K due to Twitter API pricing changes",
@@ -2091,7 +2203,8 @@
    "url": "https://news.ycombinator.com/threads?id=trungdq88",
    "source": "primary",
    "strong": true,
-   "id": "C113"
+   "id": "C113",
+   "about": "person"
   },
   {
    "claim": "Tony Dinh is the developer of the app typingmind.com.",
@@ -2109,7 +2222,8 @@
    "url": "https://news.ycombinator.com/threads?id=trungdq88",
    "source": "primary",
    "strong": true,
-   "id": "C114"
+   "id": "C114",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony Dinh is writing the final chapter of his book, myindiebook.com, for an official release in July.",
@@ -2127,7 +2241,8 @@
    "url": "https://news.ycombinator.com/threads?id=trungdq88",
    "source": "primary",
    "strong": true,
-   "id": "C115"
+   "id": "C115",
+   "about": "person"
   },
   {
    "claim": "Tony Dinh quit his job which paid $100k/year.",
@@ -2145,7 +2260,8 @@
    "url": "https://news.ycombinator.com/threads?id=trungdq88",
    "source": "primary",
    "strong": true,
-   "id": "C116"
+   "id": "C116",
+   "about": "person"
   },
   {
    "claim": "Tony Dinh had no experience, foundation, or advantage when he started.",
@@ -2163,7 +2279,8 @@
    "url": "https://news.ycombinator.com/threads?id=trungdq88",
    "source": "primary",
    "strong": true,
-   "id": "C117"
+   "id": "C117",
+   "about": "person"
   },
   {
    "claim": "Tony Dinh built a profitable one-man business three years after quitting his job.",
@@ -2181,7 +2298,8 @@
    "url": "https://news.ycombinator.com/threads?id=trungdq88",
    "source": "primary",
    "strong": true,
-   "id": "C118"
+   "id": "C118",
+   "about": "person"
   },
   {
    "claim": "Tony Dinh built a browser game called survive10waves.com using AI with zero game dev experience.",
@@ -2199,7 +2317,8 @@
    "url": "https://news.ycombinator.com/threads?id=trungdq88",
    "source": "primary",
    "strong": true,
-   "id": "C119"
+   "id": "C119",
+   "about": "survive10waves.com"
   },
   {
    "claim": "Tony Dinh is trying to publish the game survive10waves.com on Steam.",
@@ -2217,7 +2336,8 @@
    "url": "https://news.ycombinator.com/threads?id=trungdq88",
    "source": "primary",
    "strong": true,
-   "id": "C120"
+   "id": "C120",
+   "about": "survive10waves.com"
   },
   {
    "claim": "Tony Dinh built ClipAudit to detect and conceal API keys and secrets from the clipboard.",
@@ -2235,7 +2355,8 @@
    "url": "https://news.ycombinator.com/threads?id=trungdq88",
    "source": "primary",
    "strong": true,
-   "id": "C121"
+   "id": "C121",
+   "about": "ClipAudit"
   },
   {
    "claim": "Tony Dinh uses ClipAudit to replace Alfred and Raycast as his clipboard manager.",
@@ -2253,7 +2374,8 @@
    "url": "https://news.ycombinator.com/threads?id=trungdq88",
    "source": "primary",
    "strong": true,
-   "id": "C122"
+   "id": "C122",
+   "about": "ClipAudit"
   },
   {
    "claim": "Tony Dinh built a small water simulation using p5.js.",
@@ -2271,7 +2393,8 @@
    "url": "https://news.ycombinator.com/threads?id=trungdq88",
    "source": "primary",
    "strong": true,
-   "id": "C123"
+   "id": "C123",
+   "about": "person"
   },
   {
    "claim": "Tony Dinh started working on a new product at the beginning of March 2023.",
@@ -2289,7 +2412,8 @@
    "url": "https://news.tonydinh.com/p/making-22k-in-7-days-the-story",
    "source": "primary",
    "strong": true,
-   "id": "C124"
+   "id": "C124",
+   "about": "TypingMind"
   },
   {
    "claim": "The first sale was made on 6 March 2023 via lmsqueezy.",
@@ -2307,7 +2431,8 @@
    "url": "https://news.tonydinh.com/p/making-22k-in-7-days-the-story",
    "source": "primary",
    "strong": true,
-   "id": "C125"
+   "id": "C125",
+   "about": "TypingMind"
   },
   {
    "claim": "Revenue reached $1K within one day after launch.",
@@ -2325,7 +2450,8 @@
    "url": "https://news.tonydinh.com/p/making-22k-in-7-days-the-story",
    "source": "primary",
    "strong": true,
-   "id": "C126"
+   "id": "C126",
+   "about": "TypingMind"
   },
   {
    "claim": "On 11 March 2023, TypingMind was launched on Product Hunt and reached #1 product of the day.",
@@ -2343,7 +2469,8 @@
    "url": "https://news.tonydinh.com/p/making-22k-in-7-days-the-story",
    "source": "primary",
    "strong": true,
-   "id": "C127"
+   "id": "C127",
+   "about": "TypingMind"
   },
   {
    "claim": "Revenue after the Product Hunt launch reached $22.7K.",
@@ -2361,7 +2488,8 @@
    "url": "https://news.tonydinh.com/p/making-22k-in-7-days-the-story",
    "source": "primary",
    "strong": true,
-   "id": "C128"
+   "id": "C128",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind is a one-time purchase software that uses a static web app with no backend or database.",
@@ -2379,7 +2507,8 @@
    "url": "https://news.tonydinh.com/p/making-22k-in-7-days-the-story",
    "source": "primary",
    "strong": true,
-   "id": "C129"
+   "id": "C129",
+   "about": "TypingMind"
   },
   {
    "claim": "The product’s pricing model is a one-time purchase rather than a monthly subscription.",
@@ -2397,7 +2526,8 @@
    "url": "https://news.tonydinh.com/p/making-22k-in-7-days-the-story",
    "source": "primary",
    "strong": true,
-   "id": "C130"
+   "id": "C130",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony Dinh’s audience on Twitter and his newsletter are his main distribution channels.",
@@ -2415,7 +2545,8 @@
    "url": "https://news.tonydinh.com/p/making-22k-in-7-days-the-story",
    "source": "primary",
    "strong": true,
-   "id": "C131"
+   "id": "C131",
+   "about": "person"
   },
   {
    "claim": "Tony Dinh’s product Black Magic currently makes about $16K MRR.",
@@ -2433,7 +2564,8 @@
    "url": "https://news.tonydinh.com/p/making-22k-in-7-days-the-story",
    "source": "primary",
    "strong": true,
-   "id": "C132"
+   "id": "C132",
+   "about": "Black Magic"
   },
   {
    "claim": "Tony Dinh is in an acquisition process for Black Magic to merge it into a larger Twitter product.",
@@ -2451,7 +2583,8 @@
    "url": "https://news.tonydinh.com/p/making-22k-in-7-days-the-story",
    "source": "primary",
    "strong": true,
-   "id": "C133"
+   "id": "C133",
+   "about": "Black Magic"
   },
   {
    "claim": "Tony Dinh announced that TypingMind launched on March 2, 2023.",
@@ -2469,7 +2602,8 @@
    "url": "https://news.tonydinh.com/p/april-2024-updates-new-product-not-another-ai-wrapper",
    "source": "primary",
    "strong": true,
-   "id": "C134"
+   "id": "C134",
+   "about": "TypingMind"
   },
   {
    "claim": "He posted an early‑bird license announcement for TypingMind on March 9, 2023.",
@@ -2487,7 +2621,8 @@
    "url": "https://news.tonydinh.com/p/april-2024-updates-new-product-not-another-ai-wrapper",
    "source": "primary",
    "strong": true,
-   "id": "C135"
+   "id": "C135",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony Dinh reported reaching a $500K milestone after one year of building TypingMind on February 25, 2024.",
@@ -2505,7 +2640,8 @@
    "url": "https://news.tonydinh.com/p/april-2024-updates-new-product-not-another-ai-wrapper",
    "source": "primary",
    "strong": true,
-   "id": "C136"
+   "id": "C136",
+   "about": "TypingMind"
   },
   {
    "claim": "He announced that TypingMind generated $1M in annual revenue in November 2024.",
@@ -2523,7 +2659,8 @@
    "url": "https://news.tonydinh.com/p/april-2024-updates-new-product-not-another-ai-wrapper",
    "source": "primary",
    "strong": true,
-   "id": "C137"
+   "id": "C137",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony Dinh shared that he obtained SOC 2 certification as an indie hacker on July 25, 2024.",
@@ -2541,7 +2678,8 @@
    "url": "https://news.tonydinh.com/p/april-2024-updates-new-product-not-another-ai-wrapper",
    "source": "primary",
    "strong": true,
-   "id": "C138"
+   "id": "C138",
+   "about": "person"
   },
   {
    "claim": "He posted an update about traveling to Bali and Sydney and new product news on April 2024.",
@@ -2559,7 +2697,8 @@
    "url": "https://news.tonydinh.com/p/april-2024-updates-new-product-not-another-ai-wrapper",
    "source": "primary",
    "strong": true,
-   "id": "C139"
+   "id": "C139",
+   "about": "person"
   },
   {
    "claim": "Tony Dinh announced a 6‑figure exit of his previous business in May 2023.",
@@ -2577,7 +2716,8 @@
    "url": "https://news.tonydinh.com/p/april-2024-updates-new-product-not-another-ai-wrapper",
    "source": "primary",
    "strong": true,
-   "id": "C140"
+   "id": "C140",
+   "about": "person"
   },
   {
    "claim": "TypingMind was announced as live on March 11, 2023.",
@@ -2595,7 +2735,8 @@
    "url": "https://news.tonydinh.com/archive",
    "source": "primary",
    "strong": true,
-   "id": "C141"
+   "id": "C141",
+   "about": "TypingMind"
   },
   {
    "claim": "An early‑bird license for TypingMind was promoted on March 9, 2023, ahead of a Product Hunt launch.",
@@ -2613,7 +2754,8 @@
    "url": "https://news.tonydinh.com/archive",
    "source": "primary",
    "strong": true,
-   "id": "C142"
+   "id": "C142",
+   "about": "TypingMind"
   },
   {
    "claim": "In February 2023 he integrated the Twitter API and ChatGPT API into his work.",
@@ -2631,7 +2773,8 @@
    "url": "https://news.tonydinh.com/archive",
    "source": "primary",
    "strong": true,
-   "id": "C143"
+   "id": "C143",
+   "about": "person"
   },
   {
    "claim": "By November 2024 TypingMind generated $1M in annual revenue and added B2B sales, SOC 2 certification, and resellers.",
@@ -2649,7 +2792,8 @@
    "url": "https://news.tonydinh.com/archive",
    "source": "primary",
    "strong": true,
-   "id": "C144"
+   "id": "C144",
+   "about": "TypingMind"
   },
   {
    "claim": "He documented the cost and process of obtaining SOC 2 certification in July 2024.",
@@ -2667,7 +2811,8 @@
    "url": "https://news.tonydinh.com/archive",
    "source": "primary",
    "strong": true,
-   "id": "C145"
+   "id": "C145",
+   "about": "person"
   },
   {
    "claim": "In August 2023 he posted a $6K MRR update, indicating recurring revenue after earlier setbacks.",
@@ -2685,7 +2830,8 @@
    "url": "https://news.tonydinh.com/archive",
    "source": "primary",
    "strong": true,
-   "id": "C146"
+   "id": "C146",
+   "about": "person"
   },
   {
    "claim": "He announced a $22K revenue in 7 days story in April 2023.",
@@ -2703,7 +2849,8 @@
    "url": "https://news.tonydinh.com/archive",
    "source": "primary",
    "strong": true,
-   "id": "C147"
+   "id": "C147",
+   "about": "TypingMind"
   },
   {
    "claim": "By June 2025 he was building a new email client, showing diversification beyond TypingMind.",
@@ -2721,7 +2868,8 @@
    "url": "https://news.tonydinh.com/archive",
    "source": "primary",
    "strong": true,
-   "id": "C148"
+   "id": "C148",
+   "about": "another product's name"
   },
   {
    "claim": "TypingMind installs a skill straight from its GitHub folder and stores the result locally.",
@@ -2739,7 +2887,8 @@
    "url": "https://www.typingmind.com/skills/tamirdresher-blog-writing",
    "source": "primary",
    "strong": true,
-   "id": "C149"
+   "id": "C149",
+   "about": "TypingMind"
   },
   {
    "claim": "The Blog Writing skill can be enabled in any TypingMind chat after installation.",
@@ -2757,7 +2906,8 @@
    "url": "https://www.typingmind.com/skills/tamirdresher-blog-writing",
    "source": "primary",
    "strong": true,
-   "id": "C150"
+   "id": "C150",
+   "about": "TypingMind"
   },
   {
    "claim": "The skill is plain Markdown instructions, not provider‑specific code, so it works with GPT, Claude, Gemini, Grok, DeepSeek, Mistral, Llama, or a local model.",
@@ -2775,7 +2925,8 @@
    "url": "https://www.typingmind.com/skills/tamirdresher-blog-writing",
    "source": "primary",
    "strong": true,
-   "id": "C151"
+   "id": "C151",
+   "about": "TypingMind"
   },
   {
    "claim": "The skill costs no tokens until it is actually used.",
@@ -2793,7 +2944,8 @@
    "url": "https://www.typingmind.com/skills/tamirdresher-blog-writing",
    "source": "primary",
    "strong": true,
-   "id": "C152"
+   "id": "C152",
+   "about": "TypingMind"
   },
   {
    "claim": "The skill is open source and published on GitHub under the MIT license.",
@@ -2811,7 +2963,8 @@
    "url": "https://www.typingmind.com/skills/tamirdresher-blog-writing",
    "source": "primary",
    "strong": true,
-   "id": "C153"
+   "id": "C153",
+   "about": "TypingMind"
   },
   {
    "claim": "Installation steps include opening Plugins → Skills, choosing “Install from GitHub”, pasting the skill folder URL, and confirming.",
@@ -2829,7 +2982,8 @@
    "url": "https://www.typingmind.com/skills/tamirdresher-blog-writing",
    "source": "primary",
    "strong": true,
-   "id": "C154"
+   "id": "C154",
+   "about": "TypingMind"
   },
   {
    "claim": "The skill can be used with any agent that reads the Agent Skills format by copying the folder into the agent's skills directory.",
@@ -2847,7 +3001,8 @@
    "url": "https://www.typingmind.com/skills/tamirdresher-blog-writing",
    "source": "primary",
    "strong": true,
-   "id": "C155"
+   "id": "C155",
+   "about": "TypingMind"
   },
   {
    "claim": "GPT-6.3 Astra is now available on TypingMind through OpenAI, OpenRouter and Vercel AI Gateway (including Vercel Fast).",
@@ -2865,7 +3020,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C156"
+   "id": "C156",
+   "about": "TypingMind"
   },
   {
    "claim": "Requests over 272K input tokens cost $16 input / $60 output per 1M tokens.",
@@ -2883,7 +3039,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C157"
+   "id": "C157",
+   "about": "TypingMind"
   },
   {
    "claim": "You can now add Claude models from Amazon Bedrock as custom models on TypingMind.",
@@ -2901,7 +3058,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C158"
+   "id": "C158",
+   "about": "TypingMind"
   },
   {
    "claim": "Memory now lives in Settings → Account & Data, next to your other account settings.",
@@ -2919,7 +3077,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C159"
+   "id": "C159",
+   "about": "TypingMind"
   },
   {
    "claim": "The AI agent editor has a new look that makes building agents easier.",
@@ -2937,7 +3096,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C160"
+   "id": "C160",
+   "about": "TypingMind"
   },
   {
    "claim": "Gemini Nano Banana 3 is now in the Google model list and can make transparent backgrounds, split an image into layers, select objects and keep edits consistent across turns.",
@@ -2955,7 +3115,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C161"
+   "id": "C161",
+   "about": "TypingMind"
   },
   {
    "claim": "If an MCP server needs sign-in for only some tools, you can now sign in right from the chat.",
@@ -2973,7 +3134,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C162"
+   "id": "C162",
+   "about": "TypingMind"
   },
   {
    "claim": "License Manager lets you manage your license from one page, email yourself the key, see devices and sign out any of them.",
@@ -2991,7 +3153,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C163"
+   "id": "C163",
+   "about": "TypingMind"
   },
   {
    "claim": "SubQ Savant 1.4 is now available on TypingMind and reads up to 4M tokens in one request and accepts images and PDFs.",
@@ -3009,7 +3172,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C164"
+   "id": "C164",
+   "about": "TypingMind"
   },
   {
    "claim": "Amazon Bedrock can be used as an AI provider on TypingMind by adding your Bedrock API key in Models → API keys.",
@@ -3027,7 +3191,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C165"
+   "id": "C165",
+   "about": "TypingMind"
   },
   {
    "claim": "Group analytics adds a new Groups tab in Analytics showing usage by user group with filters, charts, table and PDF export.",
@@ -3045,7 +3210,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C166"
+   "id": "C166",
+   "about": "TypingMind"
   },
   {
    "claim": "You can add NVIDIA hosted API models as custom models by setting the endpoint to https://integrate.api.nvidia.com/v1/chat/completions and enabling Route requests via TypingMind Cloud.",
@@ -3063,7 +3229,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C167"
+   "id": "C167",
+   "about": "TypingMind"
   },
   {
    "claim": "Gemini 4 Hydrogen is now available on TypingMind with a 1,048,576-token context and is also available through OpenRouter.",
@@ -3085,7 +3252,8 @@
     "https://typingmind.com/changelog"
    ],
    "strong": true,
-   "id": "C168"
+   "id": "C168",
+   "about": "TypingMind"
   },
   {
    "claim": "Claude Fable 5.2 is now available on TypingMind as Anthropic's model for demanding reasoning and long‑horizon agentic work with a 1,000,000-token context.",
@@ -3103,7 +3271,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C169"
+   "id": "C169",
+   "about": "TypingMind"
   },
   {
    "claim": "Settings → Text-to-speech now has a Volume slider.",
@@ -3121,7 +3290,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C170"
+   "id": "C170",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind added a volume slider in Settings to control the loudness of spoken replies.",
@@ -3139,7 +3309,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C171"
+   "id": "C171",
+   "about": "TypingMind"
   },
   {
    "claim": "The text-to-speech volume setting is saved separately for each device.",
@@ -3157,7 +3328,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C172"
+   "id": "C172",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind's text-to-speech feature works with ElevenLabs, OpenAI, and the browser's Web Speech API.",
@@ -3175,7 +3347,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C173"
+   "id": "C173",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind added support for GPT Image 2.6 to generate and edit images.",
@@ -3193,7 +3366,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C174"
+   "id": "C174",
+   "about": "TypingMind"
   },
   {
    "claim": "Users must use their own OpenAI API key to utilize the GPT Image plugin.",
@@ -3211,7 +3385,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C175"
+   "id": "C175",
+   "about": "TypingMind"
   },
   {
    "claim": "The GPT Image plugin supports output formats including PNG, JPEG, WebP, GIF, and SVG.",
@@ -3229,7 +3404,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C176"
+   "id": "C176",
+   "about": "TypingMind"
   },
   {
    "claim": "GIF and SVG output formats require the GPT Image 2.6 model.",
@@ -3247,7 +3423,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C177"
+   "id": "C177",
+   "about": "TypingMind"
   },
   {
    "claim": "ElevenLabs text-to-speech in TypingMind now includes the Eleven v4 model.",
@@ -3265,7 +3442,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C178"
+   "id": "C178",
+   "about": "TypingMind"
   },
   {
    "claim": "Custom Email Sender via SMTP is being deprecated on TypingMind Team.",
@@ -3283,7 +3461,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C179"
+   "id": "C179",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind Team emails will switch to TypingMind's internal email system on November 30, 2026.",
@@ -3301,7 +3480,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C180"
+   "id": "C180",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind added a Message Display section to control how chat responses are streamed and rendered.",
@@ -3319,7 +3499,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C181"
+   "id": "C181",
+   "about": "TypingMind"
   },
   {
    "claim": "Enabling streaming for AI responses makes cost estimation less accurate.",
@@ -3337,7 +3518,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C182"
+   "id": "C182",
+   "about": "TypingMind"
   },
   {
    "claim": "Workspace owners and admins can now sign in using their Google account.",
@@ -3355,7 +3537,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C183"
+   "id": "C183",
+   "about": "TypingMind"
   },
   {
    "claim": "GPT-6.1 Terra is available on TypingMind with a 1,050,000-token context.",
@@ -3373,7 +3556,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C184"
+   "id": "C184",
+   "about": "TypingMind"
   },
   {
    "claim": "Custom models using the Cline API can now route through TypingMind Cloud.",
@@ -3391,7 +3575,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C185"
+   "id": "C185",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind added extended prompt caching for supported OpenAI models, allowing 12-hour caching.",
@@ -3409,7 +3594,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C186"
+   "id": "C186",
+   "about": "TypingMind"
   },
   {
    "claim": "Extended prompt caching costs more than the standard option.",
@@ -3427,7 +3613,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C187"
+   "id": "C187",
+   "about": "TypingMind"
   },
   {
    "claim": "DeepSeek V4.1 Flash 1017 replaced the previous V4.1 Flash model with the same ID.",
@@ -3445,7 +3632,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C188"
+   "id": "C188",
+   "about": "TypingMind"
   },
   {
    "claim": "The API price for DeepSeek V4.1 Flash 1017 remains unchanged from the previous version.",
@@ -3463,7 +3651,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C189"
+   "id": "C189",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind Teams admins can now install multiple MCP servers at once.",
@@ -3481,7 +3670,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C190"
+   "id": "C190",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind added a new admin Memory page to control user memory scopes.",
@@ -3499,7 +3689,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C191"
+   "id": "C191",
+   "about": "TypingMind"
   },
   {
    "claim": "User memories in TypingMind are never shared between users, even with the same agent.",
@@ -3517,7 +3708,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C192"
+   "id": "C192",
+   "about": "TypingMind"
   },
   {
    "claim": "Claude prompt caching in TypingMind reuses agent instructions across all chats to avoid re-caching costs.",
@@ -3535,7 +3727,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C193"
+   "id": "C193",
+   "about": "TypingMind"
   },
   {
    "claim": "Users are no longer charged to cache the same agent context every time they open a chat.",
@@ -3553,7 +3746,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C194"
+   "id": "C194",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind can now natively display Mermaid diagrams without needing a plugin.",
@@ -3571,7 +3765,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C195"
+   "id": "C195",
+   "about": "TypingMind"
   },
   {
    "claim": "Gemini 4 Argon is available on TypingMind as Google’s flagship reasoning model.",
@@ -3589,7 +3784,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C196"
+   "id": "C196",
+   "about": "TypingMind"
   },
   {
    "claim": "Meta’s Muse Wonder model is available on TypingMind with a 1M context window.",
@@ -3607,7 +3803,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C197"
+   "id": "C197",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind added support for memory so the AI can remember context about the user",
@@ -3625,7 +3822,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C198"
+   "id": "C198",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind updated its plugin system to improve image and file handling",
@@ -3643,7 +3841,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C199"
+   "id": "C199",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind introduced a new feature to manage generated images and chat files across plugins",
@@ -3661,7 +3860,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C200"
+   "id": "C200",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind added a new attachment parameter type for plugins",
@@ -3679,7 +3879,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C201"
+   "id": "C201",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind released GPT Image 2.5 which can edit any image in the current chat",
@@ -3697,7 +3898,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C202"
+   "id": "C202",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind added a new feature to share artifacts with a public link",
@@ -3715,7 +3917,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C203"
+   "id": "C203",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind added new AI models such as Claude Sonnet 5.5 and GPT-6 Sol",
@@ -3733,7 +3936,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C204"
+   "id": "C204",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind added new AI models such as GPT-6 Sol and GPT-6 Luna",
@@ -3751,7 +3955,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C205"
+   "id": "C205",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind introduced Plugin Presets to save favorite plugins and switch with one click",
@@ -3769,7 +3974,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C206"
+   "id": "C206",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind added new quality options for GPT Image 2.5",
@@ -3787,7 +3993,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C207"
+   "id": "C207",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind added support for DeepSeek V4 Flash Vision Exp and Ox Alpha",
@@ -3805,7 +4012,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C208"
+   "id": "C208",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind added GLM-5.3 across multiple providers",
@@ -3823,7 +4031,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C209"
+   "id": "C209",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind added Gemini 3.7 Flash",
@@ -3841,7 +4050,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C210"
+   "id": "C210",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind added Kimi K3 via multiple AI providers",
@@ -3859,7 +4069,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C211"
+   "id": "C211",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind added new Max reasoning effort option for supported AI models",
@@ -3877,7 +4088,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C212"
+   "id": "C212",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind added provider tool support for xAI models",
@@ -3895,7 +4107,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C213"
+   "id": "C213",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind added support for more AI providers including Fireworks, Chutes, Novita, Minimax, Vercel and Xiaomi",
@@ -3913,7 +4126,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C214"
+   "id": "C214",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind added Agent Skills support",
@@ -3931,7 +4145,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C215"
+   "id": "C215",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind added Claude Opus 4.8 to its platform",
@@ -3949,7 +4164,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C216"
+   "id": "C216",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind introduced a referral program granting free cloud storage",
@@ -3967,7 +4183,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C217"
+   "id": "C217",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind expanded official model support to include OpenRouter, DeepInfra, DeepSeek, Groq, Mistral, Moonshot, Perplexity, xAI, and Z.ai",
@@ -3985,7 +4202,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C218"
+   "id": "C218",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind updated its Admin Analytics dashboard with new metrics and export options",
@@ -4003,7 +4221,8 @@
    "url": "https://typingmind.com/changelog",
    "source": "primary",
    "strong": true,
-   "id": "C219"
+   "id": "C219",
+   "about": "TypingMind"
   },
   {
    "claim": "ClipAudit detects and scrubs secrets out of shell history for bash and zsh.",
@@ -4021,7 +4240,8 @@
    "url": "https://news.ycombinator.com/threads?id=trungdq88",
    "source": "primary",
    "strong": true,
-   "id": "C220"
+   "id": "C220",
+   "about": "ClipAudit"
   },
   {
    "claim": "ClipAudit auto-clears secrets from the clipboard after 90 seconds and requires Touch ID for re-access.",
@@ -4039,7 +4259,8 @@
    "url": "https://news.ycombinator.com/threads?id=trungdq88",
    "source": "primary",
    "strong": true,
-   "id": "C221"
+   "id": "C221",
+   "about": "ClipAudit"
   },
   {
    "claim": "ClipAudit performs 100% offline, on-device processing and encrypts data with macOS Keychain.",
@@ -4057,7 +4278,8 @@
    "url": "https://news.ycombinator.com/threads?id=trungdq88",
    "source": "primary",
    "strong": true,
-   "id": "C222"
+   "id": "C222",
+   "about": "ClipAudit"
   },
   {
    "claim": "The first sale was a significant milestone for the founder.",
@@ -4075,7 +4297,8 @@
    "url": "https://www.starterstory.com/businesses/typingmind/growth-channels",
    "source": "reputable",
    "strong": true,
-   "id": "C223"
+   "id": "C223",
+   "about": "person"
   },
   {
    "claim": "The product reached #1 product of the day on Product Hunt on 11 March 2023.",
@@ -4093,7 +4316,8 @@
    "url": "https://www.starterstory.com/businesses/typingmind/growth-channels",
    "source": "reputable",
    "strong": true,
-   "id": "C224"
+   "id": "C224",
+   "about": "TypingMind"
   },
   {
    "claim": "He launched a weekly newsletter with 6,000+ subscribers.",
@@ -4111,7 +4335,8 @@
    "url": "https://www.starterstory.com/businesses/typingmind/growth-channels",
    "source": "reputable",
    "strong": true,
-   "id": "C225"
+   "id": "C225",
+   "about": "person"
   },
   {
    "claim": "He tried Google paid ads, SEO articles, and sponsorships with limited long-term results.",
@@ -4129,7 +4354,8 @@
    "url": "https://www.starterstory.com/businesses/typingmind/growth-channels",
    "source": "reputable",
    "strong": true,
-   "id": "C226"
+   "id": "C226",
+   "about": "person"
   },
   {
    "claim": "Tony Dinh was born in 1993 and is a Vietnamese indie developer.",
@@ -4147,7 +4373,8 @@
    "url": "https://www.indiehackers.com/post/he-made-45k-month-with-chatgpt-tony-dinh-s-story-c40283745c",
    "source": "reputable",
    "strong": true,
-   "id": "C227"
+   "id": "C227",
+   "about": "person"
   },
   {
    "claim": "In early 2020, the COVID pandemic forced many to work remotely, which led Tony to become interested in indie development.",
@@ -4165,7 +4392,8 @@
    "url": "https://www.indiehackers.com/post/he-made-45k-month-with-chatgpt-tony-dinh-s-story-c40283745c",
    "source": "reputable",
    "strong": true,
-   "id": "C228"
+   "id": "C228",
+   "about": "person"
   },
   {
    "claim": "Tony discovered IndieHackers and listened to their podcast, which inspired him.",
@@ -4183,7 +4411,8 @@
    "url": "https://www.indiehackers.com/post/he-made-45k-month-with-chatgpt-tony-dinh-s-story-c40283745c",
    "source": "reputable",
    "strong": true,
-   "id": "C229"
+   "id": "C229",
+   "about": "person"
   },
   {
    "claim": "Tony’s first product, Black Magic, was a Twitter tool that reached $14k in MRR and sold for $128,000.",
@@ -4201,7 +4430,8 @@
    "url": "https://www.indiehackers.com/post/he-made-45k-month-with-chatgpt-tony-dinh-s-story-c40283745c",
    "source": "reputable",
    "strong": true,
-   "id": "C230"
+   "id": "C230",
+   "about": "Black Magic"
   },
   {
    "claim": "Tony’s second product, Xnapper, a screenshot tool, averaged $4,000 MRR and sold for $150,000.",
@@ -4219,7 +4449,8 @@
    "url": "https://www.indiehackers.com/post/he-made-45k-month-with-chatgpt-tony-dinh-s-story-c40283745c",
    "source": "reputable",
    "strong": true,
-   "id": "C231"
+   "id": "C231",
+   "about": "Xnapper"
   },
   {
    "claim": "Tony’s most lucrative product is Typing Mind, a wrapper for ChatGPT, generating $45,000 in MRR.",
@@ -4237,7 +4468,8 @@
    "url": "https://www.indiehackers.com/post/he-made-45k-month-with-chatgpt-tony-dinh-s-story-c40283745c",
    "source": "reputable",
    "strong": true,
-   "id": "C232"
+   "id": "C232",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony launched Typing Mind just hours after ChatGPT went live and continuously optimised it.",
@@ -4255,7 +4487,8 @@
    "url": "https://www.indiehackers.com/post/he-made-45k-month-with-chatgpt-tony-dinh-s-story-c40283745c",
    "source": "reputable",
    "strong": true,
-   "id": "C233"
+   "id": "C233",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony’s first product was created in high school using Visual Basic 6.0.",
@@ -4273,7 +4506,8 @@
    "url": "https://www.indiehackers.com/post/he-made-45k-month-with-chatgpt-tony-dinh-s-story-c40283745c",
    "source": "reputable",
    "strong": true,
-   "id": "C234"
+   "id": "C234",
+   "about": "person"
   },
   {
    "claim": "At 19, Tony earned $345 a month from an internship.",
@@ -4291,7 +4525,8 @@
    "url": "https://www.indiehackers.com/post/he-made-45k-month-with-chatgpt-tony-dinh-s-story-c40283745c",
    "source": "reputable",
    "strong": true,
-   "id": "C235"
+   "id": "C235",
+   "about": "person"
   },
   {
    "claim": "By 2021, Tony’s salary had grown to $8,800 monthly.",
@@ -4309,7 +4544,8 @@
    "url": "https://www.indiehackers.com/post/he-made-45k-month-with-chatgpt-tony-dinh-s-story-c40283745c",
    "source": "reputable",
    "strong": true,
-   "id": "C236"
+   "id": "C236",
+   "about": "person"
   },
   {
    "claim": "Tony quit his job when his products Black Magic and DevUtils were generating $600 in MRR.",
@@ -4327,7 +4563,8 @@
    "url": "https://www.indiehackers.com/post/he-made-45k-month-with-chatgpt-tony-dinh-s-story-c40283745c",
    "source": "reputable",
    "strong": true,
-   "id": "C237"
+   "id": "C237",
+   "about": "person"
   },
   {
    "claim": "Tony’s savings allowed him to support himself for two years in Vietnam without income.",
@@ -4345,7 +4582,8 @@
    "url": "https://www.indiehackers.com/post/he-made-45k-month-with-chatgpt-tony-dinh-s-story-c40283745c",
    "source": "reputable",
    "strong": true,
-   "id": "C238"
+   "id": "C238",
+   "about": "person"
   },
   {
    "claim": "Tony’s Twitter following grew to 130,000, making him a top-tier developer influencer.",
@@ -4363,7 +4601,8 @@
    "url": "https://www.indiehackers.com/post/he-made-45k-month-with-chatgpt-tony-dinh-s-story-c40283745c",
    "source": "reputable",
    "strong": true,
-   "id": "C239"
+   "id": "C239",
+   "about": "person"
   },
   {
    "claim": "In May 2021, with 2,000 followers, Tony created Black Magic, a progress‑bar tool for Twitter profiles.",
@@ -4381,7 +4620,8 @@
    "url": "https://www.indiehackers.com/post/he-made-45k-month-with-chatgpt-tony-dinh-s-story-c40283745c",
    "source": "reputable",
    "strong": true,
-   "id": "C240"
+   "id": "C240",
+   "about": "Black Magic"
   },
   {
    "claim": "When Twitter overhauled its API and raised prices, Tony sold Black Magic instead of adapting it.",
@@ -4399,7 +4639,8 @@
    "url": "https://www.indiehackers.com/post/he-made-45k-month-with-chatgpt-tony-dinh-s-story-c40283745c",
    "source": "reputable",
    "strong": true,
-   "id": "C241"
+   "id": "C241",
+   "about": "Black Magic"
   },
   {
    "claim": "After selling Black Magic, Tony created X Napper and TypingMind.",
@@ -4417,7 +4658,8 @@
    "url": "https://www.indiehackers.com/post/he-made-45k-month-with-chatgpt-tony-dinh-s-story-c40283745c",
    "source": "reputable",
    "strong": true,
-   "id": "C242"
+   "id": "C242",
+   "about": "person"
   },
   {
    "claim": "In April, Tony launched Image Social, a project for creating website open graph images.",
@@ -4435,7 +4677,8 @@
    "url": "https://www.indiehackers.com/post/he-made-45k-month-with-chatgpt-tony-dinh-s-story-c40283745c",
    "source": "reputable",
    "strong": true,
-   "id": "C243"
+   "id": "C243",
+   "about": "Image Social"
   },
   {
    "claim": "Tony’s journey demonstrates perseverance, adaptability, and strategic thinking.",
@@ -4453,7 +4696,8 @@
    "url": "https://www.indiehackers.com/post/he-made-45k-month-with-chatgpt-tony-dinh-s-story-c40283745c",
    "source": "reputable",
    "strong": true,
-   "id": "C244"
+   "id": "C244",
+   "about": "person"
   },
   {
    "claim": "TypingMind is an AI-powered chat workspace and alternative frontend for large language models that enables users to interact with multiple AI models and tools.",
@@ -4471,7 +4715,8 @@
    "url": "https://www.starterstory.com/businesses/typingmind",
    "source": "reputable",
    "strong": true,
-   "id": "C245"
+   "id": "C245",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony Dinh later added a Team version that brings subscription revenue.",
@@ -4489,7 +4734,8 @@
    "url": "https://www.starterstory.com/businesses/typingmind",
    "source": "reputable",
    "strong": true,
-   "id": "C246"
+   "id": "C246",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony Dinh shared the first version of TypingMind on Twitter and added payments, and the first sales followed.",
@@ -4507,7 +4753,8 @@
    "url": "https://www.starterstory.com/businesses/typingmind",
    "source": "reputable",
    "strong": true,
-   "id": "C247"
+   "id": "C247",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony Dinh’s Twitter following of 130,000 was a key factor in early sales.",
@@ -4525,7 +4772,8 @@
    "url": "https://www.starterstory.com/businesses/typingmind/growth-channels",
    "source": "reputable",
    "strong": true,
-   "id": "C248"
+   "id": "C248",
+   "about": "person"
   },
   {
    "claim": "Tony Dinh transitioned from a software engineer with 7 years of experience to a full‑time indie hacker in 2021.",
@@ -4543,7 +4791,8 @@
    "url": "https://www.starterstory.com/typingmind-breakdown",
    "source": "reputable",
    "strong": true,
-   "id": "C249"
+   "id": "C249",
+   "about": "person"
   },
   {
    "claim": "TypingMind solves slow response times, frequent logouts, and difficulty searching past conversations in ChatGPT.",
@@ -4561,7 +4810,8 @@
    "url": "https://www.starterstory.com/typingmind-breakdown",
    "source": "reputable",
    "strong": true,
-   "id": "C250"
+   "id": "C250",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony built a basic version of TypingMind over a weekend for his own use.",
@@ -4579,7 +4829,8 @@
    "url": "https://www.starterstory.com/typingmind-breakdown",
    "source": "reputable",
    "strong": true,
-   "id": "C251"
+   "id": "C251",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony leveraged his Twitter following to validate and promote TypingMind.",
@@ -4597,7 +4848,8 @@
    "url": "https://www.starterstory.com/typingmind-breakdown",
    "source": "reputable",
    "strong": true,
-   "id": "C252"
+   "id": "C252",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind was launched on Product Hunt and was awarded #1 Product of the Day.",
@@ -4615,7 +4867,8 @@
    "url": "https://www.starterstory.com/typingmind-breakdown",
    "source": "reputable",
    "strong": true,
-   "id": "C253"
+   "id": "C253",
+   "about": "TypingMind"
   },
   {
    "claim": "The initial price of TypingMind was $9, later increased to $79 for a premium license.",
@@ -4633,7 +4886,8 @@
    "url": "https://www.starterstory.com/typingmind-breakdown",
    "source": "reputable",
    "strong": true,
-   "id": "C254"
+   "id": "C254",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind offered a one‑time purchase model instead of a subscription.",
@@ -4651,7 +4905,8 @@
    "url": "https://www.starterstory.com/typingmind-breakdown",
    "source": "reputable",
    "strong": true,
-   "id": "C255"
+   "id": "C255",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony used NextJS, TailwindCSS, ExpressJS, and NodeJS to build the initial UI.",
@@ -4669,7 +4924,8 @@
    "url": "https://www.starterstory.com/typingmind-breakdown",
    "source": "reputable",
    "strong": true,
-   "id": "C256"
+   "id": "C256",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony’s strategy of building publicly on Twitter helped refine the product and gain trust.",
@@ -4687,7 +4943,8 @@
    "url": "https://www.starterstory.com/typingmind-breakdown",
    "source": "reputable",
    "strong": true,
-   "id": "C257"
+   "id": "C257",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony sold another project, Xnapper, to focus on TypingMind.",
@@ -4705,7 +4962,8 @@
    "url": "https://www.starterstory.com/typingmind-breakdown",
    "source": "reputable",
    "strong": true,
-   "id": "C258"
+   "id": "C258",
+   "about": "Xnapper"
   },
   {
    "claim": "TypingMind’s revenue mix shifted from one‑time purchase to include subscriptions for cloud sync and custom team deployments.",
@@ -4723,7 +4981,8 @@
    "url": "https://www.starterstory.com/typingmind-breakdown",
    "source": "reputable",
    "strong": true,
-   "id": "C259"
+   "id": "C259",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony’s business makes an average of $45K/month and $540K/year.",
@@ -4741,7 +5000,8 @@
    "url": "https://www.starterstory.com/typingmind-breakdown",
    "source": "reputable",
    "strong": true,
-   "id": "C260"
+   "id": "C260",
+   "about": "person"
   },
   {
    "claim": "TypingMind required users to bring their own OpenAI API key, eliminating server costs for the developer.",
@@ -4759,7 +5019,8 @@
    "url": "https://dev.to/northloopworks/indieledger-1-how-tony-dinh-made-his-first-1000-in-a-day-and-10k-in-10-1o10",
    "source": "other",
    "strong": false,
-   "id": "C261"
+   "id": "C261",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony Dinh concluded that posting apps to websites for traffic spikes would not work long term.",
@@ -4777,7 +5038,8 @@
    "url": "https://dev.to/northloopworks/indieledger-1-how-tony-dinh-made-his-first-1000-in-a-day-and-10k-in-10-1o10",
    "source": "other",
    "strong": false,
-   "id": "C262"
+   "id": "C262",
+   "about": "person"
   },
   {
    "claim": "Tony Dinh recalled making approximately $1,000 on the first day of TypingMind's launch.",
@@ -4795,7 +5057,8 @@
    "url": "https://dev.to/northloopworks/indieledger-1-how-tony-dinh-made-his-first-1000-in-a-day-and-10k-in-10-1o10",
    "source": "other",
    "strong": true,
-   "id": "C263"
+   "id": "C263",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony announced the launch of TypingMind on Product Hunt.",
@@ -4813,7 +5076,8 @@
    "url": "https://vibecoderhq.com/success-stories/tony-dinh-typingmind",
    "source": "other",
    "strong": false,
-   "id": "C264"
+   "id": "C264",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony Dinh said, \"If you plan to work alone like me, try to become a generalist: know a bit of everything.\"",
@@ -4831,7 +5095,8 @@
    "url": "https://getleadwave.io/saas-experts/tony-dinh",
    "source": "other",
    "strong": false,
-   "id": "C265"
+   "id": "C265",
+   "about": "person"
   },
   {
    "claim": "He said, \"Ship early, ship small, ship frequently. Don’t stuck on one idea for too long if it doesn’t work.\"",
@@ -4849,7 +5114,8 @@
    "url": "https://getleadwave.io/saas-experts/tony-dinh",
    "source": "other",
    "strong": false,
-   "id": "C266"
+   "id": "C266",
+   "about": "person"
   },
   {
    "claim": "He said, \"I always tell people not to quit their job without a stable revenue each month, a lot of savings, and backup plans.\"",
@@ -4867,7 +5133,8 @@
    "url": "https://getleadwave.io/saas-experts/tony-dinh",
    "source": "other",
    "strong": false,
-   "id": "C267"
+   "id": "C267",
+   "about": "person"
   },
   {
    "claim": "He said, \"What I always do is to silently run the discount one month early.\"",
@@ -4885,7 +5152,8 @@
    "url": "https://getleadwave.io/saas-experts/tony-dinh",
    "source": "other",
    "strong": false,
-   "id": "C268"
+   "id": "C268",
+   "about": "person"
   },
   {
    "claim": "He believes that if he can make an exceptionally good product and have a decent initial user base, customers will come naturally.",
@@ -4903,7 +5171,8 @@
    "url": "https://getleadwave.io/saas-experts/tony-dinh",
    "source": "other",
    "strong": false,
-   "id": "C269"
+   "id": "C269",
+   "about": "person"
   },
   {
    "claim": "Tony Dinh is a solo developer who created TypingMind, a desktop chat interface for ChatGPT.",
@@ -4921,7 +5190,8 @@
    "url": "https://dev.to/northloopworks/indieledger-1-how-tony-dinh-made-his-first-1000-in-a-day-and-10k-in-10-1o10",
    "source": "other",
    "strong": false,
-   "id": "C270"
+   "id": "C270",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind allows users to search chat history, organize chats into folders, and use their own API key without server-side processing.",
@@ -4939,7 +5209,8 @@
    "url": "https://dev.to/northloopworks/indieledger-1-how-tony-dinh-made-his-first-1000-in-a-day-and-10k-in-10-1o10",
    "source": "other",
    "strong": false,
-   "id": "C271"
+   "id": "C271",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony Dinh achieved over $10,000 in revenue within 10 days of launching TypingMind.",
@@ -4957,7 +5228,8 @@
    "url": "https://dev.to/northloopworks/indieledger-1-how-tony-dinh-made-his-first-1000-in-a-day-and-10k-in-10-1o10",
    "source": "other",
    "strong": true,
-   "id": "C272"
+   "id": "C272",
+   "about": "TypingMind"
   },
   {
    "claim": "The launch of TypingMind was triggered by OpenAI releasing the ChatGPT API in early March 2023.",
@@ -4975,7 +5247,8 @@
    "url": "https://dev.to/northloopworks/indieledger-1-how-tony-dinh-made-his-first-1000-in-a-day-and-10k-in-10-1o10",
    "source": "other",
    "strong": false,
-   "id": "C273"
+   "id": "C273",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony Dinh built TypingMind in about one day and shipped it within 36 hours of the API announcement going viral.",
@@ -4993,7 +5266,8 @@
    "url": "https://dev.to/northloopworks/indieledger-1-how-tony-dinh-made-his-first-1000-in-a-day-and-10k-in-10-1o10",
    "source": "other",
    "strong": false,
-   "id": "C274"
+   "id": "C274",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind was priced at $9 during its beta phase.",
@@ -5011,7 +5285,8 @@
    "url": "https://dev.to/northloopworks/indieledger-1-how-tony-dinh-made-his-first-1000-in-a-day-and-10k-in-10-1o10",
    "source": "other",
    "strong": false,
-   "id": "C275"
+   "id": "C275",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony Dinh charged for the product from day one, even while it was in beta, to filter for serious users.",
@@ -5029,7 +5304,8 @@
    "url": "https://dev.to/northloopworks/indieledger-1-how-tony-dinh-made-his-first-1000-in-a-day-and-10k-in-10-1o10",
    "source": "other",
    "strong": false,
-   "id": "C276"
+   "id": "C276",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony Dinh's earlier project, PricingBot, remained free for months, making it difficult to acquire the first paying customer.",
@@ -5047,7 +5323,8 @@
    "url": "https://dev.to/northloopworks/indieledger-1-how-tony-dinh-made-his-first-1000-in-a-day-and-10k-in-10-1o10",
    "source": "other",
    "strong": false,
-   "id": "C277"
+   "id": "C277",
+   "about": "PricingBot"
   },
   {
    "claim": "TypingMind succeeded because it was the fastest usable answer to the ChatGPT API announcement, including a search-history feature.",
@@ -5065,7 +5342,8 @@
    "url": "https://dev.to/northloopworks/indieledger-1-how-tony-dinh-made-his-first-1000-in-a-day-and-10k-in-10-1o10",
    "source": "other",
    "strong": false,
-   "id": "C278"
+   "id": "C278",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony Dinh built an audience of roughly 90,000 to 97,000 Twitter followers over two years by building in public.",
@@ -5083,7 +5361,8 @@
    "url": "https://dev.to/northloopworks/indieledger-1-how-tony-dinh-made-his-first-1000-in-a-day-and-10k-in-10-1o10",
    "source": "other",
    "strong": false,
-   "id": "C279"
+   "id": "C279",
+   "about": "person"
   },
   {
    "claim": "The first $1,000 in revenue for TypingMind came from Tony Dinh's existing Twitter audience.",
@@ -5101,7 +5380,8 @@
    "url": "https://dev.to/northloopworks/indieledger-1-how-tony-dinh-made-his-first-1000-in-a-day-and-10k-in-10-1o10",
    "source": "other",
    "strong": true,
-   "id": "C280"
+   "id": "C280",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony Dinh's first product, DevUtils, was a $9 one-time purchase app built in two weeks.",
@@ -5119,7 +5399,8 @@
    "url": "https://dev.to/northloopworks/indieledger-1-how-tony-dinh-made-his-first-1000-in-a-day-and-10k-in-10-1o10",
    "source": "other",
    "strong": false,
-   "id": "C281"
+   "id": "C281",
+   "about": "DevUtils"
   },
   {
    "claim": "TypingMind is a better front door to AI chat.",
@@ -5137,7 +5418,8 @@
    "url": "https://vibecoderhq.com/success-stories/tony-dinh-typingmind",
    "source": "other",
    "strong": false,
-   "id": "C282"
+   "id": "C282",
+   "about": "TypingMind"
   },
   {
    "claim": "TypingMind allows users to bring their own API keys and talk to multiple models from a single interface.",
@@ -5155,7 +5437,8 @@
    "url": "https://vibecoderhq.com/success-stories/tony-dinh-typingmind",
    "source": "other",
    "strong": false,
-   "id": "C283"
+   "id": "C283",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony Dinh spotted a demand for more control over official AI apps.",
@@ -5173,7 +5456,8 @@
    "url": "https://vibecoderhq.com/success-stories/tony-dinh-typingmind",
    "source": "other",
    "strong": false,
-   "id": "C284"
+   "id": "C284",
+   "about": "person"
   },
   {
    "claim": "Tony builds in public, shipping fast and posting screenshots and revenue updates.",
@@ -5191,7 +5475,8 @@
    "url": "https://vibecoderhq.com/success-stories/tony-dinh-typingmind",
    "source": "other",
    "strong": false,
-   "id": "C285"
+   "id": "C285",
+   "about": "person"
   },
   {
    "claim": "TypingMind started as a personal‑license product and later added a B2B Team plan.",
@@ -5209,7 +5494,8 @@
    "url": "https://vibecoderhq.com/success-stories/tony-dinh-typingmind",
    "source": "other",
    "strong": false,
-   "id": "C286"
+   "id": "C286",
+   "about": "TypingMind"
   },
   {
    "claim": "The B2B Team plan now drives more than half of the revenue.",
@@ -5227,7 +5513,8 @@
    "url": "https://vibecoderhq.com/success-stories/tony-dinh-typingmind",
    "source": "other",
    "strong": false,
-   "id": "C287"
+   "id": "C287",
+   "about": "TypingMind"
   },
   {
    "claim": "In October 2025, Tony reported monthly revenue of roughly $130K to $160K and annual revenue over $1M.",
@@ -5245,7 +5532,8 @@
    "url": "https://vibecoderhq.com/success-stories/tony-dinh-typingmind",
    "source": "other",
    "strong": true,
-   "id": "C288"
+   "id": "C288",
+   "about": "TypingMind"
   },
   {
    "claim": "Tony also sells DevUtils, an offline macOS toolkit for developers.",
@@ -5263,7 +5551,8 @@
    "url": "https://vibecoderhq.com/success-stories/tony-dinh-typingmind",
    "source": "other",
    "strong": false,
-   "id": "C289"
+   "id": "C289",
+   "about": "DevUtils"
   },
   {
    "claim": "Tony Dinh is a Vietnamese indie hacker who builds and runs software products without funding.",
@@ -5281,7 +5570,8 @@
    "url": "https://getleadwave.io/saas-experts/tony-dinh",
    "source": "other",
    "strong": false,
-   "id": "C290"
+   "id": "C290",
+   "about": "person"
   },
   {
    "claim": "His main product, TypingMind, a chat app for AI models, made about $130K–$160K a month in late 2025.",
@@ -5299,7 +5589,8 @@
    "url": "https://getleadwave.io/saas-experts/tony-dinh",
    "source": "other",
    "strong": true,
-   "id": "C291"
+   "id": "C291",
+   "about": "TypingMind"
   },
   {
    "claim": "He also built DevUtils, a macOS developer toolbox, and sold two earlier products, Black Magic and Xnapper.",
@@ -5317,7 +5608,8 @@
    "url": "https://getleadwave.io/saas-experts/tony-dinh",
    "source": "other",
    "strong": false,
-   "id": "C292"
+   "id": "C292",
+   "about": "person"
   },
   {
    "claim": "He worked as a software engineer for seven years, the last stretch in Singapore, before quitting in September 2021.",
@@ -5335,7 +5627,8 @@
    "url": "https://getleadwave.io/saas-experts/tony-dinh",
    "source": "other",
    "strong": false,
-   "id": "C293"
+   "id": "C293",
+   "about": "person"
   },
   {
    "claim": "He builds in public: revenue, exits and lessons go to his 200K+ followers on X and his monthly newsletter, which has 15,000+ subscribers.",
@@ -5353,7 +5646,8 @@
    "url": "https://getleadwave.io/saas-experts/tony-dinh",
    "source": "other",
    "strong": true,
-   "id": "C294"
+   "id": "C294",
+   "about": "person"
   },
   {
    "claim": "He collected those lessons in My Indie Book.",
@@ -5371,7 +5665,8 @@
    "url": "https://getleadwave.io/saas-experts/tony-dinh",
    "source": "other",
    "strong": false,
-   "id": "C295"
+   "id": "C295",
+   "about": "My Indie Book"
   },
   {
    "claim": "TypingMindChat frontend for AI models, sold as a one-time license and a Team version for internal AI platforms.",
@@ -5389,7 +5684,8 @@
    "url": "https://getleadwave.io/saas-experts/tony-dinh",
    "source": "other",
    "strong": false,
-   "id": "C296"
+   "id": "C296",
+   "about": "TypingMind"
   },
   {
    "claim": "DevUtilsOffline macOS app bundling everyday developer tools.",
@@ -5407,7 +5703,8 @@
    "url": "https://getleadwave.io/saas-experts/tony-dinh",
    "source": "other",
    "strong": false,
-   "id": "C297"
+   "id": "C297",
+   "about": "DevUtils"
   },
   {
    "claim": "My Indie Book costs $9 and has 1,733 copies sold; listed at $24.",
@@ -5425,7 +5722,8 @@
    "url": "https://getleadwave.io/saas-experts/tony-dinh",
    "source": "other",
    "strong": true,
-   "id": "C298"
+   "id": "C298",
+   "about": "My Indie Book"
   },
   {
    "claim": "Tony Dinh's Newsletter is a free monthly Substack with updates on his indie hacking journey, products and revenue, and has 15,000+ subscribers.",
@@ -5443,7 +5741,8 @@
    "url": "https://getleadwave.io/saas-experts/tony-dinh",
    "source": "other",
    "strong": false,
-   "id": "C299"
+   "id": "C299",
+   "about": "person"
   },
   {
    "claim": "In November 2024 he posted, \"My first million! TypingMind's first $1M year: B2B sales, branded resellers and $20K+ spent on compliance.\"",
@@ -5461,7 +5760,8 @@
    "url": "https://getleadwave.io/saas-experts/tony-dinh",
    "source": "other",
    "strong": true,
-   "id": "C300"
+   "id": "C300",
+   "about": "TypingMind"
   },
   {
    "claim": "He got SOC 2 certified as an indie hacker, with the process and cost coming in under $10K.",
@@ -5479,7 +5779,8 @@
    "url": "https://getleadwave.io/saas-experts/tony-dinh",
    "source": "other",
    "strong": false,
-   "id": "C301"
+   "id": "C301",
+   "about": "person"
   },
   {
    "claim": "In May 2023 he sold his 2 years old business for only $128K.",
@@ -5497,7 +5798,8 @@
    "url": "https://getleadwave.io/saas-experts/tony-dinh",
    "source": "other",
    "strong": true,
-   "id": "C302"
+   "id": "C302",
+   "about": "person"
   },
   {
    "claim": "He sold Black Magic after Twitter's API pricing made it unviable.",
@@ -5515,7 +5817,8 @@
    "url": "https://getleadwave.io/saas-experts/tony-dinh",
    "source": "other",
    "strong": false,
-   "id": "C303"
+   "id": "C303",
+   "about": "Black Magic"
   },
   {
    "claim": "He discounts every year and quietly starts the discount a month early to test a lower price.",
@@ -5533,7 +5836,8 @@
    "url": "https://getleadwave.io/saas-experts/tony-dinh",
    "source": "other",
    "strong": false,
-   "id": "C304"
+   "id": "C304",
+   "about": "TypingMind"
   },
   {
    "claim": "His book, My Indie Book, contains 10 stories and 4 successful products.",
@@ -5551,7 +5855,8 @@
    "url": "https://getleadwave.io/saas-experts/tony-dinh",
    "source": "other",
    "strong": false,
-   "id": "C305"
+   "id": "C305",
+   "about": "person"
   },
   {
    "claim": "He quit his job on 20 September 2021 after seven years in the industry.",
@@ -5569,7 +5874,8 @@
    "url": "https://getleadwave.io/saas-experts/tony-dinh",
    "source": "other",
    "strong": true,
-   "id": "C306"
+   "id": "C306",
+   "about": "person"
   }
  ],
  "sheets": {

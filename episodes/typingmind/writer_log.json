@@ -1,5 +1,5 @@
 {
- "made": "2026-12-16T01:01:59.932929+00:00",
+ "made": "2026-12-16T05:02:21.577399+00:00",
  "recipe": {
   "structure": "chronological",
   "voice_of_story": "minimal_narration",
@@ -9,73 +9,8 @@
   "music": "orchestral",
   "ending": "question_to_viewers"
  },
- "judge": {
-  "scores": {
-   "grounding": 6,
-   "hook": 7,
-   "causality": 7,
-   "process": 6,
-   "character": 6,
-   "voice": 5,
-   "present": 8,
-   "policy": 9
-  },
-  "patches": [
-   {
-    "id": "A23",
-    "line": "Narrator: Not exactly; he had seven years of engineering savings before stepping into the void. [C293, C306]",
-    "why": "A23 lacked citations and claimed a specific two-year savings figure not present in the cited facts."
-   },
-   {
-    "id": "E03",
-    "line": "Tony Dinh: I added a Stripe checkout link directly to the app to see if anyone would pay. [C014]",
-    "why": "E03 incorrectly lifted the $5 watermark fee from voicedual.com (C008) into TypingMind's launch."
-   },
-   {
-    "id": "E08",
-    "line": "Tony Dinh: Maybe, but by 10 March, revenue hit $10,000. [C016]",
-    "why": "Fixed awkward third-person phrasing ('he hit $10,000') in Tony's spoken dialogue."
-   },
-   {
-    "id": "F12",
-    "line": "Tony Dinh: I spent over $20,000 just getting the compliance and security certificates enterprise clients demand. [C050, C035]",
-    "why": "Removed ungrounded mentions of SOC2, HIPAA, and GDPR, sticking strictly to compliance and certificates as cited."
-   },
-   {
-    "id": "F14",
-    "line": "Tony Dinh: Getting all the compliance and certificates needed to make B2B sales easier cost me at least $20,000. [C050]",
-    "why": "Removed the literal meta-text '(quote)' spoken aloud by the character."
-   },
-   {
-    "id": "F17",
-    "line": "Tony Dinh: I closed a 3,000-seat enterprise deal using TypingMind Custom. [C030, C029]",
-    "why": "Removed unverified claim of 'several 1,000-seat deals' not backed by C030 or C029."
-   },
-   {
-    "id": "G15",
-    "line": "Tony Dinh: With TypingMind generating over a million a year, I technically don't have to work another day. [C079]",
-    "why": "Removed meta '(quote)' tag and integrated the thought naturally as spoken dialogue."
-   }
-  ],
-  "weak_chapters": [
-   {
-    "n": 5,
-    "notes": "Chapter 5 mixes up product facts by carrying over the $5 watermark payment from Voicedual into TypingMind (E03). Tony also speaks in the third person in E08, breaking dialogue continuity."
-   },
-   {
-    "n": 6,
-    "notes": "Chapter 6 invents specific compliance frameworks (SOC2, HIPAA, GDPR) not found in C050/C035 and adds unsourced enterprise deal tiers ('several 1,000-seat deals'). Dialogue also clumsily reads source quotes verbatim with meta tags like '(quote)'."
-   }
-  ],
-  "verdict": "While the script effectively establishes Tony Dinh's transition from salaried engineer to multi-product indie hacker, it stumbles significantly on factual discipline by cross-contaminating product details—most egregiously applying voicedual.com's $5 watermark pricing to TypingMind—and inventing specific compliance certifications not found in the verified facts. Dramatically, the dialogue occasionally breaks character with unnatural meta-attributions and third-person self-references, but with disciplined grounding corrections to Chapters 5 and 6, the core narrative arc remains compelling and informative.",
-  "average": 6.75,
-  "min": 5.0,
-  "judge_model": "gemini:gemini-3.8-flash",
-  "round": 1
- },
- "problems": [
-  "the script didn't reach the quality bar (judge average 6.75, lowest 5.0, policy 9)"
- ],
+ "judge": null,
+ "problems": [],
  "chapter_problems": {
   "0": [],
   "1": [
