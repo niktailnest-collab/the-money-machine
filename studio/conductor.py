@@ -433,8 +433,12 @@ def advance(st, slug):
         rep = open(os.path.join(d, "pick_report.md")).read()
         redo = re.search(r"Redo: (.*)", rep)
         redo = [] if not redo or redo.group(1).strip() == "none" else [x.strip() for x in redo.group(1).split(",")]
+        if v.get("pending_shots") and not redo:  # shots the first pick rejected, kept across a voice-only redo
+            redo = v.pop("pending_shots")
         if v.get("redo_lines"):  # voices to redo (e.g. a line changed after the film job started)
             lines = v.pop("redo_lines")
+            if redo:
+                v["pending_shots"] = redo
             say(f"🎙️ Re-recording {len(lines.split(','))} line(s): {lines}")
             start_kaggle(st, slug, "film", lines=lines, shots="none")
             return
@@ -1043,6 +1047,8 @@ def adopt_requests(st):
                 v["fetch_kernel"] = True
             if v and x.get("redo_lines"):  # "redo_lines": "A23,B04" -> re-record those voices after the pick
                 v["redo_lines"] = x["redo_lines"]
+            if v and x.get("pending_shots"):  # ["a12", ...] -> repaint those after the next pick
+                v["pending_shots"] = x["pending_shots"]
             if v:
                 revive(v)
             continue
