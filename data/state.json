@@ -104,15 +104,15 @@
     "2026-12-16T19:37:56Z cut",
     "2026-12-16T23:32:51Z waiting_retry",
     "2026-12-17T01:03:52Z cut",
-    "2026-12-17T03:45:04Z waiting_retry"
+    "2026-12-17T03:45:04Z waiting_retry",
+    "2026-12-17T06:32:05Z draft"
    ],
-   "step": "waiting_retry",
-   "since": "2026-12-17T03:45:04Z",
-   "run": null,
+   "step": "draft",
+   "since": "2026-12-17T06:32:05Z",
+   "run": 49992797613,
    "waiting": null,
    "notes": "",
    "note": "rebuilding the research and script writer first (audit 15 Dec)",
-   "fails": 3,
    "cast_tag": "kaggle-cast-typingmind-49",
    "cast_picks": {
     "tony": [
@@ -130,9 +130,13 @@
     "kaggle-film-typingmind-53"
    ],
    "kaggle_tag": "kaggle-film-typingmind-53",
-   "redone": true,
    "retry_at": "2026-12-17T07:45:06.760790Z",
-   "retry_step": "cut"
+   "retry_step": "cut",
+   "kaggle_args": [
+    "write",
+    "",
+    ""
+   ]
   },
   "photo-ai": {
    "name": "Pieter Levels",
