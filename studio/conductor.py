@@ -118,7 +118,7 @@ def commit_push(msg):
             _git("rebase", "--abort")
             # keep all our unpushed changes (files written AND files deleted), take everything else from GitHub,
             # and commit our changes again on top
-            ns = subprocess.run(["git", "diff", "--name-status", "--no-renames", "@{u}", "HEAD"], cwd=ROOT,
+            ns = subprocess.run(["git", "diff", "--name-status", "--no-renames", "@{u}...HEAD"], cwd=ROOT,
                                 capture_output=True, text=True).stdout.splitlines()
             gone = [ln.split("\t", 1)[1] for ln in ns if ln.startswith("D")]
             mine = [ln.split("\t", 1)[1] for ln in ns if ln and not ln.startswith("D")]
@@ -155,10 +155,22 @@ def dispatch(workflow):
                and r["createdAt"] >= t0[:17]]
         if new:
             return min(new, key=lambda r: r["createdAt"])["databaseId"]
-    raise RuntimeError(f"{workflow} was started but its run didn't show up")
+    # GitHub was slow to list it: it was started, so never start it again - follow it once it appears
+    return f"pending:{workflow}|{t0}|{','.join(str(k) for k in sorted(known))}"
 
 
 def run_status(run_id):
+    if str(run_id).startswith("pending:"):  # a run we started but couldn't see yet
+        workflow, t0, known = str(run_id)[len("pending:"):].split("|", 2)
+        known = {int(k) for k in known.split(",") if k}
+        runs = json.loads(gh("run", "list", "--repo", REPO, "--workflow", workflow, "--limit", "10", "--json",
+                             "databaseId,createdAt,event,status,conclusion"))
+        new = [r for r in runs if r["databaseId"] not in known and r["event"] == "workflow_dispatch"
+               and r["createdAt"] >= t0[:17]]
+        if not new:
+            return "queued", None  # (the step's time limit still applies: never waits forever)
+        r = min(new, key=lambda r: r["createdAt"])
+        return r["status"], r.get("conclusion")
     r = json.loads(gh("run", "view", str(run_id), "--repo", REPO, "--json", "status,conclusion"))
     return r["status"], r.get("conclusion")
 
@@ -392,9 +404,13 @@ def advance(st, slug):
         started = datetime.datetime.fromisoformat(v["since"].rstrip("Z"))
         hours = (datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) - started).total_seconds() / 3600
         if hours > STEP_TIMEOUT_H.get(v["step"], 6) + 1:  # a run stuck past its job's own limit: stop it; the
-            gh("run", "cancel", str(v["run"]), "--repo", REPO, check=False)  # failure is then retried as usual
-            print(f"[conductor] {slug}: {v['step']} stuck for {hours:.1f} h, cancelled", flush=True)
-        return
+            if not str(v["run"]).startswith("pending:"):  # failure is then retried as usual
+                gh("run", "cancel", str(v["run"]), "--repo", REPO, check=False)
+                print(f"[conductor] {slug}: {v['step']} stuck for {hours:.1f} h, cancelled", flush=True)
+                return
+            status, concl = "completed", "failure"  # (a run that never appeared at all: a failed start)
+        else:
+            return
     subprocess.run(["git", "pull", "-q"], cwd=ROOT)
     if v["step"] == "clip":  # the after-release best-moment check (never retried in a loop: it's optional)
         tag = latest_release(f"clip-{slug}", v["since"]) if concl == "success" else None
@@ -443,12 +459,7 @@ def advance(st, slug):
             return
         count_failure(v, slug)
         return
-    v["fails"] = 0
-    v.pop("retry_crashes", None)
-    v.pop("gpu_waits", None)
-    v.pop("quota_told", None)
-    v.pop("quota_waits", None)
-    v.pop("stuck_days", None)
+    v["_succeeded"] = True  # the counters are reset in main() only once its output was handled without a crash
     d = os.path.join(ROOT, "episodes", slug)
     if v["step"] == "research":
         r = json.load(open(os.path.join(d, "research.json")))
@@ -574,6 +585,10 @@ def advance(st, slug):
         set_step(v, "cast_review", waiting="face and voice picks")
     elif v["step"] == "paint":
         tag = latest_release(f"kaggle-film-{slug}", v.get("since"))
+        if not tag:  # the run passed but published nothing: a failed try, never a pick of nothing
+            v.pop("_succeeded", None)
+            count_failure(v, slug)
+            return
         v.setdefault("kaggle_tags", [])
         if tag not in v["kaggle_tags"]:
             v["kaggle_tags"].append(tag)
@@ -625,7 +640,11 @@ def advance(st, slug):
             + "(marked as altered/synthetic content, as YouTube asks for AI voices and dramatised scenes)")
         set_step(v, "done")
     elif v["step"] == "cut":
-        v["film_tag"] = latest_release(f"film-{slug}")
+        v["film_tag"] = latest_release(f"film-{slug}", v.get("since"))
+        if not v["film_tag"]:
+            v.pop("_succeeded", None)
+            count_failure(v, slug)
+            return
         if v.get("kind") == "tool_short":  # the Short is the deliverable (YouTube picks Shorts covers from frames)
             say(f"📱 Short ready: {v.get('title', slug)}\n"
                 f"👉 Watch and approve it here (ready in a few minutes): {SITE}\n"
@@ -1458,10 +1477,16 @@ def main():
         for slug in list(st["videos"]):
             try:
                 advance(st, slug)
-                st["videos"][slug].pop("errors", None)
+                v = st["videos"][slug]
+                v.pop("errors", None)
+                if v.pop("_succeeded", None):  # a step finished and its output was used: a clean slate
+                    v["fails"] = 0
+                    for k in ("retry_crashes", "gpu_waits", "quota_told", "quota_waits", "stuck_days"):
+                        v.pop(k, None)
             except Exception as e:
                 print(f"[conductor] {slug}: {type(e).__name__} {e}", flush=True)
                 v = st["videos"].get(slug, {})
+                v.pop("_succeeded", None)
                 v["errors"] = v.get("errors", 0) + 1
                 if v["errors"] >= 3 and v.get("step") == "waiting_retry":  # restarting the step itself crashes
                     v["errors"] = 0

@@ -213,6 +213,31 @@ def build_timeline(voices):
     return beats, t
 
 
+MAX_SRC_W = int(1.35 * 1920)  # pictures are kept at most this wide while cutting (the 2x upscaled ones are 2688:
+# 95 of those in float32 plus talking frames filled the runner's 16 GB and killed the cut - 17 Dec 2026)
+
+
+def fit(path, tmp, name):
+    """A copy of the picture no wider than MAX_SRC_W (still sharper than the 1920 output with camera moves)."""
+    if not path or not os.path.exists(path):
+        return path
+    im = Image.open(path)
+    if im.width <= MAX_SRC_W:
+        return path
+    out = os.path.join(tmp, f"fit_{name}")
+    im.resize((MAX_SRC_W, round(im.height * MAX_SRC_W / im.width)), Image.LANCZOS).save(out)
+    return out
+
+
+def pack(frame):
+    """Talking frames are kept as JPEG bytes (about 15x smaller in memory) and unpacked when drawn."""
+    return cv2.imencode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, 95])[1]
+
+
+def unpack(blob):
+    return cv2.imdecode(blob, cv2.IMREAD_UNCHANGED)
+
+
 class Still:
     def __init__(self, sid, kdir, pick, tmp):
         p = pick.get(sid, {})
@@ -221,6 +246,9 @@ class Still:
         name = "s5b_x" if take == "x" else p.get("src", f"{sid}_{take}")
         img = crop_img(os.path.join(src, f"{name}.png"), p.get("crop"), tmp, f"{sid}.png")
         dep = crop_img(os.path.join(src, f"{name}_depth.png"), p.get("crop"), tmp, f"{sid}_d.png")
+        w0 = Image.open(img).width if img and os.path.exists(img) else 1
+        img, dep = fit(img, tmp, f"{sid}.png"), fit(dep, tmp, f"{sid}_d.png")
+        self.scale = (Image.open(img).width / w0) if img and os.path.exists(img) else 1.0  # (face boxes)
         cam, fx = LOOK.get(sid, ("still", ["glow"]))
         self.shot = Shot({"cam": CAM[cam], "fx": fx}, img, dep, W, H)
         self.base = self.shot.img
@@ -232,7 +260,7 @@ class Still:
         self.shot.img = self.base
         for f0, frs in self.talk:
             if f0 <= t < f0 + len(frs) / FPS:
-                fr = frs[int((t - f0) * FPS)]
+                fr = unpack(frs[int((t - f0) * FPS)])
                 self.shot.img = cv2.resize(fr, (self.shot.cw, self.shot.ch),
                                            interpolation=cv2.INTER_CUBIC).astype(np.float32) / 255
         return self.shot.frame(u, t, W, H)
@@ -252,7 +280,7 @@ class Panel:
         img = self.img
         for f0, frs in self.talk:
             if f0 <= t < f0 + len(frs) / FPS:
-                img = frs[int((t - f0) * FPS)].astype(np.float32) / 255
+                img = unpack(frs[int((t - f0) * FPS)]).astype(np.float32) / 255
         h, w = img.shape[:2]
         ch = h
         cw = int(ch * pw / ph)
@@ -518,6 +546,8 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
                         print(f"[film] {lid}: talk shot {who} not in its beat", flush=True)
                         continue
                     img_path, box = target.path, pick.get(who, {}).get("face")
+                    if box and getattr(target, "scale", 1.0) != 1.0:  # the picture was made smaller for the cut
+                        box = [round(x * target.scale) for x in box]
                 img = np.asarray(Image.open(img_path).convert("RGB"))
                 if not talker.prepare(img, tuple(box) if box else None):
                     print(f"[film] no face for {lid}", flush=True)
@@ -534,8 +564,8 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
                     bq = round(cc["blink"] * 2) / 2
                     key = (mq, bq)
                     if key not in cache:
-                        cache[key] = talker.frame(mouth=mq, blink=bq, brow=ex.get("brow", 0.0) + 0.3 * mq,
-                                                  smile=ex.get("smile", 0.0), jaw=mq * JAW)  # uint8, source size
+                        cache[key] = pack(talker.frame(mouth=mq, blink=bq, brow=ex.get("brow", 0.0) + 0.3 * mq,
+                                                       smile=ex.get("smile", 0.0), jaw=mq * JAW))  # source size
                     frs.append(cache[key])
                 target.talk.append((f0, frs))
                 print(f"[film] talking {lid}: {len(frs)} frames, {len(cache)} drawn ({time.time() - t_start:.0f}s)",

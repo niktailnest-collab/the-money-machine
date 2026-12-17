@@ -8,6 +8,8 @@ on:
     branches: [main]
     paths: ["episodes/UPLOAD"]
 
+concurrency: { group: film-upload, cancel-in-progress: false }  # never two uploads at once
+
 permissions:
   contents: write
 
