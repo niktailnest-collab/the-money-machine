@@ -146,5 +146,15 @@ jobs:
         if: always()
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
+          # GitHub keeps files under 2 GB: a long film's copies are re-encoded a little smaller until they fit
+          # (17 Dec 2026: the 15-minute film's clean copy was over 2 GB and the whole cut was lost)
+          for f in out/film/*.mp4; do
+            crf=21
+            while [ "$(stat -c %s "$f")" -gt 1950000000 ] && [ $crf -le 30 ]; do
+              echo "$f is $(stat -c %s "$f") bytes: re-encoding at crf $crf"
+              ffmpeg -y -loglevel error -i "$f" -c:v libx264 -preset veryfast -crf $crf -pix_fmt yuv420p -c:a copy "$f.tmp.mp4" && mv "$f.tmp.mp4" "$f"
+              crf=$((crf + 3))
+            done
+          done
           gh release create "film-${EP}-${{ github.run_number }}" out/film/*.mp4 out/film/*.txt out/film/_tmp/mix.wav out/film/timeline.json --prerelease \
             --repo ${{ github.repository }} --title "Film ${EP} cut ${{ github.run_number }}" --notes "From $TAGS"

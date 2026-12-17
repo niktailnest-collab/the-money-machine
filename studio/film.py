@@ -665,7 +665,7 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
                                "-crf", "17", "-pix_fmt", "yuv420p", silent], stdin=subprocess.PIPE)
         ffc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                                 "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
-                                "-crf", "18", "-pix_fmt", "yuv420p", clean], stdin=subprocess.PIPE)
+                                "-crf", "20", "-pix_fmt", "yuv420p", clean], stdin=subprocess.PIPE)
     zero_w = np.zeros((H, W, 1), np.float32)
     zero_d = np.zeros((H, W), np.float32)
     for fi in range(fi0, fi1):
