@@ -96,6 +96,7 @@ jobs:
           [ "$BL" -le 2 ] || { echo "black frames"; exit 1; }
       - name: Look at the finished film (frames judged before the owner sees it)
         continue-on-error: true  # (if the vision AI is out, the owner still gets the film)
+        timeout-minutes: 25
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
