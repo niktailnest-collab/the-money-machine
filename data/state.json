@@ -125,11 +125,12 @@
     "2026-12-17T20:54:58Z thumb_plan",
     "2026-12-17T20:57:19Z waiting_retry",
     "2026-12-17T21:27:42Z thumb_plan",
-    "2026-12-17T21:30:02Z waiting_retry"
+    "2026-12-17T21:30:02Z waiting_retry",
+    "2026-12-17T22:48:44Z thumb_plan"
    ],
-   "step": "waiting_retry",
-   "since": "2026-12-17T21:30:02Z",
-   "run": null,
+   "step": "thumb_plan",
+   "since": "2026-12-17T22:48:44Z",
+   "run": 50176704753,
    "waiting": null,
    "notes": "",
    "note": "rebuilding the research and script writer first (audit 15 Dec)",
@@ -159,10 +160,7 @@
     "a10"
    ],
    "film_tag": "film-typingmind-11",
-   "qa_repainted": true,
-   "fails": 2,
-   "retry_at": "2026-12-17T23:00:03.355374Z",
-   "retry_step": "thumb_plan"
+   "qa_repainted": true
   },
   "photo-ai": {
    "name": "Pieter Levels",
