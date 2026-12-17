@@ -71,10 +71,16 @@ def check(slug, film, timeline):
     sb = json.load(open(os.path.join(ROOT, "episodes", slug, "storyboard.json"), encoding="utf-8"))
     imgs, notes = sheets(film, tl, sb)
     problems = []
+    import time
+    t0 = time.time()
     for k in range(0, min(len(imgs), 12), 3):  # 3 sheets (36 frames) per request, up to 144 frames
+        if time.time() - t0 > 15 * 60:  # (free vision AIs can be slow or busy: never hold up the film)
+            print("[film_qa] time's up: the rest is left to the owner's review", flush=True)
+            break
         part = notes[k * 12:(k + 3) * 12]
         try:
-            r = ai.generate(PROMPT + "\n".join(part), want_json=True, images=imgs[k:k + 3], max_tokens=2500)
+            r = ai.generate(PROMPT + "\n".join(part), want_json=True, images=imgs[k:k + 3], max_tokens=2500,
+                            retries=1)
             problems += [p for p in (r.get("problems") or []) if isinstance(p, dict)]
         except Exception as e:
             print(f"[film_qa] check unavailable for frames {k * 12}+: {type(e).__name__}", flush=True)
