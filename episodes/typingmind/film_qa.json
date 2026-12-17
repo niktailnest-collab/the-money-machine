@@ -1,0 +1,23 @@
+{
+ "frames": 133,
+ "problems": [
+  {
+   "tile": 126,
+   "shot": "g80",
+   "kind": "anatomy",
+   "what": "The character has six fingers on both hands.",
+   "severity": 3
+  },
+  {
+   "tile": 128,
+   "shot": "g82",
+   "kind": "brand",
+   "what": "Product Hunt logo and trademark are clearly visible on the screen.",
+   "severity": 2
+  }
+ ],
+ "repaint": [
+  "g80",
+  "g82"
+ ]
+}
