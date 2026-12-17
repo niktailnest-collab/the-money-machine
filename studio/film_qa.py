@@ -88,7 +88,9 @@ def check(slug, film, timeline):
                     if int(p.get("severity") or 0) >= 2 and str(p.get("shot", "")).strip()
                     and not str(p.get("shot")).startswith(("media:", "call:", "card"))
                     and p.get("kind") != "caption"})
-    out = {"frames": len(notes), "problems": problems, "repaint": shots[:12]}
+    import datetime
+    out = {"made": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), "frames": len(notes),
+           "problems": problems, "repaint": shots[:12]}
     json.dump(out, open(os.path.join(ROOT, "episodes", slug, "film_qa.json"), "w"), indent=1, ensure_ascii=False)
     print(json.dumps(out, indent=1)[:2000], flush=True)
     return out

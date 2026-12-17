@@ -659,6 +659,8 @@ def advance(st, slug):
             return
         qa_p = os.path.join(d, "film_qa.json")
         qa = json.load(open(qa_p)) if os.path.exists(qa_p) else {}
+        if qa.get("made", "") < v.get("since", "9"):
+            qa = {}  # (from an earlier cut: never act on another film's check)
         if qa.get("repaint") and not v.get("qa_repainted"):  # the film check saw serious picture problems:
             v["qa_repainted"] = True                         # repaint those shots once, then cut again
             print(f"[conductor] {slug}: film check asks to repaint {qa['repaint']}", flush=True)

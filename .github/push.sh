@@ -5,7 +5,7 @@ git config user.name "money-machines-bot"; git config user.email "bot@users.nore
 git diff --cached --quiet && exit 0
 git commit -qm "$1"
 for i in 1 2 3 4 5 6; do
-  if git pull --rebase -q -X theirs && git push -q; then exit 0; fi
+  if git pull --rebase --autostash -q -X theirs && git push -q; then exit 0; fi
   git rebase --abort 2>/dev/null || true
   sleep $((i * 7))
 done
