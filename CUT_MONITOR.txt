@@ -1,8 +1,8 @@
-Thu Dec 17 17:22:37 UTC 2026
-Mem:           15983        4011         373          51       11994       11971
+Thu Dec 17 17:27:39 UTC 2026
+Mem:           15983        1169        4164          51       11045       14813
 Swap:          11263           0       11263
-/dev/root       145G   77G   68G  54% /
- 17:22:37 up  2:54,  0 users,  load average: 1.22, 1.69, 1.91
-[film] frame 20400/21161 (10028s)
-[film] frame 20640/21161 (10116s)
-[film] frame 20880/21161 (10203s)
+/dev/root       145G   81G   65G  56% /
+ 17:27:39 up  3:00,  0 users,  load average: 4.39, 3.08, 2.39
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/mediapipe/tasks/python/vision/face_landmarker.py", line 3346, in close
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/mediapipe/tasks/python/core/async_result_dispatcher.py", line 283, in close
+AttributeError: 'NoneType' object has no attribute 'SHUTTING_DOWN'
