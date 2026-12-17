@@ -1,6 +1,8 @@
-Thu Dec 17 14:36:43 UTC 2026
-Mem:           15983        1426        7580          47        7368       14556
+Thu Dec 17 14:41:48 UTC 2026
+Mem:           15983        3210        5446          48        7718       12772
 Swap:          11263           0       11263
 /dev/root       145G   72G   73G  50% /
- 14:36:43 up 9 min,  0 users,  load average: 1.09, 0.89, 0.46
-[film] 74 beats, 881.7s
+ 14:41:48 up 14 min,  0 users,  load average: 2.11, 1.67, 0.93
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7fdb50001a60, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7fdb50006f50, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7fdb540085b0, name=CpuAccelerator
