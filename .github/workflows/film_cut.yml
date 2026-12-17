@@ -62,8 +62,23 @@ jobs:
           done
           ls out/k/out/shots | wc -l; ls out/k/out/voice | head
       - name: Cut the film
-        env: { LP_DIR: tools/LivePortrait }
-        run: python studio/film.py "$EP" out/k/out out/film tools/rhubarb/rhubarb tools/face_landmarker.task
+        env: { LP_DIR: tools/LivePortrait, OMP_NUM_THREADS: "3", MKL_NUM_THREADS: "3" }
+        run: |
+          # long films: 8 GB of swap so memory peaks slow down instead of killing the runner, and the cut runs at
+          # lower priority with one core left free, so the runner itself never starves (17 Dec 2026: three cuts
+          # of a 15-minute film died with "runner lost communication")
+          sudo fallocate -l 8G /swapfile2 && sudo chmod 600 /swapfile2 && sudo mkswap -q /swapfile2 && sudo swapon /swapfile2 || true
+          # a progress note every 5 minutes on the 'monitor' branch survives even if the runner dies
+          ( git config user.name "money-machines-bot"; git config user.email "bot@users.noreply.github.com"
+            while sleep 300; do
+              { date -u; free -m | sed -n 2,3p; df -h / | tail -1; uptime; tail -3 /tmp/cut.log; } > /tmp/mon.txt 2>&1
+              git -C /tmp/monrepo fetch -q 2>/dev/null || { rm -rf /tmp/monrepo; git clone -q --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/monrepo; }
+              git -C /tmp/monrepo checkout -q -B monitor && cp /tmp/mon.txt /tmp/monrepo/CUT_MONITOR.txt \
+                && git -C /tmp/monrepo add CUT_MONITOR.txt && git -C /tmp/monrepo -c user.name=bot -c user.email=b@x commit -qm "cut monitor $EP" \
+                && git -C /tmp/monrepo push -qf origin monitor || true
+            done ) &
+          nice -n 10 python studio/film.py "$EP" out/k/out out/film tools/rhubarb/rhubarb tools/face_landmarker.task 2>&1 | tee /tmp/cut.log
+          exit ${PIPESTATUS[0]}
       - name: Check the finished film (length, sound, picture)
         run: |
           F=$(ls out/film/*.mp4 | grep -v -e _trailer -e _short -e clean_no_text | head -1)
