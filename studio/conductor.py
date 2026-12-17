@@ -1409,6 +1409,8 @@ def _adopt_one(st, x):
                 (start_research if step == "research" else start_write)(st, x["restart"])
             elif step in RETRYABLE:  # e.g. "cut": start exactly that step again
                 v["retry_step"] = step
+                if step == "paint" and "lines" in x:  # e.g. {"lines": "music", "shots": "none"}: a partial job
+                    v["kaggle_args"] = ["film", x["lines"], x.get("shots", "none")]
                 retry(st, x["restart"])
             else:
                 say(f"⚠️ Can't restart {x['restart']} at '{step}'.")
