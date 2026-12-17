@@ -151,7 +151,7 @@ def concepts_ai(sb, recipes):
     from studio import ai
     rules = open(os.path.join(ROOT, "docs", "THUMBNAILS.md"), encoding="utf-8").read()[:6000]
     lessons = json.load(open(LESSONS)) if os.path.exists(LESSONS) else []
-    lines = " ".join(f"{sb['chars'].get(l['who'], {}).get('name') or 'Narrator'}: {l.get('sub') or l['text']}"
+    lines = " ".join(f"{sb['chars'].get(l.get('spk') or l.get('who'), {}).get('name') or 'Narrator'}: {l.get('sub') or l['text']}"
                      for l in sb["lines"])[:7000]
     chars = {k: c["desc"] for k, c in sb["chars"].items() if c.get("face")}
     ask = (f"You design YouTube thumbnails for the anime channel Money & Machines.\nRULES:\n{rules}\n"

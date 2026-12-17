@@ -87,3 +87,22 @@ def test_doctor_only_makes_small_allowed_edits(tmp_path, monkeypatch):
     log1 = "Traceback\nKeyError: 'judge' at 12:01\nError: Process completed with exit code 1."
     log2 = "Traceback\nKeyError: 'judge' at 13:45\nError: Process completed with exit code 1."
     assert D.signature(log1) == D.signature(log2)
+
+
+def test_thumbnail_plan_reads_screenwriter_storyboards(monkeypatch):
+    """Long films' lines carry 'spk' (screenwriter v2), not 'who': the thumbnail planner must read both."""
+    import json as _j
+    from studio import ai, thumb_plan
+    seen = {}
+
+    def fake(prompt, **k):
+        seen["prompt"] = prompt
+        return {"concepts": []}
+    monkeypatch.setattr(ai, "generate", fake)
+    sb = _j.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                   "episodes", "typingmind", "storyboard.json")))
+    try:
+        thumb_plan.concepts_ai(sb, [])
+    except Exception as e:
+        assert "spk" not in str(e) and "who" not in str(e), e
+    assert "Tony" in seen["prompt"]
