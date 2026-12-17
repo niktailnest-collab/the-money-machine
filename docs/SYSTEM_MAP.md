@@ -22,7 +22,7 @@ free AI APIs, Zapier, Telegram) with nobody watching. The owner only approves fi
 | Cast | New characters get faces and voices chosen automatically | `kaggle/cast`, conductor `auto_cast` | Kaggle |
 | Paint + voices + music | Z-Image Turbo paints each shot twice; Chatterbox voices checked by Whisper; ACE-Step music; Real-ESRGAN upscale | `kaggle/film` | Kaggle GPU |
 | Pick | Best take per shot (open vision model on the GPU); rejected shots repainted once; badly heard lines re-recorded once | `picker.py`, `film_pick.yml` | Kaggle + GitHub |
-| Cut | Camera moves, lip sync, captions, music, mix; quality check (length, sync, loudness, black frames); **film check** (frames judged; bad shots repainted once); trailer; description | `film.py`, `film_qa.py`, `trailer.py`, `describe.py` | GitHub |
+| Cut | 6 machines draw a stretch each at once (finished parts are kept, so a retry redraws only failed parts), then one joins them: camera moves, lip sync, captions, music, mix; quality check (length, sync, loudness, black frames); **film check** (frames judged; bad shots repainted once); trailer; description | `film.py`, `film_qa.py`, `trailer.py`, `describe.py` | GitHub |
 | Thumbnails | 3 painted from scratch, fact-checked words, AI pick | `thumb_plan.py`, `kaggle/thumb`, `thumbnail.py` | Kaggle + GitHub |
 | **Owner** | Telegram link → website: watch, pick a thumbnail, Approve / Make it again / No | `site/`, conductor | phone |
 | Upload | Film + trailer through Zapier to the Money & Machines channel, public, with the synthetic-content label; never twice | `upload.py`, `zapier.py` | GitHub |

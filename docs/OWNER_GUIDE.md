@@ -30,9 +30,11 @@ About **2 long films a month**, spread out (at least 12 days apart), plus one tr
 one extra Short when viewers show a moment is truly the best. Films start by themselves once you've approved the
 first one.
 
-## Optional commands (you never need these)
-`/status` where everything is · `/pause` and `/resume` · `/make Name | Product` suggest a person ·
-`/stop` drop the current video · `/help`
+## The menu (whenever you're curious)
+Send **/start** (or tap it in the bot's "/" list) and pick a button: 📊 Progress · ⏰ Next film ·
+🩺 Channel health · 🧭 Plans · 📈 Latest results · 📚 What it learned · 💡 Next story ideas · 🎬 Shorts ·
+✍️ Suggest a person (then just type e.g. "Danny Postma, HeadshotPro") · ⏯️ Pause / Resume · 🌐 Review site.
+Nothing to remember; the old typed commands still work (`/help`).
 
 ## Your accounts (GitHub > Settings > Secrets and variables > Actions)
 KAGGLE_USERNAME, KAGGLE_KEY, GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY, TAVILY_API_KEY,
