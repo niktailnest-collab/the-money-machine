@@ -107,11 +107,12 @@
     "2026-12-17T03:45:04Z waiting_retry",
     "2026-12-17T06:32:05Z draft",
     "2026-12-17T06:33:41Z waiting_retry",
-    "2026-12-17T06:35:53Z cut"
+    "2026-12-17T06:35:53Z cut",
+    "2026-12-17T09:41:29Z waiting_retry"
    ],
-   "step": "cut",
-   "since": "2026-12-17T06:35:53Z",
-   "run": 49993340935,
+   "step": "waiting_retry",
+   "since": "2026-12-17T09:41:29Z",
+   "run": null,
    "waiting": null,
    "notes": "",
    "note": "rebuilding the research and script writer first (audit 15 Dec)",
@@ -136,7 +137,10 @@
     "write",
     "",
     ""
-   ]
+   ],
+   "fails": 1,
+   "retry_at": "2026-12-17T10:11:30.827633Z",
+   "retry_step": "cut"
   },
   "photo-ai": {
    "name": "Pieter Levels",
