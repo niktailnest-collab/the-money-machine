@@ -147,7 +147,7 @@ for mood, (cap, secs, seed, out) in jobs.items():
 '''
 
 
-def make_music(sb, OUT):
+def make_music(sb, OUT, gpu="0"):
     """Original background music for this film with ACE-Step 1.5 (MIT; its outputs may be used commercially): one
     instrumental track per mood used in the film, in the film's music style (recipe). ~10 s per track on a T4.
     Saved as OUT/music/<mood>.wav; the cutter (studio/film.py) mixes them under the voices."""
@@ -167,7 +167,9 @@ def make_music(sb, OUT):
                        "uv sync -q", shell=True, timeout=3000)
     json.dump(jobs, open("/tmp/music_jobs.json", "w"))
     open("/tmp/music_gen.py", "w").write(MUSIC_SCRIPT)
-    subprocess.run("cd /tmp/ace && uv run python /tmp/music_gen.py /tmp/music_jobs.json", shell=True, timeout=3600)
+    env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(gpu))  # (a GPU nothing else is using: 16 Dec it ran out of
+    subprocess.run("cd /tmp/ace && uv run python /tmp/music_gen.py /tmp/music_jobs.json", shell=True,  # memory)
+                   timeout=3600, env=env)
     os.makedirs(f"{OUT}/music", exist_ok=True)
     n = 0
     for m in moods:
@@ -271,6 +273,16 @@ def main():
             print(r.stdout[-2000:], r.stderr[-3000:], flush=True)
         return r.returncode == 0
 
+    if ONLY_LINES.strip() == "music":  # only the film's music (e.g. it failed in the full run)
+        tm = time.time()
+        make_music(sb, OUT)
+        log("music_s", round(time.time() - tm, 1))
+        n = len(os.listdir(f"{OUT}/music")) if os.path.isdir(f"{OUT}/music") else 0
+        log("music_tracks", n)
+        if not n:
+            raise SystemExit("no music was made")
+        return
+
     # approved voices and faces from the repo
     for spk, f in VOICE_REF.items():
         sh(f"wget -q -O {W}/ref_{spk}.wav {REPO_RAW}/voice_bank/{f}")
@@ -358,7 +370,13 @@ def main():
     if not ONLY_LINES and not ONLY_SHOTS:  # a full film: original music for it (skipped on partial redos)
         try:
             tm = time.time()
-            make_music(sb, OUT)
+            gc.collect()
+            try:
+                import torch
+                torch.cuda.empty_cache()
+            except Exception:
+                pass
+            make_music(sb, OUT, gpu="1" if ngpu > 1 else "0")
             log("music_s", round(time.time() - tm, 1))
         except Exception as e:  # the cutter falls back to its own simple score
             print("music failed:", type(e).__name__, e, flush=True)

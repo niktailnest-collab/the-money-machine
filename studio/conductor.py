@@ -606,6 +606,8 @@ def advance(st, slug):
                     v["pending_shots"] = sorted(set(v.get("pending_shots", [])) | set(got))
                 if got and add == "voices" and not v.get("redo_lines"):
                     v["redo_lines"] = ",".join(got[:200])
+            if "Music: missing" in rep:  # the film's own music failed: made on its own before the cut
+                v["need_music"] = True
         revoice = re.search(r"Revoice: (.*)", rep)
         revoice = [] if not revoice or revoice.group(1).strip() == "none" else \
             [x.strip() for x in revoice.group(1).split(",")][:25]
@@ -625,6 +627,10 @@ def advance(st, slug):
             v["redone"] = True
             say(f"🎨 Repainting {len(redo)} shot(s) that failed the quality check: {', '.join(redo)}")
             start_kaggle(st, slug, "film", lines="none", shots=",".join(redo))
+            return
+        if v.pop("need_music", False) and not v.get("music_tried"):
+            v["music_tried"] = True  # (once: if it fails again, the cutter's own simple score is used)
+            start_kaggle(st, slug, "film", lines="music", shots="none")
             return
         start_cut(st, slug)
     elif v["step"] == "upload":

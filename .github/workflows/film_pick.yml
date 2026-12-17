@@ -69,6 +69,8 @@ jobs:
           with open(f"episodes/{r}/pick_report.md", "a") as f:
               f.write(f"\nRevoice: {', '.join(low) or 'none'}\n")
               f.write(f"Missing shots: {', '.join(miss_s) or 'none'}\nMissing voices: {', '.join(miss_v) or 'none'}\n")
+              music = os.path.isdir("/tmp/kk/out/music") and any(x.endswith(".wav") for x in os.listdir("/tmp/kk/out/music"))
+              f.write(f"Music: {'present' if music else 'missing'}\n")
           PY
       - name: Save, and start the cut if asked
         run: |
