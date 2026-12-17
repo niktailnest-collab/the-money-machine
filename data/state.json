@@ -117,11 +117,12 @@
     "2026-12-17T14:29:49Z cut",
     "2026-12-17T18:30:24Z paint",
     "2026-12-17T18:54:57Z pick",
-    "2026-12-17T18:57:19Z paint"
+    "2026-12-17T18:57:19Z paint",
+    "2026-12-17T19:19:52Z pick"
    ],
-   "step": "paint",
-   "since": "2026-12-17T18:57:19Z",
-   "run": 50132193032,
+   "step": "pick",
+   "since": "2026-12-17T19:19:52Z",
+   "run": 50136763492,
    "waiting": null,
    "notes": "",
    "note": "rebuilding the research and script writer first (audit 15 Dec)",
@@ -141,9 +142,10 @@
     "kaggle-film-typingmind-52",
     "kaggle-film-typingmind-53",
     "kaggle-film-typingmind-56",
-    "kaggle-film-typingmind-57"
+    "kaggle-film-typingmind-57",
+    "kaggle-film-typingmind-58"
    ],
-   "kaggle_tag": "kaggle-film-typingmind-57",
+   "kaggle_tag": "kaggle-film-typingmind-58",
    "kaggle_args": [
     "film",
     "none",
