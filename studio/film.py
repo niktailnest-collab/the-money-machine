@@ -95,22 +95,35 @@ def more_sfx(kind, rng):
     return sfx(kind, rng)
 
 
+def blur1d(x, sigma):
+    """Gaussian smoothing of a 1-D signal. Wide ones (loudness envelopes) as three running means - the same curve,
+    ~100x faster than a 14,000-tap Gaussian kernel (that took 3 minutes per film part, 17 Dec 2026)."""
+    if sigma < 60:
+        return cv2.GaussianBlur(x.reshape(1, -1).astype(np.float32), (0, 0), sigma).ravel()
+    w = max(1, int(round(math.sqrt(12 * sigma * sigma / 3 + 1))))
+    y = x.astype(np.float64)
+    for _ in range(3):
+        c = np.concatenate(([0.0], np.cumsum(np.pad(y, (w // 2, w - 1 - w // 2), mode="edge"))))
+        y = (c[w:] - c[:-w]) / w
+    return y.astype(np.float32)
+
+
 def clean_voice(a, level=0.11):
     """Clear, even voices: rumble cut, gentle compression, level match (per line emotion), presence lift."""
     # high-pass 80 Hz: removes rumble that muddies small speakers
     from scipy.signal import butter, sosfilt
     a = sosfilt(butter(2, 80, "highpass", fs=SR, output="sos"), a).astype(np.float32)
     # presence lift: add a little of the 2-5 kHz band (difference of two blurs)
-    lo = cv2.GaussianBlur(a.reshape(1, -1), (0, 0), SR / (2 * math.pi * 5000)).ravel()
-    lo2 = cv2.GaussianBlur(a.reshape(1, -1), (0, 0), SR / (2 * math.pi * 2000)).ravel()
+    lo = blur1d(a, SR / (2 * math.pi * 5000))
+    lo2 = blur1d(a, SR / (2 * math.pi * 2000))
     a = a + 0.35 * (lo - lo2)
     # gentle compression on a 20 ms loudness envelope
-    env = np.sqrt(cv2.GaussianBlur((a * a).reshape(1, -1), (0, 0), 0.02 * SR).ravel() + 1e-9)
+    env = np.sqrt(blur1d(a * a, 0.02 * SR) + 1e-9)
     gain = np.minimum(1.0, (env / 0.08) ** (1 / 2.5 - 1) * 1.0)
     gain = np.where(env > 0.08, gain, 1.0)
     a = a * gain
     # level match: same loudness for every line, measured on voiced parts
-    env = np.sqrt(cv2.GaussianBlur((a * a).reshape(1, -1), (0, 0), 0.05 * SR).ravel())
+    env = np.sqrt(np.maximum(blur1d(a * a, 0.05 * SR), 0))
     voiced = env > env.max() * 0.1
     rms = np.sqrt(np.mean(a[voiced] ** 2)) if voiced.any() else 0.05
     a = a * (level / (rms + 1e-9))
@@ -240,27 +253,44 @@ def unpack(blob):
 
 class Still:
     def __init__(self, sid, kdir, pick, tmp):
-        p = pick.get(sid, {})
-        take = str(p.get("take", 0))
-        src = os.path.join(EPDIR, "extra") if take == "x" else os.path.join(kdir, "shots")
-        name = "s5b_x" if take == "x" else p.get("src", f"{sid}_{take}")
-        img = crop_img(os.path.join(src, f"{name}.png"), p.get("crop"), tmp, f"{sid}.png")
-        dep = crop_img(os.path.join(src, f"{name}_depth.png"), p.get("crop"), tmp, f"{sid}_d.png")
-        w0 = Image.open(img).width if img and os.path.exists(img) else 1
-        img, dep = fit(img, tmp, f"{sid}.png"), fit(dep, tmp, f"{sid}_d.png")
-        self.scale = (Image.open(img).width / w0) if img and os.path.exists(img) else 1.0  # (face boxes)
+        # nothing is read until the picture is needed: a part of the film only prepares its own pictures, and the
+        # picture is loaded only while it is on screen (all ~95 at once in float32 filled 16 GB, 17 Dec 2026)
+        self._args = (sid, kdir, pick, tmp)
+        self._files = None
         cam, fx = LOOK.get(sid, ("still", ["glow"]))
-        # the picture is loaded only while it is on screen (all ~95 at once in float32 filled 16 GB, 17 Dec 2026)
-        self._spec, self._img, self._dep = {"cam": CAM[cam], "fx": fx}, img, dep
+        self._spec = {"cam": CAM[cam], "fx": fx}
         self._shot = None
-        self.path = img
         self.sid = sid
         self.talk = []  # (start time, frames)
+
+    def _prepare(self):
+        if self._files is None:
+            sid, kdir, pick, tmp = self._args
+            p = pick.get(sid, {})
+            take = str(p.get("take", 0))
+            src = os.path.join(EPDIR, "extra") if take == "x" else os.path.join(kdir, "shots")
+            name = "s5b_x" if take == "x" else p.get("src", f"{sid}_{take}")
+            img = crop_img(os.path.join(src, f"{name}.png"), p.get("crop"), tmp, f"{sid}.png")
+            dep = crop_img(os.path.join(src, f"{name}_depth.png"), p.get("crop"), tmp, f"{sid}_d.png")
+            w0 = Image.open(img).width if img and os.path.exists(img) else 1
+            img, dep = fit(img, tmp, f"{sid}.png"), fit(dep, tmp, f"{sid}_d.png")
+            scale = (Image.open(img).width / w0) if img and os.path.exists(img) else 1.0  # (face boxes)
+            self._files = (img, dep, scale)
+        return self._files
+
+    @property
+    def path(self):
+        return self._prepare()[0]
+
+    @property
+    def scale(self):
+        return self._prepare()[2]
 
     @property
     def shot(self):
         if self._shot is None:
-            self._shot = Shot(self._spec, self._img, self._dep, W, H)
+            img, dep, _ = self._prepare()
+            self._shot = Shot(self._spec, img, dep, W, H)
             self.base = self._shot.img
         return self._shot
 
@@ -532,12 +562,29 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
             else:
                 clips.append([a, e, "still", Still(sid, kdir, pick, tmp), bi, lead])
 
+    # parts (PART="i/N"): N machines each render one stretch of the film at the same time (cut at beat starts), and
+    # PART="assemble" joins them and adds the sound. A failed or retried part never redoes the others.
+    part = os.environ.get("PART", "")
+    nf = int(total * FPS)
+    fi0, fi1 = 0, nf
+    if part and part != "assemble":
+        i, n = (int(x) for x in part.split("/"))
+        starts = [round(b["t0"] * FPS) for b in beats] + [nf]
+        edge = lambda k: 0 if k == 0 else nf if k == n else min(starts, key=lambda s: abs(s - nf * k / n))
+        fi0, fi1 = edge(i), edge(i + 1)
+        print(f"[film] part {part}: frames {fi0}-{fi1} of {nf}", flush=True)
+    elif part == "assemble":
+        fi0 = fi1 = 0
+    t_lo, t_hi = fi0 / FPS - 0.5, fi1 / FPS + 0.5
+
     # talking faces: mouth + blinks only, head held still
-    if os.environ.get("LP_DIR"):
+    if os.environ.get("LP_DIR") and fi1 > fi0:
         from lp_talk import Talker, controls
         talker = Talker(face_model)
         for bi, b in enumerate(beats):
             for lid, vs, ve in b["lines"]:
+                if ve < t_lo or vs > t_hi:
+                    continue  # (another part draws this line)
                 who = TALK.get(lid)
                 mid = (vs + ve) / 2
                 if not who:  # no talk shot named: animate the speaker if their own shot is on screen at that moment
@@ -605,17 +652,23 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
             for s, e, tx in caption_chunks(LINES[lid][3] or LINES[lid][2], vs, ve + 0.25, wt or None):
                 subs.append((s, e, tx, spk, lid in INNER))
     silent = os.path.join(tmp, "silent.mp4")
-    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
-                           "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
-                           "-crf", "17", "-pix_fmt", "yuv420p", silent], stdin=subprocess.PIPE)
     clean = os.path.join(out_dir, "clean_no_text.mp4")
-    ffc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
-                            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
-                            "-crf", "18", "-pix_fmt", "yuv420p", clean], stdin=subprocess.PIPE)
-    nf = int(total * FPS)
+    parts_dir = os.path.join(out_dir, "parts")
+    if part and part != "assemble":
+        os.makedirs(parts_dir, exist_ok=True)
+        k = part.split("/")[0]
+        silent, clean = os.path.join(parts_dir, f"silent_{k}.mp4"), os.path.join(parts_dir, f"clean_{k}.mp4")
+    ff = ffc = None
+    if part != "assemble":
+        ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                               "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
+                               "-crf", "17", "-pix_fmt", "yuv420p", silent], stdin=subprocess.PIPE)
+        ffc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                                "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
+                                "-crf", "18", "-pix_fmt", "yuv420p", clean], stdin=subprocess.PIPE)
     zero_w = np.zeros((H, W, 1), np.float32)
     zero_d = np.zeros((H, W), np.float32)
-    for fi in range(nf):
+    for fi in range(fi0, fi1):
         t = fi / FPS
         layers = []
         for a, e, kind, obj, bi, lead in clips:
@@ -744,10 +797,28 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
         ff.stdin.write(out.convert("RGB").tobytes())
         if fi % 240 == 0:
             print(f"[film] frame {fi}/{nf} ({time.time() - t_start:.0f}s)", flush=True)
-    ff.stdin.close()
-    ff.wait()
-    ffc.stdin.close()
-    ffc.wait()
+    if ff:
+        ff.stdin.close()
+        ffc.stdin.close()
+        if ff.wait() or ffc.wait():
+            raise SystemExit("[film] the video encoder failed")
+    if part and part != "assemble":
+        print(f"[film] part {part} done in {time.time() - t_start:.0f}s", flush=True)
+        return
+    if part == "assemble":  # join the parts in order (same encoder settings: copied, not re-encoded)
+        n = len([x for x in os.listdir(parts_dir) if x.startswith("silent_")])
+        for kind, dest in (("silent", os.path.join(tmp, "silent.mp4")), ("clean", clean)):
+            lst = os.path.join(tmp, f"{kind}_parts.txt")
+            with open(lst, "w") as fh:
+                for k in range(n):
+                    fh.write(f"file '{os.path.abspath(os.path.join(parts_dir, f'{kind}_{k}.mp4'))}'\n")
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst,
+                            "-c", "copy", dest], check=True)
+        silent = os.path.join(tmp, "silent.mp4")
+        got = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
+                                    "csv=p=0", silent], capture_output=True, text=True).stdout or 0)
+        if abs(got - nf / FPS) > 1.0:
+            raise SystemExit(f"[film] the joined parts are {got:.1f}s, the film is {nf / FPS:.1f}s")
 
     # sound: voices, mood score ducked under speech, ambience, effects
     N = int(total * SR)

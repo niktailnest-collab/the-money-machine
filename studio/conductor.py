@@ -788,7 +788,13 @@ def _cmd(st, text):
     parts = text.strip().split(maxsplit=1)
     c, arg = parts[0].lower().split("@")[0], (parts[1] if len(parts) > 1 else "")
     slug, v = current(st, arg if c in ("/approve", "/stop") else "")
-    if c in ("/help", "/start"):
+    if c in ("/start", "/menu"):
+        from studio import menu
+        notify.telegram("What would you like to know? (The studio also sends its own updates, and a link when a "
+                        "film is ready.)", keyboard=menu.keyboard(SITE))
+    elif c.startswith("/menu_"):
+        menu_answer(st, c[len("/menu_"):], arg)
+    elif c == "/help":
         say(__doc__.split("Owner commands (Telegram):")[1].strip())
     elif c == "/site":
         SITE_DIRTY["on"] = True  # also refresh the review files
@@ -1041,8 +1047,14 @@ def daily_report(st):
     if st.get("daily_sent") == today or now.astimezone(IST).hour < 9:
         return
     st["daily_sent"] = today
+    say("\n".join(["🗓️ Daily update"] + progress_lines(st)))
+
+
+def progress_lines(st, doctor_days=1):
+    """What is being made, in plain words, with when each film should reach the owner (daily update and menu)."""
+    now = datetime.datetime.now(datetime.timezone.utc)
     when = lambda t: t.astimezone(IST).strftime("%a %d %b, around %I %p").replace(" 0", " ")
-    lines = ["🗓️ Daily update"]
+    lines = []
     for slug, v in st["videos"].items():
         step = v.get("step", "")
         if step in ("done", "stopped") or (v.get("kind") == "tool_short" and step == "done"):
@@ -1064,7 +1076,7 @@ def daily_report(st):
         extra = "" if step != "waiting_retry" else (" (paused for the free AI allowance; continues by itself)"
                                                     if v.get("quota_told") else " (retrying after a hiccup)")
         lines.append(f"• {title}: {STEP_WORDS.get(s, s)}{extra}. Ready for you: {when(eta)}.")
-    if len(lines) == 1:
+    if not lines:
         cfg = json.load(open(os.path.join(ROOT, "data", "settings.json")))
         if cfg.get("films_autopilot"):
             last = max((v["history"][0][:10] for v in st["videos"].values() if v.get("kind", "long") == "long"
@@ -1077,7 +1089,7 @@ def daily_report(st):
             lines.append("• Nothing being made right now.")
     try:  # what the doctor did in the last day (fixes are normal commits; a developer can undo them)
         dl = json.load(open(os.path.join(ROOT, "data", "doctor_log.json")))
-        since = (now - datetime.timedelta(days=1)).replace(tzinfo=None).isoformat()
+        since = (now - datetime.timedelta(days=doctor_days)).replace(tzinfo=None).isoformat()
         for x in [x for x in dl["visits"] if x["at"] >= since and x.get("kind") in ("code", "config", "revert",
                                                                                    "external")][-3:]:
             what = "fixed" if x.get("commit") else ("needs a person" if x["kind"] == "external" else "looked at")
@@ -1091,7 +1103,7 @@ def daily_report(st):
             lines.append(f"• Shorts waiting to post: {len(q)} (next: {q[0]['title'][:60]})")
     except Exception:
         pass
-    say("\n".join(lines))
+    return lines
 
 
 def keep_films_coming(st):
@@ -1159,6 +1171,37 @@ def topics_done(st):
                                         enumerate(t, 1)) + "\n\nReply /pick <number>.")
 
 
+def menu_answer(st, key, arg=""):
+    """One of the owner's menu buttons (studio/menu.py)."""
+    from studio import menu
+    back = {"inline_keyboard": [[{"text": "☰ Menu", "callback_data": "m:open"}]]}
+    if key == "open":
+        notify.telegram("What would you like to know?", keyboard=menu.keyboard(SITE))
+        return
+    if key == "progress":
+        text = "\n".join(["📊 Progress"] + progress_lines(st, doctor_days=7))
+    elif key == "next":
+        lines = [x for x in progress_lines(st) if "Ready for you" in x or "waiting for your OK" in x
+                 or "next story search" in x or "Nothing being made" in x]
+        text = "⏰ Your next film\n" + ("\n".join(lines) if lines else "• Being prepared; the daily update has times.")
+    elif key == "pause":
+        st["paused"] = not st.get("paused")
+        text = ("⏸️ Paused: running jobs finish, nothing new starts. Tap Pause / Resume again to continue."
+                if st["paused"] else "▶️ Running again.")
+    elif key == "suggest":
+        st["awaiting"] = "suggest"
+        text = ("✍️ Send the person's name and what they built, like:\nDanny Postma, HeadshotPro\n"
+                "The studio researches them; if their story is well documented, it becomes a film.")
+    elif key in ("health", "plans", "results", "learned", "ideas", "shorts"):
+        try:
+            text = getattr(menu, key)(st)
+        except Exception as e:
+            text = f"Couldn't put that together right now ({type(e).__name__}). Try again later."
+    else:
+        text = "Tap ☰ Menu to see the options."
+    notify.telegram(text[:3900], keyboard=back)
+
+
 def from_site(text):
     """A button on the studio website opens t.me/<bot>?start=<command, base64url>; Telegram then sends
     '/start <that>'. Turn it back into the command (e.g. '/approve typingmind')."""
@@ -1184,6 +1227,15 @@ def read_telegram(st):
             st["bot"] = me["result"]["username"]
         except Exception as e:
             print(f"[conductor] getMe: {type(e).__name__}", flush=True)
+    if not st.get("menu_set"):  # the bot's "/" list shows the menu, so nothing has to be remembered
+        try:
+            cmds = json.dumps([{"command": "start", "description": "Menu: progress, next film, health, ideas..."},
+                               {"command": "menu", "description": "Menu"}])
+            urllib.request.urlopen(f"https://api.telegram.org/bot{tok}/setMyCommands?" + urllib.parse.urlencode(
+                {"commands": cmds}), timeout=30).read()
+            st["menu_set"] = True
+        except Exception as e:
+            print(f"[conductor] setMyCommands: {type(e).__name__}", flush=True)
     url = f"https://api.telegram.org/bot{tok}/getUpdates?" + urllib.parse.urlencode(
         {"offset": st.get("offset", 0) + 1, "timeout": 0})
     r = {}
@@ -1203,9 +1255,25 @@ def read_telegram(st):
     msgs = []
     for u in r.get("result", []):
         st["offset"] = max(st.get("offset", 0), u["update_id"])
+        cb = u.get("callback_query") or {}
+        if cb and str((cb.get("message") or {}).get("chat", {}).get("id")) == chat \
+                and str(cb.get("data", "")).startswith("m:"):  # a menu button (only the owner's chat)
+            msgs.append("/menu_" + re.sub(r"[^a-z_]", "", cb["data"][2:])[:20])
+            try:
+                urllib.request.urlopen(f"https://api.telegram.org/bot{tok}/answerCallbackQuery?" + urllib.parse.urlencode(
+                    {"callback_query_id": cb["id"]}), timeout=20).read()
+            except Exception:
+                pass
+            continue
         m = u.get("message") or {}
-        if str(m.get("chat", {}).get("id")) == chat and m.get("text", "").startswith("/"):
-            msgs.append(from_site(m["text"]))  # only the owner's chat is obeyed
+        if str(m.get("chat", {}).get("id")) != chat:
+            continue  # only the owner's chat is obeyed
+        txt = m.get("text", "")
+        if txt.startswith("/"):
+            msgs.append(from_site(txt))
+        elif txt.strip() and st.pop("awaiting", None) == "suggest":  # the answer to "✍️ Suggest a person"
+            parts = re.split(r"\s*(?:\||,|\s[-–—]\s|\sfrom\s|\swho built\s|\swith\s)\s*", txt.strip(), maxsplit=1)
+            msgs.append(f"/make {parts[0]} | {parts[1]}" if len(parts) == 2 and parts[1] else "/make " + txt.strip())
     return msgs
 
 

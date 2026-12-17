@@ -7,15 +7,18 @@ import urllib.parse
 import urllib.request
 
 
-def telegram(text, button=None):
-    """button: (label, url) shown under the message (the last part, if the text is split)."""
+def telegram(text, button=None, keyboard=None):
+    """button: (label, url) shown under the message (the last part, if the text is split); keyboard: a full
+    Telegram inline keyboard (the owner's menu) instead."""
     tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     if not tok or not chat:
         print("[notify] no Telegram secrets; message was:\n" + text)
         return False
     for i in range(0, len(text), 3900):  # Telegram's limit is 4096 characters per message
         fields = {"chat_id": chat.strip(), "text": text[i:i + 3900], "disable_web_page_preview": "true"}
-        if button and i + 3900 >= len(text):
+        if keyboard and i + 3900 >= len(text):
+            fields["reply_markup"] = json.dumps(keyboard)
+        elif button and i + 3900 >= len(text):
             fields["reply_markup"] = json.dumps({"inline_keyboard": [[{"text": button[0], "url": button[1]}]]})
         data = urllib.parse.urlencode(fields).encode()
         req = urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage", data=data,

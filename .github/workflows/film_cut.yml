@@ -16,69 +16,83 @@ env:
   RHUBARB_URL: https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip
 
 jobs:
-  cut:
+  # The film is drawn by PARTS machines at once, each one stretch of it (studio/film.py PART=i/N), then joined.
+  # A finished part is kept in a 'cutparts-<slug>-<key>' release, so a retry only redraws the parts that failed
+  # (17 Dec 2026: one machine took 3.5 h for a 15-minute film and every failure started over from zero).
+  setup:
     runs-on: ubuntu-latest
-    timeout-minutes: 355
+    outputs:
+      ep: ${{ steps.k.outputs.ep }}
+      key: ${{ steps.k.outputs.key }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: k
+        run: |
+          EP=$(sed -n 1p episodes/CUT | tr -d '[:space:]')
+          KEY=$( (sed -n 2,3p episodes/CUT; cat episodes/$EP/pick.json episodes/$EP/storyboard.json studio/film.py engine/*.py) | sha1sum | cut -c1-10)
+          echo "ep=$EP" >> $GITHUB_OUTPUT; echo "key=$KEY" >> $GITHUB_OUTPUT
+  parts:
+    needs: setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: { part: [0, 1, 2, 3, 4, 5] }
+    env:
+      EP: ${{ needs.setup.outputs.ep }}
+      REL: cutparts-${{ needs.setup.outputs.ep }}-${{ needs.setup.outputs.key }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Already drawn?
+        id: done
+        run: |
+          if gh release download "$REL" --repo ${{ github.repository }} -p "silent_${{ matrix.part }}.mp4" -D /tmp/have 2>/dev/null \
+             && gh release download "$REL" --repo ${{ github.repository }} -p "clean_${{ matrix.part }}.mp4" -D /tmp/have 2>/dev/null; then
+            echo "skip=1" >> $GITHUB_OUTPUT; echo "part ${{ matrix.part }} was drawn before"
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.done.outputs.skip != '1'
+        with: { python-version: "3.12" }
+      - name: Tools, models and the Kaggle outputs
+        if: steps.done.outputs.skip != '1'
+        run: |
+          echo "TAGS=$(sed -n 2p episodes/CUT | xargs)" >> $GITHUB_ENV
+          F=$(sed -n 3p episodes/CUT | tr -d '[:space:]'); [ "$F" = "fast" ] && echo "FAST=1" >> $GITHUB_ENV || true
+          TAGS=$(sed -n 2p episodes/CUT | xargs) bash .github/cut_setup.sh lp
+      - name: Draw this part
+        if: steps.done.outputs.skip != '1'
+        env: { LP_DIR: tools/LivePortrait, OMP_NUM_THREADS: "3", MKL_NUM_THREADS: "3", PART: "${{ matrix.part }}/6" }
+        run: |
+          sudo fallocate -l 8G /swapfile2 && sudo chmod 600 /swapfile2 && sudo mkswap -q /swapfile2 && sudo swapon /swapfile2 || true
+          nice -n 10 python studio/film.py "$EP" out/k/out out/film tools/rhubarb/rhubarb tools/face_landmarker.task
+          gh release create "$REL" --prerelease --repo ${{ github.repository }} --title "Cut parts $EP" --notes "Film parts (kept for retries)" 2>/dev/null || true
+          for i in 1 2 3; do gh release upload "$REL" out/film/parts/*_${{ matrix.part }}.mp4 --clobber --repo ${{ github.repository }} && break; sleep 20; done
+  cut:
+    needs: [setup, parts]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      EP: ${{ needs.setup.outputs.ep }}
+      REL: cutparts-${{ needs.setup.outputs.ep }}-${{ needs.setup.outputs.key }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - run: |
-          echo "EP=$(sed -n 1p episodes/CUT | tr -d '[:space:]')" >> $GITHUB_ENV
           echo "TAGS=$(sed -n 2p episodes/CUT | xargs)" >> $GITHUB_ENV
           F=$(sed -n 3p episodes/CUT | tr -d '[:space:]'); [ "$F" = "fast" ] && echo "FAST=1" >> $GITHUB_ENV || true
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgles2 libgl1 > /dev/null
-      - run: |
-          pip install --index-url https://download.pytorch.org/whl/cpu torch
-          pip install numpy scipy opencv-python-headless pyyaml rich onnxruntime mediapipe pillow soundfile huggingface_hub
-      - name: Tools and models (LivePortrait without InsightFace)
+      - name: Tools and the Kaggle outputs (voices, music)
+        run: TAGS=$(sed -n 2p episodes/CUT | xargs) bash .github/cut_setup.sh
+      - name: Join the parts and add the sound
+        env: { PART: assemble }
         run: |
-          mkdir -p tools
-          for i in 1 2 3 4; do  # the download sometimes comes back broken: retry, then insist
-            rm -rf /tmp/r /tmp/r.zip
-            curl -sSL --retry 3 -o /tmp/r.zip "$RHUBARB_URL" && unzip -q /tmp/r.zip -d /tmp/r && break
-            sleep 15
-          done
-          mv /tmp/r/Rhubarb-Lip-Sync-1.14.0-Linux tools/rhubarb && test -x tools/rhubarb/rhubarb
-          curl -sSL -o tools/face_landmarker.task https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
-          git clone -q --depth 1 https://github.com/KwaiVGI/LivePortrait tools/LivePortrait
-          python -c "from huggingface_hub import snapshot_download; snapshot_download('KwaiVGI/LivePortrait', local_dir='tools/LivePortrait/pretrained_weights', allow_patterns=['liveportrait/*'])"
-      - name: Shots (v2 + new) and voices from Kaggle
-        env: { GH_TOKEN: "${{ github.token }}" }
-        run: |
-          mkdir -p out/k/out
-          for T in $TAGS; do
-            rm -rf /tmp/k /tmp/kk
-            gh release download "$T" --repo ${{ github.repository }} -p outputs.zip -D /tmp/k
-            mkdir -p /tmp/kk && unzip -q /tmp/k/outputs.zip -d /tmp/kk
-            # a partial redo's qc.json only lists the redone lines: merge it, don't let it replace the full one
-            python3 -c "
-          import json, os, sys
-          old, new = 'out/k/out/voice/qc.json', '/tmp/kk/out/voice/qc.json'
-          if os.path.exists(old) and os.path.exists(new):
-              m = json.load(open(old)); m.update(json.load(open(new))); json.dump(m, open(new, 'w'))
-          "
-            cp -r /tmp/kk/out/. out/k/out/
-          done
-          ls out/k/out/shots | wc -l; ls out/k/out/voice | head
-      - name: Cut the film
-        env: { LP_DIR: tools/LivePortrait, OMP_NUM_THREADS: "3", MKL_NUM_THREADS: "3" }
-        run: |
-          # long films: 8 GB of swap so memory peaks slow down instead of killing the runner, and the cut runs at
-          # lower priority with one core left free, so the runner itself never starves (17 Dec 2026: three cuts
-          # of a 15-minute film died with "runner lost communication")
-          sudo fallocate -l 8G /swapfile2 && sudo chmod 600 /swapfile2 && sudo mkswap -q /swapfile2 && sudo swapon /swapfile2 || true
-          # a progress note every 5 minutes on the 'monitor' branch survives even if the runner dies
-          ( git config user.name "money-machines-bot"; git config user.email "bot@users.noreply.github.com"
-            while sleep 300; do
-              { date -u; free -m | sed -n 2,3p; df -h / | tail -1; uptime; tail -3 /tmp/cut.log; } > /tmp/mon.txt 2>&1
-              git -C /tmp/monrepo fetch -q 2>/dev/null || { rm -rf /tmp/monrepo; git clone -q --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/monrepo; }
-              git -C /tmp/monrepo checkout -q -B monitor && cp /tmp/mon.txt /tmp/monrepo/CUT_MONITOR.txt \
-                && git -C /tmp/monrepo add CUT_MONITOR.txt && git -C /tmp/monrepo -c user.name=bot -c user.email=b@x commit -qm "cut monitor $EP" \
-                && git -C /tmp/monrepo push -qf origin monitor || true
-            done ) &
-          nice -n 10 python studio/film.py "$EP" out/k/out out/film tools/rhubarb/rhubarb tools/face_landmarker.task 2>&1 | tee /tmp/cut.log
-          exit ${PIPESTATUS[0]}
+          mkdir -p out/film/parts
+          gh release download "$REL" --repo ${{ github.repository }} -p "*.mp4" -D out/film/parts
+          ls -la out/film/parts
+          python studio/film.py "$EP" out/k/out out/film tools/rhubarb/rhubarb tools/face_landmarker.task
+          rm -rf out/film/parts
       - name: Check the finished film (length, sound, picture)
         run: |
           F=$(ls out/film/*.mp4 | grep -v -e _trailer -e _short -e clean_no_text | head -1)
