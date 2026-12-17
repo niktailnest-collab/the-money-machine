@@ -2,22 +2,21 @@
  "frames": 133,
  "problems": [
   {
-   "tile": 126,
-   "shot": "g80",
-   "kind": "anatomy",
-   "what": "The character has six fingers on both hands.",
+   "tile": 1,
+   "shot": "a02",
+   "kind": "caption",
+   "what": "The subtitle text is overlapped and corrupted by the $22,000 graphic text.",
    "severity": 3
   },
   {
-   "tile": 128,
-   "shot": "g82",
-   "kind": "brand",
-   "what": "Product Hunt logo and trademark are clearly visible on the screen.",
-   "severity": 2
+   "tile": 15,
+   "shot": "a10",
+   "kind": "anatomy",
+   "what": "The character's raised hand has an extra finger (6 digits).",
+   "severity": 3
   }
  ],
  "repaint": [
-  "g80",
-  "g82"
+  "a10"
  ]
 }
