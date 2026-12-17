@@ -114,11 +114,12 @@
     "2026-12-17T14:18:45Z waiting_retry",
     "2026-12-17T14:20:58Z paint",
     "2026-12-17T14:27:29Z pick",
-    "2026-12-17T14:29:49Z cut"
+    "2026-12-17T14:29:49Z cut",
+    "2026-12-17T18:30:24Z paint"
    ],
-   "step": "cut",
-   "since": "2026-12-17T14:29:49Z",
-   "run": 50076236163,
+   "step": "paint",
+   "since": "2026-12-17T18:30:24Z",
+   "run": 50126820160,
    "waiting": null,
    "notes": "",
    "note": "rebuilding the research and script writer first (audit 15 Dec)",
@@ -142,10 +143,9 @@
    "kaggle_tag": "kaggle-film-typingmind-56",
    "kaggle_args": [
     "film",
-    "music",
-    "none"
-   ],
-   "fails": 0
+    "none",
+    "a10"
+   ]
   },
   "photo-ai": {
    "name": "Pieter Levels",
