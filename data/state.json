@@ -118,11 +118,12 @@
     "2026-12-17T18:30:24Z paint",
     "2026-12-17T18:54:57Z pick",
     "2026-12-17T18:57:19Z paint",
-    "2026-12-17T19:19:52Z pick"
+    "2026-12-17T19:19:52Z pick",
+    "2026-12-17T19:22:12Z cut"
    ],
-   "step": "pick",
-   "since": "2026-12-17T19:19:52Z",
-   "run": 50136763492,
+   "step": "cut",
+   "since": "2026-12-17T19:22:12Z",
+   "run": 50137242148,
    "waiting": null,
    "notes": "",
    "note": "rebuilding the research and script writer first (audit 15 Dec)",
