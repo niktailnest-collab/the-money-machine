@@ -113,11 +113,12 @@
     "2026-12-17T10:18:08Z cut",
     "2026-12-17T14:18:45Z waiting_retry",
     "2026-12-17T14:20:58Z paint",
-    "2026-12-17T14:27:29Z pick"
+    "2026-12-17T14:27:29Z pick",
+    "2026-12-17T14:29:49Z cut"
    ],
-   "step": "pick",
-   "since": "2026-12-17T14:27:29Z",
-   "run": 50075768149,
+   "step": "cut",
+   "since": "2026-12-17T14:29:49Z",
+   "run": 50076236163,
    "waiting": null,
    "notes": "",
    "note": "rebuilding the research and script writer first (audit 15 Dec)",
