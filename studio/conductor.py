@@ -1391,14 +1391,21 @@ def _adopt_one(st, x):
         if v:
             v.update(step="stopped", waiting=None, note=x.get("why", ""))
         return
-    if x.get("restart"):  # {"restart": slug, "step": "research"|"write"} -> pick a stopped video up again there
+    if x.get("restart"):  # {"restart": slug, "step": "research"|"write"|any retryable step} -> pick it up there
         v = st["videos"].get(x["restart"])
         if v:
             for k in ("fails", "auto_rewrites", "stuck_days", "quota_waits", "retry_crashes", "draft_tries",
                       "revoiced", "redone", "pending_shots", "redo_lines", "errors", "error_told"):
                 v.pop(k, None)
             st["current"] = x["restart"]
-            (start_research if x.get("step") == "research" else start_write)(st, x["restart"])
+            step = x.get("step", "write")
+            if step in ("research", "write"):
+                (start_research if step == "research" else start_write)(st, x["restart"])
+            elif step in RETRYABLE:  # e.g. "cut": start exactly that step again
+                v["retry_step"] = step
+                retry(st, x["restart"])
+            else:
+                say(f"⚠️ Can't restart {x['restart']} at '{step}'.")
         return
     if x.get("change"):  # {"change": slug, "note": "..."} -> rewrite a script waiting for review, like /change
         v = st["videos"].get(x["change"])
