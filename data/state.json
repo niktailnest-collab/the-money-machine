@@ -109,11 +109,12 @@
     "2026-12-17T06:33:41Z waiting_retry",
     "2026-12-17T06:35:53Z cut",
     "2026-12-17T09:41:29Z waiting_retry",
-    "2026-12-17T09:59:43Z cut"
+    "2026-12-17T09:59:43Z cut",
+    "2026-12-17T10:18:08Z cut"
    ],
    "step": "cut",
-   "since": "2026-12-17T09:59:43Z",
-   "run": 50026424542,
+   "since": "2026-12-17T10:18:08Z",
+   "run": 50029825934,
    "waiting": null,
    "notes": "",
    "note": "rebuilding the research and script writer first (audit 15 Dec)",
