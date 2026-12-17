@@ -250,14 +250,26 @@ class Still:
         img, dep = fit(img, tmp, f"{sid}.png"), fit(dep, tmp, f"{sid}_d.png")
         self.scale = (Image.open(img).width / w0) if img and os.path.exists(img) else 1.0  # (face boxes)
         cam, fx = LOOK.get(sid, ("still", ["glow"]))
-        self.shot = Shot({"cam": CAM[cam], "fx": fx}, img, dep, W, H)
-        self.base = self.shot.img
+        # the picture is loaded only while it is on screen (all ~95 at once in float32 filled 16 GB, 17 Dec 2026)
+        self._spec, self._img, self._dep = {"cam": CAM[cam], "fx": fx}, img, dep
+        self._shot = None
         self.path = img
         self.sid = sid
         self.talk = []  # (start time, frames)
 
+    @property
+    def shot(self):
+        if self._shot is None:
+            self._shot = Shot(self._spec, self._img, self._dep, W, H)
+            self.base = self._shot.img
+        return self._shot
+
+    def release(self):
+        self._shot = self.base = None
+
     def render(self, u, t):
-        self.shot.img = self.base
+        sh = self.shot  # (loads the picture if it isn't in memory)
+        sh.img = self.base
         for f0, frs in self.talk:
             if f0 <= t < f0 + len(frs) / FPS:
                 fr = unpack(frs[int((t - f0) * FPS)])
@@ -639,6 +651,10 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
                 img = obj
             w = 1.0 if not layers else min(1.0, max(0.0, (t - (a - lead)) / lead))
             layers.append((img, w))
+        if fi % FPS == 0:  # once a second: free pictures whose time on screen is over
+            for a, e, kind, obj, bi, lead in clips:
+                if kind == "still" and e + 1 < t and obj._shot is not None:
+                    obj.release()
         if not layers:
             layers = [(np.zeros((H, W, 3), np.float32), 1.0)]
         frame = layers[0][0]
