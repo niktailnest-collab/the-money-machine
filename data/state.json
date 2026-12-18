@@ -144,7 +144,7 @@
    "waiting": null,
    "notes": "",
    "note": "rebuilding the research and script writer first (audit 15 Dec)",
-   "cast_tag": "kaggle-cast-typingmind-63",
+   "cast_tag": "kaggle-cast-typingmind-64",
    "cast_picks": {
     "tony": [
      1,
@@ -173,7 +173,8 @@
    "qa_repainted": true,
    "thumb_kaggle_tag": "kaggle-thumb-typingmind-60",
    "thumbs_tag": "thumbs-typingmind-2",
-   "fails": 1
+   "fails": 1,
+   "errors": 1
   },
   "photo-ai": {
    "name": "Pieter Levels",
