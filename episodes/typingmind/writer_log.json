@@ -1,5 +1,5 @@
 {
- "made": "2026-12-16T05:15:53.873215+00:00",
+ "made": "2026-12-18T03:55:32.826649+00:00",
  "recipe": {
   "structure": "chronological",
   "voice_of_story": "minimal_narration",
@@ -7,7 +7,8 @@
   "chapter_style": "date_stamps",
   "palette": "high_contrast",
   "music": "orchestral",
-  "ending": "question_to_viewers"
+  "ending": "question_to_viewers",
+  "_screenwriter": true
  },
  "judge": {
   "scores": {
@@ -23,22 +24,22 @@
   "patches": [
    {
     "id": "A23",
-    "line": "Narrator: Not exactly; he had built up enough financial runway to leave his corporate job behind.",
+    "line": "Not exactly; he had built up enough financial runway to leave his corporate job behind.",
     "why": "The claim of specifically two years of savings is ungrounded in the provided cited facts."
    },
    {
     "id": "B04",
-    "line": "Leo: Nine dollars one-off. You are selling developer software for the price of a sandwich. How does that scale?",
+    "line": "Nine dollars one-off. You are selling developer software for the price of a sandwich. How does that scale?",
     "why": "Tightens the cynical host dialogue while maintaining process specificity."
    },
    {
     "id": "C14",
-    "line": "Leo: You're paying out of pocket to let strangers test AI models. That's a money pit, not a SaaS.",
+    "line": "You're paying out of pocket to let strangers test AI models. That's a money pit, not a SaaS.",
     "why": "Enhances dynamic tension around the VoiceDual loss."
    },
    {
     "id": "E19",
-    "line": "Leo: $22,000 in seven days. That is a massive return for a weekend prototype.",
+    "line": "$22,000 in seven days. That is a massive return for a weekend prototype.",
     "why": "Sharpens the dialogue pacing coming off the Product Hunt launch."
    }
   ],
