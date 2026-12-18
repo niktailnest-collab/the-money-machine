@@ -1,0 +1,31 @@
+{
+ "slug": "typingmind",
+ "chosen": 1,
+ "judge": {
+  "why": "AI judge unavailable (AIUnavailable); first clean option"
+ },
+ "options": [
+  {
+   "n": 1,
+   "layout": "object_hero",
+   "emotion": "focused",
+   "text": "short",
+   "light": "neon",
+   "accent": "cyan",
+   "words": "NO SERVER NEEDED",
+   "why": "Viewers will be curious how a software tool makes thousands without any backend or server infrastructure.",
+   "problems": []
+  },
+  {
+   "n": 2,
+   "layout": "before_after",
+   "emotion": "focused",
+   "text": "hook",
+   "light": "neon",
+   "accent": "gold",
+   "words": "QUIT $100K JOB",
+   "why": "Seeing someone leave a safe high-paying corporate role to launch lightweight solo apps triggers high interest.",
+   "problems": []
+  }
+ ]
+}
