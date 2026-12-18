@@ -12,6 +12,13 @@ free AI APIs, Zapier, Telegram) with nobody watching. The owner only approves fi
 | Best-moment Short (at most 1 per film, only if viewer retention shows a truly best moment) | 0–2 | `shorts_plan.py peak` |
 | AI-tool Shorts | paused (`data/settings.json` `tool_shorts`) | `tool_shorts.py` |
 
+## The look (owner, 18 Dec 2026)
+Cartoon films: characters are **drawn in code** (cut-out style, clean outlines, one cel shadow), each designed once and
+kept the same in every scene, acting on **AI-painted empty sets**. Why: painted people all looked alike, barely moved
+and reused pictures where they didn't fit. Scenes come from the screenwriter's layout (`screenwriter.py`
+`layout_cartoon`: set, who stands where, gestures, faces, inserts); the vocabulary is in `engine/cartoon_spec.py`.
+Original characters only (no famous look-alikes), no real logos, dramatisation labelled.
+
 ## A film, step by step (the conductor runs every step by itself)
 
 | Step | What happens | Code | Runs on |
@@ -19,11 +26,11 @@ free AI APIs, Zapier, Telegram) with nobody watching. The owner only approves fi
 | Story | Daily, when a film is due: finds well-documented people (+ trending subjects) and picks the first untried | `research.py topics` | GitHub |
 | Research | The person's own words first; a fact is kept only if its quote is on the page and its figures are in the quote; coverage gaps are filled once, or the story is skipped | `research.py dossier` | GitHub |
 | Script | Spine → chapters on Kaggle's GPU (our own Gemma 4 31B), then judged online (8-dimension rubric, pass ≥7.5, fact-aware); failing chapters rewritten up to 3 times | `screenwriter.py`, `kaggle/write` | Kaggle + GitHub |
-| Cast | New characters get faces and voices chosen automatically | `kaggle/cast`, conductor `auto_cast` | Kaggle |
-| Paint + voices + music | Z-Image Turbo paints each shot twice; Chatterbox voices checked by Whisper; ACE-Step music; Real-ESRGAN upscale | `kaggle/film` | Kaggle GPU |
-| Pick | Best take per shot (open vision model on the GPU); rejected shots repainted once; badly heard lines re-recorded once | `picker.py`, `film_pick.yml` | Kaggle + GitHub |
-| Cut | 6 machines draw a stretch each at once (finished parts are kept, so a retry redraws only failed parts), then one joins them: camera moves, lip sync, captions, music, mix; quality check (length, sync, loudness, black frames); **film check** (frames judged; bad shots repainted once); trailer; description | `film.py`, `film_qa.py`, `trailer.py`, `describe.py` | GitHub |
-| Thumbnails | 3 painted from scratch, fact-checked words, AI pick | `thumb_plan.py`, `kaggle/thumb`, `thumbnail.py` | Kaggle + GitHub |
+| Cast | New characters get a voice chosen automatically; their cartoon look is designed in code so no two look alike (real people keep theirs in `design_bank.json`) | `kaggle/cast`, `designer.py`, conductor `auto_cast` | Kaggle + GitHub |
+| Paint + voices + music | Z-Image Turbo paints each **empty set** (a place with nobody in it, ~15-20 per film); Chatterbox voices checked by Whisper; ACE-Step music; Real-ESRGAN upscale | `kaggle/film` | Kaggle GPU |
+| Pick | Best take per set (open vision model on the GPU; a set with any person in it, even on a poster, is rejected); rejected sets repainted once; badly heard lines re-recorded once | `picker.py`, `film_pick.yml` | Kaggle + GitHub |
+| Cut | 6 machines draw a stretch each at once (finished parts are kept, so a retry redraws only failed parts), then one joins them. **Drawn characters act on the painted sets** (`engine/puppet.py` characters, `engine/cartoon.py` scenes): gestures, faces, blinks, lip sync (Rhubarb), walking in, an automatic camera (wide, close-ups on whoever speaks, two-shots), full-screen inserts (a number, a date, a phone). Captions with the speaker's name, music, mix; quality check (length, sync, loudness, black frames); **film check**; trailer drawn **upright** for Shorts, following whoever speaks; description | `film.py`, `engine/cartoon.py`, `film_qa.py`, `trailer.py`, `describe.py` | GitHub |
+| Thumbnails | 3 options from the film's own sets with the characters drawn big (the emotion and pose of each concept), fact-checked words, AI pick | `thumb_plan.py`, `thumbnail.py` | GitHub |
 | **Owner** | Telegram link → website: watch, pick a thumbnail, Approve / Make it again / No | `site/`, conductor | phone |
 | Upload | Film + trailer through Zapier to the Money & Machines channel, public, with the synthetic-content label; never twice | `upload.py`, `zapier.py` | GitHub |
 

@@ -256,16 +256,17 @@ def start_thumb_plan(st, slug):
     set_step(v, "thumb_plan", dispatch("studio_step.yml"))
 
 
-def start_thumb_make(st, slug):
+def start_thumb_make(st, slug, cartoon=False):
     v = st["videos"][slug]
-    write_file("episodes/THUMB", f"{slug}\n{v['thumb_kaggle_tag']}\n# {NOW}\n")
+    write_file("episodes/THUMB", f"{slug}\n{v['thumb_kaggle_tag']}\n{'cartoon' if cartoon else ''}\n# {NOW}\n")
     commit_push(f"Conductor: build thumbnails for {slug}")
     set_step(v, "thumb_make", dispatch("thumb_make.yml"))
 
 
 def needs_casting(slug):
+    from studio import storyboard as SBm
     sb = json.load(open(os.path.join(ROOT, "episodes", slug, "storyboard.json")))
-    return [c for c, x in sb["chars"].items() if x.get("cast") and not (x.get("face") and x.get("voice"))]
+    return [c for c, x in sb["chars"].items() if SBm.needs_cast(sb, x)]
 
 
 # ---------------------------------------------------------------- what happens when a step finishes
@@ -674,6 +675,11 @@ def advance(st, slug):
             "(or reply /approve, or /change <what to change>)")
         set_step(v, "film_review", waiting="your OK on the film")
     elif v["step"] == "thumb_plan":
+        sbj = json.load(open(os.path.join(d, "storyboard.json")))
+        if sbj.get("style") == "cartoon":  # drawn from the film's own sets and characters: no Kaggle painting
+            v["thumb_kaggle_tag"] = " ".join(v.get("kaggle_tags") or [v.get("kaggle_tag", "")])
+            start_thumb_make(st, slug, cartoon=True)
+            return
         start_kaggle(st, slug, "thumb")
     elif v["step"] == "thumb_paint":
         v["thumb_kaggle_tag"] = latest_release(f"kaggle-thumb-{slug}", v.get("since"))
@@ -1013,10 +1019,14 @@ def apply_cast(st, slug):
     sb = json.load(open(p))
     for cid, (face, voice) in v["cast_picks"].items():
         fname, vname = f"{slug}_{cid}.png", f"{slug}_{cid}.wav"
-        open(os.path.join(ROOT, "char_bank", fname), "wb").write(z.read(f"out/faces/{cid}_{face - 1}.png"))
+        if face:  # (cartoon films have no painted face: face 0)
+            open(os.path.join(ROOT, "char_bank", fname), "wb").write(z.read(f"out/faces/{cid}_{face - 1}.png"))
+        else:
+            fname = None
         tag = {1: "", 2: "_b", 3: "_c"}[voice]
         open(os.path.join(ROOT, "voice_bank", vname), "wb").write(z.read(f"out/voice/ref_{cid}{tag}.wav"))
         sb["chars"][cid].update({"face": fname, "voice": vname})
+        sb["chars"][cid].pop("cast", None)
         with open(os.path.join(ROOT, "voice_bank", "README.md"), "a") as f:
             f.write(f"| {vname} | {cid}, {slug} | {'owner' if owner_reviews_all() else 'studio'} pick: voice {voice} of 3 "
                     f"({NOW[:10]}) |\n")
@@ -1319,6 +1329,9 @@ def auto_cast(st, slug):
     sb = json.load(open(os.path.join(ROOT, "episodes", slug, "storyboard.json")))
     picks = {}
     for cid in needs_casting(slug):
+        if sb.get("style") == "cartoon":  # drawn in code: only the voice is picked
+            picks[cid] = [0, 1]
+            continue
         faces = [z.read(f"out/faces/{cid}_{k}.png") for k in range(6) if f"out/faces/{cid}_{k}.png" in names]
         best = 1
         try:
@@ -1473,6 +1486,11 @@ def _adopt_one(st, x):
             for k in ("fails", "auto_rewrites", "stuck_days", "quota_waits", "retry_crashes", "draft_tries",
                       "revoiced", "redone", "pending_shots", "redo_lines", "errors", "error_told"):
                 v.pop(k, None)
+            if x.get("fresh"):  # start the film over (e.g. a new drawing style): forget its old outputs
+                for k in ("kaggle_tags", "kaggle_tag", "kaggle_args", "film_tag", "thumbs_tag", "thumb_kaggle_tag",
+                          "qa_repainted", "music_tried", "need_music", "cast_picks", "cast_tag", "fetch_kernel"):
+                    v.pop(k, None)
+                v["since"] = NOW
             st["current"] = x["restart"]
             step = x.get("step", "write")
             if step in ("research", "write"):

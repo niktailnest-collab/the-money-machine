@@ -49,6 +49,13 @@ def prompt(sb, sid):
     return pr
 
 
+def needs_cast(sb, c):
+    """Does this character still need casting? Cartoon films only need a voice; the others a face and a voice."""
+    if sb.get("style") == "cartoon":
+        return bool(c.get("cast")) and not c.get("voice")
+    return bool(c.get("cast")) and not (c.get("face") and c.get("voice"))
+
+
 def check(sb, repo=ROOT, draft=False):
     """Plain-language problems with a storyboard. Empty list = it can go to Kaggle.
 
@@ -60,11 +67,14 @@ def check(sb, repo=ROOT, draft=False):
     if errs:
         return errs
     chars, shots = sb["chars"], sb["shots"]
+    cartoon = sb.get("style") == "cartoon"
     for cid, c in chars.items():
-        if c.get("cast") and not (c.get("face") and c.get("voice")):
+        if cartoon and cid != "narr" and not draft and not c.get("design"):
+            errs.append(f"character {cid}: has no cartoon design (run studio/designer.py)")
+        if needs_cast(sb, c):
             if not draft:
-                errs.append(f"character {cid}: still needs casting (face and voice)")
-            if not c.get("desc"):
+                errs.append(f"character {cid}: still needs casting ({'a voice' if cartoon else 'face and voice'})")
+            if not c.get("desc") and not cartoon:
                 errs.append(f"character {cid}: needs a 'desc' for the picture prompts")
             continue
         if not os.path.exists(os.path.join(repo, "voice_bank", c.get("voice") or "")):
@@ -146,6 +156,32 @@ def check(sb, repo=ROOT, draft=False):
         for pat in BANNED:
             if re.search(pat, (l["text"] + " " + l.get("sub", "")).lower()):
                 errs.append(f"line {l['id']}: breaks the tone rule ({pat.strip(chr(92) + 'b')})")
+    if cartoon:  # scenes: one set each, real characters on stage, known gestures and faces
+        from engine.cartoon_spec import INSERTS, MOOD_NAMES, POSE_NAMES
+        for i, b in enumerate(sb["beats"], 1):
+            if "lines" not in b:
+                continue
+            sh = b["shots"][0] if b["shots"] else ""
+            if sh not in shots or not shots[sh].get("set"):
+                errs.append(f"beat {i}: a cartoon scene needs a painted set, not '{sh}'")
+            elif shots[sh].get("who"):
+                errs.append(f"set {sh}: sets are empty places (no character in the picture)")
+            sc = b.get("scene") or {}
+            for a in sc.get("who", {}):
+                if a not in chars or a == "narr":
+                    errs.append(f"beat {i}: unknown actor '{a}'")
+            for lid, ps in sc.get("acts", {}).items():
+                for p in ps:
+                    if p not in POSE_NAMES:
+                        errs.append(f"beat {i}: unknown gesture '{p}'")
+            for lid, m in sc.get("moods", {}).items():
+                if m not in MOOD_NAMES:
+                    errs.append(f"beat {i}: unknown face '{m}'")
+            ins = sc.get("insert")
+            if ins and (not isinstance(ins, dict) or ins.get("kind") not in INSERTS):
+                errs.append(f"beat {i}: unknown insert {ins}")
+            if not sc.get("who") and not ins:
+                errs.append(f"beat {i}: nobody on stage")
     missing = [i for i in ids if i not in used]
     if missing:
         errs.append(f"lines never used in a beat: {', '.join(missing)}")

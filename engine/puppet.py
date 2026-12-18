@@ -423,7 +423,6 @@ def _head(ctx, d, st):
         ctx.set_source_rgb(*shade(d.hair_color, 0.8))
         ctx.set_line_width(5)
         ctx.set_line_cap(1)
-        a = math.radians(brow) * sx
         bx, by = cx, ey - 20 - bh
         inner = -sx  # the inner end of each brow points to the nose
         ctx.move_to(bx + inner * 10, by - math.tan(math.radians(brow)) * 10)

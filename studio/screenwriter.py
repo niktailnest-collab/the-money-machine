@@ -734,6 +734,166 @@ def _layout(ch, rows, caps, chars, library, prefix, cap):
 
 
 # ---------------------------------------------------------------------------------------------------------------
+# 4b. layout for the cartoon style (owner, 18 Dec 2026): scenes on painted empty sets, acted by drawn characters
+
+LAYOUT_CARTOON = """You are the director of an animated documentary drawn as a 2D cartoon: the characters are
+drawn cut-out figures who act on painted, EMPTY sets (the sets never contain people). Stage this chapter's lines.
+- A scene = 1-6 consecutive lines in one place and moment. Every line is in exactly one scene, in order.
+- "set": a set id from the LIBRARY when the story is in the same place again (same room, same time of day),
+  otherwise a NEW set. At most {cap} new sets for this chapter. A new set's prompt: 25-50 words describing the EMPTY
+  place, its era and objects, time of day and light; wide view at standing eye level with open floor space in the
+  middle; no people, no posters or photos of people, screens blank, no readable text, no logos or brand names.
+  "light": night, evening, day, dim or office.
+- "who": the characters on stage and where: left, right, centre, back_left, back_right, desk (seated at a desk with a
+  laptop), desk_left, desk_right. Add " young" for a younger version of them (a flashback). The person the narrator
+  talks about should usually be on stage, doing what is described. At most 3 people.
+- "acts": for each line, 1-3 gestures for the SPEAKER (for narration: for the first person in "who"), from: {poses}.
+  Match the words: explain/explain2/open while explaining, point at something or someone, think while unsure,
+  shrug at doubt, cross for scepticism, worried/facepalm at trouble, celebrate at a win, type at a desk, phone,
+  wave to greet.
+- "moods": the speaker's face for each line, from: {moods}. "react": a listener's face when it matters,
+  e.g. {{"{first}": {{"<char id>": "worried"}}}}.
+- "enter": characters who walk into the scene at its start (optional). "screen": what desk laptops show: chart,
+  code, blank, or phone (a person holds a phone).
+- "insert" (optional, only for a scene of 1-2 lines): a full-screen object instead of the actors, when a number, a
+  date or a message is the point: {{"kind": "number"|"date"|"text"|"phone"|"chart"|"code", "value": "short text"}}.
+  The value must come from those lines (same numbers). Use it rarely (at most 2 per chapter).
+- "music" per scene: intro, low, lift, build, hype, tension, grind, climb, outro. "caption" (optional): a time/place
+  card such as "Singapore, 2019".
+CHARACTERS: {chars}
+LIBRARY (existing sets): {library}
+LINES:
+{lines}
+CAPTIONS (time/place cards, show on the first scene after them): {captions}
+Use exactly the line ids above (they start with {first}) and new set ids starting with "{sp}".
+Return JSON {{"scenes": [{{"lines": ["{first}", "{second}"], "set": "{sp}01", "who": {{"<char id>": "desk"}},
+"acts": {{"{first}": ["type", "think"]}}, "moods": {{"{first}": "focused"}}, "react": {{}}, "enter": [],
+"screen": "chart", "insert": null, "music": "build", "caption": ""}}],
+"new_sets": {{"{sp}01": {{"prompt": "...", "light": "night"}}}}}}"""
+SET_TAIL = (" Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, "
+            "no posters or photos of people. Screens blank, no readable text, no logos.")
+
+
+def digits(text):
+    return set(re.findall(r"\d[\d,.]*\d|\d", text or ""))
+
+
+def layout_cartoon(ch, rows, caps, chars, library, prefix, size=10):
+    """Like layout(), for the cartoon style: returns (beats with a "scene" each, new sets as shots)."""
+    beats, new_all = [], {}
+    for k in range(0, len(rows), size):
+        part = rows[k:k + size]
+        cap_part = [(i - k, c) for i, c in caps if k <= i < k + size or (k == 0 and i == 0)]
+        b, n = _layout_cartoon(ch, part, cap_part, chars, dict(library, **new_all), prefix,
+                               cap=2 if len(part) > 4 else 1)
+        beats += b
+        new_all.update(n)
+    return beats, new_all
+
+
+def _layout_cartoon(ch, rows, caps, chars, library, prefix, cap):
+    from engine.cartoon_spec import INSERTS, MOOD_NAMES, POSE_NAMES, SPOTS, LIGHTS
+    lines = "\n".join(f"{r['id']} {(chars.get(r['spk'], {}) or {}).get('name') or 'Narrator'}: {r['line']}" for r in rows)
+    capt = "; ".join(f"before {rows[i]['id'] if i < len(rows) else 'end'}: {c}" for i, c in caps) or "none"
+    lib = "; ".join(f"{k}: {v['prompt'][:90]}" for k, v in list(library.items())[-40:]) or "empty"
+    ch_desc = "; ".join(f"{k} = {v.get('name')} ({v.get('desc', '')[:50]})" for k, v in chars.items() if k != "narr")
+    ids = [r["id"] for r in rows]
+    by_id = {r["id"]: r for r in rows}
+    actors = [k for k in chars if k != "narr"]
+    for attempt in range(4):
+        try:
+            r = gen(LAYOUT_CARTOON.format(chars=ch_desc, library=lib, lines=lines, captions=capt, cap=cap,
+                                          first=ids[0], second=ids[1] if len(ids) > 1 else ids[0],
+                                          sp=prefix.lower(), poses=", ".join(sorted(POSE_NAMES)),
+                                          moods=", ".join(sorted(MOOD_NAMES))),
+                    want_json=True, max_tokens=6000, job="layout")
+        except ai.AIUnavailable:
+            raise
+        except Exception as e:
+            print(f"[screenwriter] layout {ch['n']}: {type(e).__name__}", flush=True)
+            continue
+        if isinstance(r, list):
+            r = next((x for x in r if isinstance(x, dict)), {})
+        new, rename = {}, {}
+        for k, v in list((r.get("new_sets") or {}).items())[:cap + 1]:
+            if not isinstance(v, dict) or not v.get("prompt"):
+                continue
+            kid = k
+            if not k.startswith(prefix.lower()) or k in library or k in new:  # never overwrite an existing set
+                n = len(library) + len(new) + 1
+                while f"{prefix.lower()}{n:02d}" in library or f"{prefix.lower()}{n:02d}" in new:
+                    n += 1
+                kid = f"{prefix.lower()}{n:02d}"
+                rename[k] = kid
+            prompt = re.sub(r"\{\w+\}", "", str(v["prompt"]))[:420].rstrip(". ") + "." + SET_TAIL
+            new[kid] = {"prompt": prompt, "who": None, "set": True, "cam": "still",
+                        "light": v.get("light") if v.get("light") in LIGHTS else "day"}
+        known = set(library) | set(new)
+        raw = [b for b in (r.get("scenes") or []) if isinstance(b, dict)] if isinstance(r.get("scenes"), list) else []
+        if raw and not any(x in ids for b in raw for x in (b.get("lines") or [])) and \
+                sum(len(b.get("lines") or []) for b in raw) == len(ids):
+            k = 0  # made-up line ids but the right number of lines: map them in order
+            for b in raw:
+                n = len(b.get("lines") or [])
+                b["lines"] = ids[k:k + n]
+                k += n
+        beats, placed = [], []
+        last_set = None
+        for b in raw:
+            bl = [x for x in (b.get("lines") or []) if x in ids and x not in placed]
+            st = rename.get(b.get("set"), b.get("set"))
+            if st not in known:
+                st = last_set
+            if not bl or not st:
+                continue
+            placed += bl
+            last_set = st
+            who = {a: str(p) for a, p in (b.get("who") or {}).items() if a in actors} if isinstance(b.get("who"), dict) else {}
+            who = {a: p if any(w in SPOTS for w in p.lower().replace("-", "_").split()) else "centre" for a, p in who.items()}
+            scene = {"who": dict(list(who.items())[:3])}
+            acts = b.get("acts") if isinstance(b.get("acts"), dict) else {}
+            scene["acts"] = {l: [p for p in (acts.get(l) if isinstance(acts.get(l), list) else [acts.get(l)])
+                                 if p in POSE_NAMES][:3] for l in bl if acts.get(l)}
+            moods = b.get("moods") if isinstance(b.get("moods"), dict) else {}
+            scene["moods"] = {l: moods[l] for l in bl if moods.get(l) in MOOD_NAMES}
+            react = b.get("react") if isinstance(b.get("react"), dict) else {}
+            scene["react"] = {l: {a: m for a, m in v.items() if a in who and m in MOOD_NAMES}
+                              for l, v in react.items() if l in bl and isinstance(v, dict)}
+            scene["enter"] = [a for a in (b.get("enter") or []) if a in who] if isinstance(b.get("enter"), list) else []
+            if b.get("screen") in ("chart", "code", "blank", "phone", "none"):
+                scene["screen"] = b["screen"]
+            ins = b.get("insert")
+            if isinstance(ins, dict) and ins.get("kind") in INSERTS and ins.get("value") and len(bl) <= 2:
+                said = set().union(*(digits(by_id[l]["line"]) for l in bl))
+                if digits(str(ins["value"])) <= said:  # an insert never shows a number the lines don't say
+                    scene["insert"] = {"kind": ins["kind"], "value": str(ins["value"])[:60]}
+            if not scene["who"] and "insert" not in scene:  # never an empty room for long: the story's person is there
+                main = next((by_id[l]["spk"] for l in bl if by_id[l]["spk"] in actors), actors[0] if actors else None)
+                if main:
+                    scene["who"] = {main: "centre"}
+            beat = {"lines": bl, "shots": [st], "scene": {k: v for k, v in scene.items() if v},
+                    "mood": b.get("music") if b.get("music") in SB.MOODS else "build"}
+            if b.get("caption"):
+                beat["caption"] = str(b["caption"])[:60]
+            beats.append(beat)
+        missing = [x for x in ids if x not in placed]
+        if beats and (len(missing) <= max(2, len(ids) // 4) or attempt == 3):
+            for x in missing:  # a few forgotten lines join the scene before them
+                i = ids.index(x)
+                prev = next((b for b in reversed(beats) if any(ids.index(y) < i for y in b["lines"])), beats[0])
+                prev["lines"] = sorted(prev["lines"] + [x], key=ids.index)
+            placed = [x for b in beats for x in b["lines"]]
+        if sorted(placed, key=ids.index) == ids:
+            for b in beats:
+                b["lines"] = sorted(b["lines"], key=ids.index)
+            beats.sort(key=lambda b: ids.index(b["lines"][0]))
+            used = {b["shots"][0] for b in beats}
+            return beats, {k: v for k, v in new.items() if k in used}
+        print(f"[screenwriter] layout {ch['n']} try {attempt + 1}: placed {len(placed)}/{len(ids)} lines", flush=True)
+    raise RuntimeError(f"chapter {ch['n']}: no complete layout")
+
+
+# ---------------------------------------------------------------------------------------------------------------
 
 def to_line(r, chars):
     sub = r["line"].strip()
@@ -771,6 +931,7 @@ def write(slug, notes="", judge_mode="inline"):
     if prog["recipe"].get("companion") == "solo":
         prog["recipe"]["companion"] = "in_person"
     prog["recipe"]["_screenwriter"] = True
+    prog.setdefault("style", "cartoon")  # (18 Dec 2026: every new film is drawn in the cartoon style)
     lessons = "; ".join(led.get("lessons", [])[-8:]) or "none yet"
     from studio import trends, strategist
     for extra in (trends.notes("writer"), strategist.notes("writer"), strategist.notes("title")):
@@ -915,11 +1076,12 @@ def write(slug, notes="", judge_mode="inline"):
     lay = prog.setdefault("layout", {})
     for i, (ch, rows) in enumerate(chapters):
         prefix = chr(ord("A") + i)
-        key = [r["id"] + " " + r["spk"] for r in rows]  # same lines and speakers -> the layout still fits
+        key = [r["id"] + " " + r["spk"] for r in rows] + [prog["style"]]  # same lines, speakers, style -> still fits
         if str(i) not in lay or lay[str(i)].get("ids") != key:
             if judge_mode == "only":  # layout is done on the Kaggle GPU; the judge only patches lines
                 raise SystemExit(f"chapter {i + 1} has no layout yet")
-            bts, new = layout(ch, rows, done[str(i)]["caps"], chars, library, prefix)
+            lay_fn = layout_cartoon if prog["style"] == "cartoon" else layout
+            bts, new = lay_fn(ch, rows, done[str(i)]["caps"], chars, library, prefix)
             lay[str(i)] = {"beats": bts, "shots": new, "ids": key}
             save()
         library.update(lay[str(i)]["shots"])
@@ -932,6 +1094,7 @@ def write(slug, notes="", judge_mode="inline"):
     sb = {"slug": slug, "title": sp["title"][:90], "film": re.sub(r"[^a-z0-9]+", "_", slug.lower()).strip("_"),
           "subject": f"{research['subject']} / {research['product']}", "kind": "long", "recipe": prog["recipe"],
           "chars": chars, "shots": library, "lines": lines, "beats": beats, "promise": sp.get("promise", ""),
+          "style": prog["style"],
           "main_question": sp.get("main_question", ""),
           "label": "Dramatised · real story · facts from public sources",
           "playbook_rules": strategist.shown_ids(),
@@ -951,6 +1114,9 @@ def write(slug, notes="", judge_mode="inline"):
     if isinstance(extra.get("trailer"), dict):
         sb["trailer"] = extra["trailer"]
     sb = fix_cast(sb)
+    if sb["style"] == "cartoon":
+        from studio import designer
+        sb = designer.design_cast(sb)
     problems = SB.check(sb, draft=True)
     j = prog.get("judge")
     if judge_mode == "skip":

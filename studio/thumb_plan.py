@@ -111,7 +111,7 @@ def learn(ledger):
     return ledger
 
 
-def choose(ledger, n=3, seed=None):
+def choose(ledger, n=3, seed=None, skip=()):
     rng = random.Random(seed)
     sc = thumb_scores(ledger)
     last = next((v["thumb"] for v in reversed(ledger["videos"]) if v.get("thumb")), None)
@@ -119,7 +119,7 @@ def choose(ledger, n=3, seed=None):
     for _ in range(400):
         r = {}
         for d, opts in DIM.items():
-            pool = [o for o in opts if not (d == "layout" and o in used)]
+            pool = [o for o in opts if not (d == "layout" and (o in used or o in skip))]
             r[d] = (rng.choice(pool) if rng.random() < TF["rules"]["explore_share"]
                     else max(pool, key=lambda o: rng.betavariate(*sc[d][o])))
         if r["layout"] == "face_only":
@@ -153,7 +153,7 @@ def concepts_ai(sb, recipes):
     lessons = json.load(open(LESSONS)) if os.path.exists(LESSONS) else []
     lines = " ".join(f"{sb['chars'].get(l.get('spk') or l.get('who'), {}).get('name') or 'Narrator'}: {l.get('sub') or l['text']}"
                      for l in sb["lines"])[:7000]
-    chars = {k: c["desc"] for k, c in sb["chars"].items() if c.get("face")}
+    chars = {k: c.get("desc", k) for k, c in sb["chars"].items() if c.get("face") or c.get("design")}
     ask = (f"You design YouTube thumbnails for the anime channel Money & Machines.\nRULES:\n{rules}\n"
            f"LESSONS FROM OUR OWN RESULTS: {json.dumps(lessons[-8:])}\n"
            f"{trend_note()}"
@@ -187,13 +187,23 @@ def plan(slug, seed=None):
     from studio import variety
     sb = json.load(open(os.path.join(ROOT, "episodes", slug, "storyboard.json"), encoding="utf-8"))
     led = learn(variety.load_ledger())
-    recipes = choose(led, seed=seed)
+    cartoon = sb.get("style") == "cartoon"
+    # (cartoon films: thumbnails use the film's own sets and drawn characters, so no separate object painting)
+    recipes = choose(led, seed=seed, skip=("object_hero",) if cartoon else ())
     cs = concepts_ai(sb, recipes)
+    drawn = (lambda x: x.get("design")) if cartoon else (lambda x: x.get("face"))
     for i, c in enumerate(cs):
         c["id"] = "abc"[i]
         c["accent"] = c.get("accent") or recipes[i]["accent"]
-        if c.get("who") not in sb["chars"] or not sb["chars"][c["who"]].get("face"):
-            c["who"] = next(k for k, x in sb["chars"].items() if x.get("face"))
+        if cartoon and c.get("layout") == "object_hero":
+            c["layout"] = "face_text_split"
+        if c.get("who") not in sb["chars"] or not drawn(sb["chars"][c["who"]]):
+            c["who"] = next(k for k, x in sb["chars"].items() if drawn(x))
+        if c.get("layout") == "two_characters" and (c.get("who2") not in sb["chars"] or c.get("who2") == c["who"]
+                                                    or not drawn(sb["chars"][c["who2"]])):
+            c["who2"] = next((k for k, x in sb["chars"].items() if drawn(x) and k != c["who"]), None)
+            if not c["who2"]:
+                c["layout"] = "face_text_split"
         words = re.sub(r"\s+", " ", str(c.get("words", ""))).strip()
         if len(words.split()) > TF["rules"]["max_words"]:
             c["words"] = " ".join(words.split()[:TF["rules"]["max_words"]])
@@ -207,8 +217,9 @@ def plan(slug, seed=None):
             c.pop("number", None)
             c["words"] = sb["title"].upper() if c["layout"] != "face_only" else ""
     out = {"slug": slug, "title": sb["title"], "seed": sb.get("seed", 3100) + 4000,
-           "chars": {k: {"desc": x["desc"], "face": x["face"]} for k, x in sb["chars"].items() if x.get("face")},
-           "concepts": cs}
+           "chars": {k: {"desc": x.get("desc", ""), "face": x.get("face"), "design": x.get("design")}
+                     for k, x in sb["chars"].items() if drawn(x)},
+           "concepts": cs, "style": sb.get("style", "anime")}
     out["paint"] = paint_items(out)
     json.dump(out, open(os.path.join(ROOT, "episodes", slug, "thumbnail.json"), "w", encoding="utf-8"), indent=1,
               ensure_ascii=False)

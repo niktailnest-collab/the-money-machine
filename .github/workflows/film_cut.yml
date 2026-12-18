@@ -62,9 +62,10 @@ jobs:
           TAGS=$(sed -n 2p episodes/CUT | xargs) bash .github/cut_setup.sh lp
       - name: Draw this part
         if: steps.done.outputs.skip != '1'
-        env: { LP_DIR: tools/LivePortrait, OMP_NUM_THREADS: "3", MKL_NUM_THREADS: "3", PART: "${{ matrix.part }}/6" }
+        env: { OMP_NUM_THREADS: "3", MKL_NUM_THREADS: "3", PART: "${{ matrix.part }}/6" }
         run: |
           sudo fallocate -l 8G /swapfile2 && sudo chmod 600 /swapfile2 && sudo mkswap -q /swapfile2 && sudo swapon /swapfile2 || true
+          [ -d tools/LivePortrait ] && export LP_DIR=tools/LivePortrait  # (only painted-people films have it)
           nice -n 10 python studio/film.py "$EP" out/k/out out/film tools/rhubarb/rhubarb tools/face_landmarker.task
           gh release create "$REL" --prerelease --repo ${{ github.repository }} --title "Cut parts $EP" --notes "Film parts (kept for retries)" 2>/dev/null || true
           for i in 1 2 3; do gh release upload "$REL" out/film/parts/*_${{ matrix.part }}.mp4 --clobber --repo ${{ github.repository }} && break; sleep 20; done

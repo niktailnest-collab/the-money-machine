@@ -24,7 +24,7 @@ jobs:
         with: { fetch-depth: 50 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q pytest pyyaml pillow numpy
+      - run: pip install -q pytest pyyaml pillow numpy cairocffi
       - name: Diagnose and, if safe, fix
         env:
           GH_TOKEN: ${{ github.token }}

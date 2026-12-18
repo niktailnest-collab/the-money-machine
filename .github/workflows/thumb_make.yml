@@ -21,7 +21,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q pillow numpy "opencv-python-headless<5"
+      - run: |
+          pip install -q pillow numpy "opencv-python-headless<5" cairocffi
+          sudo apt-get install -y -qq libcairo2 > /dev/null
+          mkdir -p ~/.local/share/fonts && cp assets/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f > /dev/null
       - name: Build
         env:
           GH_TOKEN: ${{ github.token }}
@@ -31,8 +34,18 @@ jobs:
           GITHUB_MODELS_TOKEN: ${{ github.token }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
-          EP=$(sed -n 1p episodes/THUMB | tr -d '[:space:]'); TAG=$(sed -n 2p episodes/THUMB | tr -d '[:space:]')
+          EP=$(sed -n 1p episodes/THUMB | tr -d '[:space:]'); TAG=$(sed -n 2p episodes/THUMB | xargs)
+          STYLE=$(sed -n 3p episodes/THUMB | tr -d '[:space:]')
           echo "EP=$EP" >> $GITHUB_ENV
+          if [ "$STYLE" = "cartoon" ]; then  # the film's own painted sets + drawn characters (studio/thumbnail.py)
+            mkdir -p kk/out
+            for T in $TAG; do
+              rm -rf /tmp/k && gh release download "$T" --repo ${{ github.repository }} -D /tmp/k -p outputs.zip
+              (cd /tmp/k && unzip -q -o outputs.zip) && cp -r /tmp/k/out/. kk/out/
+            done
+            python studio/thumbnail.py "$EP" kk/out thumbs_out cartoon
+            exit 0
+          fi
           mkdir -p k && gh release download "$TAG" --repo ${{ github.repository }} -D k -p outputs.zip
           cd k && unzip -q outputs.zip && cd ..
           SRC=$(dirname $(find k -path "*$EP/thumbnail.json" | head -1))

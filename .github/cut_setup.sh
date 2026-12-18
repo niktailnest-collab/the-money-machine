@@ -4,7 +4,9 @@
 set -e
 sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgles2 libgl1 > /dev/null
 pip install -q --index-url https://download.pytorch.org/whl/cpu torch
-pip install -q numpy scipy "opencv-python-headless<5" pyyaml rich onnxruntime mediapipe pillow soundfile huggingface_hub
+sudo apt-get install -y -qq libcairo2 fontconfig > /dev/null
+pip install -q numpy scipy "opencv-python-headless<5" pyyaml rich onnxruntime mediapipe pillow soundfile huggingface_hub cairocffi
+mkdir -p ~/.local/share/fonts && cp assets/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f > /dev/null  # (Poppins for drawn films)
 mkdir -p tools
 for i in 1 2 3 4; do  # the download sometimes comes back broken: retry, then insist
   rm -rf /tmp/r /tmp/r.zip
@@ -13,7 +15,8 @@ for i in 1 2 3 4; do  # the download sometimes comes back broken: retry, then in
 done
 mv /tmp/r/Rhubarb-Lip-Sync-1.14.0-Linux tools/rhubarb && test -x tools/rhubarb/rhubarb
 curl -sSL -o tools/face_landmarker.task https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
-if [ "$1" = "lp" ]; then
+STYLE=$(python3 -c "import json,sys;print(json.load(open('episodes/$EP/storyboard.json')).get('style',''))" 2>/dev/null || true)
+if [ "$1" = "lp" ] && [ "$STYLE" != "cartoon" ]; then  # (drawn films don't need the face animator)
   git clone -q --depth 1 https://github.com/KwaiVGI/LivePortrait tools/LivePortrait
   python -c "from huggingface_hub import snapshot_download; snapshot_download('KwaiVGI/LivePortrait', local_dir='tools/LivePortrait/pretrained_weights', allow_patterns=['liveportrait/*'])"
 fi

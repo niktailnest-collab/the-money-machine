@@ -1,7 +1,13 @@
 # Owner guide: Money & Machines runs by itself
 
-You don't need to do anything for the studio to work. It finds stories, researches them, writes, paints,
-records voices, edits, makes thumbnails and uploads to YouTube on free services, and it improves itself.
+You don't need to do anything for the studio to work. It finds stories, researches them, writes, paints the
+places, records voices, animates the characters, edits, makes thumbnails and uploads to YouTube on free services,
+and it improves itself.
+
+**The look (since 18 Dec 2026):** a 2D cartoon. The people are drawn characters, each with its own clear look
+(hair, clothes, colours), who move, gesture, react and talk with lip sync. They act on AI-painted backgrounds of
+the real places in the story. Every line on screen says who is speaking. Shorts are drawn upright and follow
+whoever is talking.
 
 ## Your part (the only thing you do)
 1. A Telegram message arrives with a link when a **film is finished**.

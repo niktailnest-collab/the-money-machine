@@ -37,8 +37,9 @@ def to_cast():
         if not mine:
             continue
         sample = " ".join(l["text"] for l in mine[:3])[:220]
-        faces[cid] = (f"{ANIME}, close-up portrait of {c.get('desc', '')}, front view, "
-                      f"{c['cast'].get('face_prompt', '')}, simple light background")
+        if sb.get("style") != "cartoon":  # (cartoon films draw their people in code: only voices are cast)
+            faces[cid] = (f"{ANIME}, close-up portrait of {c.get('desc', '')}, front view, "
+                          f"{c['cast'].get('face_prompt', '')}, simple light background")
         cast[cid] = (f"[S1] {sample}", rng)
         best = max(mine, key=lambda l: l.get("ex", 0.5))
         tests[cid] = (best["text"], best.get("ex", 0.6), best.get("cfg", 0.4))
@@ -152,12 +153,13 @@ def main():
                           f"{W}/cbenv/bin/python -s {W}/cb_run.py {OUT}/voice {W}/cb_jobs.json", shell=True,
                           stdout=vlog, stderr=subprocess.STDOUT, env=env) if ok else None
 
-    sh("pip install -q -U git+https://github.com/huggingface/diffusers transformers accelerate safetensors "
-       "bitsandbytes sentencepiece")
-    sh(f"wget -q -O {W}/painter.py {REPO_RAW}/kaggle/common/painter.py")
-    sys.path.insert(0, W)
-    from painter import Painter
-    pipe = Painter(gpu=0)  # the same painter (Z-Image Turbo) as the films, so cast faces match the film look
+    if FACES:
+        sh("pip install -q -U git+https://github.com/huggingface/diffusers transformers accelerate safetensors "
+           "bitsandbytes sentencepiece")
+        sh(f"wget -q -O {W}/painter.py {REPO_RAW}/kaggle/common/painter.py")
+        sys.path.insert(0, W)
+        from painter import Painter
+        pipe = Painter(gpu=0)  # the same painter (Z-Image Turbo) as the films, so cast faces match the film look
     for name, pr in FACES.items():
         for k in range(6):
             pipe.paint(pr + ", head and shoulders portrait facing the viewer, plain soft background", 2000 + 17 * k,

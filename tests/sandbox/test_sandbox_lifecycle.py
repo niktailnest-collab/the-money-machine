@@ -172,3 +172,14 @@ def test_push_rejected_a_few_times_still_finishes(world):
     world.simulate(200, until=step_is(SLUG, "done", "stopped"))
     assert world.video(SLUG)["step"] == "done"
     assert world.push_rejects == 0 and world.pull_conflicts == 0
+
+
+def test_cartoon_film_builds_thumbnails_from_its_own_sets(world, monkeypatch):
+    """Drawn films (18 Dec 2026) skip the Kaggle thumbnail painting: thumbnails come from the film's sets."""
+    import fakeworld
+    monkeypatch.setitem(fakeworld.STORYBOARD, "style", "cartoon")
+    start(world)
+    world.simulate(200, until=step_is(SLUG, "done", "stopped"))
+    assert world.steps_of(SLUG) == [s for s in LIFECYCLE if s != "thumb_paint"]
+    thumb = world.file("episodes/THUMB").splitlines()
+    assert thumb[0] == SLUG and thumb[2] == "cartoon" and thumb[1].startswith("kaggle-film-")

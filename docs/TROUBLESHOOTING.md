@@ -35,3 +35,14 @@ So paintings are now judged on the Kaggle GPU itself by an open model (Qwen3-VL,
 painting: the film job writes `kaggle_pick.json`, the thumbnail job builds the thumbnails, and the GitHub
 workflows just use them. The online AIs are only a backup. If the Kaggle picker failed, the pick workflow falls
 back to the online AIs; if those are out too, the conductor retries after 30, 90 and 240 minutes.
+
+
+## Cartoon films (drawn characters on painted sets)
+- **A scene shows the wrong people or gestures**: the staging is in the storyboard, beat by beat (`scene`: `who`,
+  `acts`, `moods`, `insert`). Fix it there and restart the cut (`{"restart": slug, "step": "cut"}`).
+- **A set has a person in it** (a poster, a photo): the picker should reject it; if one slips through, restart the
+  paint step for that set only: `{"restart": slug, "step": "paint", "lines": "none", "shots": "<set id>"}`.
+- **Two characters look alike**: change one character's `design` in the storyboard (hair, top, top_color), or run
+  `python studio/designer.py <slug>` after removing both designs; real people keep theirs in `design_bank.json`.
+- **Start a film over in a new style**: `{"restart": slug, "step": "draft", "fresh": true}` (forgets the old
+  pictures, voices and cuts; keeps the script).

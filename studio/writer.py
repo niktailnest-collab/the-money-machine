@@ -98,6 +98,16 @@ def fix_cast(sb):
             continue
         face_ok = c.get("face") and os.path.exists(os.path.join(ROOT, "char_bank", c["face"]))
         voice_ok = c.get("voice") and os.path.exists(os.path.join(ROOT, "voice_bank", c["voice"]))
+        if sb.get("style") == "cartoon":  # drawn characters: only a voice is cast (the look comes from designer.py)
+            if voice_ok:
+                c.pop("cast", None)
+            else:
+                cast = c.get("cast") or {}
+                female = any(w in c.get("desc", "").lower() for w in ("woman", "girl", "female", " she "))
+                cast.setdefault("voice_brief", ("young woman" if female else "young man") + ", natural, warm, clear")
+                c.update({"voice": None, "cast": cast})
+            c["face"] = None
+            continue
         if not (face_ok and voice_ok):
             cast = c.get("cast") or {}
             desc = c.get("desc", "")

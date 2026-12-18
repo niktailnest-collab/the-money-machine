@@ -41,6 +41,7 @@ CAM = {  # zoom start/end, pan x start/end, pan y start/end
 GAP_IN, GAP_LINE, GAP_OUT = 0.12, 0.16, 0.38  # tight: owner found longer pauses too slow
 # filled from the storyboard by use()
 LINES, NAME, INNER, LOOK, AMB, EDIT, RECAP, TALK, EXTRA = {}, {}, set(), {}, {}, [], [], {}, {}
+CARTOON, SBD = False, None
 LABEL = DISCLAIMER = FILM = ""
 RECIPE = {}
 CALL_NAMES = ("", "")
@@ -75,6 +76,8 @@ def use(slug):
         EDIT.append((float(bt["pause"]) if "pause" in bt else bt["lines"], bt["shots"], bt["mood"], ex))
     RECAP, LABEL, DISCLAIMER, FILM = sb["recap"], sb["label"], sb["disclaimer"], sb["film"]
     RECIPE = sb.get("recipe", {})
+    global CARTOON, SBD
+    CARTOON, SBD = sb.get("style") == "cartoon", sb  # drawn characters on painted sets (engine/cartoon.py)
     import animate as _an
     looks.music_style(RECIPE.get("music", "lofi"), ep1, _an)
     named = [c["name"] for cid, c in sb["chars"].items() if c.get("face")]
@@ -530,6 +533,21 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
     beats, total = build_timeline(voices)
     print(f"[film] {len(beats)} beats, {total:.1f}s", flush=True)
 
+    director = None
+    if CARTOON:
+        from engine.cartoon import Director, rough_cues
+
+        def set_path(sid):
+            take = str(pick.get(sid, {}).get("take", 0))
+            p = os.path.join(kdir, "shots", f"{sid}_{take}.png")
+            if not os.path.exists(p):  # (any take of it rather than a black hole)
+                alts = sorted(x for x in os.listdir(os.path.join(kdir, "shots")) if x.startswith(sid + "_")
+                              and x.endswith(".png") and "_depth" not in x)
+                p = os.path.join(kdir, "shots", alts[0]) if alts else None
+            return p
+        set_paths = {sid: set_path(sid) for sid, s in SBD["shots"].items() if s.get("set")}
+        set_paths = {k: v for k, v in set_paths.items() if v}
+        director = Director(SBD, [], set_paths, {})
     clips = []  # [t0, t1, kind, obj, beat index]
     for bi, b in enumerate(beats):
         n = len(b["shots"])
@@ -559,6 +577,12 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
                 clips.append([a, e, "media", Media(sid[6:]), bi, lead])
             elif sid == "end":
                 clips.append([a, e, "end", end_card(), bi, lead])
+            elif director is not None and SBD["shots"].get(sid, {}).get("set"):
+                scene = director.add({"t0": b["t0"], "t1": b["t1"], "shots": [sid], "lines": b["lines"],
+                                      "scene": b["ex"].get("scene")})
+                if scene is not None:
+                    clips.append([b["t0"], b["t1"], "cartoon", scene, bi, 0.6 if scene_change or j == 0 else 0.12])
+                break  # one scene per beat: the camera cuts inside it
             else:
                 clips.append([a, e, "still", Still(sid, kdir, pick, tmp), bi, lead])
 
@@ -577,8 +601,19 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
         fi0 = fi1 = 0
     t_lo, t_hi = fi0 / FPS - 0.5, fi1 / FPS + 0.5
 
+    if director is not None and fi1 > fi0:  # mouth shapes for every line spoken on screen in this part
+        for b in beats:
+            for lid, vs, ve in b["lines"]:
+                if ve < t_lo or vs > t_hi or LINES[lid][1] == "narr":
+                    continue
+                cues = lip_cues(voices[lid], LINES[lid][2], rhubarb, tmp, lid) if rhubarb and \
+                    os.path.exists(rhubarb) else []
+                director.cues[lid] = cues or rough_cues((ve - vs), seed=len(lid) + sum(map(ord, lid)))
+        print(f"[film] cartoon: {len(director.scenes)} scenes, {len(director.cues)} lines with mouth shapes",
+              flush=True)
+
     # talking faces: mouth + blinks only, head held still
-    if os.environ.get("LP_DIR") and fi1 > fi0:
+    if os.environ.get("LP_DIR") and fi1 > fi0 and director is None:
         from lp_talk import Talker, controls
         talker = Talker(face_model)
         for bi, b in enumerate(beats):
@@ -696,6 +731,8 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
                                          fill=(0, 0, 0, 140))
                     dr.text((x + H * 0.015, y + H * 0.006), nm, font=f_name, fill=(245, 240, 230))
                 img = np.asarray(pil).astype(np.float32) / 255
+            elif kind == "cartoon":
+                img = director.frame(t, scene=obj).astype(np.float32) / 255
             elif kind == "sheet":
                 img = sheet_frame(u, t)
             elif kind == "media":
@@ -704,6 +741,8 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
                 img = obj
             w = 1.0 if not layers else min(1.0, max(0.0, (t - (a - lead)) / lead))
             layers.append((img, w))
+        if fi % FPS == 0 and director is not None:
+            director.release(t)
         if fi % FPS == 0:  # once a second: free pictures whose time on screen is over
             for a, e, kind, obj, bi, lead in clips:
                 if kind == "still" and e + 1 < t and obj._shot is not None:
@@ -713,7 +752,7 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
         frame = layers[0][0]
         for img, w in layers[1:]:
             frame = frame * (1 - w) + img * w
-        frame = grade(frame, vig, grains[fi % 6])
+        frame = grade(frame, vig, grains[fi % 6] * (0.3 if director is not None else 1.0))
         frame = looks.palette(frame, RECIPE.get("palette"))
         frame = frame * max(min(1.0, t / 0.6, (total - t) / 1.5), 0)
         frame[:bar] = 0

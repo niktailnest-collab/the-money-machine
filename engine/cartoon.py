@@ -1,16 +1,24 @@
-"""Renders a cartoon film (or a part of one) from a stage plan: painted empty sets + code-drawn characters.
+"""Cartoon films: code-drawn characters (engine/puppet.py) acting on painted empty sets (owner, 18 Dec 2026).
 
-    python3 -m engine.cartoon PLAN.json OUT.mp4 --voice DIR --sets DIR --visemes DIR [--music FILE]
+The storyboard (style "cartoon") gives every beat one scene:
+    beat["scene"] = {"who": {"tony": "desk", "leo": "right"},     # where each actor is (see SPOTS; add "young")
+                     "acts": {"A03": ["shrug", "open"]},         # the speaker's gestures, spread over the line
+                     "moods": {"A03": "surprised"},              # the speaker's face for that line
+                     "react": {"A03": {"tony": "worried"}},      # optional: a listener's face
+                     "enter": ["leo"],                           # optional: walks in at the start
+                     "screen": "chart" | "code" | "phone" | "none",  # optional: what desk laptops show
+                     "insert": {"kind": "number", "value": "$22,000"}}  # optional: a full-screen object instead
+and beat["shots"] = [set id]; storyboard["shots"][set id] is the painted empty set ({"set": true, "light": ...}).
 
-PLAN: {"cast": {id: Design fields + "colour"}, "gap": 0.3, "scenes": [stage scenes, see engine/stage.py]}
-Lines play one after another in scene order; each line's audio is DIR/<line id>.wav.
+The camera is directed automatically, line by line: an establishing wide shot, then close-ups on whoever speaks and
+two-shots between them, with slow pushes; narration stays wide. A vertical view (Shorts) follows the speaker.
+
+    d = Director(sb, beats, set_paths, cues)     # beats: [{"t0","t1","shots","lines": [(id, start, end)], "scene"}]
+    rgb = d.frame(t)                              # uint8 HxWx3 (1920x1080), or d.frame(t, vertical=True) (1080x1920)
 """
-import argparse
-import json
 import math
-import os
-import subprocess
-import wave
+import random
+import zlib
 
 import cairocffi as cairo
 import numpy as np
@@ -18,258 +26,404 @@ import numpy as np
 from engine import puppet as P
 from engine import stage as S
 
-W, H, FPS = S.W, S.H, 30
-UNITS_TALL = 580.0  # a standing character from hair to shoes, in puppet units
+W, H = 1920, 1080
+UNITS_TALL = 580.0      # a standing character from hair to shoes, in puppet units
 FACE_TO_FEET = 470.0
 FACE_TO_DESK = 235.0
 
+from engine.cartoon_spec import DESKS, INSERTS, LIGHTS, MOOD_NAMES, POSE_NAMES, SPOTS  # noqa: E402,F401
 
-def read_wav(path):
-    with wave.open(path) as w:
-        sr, n, ch, sw = w.getframerate(), w.getnframes(), w.getnchannels(), w.getsampwidth()
-        a = np.frombuffer(w.readframes(n), dtype=np.int16 if sw == 2 else np.int32)
-    if ch > 1:
-        a = a.reshape(-1, ch).mean(axis=1).astype(np.int16)
-    return a, sr
+TALK_POSES = ["explain", "explain2", "open"]
+LISTEN_POSES = ["idle", "cross", "think", "idle"]
+YOUNG = {"height": 0.86, "top": "tshirt", "beard": False}
 
 
-def load_set(path):
-    """A set picture as a cairo surface 1.1x the frame (room for the camera to move)."""
-    from PIL import Image
-    im = Image.open(path).convert("RGB")
-    tw, th = int(W * 1.1), int(H * 1.1)
-    k = max(tw / im.width, th / im.height)
-    im = im.resize((int(im.width * k + 0.5), int(im.height * k + 0.5)), Image.LANCZOS)
-    l, t = (im.width - tw) // 2, (im.height - th) // 2
-    im = im.crop((l, t, l + tw, t + th))
-    a = np.asarray(im)
-    bgra = np.dstack([a[..., 2], a[..., 1], a[..., 0], np.full(a.shape[:2], 255, np.uint8)]).copy()
-    buf = bytearray(bgra.tobytes())
-    surf = cairo.ImageSurface.create_for_data(buf, cairo.FORMAT_ARGB32, tw, th)
-    surf._keep = buf
-    return surf
+def h32(*xs):
+    return zlib.crc32("|".join(map(str, xs)).encode())
 
 
-class Timeline:
-    def __init__(self, plan, voice_dir, vis_dir):
-        self.items = []  # (start, end, scene index, line id)
-        self.audio = {}
-        self.cues = {}
-        t = 0.4
-        gap = plan.get("gap", 0.3)
-        self.scene_span = []
-        for si, sc in enumerate(plan["scenes"]):
-            s0 = t
-            for lid in sc["lines"]:
-                a, sr = read_wav(os.path.join(voice_dir, f"{lid}.wav"))
-                self.audio[lid] = (a, sr)
-                d = len(a) / sr
-                self.items.append((t, t + d, si, lid))
-                try:
-                    self.cues[lid] = json.load(open(os.path.join(vis_dir, f"{lid}.json")))["mouthCues"]
-                except (OSError, ValueError, KeyError):
-                    self.cues[lid] = []
-                t += d + gap
-            self.scene_span.append((s0 - (0.4 if si == 0 else gap), t))
-        self.total = t + 0.6
+def design_of(c, young=False):
+    d = dict(c.get("design") or {})
+    if young:
+        d.update(YOUNG)
+    return P.Design(**{k: (tuple(v) if isinstance(v, list) else v) for k, v in d.items()
+                       if k in P.Design.__dataclass_fields__})
 
-    def at(self, t):
-        """Scene index, current/last line and time into it."""
+
+def resolve_spots(who):
+    """{"tony": "desk", "leo": "right young"} -> {actor: (spot, young)}; unknown or clashing spots are fixed."""
+    out, taken = {}, set()
+    free = ["left", "right", "centre", "back_left", "back_right"]
+    for aid, spec in list(who.items())[:4]:  # at most 4 people in a scene
+        words = str(spec or "").lower().replace("-", "_").split()
+        young = "young" in words
+        spot = next((w for w in words if w in SPOTS), None)
+        if spot in DESKS and any(o in DESKS for o in taken):
+            spot = next((d for d in ("desk_left", "desk_right") if d not in taken), None)
+        if spot is None or spot in taken:
+            spot = next((f for f in free if f not in taken), "centre")
+        taken.add(spot)
+        out[aid] = (spot, young)
+    desks = [a for a, (s, _) in out.items() if s == "desk"]
+    if desks and len(out) > 1:  # a desk beside people standing: move it to one side so nobody stands in it
+        standing = [s for s, _ in out.values() if s not in DESKS]
+        side = "desk_left" if sum(s.endswith("right") for s in standing) >= sum(s.endswith("left") for s in
+                                                                                  standing) else "desk_right"
+        if any(s == side for s, _ in out.values()):  # (another desk is already on that side)
+            side = "desk_right" if side == "desk_left" else "desk_left"
+        out[desks[0]] = (side, out[desks[0]][1])
+        near = ("left", "back_left", "centre") if side == "desk_left" else ("right", "back_right", "centre")
+        far = ["right", "back_right"] if side == "desk_left" else ["left", "back_left"]
+        taken = {s for s, _ in out.values()}
+        for a, (s, y) in list(out.items()):  # people standing where the desk now is move to the other side
+            if s in near:
+                free = [f for f in far if f not in taken]
+                if free:
+                    taken.discard(s)
+                    out[a] = (free[0], y)
+                    taken.add(free[0])
+    return out
+
+
+class Scene:
+    """One beat on one set."""
+
+    def __init__(self, sb, beat, set_surface, cues):
+        sc = beat.get("scene") or {}
+        self.sc = sc
+        self.t0, self.t1 = beat["t0"], beat["t1"]
+        self.lines = [(lid, vs, ve) for lid, vs, ve in beat["lines"]]
+        self.spk = {l["id"]: l["spk"] for l in sb["lines"]}
+        self.bg = set_surface
+        shot = sb["shots"].get(beat["shots"][0], {})
+        self.light = LIGHTS.get(shot.get("light", ""))
+        self.cues = cues
+        chars = sb["chars"]
+        spots = resolve_spots({a: s for a, s in (sc.get("who") or {}).items() if a in chars and a != "narr"})
+        self.actors = {}
+        for aid, (spot, young) in spots.items():
+            x, y, h, seated = SPOTS[spot]
+            self.actors[aid] = {"x": x, "y": y, "h": h * (0.9 if young else 1.0), "seated": seated, "spot": spot,
+                                "design": design_of(chars[aid], young)}
+        for aid, a in self.actors.items():  # face the others (or the middle of the room when alone)
+            others = [o["x"] for k, o in self.actors.items() if k != aid]
+            tx = sum(others) / len(others) if others else 0.5
+            a["facing"] = 1 if tx >= a["x"] else -1
+            if aid in (sc.get("enter") or []) and not a["seated"]:
+                a["from"] = -0.15 if a["x"] < 0.5 else 1.15
+        self.main = next(iter(self.actors), None)
+        self.shots = self._direct()
+        ins = sc.get("insert")
+        self.insert = ins if isinstance(ins, dict) and ins.get("kind") in INSERTS else None
+        self.last_pose = {}
+
+    # ------------------------------------------------------------ camera
+    def face(self, aid):
+        a = self.actors[aid]
+        s = a["h"] * H / UNITS_TALL
+        fy = a["y"] * H - (FACE_TO_DESK if a["seated"] else FACE_TO_FEET) * s
+        return a["x"], fy / H
+
+    def _direct(self):
+        """A camera set-up per line: [(from time, zoom, centre x, centre y, kind)]."""
+        shots, last = [], None
+        n_act = len(self.actors)
+        for i, (lid, vs, ve) in enumerate(self.lines):
+            spk = self.spk.get(lid)
+            r = h32(lid) % 100
+            if i == 0 or not n_act:
+                kind = "wide"
+            elif spk in self.actors and n_act > 1:
+                kind = "close" if last != "close" or r < 25 else "two"
+            elif spk in self.actors:
+                kind = "medium" if last != "medium" else "wide"
+            else:  # narration: wide, or a slow move in on the main actor
+                kind = "medium" if (self.main and last == "wide" and r < 60) else "wide"
+            if kind == "wide":
+                z, cx, cy = 1.0 + (r % 5) / 100, 0.5, 0.5
+            elif kind == "medium":
+                fx, fy = self.face(spk if spk in self.actors else self.main)
+                z, cx, cy = 1.28, fx, fy + 0.24
+            elif kind == "close":
+                fx, fy = self.face(spk)
+                z, cx, cy = 1.55 + (r % 3) * 0.05, fx + self.actors[spk]["facing"] * 0.06, fy + 0.17
+            else:  # two-shot
+                xs = [a["x"] for a in self.actors.values()]
+                z, cx, cy = 1.14, (min(xs) + max(xs)) / 2, 0.5
+            shots.append((vs - 0.12 if i else self.t0 - 1, z, cx, cy, kind))
+            last = kind
+        return shots or [(self.t0 - 1, 1.0, 0.5, 0.5, "wide")]
+
+    def camera(self, t, vertical=False, speaker=None):
+        cur = next((s for s in reversed(self.shots) if s[0] <= t), self.shots[0])
+        start = max(cur[0], self.t0)
+        nxt = next((s[0] for s in self.shots if s[0] > t), self.t1)
+        u = min(1.0, max(0.0, (t - start) / max(0.5, nxt - start)))
+        z, cx, cy = cur[1] * (1 + 0.035 * u), cur[2], cur[3]  # a slow push through every set-up
+        vis = 1.0
+        if vertical:  # Shorts: a narrow window that follows whoever speaks (or the main actor)
+            vis = (1080 / (1920 / H)) / W
+            who = speaker if speaker in self.actors else self.main
+            if who:
+                fx, fy = self.face(who)
+                fx = self._x(self.actors[who], t - self.t0)[0]  # (someone walking in is followed)
+                cx, cy, z = fx + self.actors[who]["facing"] * 0.02, fy + 0.27, max(1.0, min(1.2, z))
+            else:
+                cx, cy, z = 0.5, 0.5, 1.0
+        hw, hh = 0.5 * vis / z, 0.5 / z
+        return z, min(1 - hw, max(hw, cx)), min(1 - hh, max(hh, cy))
+
+    # ------------------------------------------------------------ drawing
+    def line_at(self, t):
         cur = None
-        for it in self.items:
-            if it[0] <= t:
-                cur = it
-        if cur is None:
-            cur = self.items[0]
-        si = next((i for i, (a, b) in enumerate(self.scene_span) if a <= t < b), len(self.scene_span) - 1)
-        return si, cur
+        for lid, vs, ve in self.lines:
+            if vs - 0.05 <= t:
+                cur = (lid, vs, ve)
+        return cur or (self.lines[0] if self.lines else (None, self.t0, self.t1))
 
+    def pose_for(self, aid, lid, tl, dur):
+        spk = self.spk.get(lid)
+        acts = self.sc.get("acts") or {}
+        a = self.actors[aid]
+        if spk == aid or (spk not in self.actors and aid == self.main):
+            seq = [p for p in (acts.get(lid) or []) if p in POSE_NAMES][:4]
+            if not seq:
+                seq = ["type"] if a["seated"] and spk != aid else \
+                    [TALK_POSES[h32(lid, k) % 3] for k in range(1 + int(dur // 2.5))][:3]
+        else:
+            seq = ["type"] if a["seated"] and h32(aid, lid) % 3 == 0 else [LISTEN_POSES[h32(aid, lid) % 4]]
+        return S.pose_at(seq, max(0.0, tl), max(0.6, dur))
 
-def actor_x(a, ts):
-    """x over scene time; returns (x, walking phase or None)."""
-    path = a.get("path")
-    if not path:
-        return a["x"], None
-    if ts <= path[0][0]:
-        return path[0][1], None
-    for (t0, x0), (t1, x1) in zip(path, path[1:]):
-        if t0 <= ts <= t1:
-            u = (ts - t0) / max(1e-6, t1 - t0)
-            return x0 + (x1 - x0) * u, ts * 2 * math.pi * 1.6
-    return path[-1][1], None
+    def mood_for(self, aid, lid):
+        spk = self.spk.get(lid)
+        if spk == aid or (spk not in self.actors and aid == self.main):
+            m = (self.sc.get("moods") or {}).get(lid)
+        else:
+            m = ((self.sc.get("react") or {}).get(lid) or {}).get(aid)
+        return m if m in MOOD_NAMES else "neutral"
 
+    def _x(self, a, ts):
+        if "from" not in a or ts >= 1.6:
+            return a["x"], None
+        u = max(0.0, ts) / 1.6
+        return a["from"] + (a["x"] - a["from"]) * P.ease(0, 1, u), ts * 2 * math.pi * 1.6
 
-def render(plan, out, voice_dir, sets_dir, vis_dir, music=None, t_from=0.0, t_to=None):
-    tl = Timeline(plan, voice_dir, vis_dir)
-    cast = {k: (P.Design(**{f: (tuple(v) if isinstance(v, list) else v) for f, v in d.items() if f != "colour"}),
-                tuple(d.get("colour", (0.3, 0.3, 0.3)))) for k, d in plan["cast"].items()}
-    sets = {}
-    t_to = tl.total if t_to is None else min(t_to, tl.total)
-    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
-    ctx = cairo.Context(surf)
-    enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}",
-                            "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
-                            "-pix_fmt", "yuv420p", out + ".video.mp4"], stdin=subprocess.PIPE)
-    last_pose = {}
-    n0, n1 = int(t_from * FPS), int(t_to * FPS)
-    for fi in range(n0, n1):
-        t = fi / FPS
-        si, (l0, l1, _, lid) = tl.at(t)
-        sc = plan["scenes"][si]
-        s0, s1 = tl.scene_span[si]
-        ts = t - s0
-        k = ts / max(1e-6, s1 - s0)
-        speaking = l0 <= t < l1
-        tl_line = t - l0
-        line_dur = l1 - l0
-        spk = plan["line_speaker"].get(lid, "narr")
-        if sc["set"] not in sets:
-            sets[sc["set"]] = load_set(os.path.join(sets_dir, f"{sc['set']}.png"))
-        z, cx, cy = S.cam_at(sc.get("cam", [[0, 1.0, 0.5, 0.5]]), k)
-        # background with a little parallax
+    def draw_world(self, ctx, t):
+        lid, vs, ve = self.line_at(t)
+        tl, dur = t - vs, ve - vs
+        spk = self.spk.get(lid)
+        speaking = vs <= t < ve
+        ts = t - self.t0
+        for aid, a in self.actors.items():  # ground shadows
+            if not a["seated"]:
+                s = a["h"] * H / UNITS_TALL
+                P._ellipse(ctx, self._x(a, ts)[0] * W, a["y"] * H, 120 * s * a["design"].width, 16 * s)
+                ctx.set_source_rgba(0, 0, 0, 0.25)
+                ctx.fill()
+        if self.light:
+            ctx.push_group()
+        for aid, a in sorted(self.actors.items(), key=lambda kv: kv[1]["y"]):
+            x, walk = self._x(a, ts)
+            s = a["h"] * H / UNITS_TALL
+            target = self.pose_for(aid, lid, tl, dur)
+            prev = self.last_pose.get(aid)
+            if prev is not None and prev[0] != lid and 0 <= tl < 0.45:  # ease into the new line's gesture
+                pose = P.blend(prev[1], target, tl / 0.45)
+            else:
+                pose = target
+                self.last_pose[aid] = (lid, target)
+            if walk is not None:
+                pose = dict(P.POSES["idle"])
+                pose["ly"] += math.sin(walk) * 18
+                pose["ry"] -= math.sin(walk) * 18
+            st = P.State(pose=pose, emotion=self.mood_for(aid, lid), facing=a["facing"], walk=walk,
+                         legs=not a["seated"],
+                         prop="phone" if self.sc.get("screen") == "phone" and not a["seated"] and spk != aid else "")
+            st.blink = S.blink_at(h32(aid) % 1000, t)
+            st.breath = t * 2 * math.pi / 3.6 + h32(aid) % 7
+            st.type_phase = t * 2 * math.pi * 3.2
+            if speaking and spk == aid:
+                st.mouth = S.mouth_at(self.cues.get(lid, []), tl)
+                if st.mouth not in ("X", "A"):
+                    st.nod = 2.5 * math.sin(t * 7.0)
+            if spk in self.actors and spk != aid:
+                st.look = 0.8
+            fy = a["y"] * H - (FACE_TO_DESK if a["seated"] else FACE_TO_FEET) * s
+            P.draw(ctx, a["design"], x * W, fy, s, t, st)
+            if a["seated"]:
+                S.desk(ctx, x * W, a["y"] * H, 0.36 * W * a["h"] / 0.62)
+                scr = self.sc.get("screen") or "blank"
+                if scr not in ("none", "phone"):
+                    S.laptop(ctx, x * W + a["facing"] * 45 * s, a["y"] * H, 175 * s, t,
+                             screen=scr if scr in ("chart", "code") else "blank")
+        if self.light:
+            ctx.set_operator(cairo.OPERATOR_ATOP)
+            ctx.set_source_rgba(*self.light)
+            ctx.paint()
+            ctx.set_operator(cairo.OPERATOR_OVER)
+            ctx.pop_group_to_source()
+            ctx.paint()
+
+    def draw_insert(self, ctx, t, fw, fh):
+        """A full-frame object (a big number, a date, a phone, a chart, code) over the dimmed set."""
+        ins = self.insert
+        k = min(1.0, max(0.0, (t - self.t0) / 0.5))
+        ctx.set_source_rgba(0.04, 0.04, 0.07, 0.6)
+        ctx.paint()
+        s = min(fw, fh) / 1080 * (0.92 + 0.08 * P.ease(0, 1, k))
+        val = str(ins.get("value", ""))[:60]
+        kind = ins["kind"]
         ctx.save()
-        bz = 1 + (z - 1) * 0.75
-        ctx.translate(W / 2, H / 2)
-        ctx.scale(bz / 1.1, bz / 1.1)
-        bg = sets[sc["set"]]
-        ctx.translate(-bg.get_width() * (0.5 + (cx - 0.5) * 0.8), -bg.get_height() * (0.5 + (cy - 0.5) * 0.8))
+        ctx.translate(fw / 2, fh * 0.46)
+        ctx.scale(s, s)
+        if kind in ("number", "text"):
+            size = 150 if kind == "number" else 84
+            lines = S.wrap(ctx, val, size, 1500 if fw > fh else 900)[:3]
+            for i, ln in enumerate(lines):
+                y = (i - (len(lines) - 1) / 2) * size * 1.15 + size * 0.35
+                S._text(ctx, ln, 4, y + 6, size, (0, 0, 0), bold=True, align="center")
+                S._text(ctx, ln, 0, y, size, (1.0, 0.86, 0.45) if kind == "number" else (1, 1, 1), bold=True,
+                        align="center")
+        elif kind == "date":
+            P._rrect(ctx, -230, -260, 460, 480, 34)
+            P._fill_stroke(ctx, (0.98, 0.97, 0.94), 8)
+            ctx.rectangle(-226, -256, 452, 120)
+            ctx.set_source_rgb(0.85, 0.25, 0.25)
+            ctx.fill()
+            parts = val.split()
+            big = next((p for p in parts if p.isdigit() and len(p) <= 2), parts[0] if parts else "")
+            rest = " ".join(p for p in parts if p != big)
+            S._text(ctx, rest.upper()[:16], 0, -175, 58, (1, 1, 1), bold=True, align="center")
+            S._text(ctx, big[:4], 0, 110, 210 if len(big) <= 2 else 150, (0.15, 0.15, 0.2), bold=True, align="center")
+        elif kind == "phone":
+            P._rrect(ctx, -220, -420, 440, 840, 60)
+            P._fill_stroke(ctx, (0.12, 0.13, 0.17), 8)
+            P._rrect(ctx, -195, -390, 390, 780, 40)
+            ctx.set_source_rgb(0.20, 0.24, 0.34)
+            ctx.fill()
+            y0 = -250 + 30 * (1 - k)
+            P._rrect(ctx, -175, y0, 350, 190, 26)
+            ctx.set_source_rgba(1, 1, 1, 0.95 * k)
+            ctx.fill()
+            for i, ln in enumerate(S.wrap(ctx, val, 38, 300)[:3]):
+                S._text(ctx, ln, -150, y0 + 55 + i * 46, 38, (0.1, 0.1, 0.15), bold=i == 0)
+        else:  # chart / code: a big laptop screen
+            S.laptop(ctx, 0, 330, 900, 0, screen=kind, glow=0)
+            if kind == "chart" and val:
+                S._text(ctx, val, -330, -250, 90, (0.12, 0.14, 0.2), bold=True)
+        ctx.restore()
+
+
+class Director:
+    """Draws any moment of a cartoon film: wide (1920x1080) or vertical (1080x1920, for Shorts)."""
+
+    def __init__(self, sb, beats, set_paths, cues):
+        self.sb, self.set_paths, self.cues = sb, set_paths, cues
+        self.sets, self.scenes = {}, []
+        self.surf, self.ctx = {}, {}
+        for b in beats:
+            self.add(b)
+
+    def add(self, b):
+        """Adds a beat's scene (None if it has no lines or no painted set). Sets are loaded on first use."""
+        if not b.get("shots") or b["shots"][0] not in self.set_paths or not b.get("lines"):
+            return None
+        sid = b["shots"][0]
+        if sid not in self.sets:
+            self.sets[sid] = _LazySet(self.set_paths[sid])
+        sc = Scene(self.sb, b, self.sets[sid], self.cues)
+        self.scenes.append(sc)
+        return sc
+
+    def release(self, t):
+        """Frees set pictures not needed after time t (long films keep memory low)."""
+        need = {id(s.bg) for s in self.scenes if s.t1 + 1 >= t}
+        for ls in self.sets.values():
+            if id(ls) not in need:
+                ls.surface = None
+
+    def scene_at(self, t):
+        cur = None
+        for s in self.scenes:
+            if s.t0 - 0.7 <= t:
+                cur = s
+        return cur
+
+    def frame(self, t, vertical=False, scene=None):
+        fw, fh = (1080, 1920) if vertical else (W, H)
+        if (fw, fh) not in self.surf:
+            self.surf[(fw, fh)] = cairo.ImageSurface(cairo.FORMAT_ARGB32, fw, fh)
+            self.ctx[(fw, fh)] = cairo.Context(self.surf[(fw, fh)])
+        surf, ctx = self.surf[(fw, fh)], self.ctx[(fw, fh)]
+        sc = scene or self.scene_at(t)
+        ctx.set_source_rgb(0, 0, 0)
+        ctx.paint()
+        if sc is None:
+            return _rgb(surf, fw, fh)
+        lid, vs, ve = sc.line_at(t)
+        z, cx, cy = sc.camera(t, vertical, sc.spk.get(lid))
+        ctx.save()
+        ctx.translate(fw / 2, fh / 2)
+        ctx.scale(z * fh / H, z * fh / H)
+        ctx.translate(-cx * W, -cy * H)
+        # the set covers the world with a margin and moves a little less than the actors (depth)
+        bg = sc.bg.get()
+        ctx.save()
+        ctx.translate(-0.05 * W + (cx - 0.5) * W * 0.08, -0.05 * H + (cy - 0.5) * H * 0.08)
+        ctx.scale(W * 1.1 / bg.get_width(), H * 1.1 / bg.get_height())
         ctx.set_source_surface(bg, 0, 0)
         ctx.get_source().set_filter(cairo.FILTER_GOOD)
         ctx.get_source().set_extend(cairo.EXTEND_PAD)  # never show the last frame's pixels at an edge
         ctx.paint()
         ctx.restore()
-        # a soft vignette and colour wash so the flat characters sit in the painting
-        g = cairo.RadialGradient(W / 2, H * 0.55, H * 0.35, W / 2, H * 0.55, W * 0.75)
-        g.add_color_stop_rgba(0, 0, 0, 0, 0)
-        g.add_color_stop_rgba(1, 0.05, 0.03, 0.08, 0.35)
-        ctx.set_source(g)
-        ctx.paint()
-        ctx.save()
-        ctx.translate(W / 2, H / 2)
-        ctx.scale(z, z)
-        ctx.translate(-cx * W, -cy * H)
-        actors = sc.get("actors", {})
-        # ground shadows first
-        for aid, a in actors.items():
-            if a.get("desk"):
-                continue
-            x, _ = actor_x(a, ts)
-            sc_ = a["h"] * H / UNITS_TALL
-            P._ellipse(ctx, x * W, a["y"] * H, 120 * sc_ * (cast[aid][0].width), 16 * sc_)
-            ctx.set_source_rgba(0, 0, 0, 0.25)
-            ctx.fill()
-        order = sorted(actors.items(), key=lambda kv: kv[1].get("z", kv[1]["y"]))
-        light = sc.get("light") or plan.get("lights", {}).get(sc["set"])
-        if light:  # actors and props take on the set's light (night = cooler, darker)
-            ctx.push_group()
-        for aid, a in order:
-            d, col = cast[aid]
-            x, walk = actor_x(a, ts)
-            scale = a["h"] * H / UNITS_TALL
-            poses = a.get("poses", {})
-            seq = poses.get(lid, a.get("pose", "idle"))
-            # this line's pose, eased in from wherever the actor was
-            target = S.pose_at(seq, max(0.0, tl_line), max(0.5, line_dur))
-            key = (si, lid)
-            if a.get("_k") != key:  # a new line: ease from the last pose, but a new scene is a cut
-                same_scene = last_pose.get(aid, (None, None))[0] == si
-                a["_from"] = last_pose[aid][1] if same_scene else target
-                a["_k"] = key
-            u = max(0.0, tl_line) / 0.45
-            pose = P.blend(a["_from"], target, u) if u < 1 else target
-            if walk is not None:
-                pose = dict(P.POSES["idle"])
-                pose["ly"] += math.sin(walk) * 18
-                pose["ry"] -= math.sin(walk) * 18
-            last_pose[aid] = (si, pose)
-            st = P.State(pose=pose, emotion=a.get("moods", {}).get(lid, a.get("mood", "neutral")),
-                         facing=a.get("facing", 1), prop=a.get("prop", ""), walk=walk,
-                         legs=not a.get("desk"))
-            st.blink = S.blink_at(hash(aid) % 1000, t)
-            st.breath = t * 2 * math.pi / 3.6 + hash(aid) % 7
-            st.type_phase = t * 2 * math.pi * 3.2
-            if speaking and spk == aid:
-                st.mouth = S.mouth_at(tl.cues.get(lid, []), tl_line)
-                au, sr = tl.audio[lid]
-                env = S.envelope(au, sr, tl_line)
-                st.nod = min(1.0, env / 2500.0) * 5 * math.sin(t * 9.0)
-            # eyes toward whoever is talking
-            other = [o for o in actors if o != aid]
-            if spk in actors and spk != aid:
-                ox, _ = actor_x(actors[spk], ts)
-                st.look = (1 if ox > x else -1) * a.get("facing", 1) * 0.8
-            elif other:
-                st.look = a.get("look", 0.0)
-            if a.get("desk"):
-                fy = a["y"] * H - FACE_TO_DESK * scale
-            else:
-                fy = a["y"] * H - FACE_TO_FEET * scale
-            P.draw(ctx, d, x * W, fy, scale, t, st)
-            if a.get("desk"):
-                dk = a["desk"] if isinstance(a["desk"], dict) else {}
-                S.desk(ctx, x * W + dk.get("dx", 0) * W, a["y"] * H, dk.get("w", 0.42) * W)
-                if dk.get("laptop", True):
-                    S.laptop(ctx, x * W + dk.get("lx", 0.11) * W, a["y"] * H, dk.get("lw", 230) * scale,
-                             t, screen=dk.get("screen", "chart"))
-                if dk.get("mug"):
-                    S.mug(ctx, x * W + dk["mug"] * W, a["y"] * H, 60 * scale)
-        if light:
-            ctx.set_operator(cairo.OPERATOR_ATOP)
-            ctx.set_source_rgba(*light)
-            ctx.paint()
-            ctx.set_operator(cairo.OPERATOR_OVER)
-            ctx.pop_group_to_source()
-            ctx.paint()
+        if not sc.insert:
+            sc.draw_world(ctx, t)
         ctx.restore()
-        # caption
-        if speaking or (t - l1) < 0.15:
-            who = "" if spk == "narr" else plan["cast"].get(spk, {}).get("name", spk)
-            colour = cast[spk][1] if spk in cast else (0.3, 0.3, 0.3)
-            text = plan["line_text"].get(lid, "")
-            S.caption(ctx, who, colour, text, min(1.0, (t - l0) / 0.12 + 0.01))
-        surf.flush()
-        enc.stdin.write(bytes(surf.get_data()))
-    enc.stdin.close()
-    enc.wait()
-    # audio: voices on the timeline + quiet music bed
-    sr = 48000
-    mix = np.zeros(int(tl.total * sr) + sr, np.float32)
-    for l0, l1, _, lid in tl.items:
-        a, asr = tl.audio[lid]
-        if asr != sr:
-            idx = np.linspace(0, len(a) - 1, int(len(a) * sr / asr)).astype(int)
-            a = a[idx]
-        i = int(l0 * sr)
-        mix[i:i + len(a)] += a.astype(np.float32) / 32768
-    mix = mix[int(t_from * sr):int(t_to * sr)]
-    vw = out + ".voice.wav"
-    with wave.open(vw, "w") as w:
-        w.setnchannels(1)
-        w.setsampwidth(2)
-        w.setframerate(sr)
-        w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes())
-    cmd = ["ffmpeg", "-y", "-v", "error", "-i", out + ".video.mp4", "-i", vw]
-    if music:
-        cmd += ["-stream_loop", "-1", "-i", music, "-filter_complex",
-                "[2:a]volume=0.13,afade=t=in:d=1.5[m];[1:a][m]amix=inputs=2:duration=first:normalize=0,"
-                "loudnorm=I=-16:TP=-1.5[a]", "-map", "0:v", "-map", "[a]"]
-    else:
-        cmd += ["-map", "0:v", "-map", "1:a"]
-    cmd += ["-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", out]
-    subprocess.run(cmd, check=True)
-    os.remove(out + ".video.mp4")
-    os.remove(vw)
+        if sc.insert:
+            sc.draw_insert(ctx, t, fw, fh)
+        return _rgb(surf, fw, fh)
 
 
-if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("plan")
-    ap.add_argument("out")
-    ap.add_argument("--voice", required=True)
-    ap.add_argument("--sets", required=True)
-    ap.add_argument("--visemes", required=True)
-    ap.add_argument("--music")
-    ap.add_argument("--from", dest="t_from", type=float, default=0.0)
-    ap.add_argument("--to", dest="t_to", type=float)
-    a = ap.parse_args()
-    render(json.load(open(a.plan)), a.out, a.voice, a.sets, a.visemes, a.music, a.t_from, a.t_to)
+class _LazySet:
+    def __init__(self, path):
+        self.path, self.surface = path, None
+
+    def get(self):
+        if self.surface is None:
+            self.surface = load_set(self.path)
+        return self.surface
+
+
+def _rgb(surf, fw, fh):
+    surf.flush()
+    a = np.frombuffer(surf.get_data(), np.uint8).reshape(fh, fw, 4)
+    return a[:, :, 2::-1].copy()
+
+
+def load_set(path):
+    """A set picture as a cairo surface (kept at most 1.6x the frame wide to save memory)."""
+    from PIL import Image
+    im = Image.open(path).convert("RGB")
+    if im.width > W * 1.6:
+        k = W * 1.6 / im.width
+        im = im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS)
+    a = np.asarray(im)
+    bgra = np.dstack([a[..., 2], a[..., 1], a[..., 0], np.full(a.shape[:2], 255, np.uint8)])
+    buf = bytearray(bgra.tobytes())
+    s = cairo.ImageSurface.create_for_data(buf, cairo.FORMAT_ARGB32, im.width, im.height)
+    s._keep = buf
+    return s
+
+
+def rough_cues(dur, seed=0):
+    """Mouth shapes when Rhubarb isn't available: open/close at a talking rhythm."""
+    rnd = random.Random(seed)
+    cues, t = [], 0.0
+    while t < dur:
+        d = rnd.uniform(0.08, 0.18)
+        cues.append({"start": t, "end": min(dur, t + d), "value": rnd.choice("BCDEFBC")})
+        t += d
+        if rnd.random() < 0.15:
+            cues.append({"start": t, "end": min(dur, t + 0.12), "value": "X"})
+            t += 0.12
+    return cues

@@ -13,6 +13,7 @@ Each concept's layout places the character, object and words where they read bes
 import io
 import json
 import os
+import re
 import sys
 
 import cv2
@@ -408,7 +409,7 @@ def make(slug, pdir, out):
                 continue
             key = it["id"].split("_", 1)[1]
             face = None
-            if it.get("who"):
+            if it.get("who") and (plan["chars"].get(it["who"]) or {}).get("face"):
                 face = os.path.join(ROOT, "char_bank", plan["chars"][it["who"]]["face"])
             paths = takes(pdir, it["id"], cut=it["kind"] != "bg")
             fixed = c.get("use", {}).get(key)  # a take chosen by hand (owner or review)
@@ -482,8 +483,78 @@ def adopt(slug, built, out):
     return choice
 
 
+# ------------------------------------------------------------------ cartoon films (engine/cartoon.py)
+THUMB_ACT = {"quiet_shock": ("surprised", "worried"), "proud_grin": ("proud", "cross"),
+             "worried": ("worried", "worried"), "focused": ("focused", "think"), "doubtful": ("sceptical", "cross"),
+             "delighted": ("excited", "celebrate")}
+
+
+def portrait(design, emotion, facing=1, size=1400):
+    """A drawn character from the waist up, on a transparent background (for the thumbnail cut-outs)."""
+    import cairocffi as cairo
+    from engine import puppet as P
+    from engine.cartoon import design_of
+    mood, pose = THUMB_ACT.get(emotion, ("happy", "open"))
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, size, size)
+    ctx = cairo.Context(surf)
+    st = P.State(pose=dict(P.POSES[pose]), emotion=mood, facing=facing, legs=False, mouth="C" if mood in (
+        "surprised", "excited") else "X")
+    st.look = -0.6 * facing
+    P.draw(ctx, design_of({"design": design}), size / 2, size * 0.36, size / 520, 0, st)
+    surf.flush()
+    a = np.frombuffer(surf.get_data(), np.uint8).reshape(size, size, 4)
+    rgba = a[:, :, [2, 1, 0, 3]].copy()
+    al = rgba[:, :, 3:4].astype(np.float32) / 255  # un-premultiply
+    rgba[:, :, :3] = np.where(al > 0, np.clip(rgba[:, :, :3] / np.maximum(al, 1e-3), 0, 255), 0).astype(np.uint8)
+    rgba[int(size * 0.36 + 215 * size / 520):] = 0  # cut at the chest: the face is what reads at phone size
+    return Image.fromarray(rgba, "RGBA")
+
+
+def pick_set(sb, words):
+    """The film's set that best fits a concept's scene text (else the set used most)."""
+    sets = {k: s for k, s in sb["shots"].items() if s.get("set")}
+    use = {}
+    for b in sb["beats"]:
+        if b.get("shots") and b["shots"][0] in sets:
+            use[b["shots"][0]] = use.get(b["shots"][0], 0) + len(b.get("lines", []))
+    want = set(re.findall(r"[a-z]{4,}", (words or "").lower()))
+    return max(sets, key=lambda k: (len(want & set(re.findall(r"[a-z]{4,}", sets[k]["prompt"].lower()))),
+                                    use.get(k, 0)))
+
+
+def cartoon_pieces(slug, kdir, pdir):
+    """Writes the thumbnail pieces the layouts expect (pdir/thumb/<id>_0.png and _0_cut.png): backgrounds from the
+    film's own painted sets, characters drawn fresh with the concept's emotion and pose."""
+    sb = json.load(open(os.path.join(ROOT, "episodes", slug, "storyboard.json"), encoding="utf-8"))
+    plan = json.load(open(os.path.join(ROOT, "episodes", slug, "thumbnail.json"), encoding="utf-8"))
+    pick = json.load(open(os.path.join(ROOT, "episodes", slug, "pick.json")))
+    os.makedirs(os.path.join(pdir, "thumb"), exist_ok=True)
+    json.dump(plan, open(os.path.join(pdir, "thumbnail.json"), "w"), indent=1)
+    concepts = {c["id"]: c for c in plan["concepts"]}
+    for it in plan["paint"]:
+        cid, key = it["id"].split("_", 1)
+        c = concepts[cid]
+        if it["kind"] == "bg":
+            sid = pick_set(sb, c.get("scene_after") if key == "bg2" else c.get("scene"))
+            src = os.path.join(kdir, "shots", f"{sid}_{pick.get(sid, {}).get('take', 0)}.png")
+            Image.open(src).convert("RGB").save(os.path.join(pdir, "thumb", f"{it['id']}_0.png"))
+        elif it["kind"] == "char":
+            who = it.get("who") or c["who"]
+            emo = {"before": c.get("emotion_before", "worried"), "char2": c.get("emotion2", "doubtful")}.get(
+                key, c.get("emotion", "quiet_shock"))
+            side = c.get("side", "right")
+            facing = -1 if (side == "right") == (key != "char2") else 1
+            portrait(sb["chars"][who]["design"], emo, facing).save(os.path.join(pdir, "thumb", f"{it['id']}_0_cut.png"))
+    return pdir
+
+
 if __name__ == "__main__":
-    if len(sys.argv) > 4 and sys.argv[4] == "adopt":
+    if len(sys.argv) > 4 and sys.argv[4] == "cartoon":  # thumbnail.py <slug> <kaggle out dir> <out_dir> cartoon
+        pdir = cartoon_pieces(sys.argv[1], sys.argv[2], os.path.join(sys.argv[3], "_pieces"))
+        print(json.dumps(make(sys.argv[1], pdir, sys.argv[3]), indent=1))
+        import shutil
+        shutil.rmtree(pdir, ignore_errors=True)
+    elif len(sys.argv) > 4 and sys.argv[4] == "adopt":
         print(json.dumps(adopt(sys.argv[1], os.path.join(sys.argv[2], "built"), sys.argv[3]), indent=1))
     else:
         print(json.dumps(make(sys.argv[1], sys.argv[2], sys.argv[3]), indent=1))

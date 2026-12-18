@@ -24,7 +24,8 @@ take 0, take 1, ...) of this shot. The shot should show: {prompt}
 {ref}Reject a take if it has ANY of: extra or missing people compared with the description, extra/missing/merged
 arms, hands or fingers, a broken or melted face, a logo (for example a fruit logo on a laptop), readable text or
 fake letters in the foreground, a character who does not match the reference face (hair, glasses, clothes), or a
-scene that clearly ignores the description. Small background details are fine.
+scene that clearly ignores the description. An empty set (a place with nobody in it) must show no person at all,
+not even in a poster, photo or screen. Small background details are fine.
 {talk}Return JSON: {{"best": take number or -1 if all are rejected, "takes": [{{"take": n, "ok": true/false,
 "problems": "short"}}], "why": "one sentence"}}"""
 
@@ -86,7 +87,8 @@ that character's reference face. Shots, in order of the pictures:
 For each shot, reject a take if it has ANY of: extra or missing people compared with the description,
 extra/missing/merged arms, hands or fingers, a broken or melted face, a logo (for example a fruit logo on a
 laptop), readable text or fake letters in the foreground, a character who does not match the reference face (hair,
-glasses, clothes), or a scene that clearly ignores the description. Small background details are fine. For TALKING
+glasses, clothes), or a scene that clearly ignores the description. An empty set must show no person at all, not
+even in a poster, photo or screen. Small background details are fine. For TALKING
 shots prefer takes where the face is large, clear and facing the viewer or three-quarter.
 Return JSON {{"shots": [{{"shot": "id", "best": take number or -1 if all are rejected, "why": "one sentence"}}]}}"""
 

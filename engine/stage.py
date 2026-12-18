@@ -11,7 +11,6 @@ A scene is plain data (the screenwriter will write it; the sample writes it by h
 x, y: the actor's feet (or seat line) as a fraction of the frame; h: standing height as a fraction of frame height.
 cam keys: [time fraction of the scene, zoom, centre x, centre y]; eased between keys.
 """
-import json
 import math
 import random
 
@@ -85,14 +84,19 @@ def laptop(ctx, x, y, w, t, screen="chart", facing=1, glow=1.0):
         ctx.set_source_rgb(0.20, 0.62, 0.35)
         ctx.set_line_width(4)
         ctx.stroke()
-        amount = int(22000 * min(1.0, 0.55 + t * 0.09))
-        _text(ctx, f"${amount:,}", sx + sw * 0.06, sy + sh * 0.34, sh * 0.17, (0.12, 0.14, 0.2), bold=True)
     elif screen == "code":
         rnd = random.Random(3)
         for i in range(9):
             ctx.set_source_rgb(*rnd.choice([(0.35, 0.45, 0.85), (0.85, 0.45, 0.3), (0.3, 0.6, 0.4), (0.4, 0.4, 0.45)]))
             ctx.rectangle(sx + 14 + rnd.randint(0, 3) * 18, sy + 16 + i * sh * 0.1, sw * rnd.uniform(0.25, 0.7), 6)
             ctx.fill()
+    else:  # blank: a soft lit screen
+        g = cairo.LinearGradient(sx, sy, sx + sw, sy + sh)
+        g.add_color_stop_rgb(0, 0.80, 0.88, 1.0)
+        g.add_color_stop_rgb(1, 0.62, 0.72, 0.92)
+        ctx.rectangle(sx, sy, sw, sh)
+        ctx.set_source(g)
+        ctx.fill()
     ctx.restore()
     ctx.restore()
     if glow > 0:  # screen light on the actor

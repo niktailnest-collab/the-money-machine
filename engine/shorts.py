@@ -112,6 +112,12 @@ def place(frame, mode, cx=0.5):
         pic = cv2.resize(frame, (W, nh), interpolation=cv2.INTER_AREA)
         y = int(H * 0.44 - nh / 2)
         out[y:y + nh] = pic
+    elif mode == "square":  # no face to follow: the middle of the picture as a large square (the whole scene
+        side = min(h, w)    # stays readable, nothing is cut to a sliver), over its own blurred background
+        x0 = int(min(max(cx * w - side / 2, 0), w - side))
+        pic = cv2.resize(frame[:, x0:x0 + side], (W, W), interpolation=cv2.INTER_LANCZOS4)
+        y = int(H * 0.42 - W / 2)
+        out[y:y + W] = pic
     else:  # 'crop': a true full-screen 9:16 window, the whole height of the picture, centred on cx (a face)
         cw = int(round(h * W / H))
         x0 = int(min(max(cx * w - cw / 2, 0), w - cw))

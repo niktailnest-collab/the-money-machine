@@ -24,6 +24,9 @@ from shorts import FPS, H, SR, Writer, caption_groups, draw_caption, draw_hook, 
 from ep1 import score, sfx  # noqa: E402
 
 
+MAX_S = 58.0
+
+
 def build(slug, film_dir, out_dir, spec=None, name="trailer_short"):
     """spec: a trailer-style section (hook, end, segments); default the storyboard's "trailer"."""
     sb = SB.load(slug)
@@ -46,6 +49,8 @@ def build(slug, film_dir, out_dir, spec=None, name="trailer_short"):
         return f.astype(np.float32) / 255
 
     probe = cv2.VideoCapture(os.path.join(film_dir, "clean_no_text.mp4"))
+    director = cartoon_director(sb, tl, mixl, sr, {i for seg in tr["segments"] for i in seg[0]}) \
+        if sb.get("style") == "cartoon" else None
 
     def track(s, e, cx0):
         """Follow the main face through a segment (the film's camera moves, so the face moves): smoothed centres."""
@@ -56,8 +61,8 @@ def build(slug, film_dir, out_dir, spec=None, name="trailer_short"):
             ok, f = probe.read()
             c = face_cx(cv2.cvtColor(f, cv2.COLOR_BGR2RGB)[bar:1080 - bar].astype(np.float32) / 255) if ok else None
             found.append(c)
-        if not any(c is not None for c in found):
-            return lambda t: cx0
+        if sum(c is not None for c in found) < max(1, len(found) // 3):
+            return None  # no clear face to follow: the segment is shown square instead of cut to a sliver
         last = next(c for c in found if c is not None)
         vals = []
         for c in found:
@@ -67,12 +72,38 @@ def build(slug, film_dir, out_dir, spec=None, name="trailer_short"):
         vals = np.convolve(np.pad(vals, 1, mode="edge"), k, mode="valid")
         return lambda t: float(np.interp(t, ts, vals))
 
-    plan, t = [], 0.0
+    # a segment's line ids play as runs of lines that follow each other in the film - never everything between
+    # its first and last id (17 Dec 2026: "A10, A17, A20, A21" became 12 lines, and the trailer ran 4:55)
+    order = {l["id"]: i for i, l in enumerate(sb["lines"])}
+    pieces = []
     for ids, mode, cx, ttl in tr["segments"]:
+        ids = [i for i in ids if i in lt and i in order]
+        run = []
+        for i in ids:
+            if run and order[i] != order[run[-1]] + 1:
+                pieces.append((run, mode, cx, ttl))
+                run = []
+            run.append(i)
+        if run:
+            pieces.append((run, mode, cx, ttl))
+    plan, t = [], 0.0
+    for ids, mode, cx, ttl in pieces:
         s, e = lt[ids[0]][0] - 0.12, lt[ids[-1]][1] + 0.15  # stop before the film fades to its next scene
+        if t + (e - s) > MAX_S:  # a Short stays short: whole lines only, about a minute at most
+            while len(ids) > 1 and t + (lt[ids[-1]][1] + 0.15 - s) > MAX_S:
+                ids = ids[:-1]
+            e = lt[ids[-1]][1] + 0.15
+            if t + (e - s) > MAX_S:
+                break
+        if director is not None:  # drawn films are drawn again, upright, following whoever speaks
+            mode = "cartoon"
         cxf = track(s, e, cx) if mode == "crop" else (lambda t, c=cx: c)
+        if cxf is None:
+            mode, cxf = "square", (lambda t: 0.5)
         plan.append(((s, e), mode, cxf, ttl, ids, t))
         t += e - s
+    if not plan:
+        raise SystemExit("[trailer] no usable segments")
     end_t, total = t, t + 2.2
     print(f"[trailer] {slug}: {total:.1f}s", flush=True)
     subs = []
@@ -80,7 +111,8 @@ def build(slug, film_dir, out_dir, spec=None, name="trailer_short"):
         for lid in ids:
             vs, ve = lt[lid]
             for a, b, x in caption_groups(lines[lid].get("sub") or lines[lid]["text"], vs - s, ve - s):
-                subs.append((t0 + a, t0 + b, x, lines[lid]["spk"] != "narr", mode))
+                subs.append((t0 + a, t0 + b, x, lines[lid]["spk"] != "narr", mode,
+                             (sb["chars"].get(lines[lid]["spk"]) or {}).get("name", "")))
     tmp = os.path.join(out_dir, "_t")
     os.makedirs(tmp, exist_ok=True)
     silent = os.path.join(tmp, "t.mp4")
@@ -92,16 +124,27 @@ def build(slug, film_dir, out_dir, spec=None, name="trailer_short"):
         if tt >= end_t:
             img = end_card(last, tr.get("end", "Full story on our channel"), "Money & Machines")
         else:
-            last = place(frame_at(s + (tt - t0)), mode, cx(s + (tt - t0)))
+            if mode == "cartoon":
+                last = director.frame(s + (tt - t0), vertical=True).astype(np.float32) / 255
+            else:
+                last = place(frame_at(s + (tt - t0)), mode, cx(s + (tt - t0)))
             img = Image.fromarray((np.clip(last, 0, 1) * 255).astype(np.uint8))
             if tt < 3.5:
                 draw_hook(img, tr["hook"], min(1, (3.5 - tt) / 0.4))
             elif ttl:
                 draw_hook(img, ttl)
-            for a, b, x, is_char, m in subs:
+            for a, b, x, is_char, m, who in subs:
                 if a <= tt < b:
-                    draw_caption(img, x, (255, 214, 150) if is_char else (255, 255, 255),
-                                 y=H * 0.875 if m == "call" else None)
+                    y = H * 0.875 if m == "call" else H * 0.745 if m == "square" else H * 0.80 if m == "cartoon" \
+                        else H * 0.70
+                    if who:  # who is speaking, always (owner: "I can't tell who is talking")
+                        from PIL import ImageDraw
+                        from shorts import FONT_B, font
+                        d, f = ImageDraw.Draw(img), font(FONT_B, 44)
+                        tw = d.textlength(who.upper(), font=f)
+                        d.text(((1080 - tw) / 2, y - 62), who.upper(), font=f, fill=(255, 200, 90),
+                               stroke_width=5, stroke_fill=(10, 8, 12))
+                    draw_caption(img, x, (255, 214, 150) if is_char else (255, 255, 255), y=y)
         wr.write(img)
     wr.close()
     N = int(total * SR)
@@ -124,6 +167,42 @@ def build(slug, film_dir, out_dir, spec=None, name="trailer_short"):
     finish(silent, mix, out)
     print(f"[trailer] done {out}", flush=True)
     return out
+
+
+def cartoon_director(sb, tl, mix, sr, want=None):
+    """The film's scenes again, for an upright drawing (engine/cartoon.py). Mouth shapes come from the film's
+    sound with Rhubarb (tools/rhubarb), or a talking rhythm when it isn't there."""
+    import subprocess
+    import tempfile
+    from engine.cartoon import Director, rough_cues
+    kdir = os.environ.get("KDIR", os.path.join(ROOT, "out", "k", "out"))
+    pick = json.load(open(os.path.join(ROOT, "episodes", sb["slug"], "pick.json")))
+    paths = {}
+    for sid, s in sb["shots"].items():
+        p = os.path.join(kdir, "shots", f"{sid}_{pick.get(sid, {}).get('take', 0)}.png")
+        if s.get("set") and os.path.exists(p):
+            paths[sid] = p
+    beats = [dict(b, scene=sb["beats"][i].get("scene")) for i, b in enumerate(tl) if i < len(sb["beats"])]
+    rh = os.environ.get("RHUBARB", os.path.join(ROOT, "tools", "rhubarb", "rhubarb"))
+    spk = {l["id"]: l for l in sb["lines"]}
+    cues = {}
+    tmp = tempfile.mkdtemp()
+    for b in beats:
+        for lid, vs, ve in b["lines"]:
+            if spk[lid]["spk"] == "narr" or (want is not None and lid not in want):
+                continue
+            got = []
+            if os.path.exists(rh):
+                w = os.path.join(tmp, f"{lid}.wav")
+                a = mix[int(vs * sr):int(ve * sr)]
+                sf.write(w, a.mean(axis=1) if a.ndim > 1 else a, sr)
+                open(w + ".txt", "w").write(spk[lid]["text"])
+                r = subprocess.run([rh, "-f", "json", "-d", w + ".txt", "-r", "phonetic", w], capture_output=True,
+                                   text=True)
+                if r.returncode == 0:
+                    got = json.loads(r.stdout)["mouthCues"]
+            cues[lid] = got or rough_cues(ve - vs, seed=len(lid))
+    return Director(sb, beats, paths, cues)
 
 
 def build_all(slug, film_dir, out_dir):
