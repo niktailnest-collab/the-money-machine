@@ -1,16 +1,8 @@
 # Picks for typingmind
 
-- **a01** take 0 (REDO: all takes rejected): Both takes include a character, violating the 'no people' requirement for an empty set.
-- **a02** take 0 (REDO: all takes rejected): Both takes include a character, violating the 'Nobody in the scene' requirement.
-- **b01** take 0: Take 0 perfectly matches the description with blank screens, no people, and correct furniture layout, while Take 1 has a lit laptop screen and altered chair design.
-- **b02** take 1: Take 1 correctly includes the coffee machine and wall-mounted screen as specified, while Take 0 omits them.
-- **c01** take 1: Take 1 is more consistent with a cozy, dimly lit cafe, while Take 0 has an inconsistent dark stain on the floor.
-- **c03** take 0 (REDO: all takes rejected): Both takes include a person, violating the 'no people' requirement.
-- **d01** take 0 (REDO: all takes rejected): Both takes include a person, which violates the 'no people' requirement for an empty set.
-- **g01** take 1: Take 1 meets all requirements: blank screens, no people, neutral tones, and the ocean view. Take 0 has a non-blank laptop screen.
 
-Redo: a01, a02, c03, d01
+Redo: none
 Revoice: A02, A14, A16, A21, B03, B09, B10, B17, B18, B23, C16, D07, D13, E07, E09, E18, F15, F17, F19, F20, F21, G08, G10
-Missing shots: none
-Missing voices: none
-Music: present
+Missing shots: a01, a02, b01, b02, c01, c03, d01, g01
+Missing voices: A01, A03, A04, A05, A06, A07, A08, A09, A10, A11, A12, A13, A15, A17, A18, A19, A20, A22, A23, B01, B02, B04, B05, B06, B07, B08, B11, B12, B13, B14, B15, B16, B19, B20, B21, B22, B24, C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13, C14, C15, C17, C18, C19, D01, D02, D03, D04, D05, D06, D08, D09, D10, D11, D12, D14, D15, D16, D17, D18, D19, D20, D21, D22, E01, E02, E03, E04, E05, E06, E08, E10, E11, E12, E13, E14, E15, E16, E17, E19, E20, E21, E22, E23, E24, E25, E26, E27, E28, F01, F02, F03, F04, F05, F06, F07, F08, F09, F10, F11, F12, F13, F14, F16, F18, F22, F23, F24, F25, F26, G01, G02, G03, G04, G05, G06, G07, G09, G11, G12, G13, G14, G15, G16, G17, G18, G19, G20, G21, G22, G23, G24, G25, G26, G27, G28, G29, G30, G31, G32, G33
+Music: missing
