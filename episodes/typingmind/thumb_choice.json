@@ -7,24 +7,35 @@
  "options": [
   {
    "n": 1,
-   "layout": "object_hero",
-   "emotion": "focused",
+   "layout": "before_after",
+   "emotion": "doubtful",
    "text": "short",
-   "light": "neon",
+   "light": "clean_bright",
    "accent": "cyan",
-   "words": "NO SERVER NEEDED",
-   "why": "Viewers will be curious how a software tool makes thousands without any backend or server infrastructure.",
+   "words": "NO SERVER BACKEND",
+   "why": "Contrasting corporate safety with five-figure revenue built without a server triggers instant technical curiosity.",
    "problems": []
   },
   {
    "n": 2,
-   "layout": "before_after",
-   "emotion": "focused",
-   "text": "hook",
-   "light": "neon",
-   "accent": "gold",
-   "words": "QUIT $100K JOB",
-   "why": "Seeing someone leave a safe high-paying corporate role to launch lightweight solo apps triggers high interest.",
+   "layout": "number_hero",
+   "emotion": "delighted",
+   "text": "short",
+   "light": "golden",
+   "accent": "cyan",
+   "words": "ZERO DATABASE APP",
+   "why": "A massive verified revenue number paired with an impossibly simple software constraint makes viewers need to know the mechanism.",
+   "problems": []
+  },
+  {
+   "n": 3,
+   "layout": "two_characters",
+   "emotion": "doubtful",
+   "text": "short",
+   "light": "clean_bright",
+   "accent": "orange",
+   "words": "JUST A WRAPPER?",
+   "why": "Leo's skepticism over monetizing a simple interface wrapper creates immediate tension around whether the business model is real.",
    "problems": []
   }
  ]
