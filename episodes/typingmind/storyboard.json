@@ -34,11 +34,7 @@
    "desc": "Late 20s, Vietnamese, casual attire, glasses, focused expression",
    "fictional": false,
    "face": null,
-   "voice": null,
-   "cast": {
-    "face_prompt": "Late 20s, Vietnamese, casual attire, glasses, focused expression",
-    "voice_brief": "Male, Vietnamese accent, calm, steady energy"
-   },
+   "voice": "typingmind_tony.wav",
    "design": {
     "feminine": false,
     "skin": [
@@ -78,11 +74,7 @@
    "desc": "Late 20s, slightly messy hair, wearing a t-shirt, expressive hands",
    "fictional": true,
    "face": null,
-   "voice": null,
-   "cast": {
-    "face_prompt": "Late 20s, slightly messy hair, wearing a t-shirt, expressive hands",
-    "voice_brief": "Male, neutral accent, energetic, inquisitive"
-   },
+   "voice": "typingmind_leo.wav",
    "design": {
     "feminine": false,
     "skin": [
@@ -115,158 +107,60 @@
  },
  "shots": {
   "a01": {
-   "prompt": "A modern office at night, empty except for a desk with a laptop showing a dashboard chart. The room has a large window overlooking a city skyline. The desk is cluttered with a coffee mug and a notebook. The light is dim, casting soft shadows. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
+   "prompt": "A small, cluttered home office in Ho Chi Minh City, 2023. A wooden desk with a laptop, scattered papers, and a coffee mug. The walls are bare except for a single framed map of Vietnam. Evening light streams through a window, illuminating dust motes in the air. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
    "who": null,
    "set": true,
    "cam": "still",
-   "light": "night"
+   "light": "evening"
   },
   "a02": {
-   "prompt": "An empty office space during the day, with a desk and a chair. The desk has a laptop with a blank screen. The room has a window showing a sunny city view. The floor is clean, and the walls are plain white. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
+   "prompt": "A sterile, modern office in Singapore, 2021. Glass walls, a sleek desk with a monitor, and a chair. The room is empty except for a potted plant on a shelf. Daylight fills the space, casting sharp shadows. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
    "who": null,
    "set": true,
    "cam": "still",
    "light": "day"
   },
   "a03": {
-   "prompt": "A modern office at night, empty except for a desk with a laptop showing a dashboard chart. The room is sleek with a glass wall overlooking a city skyline, soft blue lighting from the laptop illuminates the desk. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
+   "prompt": "A small, cluttered home office in Ho Chi Minh City, 2023. A wooden desk with a laptop, scattered papers, a half-empty coffee mug, and a bookshelf filled with programming manuals. Night, dim light from a desk lamp. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
    "who": null,
    "set": true,
    "cam": "still",
    "light": "night"
   },
   "a04": {
-   "prompt": "A modern office at night, empty except for a desk with a laptop showing a dashboard chart. The room is dimly lit with soft blue light from the screen, casting a calm glow on the empty space. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
-   "who": null,
-   "set": true,
-   "cam": "still",
-   "light": "night"
-  },
-  "a05": {
-   "prompt": "An empty office space during the day, with a desk and a chair. The desk has a laptop with a blank screen, and sunlight streams through large windows, illuminating dust particles in the air. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
-   "who": null,
-   "set": true,
-   "cam": "still",
-   "light": "day"
-  },
-  "b01": {
-   "prompt": "A modern home office at night, empty except for a desk with a laptop showing a dashboard chart. The room has a bookshelf with a few books and a plant on the windowsill. Soft lamplight illuminates the workspace. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
-   "who": null,
-   "set": true,
-   "cam": "still",
-   "light": "night"
-  },
-  "b07": {
-   "prompt": "A modern home office at night, empty except for a desk with a laptop showing a dashboard chart. The room has a bookshelf and a window with city lights visible outside. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
-   "who": null,
-   "set": true,
-   "cam": "still",
-   "light": "night"
-  },
-  "b08": {
-   "prompt": "An empty office space during the day, with a desk and a chair. The desk has a laptop with a blank screen, and a coffee mug sits to the side. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
-   "who": null,
-   "set": true,
-   "cam": "still",
-   "light": "day"
-  },
-  "b09": {
-   "prompt": "A modern home office at night, empty except for a desk with a laptop showing a dashboard chart. The room has a bookshelf and a window overlooking a city skyline. Soft moonlight filters through the window. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
-   "who": null,
-   "set": true,
-   "cam": "still",
-   "light": "night"
-  },
-  "c01": {
-   "prompt": "A modern cafe at night, empty except for a table with a laptop showing a dashboard chart. The walls are painted in warm beige, with soft lighting from overhead fixtures. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
-   "who": null,
-   "set": true,
-   "cam": "still",
-   "light": "night"
-  },
-  "c11": {
-   "prompt": "A modern cafe at night, empty except for a table with a laptop showing a dashboard chart. Soft lighting from overhead lamps illuminates the wooden table and a single coffee cup. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
-   "who": null,
-   "set": true,
-   "cam": "still",
-   "light": "night"
-  },
-  "d01": {
-   "prompt": "A modern home office at night, empty except for a desk with a laptop showing a dashboard chart. Soft lamp light illuminates the workspace, with a coffee mug and a notebook on the desk. The room is tidy, with a bookshelf in the background. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
-   "who": null,
-   "set": true,
-   "cam": "still",
-   "light": "night"
-  },
-  "d13": {
-   "prompt": "A modern home office at night, empty except for a desk with a laptop showing a dashboard chart. The room is dimly lit with a soft glow from the laptop screen, casting gentle shadows on the walls. A coffee cup sits half-empty on the desk, and a window reveals a city skyline in the distance. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
-   "who": null,
-   "set": true,
-   "cam": "still",
-   "light": "night"
-  },
-  "e01": {
-   "prompt": "A modern home office at night, empty except for a desk with a laptop showing a dashboard chart. The room has soft lighting from a desk lamp, with a bookshelf filled with empty shelves and a window showing a city skyline. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
-   "who": null,
-   "set": true,
-   "cam": "still",
-   "light": "night"
-  },
-  "e15": {
-   "prompt": "A modern home office at night, empty except for a desk with a laptop showing a dashboard chart. The room has a bookshelf and a window with city lights visible outside. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
-   "who": null,
-   "set": true,
-   "cam": "still",
-   "light": "night"
-  },
-  "f01": {
-   "prompt": "A modern home office at night, empty except for a desk with a laptop showing a dashboard chart. The room has a bookshelf with a few books, a small plant on the windowsill, and soft ambient lighting from a desk lamp. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
-   "who": null,
-   "set": true,
-   "cam": "still",
-   "light": "night"
-  },
-  "f17": {
-   "prompt": "A modern home office at night, empty except for a desk with a laptop showing a dashboard chart. Soft blue light from the screen illuminates the desk surface, casting gentle shadows on the empty room. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
-   "who": null,
-   "set": true,
-   "cam": "still",
-   "light": "night"
-  },
-  "f02": {
-   "prompt": "An empty office space during the day, with a desk and a chair. The desk has a laptop with code displayed, reflecting sunlight through a window. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
-   "who": null,
-   "set": true,
-   "cam": "still",
-   "light": "day"
-  },
-  "f03": {
-   "prompt": "A modern home office at night, empty except for a desk with a laptop showing a dashboard chart. The screen's glow creates a calm atmosphere in the dim room. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
-   "who": null,
-   "set": true,
-   "cam": "still",
-   "light": "night"
-  },
-  "g01": {
-   "prompt": "A modern home office at night, empty except for a desk with a laptop showing a dashboard chart. The room is dimly lit by a single desk lamp, casting a warm glow on the workspace. A coffee cup sits on the desk next to the laptop. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
-   "who": null,
-   "set": true,
-   "cam": "still",
-   "light": "night"
-  },
-  "g21": {
-   "prompt": "A spacious villa terrace at sunset, overlooking a tropical garden. Wooden furniture and potted plants fill the open space. The golden hour light casts long shadows across the empty terrace. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
+   "prompt": "A small, cluttered home office in Ho Chi Minh City, 2023. A wooden desk with a laptop, scattered papers, a half-empty coffee cup, and a small plant. Evening light filters through a window, casting long shadows on the floor. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
    "who": null,
    "set": true,
    "cam": "still",
    "light": "evening"
   },
-  "g22": {
-   "prompt": "A modern home office at night, empty except for a desk with a laptop showing a dashboard chart. Soft moonlight filters through the window, illuminating the neat workspace. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
+  "b02": {
+   "prompt": "A small, cluttered home office in Ho Chi Minh City, 2022. A wooden desk with a laptop, a stack of books, and a framed photo of a mountain landscape. Daylight streams through a window, illuminating dust particles in the air. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
    "who": null,
    "set": true,
    "cam": "still",
-   "light": "night"
+   "light": "day"
+  },
+  "c01": {
+   "prompt": "A cozy, sunlit cafe in Ho Chi Minh City, 2022. Wooden tables, mismatched chairs, and a chalkboard menu with faded drawings. Morning light streams through large windows, illuminating dust particles in the air. The space is empty except for the tables and chairs, no people or posters. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
+   "who": null,
+   "set": true,
+   "cam": "still",
+   "light": "day"
+  },
+  "g01": {
+   "prompt": "A spacious, sunlit villa terrace in Da Nang, 2026. Wooden tables, potted plants, and a view of the sea. Bright daylight with soft shadows, open floor space for movement. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
+   "who": null,
+   "set": true,
+   "cam": "still",
+   "light": "day"
+  },
+  "g08": {
+   "prompt": "A spacious, sunlit villa terrace in Da Nang, 2026. Wooden tables, potted plants, and a view of the sea. Evening light casts long shadows. Empty chairs and a half-empty coffee cup on the table. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
+   "who": null,
+   "set": true,
+   "cam": "still",
+   "light": "evening"
   }
  },
  "lines": [
@@ -502,8 +396,8 @@
   {
    "id": "A23",
    "spk": "narr",
-   "text": "Not exactly; he had built up enough financial runway to leave his corporate job behind.",
-   "sub": "Not exactly; he had built up enough financial runway to leave his corporate job behind.",
+   "text": "Not exactly; he had enough savings to survive for two years without a paycheck.",
+   "sub": "Not exactly; he had enough savings to survive for two years without a paycheck.",
    "ex": 0.6,
    "cfg": 0.35,
    "src": []
@@ -542,8 +436,8 @@
   {
    "id": "B04",
    "spk": "leo",
-   "text": "Nine dollars one-off. You are selling developer software for the price of a sandwich. How does that scale?",
-   "sub": "Nine dollars one-off. You are selling developer software for the price of a sandwich. How does that scale?",
+   "text": "Nine dollars. You're selling a tool for the price of a sandwich. How does that scale?",
+   "sub": "Nine dollars. You're selling a tool for the price of a sandwich. How does that scale?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -893,8 +787,8 @@
   {
    "id": "C14",
    "spk": "leo",
-   "text": "You're paying out of pocket to let strangers test AI models. That's a money pit, not a SaaS.",
-   "sub": "You're paying out of pocket to let strangers test AI models. That's a money pit, not a SaaS.",
+   "text": "You're paying for the privilege of letting people use your app. That's a liability, not a strategy.",
+   "sub": "You're paying for the privilege of letting people use your app. That's a liability, not a strategy.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -1372,8 +1266,8 @@
   {
    "id": "E19",
    "spk": "leo",
-   "text": "twenty-two thousand dollars in seven days. That is a massive return for a weekend prototype.",
-   "sub": "$22,000 in seven days. That is a massive return for a weekend prototype.",
+   "text": "twenty-two thousand dollars in the first seven days. That's a lot of money for a 'skin'.",
+   "sub": "$22,000 in the first 7 days. That's a lot of money for a 'skin'.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -2111,7 +2005,7 @@
     },
     "moods": {
      "A01": "focused",
-     "A02": "proud"
+     "A02": "focused"
     },
     "screen": "chart"
    },
@@ -2133,6 +2027,7 @@
    ],
    "scene": {
     "who": {
+     "tony": "desk",
      "leo": "desk_right"
     },
     "acts": {
@@ -2140,48 +2035,17 @@
       "point"
      ],
      "A04": [
+      "type",
       "explain"
      ]
     },
     "moods": {
      "A03": "sceptical",
-     "A04": "excited"
+     "A04": "proud"
     },
     "react": {
-     "A03": {}
-    },
-    "screen": "chart"
-   },
-   "mood": "tension"
-  },
-  {
-   "lines": [
-    "A05",
-    "A06"
-   ],
-   "shots": [
-    "a01"
-   ],
-   "scene": {
-    "who": {
-     "leo": "desk_right",
-     "tony": "desk"
-    },
-    "acts": {
-     "A05": [
-      "point"
-     ],
-     "A06": [
-      "explain"
-     ]
-    },
-    "moods": {
-     "A05": "sceptical",
-     "A06": "focused"
-    },
-    "react": {
-     "A05": {
-      "tony": "worried"
+     "A03": {
+      "tony": "sceptical"
      }
     },
     "screen": "chart"
@@ -2190,28 +2054,34 @@
   },
   {
    "lines": [
-    "A07",
-    "A08"
+    "A05",
+    "A06",
+    "A07"
    ],
    "shots": [
     "a01"
    ],
    "scene": {
     "who": {
-     "leo": "desk_right",
-     "tony": "desk"
+     "tony": "desk",
+     "leo": "desk_right"
     },
     "acts": {
+     "A05": [
+      "point"
+     ],
+     "A06": [
+      "type",
+      "explain"
+     ],
      "A07": [
       "cross"
-     ],
-     "A08": [
-      "explain"
      ]
     },
     "moods": {
-     "A07": "sceptical",
-     "A08": "proud"
+     "A05": "sceptical",
+     "A06": "focused",
+     "A07": "sceptical"
     },
     "react": {
      "A07": {
@@ -2224,8 +2094,31 @@
   },
   {
    "lines": [
-    "A09",
-    "A10"
+    "A08"
+   ],
+   "shots": [
+    "a01"
+   ],
+   "scene": {
+    "who": {
+     "tony": "desk"
+    },
+    "acts": {
+     "A08": [
+      "type",
+      "explain2"
+     ]
+    },
+    "moods": {
+     "A08": "proud"
+    },
+    "screen": "chart"
+   },
+   "mood": "lift"
+  },
+  {
+   "lines": [
+    "A09"
    ],
    "shots": [
     "a02"
@@ -2237,22 +2130,44 @@
     "acts": {
      "A09": [
       "think"
-     ],
+     ]
+    },
+    "moods": {
+     "A09": "tired"
+    },
+    "screen": "blank"
+   },
+   "mood": "grind",
+   "caption": "September 2021 · Office"
+  },
+  {
+   "lines": [
+    "A10"
+   ],
+   "shots": [
+    "a02"
+   ],
+   "scene": {
+    "who": {
+     "tony": "desk",
+     "leo": "desk_right"
+    },
+    "acts": {
      "A10": [
       "point"
      ]
     },
     "moods": {
-     "A09": "tired",
-     "A10": "worried"
+     "A10": "sceptical"
     },
     "react": {
-     "A10": {}
+     "A10": {
+      "tony": "worried"
+     }
     },
     "screen": "blank"
    },
-   "mood": "low",
-   "caption": "September 2021 · Office"
+   "mood": "tension"
   },
   {
    "lines": [
@@ -2289,15 +2204,16 @@
    ],
    "scene": {
     "who": {
-     "leo": "desk_right",
-     "tony": "desk"
+     "tony": "desk",
+     "leo": "desk_right"
     },
     "acts": {
      "A13": [
       "shrug"
      ],
      "A14": [
-      "open"
+      "type",
+      "think"
      ]
     },
     "moods": {
@@ -2309,7 +2225,7 @@
       "tony": "worried"
      }
     },
-    "screen": "chart"
+    "screen": "blank"
    },
    "mood": "tension"
   },
@@ -2323,12 +2239,13 @@
    ],
    "scene": {
     "who": {
-     "leo": "desk_right",
-     "tony": "desk"
+     "tony": "desk",
+     "leo": "desk_right"
     },
     "acts": {
      "A15": [
-      "point"
+      "point",
+      "think"
      ],
      "A16": [
       "type",
@@ -2336,12 +2253,12 @@
      ]
     },
     "moods": {
-     "A15": "surprised",
+     "A15": "sceptical",
      "A16": "focused"
     },
     "react": {
      "A15": {
-      "tony": "sceptical"
+      "leo": "surprised"
      }
     },
     "screen": "chart"
@@ -2358,27 +2275,29 @@
    ],
    "scene": {
     "who": {
-     "leo": "desk_right",
-     "tony": "desk"
+     "tony": "desk",
+     "leo": "desk_right"
     },
     "acts": {
      "A17": [
-      "facepalm"
+      "facepalm",
+      "worried"
      ],
      "A18": [
-      "cross"
+      "slump",
+      "think"
      ]
     },
     "moods": {
      "A17": "worried",
-     "A18": "sceptical"
+     "A18": "tired"
     },
     "react": {
      "A17": {
       "tony": "worried"
      }
     },
-    "screen": "chart"
+    "screen": "blank"
    },
    "mood": "tension"
   },
@@ -2392,15 +2311,17 @@
    ],
    "scene": {
     "who": {
-     "leo": "desk_right",
-     "tony": "desk"
+     "tony": "desk",
+     "leo": "desk_right"
     },
     "acts": {
      "A19": [
-      "point"
+      "point",
+      "think"
      ],
      "A20": [
-      "explain"
+      "type",
+      "think"
      ]
     },
     "moods": {
@@ -2409,12 +2330,16 @@
     },
     "react": {
      "A19": {
-      "tony": "worried"
+      "leo": "sceptical"
      }
     },
-    "screen": "chart"
+    "screen": "code",
+    "insert": {
+     "kind": "text",
+     "value": "It's the story of how I quit my job ($100k/year) with no exp"
+    }
    },
-   "mood": "outro"
+   "mood": "hype"
   },
   {
    "lines": [
@@ -2426,7 +2351,8 @@
    ],
    "scene": {
     "who": {
-     "tony": "desk"
+     "tony": "desk",
+     "leo": "right"
     },
     "acts": {
      "A21": [
@@ -2455,7 +2381,7 @@
     "A23"
    ],
    "shots": [
-    "a05"
+    "a04"
    ],
    "scene": {
     "who": {
@@ -2463,15 +2389,16 @@
     },
     "acts": {
      "A23": [
-      "open"
+      "shrug",
+      "explain"
      ]
     },
     "moods": {
-     "A23": "proud"
+     "A23": "neutral"
     },
-    "screen": "blank"
+    "screen": "code"
    },
-   "mood": "lift"
+   "mood": "low"
   },
   {
    "lines": [
@@ -2479,11 +2406,12 @@
     "B02"
    ],
    "shots": [
-    "b01"
+    "a01"
    ],
    "scene": {
     "who": {
-     "tony": "desk"
+     "tony": "desk",
+     "leo": "right"
     },
     "acts": {
      "B01": [
@@ -2498,7 +2426,7 @@
      "B01": "focused",
      "B02": "sceptical"
     },
-    "screen": "chart"
+    "screen": "code"
    },
    "mood": "build",
    "caption": "October 2021 · Home office",
@@ -2513,7 +2441,7 @@
     "B04"
    ],
    "shots": [
-    "b01"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -2522,8 +2450,7 @@
     },
     "acts": {
      "B03": [
-      "type",
-      "explain"
+      "type"
      ],
      "B04": [
       "point"
@@ -2533,14 +2460,9 @@
      "B03": "proud",
      "B04": "sceptical"
     },
-    "react": {
-     "B03": {
-      "leo": "sceptical"
-     }
-    },
-    "screen": "chart"
+    "screen": "code"
    },
-   "mood": "tension"
+   "mood": "lift"
   },
   {
    "lines": [
@@ -2548,7 +2470,7 @@
     "B06"
    ],
    "shots": [
-    "b01"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -2557,26 +2479,19 @@
     },
     "acts": {
      "B05": [
-      "type",
-      "explain"
+      "type"
      ],
      "B06": [
-      "point",
-      "worried"
+      "point"
      ]
     },
     "moods": {
      "B05": "focused",
-     "B06": "worried"
+     "B06": "sceptical"
     },
-    "react": {
-     "B05": {
-      "leo": "worried"
-     }
-    },
-    "screen": "chart"
+    "screen": "code"
    },
-   "mood": "tension"
+   "mood": "build"
   },
   {
    "lines": [
@@ -2584,7 +2499,7 @@
     "B08"
    ],
    "shots": [
-    "b01"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -2593,23 +2508,17 @@
     },
     "acts": {
      "B07": [
-      "point",
-      "worried"
+      "point"
      ],
      "B08": [
-      "explain"
+      "shrug"
      ]
     },
     "moods": {
-     "B07": "worried",
-     "B08": "focused"
+     "B07": "sceptical",
+     "B08": "neutral"
     },
-    "react": {
-     "B07": {
-      "leo": "worried"
-     }
-    },
-    "screen": "chart"
+    "screen": "code"
    },
    "mood": "tension"
   },
@@ -2619,7 +2528,7 @@
     "B10"
    ],
    "shots": [
-    "b01"
+    "b02"
    ],
    "scene": {
     "who": {
@@ -2627,11 +2536,10 @@
     },
     "acts": {
      "B09": [
-      "type",
-      "celebrate"
+      "type"
      ],
      "B10": [
-      "type"
+      "read"
      ]
     },
     "moods": {
@@ -2649,7 +2557,7 @@
     "B12"
    ],
    "shots": [
-    "b07"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -2658,15 +2566,16 @@
     },
     "acts": {
      "B11": [
-      "point"
+      "point",
+      "worried"
      ],
      "B12": [
-      "idle"
+      "type"
      ]
     },
     "moods": {
-     "B11": "sceptical",
-     "B12": "neutral"
+     "B11": "worried",
+     "B12": "focused"
     },
     "screen": "chart"
    },
@@ -2678,7 +2587,7 @@
     "B14"
    ],
    "shots": [
-    "b07"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -2687,21 +2596,15 @@
     },
     "acts": {
      "B13": [
-      "cross",
-      "worried"
+      "cross"
      ],
      "B14": [
-      "explain"
+      "point"
      ]
     },
     "moods": {
-     "B13": "worried",
-     "B14": "focused"
-    },
-    "react": {
-     "B13": {
-      "tony": "sceptical"
-     }
+     "B13": "sceptical",
+     "B14": "proud"
     },
     "screen": "chart"
    },
@@ -2709,92 +2612,69 @@
   },
   {
    "lines": [
-    "B15"
+    "B15",
+    "B16"
    ],
    "shots": [
-    "b08"
+    "a01"
    ],
    "scene": {
     "who": {
-     "tony": "centre"
+     "tony": "desk_left",
+     "leo": "right"
     },
     "acts": {
      "B15": [
-      "explain2"
+      "explain"
+     ],
+     "B16": [
+      "shrug"
      ]
     },
     "moods": {
-     "B15": "focused"
+     "B15": "focused",
+     "B16": "sceptical"
     },
-    "screen": "blank",
-    "insert": {
-     "kind": "text",
-     "value": "Xnapper turned boring macOS screenshots into social media as"
-    }
+    "react": {
+     "B15": {
+      "leo": "surprised"
+     }
+    },
+    "screen": "chart"
    },
    "mood": "lift"
   },
   {
    "lines": [
-    "B16",
-    "B17"
-   ],
-   "shots": [
-    "b07"
-   ],
-   "scene": {
-    "who": {
-     "leo": "desk_right",
-     "tony": "desk_left"
-    },
-    "acts": {
-     "B16": [
-      "shrug"
-     ],
-     "B17": [
-      "point"
-     ]
-    },
-    "moods": {
-     "B16": "sceptical",
-     "B17": "proud"
-    },
-    "react": {
-     "B16": {
-      "tony": "neutral"
-     }
-    },
-    "screen": "chart",
-    "insert": {
-     "kind": "number",
-     "value": "$4,000 MRR"
-    }
-   },
-   "mood": "climb"
-  },
-  {
-   "lines": [
+    "B17",
     "B18"
    ],
    "shots": [
-    "b08"
+    "a01"
    ],
    "scene": {
     "who": {
-     "tony": "centre"
+     "tony": "desk_left"
     },
     "acts": {
+     "B17": [
+      "type"
+     ],
      "B18": [
       "explain2"
      ]
     },
     "moods": {
+     "B17": "focused",
      "B18": "proud"
     },
-    "screen": "blank",
+    "react": {
+     "B17": {}
+    },
+    "screen": "chart",
     "insert": {
-     "kind": "text",
-     "value": "He eventually sold Black Magic for $128,000 and Xnapper for "
+     "kind": "number",
+     "value": "4,000"
     }
    },
    "mood": "hype"
@@ -2805,7 +2685,7 @@
     "B20"
    ],
    "shots": [
-    "b07"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -2814,21 +2694,16 @@
     },
     "acts": {
      "B19": [
-      "point",
+      "facepalm",
       "worried"
      ],
      "B20": [
-      "wave"
+      "slump"
      ]
     },
     "moods": {
      "B19": "worried",
-     "B20": "happy"
-    },
-    "react": {
-     "B19": {
-      "tony": "focused"
-     }
+     "B20": "tired"
     },
     "screen": "chart"
    },
@@ -2840,11 +2715,12 @@
     "B22"
    ],
    "shots": [
-    "b09"
+    "a01"
    ],
    "scene": {
     "who": {
-     "tony": "desk"
+     "tony": "desk",
+     "leo": "right"
     },
     "acts": {
      "B21": [
@@ -2865,10 +2741,11 @@
   },
   {
    "lines": [
-    "B23"
+    "B23",
+    "B24"
    ],
    "shots": [
-    "b09"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -2876,38 +2753,19 @@
     },
     "acts": {
      "B23": [
-      "cross"
+      "slump"
+     ],
+     "B24": [
+      "idle"
      ]
     },
     "moods": {
-     "B23": "sceptical"
+     "B23": "tired",
+     "B24": "neutral"
     },
     "screen": "chart"
    },
    "mood": "tension"
-  },
-  {
-   "lines": [
-    "B24"
-   ],
-   "shots": [
-    "b09"
-   ],
-   "scene": {
-    "who": {
-     "tony": "desk"
-    },
-    "acts": {
-     "B24": [
-      "explain"
-     ]
-    },
-    "moods": {
-     "B24": "focused"
-    },
-    "screen": "chart"
-   },
-   "mood": "low"
   },
   {
    "lines": [
@@ -2919,7 +2777,8 @@
    ],
    "scene": {
     "who": {
-     "tony": "desk"
+     "tony": "desk",
+     "leo": "right"
     },
     "acts": {
      "C01": [
@@ -2933,6 +2792,11 @@
     "moods": {
      "C01": "focused",
      "C02": "sceptical"
+    },
+    "react": {
+     "C01": {
+      "leo": "worried"
+     }
     },
     "screen": "chart"
    },
@@ -2968,9 +2832,14 @@
      "C03": "proud",
      "C04": "sceptical"
     },
-    "screen": "chart"
+    "react": {
+     "C03": {
+      "leo": "sceptical"
+     }
+    },
+    "screen": "code"
    },
-   "mood": "low"
+   "mood": "lift"
   },
   {
    "lines": [
@@ -2988,11 +2857,11 @@
     },
     "acts": {
      "C05": [
-      "type",
-      "think"
+      "type"
      ],
      "C06": [
-      "point"
+      "point",
+      "worried"
      ],
      "C07": [
       "explain"
@@ -3000,17 +2869,26 @@
     },
     "moods": {
      "C05": "excited",
-     "C06": "sceptical",
+     "C06": "worried",
      "C07": "focused"
     },
-    "screen": "chart"
+    "react": {
+     "C05": {
+      "leo": "surprised"
+     },
+     "C06": {
+      "tony": "focused"
+     }
+    },
+    "screen": "phone"
    },
    "mood": "climb"
   },
   {
    "lines": [
     "C08",
-    "C09"
+    "C09",
+    "C10"
    ],
    "shots": [
     "c01"
@@ -3025,40 +2903,30 @@
       "shrug"
      ],
      "C09": [
-      "explain2"
+      "explain2",
+      "worried"
+     ],
+     "C10": [
+      "point",
+      "worried"
      ]
     },
     "moods": {
      "C08": "sceptical",
-     "C09": "focused"
+     "C09": "worried",
+     "C10": "worried"
     },
-    "screen": "chart"
+    "react": {
+     "C08": {
+      "leo": "sceptical"
+     },
+     "C09": {
+      "leo": "worried"
+     }
+    },
+    "screen": "code"
    },
    "mood": "tension"
-  },
-  {
-   "lines": [
-    "C10"
-   ],
-   "shots": [
-    "c01"
-   ],
-   "scene": {
-    "who": {
-     "tony": "desk",
-     "leo": "desk_right"
-    },
-    "acts": {
-     "C10": [
-      "point"
-     ]
-    },
-    "moods": {
-     "C10": "focused"
-    },
-    "screen": "chart"
-   },
-   "mood": "lift"
   },
   {
    "lines": [
@@ -3066,7 +2934,7 @@
     "C12"
    ],
    "shots": [
-    "a02"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -3096,7 +2964,7 @@
     "C14"
    ],
    "shots": [
-    "a02"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -3105,16 +2973,21 @@
     },
     "acts": {
      "C13": [
-      "open",
-      "think"
+      "slump",
+      "scratch"
      ],
      "C14": [
-      "point"
+      "cross"
      ]
     },
     "moods": {
      "C13": "worried",
      "C14": "sceptical"
+    },
+    "react": {
+     "C13": {
+      "leo": "worried"
+     }
     },
     "screen": "chart"
    },
@@ -3126,22 +2999,23 @@
     "C16"
    ],
    "shots": [
-    "c11"
+    "a01"
    ],
    "scene": {
     "who": {
-     "tony": "desk"
+     "tony": "desk",
+     "leo": "desk_right"
     },
     "acts": {
      "C15": [
       "explain"
      ],
      "C16": [
-      "wave"
+      "celebrate"
      ]
     },
     "moods": {
-     "C15": "neutral",
+     "C15": "proud",
      "C16": "excited"
     },
     "screen": "chart",
@@ -3150,8 +3024,7 @@
      "value": "Jan 2023"
     }
    },
-   "mood": "lift",
-   "caption": "January 2023"
+   "mood": "lift"
   },
   {
    "lines": [
@@ -3159,17 +3032,16 @@
     "C18"
    ],
    "shots": [
-    "c11"
+    "a01"
    ],
    "scene": {
     "who": {
-     "leo": "desk_right",
-     "tony": "desk"
+     "tony": "desk",
+     "leo": "desk_right"
     },
     "acts": {
      "C17": [
-      "point",
-      "worried"
+      "shrug"
      ],
      "C18": [
       "think"
@@ -3179,16 +3051,21 @@
      "C17": "worried",
      "C18": "focused"
     },
+    "react": {
+     "C17": {
+      "tony": "sceptical"
+     }
+    },
     "screen": "chart"
    },
-   "mood": "tension"
+   "mood": "low"
   },
   {
    "lines": [
     "C19"
    ],
    "shots": [
-    "c11"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -3196,11 +3073,11 @@
     },
     "acts": {
      "C19": [
-      "idle"
+      "slump"
      ]
     },
     "moods": {
-     "C19": "focused"
+     "C19": "tired"
     },
     "screen": "chart"
    },
@@ -3208,11 +3085,10 @@
   },
   {
    "lines": [
-    "D01",
-    "D02"
+    "D01"
    ],
    "shots": [
-    "d01"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -3222,14 +3098,10 @@
      "D01": [
       "type",
       "think"
-     ],
-     "D02": [
-      "point"
      ]
     },
     "moods": {
-     "D01": "focused",
-     "D02": "sceptical"
+     "D01": "focused"
     },
     "screen": "chart"
    },
@@ -3242,39 +3114,11 @@
   },
   {
    "lines": [
-    "D03",
-    "D04"
+    "D02",
+    "D03"
    ],
    "shots": [
-    "d01"
-   ],
-   "scene": {
-    "who": {
-     "leo": "desk_right"
-    },
-    "acts": {
-     "D03": [
-      "shrug"
-     ],
-     "D04": [
-      "point"
-     ]
-    },
-    "moods": {
-     "D03": "neutral",
-     "D04": "worried"
-    },
-    "screen": "chart"
-   },
-   "mood": "tension"
-  },
-  {
-   "lines": [
-    "D05",
-    "D06"
-   ],
-   "shots": [
-    "d01"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -3282,52 +3126,122 @@
      "leo": "desk_right"
     },
     "acts": {
-     "D05": [
-      "point"
+     "D02": [
+      "type",
+      "think"
      ],
-     "D06": [
-      "explain"
+     "D03": [
+      "point"
      ]
     },
     "moods": {
-     "D05": "sceptical",
-     "D06": "proud"
+     "D02": "focused",
+     "D03": "sceptical"
     },
-    "screen": "chart"
+    "react": {
+     "D02": {
+      "leo": "sceptical"
+     }
+    },
+    "screen": "code"
+   },
+   "mood": "low"
+  },
+  {
+   "lines": [
+    "D04",
+    "D05"
+   ],
+   "shots": [
+    "a01"
+   ],
+   "scene": {
+    "who": {
+     "tony": "desk",
+     "leo": "desk_right"
+    },
+    "acts": {
+     "D04": [
+      "point",
+      "worried"
+     ],
+     "D05": [
+      "cross"
+     ]
+    },
+    "moods": {
+     "D04": "worried",
+     "D05": "sceptical"
+    },
+    "react": {
+     "D04": {
+      "leo": "sceptical"
+     }
+    },
+    "screen": "code"
+   },
+   "mood": "tension"
+  },
+  {
+   "lines": [
+    "D06",
+    "D07"
+   ],
+   "shots": [
+    "a01"
+   ],
+   "scene": {
+    "who": {
+     "tony": "desk",
+     "leo": "desk_right"
+    },
+    "acts": {
+     "D06": [
+      "explain"
+     ],
+     "D07": [
+      "type"
+     ]
+    },
+    "moods": {
+     "D06": "focused",
+     "D07": "focused"
+    },
+    "react": {
+     "D06": {
+      "leo": "proud"
+     }
+    },
+    "screen": "code"
    },
    "mood": "lift"
   },
   {
    "lines": [
-    "D07",
     "D08"
    ],
    "shots": [
-    "d01"
+    "a01"
    ],
    "scene": {
     "who": {
      "tony": "desk"
     },
     "acts": {
-     "D07": [
-      "type"
-     ],
      "D08": [
-      "wave"
+      "type"
      ]
     },
     "moods": {
-     "D07": "focused",
      "D08": "happy"
     },
-    "screen": "chart",
+    "screen": "phone",
     "insert": {
-     "kind": "date",
-     "value": "2 March 2023"
+     "kind": "text",
+     "value": "On 2nd March, I registered the domain name typingmind.com (s"
     }
    },
-   "mood": "climb"
+   "mood": "hype"
   },
   {
    "lines": [
@@ -3335,7 +3249,7 @@
     "D10"
    ],
    "shots": [
-    "d01"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -3344,7 +3258,8 @@
     },
     "acts": {
      "D09": [
-      "shrug"
+      "shrug",
+      "worried"
      ],
      "D10": [
       "explain2"
@@ -3354,7 +3269,12 @@
      "D09": "worried",
      "D10": "focused"
     },
-    "screen": "chart"
+    "react": {
+     "D09": {
+      "leo": "sceptical"
+     }
+    },
+    "screen": "code"
    },
    "mood": "tension"
   },
@@ -3364,11 +3284,12 @@
     "D12"
    ],
    "shots": [
-    "a02"
+    "a03"
    ],
    "scene": {
     "who": {
-     "leo": "centre"
+     "leo": "desk_right",
+     "tony": "desk_left"
     },
     "acts": {
      "D11": [
@@ -3383,7 +3304,7 @@
      "D11": "worried",
      "D12": "focused"
     },
-    "screen": "chart"
+    "screen": "code"
    },
    "mood": "tension"
   },
@@ -3392,21 +3313,22 @@
     "D13"
    ],
    "shots": [
-    "a02"
+    "a03"
    ],
    "scene": {
     "who": {
-     "tony": "centre"
+     "tony": "desk_left"
     },
     "acts": {
      "D13": [
+      "type",
       "explain"
      ]
     },
     "moods": {
      "D13": "focused"
     },
-    "screen": "chart"
+    "screen": "code"
    },
    "mood": "low"
   },
@@ -3416,11 +3338,12 @@
     "D15"
    ],
    "shots": [
-    "a02"
+    "a03"
    ],
    "scene": {
     "who": {
-     "leo": "centre"
+     "leo": "desk_right",
+     "tony": "desk_left"
     },
     "acts": {
      "D14": [
@@ -3434,30 +3357,31 @@
      "D14": "sceptical",
      "D15": "proud"
     },
-    "screen": "chart"
+    "screen": "code"
    },
-   "mood": "tension"
+   "mood": "lift"
   },
   {
    "lines": [
     "D16"
    ],
    "shots": [
-    "a02"
+    "a03"
    ],
    "scene": {
     "who": {
-     "tony": "centre"
+     "tony": "desk_left"
     },
     "acts": {
      "D16": [
-      "type"
+      "type",
+      "slump"
      ]
     },
     "moods": {
      "D16": "tired"
     },
-    "screen": "chart"
+    "screen": "code"
    },
    "mood": "grind"
   },
@@ -3467,15 +3391,16 @@
     "D18"
    ],
    "shots": [
-    "a02"
+    "a03"
    ],
    "scene": {
     "who": {
-     "leo": "centre"
+     "leo": "desk_right",
+     "tony": "desk_left"
     },
     "acts": {
      "D17": [
-      "shrug",
+      "point",
       "worried"
      ],
      "D18": [
@@ -3486,56 +3411,61 @@
      "D17": "worried",
      "D18": "proud"
     },
-    "screen": "chart"
+    "screen": "code"
    },
-   "mood": "tension"
+   "mood": "build"
   },
   {
    "lines": [
     "D19"
    ],
    "shots": [
-    "a02"
+    "a03"
    ],
    "scene": {
     "who": {
-     "tony": "centre"
+     "tony": "desk_left"
     },
     "acts": {
      "D19": [
-      "wave"
+      "type",
+      "think"
      ]
     },
     "moods": {
-     "D19": "excited"
+     "D19": "focused"
     },
-    "screen": "chart"
+    "screen": "chart",
+    "insert": {
+     "kind": "date",
+     "value": "6 March 2023"
+    }
    },
-   "mood": "hype",
-   "caption": "6 March 2023"
+   "mood": "climb",
+   "caption": "Ho Chi Minh City, 2023"
   },
   {
    "lines": [
     "D20"
    ],
    "shots": [
-    "a02"
+    "a03"
    ],
    "scene": {
     "who": {
-     "leo": "centre"
+     "leo": "desk_right"
     },
     "acts": {
      "D20": [
-      "point"
+      "wave"
      ]
     },
     "moods": {
-     "D20": "surprised"
+     "D20": "excited"
     },
     "screen": "chart"
    },
-   "mood": "lift"
+   "mood": "hype"
   },
   {
    "lines": [
@@ -3543,7 +3473,7 @@
     "D22"
    ],
    "shots": [
-    "d13"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -3568,11 +3498,12 @@
     "E02"
    ],
    "shots": [
-    "e01"
+    "a01"
    ],
    "scene": {
     "who": {
-     "tony": "desk"
+     "tony": "desk",
+     "leo": "desk_right"
     },
     "acts": {
      "E01": [
@@ -3588,8 +3519,8 @@
      "E02": "sceptical"
     },
     "react": {
-     "E02": {
-      "tony": "worried"
+     "E01": {
+      "leo": "sceptical"
      }
     },
     "screen": "chart"
@@ -3607,25 +3538,32 @@
     "E04"
    ],
    "shots": [
-    "e01"
+    "a01"
    ],
    "scene": {
     "who": {
-     "tony": "desk"
+     "tony": "desk",
+     "leo": "desk_right"
     },
     "acts": {
      "E03": [
-      "open"
+      "type",
+      "explain"
      ],
      "E04": [
-      "celebrate"
+      "idle"
      ]
     },
     "moods": {
-     "E03": "focused",
-     "E04": "happy"
+     "E03": "proud",
+     "E04": "focused"
     },
-    "screen": "chart"
+    "react": {
+     "E03": {
+      "leo": "surprised"
+     }
+    },
+    "screen": "code"
    },
    "mood": "lift"
   },
@@ -3635,28 +3573,30 @@
     "E06"
    ],
    "shots": [
-    "e01"
+    "a01"
    ],
    "scene": {
     "who": {
-     "leo": "desk_right",
-     "tony": "desk"
+     "tony": "desk",
+     "leo": "desk_right"
     },
     "acts": {
      "E05": [
-      "point"
+      "point",
+      "worried"
      ],
      "E06": [
-      "explain"
+      "type",
+      "explain2"
      ]
     },
     "moods": {
-     "E05": "sceptical",
+     "E05": "worried",
      "E06": "focused"
     },
     "react": {
-     "E06": {
-      "leo": "surprised"
+     "E05": {
+      "tony": "worried"
      }
     },
     "screen": "chart"
@@ -3669,15 +3609,17 @@
     "E08"
    ],
    "shots": [
-    "e01"
+    "a01"
    ],
    "scene": {
     "who": {
-     "tony": "desk"
+     "tony": "desk",
+     "leo": "desk_right"
     },
     "acts": {
      "E07": [
-      "point"
+      "type",
+      "celebrate"
      ],
      "E08": [
       "shrug"
@@ -3685,15 +3627,17 @@
     },
     "moods": {
      "E07": "excited",
-     "E08": "neutral"
+     "E08": "sceptical"
     },
     "react": {
-     "E08": {}
+     "E07": {
+      "leo": "surprised"
+     }
     },
     "screen": "chart",
     "insert": {
      "kind": "number",
-     "value": "1,000"
+     "value": "$1,000"
     }
    },
    "mood": "hype"
@@ -3704,26 +3648,30 @@
     "E10"
    ],
    "shots": [
-    "e01"
+    "a01"
    ],
    "scene": {
     "who": {
-     "tony": "desk"
+     "tony": "desk",
+     "leo": "desk_right"
     },
     "acts": {
      "E09": [
       "type"
      ],
      "E10": [
-      "point"
+      "cross",
+      "worried"
      ]
     },
     "moods": {
      "E09": "proud",
-     "E10": "sceptical"
+     "E10": "worried"
     },
     "react": {
-     "E10": {}
+     "E09": {
+      "leo": "sceptical"
+     }
     },
     "screen": "chart",
     "insert": {
@@ -3739,29 +3687,23 @@
     "E12"
    ],
    "shots": [
-    "e15"
+    "a01"
    ],
    "scene": {
     "who": {
-     "tony": "desk"
+     "tony": "desk",
+     "leo": "right"
     },
     "acts": {
      "E11": [
       "type",
       "think"
-     ],
-     "E12": [
-      "point"
      ]
     },
     "moods": {
-     "E11": "focused",
-     "E12": "sceptical"
+     "E11": "focused"
     },
-    "react": {
-     "E11": {}
-    },
-    "screen": "chart"
+    "screen": "code"
    },
    "mood": "build"
   },
@@ -3770,7 +3712,7 @@
     "E13"
    ],
    "shots": [
-    "e15"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -3784,16 +3726,16 @@
     "moods": {
      "E13": "proud"
     },
-    "screen": "chart"
+    "screen": "code"
    },
-   "mood": "lift"
+   "mood": "build"
   },
   {
    "lines": [
     "E14"
    ],
    "shots": [
-    "e15"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -3801,184 +3743,104 @@
     },
     "acts": {
      "E14": [
-      "type"
+      "idle"
      ]
     },
     "moods": {
-     "E14": "focused"
+     "E14": "neutral"
     },
-    "screen": "chart",
-    "insert": {
-     "kind": "date",
-     "value": "11 March"
-    }
+    "screen": "code"
    },
-   "mood": "tension"
+   "mood": "build",
+   "caption": "Ho Chi Minh City, 2023"
   },
   {
    "lines": [
-    "E15"
+    "E15",
+    "E16"
    ],
    "shots": [
-    "e15"
+    "a01"
    ],
    "scene": {
     "who": {
-     "leo": "desk_right"
+     "leo": "desk_right",
+     "tony": "desk"
     },
     "acts": {
      "E15": [
       "point"
-     ]
-    },
-    "moods": {
-     "E15": "sceptical"
-    },
-    "react": {
-     "E15": {}
-    },
-    "screen": "chart"
-   },
-   "mood": "tension"
-  },
-  {
-   "lines": [
-    "E16"
-   ],
-   "shots": [
-    "e15"
-   ],
-   "scene": {
-    "who": {
-     "tony": "desk"
-    },
-    "acts": {
+     ],
      "E16": [
       "celebrate"
      ]
     },
     "moods": {
-     "E16": "happy"
-    },
-    "react": {
-     "E16": {}
-    },
-    "screen": "chart",
-    "insert": {
-     "kind": "number",
-     "value": "#1"
-    }
-   },
-   "mood": "hype"
-  },
-  {
-   "lines": [
-    "E17"
-   ],
-   "shots": [
-    "e15"
-   ],
-   "scene": {
-    "who": {
-     "leo": "desk_right"
-    },
-    "acts": {
-     "E17": [
-      "point"
-     ]
-    },
-    "moods": {
-     "E17": "worried"
-    },
-    "react": {
-     "E17": {}
+     "E15": "sceptical",
+     "E16": "excited"
     },
     "screen": "chart"
-   },
-   "mood": "tension"
-  },
-  {
-   "lines": [
-    "E18"
-   ],
-   "shots": [
-    "e15"
-   ],
-   "scene": {
-    "who": {
-     "tony": "desk"
-    },
-    "acts": {
-     "E18": [
-      "type"
-     ]
-    },
-    "moods": {
-     "E18": "focused"
-    },
-    "screen": "chart",
-    "insert": {
-     "kind": "number",
-     "value": "$22K"
-    }
    },
    "mood": "lift"
   },
   {
    "lines": [
-    "E19"
+    "E17",
+    "E18"
    ],
    "shots": [
-    "e15"
+    "a01"
    ],
    "scene": {
     "who": {
-     "leo": "desk_right"
+     "leo": "desk_right",
+     "tony": "desk"
+    },
+    "acts": {
+     "E17": [
+      "point",
+      "worried"
+     ],
+     "E18": [
+      "celebrate"
+     ]
+    },
+    "moods": {
+     "E17": "worried",
+     "E18": "excited"
+    },
+    "screen": "chart"
+   },
+   "mood": "lift"
+  },
+  {
+   "lines": [
+    "E19",
+    "E20"
+   ],
+   "shots": [
+    "a01"
+   ],
+   "scene": {
+    "who": {
+     "leo": "desk_right",
+     "tony": "desk"
     },
     "acts": {
      "E19": [
       "point"
-     ]
-    },
-    "moods": {
-     "E19": "surprised"
-    },
-    "react": {
-     "E19": {}
-    },
-    "screen": "chart",
-    "insert": {
-     "kind": "number",
-     "value": "$22,000"
-    }
-   },
-   "mood": "hype"
-  },
-  {
-   "lines": [
-    "E20"
-   ],
-   "shots": [
-    "e15"
-   ],
-   "scene": {
-    "who": {
-     "tony": "desk"
-    },
-    "acts": {
+     ],
      "E20": [
-      "explain"
+      "explain2"
      ]
     },
     "moods": {
+     "E19": "surprised",
      "E20": "focused"
-    },
-    "react": {
-     "E20": {}
     },
     "screen": "chart"
    },
-   "mood": "build"
+   "mood": "hype"
   },
   {
    "lines": [
@@ -3986,7 +3848,7 @@
     "E22"
    ],
    "shots": [
-    "a02"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -3995,15 +3857,21 @@
     },
     "acts": {
      "E21": [
-      "point"
+      "point",
+      "worried"
      ],
      "E22": [
-      "explain"
+      "type"
      ]
     },
     "moods": {
-     "E21": "sceptical",
+     "E21": "worried",
      "E22": "focused"
+    },
+    "react": {
+     "E22": {
+      "leo": "sceptical"
+     }
     },
     "screen": "chart"
    },
@@ -4015,7 +3883,7 @@
     "E24"
    ],
    "shots": [
-    "a02"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -4024,16 +3892,20 @@
     },
     "acts": {
      "E23": [
-      "shrug",
-      "worried"
+      "cross"
      ],
      "E24": [
-      "explain2"
+      "point"
      ]
     },
     "moods": {
-     "E23": "worried",
+     "E23": "sceptical",
      "E24": "focused"
+    },
+    "react": {
+     "E24": {
+      "leo": "worried"
+     }
     },
     "screen": "chart"
    },
@@ -4045,11 +3917,12 @@
     "E26"
    ],
    "shots": [
-    "a02"
+    "a01"
    ],
    "scene": {
     "who": {
-     "tony": "desk_right"
+     "tony": "desk_right",
+     "leo": "left"
     },
     "acts": {
      "E25": [
@@ -4065,12 +3938,12 @@
     },
     "react": {
      "E26": {
-      "tony": "worried"
+      "leo": "surprised"
      }
     },
-    "screen": "chart"
+    "screen": "code"
    },
-   "mood": "climb"
+   "mood": "lift"
   },
   {
    "lines": [
@@ -4078,7 +3951,7 @@
     "E28"
    ],
    "shots": [
-    "a02"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -4086,19 +3959,23 @@
     },
     "acts": {
      "E27": [
-      "explain"
+      "explain2"
      ],
      "E28": [
-      "idle"
+      "slump",
+      "worried"
      ]
     },
     "moods": {
      "E27": "focused",
-     "E28": "focused"
+     "E28": "worried"
+    },
+    "react": {
+     "E28": {}
     },
     "screen": "chart"
    },
-   "mood": "low"
+   "mood": "tension"
   },
   {
    "lines": [
@@ -4106,11 +3983,12 @@
     "F02"
    ],
    "shots": [
-    "a02"
+    "a01"
    ],
    "scene": {
     "who": {
-     "tony": "desk"
+     "tony": "desk",
+     "leo": "right"
     },
     "acts": {
      "F01": [
@@ -4140,7 +4018,7 @@
     "F04"
    ],
    "shots": [
-    "a02"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -4152,19 +4030,20 @@
       "explain"
      ],
      "F04": [
-      "point"
+      "point",
+      "worried"
      ]
     },
     "moods": {
-     "F03": "proud",
-     "F04": "sceptical"
+     "F03": "neutral",
+     "F04": "worried"
     },
     "react": {
      "F03": {
-      "leo": "sceptical"
+      "leo": "worried"
      }
     },
-    "screen": "chart"
+    "screen": "blank"
    },
    "mood": "low"
   },
@@ -4174,7 +4053,7 @@
     "F06"
    ],
    "shots": [
-    "a02"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -4186,20 +4065,19 @@
       "explain2"
      ],
      "F06": [
-      "point",
-      "shrug"
+      "cross"
      ]
     },
     "moods": {
      "F05": "focused",
-     "F06": "worried"
+     "F06": "sceptical"
     },
     "react": {
      "F05": {
-      "leo": "surprised"
+      "leo": "sceptical"
      }
     },
-    "screen": "chart"
+    "screen": "blank"
    },
    "mood": "tension"
   },
@@ -4209,7 +4087,7 @@
     "F08"
    ],
    "shots": [
-    "a02"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -4218,24 +4096,24 @@
     },
     "acts": {
      "F07": [
-      "explain"
+      "shrug"
      ],
      "F08": [
-      "explain2"
+      "type"
      ]
     },
     "moods": {
-     "F07": "tired",
-     "F08": "proud"
+     "F07": "neutral",
+     "F08": "focused"
     },
     "react": {
      "F07": {
       "leo": "worried"
      }
     },
-    "screen": "chart"
+    "screen": "phone"
    },
-   "mood": "climb"
+   "mood": "tension"
   },
   {
    "lines": [
@@ -4243,7 +4121,7 @@
     "F10"
    ],
    "shots": [
-    "a02"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -4252,24 +4130,25 @@
     },
     "acts": {
      "F09": [
-      "point"
+      "point",
+      "worried"
      ],
      "F10": [
-      "explain"
+      "shrug"
      ]
     },
     "moods": {
      "F09": "worried",
-     "F10": "proud"
+     "F10": "neutral"
     },
     "react": {
      "F09": {
-      "leo": "surprised"
+      "leo": "sceptical"
      }
     },
-    "screen": "chart"
+    "screen": "blank"
    },
-   "mood": "tension"
+   "mood": "low"
   },
   {
    "lines": [
@@ -4277,11 +4156,12 @@
     "F12"
    ],
    "shots": [
-    "a01"
+    "a02"
    ],
    "scene": {
     "who": {
-     "tony": "desk"
+     "tony": "desk",
+     "leo": "desk_right"
     },
     "acts": {
      "F11": [
@@ -4297,7 +4177,9 @@
      "F12": "sceptical"
     },
     "react": {
-     "F11": {}
+     "F11": {
+      "leo": "sceptical"
+     }
     },
     "screen": "chart"
    },
@@ -4307,13 +4189,10 @@
    "lines": [
     "F13",
     "F14",
-    "F15",
-    "F16",
-    "F17",
-    "F18"
+    "F15"
    ],
    "shots": [
-    "f01"
+    "a02"
    ],
    "scene": {
     "who": {
@@ -4322,38 +4201,67 @@
     },
     "acts": {
      "F13": [
+      "type",
       "explain"
      ],
      "F14": [
-      "shrug"
+      "point",
+      "worried"
      ],
      "F15": [
-      "explain2"
-     ],
+      "point",
+      "explain"
+     ]
+    },
+    "moods": {
+     "F13": "proud",
+     "F14": "worried",
+     "F15": "focused"
+    },
+    "react": {
+     "F14": {
+      "tony": "neutral"
+     }
+    },
+    "screen": "code"
+   },
+   "mood": "tension"
+  },
+  {
+   "lines": [
+    "F16",
+    "F17",
+    "F18"
+   ],
+   "shots": [
+    "a02"
+   ],
+   "scene": {
+    "who": {
+     "tony": "desk",
+     "leo": "desk_right"
+    },
+    "acts": {
      "F16": [
-      "point"
+      "point",
+      "worried"
      ],
      "F17": [
-      "open"
+      "type",
+      "shrug"
      ],
      "F18": [
       "type"
      ]
     },
     "moods": {
-     "F13": "proud",
-     "F14": "worried",
-     "F15": "focused",
-     "F16": "sceptical",
-     "F17": "proud",
-     "F18": "focused"
+     "F16": "worried",
+     "F17": "neutral",
+     "F18": "proud"
     },
     "react": {
-     "F14": {
-      "tony": "worried"
-     },
      "F16": {
-      "tony": "worried"
+      "tony": "neutral"
      }
     },
     "screen": "chart"
@@ -4366,34 +4274,35 @@
     "F20"
    ],
    "shots": [
-    "f01"
+    "a02"
    ],
    "scene": {
     "who": {
-     "leo": "desk_right",
-     "tony": "desk"
+     "tony": "desk",
+     "leo": "desk_right"
     },
     "acts": {
      "F19": [
-      "shrug",
+      "point",
       "worried"
      ],
      "F20": [
+      "type",
       "celebrate"
      ]
     },
     "moods": {
      "F19": "worried",
-     "F20": "proud"
+     "F20": "excited"
     },
     "react": {
      "F19": {
-      "tony": "worried"
+      "tony": "focused"
      }
     },
     "screen": "chart"
    },
-   "mood": "lift"
+   "mood": "hype"
   },
   {
    "lines": [
@@ -4401,11 +4310,12 @@
     "F22"
    ],
    "shots": [
-    "f17"
+    "a02"
    ],
    "scene": {
     "who": {
-     "tony": "desk"
+     "tony": "desk",
+     "leo": "desk_right"
     },
     "acts": {
      "F21": [
@@ -4431,7 +4341,7 @@
     "F25"
    ],
    "shots": [
-    "f02"
+    "a02"
    ],
    "scene": {
     "who": {
@@ -4440,35 +4350,32 @@
     },
     "acts": {
      "F23": [
+      "type",
       "explain"
      ],
      "F24": [
-      "shrug"
+      "point"
      ],
      "F25": [
-      "explain2"
+      "explain2",
+      "explain"
      ]
     },
     "moods": {
-     "F23": "proud",
+     "F23": "focused",
      "F24": "sceptical",
-     "F25": "focused"
+     "F25": "proud"
     },
-    "react": {
-     "F24": {
-      "tony": "worried"
-     }
-    },
-    "screen": "code"
+    "screen": "chart"
    },
-   "mood": "low"
+   "mood": "lift"
   },
   {
    "lines": [
     "F26"
    ],
    "shots": [
-    "f03"
+    "a02"
    ],
    "scene": {
     "who": {
@@ -4477,16 +4384,12 @@
     },
     "acts": {
      "F26": [
+      "slump",
       "think"
      ]
     },
     "moods": {
      "F26": "worried"
-    },
-    "react": {
-     "F26": {
-      "leo": "worried"
-     }
     },
     "screen": "chart"
    },
@@ -4498,11 +4401,12 @@
     "G02"
    ],
    "shots": [
-    "g01"
+    "a03"
    ],
    "scene": {
     "who": {
-     "tony": "desk"
+     "tony": "desk",
+     "leo": "right"
     },
     "acts": {
      "G01": [
@@ -4532,12 +4436,12 @@
     "G04"
    ],
    "shots": [
-    "g01"
+    "a03"
    ],
    "scene": {
     "who": {
      "tony": "desk",
-     "leo": "desk_right"
+     "leo": "right"
     },
     "acts": {
      "G03": [
@@ -4551,14 +4455,9 @@
      "G03": "proud",
      "G04": "sceptical"
     },
-    "react": {
-     "G03": {
-      "leo": "sceptical"
-     }
-    },
     "screen": "chart"
    },
-   "mood": "low"
+   "mood": "lift"
   },
   {
    "lines": [
@@ -4566,67 +4465,79 @@
     "G06"
    ],
    "shots": [
-    "g01"
+    "a03"
    ],
    "scene": {
     "who": {
      "tony": "desk",
-     "leo": "desk_right"
+     "leo": "right"
     },
     "acts": {
      "G05": [
-      "type"
+      "type",
+      "explain"
      ],
      "G06": [
-      "shrug"
+      "point"
      ]
     },
     "moods": {
      "G05": "focused",
      "G06": "sceptical"
     },
-    "react": {
-     "G05": {
-      "leo": "sceptical"
-     }
-    },
-    "screen": "chart"
+    "screen": "code"
    },
-   "mood": "tension"
+   "mood": "lift"
   },
   {
    "lines": [
-    "G07",
-    "G08"
+    "G07"
    ],
    "shots": [
-    "g01"
+    "a03"
    ],
    "scene": {
     "who": {
-     "tony": "desk",
-     "leo": "desk_right"
+     "tony": "desk"
     },
     "acts": {
      "G07": [
-      "explain"
-     ],
-     "G08": [
-      "idle"
+      "explain2"
      ]
     },
     "moods": {
-     "G07": "proud",
-     "G08": "neutral"
-    },
-    "react": {
-     "G07": {
-      "leo": "surprised"
-     }
+     "G07": "proud"
     },
     "screen": "chart"
    },
-   "mood": "lift"
+   "mood": "hype"
+  },
+  {
+   "lines": [
+    "G08"
+   ],
+   "shots": [
+    "a03"
+   ],
+   "scene": {
+    "who": {
+     "tony": "desk"
+    },
+    "acts": {
+     "G08": [
+      "type"
+     ]
+    },
+    "moods": {
+     "G08": "focused"
+    },
+    "screen": "code",
+    "insert": {
+     "kind": "text",
+     "value": "Gemini 3.7 Flash, Kimi K3, GLM-5.3"
+    }
+   },
+   "mood": "climb"
   },
   {
    "lines": [
@@ -4634,29 +4545,24 @@
     "G10"
    ],
    "shots": [
-    "g01"
+    "a03"
    ],
    "scene": {
     "who": {
      "tony": "desk",
-     "leo": "desk_right"
+     "leo": "right"
     },
     "acts": {
      "G09": [
       "point"
      ],
      "G10": [
-      "celebrate"
+      "type"
      ]
     },
     "moods": {
-     "G09": "worried",
+     "G09": "sceptical",
      "G10": "proud"
-    },
-    "react": {
-     "G09": {
-      "tony": "worried"
-     }
     },
     "screen": "chart",
     "insert": {
@@ -4676,8 +4582,8 @@
    ],
    "scene": {
     "who": {
-     "leo": "desk_left",
-     "tony": "desk_right"
+     "leo": "desk_right",
+     "tony": "desk_left"
     },
     "acts": {
      "G11": [
@@ -4685,43 +4591,53 @@
       "worried"
      ],
      "G12": [
-      "open"
+      "type"
      ]
     },
     "moods": {
      "G11": "worried",
-     "G12": "proud"
+     "G12": "focused"
     },
     "screen": "chart"
    },
-   "mood": "tension"
+   "mood": "build"
   },
   {
    "lines": [
-    "G13"
+    "G13",
+    "G14"
    ],
    "shots": [
     "a02"
    ],
    "scene": {
     "who": {
-     "tony": "desk_right"
+     "tony": "desk_left",
+     "leo": "right"
     },
     "acts": {
      "G13": [
       "explain"
+     ],
+     "G14": [
+      "shrug"
      ]
     },
     "moods": {
-     "G13": "neutral"
+     "G13": "neutral",
+     "G14": "sceptical"
     },
-    "screen": "chart"
+    "react": {
+     "G14": {
+      "leo": "worried"
+     }
+    },
+    "screen": "blank"
    },
    "mood": "low"
   },
   {
    "lines": [
-    "G14",
     "G15"
    ],
    "shots": [
@@ -4729,73 +4645,85 @@
    ],
    "scene": {
     "who": {
-     "leo": "desk_left",
-     "tony": "desk_right"
+     "tony": "desk_left"
     },
     "acts": {
-     "G14": [
-      "shrug"
-     ],
      "G15": [
-      "type"
+      "slump"
      ]
     },
     "moods": {
-     "G14": "sceptical",
-     "G15": "excited"
+     "G15": "proud"
     },
-    "screen": "chart"
+    "screen": "code"
    },
-   "mood": "lift"
+   "mood": "hype"
   },
   {
    "lines": [
-    "G16"
+    "G16",
+    "G17"
    ],
    "shots": [
-    "g21"
+    "g01"
    ],
    "scene": {
     "who": {
-     "tony": "centre"
+     "tony": "centre",
+     "leo": "back_left"
     },
     "acts": {
      "G16": [
       "wave"
+     ],
+     "G17": [
+      "point"
      ]
     },
     "moods": {
-     "G16": "focused"
+     "G16": "excited",
+     "G17": "surprised"
+    },
+    "react": {
+     "G17": {
+      "tony": "neutral"
+     }
     },
     "screen": "blank"
    },
-   "mood": "climb",
+   "mood": "lift",
    "caption": "May 2026 · Da Nang Villa"
   },
   {
    "lines": [
-    "G17",
-    "G18"
+    "G18",
+    "G19"
    ],
    "shots": [
-    "g21"
+    "g01"
    ],
    "scene": {
     "who": {
-     "leo": "left",
-     "tony": "centre"
+     "tony": "centre",
+     "leo": "back_left"
     },
     "acts": {
-     "G17": [
-      "point"
-     ],
      "G18": [
       "explain"
+     ],
+     "G19": [
+      "point",
+      "worried"
      ]
     },
     "moods": {
-     "G17": "sceptical",
-     "G18": "focused"
+     "G18": "focused",
+     "G19": "worried"
+    },
+    "react": {
+     "G19": {
+      "tony": "neutral"
+     }
     },
     "screen": "blank"
    },
@@ -4803,33 +4731,26 @@
   },
   {
    "lines": [
-    "G19",
     "G20"
    ],
    "shots": [
-    "g21"
+    "g01"
    ],
    "scene": {
     "who": {
-     "leo": "left",
-     "tony": "centre"
+     "tony": "desk"
     },
     "acts": {
-     "G19": [
-      "point",
-      "worried"
-     ],
      "G20": [
-      "open"
+      "type"
      ]
     },
     "moods": {
-     "G19": "worried",
      "G20": "focused"
     },
-    "screen": "blank"
+    "screen": "code"
    },
-   "mood": "build"
+   "mood": "climb"
   },
   {
    "lines": [
@@ -4837,15 +4758,17 @@
     "G22"
    ],
    "shots": [
-    "a02"
+    "a01"
    ],
    "scene": {
     "who": {
+     "leo": "desk",
      "tony": "desk"
     },
     "acts": {
      "G21": [
-      "point"
+      "point",
+      "think"
      ],
      "G22": [
       "type",
@@ -4853,12 +4776,12 @@
      ]
     },
     "moods": {
-     "G21": "worried",
+     "G21": "sceptical",
      "G22": "focused"
     },
-    "screen": "chart"
+    "screen": "code"
    },
-   "mood": "tension"
+   "mood": "build"
   },
   {
    "lines": [
@@ -4866,16 +4789,17 @@
     "G24"
    ],
    "shots": [
-    "a02"
+    "a01"
    ],
    "scene": {
     "who": {
-     "leo": "desk_right",
+     "leo": "desk",
      "tony": "desk"
     },
     "acts": {
      "G23": [
-      "point"
+      "cross",
+      "worried"
      ],
      "G24": [
       "type",
@@ -4883,15 +4807,15 @@
      ]
     },
     "moods": {
-     "G23": "sceptical",
-     "G24": "focused"
+     "G23": "worried",
+     "G24": "proud"
     },
     "react": {
      "G23": {
-      "tony": "worried"
+      "tony": "sceptical"
      }
     },
-    "screen": "chart"
+    "screen": "code"
    },
    "mood": "tension"
   },
@@ -4901,11 +4825,12 @@
     "G26"
    ],
    "shots": [
-    "a02"
+    "a01"
    ],
    "scene": {
     "who": {
-     "tony": "desk"
+     "tony": "desk",
+     "leo": "desk"
     },
     "acts": {
      "G25": [
@@ -4917,25 +4842,30 @@
      ]
     },
     "moods": {
-     "G25": "focused",
+     "G25": "neutral",
      "G26": "surprised"
     },
-    "screen": "chart"
+    "react": {
+     "G26": {
+      "tony": "worried"
+     }
+    },
+    "screen": "code"
    },
-   "mood": "build"
+   "mood": "tension"
   },
   {
    "lines": [
     "G27",
-    "G28",
-    "G29"
+    "G28"
    ],
    "shots": [
-    "a02"
+    "a01"
    ],
    "scene": {
     "who": {
-     "tony": "desk"
+     "tony": "desk",
+     "leo": "desk"
     },
     "acts": {
      "G27": [
@@ -4943,57 +4873,65 @@
       "explain"
      ],
      "G28": [
-      "point"
-     ],
-     "G29": [
-      "explain"
+      "point",
+      "think"
      ]
     },
     "moods": {
-     "G27": "focused",
-     "G28": "sceptical",
-     "G29": "proud"
+     "G27": "focused"
     },
     "react": {
      "G28": {
-      "tony": "worried"
+      "tony": "proud"
      }
     },
-    "screen": "chart"
+    "screen": "code"
    },
    "mood": "lift"
   },
   {
    "lines": [
+    "G29",
     "G30"
    ],
    "shots": [
-    "a02"
+    "a01"
    ],
    "scene": {
     "who": {
-     "tony": "desk"
+     "tony": "desk",
+     "leo": "desk"
     },
     "acts": {
+     "G29": [
+      "explain",
+      "think"
+     ],
      "G30": [
-      "think",
       "celebrate"
      ]
     },
     "moods": {
-     "G30": "proud"
+     "G29": "proud",
+     "G30": "excited"
     },
-    "screen": "chart"
+    "react": {
+     "G30": {
+      "leo": "happy"
+     }
+    },
+    "screen": "code"
    },
    "mood": "hype"
   },
   {
    "lines": [
     "G31",
-    "G32"
+    "G32",
+    "G33"
    ],
    "shots": [
-    "g22"
+    "g08"
    ],
    "scene": {
     "who": {
@@ -5005,39 +4943,17 @@
       "think"
      ],
      "G32": [
-      "open"
-     ]
-    },
-    "moods": {
-     "G31": "focused",
-     "G32": "neutral"
-    },
-    "screen": "chart"
-   },
-   "mood": "build"
-  },
-  {
-   "lines": [
-    "G33"
-   ],
-   "shots": [
-    "g22"
-   ],
-   "scene": {
-    "who": {
-     "tony": "desk"
-    },
-    "acts": {
-     "G33": [
+      "open",
       "point"
      ]
     },
     "moods": {
-     "G33": "sceptical"
+     "G31": "focused",
+     "G32": "proud"
     },
     "screen": "chart"
    },
-   "mood": "tension"
+   "mood": "build"
   }
  ],
  "promise": "The film shows how a Vietnamese developer leveraged a public build-in-public audience to turn a 36-hour prototype into a million-dollar AI business.",
@@ -5075,63 +4991,77 @@
   "https://www.starterstory.com/typingmind-breakdown"
  ],
  "recap": [
-  "Tony quit his $100k/year corporate job to build indie apps.",
-  "He launched TypingMind, a static web wrapper for ChatGPT, and hit $22K in seven days.",
-  "He added subscriptions, compliance certificates, and closed multi‑thousand‑seat enterprise deals.",
-  "TypingMind now generates $130K‑$160K monthly and surpasses $1M annual revenue."
+  "Tony quit his corporate software job to build independent tools.",
+  "He created several macOS and Twitter apps, selling some for six figures.",
+  "He built TypingMind as a high-end UI wrapper for AI APIs.",
+  "He scaled the business to over $1M in annual revenue through B2B sales.",
+  "He invested in expensive compliance certificates to attract enterprise clients.",
+  "He started a new project called Midday using AI-driven automation."
  ],
  "trailer": {
-  "hook": "From corporate coder to AI millionaire",
+  "hook": "From corporate salary to $1M AI business",
   "segments": [
    [
     [
-     "D07",
-     "D08",
-     "D09",
-     "D10"
+     "D01",
+     "D02",
+     "D03",
+     "D04"
     ],
     "crop",
-    0.5,
+    10,
     null
    ],
    [
     [
-     "E03",
-     "E04",
-     "E07"
+     "D09",
+     "D10",
+     "D11",
+     "D12"
     ],
     "crop",
-    0.5,
+    10,
+    null
+   ],
+   [
+    [
+     "D17",
+     "D18",
+     "D19"
+    ],
+    "crop",
+    8,
+    null
+   ],
+   [
+    [
+     "E07",
+     "E08",
+     "E09"
+    ],
+    "crop",
+    8,
     null
    ],
    [
     [
      "E14",
+     "E15",
      "E16",
+     "E17",
      "E18"
     ],
     "crop",
-    0.5,
+    12,
     null
    ],
    [
     [
-     "F15",
-     "F16",
-     "F20"
+     "F21",
+     "F22"
     ],
     "crop",
-    0.5,
-    null
-   ],
-   [
-    [
-     "G05",
-     "G07",
-     "G10"
-    ],
-    "crop",
-    0.5,
+    7,
     null
    ]
   ]
