@@ -106,3 +106,17 @@ def test_thumbnail_plan_reads_screenwriter_storyboards(monkeypatch):
     except Exception as e:
         assert "spk" not in str(e) and "who" not in str(e), e
     assert "Tony" in seen["prompt"]
+
+
+def test_films_are_published_a_week_apart_and_shorts_a_day_later():
+    import datetime
+    from studio import upload
+    now = datetime.datetime(2026, 12, 20, 9, 0)
+    film_at, short_at = upload.publish_plan({"videos": []}, now=now)
+    assert film_at is None and short_at == "2026-12-21T09:00:00Z"  # first film: now; its Short tomorrow
+    led = {"videos": [{"slug": "a", "kind": "film", "publish_at": "2026-12-19T14:00:00Z"},
+                      {"slug": "a-trailer", "kind": "short", "published": "2026-12-20"}]}
+    film_at, short_at = upload.publish_plan(led, now=now)
+    assert film_at == "2026-12-25T14:00:00Z" and short_at == "2026-12-26T14:00:00Z"
+    led["videos"].append({"slug": "b", "kind": "film", "publish_at": film_at})  # two approved together
+    assert upload.publish_plan(led, now=now)[0] == "2026-12-31T14:00:00Z"

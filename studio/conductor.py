@@ -660,8 +660,14 @@ def advance(st, slug):
             say(f"📱 {slug}'s extra Shorts are in the Shorts calendar ({n} in the queue).")
         except Exception as e:
             print(f"[conductor] shorts queue: {e}", flush=True)
-        say(f"📺 It's on YouTube:\nFilm: https://youtu.be/{up['film_id']}\n"
-            + (f"Trailer Short: https://youtu.be/{up['short_id']}\n" if up.get("short_id") else "")
+        def when(iso):  # "Sat 26 Dec, 7:30 pm" in India time
+            if not iso:
+                return "now"
+            t = datetime.datetime.fromisoformat(iso.replace("Z", "")) + datetime.timedelta(hours=5, minutes=30)
+            return t.strftime("%a %d %b, %I:%M %p").replace(" 0", " ")
+        say(f"📺 On YouTube (goes public {when(up.get('film_publish_at'))}):\nFilm: https://youtu.be/{up['film_id']}\n"
+            + (f"Trailer Short (public {when(up.get('short_publish_at'))}, a day after the film): "
+               f"https://youtu.be/{up['short_id']}\n" if up.get("short_id") else "")
             + "(marked as altered/synthetic content, as YouTube asks for AI voices and dramatised scenes)")
         set_step(v, "done")
     elif v["step"] == "cut":

@@ -135,12 +135,13 @@ def public_url(path, tag=None):
     return out
 
 
-def upload(path, title, description, tags, privacy="private", thumb=None, video_tag=None, thumb_tag=None, on_id=None):
+def upload(path, title, description, tags, privacy="private", thumb=None, video_tag=None, thumb_tag=None, on_id=None,
+           publish_at=None):
     """Uploads through Zapier and returns the YouTube video id. It is uploaded private and switched to `privacy`
     together with its labels, so it never shows publicly without the "altered or synthetic content" label."""
     params = {"title": title[:100], "description": description[:4900], "video": public_url(path, video_tag),
               "privacy_status": "private", "tags": tags, "made_for_kids": "false",
-              "notify_subscribers": "true" if privacy == "public" else "false", "default_language": "en",
+              "notify_subscribers": "true" if privacy == "public" or publish_at else "false", "default_language": "en",
               "default_audio_language": "en"}
     if thumb and os.path.exists(thumb):
         if os.path.getsize(thumb) >= 2_000_000:
@@ -152,16 +153,17 @@ def upload(path, title, description, tags, privacy="private", thumb=None, video_
         raise RuntimeError(f"Zapier upload returned no video id: {str(r)[:300]}")
     if on_id:
         on_id(vid)  # saved at once: if the labelling below fails, a retry finishes this video instead of re-uploading
-    finish(vid, title, description, tags, privacy)
+    finish(vid, title, description, tags, privacy, publish_at)
     return vid
 
 
-def finish(vid, title, description, tags, privacy):
-    """Sets category, language, the synthetic-media label and the final privacy (tries 3 times)."""
+def finish(vid, title, description, tags, privacy, publish_at=None):
+    """Sets category, language, the synthetic-media label and the final privacy (tries 3 times). With publish_at
+    (an ISO time) the video stays private and YouTube makes it public by itself at that time."""
     import time
     for attempt in range(3):
         try:
-            _label(vid, title, description, tags, privacy)
+            _label(vid, title, description, tags, privacy, publish_at)
             return
         except Exception:
             if attempt == 2:
@@ -169,14 +171,15 @@ def finish(vid, title, description, tags, privacy):
             time.sleep(20 * (attempt + 1))
 
 
-def _label(vid, title, description, tags, privacy):
+def _label(vid, title, description, tags, privacy, publish_at=None):
     # category Education, language, and YouTube's "altered or synthetic content" label (our stories are animated
     # dramatisations with AI voices). Zapier's upload action has no field for these, so they are set right after.
     youtube_api("PUT", "https://www.googleapis.com/youtube/v3/videos", {"part": "snippet,status"},
                 {"id": vid, "snippet": {"title": title[:100], "description": description[:4900], "tags": tags,
                                         "categoryId": "27", "defaultLanguage": "en", "defaultAudioLanguage": "en"},
-                 "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False,
-                            "containsSyntheticMedia": True, "embeddable": True}})
+                 "status": dict({"privacyStatus": "private", "publishAt": publish_at} if publish_at else
+                                {"privacyStatus": privacy}, selfDeclaredMadeForKids=False,
+                                containsSyntheticMedia=True, embeddable=True)})
 
 
 if __name__ == "__main__":  # python studio/zapier.py check  -> is the Zapier connection working? (read-only)

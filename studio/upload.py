@@ -66,20 +66,21 @@ def api_upload_allowed():
 
 
 def upload_video(tok, path, title, description, tags, short=False, privacy="public", thumb=None, video_tag=None,
-                 thumb_tag=None, on_id=None):
+                 thumb_tag=None, on_id=None, publish_at=None):
     """privacy: what the video should end as. The owner already watched and approved it, so by default it goes
     public (owner, 14 Dec 2026: approve = it goes ahead)."""
     if not api_upload_allowed():
         from studio import zapier
         if zapier.available():  # owner's choice while the audit is pending (studio/zapier.py)
             return zapier.upload(path, title, description, tags, privacy=privacy, thumb=thumb, video_tag=video_tag,
-                                 thumb_tag=thumb_tag, on_id=on_id)
+                                 thumb_tag=thumb_tag, on_id=on_id, publish_at=publish_at)
         raise SystemExit("Not uploading: the YouTube API project has not passed YouTube's audit yet, and YouTube "
                          "would lock this video as private for good. See docs/YOUTUBE_SETUP.md.")
     meta = {"snippet": {"title": title, "description": description, "tags": tags, "categoryId": "27",
                         "defaultLanguage": "en", "defaultAudioLanguage": "en"},
-            "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True,
-                       "embeddable": True}}
+            "status": dict({"privacyStatus": "private", "publishAt": publish_at} if publish_at else
+                           {"privacyStatus": privacy}, selfDeclaredMadeForKids=False, containsSyntheticMedia=True,
+                           embeddable=True)}
     size = os.path.getsize(path)
     hdr, _ = call("POST", f"{API}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", tok, meta,
                   {"X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)})
@@ -111,6 +112,37 @@ def set_thumbnail(tok, vid, png):
         return False
 
 
+FILM_GAP_DAYS = 6      # (owner, 18 Dec 2026: one long film a week)
+PUBLISH_HOUR_UTC = 14  # 7:30 pm in India, 9 am in New York: an hour that suits the channel's main audiences
+SHORT_DELAY_H = 24     # the trailer Short goes up a day after its film, never at the same time
+
+
+def publish_plan(led, now=None, slug=None):
+    """When the film and its trailer Short go public (owner, 18 Dec 2026: posting two videos at once is a problem).
+    Films are at least FILM_GAP_DAYS apart even if several are approved together; each goes up at PUBLISH_HOUR_UTC.
+    Returns (film_at, short_at) as ISO times; film_at is None when it can go public right away."""
+    now = now or datetime.datetime.utcnow()
+    last = None
+    for v in led.get("videos", []):
+        if v.get("kind") == "short" or v.get("slug") == slug or not (v.get("publish_at") or v.get("published")):
+            continue
+        try:
+            t = datetime.datetime.fromisoformat(str(v.get("publish_at") or v["published"]).replace("Z", ""))
+        except ValueError:
+            continue
+        last = t if last is None or t > last else last
+    slot = now if last is None else max(now, last + datetime.timedelta(days=FILM_GAP_DAYS))
+    if slot - now < datetime.timedelta(hours=2):  # the slot is now: publish at once (no waiting for the hour)
+        film_at, film_t = None, now
+    else:
+        film_t = slot.replace(hour=PUBLISH_HOUR_UTC, minute=0, second=0, microsecond=0)
+        if film_t < slot:
+            film_t += datetime.timedelta(days=1)
+        film_at = film_t.strftime("%Y-%m-%dT%H:%M:%SZ")
+    short_at = (film_t + datetime.timedelta(hours=SHORT_DELAY_H)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return film_at, short_at
+
+
 def main(slug, film_dir):
     led = json.load(open(os.path.join(ROOT, "data", "videos.json"), encoding="utf-8"))
     held = next((v.get("hold") for v in led["videos"] if v["slug"] == slug), None)
@@ -130,6 +162,8 @@ def main(slug, film_dir):
     # a retry must never upload the same film twice: ids are saved the moment YouTube returns them
     out = json.load(open(done_path)) if os.path.exists(done_path) else {}
     out.update(slug=slug, uploaded=out.get("uploaded") or datetime.date.today().isoformat())
+    if "film_publish_at" not in out:  # decided once: a retry keeps the same schedule
+        out["film_publish_at"], out["short_publish_at"] = publish_plan(led, slug=slug)
 
     def save():
         json.dump(out, open(done_path, "w"), indent=1)
@@ -148,14 +182,16 @@ def main(slug, film_dir):
 
     def finish_pending(key, t, b, tg):
         if out.get(key + "_labels_pending"):  # uploaded earlier, but its labels/privacy weren't set yet
-            zapier.finish(out[key], t, b, tg, "public")
+            zapier.finish(out[key], t, b, tg, "public",
+                          out.get("film_publish_at") if key == "film_id" else out.get("short_publish_at"))
             out.pop(key + "_labels_pending")
             save()
 
     ftags = [t for t in tags if t]
     if not out.get("film_id"):
         out["film_id"] = upload_video(tok, film, title or sb["title"], body, ftags, thumb=thumb, video_tag=tag,
-                                      thumb_tag=ttag or tag, on_id=got("film_id"))
+                                      thumb_tag=ttag or tag, on_id=got("film_id"),
+                                      publish_at=out.get("film_publish_at"))
         out.pop("film_id_labels_pending", None)
         save()
     finish_pending("film_id", title or sb["title"], body, ftags)
@@ -170,7 +206,7 @@ def main(slug, film_dir):
         t_body = (f"{hook}\nWatch the full story: https://youtu.be/{out['film_id']}\n\n"
                   f"{sb.get('disclaimer', '')}\n\n#shorts #ai #startup")
         out["short_id"] = upload_video(tok, trailer, t_title, t_body, tags[:5], short=True, video_tag=tag,
-                                       on_id=got("short_id"))
+                                       on_id=got("short_id"), publish_at=out.get("short_publish_at"))
         out.pop("short_id_labels_pending", None)
         save()
     if out.get("short_id_labels_pending"):
@@ -183,6 +219,7 @@ def main(slug, film_dir):
     for v in led["videos"]:
         if v["slug"] == slug:
             v["youtube_id"], v["published"] = out["film_id"], out["uploaded"]
+            v["publish_at"] = out.get("film_publish_at") or out["uploaded"]  # (spaces the next film's slot)
     if out.get("short_id") and not t_title:
         hook = sb.get("trailer", {}).get("hook", title)
         t_title = (hook[:85] + " #shorts") if hook else f"{sb['title']} #shorts"
