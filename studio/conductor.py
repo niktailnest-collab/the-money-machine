@@ -1619,14 +1619,30 @@ def main():
             print(f"[conductor] site: {e}", flush=True)
 
 
+def code_stamp():
+    """A fingerprint of the studio's own code (studio/, engine/)."""
+    import hashlib
+    h = hashlib.sha1()
+    for sub in ("studio", "engine"):
+        for f in sorted(os.listdir(os.path.join(ROOT, sub))):
+            if f.endswith(".py"):
+                h.update(f.encode() + open(os.path.join(ROOT, sub, f), "rb").read())
+    return h.hexdigest()
+
+
 def loop(minutes):
     """Stay on duty for a few hours: check Telegram and the jobs every 2 minutes (replies feel near-instant)."""
     global NOW
     end = time.time() + minutes * 60
+    stamp = code_stamp()
     while time.time() < end:
         NOW = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0, tzinfo=None).isoformat() + "Z"
         if _git("pull", "-q", "--rebase", "-X", "theirs") != 0:  # never leave a half-done rebase behind
             _git("rebase", "--abort")
+        if code_stamp() != stamp:  # new code arrived: restart on it (18 Dec 2026: a shift kept the old code for
+            left = max(1.0, (end - time.time()) / 60)  # hours and judged a new film with an old gesture list)
+            print(f"[conductor] new code: restarting the shift ({left:.0f} min left)", flush=True)
+            os.execv(sys.executable, [sys.executable, os.path.abspath(__file__), "--loop", str(left)])
         try:
             main()
         except Exception as e:

@@ -746,7 +746,9 @@ drawn cut-out figures who act on painted, EMPTY sets (the sets never contain peo
   The characters' desk, chair and laptop are DRAWN separately: never put a desk, laptop or chair in the middle of
   a new set (describe the room around them). Make each place clearly different: whose place it is, the era, the
   city, the furniture and colours (a cramped student bedroom, a glossy corporate office, a cafe). Never make a
-  second set for a place already in the LIBRARY: reuse its id. "light": night, evening, day, dim or office.
+  second set for a place already in the LIBRARY: reuse its id. Keep the eye fresh: aim for 2-3 different places per
+  chapter. Conversations can happen in believable everyday places (a cafe, a co-working space, a street, a park
+  bench, a kitchen) as long as nothing pretends a real event happened that didn't. "light": night, evening, day, dim or office.
 - "who": the characters on stage and where: left, right, centre, back_left, back_right, desk (seated at a desk with a
   laptop), desk_left, desk_right. Add " young" for a younger version of them (a flashback). The person the narrator
   talks about should usually be on stage, doing what is described. Everyone who SPEAKS in the scene must be on
@@ -776,7 +778,7 @@ Return JSON {{"scenes": [{{"lines": ["{first}", "{second}"], "set": "{sp}01", "w
 "acts": {{"{first}": ["type", "think"]}}, "moods": {{"{first}": "focused"}}, "react": {{}}, "enter": [],
 "screen": "chart", "insert": null, "music": "build", "caption": ""}}],
 "new_sets": {{"{sp}01": {{"prompt": "...", "light": "night"}}}}}}"""
-LAYOUT_VERSION = "2"  # (a change here re-stages every film's scenes on its next draft)
+LAYOUT_VERSION = "3"  # (a change here re-stages every film's scenes on its next draft)
 SET_TAIL = (" Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, "
             "no posters or photos of people. Screens blank, no readable text, no logos.")
 STOP_SET = set(re.findall(r"[a-z]{4,}", SET_TAIL.lower())) | {

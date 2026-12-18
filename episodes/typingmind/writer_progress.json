@@ -5258,8 +5258,5 @@
   "round": 1,
   "key": "882d89a75f46"
  },
- "style": "cartoon",
- "rewrite": {
-  "0": "beat 10: unknown gesture 'slump'; beat 18: unknown gesture 'read'; beat 23: unknown gesture 'slump'; beat 25: unknown gesture 'slump'; beat 31: unknown gesture 'slump'; beat 31: unknown gesture 'scratch'; beat 34: unknown gesture 'slump'; beat 44: unknown gesture 'slump'; beat 63: unknown gesture 'slump'; beat 75: unknown gesture 'slump'; beat 84: unknown gesture 'slump'"
- }
+ "style": "cartoon"
 }
