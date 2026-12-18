@@ -598,15 +598,15 @@ def advance(st, slug):
         rep = open(os.path.join(d, "pick_report.md")).read()
         redo = re.search(r"Redo: (.*)", rep)
         redo = [] if not redo or redo.group(1).strip() == "none" else [x.strip() for x in redo.group(1).split(",")]
-        known_shots = set(json.load(open(os.path.join(d, "storyboard.json")))["shots"])
-        redo = [x for x in redo if x in known_shots]  # (a picture the storyboard no longer uses is never repainted)
+        known_shots = set(json.load(open(os.path.join(d, "storyboard.json"))).get("shots") or {})
+        redo = [x for x in redo if x in known_shots or not known_shots]  # (never repaint an unused picture)
         full_run = (v.get("kaggle_args") or ["film", "", ""])[1:] == ["", ""]
         if full_run:  # a full paint job that came back with holes: those are made again, never skipped
             for key, add in (("Missing shots", "redo"), ("Missing voices", "voices")):
                 m = re.search(rf"{key}: (.*)", rep)
                 got = [] if not m or m.group(1).strip() == "none" else [x.strip() for x in m.group(1).split(",")]
                 if add == "redo":
-                    got = [x for x in got if x in known_shots]
+                    got = [x for x in got if x in known_shots or not known_shots]
                 if got and add == "redo":
                     v["pending_shots"] = sorted(set(v.get("pending_shots", [])) | set(got))
                 if got and add == "voices" and not v.get("redo_lines"):
