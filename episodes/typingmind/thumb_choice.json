@@ -8,23 +8,23 @@
   {
    "n": 1,
    "layout": "two_characters",
-   "emotion": "proud_grin",
+   "emotion": "doubtful",
    "text": "short",
    "light": "night_glow",
    "accent": "orange",
-   "words": "TONY DINH: THE 36-HOUR INTERFACE",
-   "why": "Viewers will be curious how a software tool with no server or database could make thousands in days.",
+   "words": "TONY DINH",
+   "why": "Contrasts the bold claim of a no\u2011backend product with visible doubt, sparking curiosity about the solution",
    "problems": []
   },
   {
    "n": 2,
    "layout": "before_after",
-   "emotion": "delighted",
+   "emotion": "quiet_shock",
    "text": "hook",
    "light": "golden",
-   "accent": "gold",
-   "words": "TONY DINH: THE 36-HOUR INTERFACE",
-   "why": "The stark transformation highlights how a rapid weekend build led to immediate viral financial success.",
+   "accent": "lime",
+   "words": "TONY DINH",
+   "why": "Highlights a dramatic earnings jump, prompting viewers to click to see the transformation",
    "problems": []
   }
  ]
