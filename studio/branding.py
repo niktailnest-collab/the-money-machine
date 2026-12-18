@@ -110,23 +110,15 @@ def banner(out, bg=None):
     coin_gear(ctx, sx + 150, H / 2, 135)
     text(ctx, "M&M", sx + 150, H / 2 + 30, 82, (1, 1, 1), stroke=9)
     tx = sx + 330
-    text(ctx, "MONEY & MACHINES", tx, sy + 175, 112, (1, 1, 1), align="left", stroke=10)
-    text(ctx, "Real people. Real numbers. How they built it with AI.", tx, sy + 258, 44, GOLD, align="left")
-    # a pill: the promise
-    ctx.select_font_face(FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
-    ctx.set_font_size(40)
-    w = ctx.text_extents("NEW STORY EVERY WEEK")[2]
-    P._rrect(ctx, tx, sy + 300, w + 60, 70, 35)
-    ctx.set_source_rgb(*TEAL)
-    ctx.fill()
-    text(ctx, "NEW STORY EVERY WEEK", tx + 30, sy + 348, 40, INK, align="left")
+    text(ctx, "MONEY & MACHINES", tx, sy + 205, 112, (1, 1, 1), align="left", stroke=10)
+    text(ctx, "Real people. Real numbers. How they built it with AI.", tx, sy + 290, 44, GOLD, align="left")
     # two original drawn characters at the sides of the band (nobody real)
     for x, face, d in ((sx - 190, 1, P.Design(hair="curly", hair_color=(0.45, 0.22, 0.1), top="hoodie",
                                                  top_color=(0.88, 0.47, 0.2), skin=(0.72, 0.52, 0.37))),
                        (sx + 1546 + 190, -1, P.Design(hair="ponytail", hair_color=(0.15, 0.1, 0.25), top="blazer",
                                                       top_color=(0.2, 0.3, 0.45), feminine=True, width=0.9,
                                                       skin=(0.95, 0.80, 0.66)))):
-        st = P.State(pose=dict(P.POSES["celebrate" if face == 1 else "point"]), emotion="excited" if face == 1
+        st = P.State(pose=dict(P.POSES["celebrate" if face == 1 else "wave"]), emotion="excited" if face == 1
                      else "happy", facing=face, legs=True, mouth="C")
         P._ellipse(ctx, x, 1150, 120, 18)  # standing on the room's floor (feet below the phone/computer band)
         ctx.set_source_rgba(0, 0, 0, 0.35)
