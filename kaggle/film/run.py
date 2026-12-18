@@ -340,11 +340,12 @@ def main():
         for g in range(len(workers)):
             print(open(f"{OUT}/paint_gpu{g}.log").read()[-1500:], flush=True)
         gc.collect()
-        from transformers import pipeline as hf_pipeline
-        depth = hf_pipeline("depth-estimation", model="depth-anything/Depth-Anything-V2-Small-hf", device=0)
-        for f in sorted(os.listdir(f"{OUT}/shots")):
-            if f.endswith(".png") and "_depth" not in f:
-                depth(Image.open(f"{OUT}/shots/{f}"))["depth"].save(f"{OUT}/shots/{f[:-4]}_depth.png")
+        if sb.get("style") != "cartoon":  # (drawn films never use depth maps: their sets are flat backdrops)
+            from transformers import pipeline as hf_pipeline
+            depth = hf_pipeline("depth-estimation", model="depth-anything/Depth-Anything-V2-Small-hf", device=0)
+            for f in sorted(os.listdir(f"{OUT}/shots")):
+                if f.endswith(".png") and "_depth" not in f:
+                    depth(Image.open(f"{OUT}/shots/{f}"))["depth"].save(f"{OUT}/shots/{f[:-4]}_depth.png")
 
     if vp is not None:
         try:

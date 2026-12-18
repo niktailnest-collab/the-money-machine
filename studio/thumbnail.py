@@ -537,6 +537,10 @@ def cartoon_pieces(slug, kdir, pdir):
         if it["kind"] == "bg":
             sid = pick_set(sb, c.get("scene_after") if key == "bg2" else c.get("scene"))
             src = os.path.join(kdir, "shots", f"{sid}_{pick.get(sid, {}).get('take', 0)}.png")
+            if not os.path.exists(src):  # (any take of the set rather than no thumbnail at all, as the cut does)
+                alts = sorted(f for f in os.listdir(os.path.join(kdir, "shots")) if f.startswith(sid + "_")
+                              and f.endswith(".png") and "_depth" not in f)
+                src = os.path.join(kdir, "shots", alts[0]) if alts else src
             Image.open(src).convert("RGB").save(os.path.join(pdir, "thumb", f"{it['id']}_0.png"))
         elif it["kind"] == "char":
             who = it.get("who") or c["who"]

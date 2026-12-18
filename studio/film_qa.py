@@ -29,6 +29,22 @@ Return JSON {"problems": [{"tile": n, "shot": "shotid", "kind": "...", "what": "
 
 STORY MOMENTS:
 """
+# drawn (cartoon) films: the characters are drawn in code on painted EMPTY sets, so repainting a set fixes only what
+# is in the painting itself - never a drawn character's look, pose or the staging
+CARTOON_NOTE = """This film is a flat 2D cartoon: simple drawn characters stand in front of a painted background.
+Simple cartoon bodies and faces are the style, not anatomy problems. Also mark:
+- people: a person painted INTO the background picture (a poster, photo, screen or crowd figure), apart from the
+  drawn characters
+"""
+SET_KINDS = ("text", "brand", "people")
+
+
+def repaint_list(problems, cartoon=False):
+    """Shots to repaint once: serious picture problems (drawn films: only problems in the painted set)."""
+    return sorted({str(p.get("shot")) for p in problems
+                   if int(p.get("severity") or 0) >= 2 and str(p.get("shot", "")).strip()
+                   and not str(p.get("shot")).startswith(("media:", "call:", "card"))
+                   and p.get("kind") != "caption" and (not cartoon or p.get("kind") in SET_KINDS)})[:12]
 
 
 def frame(film, t):
@@ -70,6 +86,8 @@ def check(slug, film, timeline):
     tl = json.load(open(timeline))
     sb = json.load(open(os.path.join(ROOT, "episodes", slug, "storyboard.json"), encoding="utf-8"))
     imgs, notes = sheets(film, tl, sb)
+    cartoon = sb.get("style") == "cartoon"
+    ask = PROMPT.replace("STORY MOMENTS:", CARTOON_NOTE + "STORY MOMENTS:") if cartoon else PROMPT
     problems = []
     import time
     t0 = time.time()
@@ -79,18 +97,14 @@ def check(slug, film, timeline):
             break
         part = notes[k * 12:(k + 3) * 12]
         try:
-            r = ai.generate(PROMPT + "\n".join(part), want_json=True, images=imgs[k:k + 3], max_tokens=2500,
+            r = ai.generate(ask + "\n".join(part), want_json=True, images=imgs[k:k + 3], max_tokens=2500,
                             retries=1)
             problems += [p for p in (r.get("problems") or []) if isinstance(p, dict)]
         except Exception as e:
             print(f"[film_qa] check unavailable for frames {k * 12}+: {type(e).__name__}", flush=True)
-    shots = sorted({str(p.get("shot")) for p in problems
-                    if int(p.get("severity") or 0) >= 2 and str(p.get("shot", "")).strip()
-                    and not str(p.get("shot")).startswith(("media:", "call:", "card"))
-                    and p.get("kind") != "caption"})
     import datetime
     out = {"made": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), "frames": len(notes),
-           "problems": problems, "repaint": shots[:12]}
+           "problems": problems, "repaint": repaint_list(problems, cartoon)}
     json.dump(out, open(os.path.join(ROOT, "episodes", slug, "film_qa.json"), "w"), indent=1, ensure_ascii=False)
     print(json.dumps(out, indent=1)[:2000], flush=True)
     return out

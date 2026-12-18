@@ -119,17 +119,30 @@ def fix_cast(sb):
 
 
 def revise(slug, notes):
-    """Owner's notes on a finished film -> concrete edits to lines and shot prompts. Returns changed ids."""
+    """Owner's notes on a finished film -> concrete edits to lines and shot prompts (and, in drawn films, how the
+    characters act). Returns changed ids: (lines, shots, staged beats)."""
     p = os.path.join(ROOT, "episodes", slug, "storyboard.json")
     sb = json.load(open(p, encoding="utf-8"))
     research = json.load(open(os.path.join(ROOT, "episodes", slug, "research.json"), encoding="utf-8"))
+    cartoon = sb.get("style") == "cartoon"
     compact = {"lines": [{k: l.get(k) for k in ("id", "spk", "text", "sub")} for l in sb["lines"]],
-               "shots": {k: v["prompt"] for k, v in sb["shots"].items()}}
+               "shots": {k: v["prompt"] for k, v in sb["shots"].items() if v.get("prompt")}}
+    rules = RULES
+    want = 'Return JSON {"lines": {"<id>": {"text": "...", "sub": "..."}}, "shots": {"<id>": {"prompt": "..."}}}'
+    if cartoon:  # drawn films: the "shots" are empty painted sets; people and their acting live in each beat's scene
+        from engine.cartoon_spec import MOOD_NAMES, POSE_NAMES
+        compact["scenes"] = {str(i): {k: b["scene"].get(k) for k in ("who", "moods", "acts") if b["scene"].get(k)}
+                             for i, b in enumerate(sb["beats"]) if b.get("scene")}
+        rules = RULES.split("FORMAT RULES")[0] + (
+            "FORMAT RULES (drawn cartoon film):\n- 'shots' are EMPTY painted places: no people, no character ids, "
+            "no posters or photos of people, no readable text or logos. Change one only if the place itself is wrong.\n"
+            "- How the characters act is in 'scenes' (by beat number): moods {line id: face} and acts {line id: "
+            f"[gestures]}}. Faces: {', '.join(sorted(MOOD_NAMES))}. Gestures: {', '.join(sorted(POSE_NAMES))}.\n")
+        want = want[:-1] + ', "scenes": {"<beat number>": {"moods": {...}, "acts": {...}}}}'
     r = ai.generate(
         "The owner watched this film and wants changes. Turn the notes into the SMALLEST set of edits to spoken lines "
         "and picture prompts. Keep line ids and shot ids; do not add or remove lines or shots. Follow the rules.\n"
-        f"RULES:\n{RULES}\nOWNER NOTES: {notes}\n\nFILM:\n{json.dumps(compact, ensure_ascii=False)}\n\n"
-        'Return JSON {"lines": {"<id>": {"text": "...", "sub": "..."}}, "shots": {"<id>": {"prompt": "..."}}}',
+        f"RULES:\n{rules}\nOWNER NOTES: {notes}\n\nFILM:\n{json.dumps(compact, ensure_ascii=False)}\n\n{want}",
         want_json=True, max_tokens=8000)
     lines = {l["id"]: l for l in sb["lines"]}
     ch_l = [i for i, e in r.get("lines", {}).items() if i in lines]
@@ -138,13 +151,31 @@ def revise(slug, notes):
         lines[i].update({k: v for k, v in r["lines"][i].items() if k in ("text", "sub") and v})
     for i in ch_s:
         if r["shots"][i].get("prompt"):
-            sb["shots"][i]["prompt"] = r["shots"][i]["prompt"]
+            pr = r["shots"][i]["prompt"]
+            if cartoon:  # a set stays an empty place: a "{tony}" would paint a person into it
+                from studio.screenwriter import SET_TAIL
+                pr = re.sub(r"\{\w+\}", "", str(pr).replace(SET_TAIL.strip(), ""))[:420].rstrip(". ") + "." + SET_TAIL
+            sb["shots"][i]["prompt"] = pr
+    staged = []
+    for i, e in (r.get("scenes") or {}).items() if cartoon and isinstance(r.get("scenes"), dict) else []:
+        b = sb["beats"][int(i)] if str(i).isdigit() and int(i) < len(sb["beats"]) else None
+        if not b or not b.get("scene") or not isinstance(e, dict):
+            continue
+        if isinstance(e.get("moods"), dict):  # only acting changes, and only known faces and gestures
+            b["scene"]["moods"] = {**b["scene"].get("moods", {}), **{lid: m for lid, m in e["moods"].items()
+                                                                       if lid in b["lines"] and m in MOOD_NAMES}}
+            staged.append(int(i))
+        if isinstance(e.get("acts"), dict):
+            b["scene"]["acts"] = {**b["scene"].get("acts", {}), **{  # (lines not mentioned keep their gestures)
+                lid: [x for x in (ps if isinstance(ps, list) else [ps]) if x in POSE_NAMES][:3]
+                for lid, ps in e["acts"].items() if lid in b["lines"]}}
+            staged.append(int(i))
     problems = SB.check(sb) + fact_gate(sb, research)
     if problems:
         print("[writer] revision problems:", problems[:10], flush=True)
-        return [], []
+        return [], [], []
     json.dump(sb, open(p, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-    return ch_l, ch_s
+    return ch_l, ch_s, sorted(set(staged))  # staged: beats whose acting changed (drawn films: a new cut is enough)
 
 
 def script_text(sb):

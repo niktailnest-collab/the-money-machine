@@ -18,6 +18,7 @@ Owner commands (Telegram):
   /approve                    approve what is waiting (script, cast or film)
   /change <what to change>    changes to the waiting script or film (rewritten or partly redone)
   /cast tony 2 1              for character tony: face 2, voice 1 (1-6 faces, 1-3 voices)
+  /cast tony 2                drawn (cartoon) films: voice 2 for tony (no faces to pick)
   /thumb 2                    use thumbnail option 2 for the waiting film
   /tools                      AI tools worth an honest Short
   /toolshort N|name           make that Short
@@ -256,11 +257,18 @@ def start_thumb_plan(st, slug):
     set_step(v, "thumb_plan", dispatch("studio_step.yml"))
 
 
-def start_thumb_make(st, slug, cartoon=False):
+def start_thumb_make(st, slug, cartoon=None):
     v = st["videos"][slug]
+    if cartoon is None:  # (a retry must keep the cartoon path: the Kaggle-thumb path can't read the film's tags)
+        cartoon = is_cartoon(slug)
     write_file("episodes/THUMB", f"{slug}\n{v['thumb_kaggle_tag']}\n{'cartoon' if cartoon else ''}\n# {NOW}\n")
     commit_push(f"Conductor: build thumbnails for {slug}")
     set_step(v, "thumb_make", dispatch("thumb_make.yml"))
+
+
+def is_cartoon(slug):
+    p = os.path.join(ROOT, "episodes", slug, "storyboard.json")
+    return os.path.exists(p) and json.load(open(p, encoding="utf-8")).get("style") == "cartoon"
 
 
 def needs_casting(slug):
@@ -580,6 +588,12 @@ def advance(st, slug):
             auto_cast(st, slug)
             start_kaggle(st, slug, "film")
             return
+        if is_cartoon(slug):  # drawn characters: only a voice to pick
+            say(f"🎭 Casting ready for {', '.join(chars)}: 3 voices each.\n"
+                f"👉 Listen and pick here (ready in a few minutes): {SITE}\n"
+                f"(or download outputs.zip: {url} and reply e.g. /cast {chars[0]} 2 = voice 2)")
+            set_step(v, "cast_review", waiting="voice picks")
+            return
         say(f"🎭 Casting ready for {', '.join(chars)}: 6 faces and 3 voices each.\n"
             f"👉 See, listen and pick here (ready in a few minutes): {SITE}\n"
             f"(or download outputs.zip: {url} and reply e.g. /cast {chars[0]} 2 1 = face 2, voice 1)")
@@ -867,7 +881,8 @@ def _cmd(st, text):
         elif v["step"] == "script_review":
             chars = needs_casting(slug)
             if chars:
-                say(f"✅ Script approved. New people to cast: {', '.join(chars)}. Making faces and voices (about 1 hour).")
+                say(f"✅ Script approved. New people to cast: {', '.join(chars)}. Making "
+                    f"{'voices' if is_cartoon(slug) else 'faces and voices'} (about 1 hour).")
                 start_kaggle(st, slug, "cast")
             else:
                 say("✅ Script approved. Painting the scenes and recording the voices (about 1-2 hours).")
@@ -924,7 +939,7 @@ def _cmd(st, text):
                 say("✅ Film approved, but YouTube isn't connected yet (GitHub secret ZAPIER_MCP_URL, see "
                     "docs/YOUTUBE_SETUP.md). Add it, then approve again and I'll upload it.")
         elif v["step"] == "cast_review":
-            say("Pick faces and voices first, e.g. /cast tony 2 1")
+            say("Pick voices first, e.g. /cast tony 2" if is_cartoon(slug) else "Pick faces and voices first, e.g. /cast tony 2 1")
     elif c == "/change":
         if not v or v["step"] not in ("script_review", "film_review"):
             say("There's no script or film waiting for changes right now.")
@@ -936,9 +951,14 @@ def _cmd(st, text):
         else:
             say("✏️ Working out which lines and pictures to redo for your notes...")
             from studio import writer
-            lines, shots = writer.revise(slug, arg)
-            if not lines and not shots:
+            got = writer.revise(slug, arg)
+            lines, shots, staged = got[0], got[1], (got[2] if len(got) > 2 else [])
+            if not lines and not shots and not staged:
                 say("I couldn't turn that into changes to specific lines or pictures. Could you say which part?")
+                return
+            if not lines and not shots:  # drawn films: only how the characters act changed - a new cut draws it
+                say(f"Changing how the characters act in {len(staged)} scene(s), then cutting again.")
+                start_cut(st, slug)
                 return
             say(f"Redoing {len(lines)} line(s) and {len(shots)} picture(s), then cutting again.")
             start_kaggle(st, slug, "film", lines=",".join(lines) or "none", shots=",".join(shots) or "none")
@@ -985,11 +1005,17 @@ def _cmd(st, text):
         commit_push(f"Conductor: thumbnail {arg.strip()} for {slug}")
         say(f"🖼 Thumbnail {arg.strip()} it is. /approve when you're happy with the film.")
     elif c == "/cast":
-        m = re.match(r"(\w+)\s+(\d)\s+(\d)", arg)
-        if not v or v["step"] != "cast_review" or not m:
+        m = re.match(r"(\w+)\s+(\d)(?:\s+(\d))?", arg)
+        cartoon = bool(v) and is_cartoon(slug)
+        if not v or v["step"] != "cast_review" or not m or not (m.group(3) or cartoon):
             say("Use it while casting is waiting, like: /cast tony 2 1  (face 2, voice 1)")
             return
-        cid, face, voice = m.group(1).lower(), int(m.group(2)), int(m.group(3))
+        cid, face, voice = m.group(1).lower(), int(m.group(2)), int(m.group(3) or m.group(2))
+        if cartoon:  # drawn characters have no painted face: "/cast tony 2" or "/cast tony 0 2" = voice 2
+            face = 0
+        if not 1 <= voice <= 3:
+            say("Voices are numbered 1 to 3, like: /cast tony 2 1  (face 2, voice 1)")
+            return
         v.setdefault("cast_picks", {})[cid] = [face, voice]
         left = [x for x in needs_casting(slug) if x not in v["cast_picks"]]
         if left:

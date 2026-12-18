@@ -40,7 +40,8 @@ def features(sb):
     chapters = sum(1 for b in sb["beats"] if "chapter" in b)
     return {"call_share": round(calls / max(1, len(beats)), 2), "narrator_share": round(narr / max(1, len(lines)), 2),
             "chapters": chapters, "lines": len(lines), "has_recap": bool(sb.get("recap")),
-            "cast": sorted(c for c, v in sb["chars"].items() if v.get("face"))}
+            "cast": sorted(c for c, v in sb["chars"].items()  # (drawn films: no painted faces, a drawn design)
+                           if v.get("face") or (sb.get("style") == "cartoon" and v.get("design")))}
 
 
 def diff_count(a, b):

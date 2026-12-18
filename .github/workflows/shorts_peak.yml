@@ -26,6 +26,9 @@ jobs:
         with: { python-version: "3.12" }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
       - run: pip install -q numpy scipy "opencv-python-headless<5" pillow soundfile
+      - name: Drawn films - cairo and the painted sets
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: bash .github/cartoon_sets.sh
       - name: Find the moment and build the Short
         env:
           GH_TOKEN: ${{ github.token }}

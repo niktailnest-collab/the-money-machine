@@ -49,8 +49,12 @@ def build(slug, film_dir, out_dir, spec=None, name="trailer_short"):
         return f.astype(np.float32) / 255
 
     probe = cv2.VideoCapture(os.path.join(film_dir, "clean_no_text.mp4"))
-    director = cartoon_director(sb, tl, mixl, sr, {i for seg in tr["segments"] for i in seg[0]}) \
-        if sb.get("style") == "cartoon" else None
+    director = None
+    if sb.get("style") == "cartoon":
+        try:
+            director = cartoon_director(sb, tl, mixl, sr, {i for seg in tr["segments"] for i in seg[0]})
+        except (ImportError, OSError) as e:  # (no cairo on this machine: cut from the film's own picture instead)
+            print(f"[trailer] can't draw the cartoon here ({e}): cropping the film's picture", flush=True)
 
     def track(s, e, cx0):
         """Follow the main face through a segment (the film's camera moves, so the face moves): smoothed centres."""
@@ -182,6 +186,9 @@ def cartoon_director(sb, tl, mix, sr, want=None):
         p = os.path.join(kdir, "shots", f"{sid}_{pick.get(sid, {}).get('take', 0)}.png")
         if s.get("set") and os.path.exists(p):
             paths[sid] = p
+    if not paths:  # the Kaggle sets aren't here (e.g. a later Shorts job): drawing would give black frames
+        print(f"[trailer] no set pictures in {kdir}: cropping the film's picture instead", flush=True)
+        return None
     beats = [dict(b, scene=sb["beats"][i].get("scene")) for i, b in enumerate(tl) if i < len(sb["beats"])]
     rh = os.environ.get("RHUBARB", os.path.join(ROOT, "tools", "rhubarb", "rhubarb"))
     spk = {l["id"]: l for l in sb["lines"]}
