@@ -317,3 +317,13 @@ def test_preview_size_frames(tmp_path):
     d = Director(sb, [{"t0": 0, "t1": 2, "shots": ["a01"], "lines": [("A02", 0.2, 1.5)],
                        "scene": {"who": {"tony": "desk"}}}], {"a01": make_set(tmp_path, "a01")}, {})
     assert d.frame(1.0, size=(960, 540)).shape == (540, 960, 3) and d.frame(1.0).shape == (1080, 1920, 3)
+
+
+def test_sets_are_painted_with_a_style_that_never_mentions_people():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("painter", os.path.join(os.path.dirname(__file__), "..", "kaggle",
+                                                                          "common", "painter.py"))
+    painter = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(painter)
+    for word in ("character", "hands", "proportions", "person", "people"):
+        assert word not in painter.SET_STYLE.lower()

@@ -575,7 +575,7 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
                 scene = director.add({"t0": b["t0"], "t1": b["t1"], "shots": [sid], "lines": b["lines"],
                                       "scene": b["ex"].get("scene")})
                 if scene is not None:
-                    clips.append([b["t0"], b["t1"], "cartoon", scene, bi, 0.6 if scene_change or j == 0 else 0.12])
+                    clips.append([b["t0"], b["t1"], "cartoon", scene, bi, 0.25 if scene_change or j == 0 else 0.12])  # (short: a long dissolve of drawn people ghosts)
                 break  # one scene per beat: the camera cuts inside it
             else:
                 clips.append([a, e, "still", Still(sid, kdir, pick, tmp), bi, lead])

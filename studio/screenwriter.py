@@ -939,7 +939,8 @@ def _layout_cartoon(ch, rows, caps, chars, library, prefix, cap):
             ins = b.get("insert")
             if isinstance(ins, dict) and name_in(ins.get("kind"), INSERTS) and ins.get("value") and len(bl) <= 2:
                 said = set().union(*(digits(by_id[l]["line"]) for l in bl))
-                if digits(str(ins["value"])) <= said:  # an insert never shows a number the lines don't say
+                short = ins["kind"] != "text" or len(str(ins["value"]).split()) <= 6  # (a long quote just repeats the caption)
+                if digits(str(ins["value"])) <= said and short:  # an insert never shows a number the lines don't say
                     scene["insert"] = {"kind": ins["kind"], "value": str(ins["value"])[:60]}
             if not scene["who"] and "insert" not in scene:  # never an empty room for long: the story's person is there
                 main = next((by_id[l]["spk"] for l in bl if by_id[l]["spk"] in actors), actors[0] if actors else None)

@@ -14,6 +14,11 @@ STYLE = ("Premium modern anime film still, thin even clean line weight, two-tone
          "light, natural proportions and well-drawn hands, characters on-model, generous headroom, signs and screens "
          "without readable text, no logos. ")
 EMPTY = "An empty scene with no people at all, nobody in sight: "
+# Empty sets for drawn films (18 Dec 2026): the film style above talks about characters and hands, which made the
+# painter put a person into "empty" rooms. Sets get a background-art style that mentions no people at all.
+SET_STYLE = ("Background art for a premium modern 2D animated series: hand-painted gouache-style background, clean "
+             "shapes, rich but soft colours, real depth, motivated cinematic light, signs and screens without "
+             "readable text, no logos. ")
 SDXL_STYLE = "anime film still, cel shaded, clean line art, cinematic lighting, highly detailed background"
 SDXL_NEG = ("bad anatomy, extra fingers, deformed hands, mutated, disfigured face, two heads, blurry, lowres, text, "
             "watermark, logo, realistic photo, 3d render")
@@ -64,7 +69,8 @@ class Painter:
         g = self.torch.Generator(self.dev).manual_seed(int(seed))
         w, h = w // 16 * 16, h // 16 * 16
         if self.kind == "zimage":
-            text = STYLE + ("" if people else EMPTY) + prompt + ("" if people else " No people.")
+            text = STYLE + prompt if people else \
+                SET_STYLE + EMPTY + prompt + " No people, no person, no figure, no characters anywhere."
             return self.pipe(prompt=text, width=w, height=h, num_inference_steps=9, guidance_scale=0.0,
                              generator=g).images[0]
         text = f"{SDXL_STYLE}, {prompt}" + ("" if people else ", empty scene, no people")

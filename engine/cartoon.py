@@ -154,6 +154,8 @@ class Scene:
         self.shots = self._direct()
         ins = sc.get("insert")
         self.insert = ins if isinstance(ins, dict) and isinstance(ins.get("kind"), str) and ins["kind"] in INSERTS else None
+        if self.insert and self.insert["kind"] == "text" and len(str(self.insert.get("value", "")).split()) > 6:
+            self.insert = None  # (a long quote on screen only repeats the caption under it: the actors play it)
 
     # ------------------------------------------------------------ camera
     def face(self, aid):
