@@ -78,10 +78,6 @@ def picture(out):
     ctx.paint()
     coin_gear(ctx, S / 2, S * 0.47, S * 0.33)
     text(ctx, "M&M", S / 2, S * 0.53, S * 0.20, (1, 1, 1), stroke=S * 0.022)
-    # a small spark of teal: the "machines" accent
-    ctx.arc(S * 0.74, S * 0.24, S * 0.035, 0, 2 * math.pi)
-    ctx.set_source_rgb(*TEAL)
-    ctx.fill()
     surf.write_to_png(os.path.join(out, "channel_picture.png"))
 
 
