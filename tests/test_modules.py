@@ -142,3 +142,32 @@ def test_remake_parts_title_and_trailer(monkeypatch, tmp_path):
     assert t == "Seven days to $22,000"
     tr = R.trailer("x", sb, "more drama")
     assert tr["segments"] == [[["A01", "A02"], "crop", 0.5, None]] and tr["hook"] == "7 days, $22,000"
+
+
+def test_doctor_may_fix_the_conductor_only_in_small_steps(monkeypatch, tmp_path):
+    import pytest
+    from studio import doctor
+    big = {"path": "studio/conductor.py", "search": "\n".join(["x"] * 20), "replace": "\n".join(["y"] * 20)}
+    with pytest.raises(ValueError, match="small"):
+        doctor.apply([big])
+    for p in ("studio/upload.py", "studio/doctor.py", "tests/test_modules.py"):
+        with pytest.raises(ValueError, match="not allowed"):
+            doctor.apply([{"path": p, "search": "a", "replace": "b"}])
+
+
+def test_unfixable_problem_is_handed_to_a_person_once(monkeypatch, tmp_path):
+    import json as _j
+    from studio import conductor as C
+    (tmp_path / "data").mkdir()
+    _j.dump({"visits": [{"at": "2026-12-20T10:00:00", "sig": "s1", "needs_human": True, "run": "9",
+                         "diagnosis": "the voice library changed its API"}]},
+            open(tmp_path / "data" / "doctor_log.json", "w"))
+    monkeypatch.setattr(C, "ROOT", str(tmp_path))
+    monkeypatch.setattr(C, "commit_push", lambda *a, **k: None)
+    sent = []
+    monkeypatch.setattr(C.notify, "telegram", lambda text, **k: sent.append(text))
+    st = {}
+    C.help_needed(st)
+    C.help_needed(st)
+    assert len(sent) == 1 and "voice library" in sent[0] and "HELP_NEEDED.md" in sent[0]
+    assert "voice library" in open(tmp_path / "data" / "HELP_NEEDED.md").read()

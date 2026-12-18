@@ -22,8 +22,9 @@ smallest code change that fixes it. These rules are given to it word for word.
    policy words, the film quality check, the thumbnail fact check, the synthetic-content label, privacy settings,
    the "never upload twice" logic. If the gate is right and the content is wrong, the fix is not in the gate.
 6. Never touch secrets, `data/` (state, ledger, playbook), `episodes/`, `archive/`, the tests, the workflows, or
-   these rules. The conductor, the uploader (upload.py, zapier.py), notify.py, shorts_queue.py, ai.py and the
-   doctor itself are for a person to change: say what should change instead.
+   these rules. The uploader (upload.py, zapier.py), notify.py, shorts_queue.py, ai.py and the doctor itself are
+   for a person to change: say what should change instead. The conductor may be fixed, but only with small
+   changes (at most 30 lines), because its whole lifecycle is simulated by the sandbox tests.
 7. Never make output silently incomplete: a missing picture, voice line, chapter or caption must fail (so it is
    redone), never be skipped.
 8. An edit may not add network access, environment variables, running programs, file deletion or anything
@@ -37,5 +38,8 @@ smallest code change that fixes it. These rules are given to it word for word.
   (including the sandbox simulations in tests/sandbox/).
 - At most 2 doctor changes a day, one try per problem a day.
 - If the same step fails again after a doctor change, the change is reverted automatically.
+- If the first fix is rejected by the checks, the doctor gets one more try, told why it was rejected.
+- A problem it couldn't fix on two different days is handed to a person: data/HELP_NEEDED.md and one Telegram
+  message to the owner with a ready-made request for a developer or an AI assistant.
 - Every change is a normal commit ("Doctor: ...") and is listed in `data/doctor_log.json` and in the owner's
   daily update, so a developer can always see and undo it.

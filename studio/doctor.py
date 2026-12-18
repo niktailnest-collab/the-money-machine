@@ -23,8 +23,11 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "niktailnest-collab/the-money-machine
 ALLOWED = re.compile(r"^(studio|engine|kaggle)/[\w/.-]+\.py$")
 # the parts that keep everything else alive, upload to the channel or hold secrets are for a person to change:
 # a wrong edit there would silence the studio (conductor), post to YouTube (upload/zapier) or the doctor itself
-FORBIDDEN = re.compile(r"^(data|episodes|archive|tests)/|DOCTOR_RULES|(doctor|conductor|upload|zapier|notify|"
+# (18 Dec 2026: the conductor may be fixed too - its whole lifecycle is simulated by tests/sandbox, so a wrong edit
+# can't pass - but only in small steps; nobody else will be there to fix it once the owner's Claude plan ends)
+FORBIDDEN = re.compile(r"^(data|episodes|archive|tests)/|DOCTOR_RULES|(doctor|upload|zapier|notify|"
                        r"shorts_queue|ai)\.py$")
+SMALL_ONLY = {"studio/conductor.py": 30}  # at most this many changed lines in these files
 # an edit may not add network access, secrets or running other programs (logs can carry text from the web)
 RISKY = re.compile(r"os\.environ|getenv|urllib|requests\b|http[s]?://|socket|subprocess|os\.system|popen|"
                    r"base64|eval\(|exec\(|__import__|open\([^)]*['\"]w|shutil\.rmtree|os\.remove|token|secret", re.I)
@@ -109,6 +112,9 @@ def apply(edits):
     changed, total = [], 0
     for e in edits:
         p, s, r = e.get("path", ""), e.get("search", ""), e.get("replace", "")
+        if p in SMALL_ONLY and len((e.get("search") or "").splitlines()) + len((e.get("replace") or "").splitlines()) \
+                > SMALL_ONLY[p]:
+            raise ValueError(f"{p}: only small changes are allowed there")
         if not ALLOWED.match(p) or FORBIDDEN.search(p):
             raise ValueError(f"not allowed to change {p}")
         if RISKY.search(r) and not RISKY.search(s):
@@ -196,19 +202,34 @@ def main(run_id, slug="", step=""):
     if not os.path.isdir(os.path.join(ROOT, "tests", "sandbox")):
         edits = []  # no whole-lifecycle tests to prove a change: diagnose only
         visit["note"] = "diagnosis only (no sandbox tests)"
-    if r.get("kind") in ("code", "config") and edits and float(r.get("confidence") or 0) >= 0.7:
+    for attempt in range(2):  # a second try learns from why the first fix was rejected
+        if not (r.get("kind") in ("code", "config") and edits and float(r.get("confidence") or 0) >= 0.7):
+            break
         try:
             changed = apply(edits)
             problem = verify()
         except Exception as e:
             changed, problem = [], f"{type(e).__name__}: {e}"
-        if problem:
-            run("git", "checkout", "--", ".")
-            visit["rejected"] = problem[:300]
-        else:
+        if not problem:
             visit["files"] = changed
             log["visits"].append(visit)
             return finish(log, visit, commit_msg=f"Doctor: {visit['diagnosis'][:150]}", files=changed)
+        run("git", "checkout", "--", ".")
+        visit["rejected"] = problem[:300]
+        if attempt == 0:
+            try:
+                r = ai.generate(PROMPT.format(rules=rules, run_id=run_id, about=about, log=text,
+                                              sources=sources_for(paths, wf) or "(no source file named in the log)")
+                                + f"\n\nYOUR PREVIOUS FIX WAS REJECTED by the safety checks: {problem[:1500]}\n"
+                                  "Give a different, smaller fix that passes them, or no edits if unsure.",
+                                want_json=True, max_tokens=6000, strong=True)
+                edits = [e for e in (r.get("edits") or []) if isinstance(e, dict)]
+            except Exception:
+                break
+    # not fixed: the same problem on two different days needs a person (studio/conductor.py tells the owner how)
+    days = {v["at"][:10] for v in log["visits"] if v.get("sig") == sig and not v.get("files")} | {today}
+    if r.get("kind") in ("code", "config", "external") and len(days) >= 2:
+        visit["needs_human"] = True
     log["visits"].append(visit)
     return finish(log, visit)
 

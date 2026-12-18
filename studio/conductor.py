@@ -421,8 +421,39 @@ def call_doctor(run_id, slug="", step=""):
         print(f"[conductor] doctor: {type(e).__name__} {e}", flush=True)
 
 
-WATCHED = ("health.yml", "strategist.yml", "trends.yml", "analytics.yml", "policy_watch.yml", "shorts_upload.yml", "site.yml",
+WATCHED = ("tests.yml", "health.yml", "strategist.yml", "trends.yml", "analytics.yml", "policy_watch.yml", "shorts_upload.yml", "site.yml",
            "shorts_peak.yml", "conductor_duty.yml")
+
+
+def help_needed(st):
+    """When the doctor couldn't fix the same problem on two different days, the owner gets ONE plain message with a
+    ready-made request he can hand to anyone (a developer, or any AI assistant that can work on GitHub), and
+    data/HELP_NEEDED.md holds everything a fixer needs (owner, 18 Dec 2026: someone must be able to fix it)."""
+    p = os.path.join(ROOT, "data", "doctor_log.json")
+    if not os.path.exists(p):
+        return
+    told = set(st.get("helped", []))
+    new = [v for v in json.load(open(p)).get("visits", []) if v.get("needs_human") and v.get("sig") not in told]
+    if not new:
+        return
+    v = new[-1]
+    run_url = f"https://github.com/{REPO}/actions/runs/{v.get('run')}"
+    text = (f"# Help needed ({v['at'][:10]})\n\nThe studio's doctor could not fix this by itself on two different "
+            f"days.\n\n- What went wrong: {v.get('diagnosis', '?')}\n- Where: {v.get('slug') or '-'} / "
+            f"{v.get('step') or '-'}\n- The failing run (log): {run_url}\n- Its last try was rejected because: "
+            f"{v.get('rejected', '-')}\n\n## To whoever fixes it\nRead docs/SYSTEM_MAP.md, docs/TROUBLESHOOTING.md and "
+            "docs/DOCTOR_RULES.md. Fix the cause, run `python -m pytest -q` (all must pass), commit to main. The "
+            "conductor picks the fix up by itself (it restarts on new code) and retries the step.\n")
+    open(os.path.join(ROOT, "data", "HELP_NEEDED.md"), "w").write(text)
+    commit_push("Conductor: help needed (see data/HELP_NEEDED.md)")
+    st["helped"] = list(told | {v.get("sig")})[-50:]
+    notify.telegram(
+        f"🆘 The studio has a problem it couldn't fix by itself for two days:\n{v.get('diagnosis', '')[:300]}\n\n"
+        "It keeps retrying, so nothing is lost. To get it fixed, send this to a developer, or paste it into an AI "
+        "assistant that can edit GitHub (e.g. Claude Code):\n\n"
+        f"\"Please fix the problem described in https://github.com/{REPO}/blob/main/data/HELP_NEEDED.md "
+        f"in the GitHub repo {REPO}, following its docs, and make sure all tests pass.\"",
+        button=("Open the details", f"https://github.com/{REPO}/blob/main/data/HELP_NEEDED.md"))
 
 
 def watch_jobs(st):
@@ -1755,6 +1786,10 @@ def main():
         watch_jobs(st)
     except Exception as e:
         print(f"[conductor] watch: {type(e).__name__} {e}", flush=True)
+    try:
+        help_needed(st)
+    except Exception as e:
+        print(f"[conductor] help: {type(e).__name__} {e}", flush=True)
     try:
         daily_report(st)
     except Exception as e:
