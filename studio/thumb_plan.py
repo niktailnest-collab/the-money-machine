@@ -204,6 +204,12 @@ def plan(slug, seed=None):
             if k in c:
                 c[k] = canon(c[k], EMO, d)
         c["light"] = canon(c.get("light"), LIGHT, canon(recipes[i].get("light"), LIGHT, next(iter(LIGHT))))
+        if not isinstance(c.get("scene"), str) or not c["scene"].strip():  # (the AI sometimes leaves fields out)
+            sets = [x.get("prompt", "") for x in sb.get("shots", {}).values() if x.get("set")]
+            c["scene"] = (sets[0].split(".")[0] if sets else sb.get("title", "a modern workspace at night"))
+        if c.get("layout") == "before_after" and not isinstance(c.get("scene_after"), str):
+            c["scene_after"] = c["scene"]
+        c["side"] = c.get("side") if c.get("side") in ("left", "right") else "right"
         if cartoon and c.get("layout") == "object_hero":
             c["layout"] = "face_text_split"
         if c.get("who") not in sb["chars"] or not drawn(sb["chars"][c["who"]]):

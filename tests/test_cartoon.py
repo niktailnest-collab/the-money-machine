@@ -335,3 +335,21 @@ def test_only_one_desk_outside_a_workplace():
     assert out["tony"][0].startswith("desk") and not out["leo"][0].startswith("desk")
     out = resolve_spots({"tony": "desk", "leo": "desk"}, workplace=True)
     assert out["tony"][0].startswith("desk") and out["leo"][0].startswith("desk")
+
+
+def test_thumbnail_plan_survives_concepts_with_missing_or_odd_fields(monkeypatch, tmp_path):
+    from studio import thumb_plan as TP
+    sb = {"slug": "x", "title": "T", "style": "cartoon", "chars": chars(),
+          "shots": {"a01": {"set": True, "prompt": "A small cafe in Hanoi, 2022. Tables."}}, "beats": [], "lines": []}
+    sb["chars"]["tony"]["design"] = {"hair": "short"}
+    monkeypatch.setattr(TP, "concepts_ai", lambda sb_, recipes: [
+        {"layout": "face_text_split", "emotion": "Quiet Shock", "light": "Night Glow", "who": "tony", "words": "X"},
+        {"layout": "before_after", "emotion": "delighted", "who": "nobody"},
+        {"layout": "two_characters", "emotion": "??", "who": "tony", "who2": "tony", "side": "middle"}])
+    monkeypatch.setattr(TP, "ROOT", str(tmp_path))
+    (tmp_path / "episodes" / "x").mkdir(parents=True)
+    (tmp_path / "data").mkdir()
+    json.dump(sb, open(tmp_path / "episodes" / "x" / "storyboard.json", "w"))
+    out = TP.plan("x")
+    assert all(c["scene"] and c["emotion"] in TP.EMO and c["light"] in TP.LIGHT for c in out["concepts"])
+    assert out["paint"]
