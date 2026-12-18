@@ -156,3 +156,164 @@ def test_same_place_sets_become_one():
           "beats": [{"shots": ["a02"], "lines": ["A01"]}, {"shots": ["b01"], "lines": ["A02"]}]}
     sb = W.merge_same_places(sb)
     assert set(sb["shots"]) == {"a01", "b01"} and sb["beats"][0]["shots"] == ["a01"]
+
+
+def _answer(monkeypatch, W, answer):
+    monkeypatch.setattr(W, "gen", lambda *a, **k: json.loads(json.dumps(answer)))
+
+
+def test_layout_survives_malformed_model_answers(monkeypatch):
+    """A model answer with lists or dicts where names go used to crash the whole draft (unhashable type)."""
+    from studio import screenwriter as W
+    rows = [{"id": "A01", "spk": "narr", "line": "He made $22,000."}, {"id": "A02", "spk": "tony", "line": "I did."},
+            {"id": "A03", "spk": "leo", "line": "How?"}]
+    room = {"a01": {"prompt": "A room.", "light": ["night"]}}
+    junk = [{"lines": ["A01", "A02", "A03"], "set": "a01", "acts": {"A02": [["point"], {"a": 1}], "A03": "think"},
+             "moods": {"A02": ["proud"]}, "react": {"A02": {"leo": ["sad"]}}, "enter": [["tony"], {"a": 1}],
+             "music": ["hype"], "screen": ["chart"], "insert": {"kind": ["number"], "value": "$22,000"}}]
+    _answer(monkeypatch, W, {"scenes": junk, "new_sets": room})
+    beats, sets = W._layout_cartoon({"n": 1}, rows, [], chars(), {}, "A", cap=2)
+    assert beats[0]["lines"] == ["A01", "A02", "A03"] and beats[0]["mood"] == "build" and sets["a01"]["light"] == "day"
+    assert beats[0]["scene"]["acts"] == {"A03": ["think"]}
+    # a set id that is a list, and new_sets sent as a list: no crash (it asks again, then gives up cleanly)
+    _answer(monkeypatch, W, {"scenes": [{"lines": ["A01", "A02", "A03"], "set": ["a01"]}], "new_sets": [room]})
+    with pytest.raises(RuntimeError):
+        W._layout_cartoon({"n": 1}, rows, [], chars(), {}, "A", cap=2)
+    _answer(monkeypatch, W, "not json at all")
+    with pytest.raises(RuntimeError):
+        W._layout_cartoon({"n": 1}, rows, [], chars(), {}, "A", cap=2)
+
+
+def test_layout_repeated_line_ids_and_upper_case_set_ids(monkeypatch):
+    """The same line id twice in a scene, or "B01" for set "b01", used to fail all four tries and stop the film."""
+    from studio import screenwriter as W
+    rows = [{"id": "B01", "spk": "narr", "line": "x"}, {"id": "B02", "spk": "tony", "line": "y"},
+            {"id": "B03", "spk": "leo", "line": "z"}]
+    lib = {"a01": {"prompt": "A cafe.", "set": True}}
+    _answer(monkeypatch, W, {"scenes": [{"lines": ["B01", "B01", "B02"], "set": "b01"}, {"lines": "B03", "set": "b01"}],
+                             "new_sets": {"B01": {"prompt": "A park"}}})
+    beats, sets = W._layout_cartoon({"n": 1}, rows, [], chars(), lib, "B", cap=1)
+    assert [b["lines"] for b in beats] == [["B01", "B02"], ["B03"]]
+    assert {b["shots"][0] for b in beats} == set(sets) and len(sets) == 1
+
+
+def test_layout_keeps_speakers_when_too_many_people(monkeypatch):
+    from studio import screenwriter as W
+    cs = dict(chars(), **{f"x{i}": {"name": f"X{i}", "desc": ""} for i in range(4)})
+    rows = [{"id": "A01", "spk": "tony", "line": "a"}, {"id": "A02", "spk": "leo", "line": "b"}]
+    _answer(monkeypatch, W, {"scenes": [{"lines": ["A01", "A02"], "set": "a01",
+                                         "who": {"x0": "left", "x1": "right", "x2": "centre"}}],
+                             "new_sets": {"a01": {"prompt": "A room."}}})
+    beats, _ = W._layout_cartoon({"n": 1}, rows, [], cs, {}, "A", cap=1)
+    assert {"tony", "leo"} <= set(beats[0]["scene"]["who"]) and len(beats[0]["scene"]["who"]) == 3
+
+
+def test_sets_without_a_description_are_never_merged():
+    from studio import screenwriter as W
+    sb = {"shots": {"a01": {"set": True}, "a02": {"set": True, "prompt": ""}, "a03": {"set": True, "prompt": None}},
+          "beats": [{"shots": ["a02"]}]}
+    assert set(W.merge_same_places(sb)["shots"]) == {"a01", "a02", "a03"}
+
+
+def _sb_two(tmp_path):
+    from studio import designer
+    sb = {"chars": chars(), "lines": [{"id": f"A0{i}", "spk": s, "text": "x"} for i, s in
+                                      enumerate(["narr", "tony", "leo", "tony", "leo"])],
+          "shots": {"a01": {"set": True}}}
+    designer.BANK = str(tmp_path / "bank.json")
+    return designer.design_cast(sb)
+
+
+def test_frames_are_the_same_in_any_order(tmp_path):
+    """Film parts, trailers and thumbnails draw moments out of order: the picture at t must not depend on which frame
+    was drawn before it (the gesture ease used to remember the last frame drawn)."""
+    from engine.cartoon import Director, rough_cues
+    sb = _sb_two(tmp_path)
+    lines = [("A01", 0.2, 1.0), ("A02", 1.1, 2.0), ("A03", 2.1, 3.0), ("A04", 3.1, 4.0)]
+    beat = {"t0": 0, "t1": 4, "shots": ["a01"], "lines": lines,
+            "scene": {"who": {"tony": "left", "leo": "right"}, "acts": {"A02": ["point"], "A04": ["shrug"]}}}
+    cues = {l[0]: rough_cues(0.9) for l in lines}
+    ts = [1.0, 1.15, 2.95, 3.15, 3.2]
+    a = Director(sb, [beat], {"a01": make_set(tmp_path, "a01")}, cues)
+    seq = [a.frame(t) for t in ts]
+    b = Director(sb, [beat], {"a01": make_set(tmp_path, "a01")}, cues)
+    b.frame(1.5)  # (a moment from another line drawn first)
+    for t, f in zip(reversed(ts), reversed(seq)):
+        assert np.array_equal(b.frame(t), f), t
+
+
+def test_scene_tolerates_bad_shapes_missing_sets_and_pauses(tmp_path):
+    """Hand-edited scenes, a broken set picture, a beat with no lines: drawn, never a crash or a black hole."""
+    from engine.cartoon import Director
+    sb = _sb_two(tmp_path)
+    sb["chars"]["leo"]["design"] = {"hair": 5, "height": "tall", "skin": [1, 1], "glasses": True}
+    bad = tmp_path / "bad_0.png"
+    bad.write_bytes(b"not a png")
+    beats = [{"t0": 0, "t1": 2, "shots": ["a01"], "lines": [("A02", 0.2, 0.1)],
+              "scene": {"who": ["tony"], "acts": {"A02": "point"}, "moods": {"A02": ["x"]}, "enter": "tony",
+                        "screen": ["chart"], "insert": {"kind": ["number"]}}},
+             {"t0": 2, "t1": 4, "shots": ["a01"], "lines": [("A03", 2.2, 3.5)], "scene": {"who": {"leo": "left"}}},
+             {"t0": 4, "t1": 5, "shots": ["zz"], "lines": [], "scene": {"who": {"tony": "centre"}}}]
+    d = Director(sb, beats, {"a01": str(bad)}, {})
+    assert len(d.scenes) == 3
+    for t in (0.5, 1.5, 3.0, 4.5):
+        assert d.frame(t).mean() > 10 and d.frame(t, vertical=True).mean() > 10
+
+
+def test_partial_designs_are_completed():
+    from studio import designer
+    import tempfile
+    designer.BANK = os.path.join(tempfile.mkdtemp(), "bank.json")
+    sb = {"chars": {"narr": {}, "p": {"desc": "man", "design": {"glasses": True}},
+                    **{f"c{i}": {"desc": ""} for i in range(7)}}}
+    sb = designer.design_cast(sb)
+    assert sb["chars"]["p"]["design"]["glasses"] and "top" in sb["chars"]["p"]["design"]
+
+
+def test_check_reports_badly_shaped_scenes():
+    from studio import storyboard as SB
+    sb = {"slug": "x", "title": "t", "film": "x", "label": "l", "disclaimer": "d", "recap": ["a"], "style": "cartoon",
+          "chars": chars(), "shots": {"a01": {"prompt": "p", "set": True, "who": None}},
+          "lines": [{"id": "A01", "spk": "tony", "text": "hi", "ex": 0.5, "cfg": 0.4}],
+          "beats": [{"lines": ["A01"], "shots": ["a01"], "mood": "build",
+                     "scene": {"who": {"tony": "left"}, "acts": {"A01": [["point"]]}, "moods": {"A01": ["x"]},
+                               "insert": {"kind": ["number"]}}}]}
+    errs = " ".join(SB.check(sb, repo="/nonexistent", draft=True))
+    assert "wrong shape: acts.A01" in errs
+
+
+def test_thumbnail_cast_member_and_set_picture(tmp_path):
+    """A concept naming "Tony" or the narrator, and a missing picked take, used to stop the thumbnail (KeyError) or
+    show the trailer a different set than the film."""
+    from studio import thumbnail as T
+    from engine.cartoon import set_picture
+    sb = {"chars": chars(), "lines": [{"id": "A01", "spk": "leo"}, {"id": "A02", "spk": "leo"}, {"id": "A03", "spk": "tony"}]}
+    assert T.cast_member(sb, "tony") == "tony" and T.cast_member(sb, "Tony") == "tony"
+    assert T.cast_member(sb, "narr") == "leo" and T.cast_member(sb, None) == "leo"
+    assert T.portrait(None, "nope", size=200).mode == "RGBA"
+    (tmp_path / "shots").mkdir()
+    Image.new("RGB", (8, 8)).save(tmp_path / "shots" / "a01_2.png")
+    assert set_picture(str(tmp_path), "a01", 0).endswith("a01_2.png") and set_picture(str(tmp_path), "a02") is None
+
+
+def test_release_frees_sets_the_story_returns_to_later(tmp_path):
+    from engine.cartoon import Director
+    sb = _sb_two(tmp_path)
+    sb["shots"]["b01"] = {"set": True}
+    beats = [{"t0": i * 10, "t1": i * 10 + 10, "shots": [sid], "lines": [("A01", i * 10 + 1, i * 10 + 2)],
+              "scene": {"who": {"tony": "left"}}} for i, sid in enumerate(["a01", "b01", "b01", "b01", "a01"])]
+    d = Director(sb, beats, {"a01": make_set(tmp_path, "a01"), "b01": make_set(tmp_path, "b01")}, {})
+    d.frame(5)
+    d.frame(25)
+    d.release(25)
+    assert d.sets["a01"].surface is None and d.sets["b01"].surface is not None
+    assert d.frame(45).mean() > 10  # (loaded again when the story comes back)
+
+
+def test_preview_size_frames(tmp_path):
+    """FAST=1 previews are 960x540: the cartoon frame used to stay 1920x1080 and the film crashed on the first frame."""
+    from engine.cartoon import Director
+    sb = _sb_two(tmp_path)
+    d = Director(sb, [{"t0": 0, "t1": 2, "shots": ["a01"], "lines": [("A02", 0.2, 1.5)],
+                       "scene": {"who": {"tony": "desk"}}}], {"a01": make_set(tmp_path, "a01")}, {})
+    assert d.frame(1.0, size=(960, 540)).shape == (540, 960, 3) and d.frame(1.0).shape == (1080, 1920, 3)

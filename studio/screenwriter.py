@@ -804,7 +804,9 @@ def merge_same_places(sb):
     for sid, s in sb["shots"].items():
         if not s.get("set"):
             continue
-        key = place_of(s.get("prompt", ""))
+        key = place_of(str(s.get("prompt") or ""))
+        if not key:  # (no description: we can't tell where it is, so it is never merged with another such set)
+            continue
         if key in first:
             remap[sid] = first[key]
         else:
@@ -834,6 +836,11 @@ def layout_cartoon(ch, rows, caps, chars, library, prefix, size=10):
     return beats, new_all
 
 
+def name_in(x, names):
+    """x is one of these names (a list or dict from the model is never a name, and would crash a set lookup)."""
+    return isinstance(x, str) and x in names
+
+
 def _layout_cartoon(ch, rows, caps, chars, library, prefix, cap):
     from engine.cartoon_spec import INSERTS, MOOD_NAMES, POSE_NAMES, SPOTS, LIGHTS
     lines = "\n".join(f"{r['id']} {(chars.get(r['spk'], {}) or {}).get('name') or 'Narrator'}: {r['line']}" for r in rows)
@@ -857,10 +864,15 @@ def _layout_cartoon(ch, rows, caps, chars, library, prefix, cap):
             continue
         if isinstance(r, list):
             r = next((x for x in r if isinstance(x, dict)), {})
+        if not isinstance(r, dict):  # (a bare string or number: ask again)
+            print(f"[screenwriter] layout {ch['n']}: answer is not JSON object", flush=True)
+            continue
         new, rename = {}, {}
-        for k, v in list((r.get("new_sets") or {}).items())[:cap + 1]:
+        ns = r.get("new_sets") if isinstance(r.get("new_sets"), dict) else {}
+        for k, v in list(ns.items())[:cap + 1]:
             if not isinstance(v, dict) or not v.get("prompt"):
                 continue
+            k = k.lower()  # ("B01" for "b01": line ids are upper case and the model mixes them up)
             kid = k
             if not k.startswith(prefix.lower()) or k in library or k in new:  # never overwrite an existing set
                 n = len(library) + len(new) + 1
@@ -874,9 +886,15 @@ def _layout_cartoon(ch, rows, caps, chars, library, prefix, cap):
                 rename[k] = same
                 continue
             new[kid] = {"prompt": prompt, "who": None, "set": True, "cam": "still",
-                        "light": v.get("light") if v.get("light") in LIGHTS else "day"}
+                        "light": v["light"] if name_in(v.get("light"), LIGHTS) else "day"}
         known = set(library) | set(new)
-        raw = [b for b in (r.get("scenes") or []) if isinstance(b, dict)] if isinstance(r.get("scenes"), list) else []
+        raw = r.get("scenes")
+        raw = [raw] if isinstance(raw, dict) else raw  # (one scene sent bare, not in a list)
+        raw = [b for b in raw if isinstance(b, dict)] if isinstance(raw, list) else []
+        for b in raw:  # the model sometimes sends one line id as a string, or other junk: keep only line ids
+            ls = b.get("lines")
+            ls = [ls] if isinstance(ls, str) else ls if isinstance(ls, list) else []
+            b["lines"] = [x for x in ls if isinstance(x, str)]
         if raw and not any(x in ids for b in raw for x in (b.get("lines") or [])) and \
                 sum(len(b.get("lines") or []) for b in raw) == len(ids):
             k = 0  # made-up line ids but the right number of lines: map them in order
@@ -887,10 +905,12 @@ def _layout_cartoon(ch, rows, caps, chars, library, prefix, cap):
         beats, placed = [], []
         last_set = None
         for b in raw:
-            bl = [x for x in (b.get("lines") or []) if x in ids and x not in placed]
-            st = rename.get(b.get("set"), b.get("set"))
-            if st not in known:
-                st = last_set
+            bl = list(dict.fromkeys(x for x in b["lines"] if x in ids and x not in placed))  # (each line once)
+            st = b.get("set") if isinstance(b.get("set"), str) else None  # (a list or dict here is junk)
+            st = st.lower() if st else st
+            st = rename.get(st, st)
+            if st not in known:  # an unknown set: the scene before's, else this answer's new set, else (last try)
+                st = last_set or next(iter(new), None) or (list(library)[-1] if library and attempt == 3 else None)
             if not bl or not st:
                 continue
             placed += bl
@@ -902,20 +922,22 @@ def _layout_cartoon(ch, rows, caps, chars, library, prefix, cap):
                 if sp_ in actors and sp_ not in who:
                     taken = " ".join(who.values())
                     who[sp_] = next((p for p in ("right", "left", "back_right") if p not in taken), "centre")
-            scene = {"who": dict(list(who.items())[:3])}
+            spk_ = {by_id[l]["spk"] for l in bl}  # (at most 3 people: the speakers are the ones kept)
+            scene = {"who": dict(sorted(who.items(), key=lambda kv: kv[0] not in spk_)[:3])}
             acts = b.get("acts") if isinstance(b.get("acts"), dict) else {}
             scene["acts"] = {l: [p for p in (acts.get(l) if isinstance(acts.get(l), list) else [acts.get(l)])
-                                 if p in POSE_NAMES][:3] for l in bl if acts.get(l)}
+                                 if name_in(p, POSE_NAMES)][:3] for l in bl if acts.get(l)}
+            scene["acts"] = {l: v for l, v in scene["acts"].items() if v}  # (no known gesture left: none)
             moods = b.get("moods") if isinstance(b.get("moods"), dict) else {}
-            scene["moods"] = {l: moods[l] for l in bl if moods.get(l) in MOOD_NAMES}
+            scene["moods"] = {l: moods[l] for l in bl if name_in(moods.get(l), MOOD_NAMES)}
             react = b.get("react") if isinstance(b.get("react"), dict) else {}
-            scene["react"] = {l: {a: m for a, m in v.items() if a in who and m in MOOD_NAMES}
+            scene["react"] = {l: {a: m for a, m in v.items() if a in who and name_in(m, MOOD_NAMES)}
                               for l, v in react.items() if l in bl and isinstance(v, dict)}
-            scene["enter"] = [a for a in (b.get("enter") or []) if a in who] if isinstance(b.get("enter"), list) else []
-            if b.get("screen") in ("chart", "code", "blank", "phone", "none"):
+            scene["enter"] = [a for a in b["enter"] if name_in(a, who)] if isinstance(b.get("enter"), list) else []
+            if name_in(b.get("screen"), ("chart", "code", "blank", "phone", "none")):
                 scene["screen"] = b["screen"]
             ins = b.get("insert")
-            if isinstance(ins, dict) and ins.get("kind") in INSERTS and ins.get("value") and len(bl) <= 2:
+            if isinstance(ins, dict) and name_in(ins.get("kind"), INSERTS) and ins.get("value") and len(bl) <= 2:
                 said = set().union(*(digits(by_id[l]["line"]) for l in bl))
                 if digits(str(ins["value"])) <= said:  # an insert never shows a number the lines don't say
                     scene["insert"] = {"kind": ins["kind"], "value": str(ins["value"])[:60]}
@@ -924,7 +946,7 @@ def _layout_cartoon(ch, rows, caps, chars, library, prefix, cap):
                 if main:
                     scene["who"] = {main: "centre"}
             beat = {"lines": bl, "shots": [st], "scene": {k: v for k, v in scene.items() if v},
-                    "mood": b.get("music") if b.get("music") in SB.MOODS else "build"}
+                    "mood": b["music"] if name_in(b.get("music"), SB.MOODS) else "build"}
             if b.get("caption"):
                 beat["caption"] = str(b["caption"])[:60]
             beats.append(beat)

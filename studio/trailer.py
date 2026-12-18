@@ -178,13 +178,13 @@ def cartoon_director(sb, tl, mix, sr, want=None):
     sound with Rhubarb (tools/rhubarb), or a talking rhythm when it isn't there."""
     import subprocess
     import tempfile
-    from engine.cartoon import Director, rough_cues
+    from engine.cartoon import Director, rough_cues, set_picture
     kdir = os.environ.get("KDIR", os.path.join(ROOT, "out", "k", "out"))
     pick = json.load(open(os.path.join(ROOT, "episodes", sb["slug"], "pick.json")))
     paths = {}
-    for sid, s in sb["shots"].items():
-        p = os.path.join(kdir, "shots", f"{sid}_{pick.get(sid, {}).get('take', 0)}.png")
-        if s.get("set") and os.path.exists(p):
+    for sid, s in sb["shots"].items():  # (the same picture the film used, even when the picked take is missing)
+        p = set_picture(kdir, sid, pick.get(sid, {}).get("take", 0)) if s.get("set") else None
+        if p:
             paths[sid] = p
     if not paths:  # the Kaggle sets aren't here (e.g. a later Shorts job): drawing would give black frames
         print(f"[trailer] no set pictures in {kdir}: cropping the film's picture instead", flush=True)

@@ -167,6 +167,16 @@ def check(sb, repo=ROOT, draft=False):
             elif shots[sh].get("who"):
                 errs.append(f"set {sh}: sets are empty places (no character in the picture)")
             sc = b.get("scene") or {}
+            if not isinstance(sc, dict):
+                errs.append(f"beat {i}: scene must be an object")
+                continue
+            shapes = {"who": dict, "acts": dict, "moods": dict, "react": dict, "enter": list}
+            bad = [k for k, t in shapes.items() if k in sc and not isinstance(sc[k], t)]
+            bad += [f"acts.{lid}" for lid, ps in (sc.get("acts") if isinstance(sc.get("acts"), dict) else {}).items()
+                    if not isinstance(ps, list) or not all(isinstance(p, str) for p in ps)]
+            if bad:  # (a hand edit with a string where a list goes: say so, rather than crash this check)
+                errs.append(f"beat {i}: scene fields have the wrong shape: {', '.join(bad)}")
+                continue
             for a in sc.get("who", {}):
                 if a not in chars or a == "narr":
                     errs.append(f"beat {i}: unknown actor '{a}'")
@@ -175,10 +185,10 @@ def check(sb, repo=ROOT, draft=False):
                     if p not in POSE_NAMES:
                         errs.append(f"beat {i}: unknown gesture '{p}'")
             for lid, m in sc.get("moods", {}).items():
-                if m not in MOOD_NAMES:
+                if not isinstance(m, str) or m not in MOOD_NAMES:
                     errs.append(f"beat {i}: unknown face '{m}'")
             ins = sc.get("insert")
-            if ins and (not isinstance(ins, dict) or ins.get("kind") not in INSERTS):
+            if ins and (not isinstance(ins, dict) or not isinstance(ins.get("kind"), str) or ins["kind"] not in INSERTS):
                 errs.append(f"beat {i}: unknown insert {ins}")
             if not sc.get("who") and not ins:
                 errs.append(f"beat {i}: nobody on stage")

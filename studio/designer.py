@@ -116,12 +116,12 @@ def design_cast(sb):
     for cid, c in sb["chars"].items():
         if cid == "narr":
             continue
-        if c.get("design"):
-            fixed[cid] = c["design"]
-        elif cid in bank:
-            fixed[cid] = bank[cid]
+        look = from_look(cid, c.get("desc") or (c.get("cast") or {}).get("face_prompt", ""))
+        own = c.get("design") if isinstance(c.get("design"), dict) and c.get("design") else bank.get(cid)
+        if isinstance(own, dict) and own:  # (a hand-written design may give only some fields: the rest from the look)
+            fixed[cid] = {**{k: v for k, v in look.items() if k != "_skin_free"}, **own}
         else:
-            fresh[cid] = from_look(cid, c.get("desc") or (c.get("cast") or {}).get("face_prompt", ""))
+            fresh[cid] = look
     allx = distinct({**fixed, **fresh})
     for cid, d in allx.items():
         sb["chars"][cid]["design"] = fixed.get(cid, d)

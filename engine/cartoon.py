@@ -17,6 +17,7 @@ two-shots between them, with slow pushes; narration stays wide. A vertical view 
     rgb = d.frame(t)                              # uint8 HxWx3 (1920x1080), or d.frame(t, vertical=True) (1080x1920)
 """
 import math
+import os
 import random
 import zlib
 
@@ -43,11 +44,48 @@ def h32(*xs):
 
 
 def design_of(c, young=False):
-    d = dict(c.get("design") or {})
+    d = dict(c.get("design") or {}) if isinstance(c.get("design"), dict) else {}
     if young:
         d.update(YOUNG)
-    return P.Design(**{k: (tuple(v) if isinstance(v, list) else v) for k, v in d.items()
-                       if k in P.Design.__dataclass_fields__})
+    base, out = P.Design(), {}
+    for k, v in d.items():  # a hand-edited design with a wrong value ("height": "tall") keeps the default, never
+        if k not in P.Design.__dataclass_fields__:  # crashes the render hours in
+            continue
+        v = tuple(v) if isinstance(v, list) else v
+        want = getattr(base, k)
+        if isinstance(want, tuple):
+            ok = isinstance(v, tuple) and len(v) == len(want) and all(isinstance(x, (int, float)) for x in v)
+        elif isinstance(want, bool):
+            ok = isinstance(v, bool)
+        elif isinstance(want, float):
+            ok = isinstance(v, (int, float)) and not isinstance(v, bool) and 0.3 <= v <= 3
+        else:
+            ok = isinstance(v, type(want))
+        if ok:
+            out[k] = v
+    return P.Design(**out)
+
+
+def clean_scene(sc):
+    """The scene with every field the shape the drawing expects (a hand edit or an old storyboard may have a string
+    where a list goes): wrong shapes are dropped, never crash a render."""
+    sc = sc if isinstance(sc, dict) else {}
+    out = dict(sc)
+    out["who"] = {a: p for a, p in sc["who"].items()} if isinstance(sc.get("who"), dict) else {}
+    acts = sc.get("acts") if isinstance(sc.get("acts"), dict) else {}
+    out["acts"] = {l: [p for p in ([v] if isinstance(v, str) else v if isinstance(v, list) else []) if isinstance(p, str)]
+                   for l, v in acts.items()}
+    moods = sc.get("moods") if isinstance(sc.get("moods"), dict) else {}
+    out["moods"] = {l: m for l, m in moods.items() if isinstance(m, str)}
+    react = sc.get("react") if isinstance(sc.get("react"), dict) else {}
+    out["react"] = {l: {a: m for a, m in v.items() if isinstance(m, str)} for l, v in react.items() if isinstance(v, dict)}
+    enter = sc.get("enter")
+    out["enter"] = [enter] if isinstance(enter, str) else [a for a in enter if isinstance(a, str)] \
+        if isinstance(enter, list) else []
+    for k in ("screen", "light"):
+        if not isinstance(sc.get(k), str):
+            out.pop(k, None)
+    return out
 
 
 def resolve_spots(who):
@@ -89,17 +127,18 @@ class Scene:
     """One beat on one set."""
 
     def __init__(self, sb, beat, set_surface, cues):
-        sc = beat.get("scene") or {}
+        sc = clean_scene(beat.get("scene"))
         self.sc = sc
         self.t0, self.t1 = beat["t0"], beat["t1"]
-        self.lines = [(lid, vs, ve) for lid, vs, ve in beat["lines"]]
+        self.lines = [(lid, vs, max(vs, ve)) for lid, vs, ve in beat.get("lines") or []]
         self.spk = {l["id"]: l["spk"] for l in sb["lines"]}
         self.bg = set_surface
         shot = sb["shots"].get(beat["shots"][0], {})
-        self.light = LIGHTS.get(sc.get("light") or shot.get("light", ""))
+        lt = sc.get("light") or shot.get("light")
+        self.light = LIGHTS.get(lt) if isinstance(lt, str) else None
         self.cues = cues
         chars = sb["chars"]
-        spots = resolve_spots({a: s for a, s in (sc.get("who") or {}).items() if a in chars and a != "narr"})
+        spots = resolve_spots({a: s for a, s in sc["who"].items() if a in chars and a != "narr"})
         self.actors = {}
         for aid, (spot, young) in spots.items():
             x, y, h, seated = SPOTS[spot]
@@ -109,13 +148,12 @@ class Scene:
             others = [o["x"] for k, o in self.actors.items() if k != aid]
             tx = sum(others) / len(others) if others else 0.5
             a["facing"] = 1 if tx >= a["x"] else -1
-            if aid in (sc.get("enter") or []) and not a["seated"]:
+            if aid in sc["enter"] and not a["seated"]:
                 a["from"] = -0.15 if a["x"] < 0.5 else 1.15
         self.main = next(iter(self.actors), None)
         self.shots = self._direct()
         ins = sc.get("insert")
-        self.insert = ins if isinstance(ins, dict) and ins.get("kind") in INSERTS else None
-        self.last_pose = {}
+        self.insert = ins if isinstance(ins, dict) and isinstance(ins.get("kind"), str) and ins["kind"] in INSERTS else None
 
     # ------------------------------------------------------------ camera
     def face(self, aid):
@@ -189,6 +227,11 @@ class Scene:
         return z, min(1 - hw, max(hw, cx)), min(1 - hh, max(hh, cy))
 
     # ------------------------------------------------------------ drawing
+    def line_before(self, lid):
+        ids = [l[0] for l in self.lines]
+        i = ids.index(lid) if lid in ids else 0
+        return self.lines[i - 1] if i > 0 else None
+
     def line_at(self, t):
         cur = None
         for lid, vs, ve in self.lines:
@@ -198,13 +241,13 @@ class Scene:
 
     def pose_for(self, aid, lid, tl, dur):
         spk = self.spk.get(lid)
-        acts = self.sc.get("acts") or {}
+        acts = self.sc["acts"]
         a = self.actors[aid]
-        if spk == aid or (spk not in self.actors and aid == self.main):
+        if lid is not None and (spk == aid or (spk not in self.actors and aid == self.main)):
             seq = [p for p in (acts.get(lid) or []) if p in POSE_NAMES][:4]
             if not seq:
                 seq = ["type"] if a["seated"] and spk != aid else \
-                    [TALK_POSES[h32(lid, k) % 3] for k in range(1 + int(dur // 2.5))][:3]
+                    [TALK_POSES[h32(lid, k) % 3] for k in range(1 + int(max(0.0, dur) // 2.5))][:3]
         else:
             seq = ["type"] if a["seated"] and h32(aid, lid) % 3 == 0 else [LISTEN_POSES[h32(aid, lid) % 4]]
         return S.pose_at(seq, max(0.0, tl), max(0.6, dur))
@@ -212,9 +255,9 @@ class Scene:
     def mood_for(self, aid, lid):
         spk = self.spk.get(lid)
         if spk == aid or (spk not in self.actors and aid == self.main):
-            m = (self.sc.get("moods") or {}).get(lid)
+            m = self.sc["moods"].get(lid)
         else:
-            m = ((self.sc.get("react") or {}).get(lid) or {}).get(aid)
+            m = self.sc["react"].get(lid, {}).get(aid)
         return m if m in MOOD_NAMES else "neutral"
 
     def _x(self, a, ts):
@@ -238,13 +281,12 @@ class Scene:
         for aid, a in sorted(self.actors.items(), key=lambda kv: kv[1]["y"]):
             x, walk = self._x(a, ts)
             s = a["h"] * H / UNITS_TALL
-            target = self.pose_for(aid, lid, tl, dur)
-            prev = self.last_pose.get(aid)
-            if prev is not None and prev[0] != lid and 0 <= tl < 0.45:  # ease into the new line's gesture
-                pose = P.blend(prev[1], target, tl / 0.45)
-            else:
-                pose = target
-                self.last_pose[aid] = (lid, target)
+            pose = self.pose_for(aid, lid, tl, dur)
+            prev = self.line_before(lid)
+            if prev is not None and 0 <= tl < 0.45:  # ease into the new line's gesture from where the last one ended
+                # (worked out from the times, not remembered from the frame before: film parts, trailers and
+                # thumbnails draw moments out of order and must get the same picture)
+                pose = P.blend(self.pose_for(aid, prev[0], prev[2] - prev[1], prev[2] - prev[1]), pose, tl / 0.45)
             if walk is not None:
                 pose = dict(P.POSES["idle"])
                 pose["ly"] += math.sin(walk) * 22
@@ -362,19 +404,23 @@ class Director:
             self.add(b)
 
     def add(self, b):
-        """Adds a beat's scene (None if it has no lines or no painted set). Sets are loaded on first use."""
-        if not b.get("shots") or b["shots"][0] not in self.set_paths or not b.get("lines"):
+        """Adds a beat's scene (None if it has no set). A beat with no lines (a pause) still shows its set and
+        people. A set whose picture is missing gets a plain backdrop (never a black hole). Sets load on first use."""
+        if not b.get("shots"):
             return None
         sid = b["shots"][0]
         if sid not in self.sets:
-            self.sets[sid] = _LazySet(self.set_paths[sid])
+            if sid not in self.set_paths:
+                print(f"[cartoon] set {sid}: no picture, using a plain backdrop", flush=True)
+            self.sets[sid] = _LazySet(self.set_paths.get(sid))
         sc = Scene(self.sb, b, self.sets[sid], self.cues)
         self.scenes.append(sc)
         return sc
 
     def release(self, t):
-        """Frees set pictures not needed after time t (long films keep memory low)."""
-        need = {id(s.bg) for s in self.scenes if s.t1 + 1 >= t}
+        """Frees set pictures not on screen around time t (long films keep memory low). A set the story returns to
+        much later is loaded again then (a fraction of a second), rather than held in memory all film long."""
+        need = {id(s.bg) for s in self.scenes if s.t1 + 1 >= t and s.t0 - 2 <= t}
         for ls in self.sets.values():
             if id(ls) not in need:
                 ls.surface = ls._soft = None
@@ -394,6 +440,7 @@ class Director:
             self.ctx[(fw, fh)] = cairo.Context(self.surf[(fw, fh)])
         surf, ctx = self.surf[(fw, fh)], self.ctx[(fw, fh)]
         sc = scene or self.scene_at(t)
+        ctx.set_operator(cairo.OPERATOR_OVER)  # (a clean start: nothing left over from the frame before)
         ctx.set_source_rgb(0, 0, 0)
         ctx.paint()
         if sc is None:
@@ -442,17 +489,28 @@ class _LazySet:
 
     def get(self):
         if self.surface is None:
-            self.surface = load_set(self.path)
+            try:
+                self.surface = load_set(self.path)
+            except Exception as e:  # (a broken or missing picture: a plain backdrop, not a crashed film)
+                print(f"[cartoon] set {self.path}: {type(e).__name__}, using a plain backdrop", flush=True)
+                self.surface = plain_set()
         return self.surface
 
     def soft(self):
         if self._soft is None:
-            self._soft = soft_set(self.path)
+            try:
+                self._soft = soft_set(self.path)
+            except Exception:  # (broken or missing picture: the plain backdrop, unblurred)
+                self._soft = self.get()
         return self._soft
 
     def info(self):
         if self._info is None:
-            self._info = set_info(self.path)
+            try:
+                self._info = set_info(self.path)
+            except Exception:  # (broken or missing picture: neutral light, plain wood)
+                self._info = {"side": 1, "rim": (1.0, 1.0, 1.0), "rim_k": 0.0, "tone": (0.5, 0.5, 0.5),
+                              "desk": (0.55, 0.38, 0.25)}
         return self._info
 
 
@@ -486,19 +544,47 @@ def _rim(ctx, body, info, s):
     ctx.paint()
 
 
+def plain_set():
+    """A soft dark-blue gradient wall and floor, for a set whose picture is missing."""
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, 480, 270)
+    ctx = cairo.Context(s)
+    g = cairo.LinearGradient(0, 0, 0, 270)
+    g.add_color_stop_rgb(0, 0.30, 0.34, 0.45)
+    g.add_color_stop_rgb(0.72, 0.22, 0.25, 0.34)
+    g.add_color_stop_rgb(0.721, 0.30, 0.27, 0.26)
+    g.add_color_stop_rgb(1, 0.24, 0.21, 0.20)
+    ctx.set_source(g)
+    ctx.paint()
+    s.flush()
+    return s
+
+
 def _rgb(surf, fw, fh):
     surf.flush()
     a = np.frombuffer(surf.get_data(), np.uint8).reshape(fh, fw, 4)
     return a[:, :, 2::-1].copy()
 
 
+def set_picture(kdir, sid, take=0):
+    """The painted set's picture from a Kaggle output folder: the picked take, else any take of it (else None).
+    The film, the trailer and the thumbnail all use this, so they show the same picture."""
+    d = os.path.join(kdir, "shots")
+    p = os.path.join(d, f"{sid}_{take}.png")
+    if os.path.exists(p):
+        return p
+    alts = sorted(x for x in (os.listdir(d) if os.path.isdir(d) else []) if x.startswith(sid + "_")
+                  and x.endswith(".png") and "_depth" not in x and "_cut" not in x)
+    return os.path.join(d, alts[0]) if alts else None
+
+
 def load_set(path):
-    """A set picture as a cairo surface (kept at most 1.6x the frame wide to save memory)."""
+    """A set picture as a cairo surface (kept at most 1.6x the frame wide and tall to save memory: it is stretched
+    to the frame anyway, and a very tall picture kept full size could fill the machine's memory)."""
     from PIL import Image
     im = Image.open(path).convert("RGB")
-    if im.width > W * 1.6:
-        k = W * 1.6 / im.width
-        im = im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS)
+    if im.width > W * 1.6 or im.height > H * 1.6:
+        k = min(W * 1.6 / im.width, H * 1.6 / im.height)
+        im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.LANCZOS)
     a = np.asarray(im)
     bgra = np.dstack([a[..., 2], a[..., 1], a[..., 0], np.full(a.shape[:2], 255, np.uint8)])
     buf = bytearray(bgra.tobytes())

@@ -537,15 +537,9 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
     if CARTOON:
         from engine.cartoon import Director, rough_cues
 
-        def set_path(sid):
-            take = str(pick.get(sid, {}).get("take", 0))
-            p = os.path.join(kdir, "shots", f"{sid}_{take}.png")
-            if not os.path.exists(p):  # (any take of it rather than a black hole)
-                alts = sorted(x for x in os.listdir(os.path.join(kdir, "shots")) if x.startswith(sid + "_")
-                              and x.endswith(".png") and "_depth" not in x)
-                p = os.path.join(kdir, "shots", alts[0]) if alts else None
-            return p
-        set_paths = {sid: set_path(sid) for sid, s in SBD["shots"].items() if s.get("set")}
+        from engine.cartoon import set_picture  # (the picked take, else any take of it rather than a black hole)
+        set_paths = {sid: set_picture(kdir, sid, pick.get(sid, {}).get("take", 0))
+                     for sid, s in SBD["shots"].items() if s.get("set")}
         set_paths = {k: v for k, v in set_paths.items() if v}
         director = Director(SBD, [], set_paths, {})
     clips = []  # [t0, t1, kind, obj, beat index]

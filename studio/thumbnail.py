@@ -518,8 +518,24 @@ def pick_set(sb, words):
         if b.get("shots") and b["shots"][0] in sets:
             use[b["shots"][0]] = use.get(b["shots"][0], 0) + len(b.get("lines", []))
     want = set(re.findall(r"[a-z]{4,}", (words or "").lower()))
-    return max(sets, key=lambda k: (len(want & set(re.findall(r"[a-z]{4,}", sets[k]["prompt"].lower()))),
+    return max(sets, key=lambda k: (len(want & set(re.findall(r"[a-z]{4,}", str(sets[k].get("prompt") or "").lower()))),
                                     use.get(k, 0)))
+
+
+def cast_member(sb, who):
+    """A concept's "who" as a character id: the id, or a name ("Tony"), else the person who speaks most (a plan
+    naming the narrator or someone not in the film must not stop the thumbnail)."""
+    chars = {k: c for k, c in sb["chars"].items() if k != "narr"}
+    if who in chars:
+        return who
+    by_name = {str(c.get("name") or "").lower(): k for k, c in chars.items()}
+    if str(who or "").lower() in by_name:
+        return by_name[str(who).lower()]
+    count = {}
+    for l in sb.get("lines", []):
+        if l.get("spk") in chars:
+            count[l["spk"]] = count.get(l["spk"], 0) + 1
+    return max(chars, key=lambda k: count.get(k, 0)) if chars else None
 
 
 def cartoon_pieces(slug, kdir, pdir):
@@ -535,20 +551,19 @@ def cartoon_pieces(slug, kdir, pdir):
         cid, key = it["id"].split("_", 1)
         c = concepts[cid]
         if it["kind"] == "bg":
+            from engine.cartoon import set_picture
             sid = pick_set(sb, c.get("scene_after") if key == "bg2" else c.get("scene"))
-            src = os.path.join(kdir, "shots", f"{sid}_{pick.get(sid, {}).get('take', 0)}.png")
-            if not os.path.exists(src):  # (any take of the set rather than no thumbnail at all, as the cut does)
-                alts = sorted(f for f in os.listdir(os.path.join(kdir, "shots")) if f.startswith(sid + "_")
-                              and f.endswith(".png") and "_depth" not in f)
-                src = os.path.join(kdir, "shots", alts[0]) if alts else src
+            src = set_picture(kdir, sid, pick.get(sid, {}).get("take", 0))
+            if src is None:
+                raise SystemExit(f"[thumbnail] no picture of set {sid} in {kdir}")
             Image.open(src).convert("RGB").save(os.path.join(pdir, "thumb", f"{it['id']}_0.png"))
         elif it["kind"] == "char":
-            who = it.get("who") or c["who"]
+            who = cast_member(sb, it.get("who") or c.get("who"))
             emo = {"before": c.get("emotion_before", "worried"), "char2": c.get("emotion2", "doubtful")}.get(
                 key, c.get("emotion", "quiet_shock"))
             side = c.get("side", "right")
             facing = -1 if (side == "right") == (key != "char2") else 1
-            portrait(sb["chars"][who]["design"], emo, facing).save(os.path.join(pdir, "thumb", f"{it['id']}_0_cut.png"))
+            portrait((sb["chars"].get(who) or {}).get("design"), emo, facing).save(os.path.join(pdir, "thumb", f"{it['id']}_0_cut.png"))
     return pdir
 
 
