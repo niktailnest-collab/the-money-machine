@@ -318,9 +318,10 @@ def build(c, pieces, accent):
         text_block(canvas, c["words"], (tx[0], 70, tx[1] + 40, 230), align="left" if side == "right" else "right",
                    accent=accent, max_size=130)
     elif lay == "two_characters":
-        place(canvas, cut(pieces["char2"]), H * 1.0, W * (0.21 if side == "right" else 0.79), top=H * 0.10,
+        # (lower and to the sides, so the words in the middle never cross a face)
+        place(canvas, cut(pieces["char2"]), H * 0.86, W * (0.17 if side == "right" else 0.83), top=H * 0.26,
               rim=(150, 200, 255))
-        place(canvas, cut(pieces["char"]), H * 1.04, W * (0.79 if side == "right" else 0.21), top=H * 0.07,
+        place(canvas, cut(pieces["char"]), H * 0.9, W * (0.83 if side == "right" else 0.17), top=H * 0.22,
               rim=rim)
         text_block(canvas, c["words"], (W * 0.34, 40, W * 0.66, 330), align="center", accent=accent, max_size=120)
     elif lay == "before_after":

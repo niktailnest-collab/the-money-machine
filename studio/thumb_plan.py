@@ -230,7 +230,9 @@ def plan(slug, seed=None):
     for c in cs:
         if c["id"] in bad:
             c.pop("number", None)
-            c["words"] = sb["title"].upper() if c["layout"] != "face_only" else ""
+            # a safe, short fallback: the title's first part ("TONY DINH"), never the whole long title over faces
+            safe = re.split(r"[:|\-–—]", sb["title"])[0].strip().upper().split()[:TF["rules"]["max_words"]]
+            c["words"] = " ".join(safe) if c["layout"] != "face_only" else ""
     out = {"slug": slug, "title": sb["title"], "seed": sb.get("seed", 3100) + 4000,
            "chars": {k: {"desc": x.get("desc", ""), "face": x.get("face"), "design": x.get("design")}
                      for k, x in sb["chars"].items() if drawn(x)},
