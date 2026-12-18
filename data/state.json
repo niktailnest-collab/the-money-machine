@@ -165,12 +165,13 @@
     "2026-12-18T13:36:19Z thumb_plan",
     "2026-12-18T13:38:43Z waiting_retry",
     "2026-12-18T13:45:13Z thumb_plan",
-    "2026-12-18T13:51:43Z thumb_make"
+    "2026-12-18T13:51:43Z thumb_make",
+    "2026-12-18T13:58:12Z film_review"
    ],
-   "step": "thumb_make",
-   "since": "2026-12-18T13:51:43Z",
-   "run": 50309059387,
-   "waiting": null,
+   "step": "film_review",
+   "since": "2026-12-18T13:58:12Z",
+   "run": null,
+   "waiting": "your OK on the film",
    "notes": "",
    "note": "rebuilding the research and script writer first (audit 15 Dec)",
    "kaggle_args": [
@@ -187,7 +188,8 @@
    "kaggle_tag": "kaggle-film-typingmind-71",
    "film_tag": "film-typingmind-14",
    "thumb_kaggle_tag": "kaggle-film-typingmind-68 kaggle-film-typingmind-69 kaggle-film-typingmind-70 kaggle-film-typingmind-71",
-   "fails": 0
+   "fails": 0,
+   "thumbs_tag": "thumbs-typingmind-4"
   },
   "photo-ai": {
    "name": "Pieter Levels",
