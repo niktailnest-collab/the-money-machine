@@ -357,12 +357,25 @@ def test_thumbnail_plan_survives_concepts_with_missing_or_odd_fields(monkeypatch
 
 def test_inspector_turns_findings_into_safe_actions_and_plain_words():
     from studio import inspector as I
-    probs = [{"where": "film", "kind": "people", "set": "a01", "severity": 3, "what": "a man in the office"},
-             {"where": "film", "kind": "people", "set": "zz", "severity": 3},  # not a set of this film
-             {"where": "film", "kind": "cutoff", "set": "a02", "severity": 3, "what": "face behind a laptop"},
-             {"where": "thumb", "kind": "face", "severity": 2, "what": "words over Tony's face"},
-             {"where": "short", "kind": "text", "set": "a02", "severity": 1}]
+    probs = [{"where": "set", "kind": "people", "set": "a01", "severity": 3, "what": "a man in the office"},
+             {"where": "set", "kind": "people", "set": "zz", "severity": 3},  # not a set of this film
+             {"where": "film", "kind": "blank", "severity": 3, "what": "a blank frame at 1:02"},
+             {"where": "thumb", "kind": "face", "severity": 2, "what": "words over Tony's face"}]
     a = I.actions(probs, {"a01", "a02"})
-    assert a == {"repaint": ["a01"], "recut": False, "rethumb": True}
-    s = I.summary({"problems": probs, "missed": ["the Short"]})
-    assert "In the film: a man in the office" in s and "the Short" in s and "severity" not in s
+    assert a == {"repaint": ["a01"], "recut": False, "rethumb": True}  # one blank frame isn't worth a new cut
+    s = I.summary({"problems": probs, "missed": ["thumbnail 3"]})
+    assert "In a background: a man in the office" in s and "thumbnail 3" in s and "severity" not in s
+    assert I.yes({"person": "True"}, "person") and not I.yes({"person": False}, "person")
+
+
+def test_inspector_spots_blank_frames_in_code():
+    import io as _io
+    from studio import inspector as I
+    b = _io.BytesIO()
+    Image.new("RGB", (64, 36), (0, 0, 0)).save(b, "PNG")
+    assert I.blank(b.getvalue())
+    b = _io.BytesIO()
+    im = Image.new("RGB", (64, 36), (90, 120, 160))
+    im.paste((250, 240, 200), (10, 10, 40, 30))
+    im.save(b, "PNG")
+    assert not I.blank(b.getvalue())
