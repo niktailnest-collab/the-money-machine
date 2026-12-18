@@ -168,12 +168,13 @@
     "2026-12-18T13:51:43Z thumb_make",
     "2026-12-18T13:58:12Z film_review",
     "2026-12-18T14:00:24Z thumb_plan",
-    "2026-12-18T14:05:01Z thumb_make"
+    "2026-12-18T14:05:01Z thumb_make",
+    "2026-12-18T14:09:32Z film_review"
    ],
-   "step": "thumb_make",
-   "since": "2026-12-18T14:05:01Z",
-   "run": 50311383103,
-   "waiting": null,
+   "step": "film_review",
+   "since": "2026-12-18T14:09:32Z",
+   "run": null,
+   "waiting": "your OK on the film",
    "notes": "",
    "note": "rebuilding the research and script writer first (audit 15 Dec)",
    "kaggle_args": [
@@ -190,7 +191,7 @@
    "kaggle_tag": "kaggle-film-typingmind-71",
    "film_tag": "film-typingmind-14",
    "thumb_kaggle_tag": "kaggle-film-typingmind-68 kaggle-film-typingmind-69 kaggle-film-typingmind-70 kaggle-film-typingmind-71",
-   "thumbs_tag": "thumbs-typingmind-4",
+   "thumbs_tag": "thumbs-typingmind-5",
    "fails": 0
   },
   "photo-ai": {
