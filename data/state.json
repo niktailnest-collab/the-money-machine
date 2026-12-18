@@ -139,45 +139,20 @@
     "2026-12-18T05:18:29Z cast",
     "2026-12-18T05:53:11Z draft",
     "2026-12-18T06:13:41Z judge",
-    "2026-12-18T06:18:04Z draft"
+    "2026-12-18T06:18:04Z draft",
+    "2026-12-18T06:24:42Z draft"
    ],
    "step": "draft",
-   "since": "2026-12-18T06:18:04Z",
-   "run": 50238869174,
+   "since": "2026-12-18T06:24:42Z",
+   "run": 50239762658,
    "waiting": null,
    "notes": "",
    "note": "rebuilding the research and script writer first (audit 15 Dec)",
-   "cast_tag": "kaggle-cast-typingmind-64",
-   "cast_picks": {
-    "tony": [
-     1,
-     1
-    ],
-    "leo": [
-     1,
-     1
-    ]
-   },
-   "kaggle_tags": [
-    "kaggle-film-typingmind-51",
-    "kaggle-film-typingmind-52",
-    "kaggle-film-typingmind-53",
-    "kaggle-film-typingmind-56",
-    "kaggle-film-typingmind-57",
-    "kaggle-film-typingmind-58"
-   ],
-   "kaggle_tag": "kaggle-film-typingmind-58",
    "kaggle_args": [
     "write",
     "",
     ""
-   ],
-   "film_tag": "film-typingmind-11",
-   "qa_repainted": true,
-   "thumb_kaggle_tag": "kaggle-thumb-typingmind-60",
-   "thumbs_tag": "thumbs-typingmind-2",
-   "fails": 0,
-   "auto_rewrites": 1
+   ]
   },
   "photo-ai": {
    "name": "Pieter Levels",
