@@ -183,3 +183,25 @@ def test_cartoon_film_builds_thumbnails_from_its_own_sets(world, monkeypatch):
     assert world.steps_of(SLUG) == [s for s in LIFECYCLE if s != "thumb_paint"]
     thumb = world.file("episodes/THUMB").splitlines()
     assert thumb[0] == SLUG and thumb[2] == "cartoon" and thumb[1].startswith("kaggle-film-")
+
+
+def test_final_check_repaints_a_bad_set_once_then_tells_the_owner(world):
+    """The final inspector (18 Dec 2026) finds a person painted into a set: repaint it, redo the film, check
+    again; if it still finds something, the owner gets the film with a plain note instead of a loop."""
+    world.inspection = {"problems": [{"where": "film", "kind": "people", "set": "a01", "severity": 3,
+                                      "what": "a man is painted into the office"}],
+                        "actions": {"repaint": ["a01"], "recut": False, "rethumb": False}, "missed": []}
+    start(world)
+    world.simulate(300, until=step_is(SLUG, "done", "stopped"))
+    steps = world.steps_of(SLUG)
+    assert steps.count("inspect") == 2 and steps.count("paint") == 2 and steps[-1] == "done", (" ".join(steps), [m[:80] for m in world.owner_messages() if "check" in m or "🔧" in m])
+    assert any("couldn't fix" in m and "painted into the office" in m for m in world.owner_messages())
+
+
+def test_final_check_that_cannot_run_never_holds_the_film_back(make_world):
+    from fakeworld import Scenario
+    world = make_world(scenario=Scenario(plan={"inspect": "fail"}))
+    start(world)
+    world.simulate(300, until=step_is(SLUG, "done", "stopped"))
+    assert world.video(SLUG)["step"] == "done", world.steps_of(SLUG)
+    assert any("couldn't run" in m for m in world.owner_messages())

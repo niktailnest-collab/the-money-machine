@@ -50,7 +50,7 @@ NOW = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0, tzinfo
 SITE = "https://niktailnest-collab.github.io/the-money-machine/"  # the owner's studio website (site/, GitHub Pages)
 SITE_DIRTY = {"on": False}  # something new to review: rebuild the website at the end of this round
 # the longest a step's run may take (its workflow's own limits): past this + 1 h it is cancelled and retried
-STEP_TIMEOUT_H = {"draft": 13, "judge": 6, "write": 6, "thumb_plan": 6, "thumb_paint": 13, "thumb_make": 2,
+STEP_TIMEOUT_H = {"inspect": 3, "draft": 13, "judge": 6, "write": 6, "thumb_plan": 6, "thumb_paint": 13, "thumb_make": 2,
                   "research": 6, "cast": 13, "paint": 13, "pick": 2, "cut": 6, "upload": 2, "clip": 6}
 
 
@@ -231,7 +231,34 @@ def start_kaggle(st, slug, job, lines="", shots="", fetch=False):
     write_file("kaggle/RUN", f"{job}\n{slug}\n{lines}\n{shots}\n{'fetch' if fetch else ''}\n")
     v["kaggle_args"] = [job, lines, shots]  # a retry repeats exactly this job (not a whole new film)
     commit_push(f"Conductor: Kaggle {job} for {slug}")
-    set_step(v, {"cast": "cast", "thumb": "thumb_paint", "write": "draft"}.get(job, "paint"), dispatch("kaggle_run.yml"))
+    set_step(v, {"cast": "cast", "thumb": "thumb_paint", "write": "draft", "inspect": "inspect"}.get(job, "paint"),
+             dispatch("kaggle_run.yml"))
+
+
+def start_inspect(st, slug):
+    """The final inspector on the Kaggle GPU (studio/inspector.py): the film, its Short and its thumbnails."""
+    v = st["videos"][slug]
+    v["inspect_round"] = v.get("inspect_round", 0) + 1
+    start_kaggle(st, slug, "inspect", lines=v["film_tag"], shots=v.get("thumbs_tag") or "")
+
+
+def send_review(v, slug, note=""):
+    """The film goes to the owner: the link, the thumbnails, and in plain words anything still not right."""
+    d = os.path.join(ROOT, "episodes", slug)
+    tag = v["film_tag"]
+    try:
+        ch = json.load(open(os.path.join(d, "thumb_choice.json")))
+        say(f"🖼 Thumbnails ready (AI pick: {ch['chosen']} - {ch['judge'].get('why', '')}):\n"
+            f"https://github.com/{REPO}/releases/tag/{v.get('thumbs_tag')}\n"
+            + "\n".join(f"{o['n']}. {o['layout']}: {o.get('words') or '(no text)'}" for o in ch["options"]))
+    except Exception as e:
+        print(f"[conductor] thumbnail summary: {e}", flush=True)
+    say(f"🎬 {v.get('title', slug)} is ready to watch: the film, its Shorts, thumbnails and description.\n"
+        f"👉 Watch and approve it here (ready in a few minutes): {SITE}\n"
+        f"(originals: https://github.com/{REPO}/releases/tag/{tag})"
+        + (f"\n\n🔎 The final check noticed (it couldn't fix these by itself):\n{note}\nYou decide: Approve, "
+           "Make it again, or No." if note else "\n🔎 The final check found nothing to fix."))
+    set_step(v, "film_review", waiting="your OK on the film")
 
 
 def start_pick(st, slug, tag):
@@ -292,7 +319,7 @@ def retry(st, slug):
      "cast": lambda: start_kaggle(st, slug, "cast"), "paint": lambda: start_kaggle(st, slug, *(v.get("kaggle_args") or ["film", "", ""]),
                                    fetch=v.pop("fetch_kernel", False)),
      "thumb_plan": lambda: start_thumb_plan(st, slug), "thumb_paint": lambda: start_kaggle(st, slug, "thumb"),
-     "thumb_make": lambda: start_thumb_make(st, slug),
+     "thumb_make": lambda: start_thumb_make(st, slug), "inspect": lambda: start_inspect(st, slug),
      "upload": lambda: (write_file("episodes/UPLOAD", f"{slug}\n{v['film_tag']}\n{v.get('thumbs_tag', '')}\n# {NOW}\n"),
                         commit_push(f"Conductor: upload {slug}"),
                         set_step(v, "upload", dispatch("film_upload.yml")))}
@@ -302,7 +329,7 @@ def retry(st, slug):
 
 
 RETRYABLE = ("research", "write", "draft", "judge", "pick", "cut", "cast", "paint", "thumb_plan", "thumb_paint",
-             "thumb_make", "upload")
+             "thumb_make", "inspect", "upload")
 
 
 def mark_rewrites(d, problems):
@@ -362,6 +389,10 @@ def watch_jobs(st):
 
 def count_failure(v, slug):
     """A step failed: retry soon, then daily; after 3 days drop the video (nobody is there to fix it)."""
+    if v.get("step") == "inspect":  # the final check is a bonus: never hold the film back because it couldn't run
+        send_review(v, slug, "• The automatic final check couldn't run this time (the free GPU was busy or "
+                             "used up), so please look a little more carefully.")
+        return
     v["fails"] = v.get("fails", 0) + 1
     if v["fails"] <= 3:  # usually a hiccup or the free AI's daily limit: wait, then try again
         wait = [0, 30, 90, 240][v["fails"]]
@@ -710,15 +741,44 @@ def advance(st, slug):
         start_thumb_make(st, slug)
     elif v["step"] == "thumb_make":
         v["thumbs_tag"] = latest_release(f"thumbs-{slug}")
-        tag = v["film_tag"]
-        ch = json.load(open(os.path.join(d, "thumb_choice.json")))
-        say(f"🖼 Thumbnails ready (AI pick: {ch['chosen']} - {ch['judge'].get('why', '')}):\n"
-            f"https://github.com/{REPO}/releases/tag/{v['thumbs_tag']}\n"
-            + "\n".join(f"{o['n']}. {o['layout']}: {o.get('words') or '(no text)'}" for o in ch["options"]))
-        say(f"🎬 {v.get('title', slug)} is ready to watch: the film, its Shorts, thumbnails and description.\n"
-            f"👉 Watch and approve it here (ready in a few minutes): {SITE}\n"
-            f"(originals: https://github.com/{REPO}/releases/tag/{tag})")
-        set_step(v, "film_review", waiting="your OK on the film")
+        json.load(open(os.path.join(d, "thumb_choice.json")))  # (no choice file = the step really failed: retried)
+        if v.get("kind") != "tool_short" and v.get("inspect_round", 0) < 2:  # look before the owner does
+            start_inspect(st, slug)
+            return
+        send_review(v, slug, v.pop("inspect_note", ""))
+    elif v["step"] == "inspect":
+        import zipfile
+        from studio import inspector
+        tag = latest_release(f"kaggle-inspect-{slug}", v.get("since"))
+        insp = {}
+        if tag:
+            tmp = "/tmp/inspect_dl"
+            gh("release", "download", tag, "--repo", REPO, "-p", "outputs.zip", "-D", tmp, "--clobber")
+            z = zipfile.ZipFile(os.path.join(tmp, "outputs.zip"))
+            if "out/inspection.json" in z.namelist():
+                insp = json.loads(z.read("out/inspection.json"))
+                open(os.path.join(d, "inspection.json"), "w").write(json.dumps(insp, indent=1, ensure_ascii=False))
+                commit_push(f"Conductor: final check of {slug}")
+        if not insp:
+            count_failure(v, slug)  # (-> straight to the owner, with a note)
+            return
+        act = insp.get("actions") or {}
+        first = v.get("inspect_round", 1) < 2
+        if first and (act.get("repaint") or act.get("recut")):
+            v.pop("thumbs_tag", None)  # (after the new cut: new thumbnails from the new sets, then the check again)
+        if first and act.get("repaint"):  # a painted set has a person, gibberish or a logo: repaint, then all again
+            v["qa_repainted"] = True
+            say(f"🔧 {v.get('title', slug)}: the final check found a problem in "
+                f"{len(act['repaint'])} background picture(s); repainting them and redoing the film (about 2 hours).")
+            start_kaggle(st, slug, "film", lines="none", shots=",".join(act["repaint"]))
+            return
+        if first and act.get("recut"):
+            start_cut(st, slug)
+            return
+        if first and act.get("rethumb"):
+            start_thumb_plan(st, slug)
+            return
+        send_review(v, slug, inspector.summary(insp))
 
 
 # ---------------------------------------------------------------- owner commands
@@ -1524,6 +1584,7 @@ def _adopt_one(st, x):
                 v.pop(k, None)
             if x.get("fresh"):  # start the film over (e.g. a new drawing style): forget its old outputs
                 for k in ("kaggle_tags", "kaggle_tag", "kaggle_args", "film_tag", "thumbs_tag", "thumb_kaggle_tag",
+                          "inspect_round", "inspect_note",
                           "qa_repainted", "music_tried", "need_music", "cast_picks", "cast_tag", "fetch_kernel"):
                     v.pop(k, None)
                 v["since"] = NOW

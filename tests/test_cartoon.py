@@ -353,3 +353,16 @@ def test_thumbnail_plan_survives_concepts_with_missing_or_odd_fields(monkeypatch
     out = TP.plan("x")
     assert all(c["scene"] and c["emotion"] in TP.EMO and c["light"] in TP.LIGHT for c in out["concepts"])
     assert out["paint"]
+
+
+def test_inspector_turns_findings_into_safe_actions_and_plain_words():
+    from studio import inspector as I
+    probs = [{"where": "film", "kind": "people", "set": "a01", "severity": 3, "what": "a man in the office"},
+             {"where": "film", "kind": "people", "set": "zz", "severity": 3},  # not a set of this film
+             {"where": "film", "kind": "cutoff", "set": "a02", "severity": 3, "what": "face behind a laptop"},
+             {"where": "thumb", "kind": "face", "severity": 2, "what": "words over Tony's face"},
+             {"where": "short", "kind": "text", "set": "a02", "severity": 1}]
+    a = I.actions(probs, {"a01", "a02"})
+    assert a == {"repaint": ["a01"], "recut": False, "rethumb": True}
+    s = I.summary({"problems": probs, "missed": ["the Short"]})
+    assert "In the film: a man in the office" in s and "the Short" in s and "severity" not in s

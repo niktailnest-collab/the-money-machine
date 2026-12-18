@@ -33,7 +33,8 @@ START = _dt.datetime(2027, 1, 4, 5, 0)  # a Monday, 10:30 in India (after the da
 
 # the files a finished film flows through, in order (the long-video pipeline, owner reviews only the film)
 LIFECYCLE = ["research", "draft", "judge", "paint", "pick", "cut", "thumb_plan", "thumb_paint", "thumb_make",
-             "film_review", "upload", "done"]
+             "inspect", "film_review", "upload", "done"]
+INSPECTION = {"problems": [], "actions": {"repaint": [], "recut": False, "rethumb": False}, "missed": []}
 
 STORYBOARD = {
     "kind": "long", "title": "The Weekend App", "film": "weekend_app", "subject": "Tony Dinh / TypingMind",
@@ -112,6 +113,7 @@ class FakeWorld:
         self.runs, self.releases, self.attempts, self.dispatches = {}, [], {}, {}
         self.inbox, self.sent, self.commits, self.cancelled = [], [], [], []
         self.youtube_uploads, self.answered, self.log = [], set(), []
+        self.inspection = json.loads(json.dumps(INSPECTION))  # what the fake final check reports
         self.push_rejects = self.pull_conflicts = 0
         self.topic_n = 0
         if not real_git:
@@ -269,7 +271,7 @@ class FakeWorld:
             return "tools", None
         if wf == "kaggle_run.yml":
             job, slug = lines("kaggle/RUN")[:2]
-            return {"write": "draft", "cast": "cast", "thumb": "thumb_paint"}.get(job, "paint"), slug
+            return {"write": "draft", "cast": "cast", "thumb": "thumb_paint", "inspect": "inspect"}.get(job, "paint"), slug
         f = {"film_pick.yml": "episodes/PICK", "film_cut.yml": "episodes/CUT", "thumb_make.yml": "episodes/THUMB",
              "film_upload.yml": "episodes/UPLOAD", "shorts_peak.yml": "ops/PEAK"}.get(wf)
         step = {"film_pick.yml": "pick", "film_cut.yml": "cut", "thumb_make.yml": "thumb_make",
@@ -352,6 +354,12 @@ class FakeWorld:
                     os.remove(p)
             else:
                 self.file(f"{ep}/thumb_choice.json", THUMB_CHOICE)
+        elif r.step == "inspect":
+            buf = io.BytesIO()
+            with zipfile.ZipFile(buf, "w") as z:
+                if not bad:
+                    z.writestr("out/inspection.json", json.dumps(self.inspection))
+            self._release(f"kaggle-inspect-{s}", buf.getvalue())
         elif r.step == "upload":
             if not r.had_upload:  # what studio/upload.py does: never twice once upload.json holds the id
                 self.youtube_uploads.append((self.now, s))
