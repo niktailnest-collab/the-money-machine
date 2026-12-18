@@ -1,22 +1,21 @@
 {
- "frames": 133,
+ "made": "2026-12-18T12:08:44Z",
+ "frames": 92,
  "problems": [
   {
-   "tile": 1,
-   "shot": "a02",
+   "tile": 24,
+   "shot": "c01",
    "kind": "caption",
-   "what": "The subtitle text is overlapped and corrupted by the $22,000 graphic text.",
+   "what": "Subtitle lines overlap each other, making the text unreadable",
    "severity": 3
   },
   {
-   "tile": 15,
-   "shot": "a10",
-   "kind": "anatomy",
-   "what": "The character's raised hand has an extra finger (6 digits).",
-   "severity": 3
+   "tile": 66,
+   "shot": "a02",
+   "kind": "caption",
+   "what": "Subtitle text overlaps with dialogue caption box",
+   "severity": 2
   }
  ],
- "repaint": [
-  "a10"
- ]
+ "repaint": []
 }
