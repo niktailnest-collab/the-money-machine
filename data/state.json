@@ -141,16 +141,17 @@
     "2026-12-18T06:13:41Z judge",
     "2026-12-18T06:18:04Z draft",
     "2026-12-18T06:24:42Z draft",
-    "2026-12-18T06:37:15Z judge"
+    "2026-12-18T06:37:15Z judge",
+    "2026-12-18T06:41:37Z paint"
    ],
-   "step": "judge",
-   "since": "2026-12-18T06:37:15Z",
-   "run": 50241454978,
+   "step": "paint",
+   "since": "2026-12-18T06:41:37Z",
+   "run": 50242025407,
    "waiting": null,
    "notes": "",
    "note": "rebuilding the research and script writer first (audit 15 Dec)",
    "kaggle_args": [
-    "write",
+    "film",
     "",
     ""
    ],
