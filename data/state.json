@@ -152,28 +152,26 @@
     "2026-12-18T09:58:56Z thumb_plan",
     "2026-12-18T10:07:19Z waiting_retry",
     "2026-12-18T10:37:41Z thumb_plan",
-    "2026-12-18T10:44:03Z thumb_make"
+    "2026-12-18T10:44:03Z thumb_make",
+    "2026-12-18T10:48:23Z paint"
    ],
-   "step": "thumb_make",
-   "since": "2026-12-18T10:44:03Z",
-   "run": 50278769527,
+   "step": "paint",
+   "since": "2026-12-18T10:48:23Z",
+   "run": 50279467234,
    "waiting": null,
    "notes": "",
    "note": "rebuilding the research and script writer first (audit 15 Dec)",
    "kaggle_args": [
     "film",
     "none",
-    "a01,a02,c03,d01"
+    "a01,a02,b01,b02,c01,c03,d01,g01"
    ],
-   "fails": 0,
    "kaggle_tags": [
     "kaggle-film-typingmind-68",
     "kaggle-film-typingmind-69",
     "kaggle-film-typingmind-70"
    ],
    "kaggle_tag": "kaggle-film-typingmind-70",
-   "revoiced": true,
-   "redone": true,
    "film_tag": "film-typingmind-12",
    "thumb_kaggle_tag": "kaggle-film-typingmind-68 kaggle-film-typingmind-69 kaggle-film-typingmind-70"
   },
