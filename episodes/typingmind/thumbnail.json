@@ -5,88 +5,154 @@
  "chars": {
   "tony": {
    "desc": "Late 20s, Vietnamese, casual attire, glasses, focused expression",
-   "face": "typingmind_tony.png"
+   "face": null,
+   "design": {
+    "feminine": false,
+    "skin": [
+     0.95,
+     0.8,
+     0.66
+    ],
+    "hair_color": [
+     0.08,
+     0.07,
+     0.08
+    ],
+    "hair": "short",
+    "top": "hoodie",
+    "top_color": [
+     0.22,
+     0.25,
+     0.32
+    ],
+    "pants": [
+     0.18,
+     0.18,
+     0.2
+    ],
+    "glasses": true,
+    "beard": false,
+    "width": 1.0
+   }
   },
   "leo": {
    "desc": "Late 20s, slightly messy hair, wearing a t-shirt, expressive hands",
-   "face": "typingmind_leo.png"
+   "face": null,
+   "design": {
+    "feminine": false,
+    "skin": [
+     0.8,
+     0.6,
+     0.43
+    ],
+    "hair_color": [
+     0.5,
+     0.2,
+     0.1
+    ],
+    "hair": "messy",
+    "top": "tshirt",
+    "top_color": [
+     0.3,
+     0.65,
+     0.75
+    ],
+    "pants": [
+     0.35,
+     0.28,
+     0.22
+    ],
+    "glasses": false,
+    "beard": false,
+    "width": 1.0
+   }
   }
  },
  "concepts": [
   {
-   "layout": "object_hero",
-   "emotion": "focused",
-   "light": "neon",
+   "layout": "before_after",
+   "emotion": "doubtful",
+   "light": "clean_bright",
    "text": "short",
    "accent": "cyan",
    "who": "tony",
-   "side": "left",
-   "scene": "Dark minimalist home office in Singapore with cyan monitor glow and subtle dim ambient background lights",
-   "object": "A glowing laptop screen showing a static web UI connected directly to Stripe dashboard alerts",
-   "words": "NO SERVER NEEDED",
-   "why": "Viewers will be curious how a software tool makes thousands without any backend or server infrastructure.",
+   "side": "right",
+   "emotion_before": "doubtful",
+   "labels": [
+    "$8,800 SALARY",
+    "$22,000 IN 7 DAYS"
+   ],
+   "scene": "A dim Singapore corporate cubicle with stacked technical manuals and an inactive office workstation monitor.",
+   "scene_after": "A modern home desk illuminated by a glowing monitor displaying a static NextJS code editor.",
+   "words": "NO SERVER BACKEND",
+   "why": "Contrasting corporate safety with five-figure revenue built without a server triggers instant technical curiosity.",
    "id": "a"
   },
   {
    "layout": "number_hero",
-   "emotion": "focused",
-   "light": "clean_bright",
-   "text": "hook",
+   "emotion": "delighted",
+   "light": "golden",
+   "text": "short",
    "accent": "cyan",
    "who": "tony",
-   "side": "right",
-   "scene": "Clean modern workspace with glass desks, white studio lighting, and soft cyan ambient glow in background",
-   "label": "IN 4 DAYS",
-   "words": "TONY DINH: THE 36-HOUR INTERFACE",
-   "why": "High revenue combined with an impossibly short build time creates instant curiosity for indie hackers.",
+   "side": "left",
+   "number": "$22,000",
+   "label": "IN 7 DAYS",
+   "scene": "A nighttime apartment workspace illuminated by ambient monitor glow and subtle warm desk lighting.",
+   "words": "ZERO DATABASE APP",
+   "why": "A massive verified revenue number paired with an impossibly simple software constraint makes viewers need to know the mechanism.",
    "id": "b"
   },
   {
-   "layout": "before_after",
-   "emotion": "focused",
-   "light": "neon",
-   "text": "hook",
-   "accent": "gold",
-   "who": "tony",
-   "side": "right",
-   "scene": "Dim cubicle office with dull corporate paperwork under fluorescent lighting",
-   "scene_after": "Vibrant high-tech office desk illuminated by gold neon signs and city skyline view",
-   "labels": [
-    "DAY JOB",
-    "SOLO BUILDER"
-   ],
-   "emotion_before": "doubtful",
-   "words": "QUIT $100K JOB",
-   "why": "Seeing someone leave a safe high-paying corporate role to launch lightweight solo apps triggers high interest.",
+   "layout": "two_characters",
+   "emotion": "doubtful",
+   "light": "clean_bright",
+   "text": "short",
+   "accent": "orange",
+   "who": "leo",
+   "side": "left",
+   "who2": "tony",
+   "emotion2": "focused",
+   "scene": "A minimalist tech studio with dual monitors displaying real-time Stripe payment notifications and code.",
+   "words": "JUST A WRAPPER?",
+   "why": "Leo's skepticism over monetizing a simple interface wrapper creates immediate tension around whether the business model is real.",
    "id": "c"
   }
  ],
+ "style": "cartoon",
  "paint": [
   {
    "id": "a_bg",
    "kind": "bg",
-   "prompt": "Dark minimalist home office in Singapore with cyan monitor glow and subtle dim ambient background lights, dark room, vivid teal and magenta accent lights, glowing rim light, soft focus, depth of field, empty, no people",
+   "prompt": "A dim Singapore corporate cubicle with stacked technical manuals and an inactive office workstation monitor., dark blue night mood, warm laptop screen glow on the face, cool blue rim light, cold blue grey, soft focus, depth of field, empty, no people",
    "w": 1344,
    "h": 768,
    "takes": 2
   },
   {
-   "id": "a_char",
+   "id": "a_before",
    "kind": "char",
-   "prompt": "intense determined focused face, narrowed eyes, waist up portrait of {tony}, intense determined focused face, narrowed eyes, head turned three-quarter toward the right, dark room, vivid teal and magenta accent lights, glowing rim light, plain dark simple background, whole head in frame",
+   "prompt": "skeptical suspicious face, one eyebrow raised, unimpressed, head and shoulders close-up portrait, face large of {tony}, skeptical suspicious face, one eyebrow raised, unimpressed, head turned three-quarter toward the right, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, plain dark simple background, whole head in frame, cold desaturated blue grey tones",
    "who": "tony"
   },
   {
-   "id": "a_obj",
-   "kind": "object",
-   "prompt": "still life product shot, A glowing laptop screen showing a static web UI connected directly to Stripe dashboard alerts, centered, isolated on a plain dark background, dark room, vivid teal and magenta accent lights, glowing rim light, no people, nobody",
-   "takes": 3,
-   "neg": ", person, people, girl, boy, woman, man, character, face, hands, anime girl"
+   "id": "a_after",
+   "kind": "char",
+   "prompt": "skeptical suspicious face, one eyebrow raised, unimpressed, head and shoulders close-up portrait, face large of {tony}, skeptical suspicious face, one eyebrow raised, unimpressed, head turned three-quarter toward the left, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
+   "who": "tony"
+  },
+  {
+   "id": "a_bg2",
+   "kind": "bg",
+   "prompt": "A modern home desk illuminated by a glowing monitor displaying a static NextJS code editor., warm golden sunset rim light, rich orange highlights, deep soft shadows, soft focus, empty, no people",
+   "w": 1344,
+   "h": 768,
+   "takes": 2
   },
   {
    "id": "b_bg",
    "kind": "bg",
-   "prompt": "Clean modern workspace with glass desks, white studio lighting, and soft cyan ambient glow in background, bright even studio light, crisp clean shadows, soft focus, depth of field, empty, no people",
+   "prompt": "A nighttime apartment workspace illuminated by ambient monitor glow and subtle warm desk lighting., warm golden sunset rim light, rich orange highlights, deep soft shadows, soft focus, depth of field, empty, no people",
    "w": 1344,
    "h": 768,
    "takes": 2
@@ -94,36 +160,28 @@
   {
    "id": "b_char",
    "kind": "char",
-   "prompt": "intense determined focused face, narrowed eyes, waist up portrait of {tony}, intense determined focused face, narrowed eyes, head turned three-quarter toward the left, bright even studio light, crisp clean shadows, plain dark simple background, whole head in frame",
+   "prompt": "overjoyed laughing face, huge happy smile, bright sparkling eyes, waist up portrait of {tony}, overjoyed laughing face, huge happy smile, bright sparkling eyes, head turned three-quarter toward the right, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
    "who": "tony"
   },
   {
    "id": "c_bg",
    "kind": "bg",
-   "prompt": "Dim cubicle office with dull corporate paperwork under fluorescent lighting, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, cold blue grey, soft focus, depth of field, empty, no people",
+   "prompt": "A minimalist tech studio with dual monitors displaying real-time Stripe payment notifications and code., bright even studio light, crisp clean shadows, soft focus, depth of field, empty, no people",
    "w": 1344,
    "h": 768,
    "takes": 2
   },
   {
-   "id": "c_before",
+   "id": "c_char",
    "kind": "char",
-   "prompt": "skeptical suspicious face, one eyebrow raised, unimpressed, head and shoulders close-up portrait, face large of {tony}, skeptical suspicious face, one eyebrow raised, unimpressed, head turned three-quarter toward the right, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, plain dark simple background, whole head in frame, cold desaturated blue grey tones",
-   "who": "tony"
+   "prompt": "skeptical suspicious face, one eyebrow raised, unimpressed, waist up portrait of {leo}, skeptical suspicious face, one eyebrow raised, unimpressed, head turned three-quarter toward the right, bright even studio light, crisp clean shadows, plain dark simple background, whole head in frame",
+   "who": "leo"
   },
   {
-   "id": "c_after",
+   "id": "c_char2",
    "kind": "char",
-   "prompt": "intense determined focused face, narrowed eyes, head and shoulders close-up portrait, face large of {tony}, intense determined focused face, narrowed eyes, head turned three-quarter toward the left, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
+   "prompt": "intense determined focused face, narrowed eyes, waist up portrait of {tony}, intense determined focused face, narrowed eyes, head turned three-quarter toward the left, bright even studio light, crisp clean shadows, plain dark simple background, whole head in frame",
    "who": "tony"
-  },
-  {
-   "id": "c_bg2",
-   "kind": "bg",
-   "prompt": "Vibrant high-tech office desk illuminated by gold neon signs and city skyline view, warm golden sunset rim light, rich orange highlights, deep soft shadows, soft focus, empty, no people",
-   "w": 1344,
-   "h": 768,
-   "takes": 2
   }
  ]
 }
