@@ -88,8 +88,18 @@ def clean_scene(sc):
     return out
 
 
-def resolve_spots(who):
-    """{"tony": "desk", "leo": "right young"} -> {actor: (spot, young)}; unknown or clashing spots are fixed."""
+WORKPLACES = ("office", "co-working", "coworking", "workspace", "studio", "lab", "library", "classroom")
+
+
+def resolve_spots(who, workplace=True):
+    """{"tony": "desk", "leo": "right young"} -> {actor: (spot, young)}; unknown or clashing spots are fixed.
+    Outside a workplace only one person sits at a desk; the others stand, so their gestures read (18 Dec 2026:
+    TypingMind had the friend at a second desk with a laptop in a cafe and a bedroom, and everyone sat)."""
+    if not workplace:
+        seated = [a for a, s in who.items() if any(w in str(s).lower().replace("-", "_").split()
+                                                   for w in ("desk", "desk_left", "desk_right"))]
+        for a in seated[1:]:
+            who = dict(who, **{a: " ".join(w for w in str(who[a]).split() if not w.startswith("desk")) or "right"})
     out, taken = {}, set()
     free = ["left", "right", "centre", "back_left", "back_right"]
     for aid, spec in list(who.items())[:4]:  # at most 4 people in a scene
@@ -138,7 +148,9 @@ class Scene:
         self.light = LIGHTS.get(lt) if isinstance(lt, str) else None
         self.cues = cues
         chars = sb["chars"]
-        spots = resolve_spots({a: s for a, s in sc["who"].items() if a in chars and a != "narr"})
+        place = str(shot.get("prompt", "")).split(".")[0].lower()
+        spots = resolve_spots({a: s for a, s in sc["who"].items() if a in chars and a != "narr"},
+                              workplace=any(w in place for w in WORKPLACES) and "home" not in place)
         self.actors = {}
         for aid, (spot, young) in spots.items():
             x, y, h, seated = SPOTS[spot]

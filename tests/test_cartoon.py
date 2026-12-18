@@ -327,3 +327,11 @@ def test_sets_are_painted_with_a_style_that_never_mentions_people():
     spec.loader.exec_module(painter)
     for word in ("character", "hands", "proportions", "person", "people"):
         assert word not in painter.SET_STYLE.lower()
+
+
+def test_only_one_desk_outside_a_workplace():
+    from engine.cartoon import resolve_spots
+    out = resolve_spots({"tony": "desk", "leo": "desk"}, workplace=False)
+    assert out["tony"][0].startswith("desk") and not out["leo"][0].startswith("desk")
+    out = resolve_spots({"tony": "desk", "leo": "desk"}, workplace=True)
+    assert out["tony"][0].startswith("desk") and out["leo"][0].startswith("desk")
