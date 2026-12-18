@@ -445,8 +445,8 @@
   {
    "id": "A23",
    "spk": "narr",
-   "text": "Not exactly; he had enough savings to survive for two years without a paycheck.",
-   "sub": "Not exactly; he had enough savings to survive for two years without a paycheck.",
+   "text": "Not exactly; he had built up enough financial runway to leave his corporate job behind.",
+   "sub": "Not exactly; he had built up enough financial runway to leave his corporate job behind.",
    "ex": 0.6,
    "cfg": 0.35,
    "src": []
@@ -485,8 +485,8 @@
   {
    "id": "B04",
    "spk": "leo",
-   "text": "Nine dollars. You're selling a tool for the price of a sandwich. How does that scale?",
-   "sub": "Nine dollars. You're selling a tool for the price of a sandwich. How does that scale?",
+   "text": "Nine dollars one-off. You are selling developer software for the price of a sandwich. How does that scale?",
+   "sub": "Nine dollars one-off. You are selling developer software for the price of a sandwich. How does that scale?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -836,8 +836,8 @@
   {
    "id": "C14",
    "spk": "leo",
-   "text": "You're paying for the privilege of letting people use your app. That's a liability, not a strategy.",
-   "sub": "You're paying for the privilege of letting people use your app. That's a liability, not a strategy.",
+   "text": "You're paying out of pocket to let strangers test AI models. That's a money pit, not a SaaS.",
+   "sub": "You're paying out of pocket to let strangers test AI models. That's a money pit, not a SaaS.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -1315,8 +1315,8 @@
   {
    "id": "E19",
    "spk": "leo",
-   "text": "twenty-two thousand dollars in the first seven days. That's a lot of money for a 'skin'.",
-   "sub": "$22,000 in the first 7 days. That's a lot of money for a 'skin'.",
+   "text": "twenty-two thousand dollars in seven days. That is a massive return for a weekend prototype.",
+   "sub": "$22,000 in seven days. That is a massive return for a weekend prototype.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -5083,39 +5083,40 @@
   "https://www.starterstory.com/typingmind-breakdown"
  ],
  "recap": [
-  "Quit a high-paying corporate job to become an indie hacker.",
-  "Built and sold several macOS and Twitter tools.",
-  "Launched TypingMind as a static UI wrapper for AI APIs.",
-  "Scaled the business from a weekend project to $1M ARR.",
-  "Invested in high-end compliance certificates to close B2B deals."
+  "Tony quit his $100k/year corporate job after building several one‑man SaaS tools.",
+  "He launched TypingMind, a static web wrapper for ChatGPT, and hit $22K in seven days.",
+  "He added a subscription‑based Team version, secured compliance certificates, and closed multi‑thousand‑seat deals.",
+  "Revenue grew to $130K‑$160K per month and surpassed $1M annual recurring revenue.",
+  "With the success, Tony started a indie‑hacker residency to build new products."
  ],
  "trailer": {
-  "hook": "From corporate salary to $1M AI business",
+  "hook": "From corporate exit to AI empire",
   "segments": [
    [
     [
+     "A01",
+     "A04",
+     "A08"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
+     "B01",
+     "B09",
+     "B18"
+    ],
+    "crop",
+    0.5,
+    null
+   ],
+   [
+    [
      "D07",
-     "D08"
-    ],
-    "crop",
-    0.5,
-    null
-   ],
-   [
-    [
-     "D10",
-     "D11",
-     "D12"
-    ],
-    "crop",
-    0.5,
-    null
-   ],
-   [
-    [
-     "D19",
-     "D20",
-     "D21"
+     "D15",
+     "D19"
     ],
     "crop",
     0.5,
@@ -5124,8 +5125,8 @@
    [
     [
      "E07",
-     "E08",
-     "E09"
+     "E18",
+     "E19"
     ],
     "crop",
     0.5,
@@ -5133,18 +5134,9 @@
    ],
    [
     [
-     "E14",
-     "E16",
-     "E18"
-    ],
-    "crop",
-    0.5,
-    null
-   ],
-   [
-    [
-     "F21",
-     "F22"
+     "F20",
+     "F22",
+     "F23"
     ],
     "crop",
     0.5,
