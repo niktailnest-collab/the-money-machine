@@ -70,51 +70,51 @@
  },
  "concepts": [
   {
+   "layout": "number_hero",
+   "emotion": "quiet_shock",
+   "light": "neon",
+   "text": "hook",
+   "accent": "lime",
+   "who": "tony",
+   "side": "right",
+   "scene": "Night view of a sleek office window overlooking a city skyline, neon reflections on glass",
+   "words": "TONY DINH",
+   "label": "Revenue",
+   "why": "Shows a surprising cash figure that makes viewers want to learn how it was earned",
+   "id": "a"
+  },
+  {
    "layout": "two_characters",
-   "emotion": "proud_grin",
+   "emotion": "doubtful",
    "light": "night_glow",
    "text": "short",
    "accent": "orange",
    "who": "tony",
    "who2": "leo",
-   "emotion2": "doubtful",
    "side": "left",
-   "scene": "Dark software developer setup at night illuminated by glowing blue code on dual monitors",
-   "words": "TONY DINH: THE 36-HOUR INTERFACE",
-   "why": "Viewers will be curious how a software tool with no server or database could make thousands in days.",
-   "id": "a"
-  },
-  {
-   "layout": "before_after",
-   "emotion": "delighted",
-   "emotion_before": "worried",
-   "light": "golden",
-   "text": "hook",
-   "accent": "gold",
-   "who": "tony",
-   "side": "right",
-   "labels": [
-    "DAY 1",
-    "DAY 5"
-   ],
-   "scene": "Dim cluttered desk with an official ChatGPT interface open on a dark screen",
-   "scene_after": "Bright golden workspace showing a viral Stripe dashboard with climbing revenue numbers",
-   "words": "TONY DINH: THE 36-HOUR INTERFACE",
-   "why": "The stark transformation highlights how a rapid weekend build led to immediate viral financial success.",
+   "scene": "Dimly lit coworking space with laptops and coffee mugs scattered, a whiteboard with scribbles in the background",
+   "emotion2": "doubtful",
+   "words": "TONY DINH",
+   "why": "Contrasts the bold claim of a no‑backend product with visible doubt, sparking curiosity about the solution",
    "id": "b"
   },
   {
-   "layout": "number_hero",
-   "emotion": "doubtful",
-   "light": "clean_bright",
-   "text": "short",
-   "accent": "orange",
-   "who": "leo",
-   "side": "left",
-   "scene": "Clean brightly lit modern tech room with a tablet displaying live payment notifications",
-   "label": "IN 4 DAYS",
-   "words": "TONY DINH: THE 36-HOUR INTERFACE",
-   "why": "A massive revenue figure paired with a short timeline sparks curiosity about how one person pulled it off.",
+   "layout": "before_after",
+   "emotion": "quiet_shock",
+   "light": "golden",
+   "text": "hook",
+   "accent": "lime",
+   "who": "tony",
+   "side": "right",
+   "scene": "Before: cluttered desk with old VB6 manuals and a tired programmer; After: clean modern desk with a glowing MacBook displaying TypingMind UI",
+   "labels": [
+    "before",
+    "after"
+   ],
+   "scene_after": "After: clean modern desk with a glowing MacBook displaying TypingMind UI",
+   "emotion_before": "quiet_shock",
+   "words": "TONY DINH",
+   "why": "Highlights a dramatic earnings jump, prompting viewers to click to see the transformation",
    "id": "c"
   }
  ],
@@ -123,7 +123,7 @@
   {
    "id": "a_bg",
    "kind": "bg",
-   "prompt": "Dark software developer setup at night illuminated by glowing blue code on dual monitors, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, soft focus, depth of field, empty, no people",
+   "prompt": "Night view of a sleek office window overlooking a city skyline, neon reflections on glass, dark room, vivid teal and magenta accent lights, glowing rim light, soft focus, depth of field, empty, no people",
    "w": 1344,
    "h": 768,
    "takes": 2
@@ -131,56 +131,56 @@
   {
    "id": "a_char",
    "kind": "char",
-   "prompt": "proud confident grin, smirk, chin raised, waist up portrait of {tony}, proud confident grin, smirk, chin raised, head turned three-quarter toward the right, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, plain dark simple background, whole head in frame",
+   "prompt": "shocked surprised face, wide open eyes, open mouth, stunned, waist up portrait of {tony}, shocked surprised face, wide open eyes, open mouth, stunned, head turned three-quarter toward the left, dark room, vivid teal and magenta accent lights, glowing rim light, plain dark simple background, whole head in frame",
    "who": "tony"
   },
   {
-   "id": "a_char2",
+   "id": "b_bg",
+   "kind": "bg",
+   "prompt": "Dimly lit coworking space with laptops and coffee mugs scattered, a whiteboard with scribbles in the background, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, soft focus, depth of field, empty, no people",
+   "w": 1344,
+   "h": 768,
+   "takes": 2
+  },
+  {
+   "id": "b_char",
+   "kind": "char",
+   "prompt": "skeptical suspicious face, one eyebrow raised, unimpressed, waist up portrait of {tony}, skeptical suspicious face, one eyebrow raised, unimpressed, head turned three-quarter toward the right, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, plain dark simple background, whole head in frame",
+   "who": "tony"
+  },
+  {
+   "id": "b_char2",
    "kind": "char",
    "prompt": "skeptical suspicious face, one eyebrow raised, unimpressed, waist up portrait of {leo}, skeptical suspicious face, one eyebrow raised, unimpressed, head turned three-quarter toward the left, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, plain dark simple background, whole head in frame",
    "who": "leo"
   },
   {
-   "id": "b_bg",
-   "kind": "bg",
-   "prompt": "Dim cluttered desk with an official ChatGPT interface open on a dark screen, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, cold blue grey, soft focus, depth of field, empty, no people",
-   "w": 1344,
-   "h": 768,
-   "takes": 2
-  },
-  {
-   "id": "b_before",
-   "kind": "char",
-   "prompt": "worried anxious face, furrowed brows, frowning, stressed, head and shoulders close-up portrait, face large of {tony}, worried anxious face, furrowed brows, frowning, stressed, head turned three-quarter toward the right, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, plain dark simple background, whole head in frame, cold desaturated blue grey tones",
-   "who": "tony"
-  },
-  {
-   "id": "b_after",
-   "kind": "char",
-   "prompt": "overjoyed laughing face, huge happy smile, bright sparkling eyes, head and shoulders close-up portrait, face large of {tony}, overjoyed laughing face, huge happy smile, bright sparkling eyes, head turned three-quarter toward the left, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
-   "who": "tony"
-  },
-  {
-   "id": "b_bg2",
-   "kind": "bg",
-   "prompt": "Bright golden workspace showing a viral Stripe dashboard with climbing revenue numbers, warm golden sunset rim light, rich orange highlights, deep soft shadows, soft focus, empty, no people",
-   "w": 1344,
-   "h": 768,
-   "takes": 2
-  },
-  {
    "id": "c_bg",
    "kind": "bg",
-   "prompt": "Clean brightly lit modern tech room with a tablet displaying live payment notifications, bright even studio light, crisp clean shadows, soft focus, depth of field, empty, no people",
+   "prompt": "Before: cluttered desk with old VB6 manuals and a tired programmer; After: clean modern desk with a glowing MacBook displaying TypingMind UI, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, cold blue grey, soft focus, depth of field, empty, no people",
    "w": 1344,
    "h": 768,
    "takes": 2
   },
   {
-   "id": "c_char",
+   "id": "c_before",
    "kind": "char",
-   "prompt": "skeptical suspicious face, one eyebrow raised, unimpressed, waist up portrait of {leo}, skeptical suspicious face, one eyebrow raised, unimpressed, head turned three-quarter toward the right, bright even studio light, crisp clean shadows, plain dark simple background, whole head in frame",
-   "who": "leo"
+   "prompt": "shocked surprised face, wide open eyes, open mouth, stunned, head and shoulders close-up portrait, face large of {tony}, shocked surprised face, wide open eyes, open mouth, stunned, head turned three-quarter toward the right, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, plain dark simple background, whole head in frame, cold desaturated blue grey tones",
+   "who": "tony"
+  },
+  {
+   "id": "c_after",
+   "kind": "char",
+   "prompt": "shocked surprised face, wide open eyes, open mouth, stunned, head and shoulders close-up portrait, face large of {tony}, shocked surprised face, wide open eyes, open mouth, stunned, head turned three-quarter toward the left, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
+   "who": "tony"
+  },
+  {
+   "id": "c_bg2",
+   "kind": "bg",
+   "prompt": "After: clean modern desk with a glowing MacBook displaying TypingMind UI, warm golden sunset rim light, rich orange highlights, deep soft shadows, soft focus, empty, no people",
+   "w": 1344,
+   "h": 768,
+   "takes": 2
   }
  ]
 }
