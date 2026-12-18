@@ -1225,8 +1225,10 @@ def keep_films_coming(st):
                   and v.get("step") in ("done", "stopped", "upload") for v in st["videos"].values())
     if not (auto or decided):
         return
+    # a film that only waits for the owner's OK doesn't hold up the next one (18 Dec 2026: publishing is spaced a
+    # week apart by studio/upload.py, so making the next film early only means it is ready on time)
     active = [v for v in st["videos"].values() if v.get("kind", "long") == "long"
-              and v.get("step") not in ("done", "stopped")]
+              and v.get("step") not in ("done", "stopped", "film_review", "upload")]
     if active or st.get("queue") or st.get("topics_run"):
         return
     month = NOW[:7]
