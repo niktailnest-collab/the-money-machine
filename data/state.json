@@ -154,11 +154,12 @@
     "2026-12-18T10:37:41Z thumb_plan",
     "2026-12-18T10:44:03Z thumb_make",
     "2026-12-18T10:48:23Z paint",
-    "2026-12-18T11:31:21Z pick"
+    "2026-12-18T11:31:21Z pick",
+    "2026-12-18T11:33:41Z cut"
    ],
-   "step": "pick",
-   "since": "2026-12-18T11:31:21Z",
-   "run": 50286333606,
+   "step": "cut",
+   "since": "2026-12-18T11:33:41Z",
+   "run": 50286707289,
    "waiting": null,
    "notes": "",
    "note": "rebuilding the research and script writer first (audit 15 Dec)",
