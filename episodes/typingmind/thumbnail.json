@@ -70,52 +70,51 @@
  },
  "concepts": [
   {
-   "layout": "before_after",
-   "emotion": "doubtful",
-   "light": "clean_bright",
+   "layout": "two_characters",
+   "emotion": "proud_grin",
+   "light": "night_glow",
    "text": "short",
-   "accent": "cyan",
+   "accent": "orange",
    "who": "tony",
-   "side": "right",
-   "emotion_before": "doubtful",
-   "labels": [
-    "$8,800 SALARY",
-    "$22,000 IN 7 DAYS"
-   ],
-   "scene": "A dim Singapore corporate cubicle with stacked technical manuals and an inactive office workstation monitor.",
-   "scene_after": "A modern home desk illuminated by a glowing monitor displaying a static NextJS code editor.",
-   "words": "NO SERVER BACKEND",
-   "why": "Contrasting corporate safety with five-figure revenue built without a server triggers instant technical curiosity.",
+   "who2": "leo",
+   "emotion2": "doubtful",
+   "side": "left",
+   "scene": "Dark software developer setup at night illuminated by glowing blue code on dual monitors",
+   "words": "TONY DINH: THE 36-HOUR INTERFACE",
+   "why": "Viewers will be curious how a software tool with no server or database could make thousands in days.",
    "id": "a"
   },
   {
-   "layout": "number_hero",
+   "layout": "before_after",
    "emotion": "delighted",
+   "emotion_before": "worried",
    "light": "golden",
-   "text": "short",
-   "accent": "cyan",
+   "text": "hook",
+   "accent": "gold",
    "who": "tony",
-   "side": "left",
-   "number": "$22,000",
-   "label": "IN 7 DAYS",
-   "scene": "A nighttime apartment workspace illuminated by ambient monitor glow and subtle warm desk lighting.",
-   "words": "ZERO DATABASE APP",
-   "why": "A massive verified revenue number paired with an impossibly simple software constraint makes viewers need to know the mechanism.",
+   "side": "right",
+   "labels": [
+    "DAY 1",
+    "DAY 5"
+   ],
+   "scene": "Dim cluttered desk with an official ChatGPT interface open on a dark screen",
+   "scene_after": "Bright golden workspace showing a viral Stripe dashboard with climbing revenue numbers",
+   "words": "TONY DINH: THE 36-HOUR INTERFACE",
+   "why": "The stark transformation highlights how a rapid weekend build led to immediate viral financial success.",
    "id": "b"
   },
   {
-   "layout": "two_characters",
+   "layout": "number_hero",
    "emotion": "doubtful",
    "light": "clean_bright",
    "text": "short",
    "accent": "orange",
    "who": "leo",
    "side": "left",
-   "who2": "tony",
-   "emotion2": "focused",
-   "scene": "A minimalist tech studio with dual monitors displaying real-time Stripe payment notifications and code.",
-   "words": "JUST A WRAPPER?",
-   "why": "Leo's skepticism over monetizing a simple interface wrapper creates immediate tension around whether the business model is real.",
+   "scene": "Clean brightly lit modern tech room with a tablet displaying live payment notifications",
+   "label": "IN 4 DAYS",
+   "words": "TONY DINH: THE 36-HOUR INTERFACE",
+   "why": "A massive revenue figure paired with a short timeline sparks curiosity about how one person pulled it off.",
    "id": "c"
   }
  ],
@@ -124,49 +123,55 @@
   {
    "id": "a_bg",
    "kind": "bg",
-   "prompt": "A dim Singapore corporate cubicle with stacked technical manuals and an inactive office workstation monitor., dark blue night mood, warm laptop screen glow on the face, cool blue rim light, cold blue grey, soft focus, depth of field, empty, no people",
+   "prompt": "Dark software developer setup at night illuminated by glowing blue code on dual monitors, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, soft focus, depth of field, empty, no people",
    "w": 1344,
    "h": 768,
    "takes": 2
   },
   {
-   "id": "a_before",
+   "id": "a_char",
    "kind": "char",
-   "prompt": "skeptical suspicious face, one eyebrow raised, unimpressed, head and shoulders close-up portrait, face large of {tony}, skeptical suspicious face, one eyebrow raised, unimpressed, head turned three-quarter toward the right, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, plain dark simple background, whole head in frame, cold desaturated blue grey tones",
+   "prompt": "proud confident grin, smirk, chin raised, waist up portrait of {tony}, proud confident grin, smirk, chin raised, head turned three-quarter toward the right, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, plain dark simple background, whole head in frame",
    "who": "tony"
   },
   {
-   "id": "a_after",
+   "id": "a_char2",
    "kind": "char",
-   "prompt": "skeptical suspicious face, one eyebrow raised, unimpressed, head and shoulders close-up portrait, face large of {tony}, skeptical suspicious face, one eyebrow raised, unimpressed, head turned three-quarter toward the left, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
-   "who": "tony"
-  },
-  {
-   "id": "a_bg2",
-   "kind": "bg",
-   "prompt": "A modern home desk illuminated by a glowing monitor displaying a static NextJS code editor., warm golden sunset rim light, rich orange highlights, deep soft shadows, soft focus, empty, no people",
-   "w": 1344,
-   "h": 768,
-   "takes": 2
+   "prompt": "skeptical suspicious face, one eyebrow raised, unimpressed, waist up portrait of {leo}, skeptical suspicious face, one eyebrow raised, unimpressed, head turned three-quarter toward the left, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, plain dark simple background, whole head in frame",
+   "who": "leo"
   },
   {
    "id": "b_bg",
    "kind": "bg",
-   "prompt": "A nighttime apartment workspace illuminated by ambient monitor glow and subtle warm desk lighting., warm golden sunset rim light, rich orange highlights, deep soft shadows, soft focus, depth of field, empty, no people",
+   "prompt": "Dim cluttered desk with an official ChatGPT interface open on a dark screen, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, cold blue grey, soft focus, depth of field, empty, no people",
    "w": 1344,
    "h": 768,
    "takes": 2
   },
   {
-   "id": "b_char",
+   "id": "b_before",
    "kind": "char",
-   "prompt": "overjoyed laughing face, huge happy smile, bright sparkling eyes, waist up portrait of {tony}, overjoyed laughing face, huge happy smile, bright sparkling eyes, head turned three-quarter toward the right, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
+   "prompt": "worried anxious face, furrowed brows, frowning, stressed, head and shoulders close-up portrait, face large of {tony}, worried anxious face, furrowed brows, frowning, stressed, head turned three-quarter toward the right, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, plain dark simple background, whole head in frame, cold desaturated blue grey tones",
    "who": "tony"
+  },
+  {
+   "id": "b_after",
+   "kind": "char",
+   "prompt": "overjoyed laughing face, huge happy smile, bright sparkling eyes, head and shoulders close-up portrait, face large of {tony}, overjoyed laughing face, huge happy smile, bright sparkling eyes, head turned three-quarter toward the left, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
+   "who": "tony"
+  },
+  {
+   "id": "b_bg2",
+   "kind": "bg",
+   "prompt": "Bright golden workspace showing a viral Stripe dashboard with climbing revenue numbers, warm golden sunset rim light, rich orange highlights, deep soft shadows, soft focus, empty, no people",
+   "w": 1344,
+   "h": 768,
+   "takes": 2
   },
   {
    "id": "c_bg",
    "kind": "bg",
-   "prompt": "A minimalist tech studio with dual monitors displaying real-time Stripe payment notifications and code., bright even studio light, crisp clean shadows, soft focus, depth of field, empty, no people",
+   "prompt": "Clean brightly lit modern tech room with a tablet displaying live payment notifications, bright even studio light, crisp clean shadows, soft focus, depth of field, empty, no people",
    "w": 1344,
    "h": 768,
    "takes": 2
@@ -176,12 +181,6 @@
    "kind": "char",
    "prompt": "skeptical suspicious face, one eyebrow raised, unimpressed, waist up portrait of {leo}, skeptical suspicious face, one eyebrow raised, unimpressed, head turned three-quarter toward the right, bright even studio light, crisp clean shadows, plain dark simple background, whole head in frame",
    "who": "leo"
-  },
-  {
-   "id": "c_char2",
-   "kind": "char",
-   "prompt": "intense determined focused face, narrowed eyes, waist up portrait of {tony}, intense determined focused face, narrowed eyes, head turned three-quarter toward the left, bright even studio light, crisp clean shadows, plain dark simple background, whole head in frame",
-   "who": "tony"
   }
  ]
 }
