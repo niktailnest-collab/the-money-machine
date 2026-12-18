@@ -96,7 +96,7 @@ class Scene:
         self.spk = {l["id"]: l["spk"] for l in sb["lines"]}
         self.bg = set_surface
         shot = sb["shots"].get(beat["shots"][0], {})
-        self.light = LIGHTS.get(shot.get("light", ""))
+        self.light = LIGHTS.get(sc.get("light") or shot.get("light", ""))
         self.cues = cues
         chars = sb["chars"]
         spots = resolve_spots({a: s for a, s in (sc.get("who") or {}).items() if a in chars and a != "narr"})

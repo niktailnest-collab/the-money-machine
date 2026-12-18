@@ -792,6 +792,31 @@ def similar(a, b, cut=0.5):
     return bool(wa and wb) and len(wa & wb) / len(wa | wb) >= cut
 
 
+def place_of(prompt):
+    """The place a set shows: its first sentence (\"A cramped student bedroom in Ho Chi Minh City, 2021.\")."""
+    return re.sub(r"[^a-z0-9 ]", "", prompt.split(".")[0].lower()).strip()
+
+
+def merge_same_places(sb):
+    """Sets that describe the same place (same first sentence) become one set, so a room looks the same every time
+    we return to it (lit as it was painted)."""
+    first, remap = {}, {}
+    for sid, s in sb["shots"].items():
+        if not s.get("set"):
+            continue
+        key = place_of(s.get("prompt", ""))
+        if key in first:
+            remap[sid] = first[key]
+        else:
+            first[key] = sid
+    for b in sb["beats"]:
+        if b.get("shots") and b["shots"][0] in remap:
+            b["shots"] = [remap[b["shots"][0]]] + b["shots"][1:]
+    for sid in remap:
+        sb["shots"].pop(sid, None)
+    return sb
+
+
 def digits(text):
     return set(re.findall(r"\d[\d,.]*\d|\d", text or ""))
 
@@ -1148,6 +1173,7 @@ def write(slug, notes="", judge_mode="inline"):
         sb["trailer"] = extra["trailer"]
     sb = fix_cast(sb)
     if sb["style"] == "cartoon":
+        sb = merge_same_places(sb)
         from studio import designer
         sb = designer.design_cast(sb)
     problems = SB.check(sb, draft=True)

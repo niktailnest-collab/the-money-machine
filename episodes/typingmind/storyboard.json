@@ -120,20 +120,6 @@
    "cam": "still",
    "light": "day"
   },
-  "a03": {
-   "prompt": "A modern, minimalist home office in Ho Chi Minh City, 2023. A large window shows a city skyline at night, soft blue light from the city illuminates the room. A wooden desk with a laptop, a bookshelf with a few books, and a small plant on the windowsill. The room is tidy but lived-in, with a warm glow from a desk lamp. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
-   "who": null,
-   "set": true,
-   "cam": "still",
-   "light": "night"
-  },
-  "a04": {
-   "prompt": "A modern, minimalist home office in Ho Chi Minh City, 2023. A large window shows a city skyline at night, with soft blue streetlights illuminating the empty desk and laptop. The room has a beige carpet, a wooden desk, and a single bookshelf filled with empty shelves. The light is dim, casting long shadows across the room. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
-   "who": null,
-   "set": true,
-   "cam": "still",
-   "light": "night"
-  },
   "b01": {
    "prompt": "A cramped student bedroom in Ho Chi Minh City, 2021. A small desk with a laptop, a bookshelf filled with textbooks, and a window showing a quiet street at night. Dim light from a desk lamp illuminates the workspace. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
    "who": null,
@@ -147,13 +133,6 @@
    "set": true,
    "cam": "still",
    "light": "day"
-  },
-  "b07": {
-   "prompt": "A cramped student bedroom in Ho Chi Minh City, 2021. A small desk with a laptop, a bookshelf overflowing with textbooks, and a single window showing a dimly lit street. Evening light filters through the window, casting long shadows on the worn carpet. The room is cluttered with posters of band, but no people or readable text. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
-   "who": null,
-   "set": true,
-   "cam": "still",
-   "light": "evening"
   },
   "c01": {
    "prompt": "A cozy, dimly lit cafe in Ho Chi Minh City, 2022. Wooden tables with coffee stains, a barista counter in the background, warm yellow lighting from pendant lamps, empty chairs around the tables. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
@@ -176,40 +155,12 @@
    "cam": "still",
    "light": "evening"
   },
-  "e01": {
-   "prompt": "A modern, minimalist home office in Ho Chi Minh City, 2023. A large window shows a city skyline at night. A desk with a laptop, a chair, and a coffee cup. The room is clean with soft blue lighting. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
-   "who": null,
-   "set": true,
-   "cam": "still",
-   "light": "night"
-  },
-  "f02": {
-   "prompt": "A cluttered home office in Ho Chi Minh City, 2022. A small desk with a laptop, scattered papers, and a half-empty coffee cup. The walls are lined with bookshelves and a few framed art prints. The room has dim, natural light from a window. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
-   "who": null,
-   "set": true,
-   "cam": "still",
-   "light": "dim"
-  },
   "g01": {
    "prompt": "A modern, minimalist home office in Da Nang, 2025. Large windows show a calm ocean view, soft evening light. A sleek desk with a laptop, a small potted plant, and a coffee cup. The room is clean and organized, with neutral tones and a focus on productivity. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
    "who": null,
    "set": true,
    "cam": "still",
    "light": "evening"
-  },
-  "g14": {
-   "prompt": "A modern, minimalist home office in Da Nang, 2025. Large windows show a calm ocean view, soft blue walls, a wooden desk with a laptop, and a single potted plant. Daylight streams in, illuminating the clean workspace. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
-   "who": null,
-   "set": true,
-   "cam": "still",
-   "light": "day"
-  },
-  "g15": {
-   "prompt": "A modern, minimalist home office in Da Nang, 2025. Large windows show a calm ocean view, soft moonlight illuminates a small desk with a laptop displaying a financial chart. The room has a clean white desk, a single bookshelf, and a faint glow from the city skyline. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
-   "who": null,
-   "set": true,
-   "cam": "still",
-   "light": "night"
   }
  },
  "lines": [
@@ -2204,7 +2155,7 @@
     "A12"
    ],
    "shots": [
-    "a03"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -2229,7 +2180,7 @@
     "A14"
    ],
    "shots": [
-    "a03"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -2264,7 +2215,7 @@
     "A16"
    ],
    "shots": [
-    "a03"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -2300,7 +2251,7 @@
     "A18"
    ],
    "shots": [
-    "a03"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -2335,7 +2286,7 @@
     "A20"
    ],
    "shots": [
-    "a03"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -2374,7 +2325,7 @@
     "A22"
    ],
    "shots": [
-    "a04"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -2408,7 +2359,7 @@
     "A23"
    ],
    "shots": [
-    "a04"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -2618,7 +2569,7 @@
     "B12"
    ],
    "shots": [
-    "b07"
+    "b01"
    ],
    "scene": {
     "who": {
@@ -2648,7 +2599,7 @@
     "B14"
    ],
    "shots": [
-    "b07"
+    "b01"
    ],
    "scene": {
     "who": {
@@ -2682,7 +2633,7 @@
     "B16"
    ],
    "shots": [
-    "b07"
+    "b01"
    ],
    "scene": {
     "who": {
@@ -2716,7 +2667,7 @@
     "B18"
    ],
    "shots": [
-    "b07"
+    "b01"
    ],
    "scene": {
     "who": {
@@ -2751,7 +2702,7 @@
     "B20"
    ],
    "shots": [
-    "b07"
+    "b01"
    ],
    "scene": {
     "who": {
@@ -2816,7 +2767,7 @@
     "B24"
    ],
    "shots": [
-    "b07"
+    "b01"
    ],
    "scene": {
     "who": {
@@ -2920,7 +2871,7 @@
     "C08"
    ],
    "shots": [
-    "a03"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -3160,7 +3111,7 @@
     "D01"
    ],
    "shots": [
-    "a03"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -3190,7 +3141,7 @@
     "D03"
    ],
    "shots": [
-    "a03"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -3226,7 +3177,7 @@
     "D06"
    ],
    "shots": [
-    "a03"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -3361,7 +3312,7 @@
     "D13"
    ],
    "shots": [
-    "a03"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -3413,7 +3364,7 @@
     "D16"
    ],
    "shots": [
-    "a03"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -3466,7 +3417,7 @@
     "D19"
    ],
    "shots": [
-    "a03"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -3548,7 +3499,7 @@
     "E02"
    ],
    "shots": [
-    "a03"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -3583,7 +3534,7 @@
     "E04"
    ],
    "shots": [
-    "a03"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -3613,7 +3564,7 @@
     "E06"
    ],
    "shots": [
-    "a03"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -3644,7 +3595,7 @@
     "E08"
    ],
    "shots": [
-    "a03"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -3678,7 +3629,7 @@
     "E10"
    ],
    "shots": [
-    "a03"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -3765,7 +3716,7 @@
     "E15"
    ],
    "shots": [
-    "e01"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -3803,7 +3754,7 @@
     "E16"
    ],
    "shots": [
-    "e01"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -3837,7 +3788,7 @@
     "E18"
    ],
    "shots": [
-    "e01"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -3875,7 +3826,7 @@
     "E20"
    ],
    "shots": [
-    "e01"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -4105,7 +4056,7 @@
     "F06"
    ],
    "shots": [
-    "e01"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -4139,7 +4090,7 @@
     "F08"
    ],
    "shots": [
-    "f02"
+    "c03"
    ],
    "scene": {
     "who": {
@@ -4173,7 +4124,7 @@
     "F10"
    ],
    "shots": [
-    "f02"
+    "c03"
    ],
    "scene": {
     "who": {
@@ -4654,7 +4605,7 @@
     "G12"
    ],
    "shots": [
-    "g14"
+    "g01"
    ],
    "scene": {
     "who": {
@@ -4683,7 +4634,7 @@
     "G14"
    ],
    "shots": [
-    "g14"
+    "g01"
    ],
    "scene": {
     "who": {
@@ -4716,7 +4667,7 @@
     "G15"
    ],
    "shots": [
-    "g14"
+    "g01"
    ],
    "scene": {
     "who": {
@@ -4744,7 +4695,7 @@
     "G17"
    ],
    "shots": [
-    "g14"
+    "g01"
    ],
    "scene": {
     "who": {
@@ -4779,7 +4730,7 @@
     "G19"
    ],
    "shots": [
-    "g14"
+    "g01"
    ],
    "scene": {
     "who": {
@@ -4813,7 +4764,7 @@
     "G20"
    ],
    "shots": [
-    "g14"
+    "g01"
    ],
    "scene": {
     "who": {
@@ -4904,7 +4855,7 @@
     "G26"
    ],
    "shots": [
-    "a03"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -4971,7 +4922,7 @@
     "G30"
    ],
    "shots": [
-    "f02"
+    "c03"
    ],
    "scene": {
     "who": {
@@ -5000,7 +4951,7 @@
     "G32"
    ],
    "shots": [
-    "g15"
+    "g01"
    ],
    "scene": {
     "who": {
@@ -5028,7 +4979,7 @@
     "G33"
    ],
    "shots": [
-    "g15"
+    "g01"
    ],
    "scene": {
     "who": {

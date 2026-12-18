@@ -145,3 +145,13 @@ def test_clear_action_gestures_draw():
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 300, 500)
     for pose in ("call", "read", "thumbsup", "scratch", "slump"):
         P.draw(cairo.Context(surf), P.Design(), 150, 120, 0.4, 0, P.State(pose=dict(P.POSES[pose])))
+
+
+def test_same_place_sets_become_one():
+    from studio import screenwriter as W
+    sb = {"shots": {"a01": {"set": True, "prompt": "A cramped student bedroom in Hanoi, 2021. A bed."},
+                    "a02": {"set": True, "prompt": "A cramped student bedroom in Hanoi, 2021. Posters, rain."},
+                    "b01": {"set": True, "prompt": "A cafe in Hanoi, 2022. Tables."}},
+          "beats": [{"shots": ["a02"], "lines": ["A01"]}, {"shots": ["b01"], "lines": ["A02"]}]}
+    sb = W.merge_same_places(sb)
+    assert set(sb["shots"]) == {"a01", "b01"} and sb["beats"][0]["shots"] == ["a01"]
