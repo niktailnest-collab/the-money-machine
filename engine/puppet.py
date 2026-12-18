@@ -126,6 +126,8 @@ class State:
     walk: object = None     # walking phase in radians, None = standing
     legs: bool = True       # False when a desk or the frame hides them
     type_phase: float = 0.0
+    sway: float = 0.0       # body weight shift, degrees (idle motion)
+    head_tilt: float = 0.0  # extra head tilt on top of the pose, degrees (idle motion)
 
 
 # ------------------------------------------------------------------ parts
@@ -160,18 +162,83 @@ def _limb(ctx, pts, col, w):
         ctx.stroke()
 
 
+def _hand(ctx, d, hx, hy, ang, thumb_up=False):
+    """A mitten hand along the forearm direction `ang`, with a thumb on top (drawn first, the palm overlaps it)."""
+    ctx.save()
+    ctx.translate(hx, hy)
+    ctx.rotate(ang)
+    if not thumb_up:
+        _ellipse(ctx, 2, -11, 6.5, 9)
+        _fill_stroke(ctx, d.skin, LW * 0.75)
+    _ellipse(ctx, 6, 0, 15, 12.5)
+    _fill_stroke(ctx, d.skin, LW * 0.85)
+    ctx.set_source_rgba(*shade(d.skin, 0.8), 0.9)  # finger crease
+    ctx.set_line_width(2.2)
+    ctx.move_to(12, 3)
+    ctx.line_to(19, 3)
+    ctx.stroke()
+    ctx.restore()
+
+
 def _arm(ctx, d, side, sx, sy, tx, ty, sleeve, prop="", thumb=False):
     up, fo = 82 * d.height, 80 * d.height
     ex, ey, hx, hy = _ik(sx, sy, tx, ty, up, fo, side)
-    _limb(ctx, [(sx, sy), (ex, ey)], sleeve, 30)
-    _limb(ctx, [(ex, ey), (hx, hy)], d.skin if d.top == "tshirt" else sleeve, 25)
-    if d.top == "tshirt":  # short sleeve edge
-        mx, my = (sx + ex) / 2, (sy + ey) / 2
-        ang = math.atan2(ey - sy, ex - sx) + math.pi / 2
+    fore = d.skin if d.top == "tshirt" else sleeve
+    wu, wf = (28, 22) if d.feminine else (31, 25)
+    ctx.set_line_cap(1)
+    ctx.set_line_join(1)
+    # outlines of every piece first, then the fills: no seam at the elbow
+    if d.top == "tshirt":  # bare arm, then a short sleeve over it cut straight at its hem
+        mx, my = sx + (ex - sx) * 0.6, sy + (ey - sy) * 0.6
+        pieces = [((sx, sy), (ex, ey), wf, fore), ((ex, ey), (hx, hy), wf, fore)]
+    else:
+        pieces = [((sx, sy), (ex, ey), wu, sleeve), ((ex, ey), (hx, hy), wf, fore)]
+    for a, b, w, c in pieces:
         ctx.set_source_rgb(*OUTLINE)
-        ctx.set_line_width(LW * 0.8)
-        ctx.move_to(mx - math.cos(ang) * 17, my - math.sin(ang) * 17)
-        ctx.line_to(mx + math.cos(ang) * 17, my + math.sin(ang) * 17)
+        ctx.set_line_width(w + 2 * LW)
+        ctx.move_to(*a)
+        ctx.line_to(*b)
+        ctx.stroke()
+    for a, b, w, c in pieces[::-1]:
+        ctx.set_source_rgb(*c)
+        ctx.set_line_width(w)
+        ctx.move_to(*a)
+        ctx.line_to(*b)
+        ctx.stroke()
+    if d.top == "tshirt":
+        ux, uy = ex - sx, ey - sy
+        n = math.hypot(ux, uy) or 1.0
+        ux, uy = ux / n, uy / n
+        ctx.save()  # keep only the shoulder side of the hem line
+        ctx.move_to(mx - uy * 200, my + ux * 200)
+        ctx.line_to(mx + uy * 200, my - ux * 200)
+        ctx.line_to(mx + uy * 200 - ux * 300, my - ux * 200 - uy * 300)
+        ctx.line_to(mx - uy * 200 - ux * 300, my + ux * 200 - uy * 300)
+        ctx.close_path()
+        ctx.clip()
+        for c, w in ((OUTLINE, wu + 2 + 2 * LW), (sleeve, wu + 2)):
+            ctx.set_source_rgb(*c)
+            ctx.set_line_width(w)
+            ctx.move_to(sx, sy)
+            ctx.line_to(mx + ux * 20, my + uy * 20)
+            ctx.stroke()
+        ctx.restore()
+        hw = (wu + 2) / 2 + LW
+        ctx.set_source_rgb(*OUTLINE)
+        ctx.set_line_width(LW)
+        ctx.set_line_cap(0)
+        ctx.move_to(mx - uy * hw, my + ux * hw)
+        ctx.line_to(mx + uy * hw, my - ux * hw)
+        ctx.stroke()
+        ctx.set_line_cap(1)
+    elif d.top in ("hoodie", "shirt", "blazer"):  # a cuff at the wrist
+        cx, cy = hx + (ex - hx) * 0.16, hy + (ey - hy) * 0.16
+        ang = math.atan2(hy - ey, hx - ex) + math.pi / 2
+        ctx.set_source_rgb(*OUTLINE)
+        ctx.set_line_width(LW * 0.6)
+        hw = wf / 2
+        ctx.move_to(cx - math.cos(ang) * hw, cy - math.sin(ang) * hw)
+        ctx.line_to(cx + math.cos(ang) * hw, cy + math.sin(ang) * hw)
         ctx.stroke()
     if prop == "phone":
         ctx.save()
@@ -181,12 +248,20 @@ def _arm(ctx, d, side, sx, sy, tx, ty, sleeve, prop="", thumb=False):
         _rrect(ctx, -12, -38, 24, 48, 3)
         ctx.set_source_rgb(0.45, 0.75, 1.0)
         ctx.fill()
+        ctx.set_source_rgba(1, 1, 1, 0.35)
+        ctx.move_to(-9, -34)
+        ctx.line_to(4, -34)
+        ctx.line_to(-9, -16)
+        ctx.close_path()
+        ctx.fill()
         ctx.restore()
     if thumb:  # a thumb up above the fist
-        _rrect(ctx, hx - 7, hy - 40, 14, 30, 7)
+        _rrect(ctx, hx - 6.5, hy - 38, 13, 30, 6.5)
         _fill_stroke(ctx, d.skin, LW * 0.8)
-    _ellipse(ctx, hx, hy, 18, 16)
-    _fill_stroke(ctx, d.skin, LW * 0.9)
+        _ellipse(ctx, hx, hy, 15, 13)
+        _fill_stroke(ctx, d.skin, LW * 0.85)
+    else:
+        _hand(ctx, d, hx, hy, math.atan2(hy - ey, hx - ex) - 0.0)
     return hx, hy
 
 
@@ -208,72 +283,138 @@ def _paper(ctx, k):
 
 
 def _legs(ctx, d, walk):
-    """Hips at y=300. walk: phase in radians (None = standing)."""
-    w = 40 * d.width
-    sw = 0.0 if walk is None else math.sin(walk)
-    for side, ph in ((-1, sw), (1, -sw)):
-        hx, hy = side * w, 298
-        fx, fy = hx + ph * 38, 465 - max(0.0, -ph if side < 0 else ph) * 0
-        lift = 0.0 if walk is None else max(0.0, math.sin(walk + (0 if side < 0 else math.pi))) * 16
-        kx, ky = (hx + fx) / 2 + abs(ph) * 6, 385 - lift * 0.5
-        _limb(ctx, [(hx, hy), (kx, ky), (fx, fy - lift)], d.pants, 38)
-        _ellipse(ctx, fx + 12, fy - lift + 10, 30, 14)
+    """Hips at y=300, feet at ~465. walk: phase in radians (None = standing). Each leg swings from the hip, the knee
+    bends forward while the foot passes, and the lifted foot clears the floor."""
+    w = 34 * d.width
+    lw = 34 if d.feminine else 38
+    legs = []
+    for side, ph in ((-1, 0.0), (1, math.pi)):
+        hx, hy = side * w, 296
+        if walk is None:
+            fx, fy, kx, ky = hx + side * 4, 462, hx + side * 2, 382
+        else:
+            a = walk + ph
+            fx = hx + math.sin(a) * 46
+            lift = max(0.0, math.cos(a)) * 20  # the foot swinging forward is in the air
+            fy = 462 - lift
+            kx, ky = (hx + fx) / 2 + 6 + lift * 0.9, 382 - lift * 0.4
+        legs.append((math.cos(walk + ph) if walk is not None else side, hx, hy, kx, ky, fx, fy))
+    legs.sort(key=lambda l: -l[0] if walk is not None else l[0])  # the far leg first
+    for _, hx, hy, kx, ky, fx, fy in legs:
+        _limb(ctx, [(hx, hy), (kx, ky), (fx, fy)], d.pants, lw)
+        ctx.move_to(fx - 20, fy + 14)  # a shoe: flat sole, rounded toe pointing forward
+        ctx.line_to(fx - 20, fy - 4)
+        ctx.curve_to(fx - 14, fy - 12, fx + 10, fy - 10, fx + 22, fy)
+        ctx.curve_to(fx + 40, fy + 2, fx + 44, fy + 14, fx + 40, fy + 14)
+        ctx.close_path()
         _fill_stroke(ctx, d.shoes, LW * 0.9)
+        ctx.set_source_rgba(1, 1, 1, 0.5)
+        ctx.set_line_width(3)
+        ctx.move_to(fx - 18, fy + 9)
+        ctx.line_to(fx + 40, fy + 9)
+        ctx.stroke()
+
+
+def _torso_path(ctx, d, w, top, bot):
+    if d.feminine:  # narrower shoulders, a waist, then hips
+        sh, wa, hi = w * 0.86, w * 0.68, w * 0.9
+    else:  # broad shoulders, a gentle taper
+        sh, wa, hi = w * 0.98, w * 0.86, w * 0.88
+    ctx.move_to(-sh, top + 24)
+    ctx.curve_to(-sh, top - 2, -w * 0.5, top - 10, 0, top - 10)
+    ctx.curve_to(w * 0.5, top - 10, sh, top - 2, sh, top + 24)
+    ctx.curve_to(sh * 1.0, top + 80, wa, bot - 110, wa, bot - 80)
+    ctx.curve_to(wa, bot - 40, hi, bot - 30, hi, bot)
+    ctx.line_to(-hi, bot)
+    ctx.curve_to(-hi, bot - 30, -wa, bot - 40, -wa, bot - 80)
+    ctx.curve_to(-wa, bot - 110, -sh * 1.0, top + 80, -sh, top + 24)
+    ctx.close_path()
 
 
 def _torso(ctx, d, k):
     w = 78 * d.width
     top, bot = 95, 300
-    ctx.move_to(-w * 0.95, top + 18)
-    ctx.curve_to(-w, top - 4, -w * 0.4, top - 10, 0, top - 10)
-    ctx.curve_to(w * 0.4, top - 10, w, top - 4, w * 0.95, top + 18)
-    ctx.line_to(w * (0.86 if d.feminine else 0.9), bot)
-    ctx.line_to(-w * (0.86 if d.feminine else 0.9), bot)
-    ctx.close_path()
+    _torso_path(ctx, d, w, top, bot)
     _fill_stroke(ctx, d.top_color)
-    # cel shadow on the far side
+    # cel shadow on the far side, clipped to the body
     ctx.save()
-    ctx.move_to(w * 0.35, top - 8)
-    ctx.curve_to(w * 0.8, top, w, top + 10, w * 0.95, top + 18)
-    ctx.line_to(w * 0.9, bot)
-    ctx.line_to(w * 0.45, bot)
+    _torso_path(ctx, d, w - LW * 0.5, top, bot)
+    ctx.clip()
+    ctx.move_to(w * 0.3, top - 12)
+    ctx.curve_to(w * 0.62, top + 60, w * 0.5, bot - 90, w * 0.58, bot + 4)
+    ctx.line_to(w * 1.2, bot + 4)
+    ctx.line_to(w * 1.2, top - 12)
     ctx.close_path()
     ctx.set_source_rgba(*shade(d.top_color, 0.72), 0.85)
+    ctx.fill()
+    ctx.rectangle(-w * 1.2, bot - 16, w * 2.4, 20)  # hem / belt shadow
+    ctx.set_source_rgba(*shade(d.top_color, 0.6), 0.55)
+    ctx.fill()
+    ctx.rectangle(-w * 1.2, top - 12, w * 2.4, 26)  # under the chin
+    ctx.set_source_rgba(*shade(d.top_color, 0.7), 0.35)
     ctx.fill()
     ctx.restore()
     ctx.set_source_rgb(*OUTLINE)
     ctx.set_line_width(LW * 0.7)
     if d.top == "hoodie":
-        ctx.move_to(-w * 0.55, top - 6)
-        ctx.curve_to(-w * 0.4, top + 30, w * 0.4, top + 30, w * 0.55, top - 6)
+        ctx.move_to(-w * 0.62, top - 4)  # hood folded round the neck
+        ctx.curve_to(-w * 0.5, top + 36, w * 0.5, top + 36, w * 0.62, top - 4)
+        ctx.set_source_rgb(*shade(d.top_color, 0.85))
+        ctx.fill_preserve()
+        ctx.set_source_rgb(*OUTLINE)
         ctx.stroke()
+        ctx.set_source_rgb(*d.accent)
+        ctx.set_line_width(3)
         for sx in (-12, 12):
-            ctx.move_to(sx, top + 22)
-            ctx.line_to(sx * 1.2, top + 70)
+            ctx.move_to(sx, top + 24)
+            ctx.line_to(sx * 1.25, top + 72)
             ctx.stroke()
-        _rrect(ctx, -w * 0.55, top + 130, w * 1.1, 55, 14)
+        for sx in (-12, 12):
+            _ellipse(ctx, sx * 1.25, top + 75, 3.2, 4)
+            ctx.fill()
+        ctx.set_source_rgb(*OUTLINE)
+        ctx.set_line_width(LW * 0.6)
+        ctx.move_to(-w * 0.5, top + 190)
+        ctx.line_to(-w * 0.4, top + 135)
+        ctx.line_to(w * 0.4, top + 135)
+        ctx.line_to(w * 0.5, top + 190)
         ctx.stroke()
     elif d.top == "shirt" or d.top == "blazer":
-        ctx.move_to(-28, top - 8)
-        ctx.line_to(0, top + 34)
-        ctx.line_to(28, top - 8)
-        ctx.stroke()
-        ctx.move_to(0, top + 34)
-        ctx.line_to(0, bot)
-        ctx.stroke()
-        for y in (top + 70, top + 110, top + 150):
-            _ellipse(ctx, 6, y, 3, 3)
-            ctx.fill()
-        if d.top == "blazer":
-            ctx.set_source_rgb(*d.accent)
-            ctx.move_to(-20, top - 4)
-            ctx.line_to(0, top + 34)
-            ctx.line_to(20, top - 4)
+        if d.top == "blazer":  # an open jacket over a light shirt
+            ctx.move_to(-26, top - 8)
+            ctx.line_to(-14, bot)
+            ctx.line_to(14, bot)
+            ctx.line_to(26, top - 8)
             ctx.close_path()
-            ctx.fill()
+            ctx.set_source_rgb(*d.accent)
+            ctx.fill_preserve()
+            ctx.set_source_rgb(*OUTLINE)
+            ctx.stroke()
+            for sx in (-1, 1):  # lapels
+                ctx.move_to(sx * 26, top - 8)
+                ctx.line_to(sx * 44, top + 40)
+                ctx.line_to(sx * 22, top + 70)
+                ctx.line_to(sx * 14, bot - 40)
+                ctx.stroke()
+        else:
+            for sx in (-1, 1):  # collar points
+                ctx.move_to(sx * 4, top + 6)
+                ctx.line_to(sx * 28, top - 8)
+                ctx.line_to(sx * 22, top + 22)
+                ctx.close_path()
+                ctx.set_source_rgb(*shade(d.top_color, 1.12))
+                ctx.fill_preserve()
+                ctx.set_source_rgb(*OUTLINE)
+                ctx.stroke()
+            ctx.move_to(0, top + 8)
+            ctx.line_to(0, bot)
+            ctx.stroke()
+            for y in (top + 50, top + 100, top + 150):
+                _ellipse(ctx, 7, y, 3.2, 3.2)
+                ctx.fill()
     else:  # tshirt collar
-        ctx.move_to(-24, top - 9)
-        ctx.curve_to(-18, top + 14, 18, top + 14, 24, top - 9)
+        ctx.move_to(-26, top - 9)
+        ctx.curve_to(-20, top + 16, 20, top + 16, 26, top - 9)
         ctx.stroke()
 
 
@@ -292,6 +433,19 @@ def _hair_back(ctx, d):
     if d.hair == "bun":
         _ellipse(ctx, 0, -78, 26, 22)
         _fill_stroke(ctx, c)
+
+
+def _hair_locks(ctx, d):
+    """Long hair: locks that fall in front of the shoulders, framing the face."""
+    if d.hair != "long":
+        return
+    for sx in (-1, 1):
+        ctx.move_to(sx * 50, -10)
+        ctx.curve_to(sx * 60, 30, sx * 58, 70, sx * 62, 104)
+        ctx.curve_to(sx * 54, 100, sx * 46, 96, sx * 40, 86)
+        ctx.curve_to(sx * 46, 50, sx * 44, 20, sx * 40, -4)
+        ctx.close_path()
+        _fill_stroke(ctx, d.hair_color, LW * 0.8)
 
 
 def _hair_front(ctx, d):
@@ -330,13 +484,24 @@ def _hair_front(ctx, d):
         ctx.curve_to(26, -72, 58, -56, 50, -2)
         ctx.curve_to(40, -26, 20, -40, 0, -40)
         ctx.curve_to(-20, -40, -40, -26, -50, -2)
-    else:  # short
+    else:  # short, with a fringe that breaks into a few locks over the forehead
         ctx.curve_to(-56, -54, -26, -70, 2, -68)
         ctx.curve_to(34, -68, 56, -50, 50, -4)
-        ctx.curve_to(36, -30, 10, -36, -8, -34)
-        ctx.curve_to(-26, -32, -42, -22, -50, -2)
+        ctx.curve_to(46, -22, 40, -32, 30, -36)
+        ctx.curve_to(26, -30, 22, -26, 16, -24)
+        ctx.curve_to(14, -32, 10, -36, 4, -38)
+        ctx.curve_to(-2, -30, -8, -28, -14, -27)
+        ctx.curve_to(-16, -34, -20, -38, -26, -38)
+        ctx.curve_to(-36, -32, -44, -22, -50, -2)
     ctx.close_path()
     _fill_stroke(ctx, c)
+    ctx.set_source_rgba(*shade(c, 0.6), 0.9)  # a couple of strand lines give the hair a direction
+    ctx.set_line_width(2.5)
+    ctx.set_line_cap(1)
+    for x0 in (-30, 14):
+        ctx.move_to(x0, -60)
+        ctx.curve_to(x0 + 4, -52, x0 + 6, -46, x0 + 4, -40)
+        ctx.stroke()
     ctx.set_source_rgba(1, 1, 1, 0.18)  # a soft highlight band
     ctx.set_line_width(5)
     ctx.move_to(-26, -50)
@@ -382,25 +547,33 @@ def _mouth(ctx, d, st, curve):
     ctx.restore()
 
 
+def _face_path(ctx, j=1.0):
+    ctx.move_to(-46, -24)
+    ctx.curve_to(-48, 18, -34 * j, 50, 0, 58)
+    ctx.curve_to(34 * j, 50, 48, 18, 46, -24)
+    ctx.curve_to(40, -62, -40, -62, -46, -24)
+    ctx.close_path()
+
+
 def _head(ctx, d, st):
     brow, bh, curve, squint = EMOTIONS.get(st.emotion, EMOTIONS["neutral"])
-    _hair_back(ctx, d)
     # ears
     for sx in (-1, 1):
         _ellipse(ctx, sx * 47, 4, 9, 13)
         _fill_stroke(ctx, d.skin, LW * 0.8)
-    # face
-    ctx.move_to(-46, -24)
-    ctx.curve_to(-48, 20, -34, 52, 0, 58)
-    ctx.curve_to(34, 52, 48, 20, 46, -24)
-    ctx.curve_to(40, -62, -40, -62, -46, -24)
-    ctx.close_path()
+    # face (a softer, narrower jaw for feminine designs)
+    j = 0.86 if d.feminine else 1.0
+    _face_path(ctx, j)
     _fill_stroke(ctx, d.skin)
-    ctx.save()  # cel shadow under the hair line and on the far cheek
-    ctx.move_to(20, -40)
-    ctx.curve_to(46, -30, 48, 20, 34, 44)
-    ctx.curve_to(40, 10, 38, -20, 20, -40)
-    ctx.set_source_rgba(*shade(d.skin, 0.82), 0.9)
+    ctx.save()  # cel shadow on the far cheek, clipped to the face
+    _face_path(ctx, j)
+    ctx.clip()
+    ctx.move_to(18, -70)
+    ctx.curve_to(40, -30, 42, 20, 20, 64)
+    ctx.line_to(60, 64)
+    ctx.line_to(60, -70)
+    ctx.close_path()
+    ctx.set_source_rgba(*shade(d.skin, 0.84), 0.85)
     ctx.fill()
     ctx.restore()
     if d.beard:
@@ -424,8 +597,17 @@ def _head(ctx, d, st):
         ctx.set_source_rgb(1, 1, 1)
         ctx.fill_preserve()
         ctx.set_source_rgb(*OUTLINE)
-        ctx.set_line_width(LW * 0.6)
+        ctx.set_line_width(LW * 0.5)
         ctx.stroke()
+        if open_ > 0.6:  # a heavier upper lid gives the eye a direction
+            ctx.save()
+            ctx.translate(cx, ey)
+            ctx.scale(1, open_)
+            ctx.arc(0, 0, 11, math.pi * 1.1, math.pi * 1.9)
+            ctx.restore()
+            ctx.set_line_width(LW * 0.85)
+            ctx.set_line_cap(1)
+            ctx.stroke()
         if open_ > 0.3:
             ctx.save()
             _ellipse(ctx, cx, ey, 11, 13 * open_)
@@ -446,24 +628,44 @@ def _head(ctx, d, st):
             ctx.move_to(cx + sx * 9, ey - 9 * open_)
             ctx.line_to(cx + sx * 15, ey - 13 * open_)
             ctx.stroke()
-        # brows
-        ctx.set_source_rgb(*shade(d.hair_color, 0.8))
-        ctx.set_line_width(5)
-        ctx.set_line_cap(1)
-        bx, by = cx, ey - 20 - bh
+        # brows: thick tapered strokes in the hair colour
+        bx, by = cx, ey - 21 - bh
         inner = -sx  # the inner end of each brow points to the nose
-        ctx.move_to(bx + inner * 10, by - math.tan(math.radians(brow)) * 10)
-        ctx.line_to(bx - inner * 10, by)
+        lift = math.tan(math.radians(brow)) * 11
+        ix, iy = bx + inner * 11, by - lift
+        ox, oy = bx - inner * 12, by + 1
+        mx, my = bx, by - 4.5 - lift * 0.35
+        ctx.move_to(ix, iy + 2.6)
+        ctx.curve_to(ix, iy - 3.2, mx, my - 3.6, ox, oy - 0.5)
+        ctx.curve_to(mx, my + 2.6, ix, iy + 3.4, ix, iy + 2.6)
+        ctx.close_path()
+        ctx.set_source_rgb(*shade(d.hair_color, 0.8))
+        ctx.set_line_width(2.4)
+        ctx.set_line_join(1)
+        ctx.fill_preserve()
         ctx.stroke()
-    if d.glasses:
-        ctx.set_source_rgb(0.10, 0.09, 0.12)
-        ctx.set_line_width(3.5)
+    if d.glasses:  # frames a little larger than the eyes, a tinted lens and a glint
         for sx in (-1, 1):
-            _rrect(ctx, sx * 19 - 16, ey - 13, 32, 26, 9)
+            _rrect(ctx, sx * 20 - 18, ey - 14, 36, 28, 10)
+            ctx.set_source_rgba(0.75, 0.85, 1.0, 0.07)
+            ctx.fill_preserve()
+            ctx.set_source_rgb(0.10, 0.09, 0.12)
+            ctx.set_line_width(4.2)
             ctx.stroke()
-        ctx.move_to(-3, ey - 3)
-        ctx.line_to(3, ey - 3)
+            ctx.set_source_rgba(1, 1, 1, 0.55)
+            ctx.set_line_width(2.4)
+            ctx.move_to(sx * 20 + 6, ey - 9)
+            ctx.line_to(sx * 20 + 12, ey - 3)
+            ctx.stroke()
+        ctx.set_source_rgb(0.10, 0.09, 0.12)
+        ctx.set_line_width(4)
+        ctx.move_to(-3, ey - 4)
+        ctx.curve_to(-1, ey - 7, 1, ey - 7, 3, ey - 4)
         ctx.stroke()
+        for sx in (-1, 1):  # arms to the ears
+            ctx.move_to(sx * 38, ey - 6)
+            ctx.line_to(sx * 47, ey - 4)
+            ctx.stroke()
     # nose
     ctx.set_source_rgb(*shade(d.skin, 0.7))
     ctx.set_line_width(3)
@@ -471,6 +673,7 @@ def _head(ctx, d, st):
     ctx.curve_to(6, 18, 4, 20, -2, 20)
     ctx.stroke()
     _mouth(ctx, d, st, curve)
+    _hair_locks(ctx, d)
     _hair_front(ctx, d)
 
 
@@ -484,29 +687,51 @@ def draw(ctx, d, x, y, scale, t, st):
     ctx.translate(x, y)
     ctx.scale(scale * st.facing, scale)
     ctx.set_line_join(1)
+    if st.walk is not None:  # the body rises as each leg passes under it
+        ctx.translate(0, -5 * abs(math.cos(st.walk)))
     if st.legs:
         _legs(ctx, d, st.walk)
     ctx.translate(0, 300)
-    ctx.rotate(math.radians(p.get("lean", 0)) * 0.5)
+    ctx.rotate(math.radians(p.get("lean", 0) * 0.5 + st.sway))
     ctx.translate(0, -300)
     br = 1 + 0.012 * math.sin(st.breath)
     ctx.translate(0, 300)
     ctx.scale(1, br)
     ctx.translate(0, -300)
     sleeve = shade(d.top_color, 0.92)
-    sy = 112
-    sw = 70 * d.width
+    sy = 112 + 1.5 * math.sin(st.breath)  # shoulders rise a little with each breath
+    sw = 70 * d.width * (0.9 if d.feminine else 1.0)
     typing = p.get("typing", 0.0)
     tl, tr = 7 * typing * math.sin(st.type_phase), 7 * typing * math.sin(st.type_phase + 1.9)
-    # far arm (+x side), torso, head, near arm (-x side)
+    hx, hy = st.nod * 0.6, 8 + st.nod
+    tilt = p.get("tilt", 0) + st.head_tilt
+
+    def head_space():
+        ctx.translate(hx, hy)
+        ctx.rotate(math.radians(tilt))
+        ctx.scale(HEAD, HEAD)
+
+    # hair behind the body, far arm, torso, neck, head, near arm
+    if d.hair in ("long", "ponytail", "bun"):
+        ctx.save()
+        head_space()
+        ctx.rotate(math.radians(-st.head_tilt * 0.6))  # long hair lags a little behind the head
+        _hair_back(ctx, d)
+        ctx.restore()
     _arm(ctx, d, 1, sw * 0.88, sy, p["rx"], p["ry"] + tr, shade(sleeve, 0.86))
     _torso(ctx, d, 1)
-    ctx.rectangle(-15, 50, 30, 52)
-    _fill_stroke(ctx, shade(d.skin, 0.88), LW * 0.8)
+    nw = 13 if d.feminine else 16
+    ctx.move_to(-nw, 46)
+    ctx.line_to(-nw - 1, 96)
+    ctx.curve_to(-nw * 0.5, 104, nw * 0.5, 104, nw + 1, 96)
+    ctx.line_to(nw, 46)
+    ctx.close_path()
+    _fill_stroke(ctx, shade(d.skin, 0.9), LW * 0.8)
+    ctx.rectangle(-nw + 2, 46, 2 * nw - 4, 26 + max(0.0, st.nod))  # the chin's shadow on the neck
+    ctx.set_source_rgba(*shade(d.skin, 0.72), 0.8)
+    ctx.fill()
     ctx.save()
-    ctx.translate(st.nod * 0.6, 8 + st.nod)
-    ctx.rotate(math.radians(p.get("tilt", 0)))
-    ctx.scale(HEAD, HEAD)
+    head_space()
     _head(ctx, d, st)
     ctx.restore()
     prop = "phone" if p.get("phone", 0) > 0.5 else st.prop

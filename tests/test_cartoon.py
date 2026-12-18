@@ -77,6 +77,7 @@ def test_director_draws_wide_vertical_and_inserts(tmp_path):
         assert f.shape == (1080, 1920, 3) and f.mean() > 10
         v = d.frame(t, vertical=True)
         assert v.shape == (1920, 1080, 3) and v.mean() > 10
+    assert d.frame(3.0, size=(960, 540)).shape == (540, 960, 3)  # FAST previews draw at their own size
     kinds = [s[4] for s in d.scenes[0].shots]
     assert kinds[0] == "wide" and "close" in kinds  # establishing shot, then the speakers
 

@@ -150,16 +150,31 @@ class Scene:
             else:  # two-shot
                 xs = [a["x"] for a in self.actors.values()]
                 z, cx, cy = 1.14, (min(xs) + max(xs)) / 2, 0.5
-            shots.append((vs - 0.12 if i else self.t0 - 1, z, cx, cy, kind))
+            # now and then the camera moves to the next set-up instead of cutting (never on the first line)
+            glide = 0.0
+            if i and shots and shots[-1][4] != kind and h32(lid, "glide") % 100 < 35 and ve - vs > 1.6:
+                glide = 0.8
+            shots.append((vs - 0.12 if i else self.t0 - 1, z, cx, cy, kind, glide))
             last = kind
-        return shots or [(self.t0 - 1, 1.0, 0.5, 0.5, "wide")]
+        return shots or [(self.t0 - 1, 1.0, 0.5, 0.5, "wide", 0.0)]
+
+    def _setup(self, i, t):
+        """Zoom and centre of set-up i at time t (a slow push through every set-up)."""
+        cur = self.shots[i]
+        start = max(cur[0], self.t0)
+        nxt = self.shots[i + 1][0] if i + 1 < len(self.shots) else self.t1
+        u = min(1.0, max(0.0, (t - start) / max(0.5, nxt - start)))
+        return cur[1] * (1 + 0.035 * u), cur[2], cur[3]
 
     def camera(self, t, vertical=False, speaker=None):
-        cur = next((s for s in reversed(self.shots) if s[0] <= t), self.shots[0])
-        start = max(cur[0], self.t0)
-        nxt = next((s[0] for s in self.shots if s[0] > t), self.t1)
-        u = min(1.0, max(0.0, (t - start) / max(0.5, nxt - start)))
-        z, cx, cy = cur[1] * (1 + 0.035 * u), cur[2], cur[3]  # a slow push through every set-up
+        i = max([k for k, s in enumerate(self.shots) if s[0] <= t] or [0])
+        cur = self.shots[i]
+        z, cx, cy = self._setup(i, t)
+        g = cur[5] if len(cur) > 5 else 0.0
+        if g and i and t < cur[0] + g:  # an eased move from where the last set-up ended
+            z0, cx0, cy0 = self._setup(i - 1, cur[0])
+            k = (t - cur[0]) / g
+            z, cx, cy = P.ease(z0, z, k), P.ease(cx0, cx, k), P.ease(cy0, cy, k)
         vis = 1.0
         if vertical:  # Shorts: a narrow window that follows whoever speaks (or the main actor)
             vis = (1080 / (1920 / H)) / W
@@ -214,14 +229,12 @@ class Scene:
         spk = self.spk.get(lid)
         speaking = vs <= t < ve
         ts = t - self.t0
-        for aid, a in self.actors.items():  # ground shadows
+        info = self.bg.info()
+        for aid, a in self.actors.items():  # soft contact shadows on the floor
             if not a["seated"]:
                 s = a["h"] * H / UNITS_TALL
-                P._ellipse(ctx, self._x(a, ts)[0] * W, a["y"] * H, 120 * s * a["design"].width, 16 * s)
-                ctx.set_source_rgba(0, 0, 0, 0.25)
-                ctx.fill()
-        if self.light:
-            ctx.push_group()
+                S.soft_shadow(ctx, self._x(a, ts)[0] * W + 10 * s * a["facing"], a["y"] * H + 4 * s,
+                              150 * s * a["design"].width, 24 * s, 0.38)
         for aid, a in sorted(self.actors.items(), key=lambda kv: kv[1]["y"]):
             x, walk = self._x(a, ts)
             s = a["h"] * H / UNITS_TALL
@@ -234,35 +247,59 @@ class Scene:
                 self.last_pose[aid] = (lid, target)
             if walk is not None:
                 pose = dict(P.POSES["idle"])
-                pose["ly"] += math.sin(walk) * 18
-                pose["ry"] -= math.sin(walk) * 18
+                pose["ly"] += math.sin(walk) * 22
+                pose["lx"] += math.sin(walk) * 26
+                pose["ry"] -= math.sin(walk) * 22
+                pose["rx"] -= math.sin(walk) * 26
             st = P.State(pose=pose, emotion=self.mood_for(aid, lid), facing=a["facing"], walk=walk,
                          legs=not a["seated"],
                          prop="phone" if self.sc.get("screen") == "phone" and not a["seated"] and spk != aid else "")
-            st.blink = S.blink_at(h32(aid) % 1000, t)
+            seed = h32(aid) % 1000
+            st.blink = S.blink_at(seed, t)
             st.breath = t * 2 * math.pi / 3.6 + h32(aid) % 7
             st.type_phase = t * 2 * math.pi * 3.2
+            # idle life: a slow weight shift and a drifting head (never quite still, never distracting)
+            st.sway = (0.5 if a["seated"] else 1.3) * math.sin(t * 2 * math.pi / 6.3 + seed)
+            st.head_tilt = 1.8 * math.sin(t * 2 * math.pi / 4.7 + seed * 0.37)
             if speaking and spk == aid:
                 st.mouth = S.mouth_at(self.cues.get(lid, []), tl)
+                st.head_tilt += 2.2 * math.sin(t * 2.1 + seed)
                 if st.mouth not in ("X", "A"):
                     st.nod = 2.5 * math.sin(t * 7.0)
             if spk in self.actors and spk != aid:
                 st.look = 0.8
             fy = a["y"] * H - (FACE_TO_DESK if a["seated"] else FACE_TO_FEET) * s
-            P.draw(ctx, a["design"], x * W, fy, s, t, st)
+            # each actor (with their chair, desk and laptop) on a layer clipped to them: the set light tints only
+            # that layer, and a rim of the set's key light traces the character's edge
+            desk_w = 0.36 * W * a["h"] / 0.62
+            hw = max(330 * s, desk_w / 2 + 12) if a["seated"] else 330 * s
+            ctx.save()
+            ctx.rectangle(x * W - hw, fy - 170 * s, 2 * hw, (H * 1.2 - fy + 170 * s) if a["seated"] else 680 * s)
+            ctx.clip()
+            ctx.push_group()
             if a["seated"]:
-                S.desk(ctx, x * W, a["y"] * H, 0.36 * W * a["h"] / 0.62)
+                S.chair(ctx, x * W - a["facing"] * 6 * s, a["y"] * H, 200 * s * a["design"].width,
+                        P.shade(info["tone"], 0.45))
+            ctx.push_group()
+            P.draw(ctx, a["design"], x * W, fy, s, t, st)
+            body = ctx.pop_group()
+            ctx.set_source(body)
+            ctx.paint()
+            _rim(ctx, body, info, s)
+            if a["seated"]:
+                S.desk(ctx, x * W, a["y"] * H, desk_w, info["desk"])
                 scr = self.sc.get("screen") or "blank"
                 if scr not in ("none", "phone"):
                     S.laptop(ctx, x * W + a["facing"] * 45 * s, a["y"] * H, 175 * s, t,
                              screen=scr if scr in ("chart", "code") else "blank")
-        if self.light:
-            ctx.set_operator(cairo.OPERATOR_ATOP)
-            ctx.set_source_rgba(*self.light)
-            ctx.paint()
-            ctx.set_operator(cairo.OPERATOR_OVER)
+            if self.light:
+                ctx.set_operator(cairo.OPERATOR_ATOP)
+                ctx.set_source_rgba(*self.light)
+                ctx.paint()
+                ctx.set_operator(cairo.OPERATOR_OVER)
             ctx.pop_group_to_source()
             ctx.paint()
+            ctx.restore()
 
     def draw_insert(self, ctx, t, fw, fh):
         """A full-frame object (a big number, a date, a phone, a chart, code) over the dimmed set."""
@@ -340,7 +377,7 @@ class Director:
         need = {id(s.bg) for s in self.scenes if s.t1 + 1 >= t}
         for ls in self.sets.values():
             if id(ls) not in need:
-                ls.surface = None
+                ls.surface = ls._soft = None
 
     def scene_at(self, t):
         cur = None
@@ -349,8 +386,9 @@ class Director:
                 cur = s
         return cur
 
-    def frame(self, t, vertical=False, scene=None):
-        fw, fh = (1080, 1920) if vertical else (W, H)
+    def frame(self, t, vertical=False, scene=None, size=None):
+        """size: (width, height) of the picture when it isn't the full 1920x1080 / 1080x1920 (FAST previews)."""
+        fw, fh = size or ((1080, 1920) if vertical else (W, H))
         if (fw, fh) not in self.surf:
             self.surf[(fw, fh)] = cairo.ImageSurface(cairo.FORMAT_ARGB32, fw, fh)
             self.ctx[(fw, fh)] = cairo.Context(self.surf[(fw, fh)])
@@ -376,6 +414,18 @@ class Director:
         ctx.get_source().set_extend(cairo.EXTEND_PAD)  # never show the last frame's pixels at an edge
         ctx.paint()
         ctx.restore()
+        # depth of field: the set softens a little in wide shots and more in close ones, so the actors stand out
+        soft = 0.0 if sc.insert else min(0.85, 0.3 + max(0.0, z * fh / H - 1.0) * 0.9)
+        if soft > 0.02:
+            blur = sc.bg.soft()
+            ctx.save()
+            ctx.translate(-0.05 * W + (cx - 0.5) * W * 0.08, -0.05 * H + (cy - 0.5) * H * 0.08)
+            ctx.scale(W * 1.1 / blur.get_width(), H * 1.1 / blur.get_height())
+            ctx.set_source_surface(blur, 0, 0)
+            ctx.get_source().set_filter(cairo.FILTER_BILINEAR)
+            ctx.get_source().set_extend(cairo.EXTEND_PAD)
+            ctx.paint_with_alpha(soft)
+            ctx.restore()
         if not sc.insert:
             sc.draw_world(ctx, t)
         ctx.restore()
@@ -385,13 +435,55 @@ class Director:
 
 
 class _LazySet:
+    """A painted set, loaded on first use, with a blurred copy (depth of field) and what its light looks like."""
+
     def __init__(self, path):
-        self.path, self.surface = path, None
+        self.path, self.surface, self._soft, self._info = path, None, None, None
 
     def get(self):
         if self.surface is None:
             self.surface = load_set(self.path)
         return self.surface
+
+    def soft(self):
+        if self._soft is None:
+            self._soft = soft_set(self.path)
+        return self._soft
+
+    def info(self):
+        if self._info is None:
+            self._info = set_info(self.path)
+        return self._info
+
+
+def _rim(ctx, body, info, s):
+    """A thin rim of the set's key light just inside the character's outline on the lit side: the silhouette
+    pulled back from the light by the outline's width, minus the same pulled back a little further (two small
+    composites on the character's own layer; the dark outline stays clean)."""
+    side, col, k = info["side"], info["rim"], info["rim_k"]
+    if k <= 0.01:
+        return
+    lw = P.LW * s
+    m = ctx.get_matrix().xx  # whole-pixel offsets on the device keep the masks on pixman's fast path
+    px = lambda v: round(v * m) / m
+    ctx.push_group()
+    ctx.save()
+    ctx.translate(px(-side * lw * 1.05), px(lw * 0.5))
+    ctx.set_source_rgba(*col, k)
+    ctx.mask(body)
+    ctx.restore()
+    ctx.set_operator(cairo.OPERATOR_DEST_OUT)
+    ctx.save()
+    ctx.translate(px(-side * (lw * 1.05 + 3.6 * s)), px(lw * 0.5 + 1.8 * s))
+    ctx.set_source_rgba(0, 0, 0, 1)
+    ctx.mask(body)
+    ctx.restore()
+    ctx.set_operator(cairo.OPERATOR_IN)  # never outside the character
+    ctx.set_source(body)
+    ctx.paint()
+    ctx.set_operator(cairo.OPERATOR_OVER)
+    ctx.pop_group_to_source()
+    ctx.paint()
 
 
 def _rgb(surf, fw, fh):
@@ -407,6 +499,40 @@ def load_set(path):
     if im.width > W * 1.6:
         k = W * 1.6 / im.width
         im = im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS)
+    a = np.asarray(im)
+    bgra = np.dstack([a[..., 2], a[..., 1], a[..., 0], np.full(a.shape[:2], 255, np.uint8)])
+    buf = bytearray(bgra.tobytes())
+    s = cairo.ImageSurface.create_for_data(buf, cairo.FORMAT_ARGB32, im.width, im.height)
+    s._keep = buf
+    return s
+
+
+def set_info(path):
+    """The set's look, measured once: where its key light is (side), the light's colour (for rims), its general
+    tone (desks and chairs take a little of it, so props belong to the room)."""
+    from PIL import Image
+    im = Image.open(path).convert("RGB")
+    im.thumbnail((160, 90))
+    a = np.asarray(im).astype(np.float32) / 255
+    lum = a @ np.array([0.3, 0.59, 0.11], np.float32)
+    hw = a.shape[1] // 2
+    side = 1 if lum[:, hw:].mean() >= lum[:, :hw].mean() else -1
+    top = lum >= np.quantile(lum, 0.97)
+    rim = a[top].mean(0)
+    rim = tuple(float(v) for v in np.clip(rim / max(1e-3, rim.max()) * 1.0, 0, 1))
+    contrast = float(np.quantile(lum, 0.97) - np.median(lum))
+    tone = tuple(float(v) for v in a[a.shape[0] * 2 // 3:].reshape(-1, 3).mean(0))
+    wood = np.array([0.55, 0.38, 0.25])
+    desk = tuple(float(v) for v in np.clip(wood * 0.65 + np.array(tone) * 0.45, 0, 1))
+    return {"side": side, "rim": rim, "rim_k": float(min(0.8, max(0.4, contrast * 1.6))), "tone": tone,
+            "desk": desk}
+
+
+def soft_set(path):
+    """A blurred quarter-size copy of a set (made once per set: depth of field costs one cheap paint a frame)."""
+    from PIL import Image, ImageFilter
+    im = Image.open(path).convert("RGB")
+    im = im.resize((max(8, im.width // 4), max(8, im.height // 4)), Image.BILINEAR).filter(ImageFilter.GaussianBlur(2.5))
     a = np.asarray(im)
     bgra = np.dstack([a[..., 2], a[..., 1], a[..., 0], np.full(a.shape[:2], 255, np.uint8)])
     buf = bytearray(bgra.tobytes())

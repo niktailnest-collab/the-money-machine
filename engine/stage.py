@@ -25,15 +25,76 @@ FONT = "Poppins"
 
 # ------------------------------------------------------------------ props (same flat style as the characters)
 def desk(ctx, x, y, w, col=(0.55, 0.38, 0.25)):
-    """A desk whose top edge is at y, centred on x (pixels)."""
-    t = w * 0.045
+    """A desk whose top edge is at y, centred on x (pixels): a wooden top with a lit front edge, a front panel in
+    the shadow of the top, a drawer pedestal on one side and legs down to the floor (below the frame)."""
+    t = w * 0.05
+    lw = max(2.5, w * 0.006)
     ctx.save()
-    ctx.rectangle(x - w / 2, y, w, t)
-    P._fill_stroke(ctx, col, 4)
-    ctx.rectangle(x - w / 2 + t, y + t, w - 2 * t, H)
-    P._fill_stroke(ctx, P.shade(col, 0.78), 4)
-    ctx.set_source_rgba(0, 0, 0, 0.12)
-    ctx.rectangle(x - w / 2 + t, y + t, w - 2 * t, t * 0.8)
+    ctx.set_line_join(1)
+    x0, x1 = x - w / 2, x + w / 2
+    # body: front panel set back from the top's edge, darker, with an ambient shadow under the top
+    px0, px1 = x0 + t * 0.6, x1 - t * 0.6
+    ctx.rectangle(px0, y + t, px1 - px0, H)
+    P._fill_stroke(ctx, P.shade(col, 0.74), lw)
+    g = cairo.LinearGradient(0, y + t, 0, y + t + w * 0.16)
+    g.add_color_stop_rgba(0, 0, 0, 0, 0.30)
+    g.add_color_stop_rgba(1, 0, 0, 0, 0.0)
+    ctx.rectangle(px0 + lw / 2, y + t, px1 - px0 - lw, w * 0.16)
+    ctx.set_source(g)
+    ctx.fill()
+    # a drawer pedestal on the right with two drawers and handles
+    dx0 = px1 - w * 0.3
+    ctx.set_source_rgb(*P.OUTLINE)
+    ctx.set_line_width(lw * 0.8)
+    ctx.move_to(dx0, y + t)
+    ctx.line_to(dx0, y + H)
+    ctx.stroke()
+    for k in range(3):
+        yy = y + t + w * (0.035 + 0.17 * k)
+        P._rrect(ctx, dx0 + w * 0.025, yy, w * 0.25, w * 0.145, w * 0.012)
+        P._fill_stroke(ctx, P.shade(col, 0.82), lw * 0.7)
+        P._rrect(ctx, dx0 + w * 0.11, yy + w * 0.03, w * 0.08, w * 0.018, w * 0.009)
+        P._fill_stroke(ctx, (0.80, 0.80, 0.82), lw * 0.5)
+    # a leg on the left
+    ctx.rectangle(px0, y + t, w * 0.05, H)
+    P._fill_stroke(ctx, P.shade(col, 0.66), lw)
+    # the top: a slab with a lighter front edge and a soft highlight along it
+    P._rrect(ctx, x0, y - t * 0.15, w, t * 1.15, t * 0.25)
+    P._fill_stroke(ctx, P.shade(col, 1.08), lw)
+    ctx.rectangle(x0 + lw, y + t * 0.45, w - 2 * lw, t * 0.4)
+    ctx.set_source_rgba(*P.shade(col, 0.86), 1)
+    ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.28)
+    ctx.set_line_width(max(1.5, t * 0.12))
+    ctx.move_to(x0 + t * 0.5, y + t * 0.12)
+    ctx.line_to(x1 - t * 0.5, y + t * 0.12)
+    ctx.stroke()
+    ctx.restore()
+
+
+def chair(ctx, x, y, w, col=(0.22, 0.23, 0.27)):
+    """An office chair's back seen behind a seated actor; y = the desk top, w = the back's width (pixels)."""
+    ctx.save()
+    h = w * 0.95
+    P._rrect(ctx, x - w / 2, y - h, w, h + 10, w * 0.22)
+    P._fill_stroke(ctx, col, max(2.5, w * 0.025))
+    P._rrect(ctx, x - w * 0.36, y - h + w * 0.14, w * 0.72, h * 0.62, w * 0.16)
+    ctx.set_source_rgba(1, 1, 1, 0.07)
+    ctx.fill()
+    ctx.restore()
+
+
+def soft_shadow(ctx, x, y, rx, ry, alpha=0.32):
+    """A soft contact shadow on the floor (a radial falloff, no hard edge)."""
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.scale(rx, ry)
+    g = cairo.RadialGradient(0, 0, 0, 0, 0, 1)
+    g.add_color_stop_rgba(0, 0, 0, 0, alpha)
+    g.add_color_stop_rgba(0.55, 0, 0, 0, alpha * 0.7)
+    g.add_color_stop_rgba(1, 0, 0, 0, 0)
+    ctx.set_source(g)
+    ctx.arc(0, 0, 1, 0, 2 * math.pi)
     ctx.fill()
     ctx.restore()
 
@@ -41,6 +102,8 @@ def desk(ctx, x, y, w, col=(0.55, 0.38, 0.25)):
 def laptop(ctx, x, y, w, t, screen="chart", facing=1, glow=1.0):
     """An open laptop standing on a desk top at y, seen from behind-ish (screen faces the actor at `facing`)."""
     h = w * 0.62
+    if glow > 0:
+        soft_shadow(ctx, x, y, w * 0.62, w * 0.05, 0.35)
     ctx.save()
     ctx.translate(x, y)
     # base

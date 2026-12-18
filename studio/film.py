@@ -673,7 +673,7 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
     grains = [rng.normal(0, 0.009, (H, W, 1)).astype(np.float32) for _ in range(6)]
     bar = int(H * 0.045)  # thin cinema bars (9% hid 18% of the picture and cut off heads)
     f_sub = font(FONT_M, H * 0.040)  # Poppins: readable on bright skies and screens (Lora italic wasn't)
-    f_tag = font(FONT_B, H * 0.026)
+    f_tag = font(FONT_B, H * 0.028)
     f_cap = font(FONT_M, H * 0.026)
     f_lab = font(FONT_M, H * 0.019)
     f_title = font(FONT_B, H * 0.07)
@@ -732,7 +732,7 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
                     dr.text((x + H * 0.015, y + H * 0.006), nm, font=f_name, fill=(245, 240, 230))
                 img = np.asarray(pil).astype(np.float32) / 255
             elif kind == "cartoon":
-                img = director.frame(t, scene=obj).astype(np.float32) / 255
+                img = director.frame(t, scene=obj, size=(W, H)).astype(np.float32) / 255  # (FAST: 960x540)
             elif kind == "sheet":
                 img = sheet_frame(u, t)
             elif kind == "media":
@@ -826,8 +826,10 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
                 if tag:
                     tag = tag + (" (thinking)" if inner else "")
                     tagw = d.textlength(tag, font=f_tag)
-                    d.text(((W - tagw) / 2, ytxt - H * 0.045), tag, font=f_tag, fill=col + (230,),
-                           stroke_width=2, stroke_fill=(18, 12, 8))
+                    ty = ytxt - H * 0.058  # the speaker's name on a pill in their colour: who talks, at a glance
+                    d.rounded_rectangle([(W - tagw) / 2 - H * 0.014, ty - H * 0.004, (W + tagw) / 2 + H * 0.014,
+                                         ty + H * 0.038], radius=H * 0.019, fill=col + (235,))
+                    d.text(((W - tagw) / 2, ty), tag, font=f_tag, fill=(20, 16, 14))
                 pad = H * 0.012  # soft backing plate: white text stays readable on any picture
                 d.rounded_rectangle([(W - lw) / 2 - pad * 2, ytxt - pad * 0.6, (W + lw) / 2 + pad * 2,
                                      ytxt + H * 0.040 + pad * 1.4], radius=pad * 1.5, fill=(10, 10, 16, 120))
