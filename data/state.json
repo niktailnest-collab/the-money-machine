@@ -144,11 +144,12 @@
     "2026-12-18T06:37:15Z judge",
     "2026-12-18T06:41:37Z paint",
     "2026-12-18T08:13:52Z pick",
-    "2026-12-18T08:16:11Z paint"
+    "2026-12-18T08:16:11Z paint",
+    "2026-12-18T08:28:35Z pick"
    ],
-   "step": "paint",
-   "since": "2026-12-18T08:16:11Z",
-   "run": 50255225427,
+   "step": "pick",
+   "since": "2026-12-18T08:28:35Z",
+   "run": 50257129104,
    "waiting": null,
    "notes": "",
    "note": "rebuilding the research and script writer first (audit 15 Dec)",
@@ -159,9 +160,10 @@
    ],
    "fails": 0,
    "kaggle_tags": [
-    "kaggle-film-typingmind-68"
+    "kaggle-film-typingmind-68",
+    "kaggle-film-typingmind-69"
    ],
-   "kaggle_tag": "kaggle-film-typingmind-68",
+   "kaggle_tag": "kaggle-film-typingmind-69",
    "revoiced": true,
    "pending_shots": [
     "a01",
