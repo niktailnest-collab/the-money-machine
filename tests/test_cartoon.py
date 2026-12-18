@@ -124,3 +124,24 @@ def test_thumbnail_portrait_is_a_clean_cutout():
     im = T.portrait(designer.from_look("x", "woman, curly hair"), "delighted", size=600)
     a = np.asarray(im)[:, :, 3]
     assert im.mode == "RGBA" and a.max() == 255 and a[0].max() == 0
+
+
+def test_layout_puts_speakers_on_stage_and_merges_same_place(monkeypatch):
+    from studio import screenwriter as W
+    rows = [{"id": "B01", "spk": "tony", "line": "Hi."}, {"id": "B02", "spk": "leo", "line": "Hey."}]
+    lib = {"a01": {"prompt": "A modern office at night with a large window overlooking a city skyline, dim light."
+                   + W.SET_TAIL, "set": True}}
+    answer = {"scenes": [{"lines": ["B01", "B02"], "set": "b01", "who": {"tony": "desk"}}],
+              "new_sets": {"b01": {"prompt": "A modern office at night, large window overlooking the city skyline, "
+                                             "dim light", "light": "night"}}}
+    monkeypatch.setattr(W, "gen", lambda *a, **k: json.loads(json.dumps(answer)))
+    beats, sets = W._layout_cartoon({"n": 2}, rows, [], chars(), lib, "B", cap=2)
+    assert set(beats[0]["scene"]["who"]) == {"tony", "leo"}
+    assert beats[0]["shots"] == ["a01"] and sets == {}
+
+
+def test_clear_action_gestures_draw():
+    from engine import puppet as P
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 300, 500)
+    for pose in ("call", "read", "thumbsup", "scratch", "slump"):
+        P.draw(cairo.Context(surf), P.Design(), 150, 120, 0.4, 0, P.State(pose=dict(P.POSES[pose])))
