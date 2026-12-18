@@ -58,6 +58,9 @@ def cut_ok(path):
 
 def has_face(path):
     """True if an anime face is in the picture (an object shot must not grow a person)."""
+    if not hasattr(cv2, "CascadeClassifier"):  # (OpenCV 5 dropped it: the workflows pin <5; never crash on it)
+        print("[thumbnail] face check unavailable in this OpenCV", flush=True)
+        return False
     casc = cv2.CascadeClassifier(os.path.join(ROOT, "assets", "lbpcascade_animeface.xml"))
     full = path.replace("_cut.png", ".png")  # the painting before cutting
     im = Image.open(full if os.path.exists(full) else path).convert("RGB")

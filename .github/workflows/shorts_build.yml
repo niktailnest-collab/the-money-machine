@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
-      - run: pip install -q numpy scipy opencv-python-headless pillow soundfile
+      - run: pip install -q numpy scipy "opencv-python-headless<5" pillow soundfile
       - name: Build
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |

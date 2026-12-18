@@ -78,7 +78,7 @@ def main():
     # build the thumbnails right here, judged by the GPU's own vision AI (no outside quota)
     W = "/kaggle/working"
     try:
-        subprocess.run("pip install -q -U bitsandbytes accelerate 'transformers>=4.57' opencv-python-headless",
+        subprocess.run("pip install -q -U bitsandbytes accelerate 'transformers>=4.57' 'opencv-python-headless<5'",
                        shell=True)
         subprocess.run(f"rm -rf {W}/repo && git clone -q --depth 1 https://github.com/niktailnest-collab/"
                        f"the-money-machine {W}/repo", shell=True)

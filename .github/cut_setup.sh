@@ -4,7 +4,7 @@
 set -e
 sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgles2 libgl1 > /dev/null
 pip install -q --index-url https://download.pytorch.org/whl/cpu torch
-pip install -q numpy scipy opencv-python-headless pyyaml rich onnxruntime mediapipe pillow soundfile huggingface_hub
+pip install -q numpy scipy "opencv-python-headless<5" pyyaml rich onnxruntime mediapipe pillow soundfile huggingface_hub
 mkdir -p tools
 for i in 1 2 3 4; do  # the download sometimes comes back broken: retry, then insist
   rm -rf /tmp/r /tmp/r.zip
