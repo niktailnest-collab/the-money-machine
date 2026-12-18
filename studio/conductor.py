@@ -16,7 +16,9 @@ Owner commands (Telegram):
   /pick 3                     make a video about idea 3
   /make Name | Product        make a video about someone you choose
   /approve                    approve what is waiting (script, cast or film)
-  /change <what to change>    changes to the waiting script or film (rewritten or partly redone)
+  /change <what to change>    changes to the waiting script or film; for a film it asks which part (film,
+                              Short, thumbnail, title, description, or everything) - or name them:
+                              /change [thumb,title] the words are too small
   /cast tony 2 1              for character tony: face 2, voice 1 (1-6 faces, 1-3 voices)
   /cast tony 2                drawn (cartoon) films: voice 2 for tony (no faces to pick)
   /thumb 2                    use thumbnail option 2 for the waiting film
@@ -242,6 +244,60 @@ def start_inspect(st, slug):
     start_kaggle(st, slug, "inspect", lines=v["film_tag"], shots=v.get("thumbs_tag") or "")
 
 
+def start_remake(st, slug, parts, note):
+    """Make it again - only the parts the owner chose (studio/remake.py)."""
+    from studio import remake
+    v = st["videos"][slug]
+    names = ", ".join(remake.PARTS[p] for p in parts)
+    if "all" in parts:  # everything fresh: new staging, sets, voices, cut and thumbnails (the script stays)
+        say(f"♻️ Making {v.get('title', slug)} again from the start (new scenes, pictures and cut). "
+            "It takes most of a day; the link comes as usual.")
+        v["notes"] = note
+        _adopt_one(st, {"restart": slug, "step": "draft", "fresh": True})
+        return
+    v["remake"] = {"parts": parts, "note": note}
+    say(f"✏️ Redoing {names}" + (f" for your note: \"{note[:200]}\"" if note else "") + ". The link comes again "
+        "when it's ready.")
+    if {"title", "desc", "short", "thumb"} & set(parts):
+        step_cmd("remake.py", slug, ",".join(parts), note or "make it better")
+        commit_push(f"Conductor: redo {names} of {slug}")
+        set_step(v, "remake", dispatch("studio_step.yml"))
+    else:
+        remake_next(st, slug)
+
+
+def remake_next(st, slug):
+    """After the text parts: the film, the Short (a new cut) or the thumbnails; title/description only -> review."""
+    v = st["videos"][slug]
+    rm = v.pop("remake", None) or {}
+    parts, note = rm.get("parts", []), rm.get("note", "")
+    v["inspect_round"] = 1  # (one final check of the new version)
+    if "thumb" in parts:
+        v.pop("thumbs_tag", None)  # (the next cut is followed by new thumbnails; or they're made right now)
+    if "film" in parts:
+        from studio import writer
+        got = writer.revise(slug, note or "Make the weakest scenes clearer and livelier; keep every fact.")
+        lines, shots = got[0], got[1]
+        if lines or shots:
+            start_kaggle(st, slug, "film", lines=",".join(lines) or "none", shots=",".join(shots) or "none")
+        else:
+            start_cut(st, slug)
+        return
+    if "short" in parts:
+        start_cut(st, slug)  # (the trailer is drawn again from its new moments)
+        return
+    if "thumb" in parts:
+        start_thumb_plan(st, slug)
+        return
+    try:
+        r = json.load(open(os.path.join(ROOT, "episodes", slug, "remake.json")))
+        say(f"🔤 New title: {r.get('title')}\n📝 New description: {(r.get('description') or '')[:600]}\n"
+            f"👉 Approve, or Make it again: {SITE}")
+    except Exception:
+        say(f"🔤 The new title and description are ready. 👉 {SITE}")
+    set_step(v, "film_review", waiting="your OK on the film")
+
+
 def send_review(v, slug, note=""):
     """The film goes to the owner: the link, the thumbnails, and in plain words anything still not right."""
     d = os.path.join(ROOT, "episodes", slug)
@@ -320,6 +376,8 @@ def retry(st, slug):
                                    fetch=v.pop("fetch_kernel", False)),
      "thumb_plan": lambda: start_thumb_plan(st, slug), "thumb_paint": lambda: start_kaggle(st, slug, "thumb"),
      "thumb_make": lambda: start_thumb_make(st, slug), "inspect": lambda: start_inspect(st, slug),
+     "remake": lambda: start_remake(st, slug, (v.get("remake") or {}).get("parts", ["thumb"]),
+                                    (v.get("remake") or {}).get("note", "")),
      "upload": lambda: (write_file("episodes/UPLOAD", f"{slug}\n{v['film_tag']}\n{v.get('thumbs_tag', '')}\n# {NOW}\n"),
                         commit_push(f"Conductor: upload {slug}"),
                         set_step(v, "upload", dispatch("film_upload.yml")))}
@@ -329,7 +387,7 @@ def retry(st, slug):
 
 
 RETRYABLE = ("research", "write", "draft", "judge", "pick", "cut", "cast", "paint", "thumb_plan", "thumb_paint",
-             "thumb_make", "inspect", "upload")
+             "thumb_make", "inspect", "remake", "upload")
 
 
 def mark_rewrites(d, problems):
@@ -729,6 +787,10 @@ def advance(st, slug):
             f"👉 Watch and approve it here (ready in a few minutes): {SITE}\n"
             "(or reply /approve, or /change <what to change>)")
         set_step(v, "film_review", waiting="your OK on the film")
+    elif v["step"] == "remake":
+        if not os.path.exists(os.path.join(d, "remake.json")):
+            raise RuntimeError("the remake step left no remake.json")
+        remake_next(st, slug)
     elif v["step"] == "thumb_plan":
         sbj = json.load(open(os.path.join(d, "storyboard.json")))
         if sbj.get("style") == "cartoon":  # drawn from the film's own sets and characters: no Kaggle painting
@@ -1006,6 +1068,23 @@ def _cmd(st, text):
                     "docs/YOUTUBE_SETUP.md). Add it, then approve again and I'll upload it.")
         elif v["step"] == "cast_review":
             say("Pick voices first, e.g. /cast tony 2" if is_cartoon(slug) else "Pick faces and voices first, e.g. /cast tony 2 1")
+    elif c == "/change" and v and v["step"] == "film_review" and v.get("kind", "long") == "long":
+        from studio import remake
+        parts, note = remake.parse(arg)
+        if not parts:  # (owner, 18 Dec 2026: ask which part he didn't like)
+            st["again"] = {"slug": slug, "note": note}
+            kb = {"inline_keyboard": [
+                [{"text": "🎬 Long film", "callback_data": "m:again_film"},
+                 {"text": "📱 Short", "callback_data": "m:again_short"}],
+                [{"text": "🖼 Thumbnail", "callback_data": "m:again_thumb"},
+                 {"text": "🔤 Title", "callback_data": "m:again_title"},
+                 {"text": "📝 Description", "callback_data": "m:again_desc"}],
+                [{"text": "♻️ Everything, fresh", "callback_data": "m:again_all"}]]}
+            notify.telegram("What don't you like? Tap the part to redo" + (f" (your note: \"{note[:200]}\")"
+                            if note else " (you can send /change <what's wrong> first to add a note)") + ".",
+                            keyboard=kb)
+            return
+        start_remake(st, slug, parts, note)
     elif c == "/change":
         if not v or v["step"] not in ("script_review", "film_review"):
             say("There's no script or film waiting for changes right now.")
@@ -1284,6 +1363,15 @@ def topics_done(st):
 def menu_answer(st, key, arg=""):
     """One of the owner's menu buttons (studio/menu.py)."""
     from studio import menu
+    if key.startswith("again_"):  # the answer to "What don't you like?" (a /change without parts)
+        ag = st.pop("again", None)
+        part = key[len("again_"):]
+        v = st["videos"].get((ag or {}).get("slug", ""))
+        if not v or v.get("step") != "film_review":
+            say("There's no film waiting for changes right now.")
+            return
+        start_remake(st, ag["slug"], [part], ag.get("note", ""))
+        return
     back = {"inline_keyboard": [[{"text": "☰ Menu", "callback_data": "m:open"}]]}
     if key == "open":
         notify.telegram("What would you like to know?", keyboard=menu.keyboard(SITE))

@@ -120,3 +120,25 @@ def test_films_are_published_a_week_apart_and_shorts_a_day_later():
     assert film_at == "2026-12-25T14:00:00Z" and short_at == "2026-12-26T14:00:00Z"
     led["videos"].append({"slug": "b", "kind": "film", "publish_at": film_at})  # two approved together
     assert upload.publish_plan(led, now=now)[0] == "2026-12-31T14:00:00Z"
+
+
+def test_remake_parts_title_and_trailer(monkeypatch, tmp_path):
+    from studio import remake as R
+    assert R.parse("[thumb, title] bigger words") == (["thumb", "title"], "bigger words")
+    assert R.parse("[film,all] x")[0] == ["all"] and R.parse("just a note") == ([], "just a note")
+    sb = {"title": "Tony Dinh", "recap": ["He made $22,000."], "label": "Dramatised", "disclaimer": "",
+          "chars": {"narr": {"name": None}, "tony": {"name": "Tony"}},
+          "lines": [{"id": f"A0{i}", "spk": "narr", "text": t} for i, t in
+                    enumerate(["He quit.", "He built it in 7 days.", "It made $22,000.", "Then a buyer came."])]}
+    monkeypatch.setattr(R, "ROOT", str(tmp_path))
+    (tmp_path / "episodes" / "x").mkdir(parents=True)
+    answers = iter([{"title": "He made $99,000 overnight", "description": "A story."},
+                    {"title": "Seven days to $22,000", "description": "How Tony built it in 7 days."},
+                    {"hook": "7 days, $22,000", "segments": [["A01", "A03"], ["ZZ"]]}])
+    monkeypatch.setattr(R.ai, "generate", lambda *a, **k: next(answers))
+    t, d = R.title_desc("x", sb, ["title", "desc"], "punchier")
+    assert t == "Tony Dinh" and d == "A story."  # a number the film never says is refused
+    t, d = R.title_desc("x", sb, ["title"], "punchier")
+    assert t == "Seven days to $22,000"
+    tr = R.trailer("x", sb, "more drama")
+    assert tr["segments"] == [[["A01", "A02"], "crop", 0.5, None]] and tr["hook"] == "7 days, $22,000"

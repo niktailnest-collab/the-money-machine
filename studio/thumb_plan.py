@@ -159,6 +159,9 @@ def concepts_ai(sb, recipes):
            f"LESSONS FROM OUR OWN RESULTS: {json.dumps(lessons[-8:])}\n"
            f"{trend_note()}"
            f"VIDEO TITLE: {sb['title']}\nCHARACTERS (id: look): {json.dumps(chars)}\nSCRIPT: {lines}\n\n"
+           + (f"THE OWNER DIDN'T LIKE THE LAST THUMBNAILS: \"{(sb.get('owner_notes') or {}).get('thumbnail')}\" - "
+              "make clearly different ones that fix this.\n" if (sb.get("owner_notes") or {}).get("thumbnail") else "")
+           +
            f"Make one concept for each of these recipes, in order: {json.dumps(recipes)}\n"
            "Return JSON {\"concepts\": [...]}, each with: layout, emotion, light, text, accent (copy from the recipe), "
            "who (character id), side (left/right: where the main character stands), scene (background, no people, "

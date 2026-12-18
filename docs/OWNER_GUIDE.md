@@ -16,7 +16,10 @@ whoever is talking.
    - **Approve** - it goes up on YouTube. Films go public **a week apart** at 7:30 pm India time (right away if
      the week's slot is free; otherwise YouTube publishes it by itself on its day). Its trailer Short goes public
      **a day after** the film, never at the same time. Telegram tells you both dates.
-   - **Make it again** - say what should be different (or leave it empty for a fresh, better version).
+   - **Make it again** - tick what you don't like: 🎬 the long film, 📱 the Short, 🖼 the thumbnail, 🔤 the title,
+     📝 the description (any mix), or ♻️ everything fresh - and optionally say why. Only those parts are redone
+     (a new title takes minutes, new thumbnails about 30 minutes, a new Short or film a few hours), then the link
+     comes again. In Telegram, `/change <what's wrong>` shows the same choices as buttons.
    - **No** - the film is dropped and the studio moves on to the next story.
 
 That's all. You never review scripts or pictures. Before the link reaches you, the studio's **final check**

@@ -205,3 +205,23 @@ def test_final_check_that_cannot_run_never_holds_the_film_back(make_world):
     world.simulate(300, until=step_is(SLUG, "done", "stopped"))
     assert world.video(SLUG)["step"] == "done", world.steps_of(SLUG)
     assert any("couldn't run" in m for m in world.owner_messages())
+
+
+def test_make_it_again_asks_which_part_then_redoes_only_that(make_world):
+    """Owner, 18 Dec 2026: Make it again asks what he doesn't like; a thumbnail note redoes only the thumbnails."""
+    from fakeworld import Scenario
+    said = []
+
+    def owner(world, slug, v):
+        said.append(1)
+        return [f"/change @{slug} the words are too small"] if len(said) == 1 else [f"/approve @{slug}"]
+    world = make_world(scenario=Scenario(owner=owner))
+    start(world)
+    world.simulate(300, until=lambda w: "again" in w.state())
+    assert any("What don't you like" in m for m in world.owner_messages())
+    world.inbox.append("/menu_again_thumb")
+    world.simulate(300, until=lambda w: w.steps_of(SLUG).count("film_review") >= 2)
+    steps = world.steps_of(SLUG)
+    after = steps[steps.index("film_review") + 1:]
+    assert after[:4] == ["remake", "thumb_plan", "thumb_paint", "thumb_make"], steps
+    assert "paint" not in after and "cut" not in after  # only the thumbnails were redone

@@ -65,7 +65,7 @@ def test_approve_with_at_slug_targets_the_right_video_when_two_wait(world):
     assert world.video("beta")["step"] == "upload"
     assert world.video("alpha")["step"] == "film_review"
     assert [r.slug for r in world.runs_of("upload")] == ["beta"]
-    world.inbox.append("/change @alpha make the ending shorter")
+    world.inbox.append("/change @alpha [film] make the ending shorter")
     world.simulate(1)
     assert world.video("alpha")["step"] == "paint"
     assert world.video("alpha")["kaggle_args"] == ["film", "A01", "none"]

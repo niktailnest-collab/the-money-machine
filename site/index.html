@@ -56,6 +56,7 @@
   .voices label { display:flex; align-items:center; gap:8px; margin:6px 0; }
   .voices audio { height:34px; flex:1; }
   .err { color:var(--red); }
+  .parts { margin: 8px 0; line-height: 2; } .parts label { margin-right: 12px; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -129,18 +130,27 @@ function send(cmd) {
 }
 
 function changeBox(slug, what, needNote) {
-  // the owner's three choices: Approve (main button, added by the caller), Make it again, No
+  // the owner's three choices: Approve (main button, added by the caller), Make it again, No.
+  // For a film, "Make it again" first asks which parts he didn't like (owner, 18 Dec 2026).
+  const parts = what === "script" ? "" : `<div class="parts">What don't you like? (tick any)<br>
+      ${[["film", "🎬 Long film"], ["short", "📱 Short"], ["thumb", "🖼 Thumbnail"], ["title", "🔤 Title"],
+         ["desc", "📝 Description"], ["all", "♻️ Everything, fresh"]].map(([k, label]) =>
+        `<label><input type="checkbox" name="part-${slug}" value="${k}"> ${label}</label>`).join(" ")}</div>`;
   return `<div class="btns"><button onclick="document.getElementById('again-${slug}').open = true">Make it again</button>
     <button onclick="sayNo('${slug}', '${what}')">No</button></div>
-    <details id="again-${slug}"><summary>Make it again</summary>
-    <textarea id="chg-${slug}" placeholder="${needNote ? "What should be different? e.g. the ending is too long"
+    <details id="again-${slug}"><summary>Make it again</summary>${parts}
+    <textarea id="chg-${slug}" placeholder="${needNote ? "What should be different? e.g. the thumbnail text is too long"
       : "Optional: what should be better? Leave empty for a fresh, better version."}"></textarea>
     <div class="btns"><button class="main" onclick="sendChange('${slug}', ${needNote ? "true" : "false"})">Make it again</button></div></details>`;
 }
 function sendChange(slug, needNote) {
   const t = document.getElementById("chg-" + slug).value.trim();
-  if (!t && needNote) { toast("Say briefly what should be different, so the right parts are redone."); return; }
-  send(`/change @${slug} ` + (t || "Write it again from scratch: a fresher, better version that still passes every check."));
+  const picked = [...document.querySelectorAll(`input[name="part-${slug}"]:checked`)].map(x => x.value);
+  const boxes = document.querySelectorAll(`input[name="part-${slug}"]`).length;
+  if (boxes && !picked.length) { toast("Tick what you don't like: the film, the Short, the thumbnail, the title or the description."); return; }
+  if (!t && needNote && !picked.length) { toast("Say briefly what should be different, so the right parts are redone."); return; }
+  const tag = picked.length ? `[${(picked.includes("all") ? ["all"] : picked).join(",")}] ` : "";
+  send(`/change @${slug} ` + tag + (t || (picked.length ? "" : "Write it again from scratch: a fresher, better version that still passes every check.")));
 }
 function sayNo(slug, what) {
   if (confirm(`Drop this ${what}? It won't be made or posted.`)) send("/stop " + slug);

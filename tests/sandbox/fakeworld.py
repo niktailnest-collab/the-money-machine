@@ -197,7 +197,7 @@ class FakeWorld:
             mp.delenv(k, raising=False)
         mp.setenv("YT_READY", "1")
 
-    def _telegram(self, text, button=None):
+    def _telegram(self, text, button=None, **kw):
         self.sent.append((self.now, text, C.ANSWERING["on"]))
         return True
 
@@ -268,6 +268,8 @@ class FakeWorld:
                 return "write", args[0]
             if script == "thumb_plan.py":
                 return "thumb_plan", args[0]
+            if script == "remake.py":
+                return "remake", args[0]
             return "tools", None
         if wf == "kaggle_run.yml":
             job, slug = lines("kaggle/RUN")[:2]
@@ -331,6 +333,8 @@ class FakeWorld:
                     z.writestr("out/writer_log.json", json.dumps({"problems": []}))
                 z.writestr("out/writer_progress.json", json.dumps({"chapters": {"0": {"score": 8}}}))
             self._release(f"kaggle-write-{s}", b"not a zip" if bad else buf.getvalue())
+        elif r.step == "remake":
+            self.file(f"{ep}/remake.json", "{broken" if bad else {"parts": ["thumb"], "note": "x"})
         elif r.step == "judge":
             self.file(f"{ep}/writer_log.json", "{broken" if bad else {"problems": []})
         elif r.step == "paint":

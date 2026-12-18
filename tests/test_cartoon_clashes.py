@@ -89,7 +89,7 @@ def test_change_that_only_restages_just_cuts_again(studio, monkeypatch):
     cut = []
     monkeypatch.setattr(C, "start_cut", lambda st, slug: cut.append(slug))
     st = {"videos": {"x": {"step": "film_review", "waiting": "your OK"}}, "current": "x", "paused": False}
-    C.cmd(st, "/change Tony should look proud")
+    C.cmd(st, "/change [film] Tony should look proud")
     assert cut == ["x"]
 
 

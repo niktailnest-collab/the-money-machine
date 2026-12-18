@@ -155,6 +155,10 @@ def main(slug, film_dir):
                          "after YouTube's audit: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN)")
     sb = json.load(open(os.path.join(ROOT, "episodes", slug, "storyboard.json"), encoding="utf-8"))
     desc = os.path.join(film_dir, "description.txt")
+    if os.path.exists(os.path.join(ROOT, "episodes", slug, "description.md")) and \
+            os.path.exists(os.path.join(film_dir, "timeline.json")):  # (the owner may have asked for a new title or
+        from studio import describe                                    #  description after the cut: /change)
+        describe.build(slug, os.path.join(film_dir, "timeline.json"), desc)
     title, body = description_for(desc)
     tags = ["AI", "startup", "solo founder", "indie hacker", "business story", sb.get("subject", "").split("/")[0].strip()]
     film = os.path.join(film_dir, f"{sb['film']}.mp4")
