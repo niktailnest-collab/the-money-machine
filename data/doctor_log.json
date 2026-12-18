@@ -11,6 +11,21 @@
    "diagnosis": "The job log could not be retrieved from the runner, likely due to a temporary GitHub API hiccup or log availability delay.",
    "confidence": 0.9,
    "note": "diagnosis only (no sandbox tests)"
+  },
+  {
+   "at": "2026-12-18T13:26:25",
+   "run": "50303975269",
+   "slug": "typingmind",
+   "step": "thumb_plan",
+   "sig": "a8e86f643a24",
+   "id": "6fe39bdb33",
+   "kind": "code",
+   "diagnosis": "The AI generated an emotion name with spaces ('quiet shock') instead of underscores ('quiet_shock'), causing a KeyError when accessing the EMO dictionary in char_prompt.",
+   "confidence": 0.95,
+   "files": [
+    "studio/thumb_plan.py"
+   ],
+   "commit": "pending"
   }
  ]
 }

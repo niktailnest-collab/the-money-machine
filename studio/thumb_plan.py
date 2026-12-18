@@ -42,7 +42,8 @@ def char_prompt(who, layout, emotion, light, facing, extra=""):
              else "waist up portrait")
     look = {"left": "head turned three-quarter toward the left", "right": "head turned three-quarter toward the right",
             "viewer": "looking straight at the viewer"}[facing]
-    return (f"{EMO[emotion]}, {frame} of {{{who}}}, {EMO[emotion]}, {look}, {extra + ', ' if extra else ''}"
+    emo = EMO.get(emotion) or EMO.get(emotion.replace(" ", "_")) or emotion  # doctor: handle spaces or unknown emotions safely
+    return (f"{emo}, {frame} of {{{who}}}, {emo}, {look}, {extra + ', ' if extra else ''}"
             f"{LIGHT[light]}, plain dark simple background, whole head in frame")
 
 
