@@ -1,5 +1,48 @@
 {
  "_about": "One entry per finished video. 'results' is filled weekly from YouTube Analytics once the channel is connected (Stage 8). 'lessons' are notes learned from where viewers stop watching.",
- "videos": [],
+ "videos": [
+  {
+   "slug": "typingmind",
+   "kind": "long",
+   "title": "Tony Dinh: The 36-Hour Interface",
+   "subject": "Tony Dinh",
+   "made": "2026-12-18",
+   "youtube_id": null,
+   "recipe": {
+    "structure": "chronological",
+    "voice_of_story": "minimal_narration",
+    "companion": "in_person",
+    "chapter_style": "date_stamps",
+    "palette": "high_contrast",
+    "music": "orchestral",
+    "ending": "question_to_viewers",
+    "_screenwriter": true
+   },
+   "features": {
+    "call_share": 0.0,
+    "narrator_share": 0.25,
+    "chapters": 7,
+    "lines": 175,
+    "has_recap": true,
+    "cast": [
+     "leo",
+     "tony"
+    ]
+   },
+   "results": {},
+   "thumb": {
+    "layout": "two_characters",
+    "emotion": "doubtful",
+    "text": "short",
+    "light": "night_glow",
+    "accent": "orange"
+   },
+   "playbook_rules": [
+    "R001",
+    "R002",
+    "R003"
+   ]
+  }
+ ],
  "lessons": []
 }

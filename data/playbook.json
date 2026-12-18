@@ -12,7 +12,9 @@
    ],
    "status": "trial",
    "added": "2026-12-16",
-   "tried_in": []
+   "tried_in": [
+    "typingmind"
+   ]
   },
   {
    "id": "R002",
@@ -26,7 +28,9 @@
    ],
    "status": "trial",
    "added": "2026-12-16",
-   "tried_in": []
+   "tried_in": [
+    "typingmind"
+   ]
   },
   {
    "id": "R003",
@@ -40,7 +44,9 @@
    ],
    "status": "trial",
    "added": "2026-12-16",
-   "tried_in": []
+   "tried_in": [
+    "typingmind"
+   ]
   }
  ],
  "voice": {
