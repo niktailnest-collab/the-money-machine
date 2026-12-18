@@ -7,7 +7,7 @@
    "title": "Tony Dinh: The 36-Hour Interface",
    "subject": "Tony Dinh",
    "made": "2026-12-18",
-   "youtube_id": null,
+   "youtube_id": "YNrRN7Y5j8c",
    "recipe": {
     "structure": "chronological",
     "voice_of_story": "minimal_narration",
@@ -41,7 +41,28 @@
     "R001",
     "R002",
     "R003"
-   ]
+   ],
+   "published": "2026-12-18",
+   "publish_at": "2026-12-18"
+  },
+  {
+   "slug": "typingmind-trailer",
+   "kind": "short",
+   "title": "From corporate exit to AI empire #shorts",
+   "made": "2026-12-18",
+   "youtube_id": "ITSb_AtrOGI",
+   "published": "2026-12-18",
+   "recipe": {
+    "structure": "chronological",
+    "voice_of_story": "minimal_narration",
+    "companion": "in_person",
+    "chapter_style": "date_stamps",
+    "palette": "high_contrast",
+    "music": "orchestral",
+    "ending": "question_to_viewers",
+    "_screenwriter": true
+   },
+   "results": {}
   }
  ],
  "lessons": []
