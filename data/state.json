@@ -170,11 +170,12 @@
     "2026-12-18T14:00:24Z thumb_plan",
     "2026-12-18T14:05:01Z thumb_make",
     "2026-12-18T14:09:32Z film_review",
-    "2026-12-18T15:05:01Z upload"
+    "2026-12-18T15:05:01Z upload",
+    "2026-12-18T15:07:42Z done"
    ],
-   "step": "upload",
-   "since": "2026-12-18T15:05:01Z",
-   "run": 50322433454,
+   "step": "done",
+   "since": "2026-12-18T15:07:42Z",
+   "run": null,
    "waiting": null,
    "notes": "",
    "note": "rebuilding the research and script writer first (audit 15 Dec)",
