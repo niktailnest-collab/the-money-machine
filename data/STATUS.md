@@ -4,5 +4,5 @@ Paused: no
 
 - **The Weekend App** (the-weekend-app): stopped since 2026-12-12T06:31:04Z
 - **NotebookLM: Read It, Don't Guess It** (short-notebooklm): stopped since 2026-12-14T20:33:19Z
-- **Tony Dinh: The 36-Hour Interface** (typingmind): judge since 2026-12-18T04:08:53Z
+- **Tony Dinh: The 36-Hour Interface** (typingmind): cast since 2026-12-18T04:11:14Z
 - **Pieter Levels (Photo AI)** (photo-ai): stopped since 2026-12-15T13:04:29Z

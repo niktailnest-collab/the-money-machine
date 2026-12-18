@@ -133,11 +133,12 @@
     "2026-12-18T00:52:59Z thumb_make",
     "2026-12-18T01:13:29Z film_review",
     "2026-12-18T03:48:19Z draft",
-    "2026-12-18T04:08:53Z judge"
+    "2026-12-18T04:08:53Z judge",
+    "2026-12-18T04:11:14Z cast"
    ],
-   "step": "judge",
-   "since": "2026-12-18T04:08:53Z",
-   "run": 50222466297,
+   "step": "cast",
+   "since": "2026-12-18T04:11:14Z",
+   "run": 50222765376,
    "waiting": null,
    "notes": "",
    "note": "rebuilding the research and script writer first (audit 15 Dec)",
@@ -162,7 +163,7 @@
    ],
    "kaggle_tag": "kaggle-film-typingmind-58",
    "kaggle_args": [
-    "write",
+    "cast",
     "",
     ""
    ],
