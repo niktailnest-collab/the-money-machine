@@ -7,35 +7,24 @@
  "options": [
   {
    "n": 1,
-   "layout": "before_after",
-   "emotion": "doubtful",
+   "layout": "two_characters",
+   "emotion": "proud_grin",
    "text": "short",
-   "light": "clean_bright",
-   "accent": "cyan",
-   "words": "NO SERVER BACKEND",
-   "why": "Contrasting corporate safety with five-figure revenue built without a server triggers instant technical curiosity.",
+   "light": "night_glow",
+   "accent": "orange",
+   "words": "TONY DINH: THE 36-HOUR INTERFACE",
+   "why": "Viewers will be curious how a software tool with no server or database could make thousands in days.",
    "problems": []
   },
   {
    "n": 2,
-   "layout": "number_hero",
+   "layout": "before_after",
    "emotion": "delighted",
-   "text": "short",
+   "text": "hook",
    "light": "golden",
-   "accent": "cyan",
-   "words": "ZERO DATABASE APP",
-   "why": "A massive verified revenue number paired with an impossibly simple software constraint makes viewers need to know the mechanism.",
-   "problems": []
-  },
-  {
-   "n": 3,
-   "layout": "two_characters",
-   "emotion": "doubtful",
-   "text": "short",
-   "light": "clean_bright",
-   "accent": "orange",
-   "words": "JUST A WRAPPER?",
-   "why": "Leo's skepticism over monetizing a simple interface wrapper creates immediate tension around whether the business model is real.",
+   "accent": "gold",
+   "words": "TONY DINH: THE 36-HOUR INTERFACE",
+   "why": "The stark transformation highlights how a rapid weekend build led to immediate viral financial success.",
    "problems": []
   }
  ]
