@@ -135,11 +135,12 @@
     "2026-12-18T03:48:19Z draft",
     "2026-12-18T04:08:53Z judge",
     "2026-12-18T04:11:14Z cast",
-    "2026-12-18T04:48:05Z waiting_retry"
+    "2026-12-18T04:48:05Z waiting_retry",
+    "2026-12-18T05:18:29Z cast"
    ],
-   "step": "waiting_retry",
-   "since": "2026-12-18T04:48:05Z",
-   "run": null,
+   "step": "cast",
+   "since": "2026-12-18T05:18:29Z",
+   "run": 50231225443,
    "waiting": null,
    "notes": "",
    "note": "rebuilding the research and script writer first (audit 15 Dec)",
@@ -172,9 +173,7 @@
    "qa_repainted": true,
    "thumb_kaggle_tag": "kaggle-thumb-typingmind-60",
    "thumbs_tag": "thumbs-typingmind-2",
-   "fails": 1,
-   "retry_at": "2026-12-18T05:18:09.231288Z",
-   "retry_step": "cast"
+   "fails": 1
   },
   "photo-ai": {
    "name": "Pieter Levels",
