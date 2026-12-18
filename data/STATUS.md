@@ -4,5 +4,5 @@ Paused: no
 
 - **The Weekend App** (the-weekend-app): stopped since 2026-12-12T06:31:04Z
 - **NotebookLM: Read It, Don't Guess It** (short-notebooklm): stopped since 2026-12-14T20:33:19Z
-- **Tony Dinh: The 36-Hour Interface** (typingmind): cut since 2026-12-18T11:33:41Z
+- **Tony Dinh: The 36-Hour Interface** (typingmind): thumb_plan since 2026-12-18T12:10:43Z
 - **Pieter Levels (Photo AI)** (photo-ai): stopped since 2026-12-15T13:04:29Z
