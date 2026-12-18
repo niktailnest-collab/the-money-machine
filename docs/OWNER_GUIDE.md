@@ -32,7 +32,7 @@ That's all. You never review scripts or pictures.
   is retried (soon, then once a day); a video that keeps failing for 3 days is dropped and the next one starts.
 
 ## How often
-About **2 long films a month**, spread out (at least 12 days apart), plus one trailer Short per film and at most
+About **4 long films a month: one a week** (at least 6 days apart), plus one trailer Short per film and at most
 one extra Short when viewers show a moment is truly the best. Films start by themselves once you've approved the
 first one.
 

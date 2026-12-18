@@ -87,6 +87,12 @@ POSES = {
     "facepalm": {"lx": 8, "ly": 12, "rx": 92, "ry": 262, "tilt": 12, "lean": 4},
     "worried": {"lx": -8, "ly": 150, "rx": -8, "ry": 158, "tilt": 8, "lean": 2},
     "wave": {"lx": 92, "ly": 262, "rx": 150, "ry": -20, "tilt": -4, "lean": 0},
+    # clear actions (owner, 18 Dec 2026: "give viewers more clear actions")
+    "call": {"lx": 52, "ly": 16, "rx": 92, "ry": 262, "tilt": -8, "lean": 0, "phone": 1.0},
+    "read": {"lx": 62, "ly": 178, "rx": 62, "ry": 178, "tilt": 10, "lean": 3, "paper": 1.0},
+    "thumbsup": {"lx": 118, "ly": 150, "rx": 92, "ry": 262, "tilt": -4, "lean": 2, "thumb": 1.0},
+    "scratch": {"lx": 28, "ly": -78, "rx": 92, "ry": 262, "tilt": 9, "lean": 0},
+    "slump": {"lx": 66, "ly": 290, "rx": 66, "ry": 290, "tilt": 12, "lean": 7},
 }
 EMOTIONS = {  # brow angle (+ = inner end up: worried), brow height, mouth curve (+ smile), eye squint
     "neutral": (0, 0, 0.2, 0), "happy": (-4, 2, 1.0, 0.25), "excited": (-8, 6, 1.2, 0), "worried": (14, 3, -0.6, 0),
@@ -154,7 +160,7 @@ def _limb(ctx, pts, col, w):
         ctx.stroke()
 
 
-def _arm(ctx, d, side, sx, sy, tx, ty, sleeve, prop=""):
+def _arm(ctx, d, side, sx, sy, tx, ty, sleeve, prop="", thumb=False):
     up, fo = 82 * d.height, 80 * d.height
     ex, ey, hx, hy = _ik(sx, sy, tx, ty, up, fo, side)
     _limb(ctx, [(sx, sy), (ex, ey)], sleeve, 30)
@@ -176,8 +182,29 @@ def _arm(ctx, d, side, sx, sy, tx, ty, sleeve, prop=""):
         ctx.set_source_rgb(0.45, 0.75, 1.0)
         ctx.fill()
         ctx.restore()
+    if thumb:  # a thumb up above the fist
+        _rrect(ctx, hx - 7, hy - 40, 14, 30, 7)
+        _fill_stroke(ctx, d.skin, LW * 0.8)
     _ellipse(ctx, hx, hy, 18, 16)
     _fill_stroke(ctx, d.skin, LW * 0.9)
+    return hx, hy
+
+
+def _paper(ctx, k):
+    """A sheet of paper held up in front of the chest (fades in with the pose)."""
+    ctx.save()
+    ctx.translate(0, 150)
+    ctx.rotate(math.radians(-4))
+    ctx.push_group()
+    ctx.rectangle(-58, -48, 116, 96)
+    _fill_stroke(ctx, (0.97, 0.96, 0.92), LW * 0.8)
+    ctx.set_source_rgb(0.62, 0.64, 0.72)
+    for i in range(5):
+        ctx.rectangle(-44, -32 + i * 15, 88 - (i % 2) * 26, 5)
+        ctx.fill()
+    ctx.pop_group_to_source()
+    ctx.paint_with_alpha(min(1.0, k))
+    ctx.restore()
 
 
 def _legs(ctx, d, walk):
@@ -482,5 +509,8 @@ def draw(ctx, d, x, y, scale, t, st):
     ctx.scale(HEAD, HEAD)
     _head(ctx, d, st)
     ctx.restore()
-    _arm(ctx, d, -1, -sw * 0.88, sy, -p["lx"], p["ly"] + tl, sleeve, st.prop)
+    prop = "phone" if p.get("phone", 0) > 0.5 else st.prop
+    if p.get("paper", 0) > 0.05:
+        _paper(ctx, p["paper"])
+    _arm(ctx, d, -1, -sw * 0.88, sy, -p["lx"], p["ly"] + tl, sleeve, prop, thumb=p.get("thumb", 0) > 0.5)
     ctx.restore()

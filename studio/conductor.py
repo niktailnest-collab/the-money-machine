@@ -1035,8 +1035,8 @@ def apply_cast(st, slug):
     commit_push(f"Cast for {slug}")
 
 
-FILMS_PER_MONTH = 2
-FILM_GAP_DAYS = 12
+FILMS_PER_MONTH = 4  # (owner, 18 Dec 2026: one a week, now that drawn films are quicker to make)
+FILM_GAP_DAYS = 6
 
 
 # ---------------------------------------------------------------- the owner's daily update (owner, 16 Dec 2026)

@@ -7,7 +7,7 @@ free AI APIs, Zapier, Telegram) with nobody watching. The owner only approves fi
 
 | Type | Per month | Made by |
 |---|---|---|
-| Long film: a real person's present-era AI journey, exactly how they did it | 2 (≥12 days apart) | `screenwriter.py` + the film pipeline |
+| Long film: a real person's present-era AI journey, exactly how they did it | 4: one a week (≥6 days apart) | `screenwriter.py` + the film pipeline |
 | Trailer Short (one per film, uploaded with it) | 2 | `trailer.py` |
 | Best-moment Short (at most 1 per film, only if viewer retention shows a truly best moment) | 0–2 | `shorts_plan.py peak` |
 | AI-tool Shorts | paused (`data/settings.json` `tool_shorts`) | `tool_shorts.py` |

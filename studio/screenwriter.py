@@ -743,10 +743,16 @@ drawn cut-out figures who act on painted, EMPTY sets (the sets never contain peo
   otherwise a NEW set. At most {cap} new sets for this chapter. A new set's prompt: 25-50 words describing the EMPTY
   place, its era and objects, time of day and light; wide view at standing eye level with open floor space in the
   middle; no people, no posters or photos of people, screens blank, no readable text, no logos or brand names.
-  "light": night, evening, day, dim or office.
+  The characters' desk, chair and laptop are DRAWN separately: never put a desk, laptop or chair in the middle of
+  a new set (describe the room around them). Make each place clearly different: whose place it is, the era, the
+  city, the furniture and colours (a cramped student bedroom, a glossy corporate office, a cafe). Never make a
+  second set for a place already in the LIBRARY: reuse its id. "light": night, evening, day, dim or office.
 - "who": the characters on stage and where: left, right, centre, back_left, back_right, desk (seated at a desk with a
   laptop), desk_left, desk_right. Add " young" for a younger version of them (a flashback). The person the narrator
-  talks about should usually be on stage, doing what is described. At most 3 people.
+  talks about should usually be on stage, doing what is described. Everyone who SPEAKS in the scene must be on
+  stage (a friend who talks is there, standing or at a desk). At most 3 people. Show what is happening with clear
+  actions the viewer can read at a glance: typing when building, call when on the phone, read when studying
+  something, celebrate at a win, slump when exhausted, scratch when puzzled.
 - "acts": for each line, 1-3 gestures for the SPEAKER (for narration: for the first person in "who"), from: {poses}.
   Match the words: explain/explain2/open while explaining, point at something or someone, think while unsure,
   shrug at doubt, cross for scepticism, worried/facepalm at trouble, celebrate at a win, type at a desk, phone,
@@ -770,8 +776,18 @@ Return JSON {{"scenes": [{{"lines": ["{first}", "{second}"], "set": "{sp}01", "w
 "acts": {{"{first}": ["type", "think"]}}, "moods": {{"{first}": "focused"}}, "react": {{}}, "enter": [],
 "screen": "chart", "insert": null, "music": "build", "caption": ""}}],
 "new_sets": {{"{sp}01": {{"prompt": "...", "light": "night"}}}}}}"""
+LAYOUT_VERSION = "2"  # (a change here re-stages every film's scenes on its next draft)
 SET_TAIL = (" Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, "
             "no posters or photos of people. Screens blank, no readable text, no logos.")
+STOP_SET = set(re.findall(r"[a-z]{4,}", SET_TAIL.lower())) | {
+    "empty", "with", "room", "there", "that", "light", "view", "level", "floor", "space", "middle", "nobody"}
+
+
+def similar(a, b, cut=0.5):
+    """Two set descriptions of (nearly) the same place?"""
+    wa = set(re.findall(r"[a-z]{4,}", a.lower())) - STOP_SET
+    wb = set(re.findall(r"[a-z]{4,}", b.lower())) - STOP_SET
+    return bool(wa and wb) and len(wa & wb) / len(wa | wb) >= cut
 
 
 def digits(text):
@@ -826,6 +842,10 @@ def _layout_cartoon(ch, rows, caps, chars, library, prefix, cap):
                 kid = f"{prefix.lower()}{n:02d}"
                 rename[k] = kid
             prompt = re.sub(r"\{\w+\}", "", str(v["prompt"]))[:420].rstrip(". ") + "." + SET_TAIL
+            same = next((lk for lk, lv in {**library, **new}.items() if similar(lv.get("prompt", ""), prompt)), None)
+            if same:  # (the same place described again: use the set we already have)
+                rename[k] = same
+                continue
             new[kid] = {"prompt": prompt, "who": None, "set": True, "cam": "still",
                         "light": v.get("light") if v.get("light") in LIGHTS else "day"}
         known = set(library) | set(new)
@@ -850,6 +870,11 @@ def _layout_cartoon(ch, rows, caps, chars, library, prefix, cap):
             last_set = st
             who = {a: str(p) for a, p in (b.get("who") or {}).items() if a in actors} if isinstance(b.get("who"), dict) else {}
             who = {a: p if any(w in SPOTS for w in p.lower().replace("-", "_").split()) else "centre" for a, p in who.items()}
+            for l in bl:  # whoever speaks is on stage
+                sp_ = by_id[l]["spk"]
+                if sp_ in actors and sp_ not in who:
+                    taken = " ".join(who.values())
+                    who[sp_] = next((p for p in ("right", "left", "back_right") if p not in taken), "centre")
             scene = {"who": dict(list(who.items())[:3])}
             acts = b.get("acts") if isinstance(b.get("acts"), dict) else {}
             scene["acts"] = {l: [p for p in (acts.get(l) if isinstance(acts.get(l), list) else [acts.get(l)])
@@ -967,6 +992,12 @@ def write(slug, notes="", judge_mode="inline"):
         if cid in chars and os.path.exists(os.path.join(ROOT, "voice_bank", cid + ".wav")):
             chars[cid].update(face=f, voice=cid + ".wav")
             chars[cid].pop("cast", None)
+    for cid in chars:  # this film's own people, cast on an earlier try (a remake keeps their voices)
+        if cid != "narr" and os.path.exists(os.path.join(ROOT, "voice_bank", f"{slug}_{cid}.wav")):
+            face = f"{slug}_{cid}.png"
+            chars[cid].update(voice=f"{slug}_{cid}.wav",
+                              face=face if os.path.exists(os.path.join(ROOT, "char_bank", face)) else None)
+            chars[cid].pop("cast", None)
     voices = "\n".join(f"{(c.get('name') or '').upper()} ({c.get('role', '')}; {'real person' if c.get('real') else 'fictional'})"
                        f": wants {c.get('want', '')}; fears {c.get('fear', '')}; speaks: {c.get('speech', '')}"
                        for c in sp.get("characters", []))
@@ -1076,7 +1107,7 @@ def write(slug, notes="", judge_mode="inline"):
     lay = prog.setdefault("layout", {})
     for i, (ch, rows) in enumerate(chapters):
         prefix = chr(ord("A") + i)
-        key = [r["id"] + " " + r["spk"] for r in rows] + [prog["style"]]  # same lines, speakers, style -> still fits
+        key = [r["id"] + " " + r["spk"] for r in rows] + [prog["style"] + LAYOUT_VERSION]  # same lines, speakers, style -> still fits
         if str(i) not in lay or lay[str(i)].get("ids") != key:
             if judge_mode == "only":  # layout is done on the Kaggle GPU; the judge only patches lines
                 raise SystemExit(f"chapter {i + 1} has no layout yet")
