@@ -193,9 +193,17 @@ def plan(slug, seed=None):
     recipes = choose(led, seed=seed, skip=("object_hero",) if cartoon else ())
     cs = concepts_ai(sb, recipes)
     drawn = (lambda x: x.get("design")) if cartoon else (lambda x: x.get("face"))
+    def canon(v, allowed, default):  # "Quiet Shock" / "quiet-shock" -> "quiet_shock"; unknown -> the recipe's
+        v = str(v or "").strip().lower().replace(" ", "_").replace("-", "_")
+        return v if v in allowed else default
     for i, c in enumerate(cs):
         c["id"] = "abc"[i]
         c["accent"] = c.get("accent") or recipes[i]["accent"]
+        c["emotion"] = canon(c.get("emotion"), EMO, canon(recipes[i].get("emotion"), EMO, "quiet_shock"))
+        for k, d in (("emotion_before", "worried"), ("emotion2", "doubtful")):
+            if k in c:
+                c[k] = canon(c[k], EMO, d)
+        c["light"] = canon(c.get("light"), LIGHT, canon(recipes[i].get("light"), LIGHT, next(iter(LIGHT))))
         if cartoon and c.get("layout") == "object_hero":
             c["layout"] = "face_text_split"
         if c.get("who") not in sb["chars"] or not drawn(sb["chars"][c["who"]]):
