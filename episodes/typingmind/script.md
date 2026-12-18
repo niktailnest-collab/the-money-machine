@@ -1,5 +1,5 @@
 # Tony Dinh: The 36-Hour Interface
-Format: structure = chronological, voice_of_story = minimal_narration, companion = in_person, chapter_style = date_stamps, palette = high_contrast, music = orchestral, ending = question_to_viewers
+Format: structure = chronological, voice_of_story = minimal_narration, companion = in_person, chapter_style = date_stamps, palette = high_contrast, music = orchestral, ending = question_to_viewers, _screenwriter = True
 
 
 ## The Corporate Safety Net (March 11, 2023 · Ho Chi Minh City)
@@ -74,7 +74,7 @@ Format: structure = chronological, voice_of_story = minimal_narration, companion
 - **Tony Dinh**: I wanted to see if I could build something bigger on my own.
 - **Narrator**: He walked away from the deal, but a $500K offer wasn't enough to stop him from trying something new.
 
-## The 36-Hour Sprint
+## The 36-Hour Sprint (March 2023 · Home office)
 - **Narrator**: Early March. OpenAI releases the ChatGPT API, and the internet goes viral.
 - **Tony Dinh**: I've been using ChatGPT heavily, but the default interface is frustrating.
 - **Leo**: It's a free tool from the biggest AI company in the world. What could be wrong with the UI?
