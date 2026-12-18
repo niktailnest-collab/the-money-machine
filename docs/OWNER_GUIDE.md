@@ -13,11 +13,27 @@ whoever is talking.
 1. A Telegram message arrives with a link when a **film is finished**.
 2. Open the link, watch the film, and if you like, pick one of the thumbnails.
 3. Press one button:
-   - **Approve** - it goes up on YouTube (with its trailer Short).
+   - **Approve** - it goes up on YouTube. Films go public **a week apart** at 7:30 pm India time (right away if
+     the week's slot is free; otherwise YouTube publishes it by itself on its day). Its trailer Short goes public
+     **a day after** the film, never at the same time. Telegram tells you both dates.
    - **Make it again** - say what should be different (or leave it empty for a fresh, better version).
    - **No** - the film is dropped and the studio moves on to the next story.
 
-That's all. You never review scripts or pictures.
+That's all. You never review scripts or pictures. Before the link reaches you, the studio's **final check**
+has already looked at the film, the Short and the thumbnails and fixed what it could. If something is left, the
+message says so in one or two plain lines (e.g. "In the thumbnails: words cover Tony's face") - you just decide
+Approve, Make it again or No.
+
+### Every message, and what to do
+| Message starts with | What it means | What you do |
+|---|---|---|
+| 🎬 ... is ready to watch | A film is finished | Watch it, press Approve / Make it again / No |
+| 🔎 The final check noticed | Something it couldn't fix by itself | Look at that part, then decide as usual |
+| 🔧 ... repainting | The final check found a problem and is fixing it | Nothing |
+| 📺 On YouTube | Uploaded; shows when it goes public | Nothing |
+| ⏳ / ⚠️ ... failed again / GPU hours used up | A step is retrying or waiting for free quota | Nothing (it continues by itself) |
+| 📊 Daily update, weekly report, strategy notes, trends | Information | Nothing (read if you like) |
+| Anything asking you to renew or reconnect (YouTube, Zapier) | A login expired | Follow its one-line instruction |
 
 ## What Telegram sends you
 - **Daily update** (after 9:00 your time): what is being made and when the next film should reach you.
@@ -32,9 +48,9 @@ That's all. You never review scripts or pictures.
   is retried (soon, then once a day); a video that keeps failing for 3 days is dropped and the next one starts.
 
 ## How often
-About **4 long films a month: one a week** (at least 6 days apart), plus one trailer Short per film and at most
-one extra Short when viewers show a moment is truly the best. Films start by themselves once you've approved the
-first one.
+About **4 long films a month: one a week**, plus one trailer Short per film (a day after the film) and at most
+one extra Short when viewers show a moment is truly the best. Films are made by themselves, even while another
+waits for your OK; publishing keeps them a week apart, so approving two at once is fine.
 
 ## The menu (whenever you're curious)
 Send **/start** (or tap it in the bot's "/" list) and pick a button: 📊 Progress · ⏰ Next film ·
