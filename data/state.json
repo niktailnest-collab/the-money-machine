@@ -280,6 +280,6 @@
  "doctored": [],
  "menu_set": true,
  "films_auto_day": "2026-12-19",
- "topics_auto": true,
- "topics_run": 50414859942
+ "topics_run": null,
+ "no_story_days": 1
 }
