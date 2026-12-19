@@ -1244,14 +1244,23 @@ def write(slug, notes="", judge_mode="inline"):
           "sources": [u for u, t in research.get("pages", {}).items() if t in ("primary", "reputable")]}
     extra = gen("For this film, return JSON {\"recap\": [4-6 short past-tense items about what they did], "
                 "\"trailer\": {\"hook\": \"top text, max 9 words, true\", \"segments\": [[[line ids], \"crop\", 0.5, "
-                "null], ...]} (5-8 segments of the most gripping consecutive lines, in film order, 40-55 seconds in "
-                "total)}.\nLINES: " + json.dumps([{"id": l["id"], "line": l["sub"][:80]} for l in lines],
+                "null], ...]} (2-3 runs of consecutive lines that tell a tiny story: who and what, the trouble, the "
+                "payoff; 40-55 seconds in total)}.\nLINES: " + json.dumps([{"id": l["id"], "line": l["sub"][:80]} for l in lines],
                                                  ensure_ascii=False)[:14000], want_json=True, max_tokens=2000)
     if isinstance(extra, list):
         extra = next((x for x in extra if isinstance(x, dict)), {})
     sb["recap"] = [str(x) for x in extra.get("recap", [])][:6] or [f"Built {research['product']}"]
-    if isinstance(extra.get("trailer"), dict):
+    if isinstance(extra.get("trailer"), dict):  # (a fallback: the Short planner below replaces it)
         sb["trailer"] = extra["trailer"]
+    try:  # a Short a stranger can follow, checked by a cold read (studio/short_plan.py)
+        from studio import short_plan
+        tr = short_plan.plan(sb)
+        if tr:
+            sb["trailer"] = tr
+    except ai.AIUnavailable:
+        raise
+    except Exception as e:
+        print(f"[screenwriter] short plan: {type(e).__name__} {e}", flush=True)
     sb = fix_cast(sb)
     if sb["style"] == "cartoon":
         sb = merge_same_places(sb)

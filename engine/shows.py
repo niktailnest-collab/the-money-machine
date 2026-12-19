@@ -579,7 +579,7 @@ def draw(ctx, show, k, u, fw, fh):
     if kind not in DRAW:
         return
     # (kept above the speaker's name and the captions at the bottom of the frame)
-    s = min(fw / 1600, fh / 900) * (0.74 if fh <= fw else 0.62) * pop(k)
+    s = min(fw / 1600, fh / 900) * (0.74 if fh <= fw else 0.92) * pop(k)
     ctx.save()
     ctx.translate(fw / 2, fh * (0.43 if fh <= fw else 0.40))
     ctx.scale(s, s)

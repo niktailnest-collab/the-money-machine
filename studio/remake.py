@@ -80,30 +80,13 @@ def title_desc(slug, sb, parts, note):
 
 
 def trailer(slug, sb, note):
-    """New moments for the trailer Short: runs of consecutive lines (at most about 55 s) and a hook line."""
-    lines = sb["lines"]
-    ids = [l["id"] for l in lines]
-    names = {k: (c.get("name") or "Narrator") for k, c in sb["chars"].items()}
-    text = "\n".join(f"{l['id']} {names.get(l['spk'], l['spk'])}: {(l.get('sub') or l['text'])[:140]}" for l in lines)
-    old = sb.get("trailer") or {}
-    r = ai.generate(
-        "Pick the moments for a 45-55 second vertical trailer Short of this film: 2-3 runs of CONSECUTIVE lines "
-        "that hook a viewer in the first 2 seconds, show the conflict and the payoff, and make them want the full "
-        f"film. The owner didn't like the last trailer: \"{note or 'make it better'}\". Last time: "
-        f"{json.dumps(old.get('segments', []))[:300]}.\n{RULES}\nLINES:\n{text[:24000]}\n"
-        "Return JSON {\"hook\": \"a short hook for the top of the screen, at most 8 words\", "
-        "\"segments\": [[\"A02\", \"A03\"], [\"C10\", \"C11\", \"C12\"]]}.", want_json=True, max_tokens=800)
-    segs = []
-    for seg in (r.get("segments") or [])[:3]:
-        seg = [x for x in (seg if isinstance(seg, list) else []) if x in ids]
-        if seg:
-            i = ids.index(seg[0])
-            segs.append(ids[i:i + min(len(seg), 8)])  # always consecutive, as the trailer cutter expects
-    if not segs:
-        raise RuntimeError("no usable trailer moments in the answer")
-    hook = r.get("hook") if isinstance(r.get("hook"), str) and digits(r["hook"]) <= said(sb) else old.get("hook")
-    sb["trailer"] = {"hook": (hook or sb["title"])[:80], "segments": [[s, "crop", 0.5, None] for s in segs]}
-    return sb["trailer"]
+    """A new trailer Short plan that tells a small story a stranger can follow (studio/short_plan.py)."""
+    from studio import short_plan
+    tr = short_plan.plan(sb, note or "make it better")
+    if not tr:
+        raise RuntimeError("no usable trailer plan in the answers")
+    sb["trailer"] = tr
+    return tr
 
 
 def main(slug, parts, note):

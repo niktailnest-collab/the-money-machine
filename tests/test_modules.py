@@ -134,14 +134,35 @@ def test_remake_parts_title_and_trailer(monkeypatch, tmp_path):
     (tmp_path / "episodes" / "x").mkdir(parents=True)
     answers = iter([{"title": "He made $99,000 overnight", "description": "A story."},
                     {"title": "Seven days to $22,000", "description": "How Tony built it in 7 days."},
-                    {"hook": "7 days, $22,000", "segments": [["A01", "A03"], ["ZZ"]]}])
+                    {"hook": "Tony made $22,000 in 7 days", "end": "How he did it",
+                     "parts": [{"lines": ["A01", "A02"], "label": "Day one"}, {"lines": ["ZZ"]},
+                               {"lines": ["A03"], "label": "$99 sale"}]},
+                    {"who": "Tony", "what": "built an app", "confusing": [], "clarity": 9, "pull": 8}])
     monkeypatch.setattr(R.ai, "generate", lambda *a, **k: next(answers))
     t, d = R.title_desc("x", sb, ["title", "desc"], "punchier")
     assert t == "Tony Dinh" and d == "A story."  # a number the film never says is refused
     t, d = R.title_desc("x", sb, ["title"], "punchier")
     assert t == "Seven days to $22,000"
     tr = R.trailer("x", sb, "more drama")
-    assert tr["segments"] == [[["A01", "A02"], "crop", 0.5, None]] and tr["hook"] == "7 days, $22,000"
+    assert tr["segments"] == [[["A01", "A02"], "crop", 0.5, "Day one"], [["A03"], "crop", 0.5, None]]
+    assert tr["hook"] == "Tony made $22,000 in 7 days" and tr["end"] == "How he did it"
+
+
+def test_short_plan_is_made_again_when_a_cold_viewer_is_confused(monkeypatch):
+    from studio import ai, short_plan as SP
+    sb = {"title": "Tony", "chars": {"narr": {"name": None}, "tony": {"name": "Tony"}},
+          "lines": [{"id": f"A0{i}", "spk": "narr", "text": t} for i, t in
+                    enumerate(["Tony was an engineer in Singapore.", "He quit to build apps.", "It worked.",
+                               "Then a buyer came."])]}
+    seen = []
+    answers = iter([{"hook": "He quit his job for apps", "parts": [{"lines": ["A02", "A03"]}]},
+                    {"clarity": 3, "pull": 5, "confusing": ["who is 'he'?"]},
+                    {"hook": "Tony quit his job for apps", "parts": [{"lines": ["A00", "A01", "A02"]}]},
+                    {"clarity": 9, "pull": 8, "confusing": []}])
+    monkeypatch.setattr(ai, "generate", lambda p, **k: (seen.append(p), next(answers))[1])
+    tr = SP.plan(sb)
+    assert tr["segments"][0][0] == ["A00", "A01", "A02"] and tr["clarity"] == 9
+    assert "who is 'he'?" in seen[2]  # the viewer's confusion went into the second try
 
 
 def test_doctor_may_fix_the_conductor_only_in_small_steps(monkeypatch, tmp_path):

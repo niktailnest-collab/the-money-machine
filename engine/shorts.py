@@ -65,9 +65,9 @@ def draw_hook(img, text, alpha=1.0):
     y = 150
     for i, ln in enumerate(lines):
         tw = d.textlength(ln, font=f)
-        d.rounded_rectangle([(W - tw) / 2 - 22, y + i * 78 - 8, (W + tw) / 2 + 22, y + i * 78 + 70], radius=18,
+        d.rounded_rectangle([(W - tw) / 2 - 22, y + i * 92 - 8, (W + tw) / 2 + 22, y + i * 92 + 70], radius=18,
                             fill=(250, 244, 230, int(235 * alpha)))
-        d.text(((W - tw) / 2, y + i * 78), ln, font=f, fill=(25, 20, 30, int(255 * alpha)))
+        d.text(((W - tw) / 2, y + i * 92), ln, font=f, fill=(25, 20, 30, int(255 * alpha)))
 
 
 def end_card(base, line1, line2):
