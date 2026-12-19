@@ -1308,8 +1308,19 @@ def progress_lines(st, doctor_days=1):
                         and v.get("history") and v.get("step") != "stopped"), default=None)
             nxt = (datetime.date.fromisoformat(last) + datetime.timedelta(days=FILM_GAP_DAYS)) if last else now.date()
             nxt = max(nxt, now.date())
-            lines.append(f"• Nothing being made right now. The next story search starts {nxt:%a %d %b}; "
-                         "that film should reach you about 2 days later.")
+            if st.get("search_failed") and st.get("films_auto_day") == now.date().isoformat() \
+                    and st.get("search_tries", 0) < 4:
+                at = datetime.datetime.strptime(st["search_next"], "%Y-%m-%dT%H:%M:%SZ").replace(
+                    tzinfo=datetime.timezone.utc)
+                at = max(at, now + datetime.timedelta(minutes=30))  # (the duty loop picks it up within the hour)
+                lines.append(f"• Nothing being made right now. Today's search for the next story couldn't reach "
+                             f"the free AI (it was busy); it tries again {when(at)}.")
+            elif st.get("search_failed") and st.get("films_auto_day") == now.date().isoformat():
+                lines.append("• Nothing being made right now. The free AI was busy all day; the story search "
+                             "tries again tomorrow morning.")
+            else:
+                lines.append(f"• Nothing being made right now. The next story search starts {nxt:%a %d %b}; "
+                             "that film should reach you about 2 days later.")
         else:
             lines.append("• Nothing being made right now.")
     try:  # what the doctor did in the last day (fixes are normal commits; a developer can undo them)
@@ -1351,13 +1362,22 @@ def keep_films_coming(st):
     month = NOW[:7]
     started = sum(1 for v in st["videos"].values() if v.get("kind", "long") == "long"
                   and (v.get("history") or [""])[0][:7] == month and v.get("step") != "stopped")
-    if started >= FILMS_PER_MONTH or st.get("films_auto_day") == NOW[:10]:
+    if started >= FILMS_PER_MONTH:
+        return
+    # (19 Dec 2026: a search that fails because the free AI is busy is tried again 3 hours later, up to 4 times a
+    # day - it used to wait until the next day while the owner's menu said the search had started)
+    if st.get("films_auto_day") == NOW[:10] and (st.get("search_tries", 0) >= 4 or NOW < st.get("search_next", "")):
         return
     last = max((v["history"][0][:10] for v in st["videos"].values() if v.get("kind", "long") == "long"
                 and v.get("history") and v.get("step") != "stopped"), default="")
     if last and (datetime.date.fromisoformat(NOW[:10]) - datetime.date.fromisoformat(last)).days < FILM_GAP_DAYS:
         return  # spread the films over the month (viewers get a steady rhythm, quotas get a rest)
-    st["films_auto_day"] = NOW[:10]  # at most one story search a day
+    if st.get("films_auto_day") != NOW[:10]:
+        st["search_tries"] = 0
+    st["films_auto_day"] = NOW[:10]
+    st["search_tries"] = st.get("search_tries", 0) + 1
+    st["search_next"] = (datetime.datetime.strptime(NOW[:19], "%Y-%m-%dT%H:%M:%S") +
+                         datetime.timedelta(hours=3)).strftime("%Y-%m-%dT%H:%M:%SZ")
     st["topics_auto"] = True
     step_cmd("research.py", "topics")
     commit_push("Conductor: find the next story")
@@ -1385,6 +1405,13 @@ def topics_done(st):
         if pick:
             queue_or_start(st, {"kind": "long", "name": pick["name"], "product": pick["product"]})
             st.pop("no_story_days", None)
+            st.pop("search_failed", None)
+            st["search_tries"] = 99  # (found: no more searches today)
+        elif concl != "success" or not t:  # the search itself failed (busy free AI): tried again in 3 hours
+            st["search_failed"] = NOW
+            print("[conductor] story search failed; next try after " + st.get("search_next", "?"), flush=True)
+        if pick or st.get("search_failed") == NOW:
+            pass
         else:  # nothing new today: the search runs again tomorrow (trend subjects rotate in monthly)
             st["no_story_days"] = st.get("no_story_days", 0) + 1
             if st["no_story_days"] % 7 == 5:  # (and again every week while it lasts)
@@ -1417,9 +1444,8 @@ def menu_answer(st, key, arg=""):
     if key == "progress":
         text = "\n".join(["📊 Progress"] + progress_lines(st, doctor_days=7))
     elif key == "next":
-        lines = [x for x in progress_lines(st) if "Ready for you" in x or "waiting for your OK" in x
-                 or "next story search" in x or "Nothing being made" in x]
-        text = "⏰ Your next film\n" + ("\n".join(lines) if lines else "• Being prepared; the daily update has times.")
+        text = menu.next_film(st, [x for x in progress_lines(st) if "Ready for you" in x or "waiting for your OK"
+                                   in x or "story search" in x or "Nothing being made" in x])
     elif key == "pause":
         st["paused"] = not st.get("paused")
         text = ("⏸️ Paused: running jobs finish, nothing new starts. Tap Pause / Resume again to continue."

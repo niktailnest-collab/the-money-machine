@@ -131,6 +131,23 @@ def ideas(st):
     return "\n".join(out)
 
 
+def next_film(st, now_lines):
+    """⏰ Your next film: where it is, when it should reach the owner, and when it would go public."""
+    out = ["⏰ Your next film"] + (now_lines or ["• Being prepared; the daily update has times."])
+    led = _load("videos.json", {"videos": []})
+    films = [v for v in led.get("videos", []) if v.get("kind", "long") == "long" and v.get("youtube_id")]
+    if films:
+        last = max(str(v.get("publish_at") or v.get("published", ""))[:10] for v in films)
+        try:
+            from studio.upload import FILM_GAP_DAYS
+            nxt = max(datetime.date.fromisoformat(last) + datetime.timedelta(days=FILM_GAP_DAYS), datetime.date.today())
+            out.append(f"• Earliest it can go public: {nxt:%a %d %b}, 7:30 pm India time (films are at least "
+                       f"{FILM_GAP_DAYS} days apart), once you approve it. Its trailer Short follows a day later.")
+        except Exception:
+            pass
+    return "\n".join(out)
+
+
 def shorts(st):
     try:
         from studio import shorts_queue
@@ -139,8 +156,15 @@ def shorts(st):
         items = []
     month = datetime.date.today().isoformat()[:7]
     posted = [i for i in items if i.get("status") == "uploaded" and str(i.get("uploaded", "")).startswith(month)]
+    # (19 Dec 2026: trailer Shorts are uploaded with their film, not through the queue, and were never counted)
+    led = _load("videos.json", {"videos": []})
+    trailers = [v for v in led.get("videos", []) if v.get("kind") == "short" and v.get("youtube_id")
+                and str(v.get("publish_at") or v.get("published", "")).startswith(month)]
+    posted = posted + trailers
     waiting = [i for i in items if i.get("status") in ("queued", "uploading")]
     out = ["🎬 Shorts", f"• Posted this month: {len(posted)}"]
+    for v in trailers[-3:]:
+        out.append(f"   - {v.get('title', '')[:70]}: youtu.be/{v['youtube_id']}")
     if waiting:
         out.append(f"• Next: {waiting[0].get('title', '')[:80]} ({len(waiting)} waiting)")
     else:
