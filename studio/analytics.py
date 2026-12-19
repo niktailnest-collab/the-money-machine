@@ -75,6 +75,25 @@ def results_for(tok, vid, published):
             "updated": datetime.date.today().isoformat()}
 
 
+def on_screen(b, sb):
+    """What the viewer saw in one beat, in words: who spoke, how many lines, the drawn scene's people and graphics."""
+    lines = b.get("lines", [])
+    ids = [l[0] if isinstance(l, (list, tuple)) else l for l in lines]
+    by_id = {l.get("id"): l for l in sb.get("lines", [])} if isinstance(sb.get("lines"), list) else {}
+    spk = [by_id.get(i, {}).get("spk") for i in ids]
+    narr = sum(1 for s in spk if s in (None, "narr"))
+    parts = [f"{len(ids)} lines: {narr} narration, {len(ids) - narr} dialogue", f"music {b.get('mood')}"]
+    sc = b.get("scene") if isinstance(b.get("scene"), dict) else {}
+    if sc:
+        parts.append(f"{len(sc.get('who') or {})} people on screen")
+        shows = sc.get("shows") or {}
+        parts.append(f"graphics: {', '.join(sorted({s.get('kind', '?') for s in shows.values()}))}" if shows
+                     else "no graphics, only people talking")
+    elif any(str(s).startswith("call:") for s in b.get("shots", [])):
+        parts.append("call scene")
+    return "; ".join(parts)
+
+
 def drop_lessons(video, res):
     """Find the steepest drops in the retention curve (after the first 5%) and describe what was on screen."""
     tl_path = os.path.join(ROOT, "data", "timelines", f"{video['slug']}.json")
@@ -83,6 +102,10 @@ def drop_lessons(video, res):
         return None
     tl = json.load(open(tl_path))
     total = tl[-1]["t1"]
+    try:
+        sb = json.load(open(os.path.join(ROOT, "episodes", video["slug"], "storyboard.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        sb = {}
     drops = sorted(((curve[i][1] - curve[i + 1][1], curve[i][0]) for i in range(len(curve) - 1)
                     if curve[i][0] > 0.05), reverse=True)[:3]
     where = []
@@ -90,9 +113,7 @@ def drop_lessons(video, res):
         t = ratio * total
         b = next((b for b in tl if b["t0"] <= t < b["t1"]), None)
         if b:
-            kind = "call" if any(s.startswith("call:") for s in b["shots"]) else "solo"
-            where.append(f"at {int(t // 60)}:{int(t % 60):02d} ({kind} scene, mood {b['mood']}, lines "
-                         f"{', '.join(l[0] for l in b['lines'])}): {d:.1%} of viewers left")
+            where.append(f"at {int(t // 60)}:{int(t % 60):02d} ({on_screen(b, sb)}): {d:.1%} of viewers left")
     if not where:
         return None
     return ask_ai("A YouTube video lost viewers at these moments:\n" + "\n".join(where) +

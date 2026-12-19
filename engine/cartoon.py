@@ -85,6 +85,9 @@ def clean_scene(sc):
     for k in ("screen", "light"):
         if not isinstance(sc.get(k), str):
             out.pop(k, None)
+    from engine import shows as SH
+    shows = sc.get("shows") if isinstance(sc.get("shows"), dict) else {}
+    out["shows"] = {l: v for l, v in shows.items() if isinstance(v, dict) and v.get("kind") in SH.KINDS}
     return out
 
 
@@ -163,6 +166,7 @@ class Scene:
             if aid in sc["enter"] and not a["seated"]:
                 a["from"] = -0.15 if a["x"] < 0.5 else 1.15
         self.main = next(iter(self.actors), None)
+        self.windows = self._show_windows()
         self.shots = self._direct()
         ins = sc.get("insert")
         self.insert = ins if isinstance(ins, dict) and isinstance(ins.get("kind"), str) and ins["kind"] in INSERTS else None
@@ -176,38 +180,76 @@ class Scene:
         fy = a["y"] * H - (FACE_TO_DESK if a["seated"] else FACE_TO_FEET) * s
         return a["x"], fy / H
 
+    def _show_windows(self):
+        """When each line's explainer graphic is on screen (engine/shows.py). Narration shows it from the start
+        (all of a short line; about the first 60% of a long one, then back to the people); dialogue shows the
+        people first and the graphic in its second half."""
+        out = []
+        for lid, vs, ve in self.lines:
+            show = self.sc.get("shows", {}).get(lid)
+            if not show:
+                continue
+            dur = max(0.3, ve - vs)
+            if self.spk.get(lid) not in self.actors:  # narration
+                w0, w1 = vs - 0.1, (ve if dur <= 6.5 else vs + max(4.0, 0.6 * dur))
+            else:
+                w0, w1 = (vs + 0.35 * dur, ve) if dur > 3.0 else (vs - 0.1, ve)
+            out.append((w0, w1 + 0.1, show))
+        return out
+
+    def show_at(self, t):
+        return next(((w0, w1, sh) for w0, w1, sh in self.windows if w0 <= t < w1), None)
+
+    def events(self):
+        """Sound effects that go with what's on screen: [(time, sfx kind)]."""
+        from engine import shows as SH
+        ev = [(w0 + 0.05, SH.SFX.get(sh["kind"], "click")) for w0, w1, sh in self.windows]
+        if self.insert:
+            ev.append((self.t0 + 0.05, {"number": "chime", "date": "paper", "phone": "ping"}.get(
+                self.insert["kind"], "click")))
+        return ev
+
     def _direct(self):
-        """A camera set-up per line: [(from time, zoom, centre x, centre y, kind)]."""
+        """Camera set-ups: [(from time, zoom, centre x, centre y, kind, glide)]. A new set-up at every line and,
+        inside long lines, about every 4 seconds (19 Dec 2026: something should change on screen every few
+        seconds), alternating close / two-shot / wide / medium so it never sits still."""
         shots, last = [], None
         n_act = len(self.actors)
         for i, (lid, vs, ve) in enumerate(self.lines):
             spk = self.spk.get(lid)
-            r = h32(lid) % 100
-            if i == 0 or not n_act:
-                kind = "wide"
-            elif spk in self.actors and n_act > 1:
-                kind = "close" if last != "close" or r < 25 else "two"
-            elif spk in self.actors:
-                kind = "medium" if last != "medium" else "wide"
-            else:  # narration: wide, or a slow move in on the main actor
-                kind = "medium" if (self.main and last == "wide" and r < 60) else "wide"
-            if kind == "wide":
-                z, cx, cy = 1.0 + (r % 5) / 100, 0.5, 0.5
-            elif kind == "medium":
-                fx, fy = self.face(spk if spk in self.actors else self.main)
-                z, cx, cy = 1.28, fx, fy + 0.24
-            elif kind == "close":
-                fx, fy = self.face(spk)
-                z, cx, cy = 1.55 + (r % 3) * 0.05, fx + self.actors[spk]["facing"] * 0.06, fy + 0.17
-            else:  # two-shot
-                xs = [a["x"] for a in self.actors.values()]
-                z, cx, cy = 1.14, (min(xs) + max(xs)) / 2, 0.5
-            # now and then the camera moves to the next set-up instead of cutting (never on the first line)
-            glide = 0.0
-            if i and shots and shots[-1][4] != kind and h32(lid, "glide") % 100 < 35 and ve - vs > 1.6:
-                glide = 0.8
-            shots.append((vs - 0.12 if i else self.t0 - 1, z, cx, cy, kind, glide))
-            last = kind
+            dur = max(0.3, ve - vs)
+            n_seg = max(1, int(round(dur / 4.2)))
+            for j in range(n_seg):
+                r = h32(lid, j) % 100
+                at = vs + dur * j / n_seg
+                if i == 0 and j == 0 or not n_act:
+                    kind = "wide"
+                elif spk in self.actors and n_act > 1:
+                    kind = ("close" if last != "close" or r < 25 else "two") if j == 0 else \
+                        ("two" if last == "close" else "close")
+                elif spk in self.actors:
+                    kind = "medium" if last != "medium" else "wide"
+                else:  # narration: wide and medium on the main actor, by turns
+                    kind = "medium" if (self.main and last == "wide" and (j or r < 60)) else "wide"
+                if kind == "wide":
+                    z, cx, cy = 1.0 + (r % 5) / 100, 0.5, 0.5
+                elif kind == "medium":
+                    fx, fy = self.face(spk if spk in self.actors else self.main)
+                    z, cx, cy = 1.28, fx, fy + 0.24
+                elif kind == "close":
+                    who = spk if spk in self.actors else self.main
+                    fx, fy = self.face(who)
+                    z, cx, cy = 1.55 + (r % 3) * 0.05, fx + self.actors[who]["facing"] * 0.06, fy + 0.17
+                else:  # two-shot
+                    xs = [a["x"] for a in self.actors.values()]
+                    z, cx, cy = 1.14, (min(xs) + max(xs)) / 2, 0.5
+                # now and then the camera moves to the next set-up instead of cutting (never on the first one)
+                glide = 0.0
+                if shots and shots[-1][4] != kind and h32(lid, j, "glide") % 100 < (35 if j == 0 else 60) \
+                        and dur / n_seg > 1.6:
+                    glide = 0.8
+                shots.append(((vs - 0.12 if j == 0 else at) if (i or j) else self.t0 - 1, z, cx, cy, kind, glide))
+                last = kind
         return shots or [(self.t0 - 1, 1.0, 0.5, 0.5, "wide", 0.0)]
 
     def _setup(self, i, t):
@@ -475,8 +517,10 @@ class Director:
         ctx.get_source().set_extend(cairo.EXTEND_PAD)  # never show the last frame's pixels at an edge
         ctx.paint()
         ctx.restore()
-        # depth of field: the set softens a little in wide shots and more in close ones, so the actors stand out
-        soft = 0.0 if sc.insert else min(0.85, 0.3 + max(0.0, z * fh / H - 1.0) * 0.9)
+        show = None if sc.insert else sc.show_at(t)
+        # depth of field: the set softens a little in wide shots and more in close ones, so the actors stand out;
+        # behind an explainer graphic it is fully soft
+        soft = 0.0 if sc.insert else 1.0 if show else min(0.85, 0.3 + max(0.0, z * fh / H - 1.0) * 0.9)
         if soft > 0.02:
             blur = sc.bg.soft()
             ctx.save()
@@ -487,12 +531,23 @@ class Director:
             ctx.get_source().set_extend(cairo.EXTEND_PAD)
             ctx.paint_with_alpha(soft)
             ctx.restore()
-        if not sc.insert:
+        if not sc.insert and not show:
             sc.draw_world(ctx, t)
         ctx.restore()
         if sc.insert:
             sc.draw_insert(ctx, t, fw, fh)
+        elif show:  # the narration shows what it says (engine/shows.py)
+            from engine import shows as SH
+            w0, w1, sh = show
+            ctx.set_source_rgba(0.04, 0.05, 0.09, 0.55)
+            ctx.paint()
+            # (the animation plays out in the first 2.4 s at most, so a number has landed before the line ends)
+            SH.draw(ctx, sh, (t - w0) / 0.35, (t - w0) / min(2.4, max(0.5, w1 - w0)), fw, fh)
         return _rgb(surf, fw, fh)
+
+    def events(self):
+        """Every sound effect of the film: [(time, sfx kind)], sorted."""
+        return sorted(e for sc in self.scenes for e in sc.events())
 
 
 class _LazySet:

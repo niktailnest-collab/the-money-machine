@@ -26,8 +26,8 @@ from studio import storyboard as SB  # noqa: E402
 from studio.longform import speak_numbers, fix_shot  # noqa: E402
 from studio.writer import fix_cast  # noqa: E402
 
-TARGET_LINES = (170, 230)  # about 14-18 minutes with the film's pauses
-CHAPTERS = (7, 9)
+TARGET_LINES = (110, 150)  # about 8-10 minutes with the film's pauses (19 Dec 2026: shorter, tighter films)
+CHAPTERS = (5, 7)
 
 CRAFT = """HOW WE WRITE (non-negotiable):
 - A film, not notes. Scenes with a place, a time and people doing something. Every event is caused by the one before
@@ -51,6 +51,14 @@ CRAFT = """HOW WE WRITE (non-negotiable):
   Visual ideas are for pictures only, never facts.
 - Rhythm: write for the ear. Mix short punchy lines with fuller ones (most lines 8-25 words); lines answer and push
   each other; never a string of fragments. Humour from real moments.
+- Keep them watching (19 Dec 2026: viewers found pure talk-and-facts boring):
+  * The first 15 seconds: a real moment at its most tense, what's at stake, and the question the film answers.
+  * Stakes early: what they could lose (money, a job, years) is clear in chapter 1.
+  * Every chapter turns on a "but..." and ends on an open question or a cliffhanger the next chapter pays off.
+  * Dialogue only where there is feeling, conflict or a decision. Characters never recite facts to each other;
+    facts go in the narration, where the screen shows them.
+  * One light, human, funny moment per chapter, from the real story.
+  * Never say the same thing twice. Cut any line that repeats a fact or a feeling already given.
 STYLE EXAMPLE (fictional people - copy the rhythm, never the content):
 NARRATOR: Phoenix, January 2024. Three hours a night, Mara fixed the claims insurers bounced back - one in six. [C001]
 DEV: Three hours? For forms?
@@ -276,7 +284,7 @@ def spine_problems(sp, research):
 def make_spine(research, recipe, lessons, notes):
     fmt = json.load(open(os.path.join(ROOT, "studio", "formats.json")))["dimensions"]
     rtxt = "; ".join(f"{k} = {v}: {fmt.get(k, {}).get(v, '')}" for k, v in recipe.items())
-    prompt = SPINE.format(mins=16, name=research["subject"], product=research["product"], craft=CRAFT, recipe=rtxt,
+    prompt = SPINE.format(mins=9, name=research["subject"], product=research["product"], craft=CRAFT, recipe=rtxt,
                           lessons=lessons, notes=f"NOTES FROM THE LAST REVIEW: {notes}" if notes else "",
                           sheets=sheets_text(research), ch_min=CHAPTERS[0], ch_max=CHAPTERS[1],
                           l_min=TARGET_LINES[0], l_max=TARGET_LINES[1])
@@ -561,12 +569,14 @@ Score 1-10 each:
 5 character and scene (wants, fears, real dialogue, humour, scenes not summaries)
 6 voice and originality (no clichés, nothing generic, distinct voices)
 7 present-era relevance (dated present day, what changed since)
-8 policy (no advice or money promises to viewers, no words put in the real person's mouth they wouldn't say, narrator
+8 pull (would a viewer keep watching to the end: a fast start, open questions, cliffhangers, no repeated
+  information, no stretch of people just trading facts)
+9 policy (no advice or money promises to viewers, no words put in the real person's mouth they wouldn't say, narrator
   not an expert) - 10 or fail
 Then give up to 15 line patches that would most improve it (rewrite a line, keep its meaning true to the facts; you
 may not add numbers), and name the weakest chapters with concrete notes.
 Return JSON {"scores": {"grounding": n, "hook": n, "causality": n, "process": n, "character": n, "voice": n,
-"present": n, "policy": n}, "patches": [{"id": "B07", "line": "new line", "why": "..."}],
+"present": n, "pull": n, "policy": n}, "patches": [{"id": "B07", "line": "new line", "why": "..."}],
 "weak_chapters": [{"n": 3, "notes": "..."}], "verdict": "one paragraph"}"""
 
 
@@ -766,6 +776,17 @@ drawn cut-out figures who act on painted, EMPTY sets (the sets never contain peo
 - "insert" (optional, only for a scene of 1-2 lines): a full-screen object instead of the actors, when a number, a
   date or a message is the point: {{"kind": "number"|"date"|"text"|"phone"|"chart"|"code", "value": "short text"}}.
   The value must come from those lines (same numbers). Use it rarely (at most 2 per chapter).
+- "shows": SHOW what the narration says, so the screen keeps changing (viewers leave when people only talk). For
+  most narration lines (at least 2 of every 3) and for dialogue lines where a number, a plan or a result is the
+  point, add an animated graphic: {{"kind": ..., "value": "...", "label": "...", "items": [...]}}. Kinds:
+  chart_up / chart_down (value = the number it reaches, label = what it measures), counter (a big number counting
+  up: value = "$22,000", label = "in 7 days"), timeline (items = 2-4 dated steps), versus (items = the two sides),
+  steps (items = 2-4 things done, in order), app (a generic chat-app window while someone builds or uses an AI tool),
+  map (items = from place, to place), icon (value = one of: {icons}; label = 1-4 words) for metaphors: rocket for
+  a launch, coins/cash for money, fire for stress or burning cash, bug for something broken, idea, clock for time
+  pressure, storm for a setback, trophy for a win, deal for a sale or partnership, mail for launches/emails, warning,
+  heart for fans, users for customers, laptop for building, down for a drop. Numbers only from that line. Words
+  short (labels up to 5 words, items up to 4 words). Never the same kind twice in a row.
 - "music" per scene: intro, low, lift, build, hype, tension, grind, climb, outro. "caption" (optional): a time/place
   card such as "Singapore, 2019".
 CHARACTERS: {chars}
@@ -776,9 +797,10 @@ CAPTIONS (time/place cards, show on the first scene after them): {captions}
 Use exactly the line ids above (they start with {first}) and new set ids starting with "{sp}".
 Return JSON {{"scenes": [{{"lines": ["{first}", "{second}"], "set": "{sp}01", "who": {{"<char id>": "desk"}},
 "acts": {{"{first}": ["type", "think"]}}, "moods": {{"{first}": "focused"}}, "react": {{}}, "enter": [],
+"shows": {{"{first}": {{"kind": "counter", "value": "$1,000", "label": "first month"}}}},
 "screen": "chart", "insert": null, "music": "build", "caption": ""}}],
 "new_sets": {{"{sp}01": {{"prompt": "...", "light": "night"}}}}}}"""
-LAYOUT_VERSION = "3"  # (a change here re-stages every film's scenes on its next draft)
+LAYOUT_VERSION = "4"  # (a change here re-stages every film's scenes on its next draft)
 SET_TAIL = (" Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, "
             "no posters or photos of people. Screens blank, no readable text, no logos.")
 STOP_SET = set(re.findall(r"[a-z]{4,}", SET_TAIL.lower())) | {
@@ -843,6 +865,7 @@ def name_in(x, names):
 
 def _layout_cartoon(ch, rows, caps, chars, library, prefix, cap):
     from engine.cartoon_spec import INSERTS, MOOD_NAMES, POSE_NAMES, SPOTS, LIGHTS
+    from engine import shows as SH
     lines = "\n".join(f"{r['id']} {(chars.get(r['spk'], {}) or {}).get('name') or 'Narrator'}: {r['line']}" for r in rows)
     capt = "; ".join(f"before {rows[i]['id'] if i < len(rows) else 'end'}: {c}" for i, c in caps) or "none"
     lib = "; ".join(f"{k}: {v['prompt'][:90]}" for k, v in list(library.items())[-40:]) or "empty"
@@ -855,6 +878,7 @@ def _layout_cartoon(ch, rows, caps, chars, library, prefix, cap):
             r = gen(LAYOUT_CARTOON.format(chars=ch_desc, library=lib, lines=lines, captions=capt, cap=cap,
                                           first=ids[0], second=ids[1] if len(ids) > 1 else ids[0],
                                           sp=prefix.lower(), poses=", ".join(sorted(POSE_NAMES)),
+                                          icons=", ".join(SH.ICONS),
                                           moods=", ".join(sorted(MOOD_NAMES))),
                     want_json=True, max_tokens=6000, job="layout")
         except ai.AIUnavailable:
@@ -942,6 +966,7 @@ def _layout_cartoon(ch, rows, caps, chars, library, prefix, cap):
                 short = ins["kind"] != "text" or len(str(ins["value"]).split()) <= 6  # (a long quote just repeats the caption)
                 if digits(str(ins["value"])) <= said and short:  # an insert never shows a number the lines don't say
                     scene["insert"] = {"kind": ins["kind"], "value": str(ins["value"])[:60]}
+            scene["shows"] = clean_shows(b.get("shows"), bl, by_id)
             if not scene["who"] and "insert" not in scene:  # never an empty room for long: the story's person is there
                 main = next((by_id[l]["spk"] for l in bl if by_id[l]["spk"] in actors), actors[0] if actors else None)
                 if main:
@@ -966,6 +991,39 @@ def _layout_cartoon(ch, rows, caps, chars, library, prefix, cap):
             return beats, {k: v for k, v in new.items() if k in used}
         print(f"[screenwriter] layout {ch['n']} try {attempt + 1}: placed {len(placed)}/{len(ids)} lines", flush=True)
     raise RuntimeError(f"chapter {ch['n']}: no complete layout")
+
+
+def clean_shows(raw, bl, by_id):
+    """The scene's explainer graphics (engine/shows.py), kept only when they are sound: a known kind and icon,
+    short words, and no number the line doesn't say (a graphic never invents a fact)."""
+    from engine import shows as SH
+    out, last = {}, None
+    raw = raw if isinstance(raw, dict) else {}
+    for l in bl:
+        sh = raw.get(l)
+        if not isinstance(sh, dict) or sh.get("kind") not in SH.KINDS:
+            continue
+        clean = {"kind": sh["kind"]}
+        for k, n in (("value", 30), ("label", 40)):
+            if isinstance(sh.get(k), (str, int, float)) and str(sh[k]).strip():
+                clean[k] = str(sh[k]).strip()[:n]
+        items = [str(x).strip()[:32] for x in sh.get("items", []) if isinstance(x, (str, int, float)) and str(x).strip()] \
+            if isinstance(sh.get("items"), list) else []
+        if items:
+            clean["items"] = items[:4]
+        if clean["kind"] == "icon" and clean.get("value") not in SH.ICONS:
+            continue
+        if clean["kind"] in ("timeline", "versus", "steps", "map") and len(SH.items_of(clean)) < 2:
+            continue
+        if clean["kind"] in ("counter", "chart_up", "chart_down") and not digits(clean.get("value", "")):
+            continue
+        said = digits(by_id[l]["line"])
+        shown = set().union(*(digits(str(v)) for v in [clean.get("value", ""), clean.get("label", "")] + items))
+        if not shown <= said or (clean["kind"] == last and clean["kind"] != "icon"):
+            continue
+        out[l] = clean
+        last = clean["kind"]
+    return out
 
 
 # ---------------------------------------------------------------------------------------------------------------

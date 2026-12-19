@@ -892,6 +892,16 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
             st = max(0, int((b["t0"] + at) * SR)) if at >= 0 else max(0, int((b["t1"] + at) * SR))
             en = min(N, st + len(fxs))
             mix[st:en] += fxs[: en - st, None]
+    if director is not None:  # drawn films: a sound for every graphic that pops in (whoosh, chime, click...)
+        for at, kind in director.events():
+            try:
+                fxs = more_sfx(kind, srng) * 0.7
+            except Exception:
+                continue
+            st = max(0, int(at * SR))
+            en = min(N, st + len(fxs))
+            if en > st:
+                mix[st:en] += fxs[: en - st, None]
     wav = os.path.join(tmp, "mix.wav")
     sf.write(wav, np.clip(mix, -0.98, 0.98), SR)
     final = os.path.join(out_dir, FILM + ("_preview" if os.environ.get("FAST") == "1" else "") + ".mp4")
@@ -908,7 +918,8 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", wav, "-af", norm, "-ar", "48000",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", final],
                    check=True)  # picture copied as is (it was already encoded once)
-    json.dump([{k: v for k, v in b.items() if k != "ex"} for b in beats],
+    json.dump([dict({k: v for k, v in b.items() if k != "ex"},
+                    **({"scene": b["ex"]["scene"]} if isinstance(b["ex"].get("scene"), dict) else {})) for b in beats],
               open(os.path.join(out_dir, "timeline.json"), "w"), indent=1)
     print(f"[film] done: {final} ({total:.1f}s) in {time.time() - t_start:.0f}s", flush=True)
 

@@ -607,7 +607,7 @@ def advance(st, slug):
             return
         strong = sum(1 for c in r["claims"] if c.get("strong"))
         if strong < (6 if v.get("kind") == "tool_short" else 35):
-            say(f"⚠️ Only {strong} well-sourced facts found for {v['name']}. That's too thin for a detailed 12-16 minute story. "
+            say(f"⚠️ Only {strong} well-sourced facts found for {v['name']}. That's too thin for a detailed 8-10 minute story. "
                 "Send /topics for other ideas, or /make another person.")
             set_step(v, "stopped")
             return

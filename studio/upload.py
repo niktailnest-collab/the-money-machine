@@ -11,6 +11,7 @@ Needs GitHub Secrets YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN.
 """
 import datetime
 import json
+import shutil
 import os
 import re
 import sys
@@ -159,6 +160,10 @@ def main(slug, film_dir):
             os.path.exists(os.path.join(film_dir, "timeline.json")):  # (the owner may have asked for a new title or
         from studio import describe                                    #  description after the cut: /change)
         describe.build(slug, os.path.join(film_dir, "timeline.json"), desc)
+    tl_src = os.path.join(film_dir, "timeline.json")
+    if os.path.exists(tl_src):  # kept so the retention learner can see what was on screen when viewers left
+        os.makedirs(os.path.join(ROOT, "data", "timelines"), exist_ok=True)
+        shutil.copy(tl_src, os.path.join(ROOT, "data", "timelines", f"{slug}.json"))
     title, body = description_for(desc)
     tags = ["AI", "startup", "solo founder", "indie hacker", "business story", sb.get("subject", "").split("/")[0].strip()]
     film = os.path.join(film_dir, f"{sb['film']}.mp4")
