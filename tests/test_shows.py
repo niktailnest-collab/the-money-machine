@@ -88,14 +88,10 @@ def test_shorts_learn_from_their_results(tmp_path, monkeypatch):
     assert json.load(open(tmp_path / "data" / "short_lessons.json")) == ["Open on the number."]
 
 
-def test_upload_insists_on_the_ai_label(monkeypatch):
-    import pytest
+def test_upload_sends_the_ai_label_on_its_own(monkeypatch):
     from studio import zapier as Z
     calls = []
     monkeypatch.setattr(Z, "youtube_api", lambda *a, **k: calls.append(a) or {})
-    monkeypatch.setattr(Z, "youtube_read", lambda url: {"items": [{"status": {"privacyStatus": "private"}}]})
-    with pytest.raises(RuntimeError):
-        Z._label("v1", "t", "d", ["a"], "private", "2026-12-26T14:00:00Z")
+    Z._label("v1", "t", "d", ["a"], "private", "2026-12-26T14:00:00Z")  # (never fails on a read-back)
     assert calls[-1][2] == {"part": "status"} and calls[-1][3]["status"]["containsSyntheticMedia"] is True
-    monkeypatch.setattr(Z, "youtube_read", lambda url: {"items": [{"status": {"containsSyntheticMedia": True}}]})
-    Z._label("v1", "t", "d", ["a"], "private", "2026-12-26T14:00:00Z")
+    assert calls[-1][3]["status"]["publishAt"] == "2026-12-26T14:00:00Z"
