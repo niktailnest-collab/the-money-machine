@@ -3,7 +3,7 @@
  "subject": "Jake Van Clief",
  "product": "ICM Architect Folder / Ace Surfaces Brand Agent",
  "made": "2026-12-19",
- "ai": "groq:openai/gpt-oss-120b",
+ "ai": null,
  "pages": {
   "https://jakevanclief.com/who-is-jake-van-clief": "primary",
   "https://jakevanclief.substack.com/about": "primary",
