@@ -67,3 +67,22 @@ def test_short_story_script_is_checked():
 def test_own_short_falls_back_without_voices(tmp_path):
     from studio import trailer
     assert trailer.build_story("typingmind", str(tmp_path), kdir=str(tmp_path)) is None
+
+
+def test_shorts_learn_from_their_results(tmp_path, monkeypatch):
+    import json, os
+    from studio import analytics as A, ai, short_plan as SP
+    os.makedirs(tmp_path / "data" / "timelines")
+    json.dump({"hook": "He built an app", "total": 40, "lines": [
+        {"id": "S01", "t0": 0.7, "t1": 5, "spk": "narr", "sub": "In 2021, Tony quit.", "show": "counter"},
+        {"id": "S02", "t0": 5.3, "t1": 9, "spk": "tony", "sub": "I want something new."}]},
+        open(tmp_path / "data" / "timelines" / "x-trailer.json", "w"))
+    monkeypatch.setattr(A, "ROOT", str(tmp_path))
+    monkeypatch.setattr(A, "LESSONS_S", str(tmp_path / "data" / "short_lessons.json"))
+    led = {"videos": [{"slug": "x-trailer", "kind": "short", "title": "t", "results": {
+        "views": 900, "avg_view_pct": 71, "subs_per_1k": 2, "retention": [[0.0, 1.0], [0.1, 0.8], [0.25, 0.55]]}}]}
+    seen = []
+    monkeypatch.setattr(ai, "generate", lambda p, **k: (seen.append(p), {"lessons": ["Open on the number."]})[1])
+    assert A.short_lessons(led) == ["Open on the number."]
+    assert "still watching" in seen[0] and "In 2021, Tony quit." in seen[0]
+    assert json.load(open(tmp_path / "data" / "short_lessons.json")) == ["Open on the number."]

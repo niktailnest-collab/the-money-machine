@@ -160,6 +160,10 @@ def main(slug, film_dir):
             os.path.exists(os.path.join(film_dir, "timeline.json")):  # (the owner may have asked for a new title or
         from studio import describe                                    #  description after the cut: /change)
         describe.build(slug, os.path.join(film_dir, "timeline.json"), desc)
+    st_src = os.path.join(film_dir, "short_timeline.json")
+    if os.path.exists(st_src):  # (the Short's own script with timings, for the Shorts learner)
+        os.makedirs(os.path.join(ROOT, "data", "timelines"), exist_ok=True)
+        shutil.copy(st_src, os.path.join(ROOT, "data", "timelines", f"{slug}-trailer.json"))
     tl_src = os.path.join(film_dir, "timeline.json")
     if os.path.exists(tl_src):  # kept so the retention learner can see what was on screen when viewers left
         os.makedirs(os.path.join(ROOT, "data", "timelines"), exist_ok=True)

@@ -169,6 +169,13 @@ def build(slug, film_dir, out_dir, spec=None, name="trailer_short"):
     mix[s:s + len(pop)] += pop[: N - s, None]
     out = os.path.join(out_dir, f"{sb['film']}_{name}.mp4")
     finish(silent, mix, out)
+    # what was said and shown when, so the weekly learner can see where Short viewers swiped away
+    json.dump({"hook": short["hook"], "end": short.get("end"), "total": total,
+               "lines": [{"id": lid, "t0": round(vs, 2), "t1": round(ve, 2), "spk": lines[lid]["spk"],
+                          "sub": lines[lid].get("sub") or lines[lid]["text"],
+                          "show": ((b.get("scene") or {}).get("shows") or {}).get(lid, {}).get("kind")}
+                         for b in beats for lid, vs, ve in b["lines"]]},
+              open(os.path.join(out_dir, "short_timeline.json"), "w"), indent=1, ensure_ascii=False)
     print(f"[trailer] done {out}", flush=True)
     return out
 

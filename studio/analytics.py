@@ -24,6 +24,7 @@ from studio.notify import ask_ai, telegram  # noqa: E402
 
 
 LESSONS_T = os.path.join(ROOT, "data", "thumb_lessons.json")
+LESSONS_S = os.path.join(ROOT, "data", "short_lessons.json")  # read by studio/short_plan.py write_story
 
 
 def token():
@@ -146,6 +147,54 @@ def thumb_lessons(led):
     return new
 
 
+def short_story(v):
+    """One Short as the learner sees it: its script with timings, what was on screen, and where viewers left."""
+    p = os.path.join(ROOT, "data", "timelines", f"{v['slug']}.json")
+    if not os.path.exists(p):
+        return None
+    tl = json.load(open(p, encoding="utf-8"))
+    r = v.get("results", {})
+    total = tl.get("total") or (tl["lines"][-1]["t1"] if tl.get("lines") else 0)
+    curve = sorted(r.get("retention") or [])
+    def at(sec):  # share of viewers still watching at that second
+        if not curve or not total:
+            return None
+        x = sec / total
+        return round(min(curve, key=lambda c: abs(c[0] - x))[1], 2)
+    lines = []
+    for l in tl.get("lines", []):
+        a0, a1 = at(l["t0"]), at(l["t1"])
+        lines.append(f"{l['t0']:.0f}s {l['spk']}: {l['sub']}" + (f" [graphic: {l['show']}]" if l.get("show") else "")
+                     + (f"  (still watching: {a0} -> {a1})" if a0 is not None else ""))
+    return {"title": v["title"], "hook": tl.get("hook"), "end": tl.get("end"), "views": r.get("views"),
+            "avg_view_pct": r.get("avg_view_pct"), "subs_per_1k": round(r.get("subs_per_1k", 0), 2),
+            "likes": r.get("likes"), "still_watching_at_3s": at(3), "script": lines}
+
+
+def short_lessons(led):
+    """Shorts learn like films (owner, 19 Dec 2026): compare our Shorts' scripts against how far people watched,
+    where they swiped away and how many subscribed, and write 1-2 new lessons for the next Short's script."""
+    from studio import ai
+    vids = [v for v in led["videos"] if v.get("kind") == "short" and (v.get("results") or {}).get("views")]
+    stories = [s for s in (short_story(v) for v in vids) if s]
+    if not stories:
+        return None
+    stories.sort(key=lambda s: (s["avg_view_pct"] or 0) + 5 * (s["subs_per_1k"] or 0), reverse=True)
+    pick = stories[:2] + stories[-2:] if len(stories) > 4 else stories
+    old = json.load(open(LESSONS_S)) if os.path.exists(LESSONS_S) else []
+    r = ai.generate("These are our channel's YouTube Shorts (animated true business stories), best first, each with "
+                    "its script, what was on screen, and how many viewers were still watching at each line "
+                    "(1.0 = everyone): " + json.dumps(pick, ensure_ascii=False)[:14000] +
+                    f"\nLessons we already have: {json.dumps(old[-8:])}\nWrite 1-2 NEW short lessons for writing the "
+                    "next Short's script (the hook, the first 3 seconds, which kind of line keeps people, where they "
+                    "swipe away, the ending), each with the reason from these numbers. With only one or two Shorts, "
+                    "only say what the numbers clearly show. Never a lesson that would make a Short misleading, "
+                    "clickbait or advice. JSON {\"lessons\": [\"...\"]}", want_json=True, max_tokens=400)
+    new = [x for x in (r.get("lessons") or []) if isinstance(x, str) and x.strip() and x not in old]
+    json.dump((old + new)[-12:], open(LESSONS_S, "w"), indent=1, ensure_ascii=False)
+    return new
+
+
 def main():
     led = variety.load_ledger()
     tok = None
@@ -193,6 +242,13 @@ def main():
         f"{d} '{max(o, key=lambda k: o[k][0] / sum(o[k]))}'" for d, o in sc.items())]
     if tl:
         lines += ["New thumbnail lessons: " + " | ".join(tl)]
+    try:
+        sl = short_lessons(led)
+    except Exception as e:
+        sl = None
+        print(f"[analytics] Shorts lessons: {type(e).__name__} {e}", flush=True)
+    if sl:
+        lines += ["New Shorts lessons: " + " | ".join(sl)]
     lines += ["", variety.report(led), "", "Next video's suggested format:"]
     nxt = variety.choose(led)
     lines += [f"- {d}: {o}" for d, o in nxt.items()]

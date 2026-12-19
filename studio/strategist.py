@@ -44,7 +44,7 @@ PLAYBOOK = os.path.join(ROOT, "data", "playbook.json")
 QUEUE = os.path.join(ROOT, "data", "study_queue.json")
 STUDY = os.path.join(ROOT, "data", "study")
 MAX_TRIALS = 3
-AREAS = ("hook", "structure", "script", "title", "thumbnail", "voice")
+AREAS = ("hook", "structure", "script", "title", "thumbnail", "voice", "short")  # short: our Shorts' own scripts
 
 IDENTITY = ("Money & Machines: long, animated, character-driven retellings of REAL people's journeys building with "
             "AI in the present era - exactly how they did it, which tools, what it cost, what broke - from public "
@@ -76,14 +76,19 @@ def scout(n=8):
         from studio.analytics import token
         tok = token()
         if tok:
-            vids = [v for v in trends.collect(tok) if v["minutes"] >= 4][:n]
+            got = trends.collect(tok)
+            vids = [v for v in got if v["minutes"] >= 4][:n]
+            # (owner, 19 Dec 2026: Shorts learn too) - the niche's best Shorts, studied the same way
+            vids += [dict(v, short=True) for v in got if v["minutes"] <= 1.05][:3]
     except Exception as e:
         print(f"[strategist] scouting failed: {type(e).__name__} {e}", flush=True)
     ours = [{"id": v["youtube_id"], "title": v.get("title", ""), "channel": "ours", "slug": v["slug"]}
             for v in variety.load_ledger()["videos"]
-            if v.get("kind", "long") == "long" and v.get("youtube_id")][-3:]
+            if v.get("kind", "long") == "long" and v.get("youtube_id")][-3:] + \
+        [{"id": v["youtube_id"], "title": v.get("title", ""), "channel": "ours", "slug": v["slug"], "short": True}
+         for v in variety.load_ledger()["videos"] if v.get("kind") == "short" and v.get("youtube_id")][-2:]
     q = {"made": datetime.date.today().isoformat(), "videos": [
-        {k: v.get(k) for k in ("id", "title", "channel", "views", "subscribers", "minutes", "outlier", "thumb")}
+        {k: v.get(k) for k in ("id", "title", "channel", "views", "subscribers", "minutes", "outlier", "thumb", "short")}
         for v in vids] + ours}
     json.dump(q, open(QUEUE, "w"), indent=1, ensure_ascii=False)
     print(f"[strategist] study queue: {len(vids)} niche videos + {len(ours)} of ours", flush=True)
@@ -145,7 +150,7 @@ def study(transcripts):
             continue
         if isinstance(b, dict):
             b.update(id=v["id"], title=v.get("title"), channel=v.get("channel"), wpm=wpm, sentence_words=sent,
-                     outlier=v.get("outlier"))
+                     outlier=v.get("outlier"), short=bool(v.get("short")))
             notes.append(b)
     return notes
 
@@ -164,6 +169,9 @@ Decide what to change. Rules for you:
 - Prefer what makes real information easy and gripping for a general audience over hype. No clickbait the film
   doesn't deliver, no income promises, no advice, nothing against YouTube's rules.
 - At most {max_new} NEW trial rules. Drop trials our results show didn't help; keep ones that did.
+- Videos marked "short": true are YouTube Shorts. Rules learned from them go in area "short" (our 45-second
+  Shorts each have their own script for viewers who never saw the film: the first 3 seconds, the hook text, which
+  lines keep people, where they swipe away, the ending). Don't apply Shorts lessons to the long films or back.
 - voice: you may nudge delivery energy within bounds (narrator 0.45-0.8, characters 0.6-0.9; default 0.6/0.75)
   if the evidence says our delivery feels flat or over-acted.
 
@@ -281,13 +289,14 @@ def notes(kind):
 
 def shown(pb, kind):
     """The rules a consumer actually gets (the newest 8 of its areas) - also what a film is credited with."""
-    areas = {"writer": ("hook", "structure", "script", "voice"), "title": ("title",), "thumbnail": ("thumbnail",)}[kind]
+    areas = {"writer": ("hook", "structure", "script", "voice"), "title": ("title",), "thumbnail": ("thumbnail",),
+             "short": ("short",)}[kind]
     return [r for r in pb["rules"] if r.get("status") in ("trial", "kept") and r.get("area") in areas][-8:]
 
 
 def shown_ids():
     pb = load_playbook()
-    return [r["id"] for k in ("writer", "title", "thumbnail") for r in shown(pb, k)]
+    return [r["id"] for k in ("writer", "title", "thumbnail", "short") for r in shown(pb, k)]
 
 
 def voice_energy():

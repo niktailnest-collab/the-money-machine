@@ -245,10 +245,23 @@ def write_story(sb, note=None, tries=3):
     film = "\n".join(f"{names.get(l['spk'], 'Narrator')}: {(l.get('sub') or l['text'])[:160]}" for l in sb["lines"])
     cast = ", ".join(f"{k} ({c.get('name')})" for k, c in sb["chars"].items() if k != "narr")
     from engine import shows as SH
+    learned = ""
+    try:  # what our own Shorts' results taught us (studio/analytics.py short_lessons, weekly)
+        les = json.load(open(os.path.join(ROOT, "data", "short_lessons.json"), encoding="utf-8"))
+        if les:
+            learned = "Lessons from how our past Shorts did (follow them unless they break a rule here): " + \
+                      " | ".join(str(x) for x in les[-6:]) + "\n"
+    except (OSError, ValueError):
+        pass
+    try:  # what the strategist learned from the niche's best Shorts (area "short" of the playbook)
+        from studio import strategist
+        learned += strategist.notes("short") + "\n" if strategist.notes("short") else ""
+    except Exception:
+        pass
     best, best_score, feedback = None, -1.0, ""
     for attempt in range(tries):
         r = ask(
-            "Write the script of a 45-second vertical YouTube Short that retells this true story for someone who "
+            learned + "Write the script of a 45-second vertical YouTube Short that retells this true story for someone who "
             "has NEVER seen the long film. It is its own little film, not clips: it must make complete sense alone.\n"
             "- Mostly the narrator, in short spoken sentences (95-140 words in all, 8-13 lines).\n"
             "- Line 1 grabs: the most surprising true fact, with the person's name and what they did.\n"
