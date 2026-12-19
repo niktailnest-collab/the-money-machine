@@ -119,6 +119,13 @@ def youtube_api(method, url, query=None, body=None):
     return res.get("body")
 
 
+def youtube_read(url):
+    """A GET to YouTube's API through the owner's Zapier connection (no change made)."""
+    return tool("execute_zapier_read_action", {
+        "selected_api": YT, "action": "_zap_raw_request", "tool_name": "youtube_make_api_request",
+        "connection_id": connection(), "params": {"method": "GET", "fail_on_errors": True, "url": url}})
+
+
 def public_url(path, tag=None):
     """The public download link of a file we already published in a GitHub release: in release `tag` when given
     (file names like thumbnail_2.png repeat across videos), else the newest release that has that file name."""
@@ -180,6 +187,14 @@ def _label(vid, title, description, tags, privacy, publish_at=None):
                  "status": dict({"privacyStatus": "private", "publishAt": publish_at} if publish_at else
                                 {"privacyStatus": privacy}, selfDeclaredMadeForKids=False,
                                 containsSyntheticMedia=True, embeddable=True)})
+    # 19 Dec 2026: YouTube kept the rest of that update but silently dropped the AI label (both TypingMind videos
+    # went up without it). Sent alone with part=status it sticks, so it is set again that way and then read back.
+    status = dict({"privacyStatus": "private", "publishAt": publish_at} if publish_at else {"privacyStatus": privacy},
+                  selfDeclaredMadeForKids=False, containsSyntheticMedia=True, embeddable=True, license="youtube")
+    youtube_api("PUT", "https://www.googleapis.com/youtube/v3/videos", {"part": "status"}, {"id": vid, "status": status})
+    got = json.dumps(youtube_read(f"https://www.googleapis.com/youtube/v3/videos?part=status&id={vid}"))
+    if not re.search(r'containsSyntheticMedia\W+true', got):
+        raise RuntimeError(f"{vid}: YouTube didn't keep the altered-or-synthetic-content label")
 
 
 if __name__ == "__main__":  # python studio/zapier.py check  -> is the Zapier connection working? (read-only)

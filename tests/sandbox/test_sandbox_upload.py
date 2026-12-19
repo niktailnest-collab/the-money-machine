@@ -51,6 +51,7 @@ def yt(tmp_path, monkeypatch):
     monkeypatch.setattr(zapier, "public_url", lambda path, tag=None: "https://files.invalid/" + os.path.basename(path))
     monkeypatch.setattr(zapier, "_write", f.write)
     monkeypatch.setattr(zapier, "youtube_api", f.api)
+    monkeypatch.setattr(zapier, "youtube_read", lambda url: {"items": [{"status": {"containsSyntheticMedia": True}}]})
     monkeypatch.setattr(time, "sleep", lambda s: None)
     f.root, f.film = root, str(film)
     f.run = lambda: U.main(SLUG, str(film))  # one film_upload.yml run (upload.json is kept between runs)
