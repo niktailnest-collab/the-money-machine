@@ -119,13 +119,6 @@ def youtube_api(method, url, query=None, body=None):
     return res.get("body")
 
 
-def youtube_read(url):
-    """A GET to YouTube's API through the owner's Zapier connection (no change made)."""
-    return tool("execute_zapier_read_action", {
-        "selected_api": YT, "action": "_zap_raw_request", "tool_name": "youtube_make_api_request",
-        "connection_id": connection(), "params": {"method": "GET", "fail_on_errors": True, "url": url}})
-
-
 def public_url(path, tag=None):
     """The public download link of a file we already published in a GitHub release: in release `tag` when given
     (file names like thumbnail_2.png repeat across videos), else the newest release that has that file name."""
@@ -192,84 +185,6 @@ def _label(vid, title, description, tags, privacy, publish_at=None):
     status = dict({"privacyStatus": "private", "publishAt": publish_at} if publish_at else {"privacyStatus": privacy},
                   selfDeclaredMadeForKids=False, containsSyntheticMedia=True, embeddable=True, license="youtube")
     youtube_api("PUT", "https://www.googleapis.com/youtube/v3/videos", {"part": "status"}, {"id": vid, "status": status})
-
-
-def youtube_read(url):
-    """A GET to YouTube's API through the owner's Zapier connection (no change made)."""
-    return tool("execute_zapier_read_action", {
-        "selected_api": YT, "action": "_zap_raw_request", "tool_name": "youtube_make_api_request",
-        "connection_id": connection(), "params": {"method": "GET", "fail_on_errors": True, "url": url}})
-
-
-def public_url(path, tag=None):
-    """The public download link of a file we already published in a GitHub release: in release `tag` when given
-    (file names like thumbnail_2.png repeat across videos), else the newest release that has that file name."""
-    name = os.path.basename(path)
-    if tag:
-        cmd = ["gh", "api", f"repos/{REPO}/releases/tags/{tag}", "--jq",
-               f'[.assets[] | select(.name=="{name}") | .browser_download_url][0]']
-    else:
-        cmd = ["gh", "api", f"repos/{REPO}/releases?per_page=60", "--jq",
-               f'[.[] | .assets[] | select(.name=="{name}") | .browser_download_url][0]']
-    out = subprocess.run(cmd, capture_output=True, text=True, check=True).stdout.strip()
-    if not out or out == "null":
-        raise RuntimeError(f"{name} isn't in a GitHub release, so Zapier can't fetch it")
-    return out
-
-
-def upload(path, title, description, tags, privacy="private", thumb=None, video_tag=None, thumb_tag=None, on_id=None,
-           publish_at=None):
-    """Uploads through Zapier and returns the YouTube video id. It is uploaded private and switched to `privacy`
-    together with its labels, so it never shows publicly without the "altered or synthetic content" label."""
-    params = {"title": title[:100], "description": description[:4900], "video": public_url(path, video_tag),
-              "privacy_status": "private", "tags": tags, "made_for_kids": "false",
-              "notify_subscribers": "true" if privacy == "public" or publish_at else "false", "default_language": "en",
-              "default_audio_language": "en"}
-    if thumb and os.path.exists(thumb):
-        if os.path.getsize(thumb) >= 2_000_000:
-            raise RuntimeError(f"thumbnail {os.path.basename(thumb)} is over YouTube's 2 MB limit")
-        params["thumbnail"] = public_url(thumb, thumb_tag)  # fails loudly: a film never goes up without it
-    r = _write("upload_video", "youtube_upload_video", params)
-    vid = (r.get("results") or [{}])[0].get("id")
-    if not vid:
-        raise RuntimeError(f"Zapier upload returned no video id: {str(r)[:300]}")
-    if on_id:
-        on_id(vid)  # saved at once: if the labelling below fails, a retry finishes this video instead of re-uploading
-    finish(vid, title, description, tags, privacy, publish_at)
-    return vid
-
-
-def finish(vid, title, description, tags, privacy, publish_at=None):
-    """Sets category, language, the synthetic-media label and the final privacy (tries 3 times). With publish_at
-    (an ISO time) the video stays private and YouTube makes it public by itself at that time."""
-    import time
-    for attempt in range(3):
-        try:
-            _label(vid, title, description, tags, privacy, publish_at)
-            return
-        except Exception:
-            if attempt == 2:
-                raise
-            time.sleep(20 * (attempt + 1))
-
-
-def _label(vid, title, description, tags, privacy, publish_at=None):
-    # category Education, language, and YouTube's "altered or synthetic content" label (our stories are animated
-    # dramatisations with AI voices). Zapier's upload action has no field for these, so they are set right after.
-    youtube_api("PUT", "https://www.googleapis.com/youtube/v3/videos", {"part": "snippet,status"},
-                {"id": vid, "snippet": {"title": title[:100], "description": description[:4900], "tags": tags,
-                                        "categoryId": "27", "defaultLanguage": "en", "defaultAudioLanguage": "en"},
-                 "status": dict({"privacyStatus": "private", "publishAt": publish_at} if publish_at else
-                                {"privacyStatus": privacy}, selfDeclaredMadeForKids=False,
-                                containsSyntheticMedia=True, embeddable=True)})
-    # 19 Dec 2026: YouTube kept the rest of that update but silently dropped the AI label (both TypingMind videos
-    # went up without it). Sent alone with part=status it sticks, so it is set again that way and then read back.
-    status = dict({"privacyStatus": "private", "publishAt": publish_at} if publish_at else {"privacyStatus": privacy},
-                  selfDeclaredMadeForKids=False, containsSyntheticMedia=True, embeddable=True, license="youtube")
-    youtube_api("PUT", "https://www.googleapis.com/youtube/v3/videos", {"part": "status"}, {"id": vid, "status": status})
-    got = json.dumps(youtube_read(f"https://www.googleapis.com/youtube/v3/videos?part=status&id={vid}"))
-    if not re.search(r'containsSyntheticMedia\W+true', got):
-        raise RuntimeError(f"{vid}: YouTube didn't keep the altered-or-synthetic-content label")
 
 
 if __name__ == "__main__":  # python studio/zapier.py check  -> is the Zapier connection working? (read-only)
