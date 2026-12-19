@@ -246,11 +246,12 @@
    "title": "Jake Van Clief (ICM Architect Folder / Ace Surfaces Brand Agent)",
    "history": [
     "2026-12-19T17:31:16Z research",
-    "2026-12-19T17:43:39Z research"
+    "2026-12-19T17:43:39Z research",
+    "2026-12-19T17:45:50Z stopped"
    ],
-   "step": "research",
-   "since": "2026-12-19T17:43:39Z",
-   "run": 50518991510,
+   "step": "stopped",
+   "since": "2026-12-19T17:45:50Z",
+   "run": null,
    "waiting": null,
    "deepened": true,
    "fails": 0
