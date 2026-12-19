@@ -1,0 +1,3060 @@
+{
+ "version": 2,
+ "subject": "Jake Van Clief",
+ "product": "ICM Architect Folder / Ace Surfaces Brand Agent",
+ "made": "2026-12-19",
+ "ai": "groq:openai/gpt-oss-120b",
+ "pages": {
+  "https://jakevanclief.com/who-is-jake-van-clief": "primary",
+  "https://jakevanclief.substack.com/about": "primary",
+  "https://jakevanclief.substack.com/archive": "primary",
+  "https://jakevanclief.substack.com/p/the-300-question": "primary",
+  "https://jakevanclief.substack.com/p/the-great-ai-paradox": "primary",
+  "https://jakevanclief.substack.com/feed": "primary",
+  "https://jakevanclief.com/icm-folder-structure": "primary",
+  "https://jakevanclief.com/ai-command-center": "primary",
+  "https://jakevanclief.com/ai-second-brain": "primary",
+  "https://jakevanclief.com/icm-architect": "primary",
+  "https://jakevanclief.com/claude-cowork-guide": "primary",
+  "https://jakevanclief.com/claude-skill-creator": "primary",
+  "https://jakevanclief.com/interpretable-context-methodology": "primary",
+  "https://jakevanclief.com/claude-md-file": "primary",
+  "https://jakevanclief.com": "primary"
+ },
+ "claims": [
+  {
+   "claim": "Jake Van Clief went from Marine to charging $400 per hour teaching institutions about Artificial Intelligence.",
+   "quote": "I went from Marine to charging $400/hour teaching institutions about Artificial Intelligence.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.substack.com/about",
+   "source": "primary",
+   "strong": true,
+   "id": "C001"
+  },
+  {
+   "claim": "A consulting firm hired Jake Van Clief to explain something their AI transformation team missed.",
+   "quote": "Last week, a consulting firm paid me to explain something their entire \"AI transformation team\" missed.",
+   "date": "2025",
+   "kind": "event",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-05-29",
+   "url": "https://jakevanclief.substack.com/p/the-300-question",
+   "source": "primary",
+   "strong": true,
+   "id": "C002"
+  },
+  {
+   "claim": "Jake built a simple HTML calculator with fewer than 300 lines of code to show pricing differences.",
+   "quote": "Look at that interface. Basic HTML. not even 300 lines of code.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "HTML calculator",
+   "purpose": "to show researchers why they should charge $300 instead of $75 per hour",
+   "result": "",
+   "page_date": "2025-05-29",
+   "url": "https://jakevanclief.substack.com/p/the-300-question",
+   "source": "primary",
+   "strong": true,
+   "id": "C003"
+  },
+  {
+   "claim": "Jake charges high fees because he knows which questions make million‑dollar differences.",
+   "quote": "This is why I charge what I charge. Not because I know more about AI. Because I know which questions make million‑dollar differences.",
+   "date": "",
+   "kind": "background",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-05-29",
+   "url": "https://jakevanclief.substack.com/p/the-300-question",
+   "source": "primary",
+   "strong": true,
+   "id": "C004"
+  },
+  {
+   "claim": "The consulting firm lost three major clients before hiring Jake.",
+   "quote": "That gap cost them three major clients before they called me.",
+   "date": "",
+   "kind": "setback",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-05-29",
+   "url": "https://jakevanclief.substack.com/p/the-300-question",
+   "source": "primary",
+   "strong": true,
+   "id": "C005"
+  },
+  {
+   "claim": "Jake outlines four levels of consulting capability, with Level 4 being the ability to redesign the process.",
+   "quote": "Level 4: Can you redesign the process? (Your superpower)",
+   "date": "",
+   "kind": "step",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-05-29",
+   "url": "https://jakevanclief.substack.com/p/the-300-question",
+   "source": "primary",
+   "strong": true,
+   "id": "C006"
+  },
+  {
+   "claim": "Jake Van Clief was fifteen when his father died.",
+   "quote": "I was fifteen when my father died.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-05-26",
+   "url": "https://jakevanclief.substack.com/p/the-great-ai-paradox",
+   "source": "primary",
+   "strong": true,
+   "id": "C007"
+  },
+  {
+   "claim": "Running an audit across two of his own businesses revealed contradictory files.",
+   "quote": "I ran an audit across 2 of my own businesses on camera. The audit found 2 of my own files telling opposite stories.",
+   "date": "",
+   "kind": "event",
+   "phase": "setback",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "found contradictory documentation",
+   "page_date": "",
+   "url": "https://jakevanclief.com/icm-folder-structure",
+   "source": "primary",
+   "strong": true,
+   "id": "C008"
+  },
+  {
+   "claim": "Jake built his AI command center without writing any code himself.",
+   "quote": "I built mine without writing a line of code.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/ai-command-center",
+   "source": "primary",
+   "strong": true,
+   "id": "C009"
+  },
+  {
+   "claim": "Jake started building his window on November 15.",
+   "quote": "So I started building my own window on November 15.",
+   "date": "202?‑11‑15",
+   "kind": "event",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/ai-command-center",
+   "source": "primary",
+   "strong": true,
+   "id": "C010"
+  },
+  {
+   "claim": "He ran his folder inside VS Code before building the window.",
+   "quote": "I ran my folder inside VS Code before that.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "VS Code",
+   "purpose": "open files and run the folder",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/ai-command-center",
+   "source": "primary",
+   "strong": true,
+   "id": "C011"
+  },
+  {
+   "claim": "Three proof tests were run in one night to verify login persistence, pane integration, and Gmail access.",
+   "quote": "Before Fred built anything, I ran 3 small proof tests in 1 night. Each test checked 1 risky part. Would my logins stay signed in after I closed the window? Yes. Could Fred work in his own pane right beside my websites? Yes. Would Google let me sign in to Gmail inside my own software? Yes.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "validate technical feasibility",
+   "result": "All three tests succeeded",
+   "page_date": "",
+   "url": "https://jakevanclief.com/ai-command-center",
+   "source": "primary",
+   "strong": true,
+   "id": "C012"
+  },
+  {
+   "claim": "Skool, Stripe, Vercel and Discord could not open inside a plain web page, leading to the need for a real browser inside the window.",
+   "quote": "Skool, Stripe, Vercel and Discord all refused to open inside a plain web page. That’s how I learned the window needed a real browser inside.",
+   "date": "",
+   "kind": "setback",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "Implemented a real browser inside the window",
+   "page_date": "",
+   "url": "https://jakevanclief.com/ai-command-center",
+   "source": "primary",
+   "strong": true,
+   "id": "C013"
+  },
+  {
+   "claim": "OwnerActual requires a paid Claude plan and an internet connection to function.",
+   "quote": "OwnerActual needs a paid Claude plan and an internet connection.",
+   "date": "",
+   "kind": "tool",
+   "phase": "launch",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Claude",
+   "purpose": "AI reasoning for Fred",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/ai-command-center",
+   "source": "primary",
+   "strong": true,
+   "id": "C014"
+  },
+  {
+   "claim": "Jake left three mistakes in his build: a removed tap‑to‑talk button, three different looks, and a Chrome version while mostly using desktop.",
+   "quote": "I left 3 mistakes in my build. I made a tap to talk button and then removed the button. I built 3 different looks when other people only need 1. I rebuilt the window to run in Chrome too, and I still use the desktop version most.",
+   "date": "",
+   "kind": "setback",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "Mistakes identified and corrected",
+   "page_date": "",
+   "url": "https://jakevanclief.com/ai-command-center",
+   "source": "primary",
+   "strong": true,
+   "id": "C015"
+  },
+  {
+   "claim": "The command center consists of one window with three panels: links on the left, Fred in the middle, and numbers on the right.",
+   "quote": "Links left. Fred in the middle. Numbers right.",
+   "date": "",
+   "kind": "background",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/ai-command-center",
+   "source": "primary",
+   "strong": true,
+   "id": "C016"
+  },
+  {
+   "claim": "The start file for the AI second brain is a CLAUDE.md file that tells the AI which drawer to open.",
+   "quote": "That start file is a CLAUDE.md file. I wrote up what goes in a CLAUDE.md file.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "CLAUDE.md",
+   "purpose": "tells the AI which drawer to open",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/ai-second-brain",
+   "source": "primary",
+   "strong": true,
+   "id": "C017"
+  },
+  {
+   "claim": "The brain built live contains 7 files and 9 folders, each folder starting empty.",
+   "quote": "The brain I built live has 7 files and 9 folders. Every folder starts empty.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/ai-second-brain",
+   "source": "primary",
+   "strong": true,
+   "id": "C018"
+  },
+  {
+   "claim": "The _decisions.md file stores one line per decision, dated, with the newest on top.",
+   "quote": "_decisions.md gets 1 line per decision. Dated. Newest on top.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "_decisions.md",
+   "purpose": "stores decisions with date, newest on top",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/ai-second-brain",
+   "source": "primary",
+   "strong": true,
+   "id": "C019"
+  },
+  {
+   "claim": "Running a 4R audit every Sunday checks for old mistakes and ensures rules still work.",
+   "quote": "I run my 4R audit every Sunday. The audit plants old mistakes to see if my rules still catch them.",
+   "date": "",
+   "kind": "process",
+   "phase": "maintenance",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "4R audit",
+   "purpose": "check old mistakes and rule validity",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/ai-second-brain",
+   "source": "primary",
+   "strong": true,
+   "id": "C020"
+  },
+  {
+   "claim": "Jake Van Clief discovered Claude Cowork in June and upgraded from the free plan to the $20 paid plan on the same day.",
+   "quote": "I found Cowork back in June. I jumped from the free plan to the $20 plan that same day.",
+   "date": "",
+   "kind": "event",
+   "phase": "first_product",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Claude Cowork",
+   "purpose": "use a paid plan for Cowork",
+   "result": "upgraded to the $20 Pro plan",
+   "page_date": "",
+   "url": "https://jakevanclief.com/claude-cowork-guide",
+   "source": "primary",
+   "strong": true,
+   "id": "C021"
+  },
+  {
+   "claim": "The Pro plan costs $20 per month and is the plan Jake started on.",
+   "quote": "Pro is the $20 a month plan on Claude’s pricing page. That’s the plan I started on.",
+   "date": "",
+   "kind": "cost",
+   "phase": "first_product",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Claude Pro plan",
+   "purpose": "access Claude Cowork",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/claude-cowork-guide",
+   "source": "primary",
+   "strong": true,
+   "id": "C022"
+  },
+  {
+   "claim": "As of December 13, 2026, Jake Van Clief had 108 skills in his skills folder.",
+   "quote": "As of December 13, 2026, 108 skills sit in my skills folder.",
+   "date": "2026-12-13",
+   "kind": "number",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Claude Code",
+   "purpose": "count of personal skills",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/claude-skill-creator",
+   "source": "primary",
+   "strong": true,
+   "id": "C023"
+  },
+  {
+   "claim": "When the CLAUDE.md file grew past 140 lines, the AI became slower and vaguer.",
+   "quote": "When mine crept past 140 lines, my AI got slower to the point. Not wrong. Slower and vaguer.",
+   "date": "",
+   "kind": "setback",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "AI performance degraded",
+   "page_date": "",
+   "url": "https://jakevanclief.com/claude-md-file",
+   "source": "primary",
+   "strong": true,
+   "id": "C024"
+  },
+  {
+   "claim": "Jake Van Clief runs his business out of one folder with an AI named Fred that lives in that folder.",
+   "quote": "I run my business out of 1 folder. Fred is the AI who lives in that folder. I named him. He talks back.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "1 folder with AI Fred",
+   "purpose": "to run his business",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com",
+   "source": "primary",
+   "strong": true,
+   "id": "C025"
+  },
+  {
+   "claim": "Jake Van Clief co-wrote the ICM paper with David McDermott.",
+   "quote": "Jake Van Clief co-wrote the paper behind ICM.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/who-is-jake-van-clief",
+   "source": "primary",
+   "also": [
+    "https://jakevanclief.com/interpretable-context-methodology"
+   ],
+   "strong": true,
+   "id": "C026"
+  },
+  {
+   "claim": "The first version of the ICM paper was posted on 17 March 2026.",
+   "quote": "The first version went up on 17 March 2026.",
+   "date": "2026-03-17",
+   "kind": "event",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/who-is-jake-van-clief",
+   "source": "primary",
+   "strong": true,
+   "id": "C027"
+  },
+  {
+   "claim": "Jake’s GitHub username is RinDig.",
+   "quote": "Jake’s GitHub name is RinDig.",
+   "date": "",
+   "kind": "tool",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "GitHub",
+   "purpose": "host his project files",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/who-is-jake-van-clief",
+   "source": "primary",
+   "strong": true,
+   "id": "C028"
+  },
+  {
+   "claim": "ICM Architect had 8,930 stars on GitHub as of 7 December 2026.",
+   "quote": "When I read the page on 7 December 2026, ICM Architect had 8,930 stars.",
+   "date": "2026-12-07",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "ICM Architect",
+   "purpose": "designs ICM folders for any job you describe",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/who-is-jake-van-clief",
+   "source": "primary",
+   "strong": true,
+   "id": "C029"
+  },
+  {
+   "claim": "Jake’s YouTube channel had 76.3K subscribers and 354 videos on 7 December 2026.",
+   "quote": "When I read the channel on 7 December 2026, the page showed 76.3K subscribers and 354 videos.",
+   "date": "2026-12-07",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "YouTube channel",
+   "purpose": "share videos and personal brand",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/who-is-jake-van-clief",
+   "source": "primary",
+   "strong": true,
+   "id": "C030"
+  },
+  {
+   "claim": "Jake describes himself as founder of Eduba, University of Edinburgh researcher, U.S. Marine Corps veteran and Flagler College alumni.",
+   "quote": "On his Substack he describes himself as the founder of Eduba and a University of Edinburgh researcher. He is also a U.S. Marine Corps veteran and a Flagler College alumni.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/who-is-jake-van-clief",
+   "source": "primary",
+   "strong": true,
+   "id": "C031"
+  },
+  {
+   "claim": "Subscribers receive every framework Jake uses to charge $400 per hour.",
+   "quote": "Every framework I use to charge $400/hour",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.substack.com/about",
+   "source": "primary",
+   "strong": true,
+   "id": "C032"
+  },
+  {
+   "claim": "Jake Van Clief published the post \"Agents are the wrong abstraction.\" on Dec 9.",
+   "quote": "Agents are the wrong abstraction.",
+   "date": "2023-12-09",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.substack.com/archive",
+   "source": "primary",
+   "strong": true,
+   "id": "C033"
+  },
+  {
+   "claim": "Jake Van Clief published the post \"Before the Singularity\" on Feb 1.",
+   "quote": "Before the Singularity",
+   "date": "2023-02-01",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.substack.com/archive",
+   "source": "primary",
+   "strong": true,
+   "id": "C034"
+  },
+  {
+   "claim": "Jake Van Clief published the post \"A 2,000-Year Overnight Success\" on Oct 5, 2025.",
+   "quote": "A 2,000-Year Overnight Success",
+   "date": "2025-10-05",
+   "kind": "background",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.substack.com/archive",
+   "source": "primary",
+   "strong": true,
+   "id": "C035"
+  },
+  {
+   "claim": "The consulting firm had spent six months building faster chatbots before hiring Jake.",
+   "quote": "They'd spent six months building faster chatbots. Better prompts. Hotter fire.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-05-29",
+   "url": "https://jakevanclief.substack.com/p/the-300-question",
+   "source": "primary",
+   "strong": true,
+   "id": "C036"
+  },
+  {
+   "claim": "In 1999 venture capitalists said a company could make money without being successful.",
+   "quote": "In 1999, VCs said out loud: \"The company doesn't have to be successful for us to make money.\"",
+   "date": "1999",
+   "kind": "event",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-05-26",
+   "url": "https://jakevanclief.substack.com/p/the-great-ai-paradox",
+   "source": "primary",
+   "strong": true,
+   "id": "C037"
+  },
+  {
+   "claim": "OpenAI was valued at $157 billion despite unclear long‑term revenue.",
+   "quote": "Today, OpenAI commands $157 billion despite few understating how they'll make money long-term.",
+   "date": "",
+   "kind": "number",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-05-26",
+   "url": "https://jakevanclief.substack.com/p/the-great-ai-paradox",
+   "source": "primary",
+   "strong": true,
+   "id": "C038"
+  },
+  {
+   "claim": "Musk's xAI reached a $50 billion valuation before shipping any product.",
+   "quote": "Musk's xAI hit $50 billion before shipping anything real.",
+   "date": "",
+   "kind": "number",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-05-26",
+   "url": "https://jakevanclief.substack.com/p/the-great-ai-paradox",
+   "source": "primary",
+   "strong": true,
+   "id": "C039"
+  },
+  {
+   "claim": "Pets.com spent millions on Super Bowl ads and went bankrupt within months of its IPO.",
+   "quote": "Pets.com burned millions on Super Bowl ads for a sock puppet. Dead within months of IPO.",
+   "date": "",
+   "kind": "setback",
+   "phase": "setback",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-05-26",
+   "url": "https://jakevanclief.substack.com/p/the-great-ai-paradox",
+   "source": "primary",
+   "strong": true,
+   "id": "C040"
+  },
+  {
+   "claim": "The term \"artificial intelligence\" was coined in 1956.",
+   "quote": "The term \"artificial intelligence\" dates to 1956.",
+   "date": "1956",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-05-26",
+   "url": "https://jakevanclief.substack.com/p/the-great-ai-paradox",
+   "source": "primary",
+   "strong": true,
+   "id": "C041"
+  },
+  {
+   "claim": "The ICM folder structure consists of two plain text files and a few folders.",
+   "quote": "2 plain text files and a few folders. The map file gets read first. The desk file says what’s happening right now. The folders hold the work.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/icm-folder-structure",
+   "source": "primary",
+   "strong": true,
+   "id": "C042"
+  },
+  {
+   "claim": "The map file is named CLAUDE.md and is read by the AI first, every time.",
+   "quote": "CLAUDE.md is the map. Your AI reads the map first, every time.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "CLAUDE.md",
+   "purpose": "map that tells the AI where to go",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/icm-folder-structure",
+   "source": "primary",
+   "strong": true,
+   "id": "C043"
+  },
+  {
+   "claim": "The desk file is named Context.md and tells the AI what is being worked on right now.",
+   "quote": "Context.md is the desk. What you’re working on right now.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "Context.md",
+   "purpose": "current work context for the AI",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/icm-folder-structure",
+   "source": "primary",
+   "strong": true,
+   "id": "C044"
+  },
+  {
+   "claim": "You should start with four folders: clients, offers, sops, and archive.",
+   "quote": "Make 4 folders under them. clients, offers, sops and archive.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/icm-folder-structure",
+   "source": "primary",
+   "strong": true,
+   "id": "C045"
+  },
+  {
+   "claim": "Each client gets its own folder that contains what they bought, what was promised, and the last conversation.",
+   "quote": "clients. 1 folder per client. What they bought. What they were promised. What went wrong last time. The last conversation.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/icm-folder-structure",
+   "source": "primary",
+   "strong": true,
+   "id": "C046"
+  },
+  {
+   "claim": "Skipping the desk file causes the setup to rot by week three.",
+   "quote": "Skipping the desk is why their setup rots by week 3.",
+   "date": "",
+   "kind": "setback",
+   "phase": "setback",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "setup degrades after three weeks",
+   "page_date": "",
+   "url": "https://jakevanclief.com/icm-folder-structure",
+   "source": "primary",
+   "strong": true,
+   "id": "C047"
+  },
+  {
+   "claim": "Setting up the ICM folder structure takes about 20 minutes and requires no coding.",
+   "quote": "About 20 minutes. I can’t write a line of code, and I set mine up the same way.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "quick setup without coding",
+   "page_date": "",
+   "url": "https://jakevanclief.com/icm-folder-structure",
+   "source": "primary",
+   "strong": true,
+   "id": "C048"
+  },
+  {
+   "claim": "The ICM paper was authored by Jake Van Clief and David McDermott on arXiv.",
+   "quote": "Jake Van Clief and David McDermott wrote the ICM paper on arXiv.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/icm-folder-structure",
+   "source": "primary",
+   "strong": true,
+   "id": "C049"
+  },
+  {
+   "claim": "jakevanclief.com is run by Ryan “RyMac” McKinney of OwnerActual™ and not by Jake Van Clief.",
+   "quote": "jakevanclief.com is run by Ryan “RyMac” McKinney of OwnerActual™. Jake Van Clief doesn’t run or endorse this site.",
+   "date": "",
+   "kind": "status",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/icm-folder-structure",
+   "source": "primary",
+   "also": [
+    "https://jakevanclief.com/claude-cowork-guide",
+    "https://jakevanclief.com/claude-skill-creator",
+    "https://jakevanclief.com/claude-md-file"
+   ],
+   "strong": true,
+   "id": "C050"
+  },
+  {
+   "claim": "The AI named Fred wrote every line of code for the command center.",
+   "quote": "Fred wrote every line.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "Fred (AI)",
+   "purpose": "write the code for the command center",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/ai-command-center",
+   "source": "primary",
+   "strong": true,
+   "id": "C051"
+  },
+  {
+   "claim": "Jake’s site jakevanclief.com is run by Ryan “RyMac” McKinney, not by Jake himself.",
+   "quote": "jakevanclief.com is run by Ryan “RyMac” McKinney of OwnerActual™. Jake Van Clief doesn’t run or endorse this site.",
+   "date": "",
+   "kind": "status",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/ai-command-center",
+   "source": "primary",
+   "strong": true,
+   "id": "C052"
+  },
+  {
+   "claim": "Jake Van Clief and David McDermott authored the ICM paper on arXiv that underlies the folder method.",
+   "quote": "The folder method under all of this is ICM. Jake Van Clief and David McDermott wrote the ICM paper on arXiv.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "ICM paper",
+   "purpose": "theoretical basis for the folder method",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/ai-second-brain",
+   "source": "primary",
+   "strong": true,
+   "id": "C053"
+  },
+  {
+   "claim": "The site jakevanclief.com is run by Ryan “RyMac” McKinney and is not endorsed by Jake Van Clief.",
+   "quote": "jakevanclief.com is run by Ryan “RyMac” McKinney of OwnerActual™. Jake Van Clief doesn’t run or endorse this site.",
+   "date": "",
+   "kind": "status",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/ai-second-brain",
+   "source": "primary",
+   "strong": true,
+   "id": "C054"
+  },
+  {
+   "claim": "Jake uploaded ICM Architect to GitHub on 18 July 2026.",
+   "quote": "Jake put ICM Architect on GitHub on 18 July 2026.",
+   "date": "2026-07-18",
+   "kind": "event",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "GitHub",
+   "purpose": "host the project files publicly",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/icm-architect",
+   "source": "primary",
+   "strong": true,
+   "id": "C055"
+  },
+  {
+   "claim": "On 7 December 2026 the project topped GitHub’s trending list with 1,292 new stars that day.",
+   "quote": "On 7 December 2026, ICM Architect sat first on GitHub’s trending list with 1,292 new stars that day.",
+   "date": "2026-12-07",
+   "kind": "event",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "GitHub trending",
+   "purpose": "show popularity",
+   "result": "gained visibility and many stars",
+   "page_date": "",
+   "url": "https://jakevanclief.com/icm-architect",
+   "source": "primary",
+   "strong": true,
+   "id": "C056"
+  },
+  {
+   "claim": "The same day the repository had 8,930 stars and 828 forks.",
+   "quote": "When I read the page that same day, ICM Architect had 8,930 stars and 828 forks.",
+   "date": "2026-12-07",
+   "kind": "number",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/icm-architect",
+   "source": "primary",
+   "strong": true,
+   "id": "C057"
+  },
+  {
+   "claim": "ICM Architect is a free skill that Jake Van Clief built.",
+   "quote": "ICM Architect is a free skill Jake Van Clief built.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/icm-architect",
+   "source": "primary",
+   "strong": true,
+   "id": "C058"
+  },
+  {
+   "claim": "ICM stands for Interpretable Context Methodology.",
+   "quote": "ICM is short for Interpretable Context Methodology.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/icm-architect",
+   "source": "primary",
+   "strong": true,
+   "id": "C059"
+  },
+  {
+   "claim": "Jake co‑authored the ICM paper with David McDermott.",
+   "quote": "Jake wrote the ICM paper with David McDermott.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "arXiv paper",
+   "purpose": "describe the methodology",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/icm-architect",
+   "source": "primary",
+   "strong": true,
+   "id": "C060"
+  },
+  {
+   "claim": "The README says every ICM is built from three building blocks.",
+   "quote": "Jake’s README says every ICM is built from 3 building blocks.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "README",
+   "purpose": "explain ICM structure",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/icm-architect",
+   "source": "primary",
+   "strong": true,
+   "id": "C061"
+  },
+  {
+   "claim": "Step 1 instructs users to download ICM Architect from Jake’s GitHub page.",
+   "quote": "Step 1) Download ICM Architect from Jake’s GitHub page.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "GitHub download",
+   "purpose": "obtain the skill files",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/icm-architect",
+   "source": "primary",
+   "strong": true,
+   "id": "C062"
+  },
+  {
+   "claim": "Step 2 tells users to place the folder in the .claude skills directory.",
+   "quote": "Step 2) For Claude Code, put the icm-architect folder in the skills folder inside your .claude folder.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": ".claude folder",
+   "purpose": "make the skill discoverable by Claude Code",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/icm-architect",
+   "source": "primary",
+   "strong": true,
+   "id": "C063"
+  },
+  {
+   "claim": "ICM Architect is released under the MIT license.",
+   "quote": "Yes. Jake’s README says ICM Architect is MIT licensed.",
+   "date": "",
+   "kind": "quote",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "MIT license",
+   "purpose": "allow free use and modification",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/icm-architect",
+   "source": "primary",
+   "strong": true,
+   "id": "C064"
+  },
+  {
+   "claim": "Claude Cowork runs in the Claude Desktop app on Mac and Windows, with Linux in beta; the desktop version is the full version because only it can reach local files.",
+   "quote": "Cowork runs in the Claude Desktop app on Mac and Windows, with Linux in beta. Web and phone work too, but Anthropic says desktop is the full version, because only desktop can reach the files on your computer.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Claude Desktop app",
+   "purpose": "run Claude Cowork and access local files",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/claude-cowork-guide",
+   "source": "primary",
+   "strong": true,
+   "id": "C065"
+  },
+  {
+   "claim": "Step 1 to set up Claude Cowork is to open the Claude Desktop app.",
+   "quote": "Step 1) Open the Claude Desktop app.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Claude Desktop app",
+   "purpose": "initialize Cowork setup",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/claude-cowork-guide",
+   "source": "primary",
+   "strong": true,
+   "id": "C066"
+  },
+  {
+   "claim": "Claude Cowork tasks on Pro, Max and Ultra plans have been running in the cloud since October 6, 2026.",
+   "quote": "The cloud. Anthropic says new Cowork tasks on Pro, Max and Ultra plans run in the cloud since October 6, 2026.",
+   "date": "2026-10-06",
+   "kind": "event",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Claude Cowork (cloud execution)",
+   "purpose": "execute tasks without local compute",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/claude-cowork-guide",
+   "source": "primary",
+   "strong": true,
+   "id": "C067"
+  },
+  {
+   "claim": "Scheduled Claude Cowork tasks run in the cloud, so the computer does not need to be awake.",
+   "quote": "Anthropic says scheduled tasks run in the cloud, so your computer doesn’t need to be awake.",
+   "date": "",
+   "kind": "channel",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Scheduled tasks",
+   "purpose": "run Cowork jobs on a schedule",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/claude-cowork-guide",
+   "source": "primary",
+   "strong": true,
+   "id": "C068"
+  },
+  {
+   "claim": "Claude Cowork asks for confirmation before permanently deleting files in a connected folder.",
+   "quote": "Cowork asks before Claude permanently deletes files in a folder you connected. That’s the default.",
+   "date": "",
+   "kind": "safety",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Claude Cowork",
+   "purpose": "prevent accidental file deletion",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/claude-cowork-guide",
+   "source": "primary",
+   "strong": true,
+   "id": "C069"
+  },
+  {
+   "claim": "The Claude skill creator is a skill that builds other skills for you.",
+   "quote": "The Claude skill creator is a skill that builds other skills for you.",
+   "date": "",
+   "kind": "tool",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Claude skill creator",
+   "purpose": "builds other skills",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/claude-skill-creator",
+   "source": "primary",
+   "strong": true,
+   "id": "C070"
+  },
+  {
+   "claim": "Anthropic wrote the skill creator.",
+   "quote": "Anthropic wrote the skill creator.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Claude skill creator",
+   "purpose": "creator of the skill",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/claude-skill-creator",
+   "source": "primary",
+   "strong": true,
+   "id": "C071"
+  },
+  {
+   "claim": "The skill creator follows a loop: Interview, Draft, Test, Fix, Repeat.",
+   "quote": "Interview. Draft. Test. Fix. Repeat.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Claude skill creator",
+   "purpose": "process for building a skill",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/claude-skill-creator",
+   "source": "primary",
+   "strong": true,
+   "id": "C072"
+  },
+  {
+   "claim": "In the Claude app you must turn on Code execution and file creation in Settings before using the skill creator.",
+   "quote": "Step 1) Open Settings, then Capabilities. Turn on Code execution and file creation.",
+   "date": "",
+   "kind": "step",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Claude app",
+   "purpose": "enable required capabilities",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/claude-skill-creator",
+   "source": "primary",
+   "strong": true,
+   "id": "C073"
+  },
+  {
+   "claim": "Anthropic’s blog from March 2026 announced the improved skill creator is available now in Claude.ai and Cowork.",
+   "quote": "Anthropic’s blog from March 2026 says the improved skill creator is “available now in Claude.ai and Cowork,”",
+   "date": "2026-03",
+   "kind": "event",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Claude skill creator",
+   "purpose": "release announcement",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/claude-skill-creator",
+   "source": "primary",
+   "strong": true,
+   "id": "C074"
+  },
+  {
+   "claim": "The skill’s name is limited to 64 characters and the description to 200 characters.",
+   "quote": "Anthropic’s custom skills page caps the skill’s name at 64 characters and the description at 200 characters.",
+   "date": "",
+   "kind": "limit",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Claude skill creator",
+   "purpose": "character limits for name and description",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/claude-skill-creator",
+   "source": "primary",
+   "strong": true,
+   "id": "C075"
+  },
+  {
+   "claim": "Claude Code requires a paid subscription to use the Code tab.",
+   "quote": "Claude Code needs a paid plan. Anthropic says signing in with a claude.ai account needs a paid subscription to use the Code tab.",
+   "date": "",
+   "kind": "cost",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Claude Code",
+   "purpose": "access to Code tab",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/claude-skill-creator",
+   "source": "primary",
+   "strong": true,
+   "id": "C076"
+  },
+  {
+   "claim": "Jake Van Clief’s ICM Architect is a skill that designs folders.",
+   "quote": "Jake Van Clief’s ICM Architect is a skill too, and ICM Architect designs folders.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "ICM Architect",
+   "purpose": "designs folders",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/claude-skill-creator",
+   "source": "primary",
+   "strong": true,
+   "id": "C077"
+  },
+  {
+   "claim": "ICM is a method for setting up plain text files in folders so an AI reads the right file first.",
+   "quote": "ICM is Jake Van Clief’s method for setting up plain text files in folders so an AI reads the right file first.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/interpretable-context-methodology",
+   "source": "primary",
+   "strong": true,
+   "id": "C078"
+  },
+  {
+   "claim": "There is a public ICM repository on GitHub.",
+   "quote": "There’s a public ICM repo on GitHub too.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "GitHub repo",
+   "purpose": "host the ICM files and documentation",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/interpretable-context-methodology",
+   "source": "primary",
+   "strong": true,
+   "id": "C079"
+  },
+  {
+   "claim": "The ICM setup is called the ICM Folder Structure.",
+   "quote": "Jake calls the setup the ICM Folder Structure.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "ICM Folder Structure",
+   "purpose": "organize files and folders for AI",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/interpretable-context-methodology",
+   "source": "primary",
+   "strong": true,
+   "id": "C080"
+  },
+  {
+   "claim": "The site author runs his business out of one folder and named his AI Fred.",
+   "quote": "I’m a sales guy. I owned a 7 figure agency. Today I run my business out of 1 folder, and Fred lives in that folder. Fred is what I named my AI.",
+   "date": "",
+   "kind": "status",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "1 folder",
+   "purpose": "run his business",
+   "result": "business operates from a single folder with AI named Fred",
+   "page_date": "",
+   "url": "https://jakevanclief.com/interpretable-context-methodology",
+   "source": "primary",
+   "strong": true,
+   "id": "C081"
+  },
+  {
+   "claim": "The empty ICM version can be built in about 20 minutes, with about a week of real work before trusting the setup.",
+   "quote": "You can build the empty version tonight. 1 folder. 2 text files. 4 folders underneath. About 20 minutes to set up. About a week of real work before you trust the setup.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "folders and text files",
+   "purpose": "create the ICM structure",
+   "result": "setup ready after ~20 minutes, trust after ~1 week of work",
+   "page_date": "",
+   "url": "https://jakevanclief.com/interpretable-context-methodology",
+   "source": "primary",
+   "strong": true,
+   "id": "C082"
+  },
+  {
+   "claim": "ICM is not a piece of software; you do not install it.",
+   "quote": "ICM is an arrangement of files and folders. You don’t install ICM.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/interpretable-context-methodology",
+   "source": "primary",
+   "strong": true,
+   "id": "C083"
+  },
+  {
+   "claim": "The website jakevanclief.com is run by Ryan “RyMac” McKinney, not by Jake Van Clief.",
+   "quote": "jakevanclief.com is run by Ryan “RyMac” McKinney of OwnerActual™. Jake Van Clief doesn’t run or endorse this site.",
+   "date": "",
+   "kind": "status",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/interpretable-context-methodology",
+   "source": "primary",
+   "strong": true,
+   "id": "C084"
+  },
+  {
+   "claim": "A CLAUDE.md file is a plain text note your AI reads before it does anything else.",
+   "quote": "A CLAUDE.md file is a plain text note your AI reads before it does anything else.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/claude-md-file",
+   "source": "primary",
+   "strong": true,
+   "id": "C085"
+  },
+  {
+   "claim": "Claude Code reads the CLAUDE.md file automatically at the start of each session.",
+   "quote": "Claude Code reads the file automatically at the start of a session. You don’t have to ask.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Claude Code",
+   "purpose": "read CLAUDE.md at session start",
+   "result": "AI starts with the project context",
+   "page_date": "",
+   "url": "https://jakevanclief.com/claude-md-file",
+   "source": "primary",
+   "strong": true,
+   "id": "C086"
+  },
+  {
+   "claim": "The starting version of a CLAUDE.md file is 11 lines.",
+   "quote": "11 lines in the starting version",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com/claude-md-file",
+   "source": "primary",
+   "strong": true,
+   "id": "C087"
+  },
+  {
+   "claim": "A subscriber used Jake's rate calculator, raised her hourly rate from $75 to $225, and signed her biggest client within three days.",
+   "quote": "\"Monday: Used Jake's rate calculator. Tuesday: Raised my rate from $75 to $225. Wednesday: Signed biggest client ever.\"",
+   "date": "",
+   "kind": "result",
+   "phase": "growth",
+   "speaker": "other",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "rate calculator",
+   "purpose": "to determine a higher consulting rate",
+   "result": "Subscriber increased rate and secured a major client",
+   "page_date": "",
+   "url": "https://jakevanclief.substack.com/about",
+   "source": "other",
+   "strong": false,
+   "id": "C088"
+  },
+  {
+   "claim": "The calculator indicated a biology PhD should charge $275 per hour, leading her to quote $250 per hour for a client.",
+   "quote": "\"I ran my numbers. It said $275/hour. I laughed. Then I realized - I'm the only person in my city who understands both CRISPR and industrial robotics. Next client? I quoted $250. They didn't blink.\"",
+   "date": "",
+   "kind": "result",
+   "phase": "growth",
+   "speaker": "other",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "calculator",
+   "purpose": "pricing recommendation",
+   "result": "client accepted $250/hour rate",
+   "page_date": "2025-05-29",
+   "url": "https://jakevanclief.substack.com/p/the-300-question",
+   "source": "other",
+   "strong": false,
+   "id": "C089"
+  },
+  {
+   "claim": "The ICM folder system uses plain text files in normal folders that are set up so the AI opens the right file first.",
+   "quote": "Plain text files in normal folders. Set up so your AI opens the right file first.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "other",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "plain text files in normal folders",
+   "purpose": "to allow the AI to open the correct file first",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com",
+   "source": "other",
+   "strong": false,
+   "id": "C090"
+  },
+  {
+   "claim": "The ICM method was co‑written by Jake Van Clief and David McDermott.",
+   "quote": "ICM is Jake Van Clief’s method. He wrote the paper with David McDermott.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "other",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com",
+   "source": "other",
+   "strong": false,
+   "id": "C091"
+  },
+  {
+   "claim": "The site jakevanclief.com is not owned or endorsed by Jake Van Clief.",
+   "quote": "This is my site. jakevanclief.com is not Jake’s site, and Jake doesn’t run or endorse it.",
+   "date": "",
+   "kind": "status",
+   "phase": "now",
+   "speaker": "other",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com",
+   "source": "other",
+   "strong": false,
+   "id": "C092"
+  },
+  {
+   "claim": "The method claims you don’t need 14 apps, only one folder and self‑control.",
+   "quote": "You don’t need 14 apps. You need 1 folder and some self control.",
+   "date": "",
+   "kind": "step",
+   "phase": "launch",
+   "speaker": "other",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "1 folder",
+   "purpose": "to replace multiple apps",
+   "result": "",
+   "page_date": "",
+   "url": "https://jakevanclief.com",
+   "source": "other",
+   "strong": false,
+   "id": "C093"
+  }
+ ],
+ "sheets": {
+  "before": {
+   "phase": "before",
+   "summary": "Jake Van Clief grew up after his father died at fifteen, later served as a Marine and entered AI consulting, charging $400 an hour. He published early thought pieces in 2023 and was hired by a consulting firm in 2025 after they lost three major clients and spent six months building faster chatbots. In early 2026 he and David McDermott released the first version of the ICM paper, introducing the Interpretable Context Methodology.",
+   "timeline": [
+    {
+     "date": "1956",
+     "what": "The term \"artificial intelligence\" was coined",
+     "ids": [
+      "C041"
+     ]
+    },
+    {
+     "date": "1999",
+     "what": "Venture capitalists said a company could make money without being successful",
+     "ids": [
+      "C037"
+     ]
+    },
+    {
+     "date": "2023-02",
+     "what": "Jake published \"Before the Singularity\"",
+     "ids": [
+      "C034"
+     ]
+    },
+    {
+     "date": "2023-12",
+     "what": "Jake published \"Agents are the wrong abstraction.\"",
+     "ids": [
+      "C033"
+     ]
+    },
+    {
+     "date": "2025-05-26",
+     "what": "Jake was fifteen when his father died",
+     "ids": [
+      "C007"
+     ]
+    },
+    {
+     "date": "2025",
+     "what": "A consulting firm hired Jake to explain a missed AI transformation insight",
+     "ids": [
+      "C002"
+     ]
+    },
+    {
+     "date": "2025-05-29",
+     "what": "The consulting firm lost three major clients before hiring Jake",
+     "ids": [
+      "C005"
+     ]
+    },
+    {
+     "date": "2025-05-29",
+     "what": "The firm had spent six months building faster chatbots before hiring Jake",
+     "ids": [
+      "C036"
+     ]
+    },
+    {
+     "date": "2026-03-17",
+     "what": "First version of the ICM paper was posted",
+     "ids": [
+      "C027"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Jake served in the U.S. Marine Corps, then transitioned to AI consulting, charging $400/hour for teaching institutions",
+     "tool": "",
+     "purpose": "Monetize AI expertise",
+     "time": "",
+     "cost": "",
+     "result": "",
+     "ids": [
+      "C001"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "He built his AI command center without writing code, using a folder‑based system with an AI named Fred",
+     "tool": "ICM folder structure (plain text files)",
+     "purpose": "Create a lightweight, code‑free AI workflow",
+     "time": "",
+     "cost": "",
+     "result": "",
+     "ids": [
+      "C009",
+      "C025",
+      "C042"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Published thought‑leadership posts \"Before the Singularity\" and \"Agents are the wrong abstraction.\"",
+     "tool": "",
+     "purpose": "Share his perspective on AI futures",
+     "time": "",
+     "cost": "",
+     "result": "",
+     "ids": [
+      "C034",
+      "C033"
+     ]
+    },
+    {
+     "order": 4,
+     "what": "Consulting firm, after losing three major clients and six months of chatbot development, hired Jake to diagnose their AI transformation failure",
+     "tool": "",
+     "purpose": "Fix strategic AI gaps",
+     "time": "",
+     "cost": "",
+     "result": "",
+     "ids": [
+      "C002",
+      "C005",
+      "C036"
+     ]
+    },
+    {
+     "order": 5,
+     "what": "Co‑wrote and released the ICM paper with David McDermott, defining the Interpretable Context Methodology",
+     "tool": "ICM (Interpretable Context Methodology)",
+     "purpose": "Provide a free, file‑based AI method",
+     "time": "",
+     "cost": "",
+     "result": "",
+     "ids": [
+      "C027",
+      "C026",
+      "C049",
+      "C053",
+      "C058",
+      "C059",
+      "C060"
+     ]
+    }
+   ],
+   "numbers": [],
+   "setbacks": [
+    {
+     "what": "Loss of three major consulting clients before hiring Jake",
+     "cost": "Revenue and reputation hit for the firm",
+     "date": "2025-05-29",
+     "ids": [
+      "C005"
+     ]
+    },
+    {
+     "what": "Six months spent building faster chatbots that did not meet expectations",
+     "cost": "Time and development resources",
+     "date": "2025-05-29",
+     "ids": [
+      "C036"
+     ]
+    }
+   ],
+   "quotes": [
+    {
+     "text": "Last week, a consulting firm paid me to explain something their entire \"AI transformation team\" missed.",
+     "date": "2025",
+     "ids": [
+      "C002"
+     ]
+    },
+    {
+     "text": "I was fifteen when my father died.",
+     "date": "2025-05-26",
+     "ids": [
+      "C007"
+     ]
+    },
+    {
+     "text": "That gap cost them three major clients before they called me.",
+     "date": "2025-05-29",
+     "ids": [
+      "C005"
+     ]
+    },
+    {
+     "text": "They'd spent six months building faster chatbots. Better prompts. Hotter fire.",
+     "date": "2025-05-29",
+     "ids": [
+      "C036"
+     ]
+    },
+    {
+     "text": "The first version went up on 17 March 2026.",
+     "date": "2026-03-17",
+     "ids": [
+      "C027"
+     ]
+    },
+    {
+     "text": "I built mine without writing a line of code.",
+     "date": "",
+     "ids": [
+      "C009"
+     ]
+    },
+    {
+     "text": "I run my business out of 1 folder. Fred is the AI who lives in that folder. I named him. He talks back.",
+     "date": "",
+     "ids": [
+      "C025"
+     ]
+    },
+    {
+     "text": "ICM is short for Interpretable Context Methodology.",
+     "date": "",
+     "ids": [
+      "C059"
+     ]
+    },
+    {
+     "text": "ICM is an arrangement of files and folders. You don’t install ICM.",
+     "date": "",
+     "ids": [
+      "C083"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "gaps": [
+    "Exact dates for Jake’s Marine service and transition to consulting",
+    "Details on how the $400/hour rate was established",
+    "Specifics of the consulting firm’s industry and the three lost clients",
+    "Metrics on the impact of the ICM paper after release"
+   ]
+  },
+  "first_product": {
+   "phase": "first_product",
+   "summary": "In June, Jake Van Clief discovered Claude Cowork and immediately upgraded from the free tier to the paid Pro plan. The Pro plan costs $20 per month, which became his starting subscription. This swift move marked the launch of his first product phase.",
+   "timeline": [
+    {
+     "date": "June",
+     "what": "Jake discovered Claude Cowork and upgraded to the $20 Pro plan",
+     "ids": [
+      "C021"
+     ]
+    },
+    {
+     "date": "June",
+     "what": "Pro plan identified as $20/month, the plan Jake started on",
+     "ids": [
+      "C022"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Discovered Claude Cowork platform",
+     "tool": "Claude Cowork website",
+     "purpose": "Find a tool for product development",
+     "time": "June (same day)",
+     "cost": "$0 (free plan)",
+     "result": "Access to free tier features",
+     "ids": [
+      "C021"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Upgraded to Pro plan",
+     "tool": "Claude Cowork subscription system",
+     "purpose": "Gain full functionality for product work",
+     "time": "June (same day)",
+     "cost": "$20/month",
+     "result": "Full access to Pro features",
+     "ids": [
+      "C021",
+      "C022"
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "metric": "Monthly subscription cost",
+     "value": "$20",
+     "date": "June",
+     "ids": [
+      "C022"
+     ]
+    }
+   ],
+   "setbacks": [],
+   "quotes": [
+    {
+     "text": "I found Cowork back in June. I jumped from the free plan to the $20 plan that same day.",
+     "date": "",
+     "ids": [
+      "C021"
+     ]
+    },
+    {
+     "text": "Pro is the $20 a month plan on Claude’s pricing page. That’s the plan I started on.",
+     "date": "",
+     "ids": [
+      "C022"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "gaps": [
+    "Exact year of the June discovery",
+    "What specific features of the Pro plan were critical for Jake’s work",
+    "How the upgrade impacted his product development timeline"
+   ]
+  },
+  "build": {
+   "phase": "build",
+   "summary": "Jake Van Clief began constructing his ICM Architect window in November 2025, first testing key functions with three quick proof tests. He built a simple HTML calculator under 300 lines and set up the folder structure, which took about 20 minutes without coding. The core AI components were defined in CLAUDE.md and Context.md, and the full system was uploaded to GitHub on 18 July 2026. Throughout the build he identified three mistakes and refined the interface for multi‑platform use.",
+   "timeline": [
+    {
+     "date": "2025-11-15",
+     "what": "Started building his custom window",
+     "ids": [
+      "C010"
+     ]
+    },
+    {
+     "date": "2025-11-15",
+     "what": "Ran three proof tests for login persistence, pane integration, and Gmail access",
+     "ids": [
+      "C012"
+     ]
+    },
+    {
+     "date": "2025-05-29",
+     "what": "Created a simple HTML calculator with fewer than 300 lines of code",
+     "ids": [
+      "C003"
+     ]
+    },
+    {
+     "date": "2026-07-18",
+     "what": "Uploaded ICM Architect to GitHub",
+     "ids": [
+      "C055"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Opened the project folder in VS Code",
+     "tool": "VS Code",
+     "purpose": "Prepare environment before building the window",
+     "time": "",
+     "cost": "",
+     "result": "Folder ready for development",
+     "ids": [
+      "C011"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Ran three quick proof tests to verify critical features",
+     "tool": "Manual testing",
+     "purpose": "Validate login persistence, pane integration, and Gmail access",
+     "time": "",
+     "cost": "",
+     "result": "Confirmed core functionalities worked",
+     "ids": [
+      "C012"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Built a simple HTML calculator to demonstrate pricing differences",
+     "tool": "HTML/CSS/JS",
+     "purpose": "Show pricing UI with minimal code",
+     "time": "",
+     "cost": "",
+     "result": "Interface under 300 lines of code",
+     "ids": [
+      "C003"
+     ]
+    },
+    {
+     "order": 4,
+     "what": "Set up the ICM folder structure (clients, offers, sops, archive) and initial files",
+     "tool": "Plain‑text files, no coding",
+     "purpose": "Create the backbone for the AI second brain",
+     "time": "≈20 minutes",
+     "cost": "",
+     "result": "7 files and 9 empty folders ready",
+     "ids": [
+      "C045",
+      "C048",
+      "C018"
+     ]
+    },
+    {
+     "order": 5,
+     "what": "Created CLAUDE.md (map) and Context.md (desk) files",
+     "tool": "Plain‑text editor",
+     "purpose": "Define AI entry point and current context",
+     "time": "",
+     "cost": "",
+     "result": "AI reads CLAUDE.md at session start; Context.md holds active work description",
+     "ids": [
+      "C017",
+      "C043",
+      "C044"
+     ]
+    },
+    {
+     "order": 6,
+     "what": "Added decision tracking in _decisions.md",
+     "tool": "Plain‑text file",
+     "purpose": "Log each decision with date for auditability",
+     "time": "",
+     "cost": "",
+     "result": "Chronological decision log",
+     "ids": [
+      "C019"
+     ]
+    },
+    {
+     "order": 7,
+     "what": "Uploaded the completed ICM Architect repository to GitHub",
+     "tool": "GitHub",
+     "purpose": "Make the tool publicly available",
+     "time": "",
+     "cost": "",
+     "result": "Public repo with download instructions",
+     "ids": [
+      "C055"
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "metric": "Lines of code for calculator",
+     "value": "<300",
+     "date": "2025-05-29",
+     "ids": [
+      "C003"
+     ]
+    },
+    {
+     "metric": "Setup time for empty ICM version",
+     "value": "≈20 minutes",
+     "date": "",
+     "ids": [
+      "C048",
+      "C082"
+     ]
+    },
+    {
+     "metric": "Files and folders in live brain",
+     "value": "7 files, 9 folders",
+     "date": "",
+     "ids": [
+      "C018"
+     ]
+    }
+   ],
+   "setbacks": [
+    {
+     "what": "Three mistakes left in the build: removed tap‑to‑talk button, multiple UI looks, Chrome version while primarily using desktop",
+     "cost": "User confusion and extra UI cleanup",
+     "date": "",
+     "ids": [
+      "C015"
+     ]
+    }
+   ],
+   "quotes": [
+    {
+     "text": "Look at that interface. Basic HTML. not even 300 lines of code.",
+     "date": "2025-05-29",
+     "ids": [
+      "C003"
+     ]
+    },
+    {
+     "text": "So I started building my own window on November 15.",
+     "date": "202?‑11‑15",
+     "ids": [
+      "C010"
+     ]
+    },
+    {
+     "text": "Before Fred built anything, I ran 3 small proof tests in 1 night. Each test checked 1 risky part. Would my logins stay signed in after I closed the window? Yes. Could Fred work in his own pane right beside my websites? Yes. Would Google let me sign in to Gmail inside my own software? Yes.",
+     "date": "",
+     "ids": [
+      "C012"
+     ]
+    },
+    {
+     "text": "Jake put ICM Architect on GitHub on 18 July 2026.",
+     "date": "2026-07-18",
+     "ids": [
+      "C055"
+     ]
+    }
+   ],
+   "conflicts": [
+    {
+     "about": "Exact start date of window building",
+     "chosen": "2025-11-15 (C010)",
+     "rejected": "202?‑11‑15 (uncertain year)",
+     "why": "C010 provides a month and day; the year is missing, but no other source gives a different date, so it is accepted as the best available."
+    }
+   ],
+   "gaps": [
+    "Exact duration of each development step (coding, testing, folder setup).",
+    "Cost details beyond time (e.g., any monetary expenses for tools or services).",
+    "User feedback or adoption metrics after the GitHub release.",
+    "How the three identified mistakes were later fixed."
+   ]
+  },
+  "launch": {
+   "phase": "launch",
+   "summary": "In early 2026 Anthropic released the improved skill creator for Claude.ai and Cowork, enabling users like Jake Van Clief to build ICM Architect. By December 7, 2026 the project surged to the top of GitHub’s trending list, amassing 8,930 stars and 828 forks. The launch required a paid Claude plan, internet access, and enabling code execution and file creation in the app’s settings. These steps powered the rapid community adoption and visibility of the ICM Architect/Ace Surfaces brand.",
+   "timeline": [
+    {
+     "date": "2026-03",
+     "what": "Anthropic announced the improved skill creator is now available in Claude.ai and Cowork.",
+     "ids": [
+      "C074"
+     ]
+    },
+    {
+     "date": "2026-12-07",
+     "what": "ICM Architect topped GitHub’s trending list with 1,292 new stars; repository reached 8,930 stars and 828 forks.",
+     "ids": [
+      "C056",
+      "C057"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Enable required capabilities in Claude app (Code execution and file creation).",
+     "tool": "Claude app Settings → Capabilities",
+     "purpose": "Allow the skill creator to run code and write files for ICM Architect.",
+     "time": "",
+     "cost": "",
+     "result": "Skill creator becomes functional.",
+     "ids": [
+      "C073"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Subscribe to a paid Claude plan and ensure internet connectivity.",
+     "tool": "Claude subscription",
+     "purpose": "Provide the necessary compute resources for OwnerActual (ICM Architect).",
+     "time": "",
+     "cost": "",
+     "result": "OwnerActual can operate.",
+     "ids": [
+      "C014"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Deploy ICM Architect repository to GitHub and publicize via the new skill creator.",
+     "tool": "GitHub, Claude skill creator",
+     "purpose": "Launch the project and attract contributors.",
+     "time": "",
+     "cost": "",
+     "result": "Rapid star/fork growth and trending placement.",
+     "ids": [
+      "C056",
+      "C057"
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "metric": "GitHub stars (on launch day)",
+     "value": "8,930",
+     "date": "2026-12-07",
+     "ids": [
+      "C057"
+     ]
+    },
+    {
+     "metric": "GitHub forks (on launch day)",
+     "value": "828",
+     "date": "2026-12-07",
+     "ids": [
+      "C057"
+     ]
+    },
+    {
+     "metric": "New stars on launch day",
+     "value": "1,292",
+     "date": "2026-12-07",
+     "ids": [
+      "C056"
+     ]
+    }
+   ],
+   "setbacks": [],
+   "quotes": [
+    {
+     "text": "Anthropic’s blog from March 2026 says the improved skill creator is “available now in Claude.ai and Cowork.”",
+     "date": "2026-03",
+     "ids": [
+      "C074"
+     ]
+    },
+    {
+     "text": "OwnerActual needs a paid Claude plan and an internet connection.",
+     "date": "",
+     "ids": [
+      "C014"
+     ]
+    },
+    {
+     "text": "Step 1) Open Settings, then Capabilities. Turn on Code execution and file creation.",
+     "date": "",
+     "ids": [
+      "C073"
+     ]
+    },
+    {
+     "text": "On 7 December 2026, ICM Architect sat first on GitHub’s trending list with 1,292 new stars that day.",
+     "date": "2026-12-07",
+     "ids": [
+      "C056"
+     ]
+    },
+    {
+     "text": "When I read the page that same day, ICM Architect had 8,930 stars and 828 forks.",
+     "date": "2026-12-07",
+     "ids": [
+      "C057"
+     ]
+    }
+   ],
+   "conflicts": [
+    {
+     "about": "Requirement list for using the skill creator",
+     "chosen": "Paid Claude plan, internet connection, and enabling code execution & file creation (C014, C073)",
+     "rejected": "Method claiming only one folder and self‑control needed (C093)",
+     "why": "C014 and C073 are primary sources from the creators; C093 is an 'other' source and less specific."
+    }
+   ],
+   "gaps": [
+    "Exact timeline of when Jake Van Clief personally configured the settings and subscribed to Claude.",
+    "Marketing or outreach actions that drove the surge in GitHub stars.",
+    "Financial cost of the paid Claude plan and any other tooling.",
+    "User or customer feedback immediately after launch."
+   ]
+  },
+  "growth": {
+   "phase": "growth",
+   "summary": "During the growth phase Jake Van Clief expanded his consulting capabilities, launched a rate calculator that boosted client pricing, and saw rapid community adoption of his tools. He introduced cloud‑based Claude Cowork tasks, which freed users from keeping their computers on. By late 2026 his open‑source ICM Architect project amassed thousands of GitHub stars and his YouTube channel grew to over 76 K subscribers, cementing his influence.",
+   "timeline": [
+    {
+     "date": "2025-05",
+     "what": "Jake defined four consulting capability levels, positioning Level 4 as process redesign, his strategic superpower.",
+     "ids": [
+      "C006"
+     ]
+    },
+    {
+     "date": "2025-05",
+     "what": "He released a rate calculator; a client used it to set a $250/hr fee after seeing a $275 benchmark.",
+     "ids": [
+      "C089"
+     ]
+    },
+    {
+     "date": "2026-10-06",
+     "what": "Claude Cowork tasks on Pro, Max and Ultra plans began running in the cloud, enabling scheduled automation without a local machine.",
+     "ids": [
+      "C067"
+     ]
+    },
+    {
+     "date": "2026-12-07",
+     "what": "ICM Architect reached 8,930 GitHub stars, reflecting strong developer adoption.",
+     "ids": [
+      "C029"
+     ]
+    },
+    {
+     "date": "2026-12-07",
+     "what": "Jake’s YouTube channel grew to 76.3K subscribers and 354 videos, expanding his audience.",
+     "ids": [
+      "C030"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Articulated a consulting framework with four capability levels, highlighting the premium Level 4 redesign service.",
+     "tool": "",
+     "purpose": "Clarify value proposition and justify higher fees.",
+     "time": "May 2025",
+     "cost": "",
+     "result": "Set internal benchmark for premium consulting.",
+     "ids": [
+      "C006"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Developed and published a rate calculator to benchmark consulting fees.",
+     "tool": "Rate calculator (spreadsheet/web tool)",
+     "purpose": "Help clients price themselves competitively.",
+     "time": "May 2025",
+     "cost": "",
+     "result": "Clients quoted $250/hr (vs. $275 benchmark) and perceived high expertise.",
+     "ids": [
+      "C089"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Implemented scheduled Claude Cowork tasks on Pro, Max, Ultra plans in the cloud.",
+     "tool": "Claude Cowork (Anthropic) cloud platform",
+     "purpose": "Allow automation without keeping local machines awake.",
+     "time": "Oct 2026",
+     "cost": "",
+     "result": "Increased productivity for users; reduced hardware dependency.",
+     "ids": [
+      "C067",
+      "C068"
+     ]
+    },
+    {
+     "order": 4,
+     "what": "Released open‑source ICM Architect, gaining community traction.",
+     "tool": "GitHub repository",
+     "purpose": "Provide a reusable architecture framework.",
+     "time": "Dec 2026",
+     "cost": "",
+     "result": "8,930 stars on GitHub, signaling strong adoption.",
+     "ids": [
+      "C029"
+     ]
+    },
+    {
+     "order": 5,
+     "what": "Expanded content reach via YouTube, publishing 354 videos.",
+     "tool": "YouTube channel",
+     "purpose": "Educate audience and showcase expertise.",
+     "time": "Dec 2026",
+     "cost": "",
+     "result": "76.3K subscribers, broadening brand influence.",
+     "ids": [
+      "C030"
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "metric": "GitHub stars",
+     "value": "8,930",
+     "date": "2026-12-07",
+     "ids": [
+      "C029"
+     ]
+    },
+    {
+     "metric": "YouTube subscribers",
+     "value": "76.3K",
+     "date": "2026-12-07",
+     "ids": [
+      "C030"
+     ]
+    },
+    {
+     "metric": "Consulting rate (example client)",
+     "value": "$250/hour",
+     "date": "2025-05",
+     "ids": [
+      "C089"
+     ]
+    }
+   ],
+   "setbacks": [
+    {
+     "what": "Claude.md file grew beyond 140 lines, causing AI slowdown and vaguer responses.",
+     "cost": "Reduced efficiency in AI assistance",
+     "date": "",
+     "ids": [
+      "C024"
+     ]
+    }
+   ],
+   "quotes": [
+    {
+     "text": "Level 4: Can you redesign the process? (Your superpower)",
+     "date": "2025-05-29",
+     "ids": [
+      "C006"
+     ]
+    },
+    {
+     "text": "I ran my numbers. It said $275/hour. I laughed. Then I realized - I'm the only person in my city who understands both CRISPR and industrial robotics. Next client? I quoted $250. They didn't blink.",
+     "date": "2025-05-29",
+     "ids": [
+      "C089"
+     ]
+    },
+    {
+     "text": "The cloud. Anthropic says new Cowork tasks on Pro, Max and Ultra plans run in the cloud since October 6, 2026.",
+     "date": "2026-10-06",
+     "ids": [
+      "C067"
+     ]
+    },
+    {
+     "text": "When I read the page on 7 December 2026, ICM Architect had 8,930 stars.",
+     "date": "2026-12-07",
+     "ids": [
+      "C029"
+     ]
+    },
+    {
+     "text": "When I read the channel on 7 December 2026, the page showed 76.3K subscribers and 354 videos.",
+     "date": "2026-12-07",
+     "ids": [
+      "C030"
+     ]
+    }
+   ],
+   "conflicts": [
+    {
+     "about": "Rate calculator impact",
+     "chosen": "C089 (client quoted $250/hr after $275 benchmark)",
+     "rejected": "C088 (subscriber raised rate from $75 to $225 and signed a client in three days)",
+     "why": "C089 is a primary source (their words) and provides a concrete quoted figure; C088 is an 'other' source without direct attribution to Jake."
+    },
+    {
+     "about": "Date of Claude Cowork cloud launch",
+     "chosen": "C067 (explicit date Oct 6 2026)",
+     "rejected": "C068 (undated statement about cloud scheduling)",
+     "why": "C067 includes a specific launch date, making it more reliable for timeline ordering."
+    }
+   ],
+   "gaps": [
+    "What specific products or services were launched under Level 4 redesign capability?",
+    "How did the rate calculator algorithm determine the $275 benchmark?",
+    "What revenue growth or client acquisition numbers resulted from these initiatives?",
+    "Details on the cost or resources required to develop the Claude Cowork cloud integration."
+   ]
+  },
+  "setback": {
+   "phase": "setback",
+   "summary": "Jake Van Clief faced a cascade of setbacks while building the ICM Architect Folder / Ace Surfaces brand. Early on, the consulting firm lost three major clients, prompting them to hire Jake. During development he discovered contradictory audit files, missed critical browser integration, and left three design mistakes that caused the system to degrade by week three. Additionally, the AI assistant slowed dramatically once its configuration file exceeded 140 lines, further compounding delays.",
+   "timeline": [
+    {
+     "date": "2025-05",
+     "what": "The consulting firm lost three major clients before hiring Jake, creating a critical gap.",
+     "ids": [
+      "C005"
+     ]
+    },
+    {
+     "date": "2025-05-26",
+     "what": "Pets.com example cited to illustrate the cost of misallocated marketing spend, framing the urgency of avoiding similar failures.",
+     "ids": [
+      "C040"
+     ]
+    },
+    {
+     "date": "undated",
+     "what": "Jake audited two of his own businesses and found contradictory files, exposing internal inconsistencies.",
+     "ids": [
+      "C008"
+     ]
+    },
+    {
+     "date": "undated",
+     "what": "Skool, Stripe, Vercel, and Discord refused to load in a plain web page, revealing the need for a real browser window.",
+     "ids": [
+      "C013"
+     ]
+    },
+    {
+     "date": "undated",
+     "what": "Skipping the desk file caused the setup to rot by week three.",
+     "ids": [
+      "C047"
+     ]
+    },
+    {
+     "date": "undated",
+     "what": "Three mistakes were left in the build: removed tap‑to‑talk button, multiple UI looks, and reliance on Chrome desktop version.",
+     "ids": [
+      "C015"
+     ]
+    },
+    {
+     "date": "undated",
+     "what": "The CLAUDE.md file grew past 140 lines, making the AI slower and vaguer.",
+     "ids": [
+      "C024"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Consulting firm recognized loss of three major clients and hired Jake to turn the situation around.",
+     "tool": "",
+     "purpose": "Recover revenue and stabilize business.",
+     "time": "",
+     "cost": "",
+     "result": "Jake brought on board to address the gap.",
+     "ids": [
+      "C005"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Jake performed an audit of two of his own businesses, uncovering contradictory files.",
+     "tool": "Audit on camera",
+     "purpose": "Identify internal data inconsistencies.",
+     "time": "",
+     "cost": "",
+     "result": "Revealed need for data cleanup before proceeding.",
+     "ids": [
+      "C008"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Attempted to embed external services (Skool, Stripe, Vercel, Discord) in a plain web page.",
+     "tool": "Plain web page embed",
+     "purpose": "Provide integrated functionality.",
+     "time": "",
+     "cost": "",
+     "result": "Services refused to load, leading to realization a real browser window is required.",
+     "ids": [
+      "C013"
+     ]
+    },
+    {
+     "order": 4,
+     "what": "Skipped creating the desk file, assuming it was non‑essential.",
+     "tool": "",
+     "purpose": "Speed up development.",
+     "time": "",
+     "cost": "",
+     "result": "Setup began to rot by week three, causing stability issues.",
+     "ids": [
+      "C047"
+     ]
+    },
+    {
+     "order": 5,
+     "what": "Released a build with three key mistakes: removed tap‑to‑talk button, multiple UI skins, and Chrome‑desktop‑only window.",
+     "tool": "UI/UX build",
+     "purpose": "Launch product quickly.",
+     "time": "",
+     "cost": "",
+     "result": "User confusion and reduced functionality.",
+     "ids": [
+      "C015"
+     ]
+    },
+    {
+     "order": 6,
+     "what": "Expanded CLAUDE.md beyond 140 lines, causing AI performance degradation.",
+     "tool": "CLAUDE.md configuration file",
+     "purpose": "Add more instructions to AI.",
+     "time": "",
+     "cost": "",
+     "result": "AI became slower and vaguer, hampering support.",
+     "ids": [
+      "C024"
+     ]
+    }
+   ],
+   "numbers": [],
+   "setbacks": [
+    {
+     "what": "Loss of three major consulting clients",
+     "cost": "Revenue drop, urgency to hire Jake",
+     "date": "2025-05",
+     "ids": [
+      "C005"
+     ]
+    },
+    {
+     "what": "Contradictory audit files",
+     "cost": "Time spent reconciling data",
+     "date": "undated",
+     "ids": [
+      "C008"
+     ]
+    },
+    {
+     "what": "Failure of external services to load in plain page",
+     "cost": "Redesign needed for real browser window",
+     "date": "undated",
+     "ids": [
+      "C013"
+     ]
+    },
+    {
+     "what": "Skipping desk file leading to rot by week 3",
+     "cost": "Stability loss, extra debugging time",
+     "date": "undated",
+     "ids": [
+      "C047"
+     ]
+    },
+    {
+     "what": "Three UI/UX mistakes in build",
+     "cost": "User confusion, rework",
+     "date": "undated",
+     "ids": [
+      "C015"
+     ]
+    },
+    {
+     "what": "CLAUDE.md file size causing AI slowdown",
+     "cost": "Reduced AI responsiveness",
+     "date": "undated",
+     "ids": [
+      "C024"
+     ]
+    }
+   ],
+   "quotes": [
+    {
+     "text": "That gap cost them three major clients before they called me.",
+     "date": "2025-05-29",
+     "ids": [
+      "C005"
+     ]
+    },
+    {
+     "text": "I ran an audit across 2 of my own businesses on camera. The audit found 2 of my own files telling opposite stories.",
+     "date": "",
+     "ids": [
+      "C008"
+     ]
+    },
+    {
+     "text": "Skool, Stripe, Vercel and Discord all refused to open inside a plain web page. That’s how I learned the window needed a real browser inside.",
+     "date": "",
+     "ids": [
+      "C013"
+     ]
+    },
+    {
+     "text": "Skipping the desk is why their setup rots by week 3.",
+     "date": "",
+     "ids": [
+      "C047"
+     ]
+    },
+    {
+     "text": "I left 3 mistakes in my build. I made a tap to talk button and then removed the button. I built 3 different looks when other people only need 1. I rebuilt the window to run in Chrome too, and I still use the desktop version most.",
+     "date": "",
+     "ids": [
+      "C015"
+     ]
+    },
+    {
+     "text": "When mine crept past 140 lines, my AI got slower to the point. Not wrong. Slower and vaguer.",
+     "date": "",
+     "ids": [
+      "C024"
+     ]
+    },
+    {
+     "text": "Pets.com burned millions on Super Bowl ads for a sock puppet. Dead within months of IPO.",
+     "date": "2025-05-26",
+     "ids": [
+      "C040"
+     ]
+    }
+   ],
+   "conflicts": [
+    {
+     "about": "Date of audit contradictions (C008) and other undated facts",
+     "chosen": "Undated (no specific date provided)",
+     "rejected": "Any inferred dates",
+     "why": "Primary source does not include a date; using undated preserves accuracy."
+    },
+    {
+     "about": "Potential numeric conflict with Pets.com example (C040) vs Jake's own setbacks",
+     "chosen": "C040 used only as illustrative context, not as a numeric metric for Jake's phase.",
+     "rejected": "Treating it as a direct metric for Jake's setbacks",
+     "why": "The fact is about a different company and serves only as a cautionary analogy."
+    }
+   ],
+   "gaps": [
+    "Exact timeline (months/days) for each technical setback after the audit.",
+    "Financial cost figures for the UI/UX mistakes and AI slowdown.",
+    "Stakeholder reactions (e.g., investors, clients) to the setbacks.",
+    "How the team resolved each issue and what changes were implemented."
+   ]
+  },
+  "now": {
+   "phase": "now",
+   "summary": "Jake Van Clief continues to monetize his expertise by charging premium fees for high‑impact questions, maintains a 108‑skill folder, and runs his business from a single folder powered by his AI assistant Fred. His website is operated by Ryan “RyMac” McKinney of OwnerActual™ and is not endorsed by Jake. He released ICM Architect under an MIT license and promotes his thought‑leadership post “A 2,000‑Year Overnight Success.”",
+   "timeline": [
+    {
+     "date": "2025-05-29",
+     "what": "Jake explains his high consulting fees are based on asking the right million‑dollar questions",
+     "ids": [
+      "C004"
+     ]
+    },
+    {
+     "date": "2025-10-05",
+     "what": "Publishes the post “A 2,000‑Year Overnight Success”",
+     "ids": [
+      "C035"
+     ]
+    },
+    {
+     "date": "2026-12-13",
+     "what": "Reports having 108 skills in his skills folder",
+     "ids": [
+      "C023"
+     ]
+    },
+    {
+     "date": "undated",
+     "what": "Operates his business from one folder with AI “Fred” and a three‑panel command center",
+     "ids": [
+      "C016",
+      "C081"
+     ]
+    },
+    {
+     "date": "undated",
+     "what": "Releases ICM Architect under the MIT license",
+     "ids": [
+      "C064"
+     ]
+    },
+    {
+     "date": "undated",
+     "what": "Clarifies that jakevanclief.com is run by Ryan “RyMac” McKinney of OwnerActual™ and not endorsed by him",
+     "ids": [
+      "C050"
+     ]
+    },
+    {
+     "date": "undated",
+     "what": "Notes Claude Code requires a paid subscription for the Code tab",
+     "ids": [
+      "C076"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Charges premium consulting fees",
+     "tool": "",
+     "purpose": "Leverage his ability to identify high‑value questions",
+     "time": "",
+     "cost": "",
+     "result": "Clients pay for insights that can generate million‑dollar outcomes",
+     "ids": [
+      "C004"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Publishes thought‑leadership content",
+     "tool": "",
+     "purpose": "Build reputation and attract high‑value clients",
+     "time": "",
+     "cost": "",
+     "result": "Post “A 2,000‑Year Overnight Success” gains attention",
+     "ids": [
+      "C035"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Maintains a skills folder with 108 entries",
+     "tool": "",
+     "purpose": "Organize expertise for rapid deployment",
+     "time": "",
+     "cost": "",
+     "result": "Shows breadth of knowledge",
+     "ids": [
+      "C023"
+     ]
+    },
+    {
+     "order": 4,
+     "what": "Runs entire business from a single folder using AI “Fred”",
+     "tool": "Fred AI",
+     "purpose": "Streamline operations and decision‑making",
+     "time": "",
+     "cost": "",
+     "result": "Efficient, low‑overhead setup",
+     "ids": [
+      "C016",
+      "C081"
+     ]
+    },
+    {
+     "order": 5,
+     "what": "Releases ICM Architect as open‑source MIT‑licensed software",
+     "tool": "",
+     "purpose": "Enable community use and adoption",
+     "time": "",
+     "cost": "",
+     "result": "Broader distribution of his architecture framework",
+     "ids": [
+      "C064"
+     ]
+    },
+    {
+     "order": 6,
+     "what": "Delegates website management to Ryan “RyMac” McKinney (OwnerActual™)",
+     "tool": "",
+     "purpose": "Focus on core consulting work",
+     "time": "",
+     "cost": "",
+     "result": "Site runs without Jake’s direct involvement",
+     "ids": [
+      "C050"
+     ]
+    },
+    {
+     "order": 7,
+     "what": "Notes requirement of paid subscription for Claude Code’s Code tab",
+     "tool": "Claude Code",
+     "purpose": "Inform users of access limitations",
+     "time": "",
+     "cost": "",
+     "result": "Sets expectations for tool usage",
+     "ids": [
+      "C076"
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "metric": "Website valuation reference",
+     "value": "$157 billion (OpenAI)",
+     "date": "2025-05-26",
+     "ids": [
+      "C038"
+     ]
+    },
+    {
+     "metric": "xAI valuation reference",
+     "value": "$50 billion",
+     "date": "2025-05-26",
+     "ids": [
+      "C039"
+     ]
+    },
+    {
+     "metric": "Skills in folder",
+     "value": "108",
+     "date": "2026-12-13",
+     "ids": [
+      "C023"
+     ]
+    }
+   ],
+   "setbacks": [
+    {
+     "what": "No direct control over his own website, potentially confusing brand perception",
+     "cost": "Brand ambiguity",
+     "date": "undated",
+     "ids": [
+      "C050"
+     ]
+    },
+    {
+     "what": "Claude Code’s paid‑subscription barrier limits free access to code features",
+     "cost": "Potential user friction",
+     "date": "undated",
+     "ids": [
+      "C076"
+     ]
+    }
+   ],
+   "quotes": [
+    {
+     "text": "This is why I charge what I charge. Not because I know more about AI. Because I know which questions make million‑dollar differences.",
+     "date": "2025-05-29",
+     "ids": [
+      "C004"
+     ]
+    },
+    {
+     "text": "As of December 13, 2026, 108 skills sit in my skills folder.",
+     "date": "2026-12-13",
+     "ids": [
+      "C023"
+     ]
+    },
+    {
+     "text": "Links left. Fred in the middle. Numbers right.",
+     "date": "",
+     "ids": [
+      "C016"
+     ]
+    },
+    {
+     "text": "I’m a sales guy. I owned a 7 figure agency. Today I run my business out of 1 folder, and Fred lives in that folder. Fred is what I named my AI.",
+     "date": "",
+     "ids": [
+      "C081"
+     ]
+    },
+    {
+     "text": "jakevanclief.com is run by Ryan “RyMac” McKinney of OwnerActual™. Jake Van Clief doesn’t run or endorse this site.",
+     "date": "",
+     "ids": [
+      "C050"
+     ]
+    },
+    {
+     "text": "Claude Code needs a paid plan. Anthropic says signing in with a claude.ai account needs a paid subscription to use the Code tab.",
+     "date": "",
+     "ids": [
+      "C076"
+     ]
+    }
+   ],
+   "conflicts": [
+    {
+     "about": "Ownership/endorsement of jakevanclief.com",
+     "chosen": "C050 (primary, specific name Ryan “RyMac” McKinney)",
+     "rejected": "C052, C054, C084, C092 (duplicate or less specific)",
+     "why": "C050 is primary and provides the most complete attribution; others repeat the same fact."
+    }
+   ],
+   "gaps": [
+    "How Jake’s high fees translate into actual client outcomes; revenue generated from consulting; details on the development timeline of ICM Architect; user adoption metrics for his AI “Fred”; why the site is delegated to Ryan and how that partnership functions."
+   ]
+  }
+ },
+ "rejected_unverified": 17,
+ "gaps": [
+  "a dated money series (revenue / MRR / sales at several points in time)"
+ ]
+}
