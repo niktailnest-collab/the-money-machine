@@ -1,15 +1,17 @@
 {
- "at": "2026-12-16T06:26:35Z",
+ "at": "2026-12-19T00:07:57Z",
  "tried": [
-  "gemini:gemini-3.7-flash bad answer (JSONDecodeError)",
-  "gemini:gemini-3.7-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
-  "gemini:gemini-3.6-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
   "openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider returned error",
   "openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider returned error",
   "openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider returned error",
   "openrouter:google/gemma-4-31b-it:free HTTP 429 Provider returned error",
   "openrouter:google/gemma-4-31b-it:free HTTP 429 Provider returned error",
   "openrouter:google/gemma-4-31b-it:free HTTP 429 Provider returned error",
-  "openrouter:nvidia/nemotron-3.5-super-vl:free AttributeError"
+  "openrouter:z-ai/glm-5.3:free HTTP 429 Provider returned error",
+  "openrouter:z-ai/glm-5.3:free HTTP 429 Provider returned error",
+  "openrouter:z-ai/glm-5.3:free HTTP 429 Provider returned error",
+  "openrouter:nvidia/nemotron-3.5-super-vl:free bad answer (KeyError)",
+  "openrouter:nvidia/nemotron-3.5-super-vl:free bad answer (KeyError)",
+  "openrouter:nvidia/nemotron-3.5-super-vl:free bad answer (KeyError)"
  ]
 }
