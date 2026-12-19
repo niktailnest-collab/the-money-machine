@@ -41,3 +41,29 @@ def test_scene_shows_graphic_and_sound():
     sc = C.clean_scene({"shows": {"A1": {"kind": "icon", "value": "bug"}, "A2": {"kind": "nope"}}})
     assert list(sc["shows"]) == ["A1"]
     assert "events" in dict(inspect.getmembers(C.Scene))
+
+
+def test_short_story_script_is_checked():
+    import json
+    from studio import short_plan as SP
+    sb = json.load(open("episodes/typingmind/storyboard.json"))
+    ok = {"hook": "He built an app in one day", "end": "Full story on our channel",
+          "scenes": [{"set": "d01", "who": {"tony": "desk"}, "lines": [
+              {"spk": "narr", "line": "In March 2023, Tony Dinh built a chat app in about one day, on his own. " * 2},
+              {"spk": "narr", "line": "Within a week, it made $22,000, and people started to notice him. " * 2},
+              {"spk": "tony", "line": "I did not expect this at all, honestly, not even close.", "mood": "surprised"},
+              {"spk": "narr", "line": "So how did a weekend project grow into a real business with real customers?"}]}]}
+    short = SP.clean_story(sb, ok)
+    assert short and [l["id"] for l in short["lines"]] == ["S01", "S02", "S03", "S04"]
+    assert "tony" in short["beats"][0]["scene"]["who"]
+    bad = json.loads(json.dumps(ok))
+    bad["scenes"][0]["lines"][1]["line"] = "Within a week, it made $990,000. " * 4  # a number the film never says
+    assert SP.clean_story(sb, bad) is None
+    bad = json.loads(json.dumps(ok))
+    bad["scenes"][0]["set"] = "zz9"  # not one of the film's sets
+    assert SP.clean_story(sb, bad) is None
+
+
+def test_own_short_falls_back_without_voices(tmp_path):
+    from studio import trailer
+    assert trailer.build_story("typingmind", str(tmp_path), kdir=str(tmp_path)) is None

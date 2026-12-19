@@ -284,7 +284,14 @@ def remake_next(st, slug):
             start_cut(st, slug)
         return
     if "short" in parts:
-        start_cut(st, slug)  # (the trailer is drawn again from its new moments)
+        try:  # the Short has new lines of its own: voice them first (no new pictures), then cut
+            own = json.load(open(os.path.join(ROOT, "episodes", slug, "remake.json"))).get("trailer", {}).get("own_lines")
+        except Exception:
+            own = None
+        if own:
+            start_kaggle(st, slug, "film", lines=",".join(own), shots="none")
+        else:
+            start_cut(st, slug)  # (the trailer is drawn again from its new moments)
         return
     if "thumb" in parts:
         start_thumb_plan(st, slug)

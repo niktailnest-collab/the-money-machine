@@ -45,7 +45,8 @@ def storyboard():
         for cid, c in sb["chars"].items():
             pr = pr.replace("{" + cid + "}", c.get("desc", cid))
         shots[sid] = (pr, s.get("who"))
-    lines = [(l["id"], l["spk"], l["text"], l.get("sub"), l["ex"], l["cfg"]) for l in sb["lines"]]
+    short = sb.get("short") if isinstance(sb.get("short"), dict) else {}  # (the Short's own lines, S01...)
+    lines = [(l["id"], l["spk"], l["text"], l.get("sub"), l["ex"], l["cfg"]) for l in sb["lines"] + short.get("lines", [])]
     voices = {cid: c["voice"] for cid, c in sb["chars"].items()}
     chars = tuple(cid for cid, c in sb["chars"].items() if c.get("face"))
     if ONLY_SHOTS:  # "none" = voices only

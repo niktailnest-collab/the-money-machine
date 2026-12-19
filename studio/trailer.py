@@ -212,11 +212,146 @@ def cartoon_director(sb, tl, mix, sr, want=None):
     return Director(sb, beats, paths, cues)
 
 
+def story_voices(sb, kdir):
+    """The Short's own voiced lines {id: samples at SR}, or None if any is missing."""
+    out = {}
+    for l in sb.get("short", {}).get("lines", []):
+        p = os.path.join(kdir, "voice", f"{l['id']}.wav")
+        if not os.path.exists(p):
+            return None
+        a, sr = sf.read(p, dtype="float32")
+        a = a.mean(axis=1) if a.ndim > 1 else a
+        if sr != SR:
+            a = cv2.resize(a[:, None], (1, int(len(a) * SR / sr)))[:, 0]
+        out[l["id"]] = a
+    return out or None
+
+
+def build_story(slug, out_dir, kdir=None, name="trailer_short"):
+    """The Short as its own little film (storyboard "short": its own lines, voiced, drawn upright on the film's sets
+    with its graphics; studio/short_plan.py write_story). None when it can't be made here (no script, voices or
+    cairo): then the Short is cut from the film instead."""
+    import subprocess
+    import tempfile
+    sb = SB.load(slug)
+    short = sb.get("short")
+    kdir = kdir or os.environ.get("KDIR", os.path.join(ROOT, "out", "k", "out"))
+    if not isinstance(short, dict) or not short.get("lines") or sb.get("style") != "cartoon":
+        return None
+    voices = story_voices(sb, kdir)
+    if not voices:
+        print("[trailer] the Short's own lines aren't voiced here: cutting it from the film", flush=True)
+        return None
+    try:
+        from engine.cartoon import Director, rough_cues, set_picture
+    except (ImportError, OSError) as e:
+        print(f"[trailer] can't draw here ({e}): cutting the Short from the film", flush=True)
+        return None
+    pick = json.load(open(os.path.join(ROOT, "episodes", slug, "pick.json")))
+    paths = {sid: p for sid in sb["shots"] for p in [set_picture(kdir, sid, pick.get(sid, {}).get("take", 0))] if p}
+    lines = {l["id"]: l for l in short["lines"]}
+    beats, t = [], 0.7
+    for b in short["beats"]:
+        bt = {"lines": [], "shots": b["shots"], "scene": b.get("scene"), "mood": b.get("mood", "hype"), "t0": t}
+        for lid in b["lines"]:
+            d = len(voices[lid]) / SR
+            bt["lines"].append((lid, t, t + d))
+            t += d + 0.28
+        bt["t1"] = t
+        beats.append(bt)
+    end_t = t + 0.3
+    total = end_t + 2.4
+    rh = os.environ.get("RHUBARB", os.path.join(ROOT, "tools", "rhubarb", "rhubarb"))
+    cues, tmp = {}, tempfile.mkdtemp()
+    for b in beats:
+        for lid, vs, ve in b["lines"]:
+            if lines[lid]["spk"] == "narr":
+                continue
+            got = []
+            if os.path.exists(rh):
+                w = os.path.join(tmp, f"{lid}.wav")
+                sf.write(w, voices[lid], SR)
+                open(w + ".txt", "w").write(lines[lid]["text"])
+                r = subprocess.run([rh, "-f", "json", "-d", w + ".txt", "-r", "phonetic", w], capture_output=True,
+                                   text=True)
+                if r.returncode == 0:
+                    got = json.loads(r.stdout)["mouthCues"]
+            cues[lid] = got or rough_cues(ve - vs, seed=len(lid))
+    director = Director(dict(sb, lines=short["lines"]), beats, paths, cues)
+    print(f"[trailer] {slug}: its own Short, {total:.1f}s", flush=True)
+    subs = []
+    for b in beats:
+        for lid, vs, ve in b["lines"]:
+            for a, c, x in caption_groups(lines[lid].get("sub") or lines[lid]["text"], vs, ve):
+                subs.append((a, c, x, lines[lid]["spk"] != "narr",
+                             (sb["chars"].get(lines[lid]["spk"]) or {}).get("name", "")))
+    os.makedirs(os.path.join(out_dir, "_t"), exist_ok=True)
+    silent = os.path.join(out_dir, "_t", "story.mp4")
+    wr, last = Writer(silent), None
+    from PIL import ImageDraw
+    from shorts import FONT_B, font
+    for fi in range(int(total * FPS)):
+        tt = fi / FPS
+        if tt >= end_t:
+            img = end_card(last, short.get("end") or "Full story on our channel", "Money & Machines")
+        else:
+            last = director.frame(min(tt, end_t - 0.05), vertical=True).astype(np.float32) / 255
+            img = Image.fromarray((np.clip(last, 0, 1) * 255).astype(np.uint8))
+            if tt < 3.2:
+                draw_hook(img, short["hook"], min(1, (3.2 - tt) / 0.4))
+            for a, c, x, is_char, who in subs:
+                if a <= tt < c:
+                    y = H * 0.80
+                    if who:  # who is speaking, always
+                        d, f = ImageDraw.Draw(img), font(FONT_B, 44)
+                        tw = d.textlength(who.upper(), font=f)
+                        d.text(((1080 - tw) / 2, y - 62), who.upper(), font=f, fill=(255, 200, 90),
+                               stroke_width=5, stroke_fill=(10, 8, 12))
+                    draw_caption(img, x, (255, 214, 150) if is_char else (255, 255, 255), y=y)
+        wr.write(img)
+    wr.close()
+    N = int(total * SR)
+    mix = np.zeros((N, 2), np.float32)
+    bed = score([{"mood": "hype", "t0": 0, "t1": total}], total)[:N] * 0.2
+    rng = np.random.default_rng(len(slug))
+    for b in beats:
+        for lid, vs, ve in b["lines"]:
+            st = int(vs * SR)
+            n = min(len(voices[lid]), N - st)
+            mix[st:st + n] += voices[lid][:n, None]
+            bed[st:st + n] *= 0.4
+    for at, kind in director.events():  # a sound for every graphic
+        try:
+            fx = sfx(kind, rng) * 0.6
+        except Exception:
+            continue
+        st = int(at * SR)
+        n = min(len(fx), N - st)
+        if n > 0:
+            mix[st:st + n] += (fx[:n, None] if fx.ndim == 1 else fx[:n])
+    mix += bed
+    pop = sfx("pop", np.random.default_rng(1))
+    s = int(end_t * SR)
+    mix[s:s + len(pop)] += pop[: N - s, None]
+    out = os.path.join(out_dir, f"{sb['film']}_{name}.mp4")
+    finish(silent, mix, out)
+    print(f"[trailer] done {out}", flush=True)
+    return out
+
+
 def build_all(slug, film_dir, out_dir):
-    """The trailer plus every extra Short in the storyboard's "shorts" list -> <film>_short_N.mp4."""
+    """The trailer (its own little film when it has one, else cut from the film) plus every extra Short in the
+    storyboard's "shorts" list -> <film>_short_N.mp4."""
     sb = SB.load(slug)
     outs = []
-    if "trailer" in sb:
+    own = None
+    try:
+        own = build_story(slug, out_dir)
+    except Exception as e:  # (never lose the Short: the cut-from-the-film one is made instead)
+        print(f"[trailer] its own Short failed: {type(e).__name__} {e}", flush=True)
+    if own:
+        outs.append(own)
+    elif "trailer" in sb:
         outs.append(build(slug, film_dir, out_dir))
     for i, spec in enumerate(sb.get("shorts", []), 1):
         try:

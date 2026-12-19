@@ -83,9 +83,15 @@ def trailer(slug, sb, note):
     """A new trailer Short plan that tells a small story a stranger can follow (studio/short_plan.py)."""
     from studio import short_plan
     tr = short_plan.plan(sb, note or "make it better")
+    if tr:
+        sb["trailer"] = tr
+    if sb.get("style") == "cartoon":  # its own little film: new lines, voiced on Kaggle (conductor remake_next)
+        own = short_plan.write_story(sb, note or "make it better")
+        if own:
+            sb["short"] = own
+            return dict(tr or {}, own_lines=[l["id"] for l in own["lines"]])
     if not tr:
         raise RuntimeError("no usable trailer plan in the answers")
-    sb["trailer"] = tr
     return tr
 
 

@@ -5095,5 +5095,248 @@
    ]
   ]
  },
- "thumbnail_pick": 1
+ "thumbnail_pick": 1,
+ "short": {
+  "hook": "He turned down $500K, then built a $1M app",
+  "end": "How he did it: full story on our channel",
+  "lines": [
+   {
+    "id": "S01",
+    "spk": "narr",
+    "text": "In twenty twenty-one, Tony Dinh was a software engineer in Singapore, earning eight thousand eight hundred dollars a month.",
+    "sub": "In 2021, Tony Dinh was a software engineer in Singapore, earning $8,800 a month.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S02",
+    "spk": "narr",
+    "text": "On twenty September twenty twenty-one, he quit.",
+    "sub": "On 20 September 2021, he quit.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S03",
+    "spk": "leo",
+    "text": "You're walking away from a steady salary to build apps alone?",
+    "sub": "You're walking away from a steady salary to build apps alone?",
+    "ex": 0.75,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S04",
+    "spk": "narr",
+    "text": "His first apps earned money, but nothing big lasted.",
+    "sub": "His first apps earned money, but nothing big lasted.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S05",
+    "spk": "narr",
+    "text": "Then a buyer offered him five hundred thousand dollars. He turned it down.",
+    "sub": "Then a buyer offered him $500K. He turned it down.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S06",
+    "spk": "tony",
+    "text": "I want to try something new.",
+    "sub": "I want to try something new.",
+    "ex": 0.75,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S07",
+    "spk": "narr",
+    "text": "In March twenty twenty-three, the ChatGPT API came out. Tony built TypingMind in about one day.",
+    "sub": "In March 2023, the ChatGPT API came out. Tony built TypingMind in about one day.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S08",
+    "spk": "narr",
+    "text": "Within a week, it made twenty-two thousand dollars.",
+    "sub": "Within a week, it made $22,000.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S09",
+    "spk": "narr",
+    "text": "Today, TypingMind makes more than one million dollars a year.",
+    "sub": "Today, TypingMind makes more than $1 million a year.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S10",
+    "spk": "tony",
+    "text": "I now have an option to stop working entirely.",
+    "sub": "I now have an option to stop working entirely.",
+    "ex": 0.75,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S11",
+    "spk": "narr",
+    "text": "So how did one app, built in a day, get there?",
+    "sub": "So how did one app, built in a day, get there?",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   }
+  ],
+  "beats": [
+   {
+    "lines": [
+     "S01",
+     "S02",
+     "S03"
+    ],
+    "shots": [
+     "a02"
+    ],
+    "scene": {
+     "who": {
+      "tony": "centre",
+      "leo": "right"
+     },
+     "acts": {
+      "S03": [
+       "open"
+      ]
+     },
+     "moods": {
+      "S03": "surprised"
+     },
+     "shows": {
+      "S01": {
+       "kind": "counter",
+       "value": "$8,800",
+       "label": "a month, 2021"
+      },
+      "S02": {
+       "kind": "icon",
+       "value": "warning",
+       "label": "He quit"
+      }
+     }
+    },
+    "mood": "hype"
+   },
+   {
+    "lines": [
+     "S04",
+     "S05",
+     "S06"
+    ],
+    "shots": [
+     "c03"
+    ],
+    "scene": {
+     "who": {
+      "tony": "desk"
+     },
+     "acts": {
+      "S06": [
+       "think"
+      ]
+     },
+     "moods": {
+      "S06": "focused"
+     },
+     "shows": {
+      "S04": {
+       "kind": "icon",
+       "value": "storm",
+       "label": "Ups and downs"
+      },
+      "S05": {
+       "kind": "counter",
+       "value": "$500K",
+       "label": "offer turned down"
+      }
+     }
+    },
+    "mood": "hype"
+   },
+   {
+    "lines": [
+     "S07",
+     "S08"
+    ],
+    "shots": [
+     "d01"
+    ],
+    "scene": {
+     "who": {
+      "tony": "desk"
+     },
+     "shows": {
+      "S07": {
+       "kind": "icon",
+       "value": "laptop",
+       "label": "Built in a day"
+      },
+      "S08": {
+       "kind": "counter",
+       "value": "$22,000",
+       "label": "first week"
+      }
+     }
+    },
+    "mood": "hype"
+   },
+   {
+    "lines": [
+     "S09",
+     "S10",
+     "S11"
+    ],
+    "shots": [
+     "g01"
+    ],
+    "scene": {
+     "who": {
+      "tony": "centre"
+     },
+     "acts": {
+      "S10": [
+       "open"
+      ]
+     },
+     "moods": {
+      "S10": "happy"
+     },
+     "shows": {
+      "S09": {
+       "kind": "chart_up",
+       "value": "$1 million",
+       "label": "a year"
+      },
+      "S11": {
+       "kind": "icon",
+       "value": "rocket",
+       "label": "How?"
+      }
+     }
+    },
+    "mood": "hype"
+   }
+  ]
+ }
 }

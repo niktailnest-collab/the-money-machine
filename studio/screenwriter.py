@@ -1254,9 +1254,13 @@ def write(slug, notes="", judge_mode="inline"):
         sb["trailer"] = extra["trailer"]
     try:  # a Short a stranger can follow, checked by a cold read (studio/short_plan.py)
         from studio import short_plan
-        tr = short_plan.plan(sb)
+        tr = short_plan.plan(sb)  # (the fallback Short, cut from the film)
         if tr:
             sb["trailer"] = tr
+        if sb.get("style") == "cartoon":  # the Short as its own little film, for people who never saw the film
+            own = short_plan.write_story(sb)
+            if own:
+                sb["short"] = own
     except ai.AIUnavailable:
         raise
     except Exception as e:
