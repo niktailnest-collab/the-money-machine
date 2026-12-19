@@ -10,7 +10,7 @@
     "TbLJnf0Dsvw",
     "Sxj7gdjdmhE"
    ],
-   "status": "trial",
+   "status": "kept",
    "added": "2026-12-16",
    "tried_in": [
     "typingmind"
@@ -26,7 +26,7 @@
     "6-QC_XOCDws",
     "KLRIjQHptxo"
    ],
-   "status": "trial",
+   "status": "kept",
    "added": "2026-12-16",
    "tried_in": [
     "typingmind"
@@ -42,21 +42,68 @@
     "9nLdsJxp3Kw",
     "KLRIjQHptxo"
    ],
-   "status": "trial",
+   "status": "kept",
    "added": "2026-12-16",
    "tried_in": [
     "typingmind"
    ]
+  },
+  {
+   "id": "R004",
+   "area": "structure",
+   "rule": "Deliver the core promise and explicit 3-part narrative roadmap (The Setup, The Breakdown, The Fix) before 45 seconds into the video.",
+   "why": "Top-performing case studies lock in retention by laying out a clear, scannable agenda within the first 45 seconds rather than delaying the thesis.",
+   "evidence": [
+    "9nLdsJxp3Kw",
+    "p8Mms9hCe3o",
+    "IMSYKloMFrE"
+   ],
+   "status": "trial",
+   "added": "2026-12-19",
+   "tried_in": []
+  },
+  {
+   "id": "R005",
+   "area": "script",
+   "rule": "Every time a software tool breaks or is abandoned, display an on-screen 'Friction Log' detailing the exact hours lost, money spent, and the specific technical error message before introducing the replacement tool.",
+   "why": "Documenting concrete operational failure points and real micro-costs keeps the story grounded and prevents tool-switching whiplash.",
+   "evidence": [
+    "p8Mms9hCe3o",
+    "9nLdsJxp3Kw",
+    "Sxj7gdjdmhE"
+   ],
+   "status": "trial",
+   "added": "2026-12-19",
+   "tried_in": []
+  },
+  {
+   "id": "R006",
+   "area": "title",
+   "rule": "Structure video titles using the factual constraint formula: 'How [Solo Builder / Role] Built [Specific Software Function] in [Exact Timeframe] ([Zero-Resource Constraint])'.",
+   "why": "Outperforming titles anchor curiosity on concrete human constraints and verifiable builds rather than vague biographical names.",
+   "evidence": [
+    "Sxj7gdjdmhE",
+    "9nLdsJxp3Kw",
+    "IMSYKloMFrE"
+   ],
+   "status": "trial",
+   "added": "2026-12-19",
+   "tried_in": []
   }
  ],
  "voice": {
-  "narr_ex": 0.6,
+  "narr_ex": 0.65,
   "char_ex": 0.75
  },
  "memos": [
   {
    "week": "2026-12-16",
    "memo": "The most successful videos in our space right now show the messy, honest reality of building with AI, focusing on tight budgets, specific tools, and the bottlenecks founders faced. Audiences clearly want to see exact constraints rather than polished overnight success stories. For our upcoming films, we will test opening each story at the builder's most stressful breaking point, explaining technical tools with simple physical analogies, and keeping thumbnail text under four high-contrast words. These adjustments ensure our animated retellings remain easy for viewers of all ages to follow without slipping into technical jargon or advice. Because we are establishing our initial channel baseline today, we have no previous trials to retire yet."
+  },
+  {
+   "week": "2026-12-19",
+   "memo": "Across the niche, the strongest films hook audiences by pairing relatable, low-budget beginnings with an upfront roadmap in the first 45 seconds. Our first film nailed the financial reality and skepticism, but delaying our core promise until 91 seconds and jumping rapidly between four tools created narrative whiplash. We are keeping our visual breaking-point hooks and everyday physical analogies while testing an explicit early roadmap before 45 seconds. We are also introducing on-screen friction logs whenever software breaks so viewers clearly see what failed and why. Finally, we are adjusting our titles to highlight the real constraints overcome rather than just naming the builder."
   }
- ]
+ ],
+ "empty_weeks": 0
 }
