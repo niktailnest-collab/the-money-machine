@@ -69,6 +69,10 @@ def plans(st):
         out.append("Trying in the next films:")
         out += [f"• {'✅ kept' if r['status'] == 'kept' else '🧪 testing'} ({r['area']}): {r['rule'][:200]}"
                 for r in rules]
+    nb = pb.get("needs_build") or []
+    if nb:  # learned ideas the engine can't do yet (a developer or the Doctor could add them)
+        out.append("\nIdeas it learned that need new animation features first:")
+        out += [f"• {x.get('idea', '')[:150]} (needs: {x.get('needs', '')[:120]})" for x in nb[-3:]]
     memo = (pb.get("memos") or [{}])[-1].get("memo")
     if memo:
         out.append(f"\nLatest strategy note: {memo[:700]}")

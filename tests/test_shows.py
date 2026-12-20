@@ -190,3 +190,20 @@ def test_short_rules_are_judged_by_shorts(monkeypatch):
          "results": {"views": 900, "avg_view_pct": 71, "subs_per_1k": 2}}]})
     res = strategist.our_results()
     assert {r["kind"] for r in res} == {"film", "short"} and res[-1]["rules_tried"] == ["R1", "R2"]
+
+
+def test_rules_must_be_doable_by_the_engine(monkeypatch):
+    from studio import strategist as S, ai
+    assert "versus" in S.capabilities() and "facepalm" in S.capabilities()
+    pb = {"rules": [{"id": "R7", "area": "script", "rule": "pull the AI from a drawer", "status": "trial", "tried_in": []},
+                    {"id": "R8", "area": "script", "rule": "animated receipt for money", "status": "trial", "tried_in": []},
+                    {"id": "R1", "area": "hook", "rule": "old", "status": "kept", "tried_in": ["a"]}]}
+    monkeypatch.setattr(ai, "generate", lambda p, **k: {"rules": [
+        {"id": "R7", "verdict": "build", "needs": "a drawer prop and a pull-out gesture"},
+        {"id": "R8", "verdict": "rewrite", "rule": "show money with a counter graphic"}]})
+    pb = S.fit(pb)
+    r7, r8 = pb["rules"][0], pb["rules"][1]
+    assert r7["status"] == "needs_build" and pb["needs_build"][0]["id"] == "R7"
+    assert r8["rule"] == "show money with a counter graphic" and r8["was"] == "animated receipt for money"
+    assert "R7" not in S.shown_ids.__wrapped__(pb) if hasattr(S.shown_ids, "__wrapped__") else True
+    assert all(x["id"] != "R7" for x in S.shown(pb, "writer"))  # never sent to the writer

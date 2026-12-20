@@ -255,7 +255,8 @@ def decide(transcripts):
     active = [r for r in pb["rules"] if r.get("status") in ("trial", "kept")]
     from engine import style
     from studio import watcher
-    r = ai.generate(DECIDE.format(identity=IDENTITY, max_new=MAX_TRIALS, areas=list(AREAS),
+    r = ai.generate(capabilities() + "\nEvery new rule must be doable with exactly these.\n\n" +
+                    DECIDE.format(identity=IDENTITY, max_new=MAX_TRIALS, areas=list(AREAS),
                                   ours_style=json.dumps(watcher.ours_now()),
                                   style_bounds=json.dumps({k: [style.BOUNDS[k], style.DESCRIBE[k]] for k in style.BOUNDS}),
                                   theirs=json.dumps(theirs, ensure_ascii=False)[:14000],
@@ -303,6 +304,10 @@ def decide(transcripts):
     except (TypeError, ValueError):
         pass
     pb["memos"] = (pb.get("memos", []) + [{"week": week, "memo": str(r.get("memo", ""))[:1200]}])[-12:]
+    try:  # every new rule must be doable by the engine (rewritten to fit, or set aside as an idea to build)
+        pb = fit(pb)
+    except Exception as e:
+        print(f"[strategist] fit check: {type(e).__name__} {e}", flush=True)
     save_playbook(pb)
     if r.get("memo"):
         from studio import notify
@@ -320,6 +325,52 @@ def guard(rule):
 
 
 # ------------------------------------------------------------------ 4. use
+def capabilities():
+    """What our films can actually show and do, read from the engine itself (so it grows as the engine grows)."""
+    from engine.cartoon_spec import POSE_NAMES, INSERTS, MOOD_NAMES
+    from engine import shows as SH, style
+    sfx = sorted(f for f in os.listdir(os.path.join(ROOT, "assets", "sfx")) if "." not in f)
+    return ("WHAT OUR FILMS CAN DO (2D cut-out cartoon made in code): characters on painted sets with lip sync; "
+            f"gestures: {', '.join(sorted(POSE_NAMES))}; moods: {', '.join(sorted(MOOD_NAMES))}; "
+            f"full-screen inserts: {', '.join(INSERTS)}; animated explainer graphics: {', '.join(SH.KINDS)} "
+            f"(icons: {', '.join(SH.ICONS)}); captions with the speaker's name; chapter cards; "
+            f"automatic camera (wide, medium, close, two-shot, moves) tuned by: {', '.join(style.DESCRIBE.values())}; "
+            f"sound effects: {', '.join(sfx)}; music moods per scene; narration and character voices; a separate "
+            "45-second Short with its own script. It CANNOT: live action or real footage, real logos or app "
+            "screenshots, new props or objects beyond a desk, laptop, phone and chair, new gestures, effects or "
+            "graphics not listed here.")
+
+
+def fit(pb=None):
+    """Each untried rule must be doable with what the engine can do: kept, rewritten to fit, or moved to
+    "needs_build" (ideas for building the engine further; listed for the owner, never tried by accident)."""
+    from studio import ai
+    pb = pb or load_playbook()
+    todo = [r for r in pb["rules"] if r.get("status") == "trial" and not r.get("tried_in") and not r.get("fit")]
+    if not todo:
+        return pb
+    r = ai.generate(capabilities() + "\n\nThese are new rules for our next films. For each, decide: 'ok' (doable "
+                    "exactly as written), 'rewrite' (keep its purpose, say it with what we can do - give the new "
+                    "wording) or 'build' (impossible without new engine work - say what would need building). "
+                    "JSON {\"rules\": [{\"id\": \"...\", \"verdict\": \"ok|rewrite|build\", \"rule\": \"new wording "
+                    "if rewrite\", \"needs\": \"what to build if build\"}]}\nRULES: " +
+                    json.dumps([{"id": x["id"], "area": x["area"], "rule": x["rule"]} for x in todo]),
+                    want_json=True, max_tokens=2000)
+    by = {x["id"]: x for x in todo}
+    for v in r.get("rules", []) if isinstance(r, dict) else []:
+        x = by.get(v.get("id"))
+        if not x:
+            continue
+        if v.get("verdict") == "rewrite" and isinstance(v.get("rule"), str) and v["rule"].strip():
+            x["was"], x["rule"] = x["rule"], v["rule"].strip()[:400]
+        elif v.get("verdict") == "build":
+            x["status"] = "needs_build"
+            pb.setdefault("needs_build", []).append({"id": x["id"], "idea": x["rule"],
+                                                    "needs": str(v.get("needs", ""))[:300]})
+        x["fit"] = v.get("verdict", "ok")
+    return pb
+
+
 def notes(kind):
     """Playbook rules for one consumer ('' if none). kind: writer | title | thumbnail."""
     try:
@@ -370,6 +421,8 @@ if __name__ == "__main__":
     a = sys.argv[1] if len(sys.argv) > 1 else "show"
     if a == "scout":
         scout()
+    elif a == "fit":  # check the rules on trial against what the engine can do (also run after every decide)
+        save_playbook(fit())
     elif a == "decide":
         p = os.path.join(STUDY, "transcripts.json")
         decide(json.load(open(p)) if os.path.exists(p) else {})
