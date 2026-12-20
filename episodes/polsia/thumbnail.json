@@ -1,0 +1,180 @@
+{
+ "slug": "polsia",
+ "title": "How Ben Cera Built an AI Co-Founder in 3 Years",
+ "seed": 8648,
+ "chars": {
+  "ben": {
+   "desc": "30s, clean-cut, wearing a simple dark t-shirt, focused expression",
+   "face": null,
+   "design": {
+    "feminine": false,
+    "skin": [
+     0.87,
+     0.69,
+     0.52
+    ],
+    "hair_color": [
+     0.38,
+     0.22,
+     0.12
+    ],
+    "hair": "messy",
+    "top": "tshirt",
+    "top_color": [
+     0.3,
+     0.65,
+     0.75
+    ],
+    "pants": [
+     0.22,
+     0.25,
+     0.35
+    ],
+    "glasses": false,
+    "beard": false,
+    "width": 1.0
+   }
+  },
+  "leo": {
+   "desc": "30s, slightly disheveled, wearing a hoodie, leaning back in a chair",
+   "face": null,
+   "design": {
+    "feminine": false,
+    "skin": [
+     0.95,
+     0.8,
+     0.66
+    ],
+    "hair_color": [
+     0.5,
+     0.2,
+     0.1
+    ],
+    "hair": "side",
+    "top": "hoodie",
+    "top_color": [
+     0.2,
+     0.45,
+     0.85
+    ],
+    "pants": [
+     0.35,
+     0.28,
+     0.22
+    ],
+    "glasses": false,
+    "beard": false,
+    "width": 1.0
+   }
+  }
+ },
+ "concepts": [
+  {
+   "layout": "face_text_split",
+   "emotion": "quiet_shock",
+   "light": "night_glow",
+   "text": "short",
+   "accent": "gold",
+   "who": "ben",
+   "side": "left",
+   "scene": "Ben sitting in a dim car interior at night, laptop screen glowing, city lights blurred outside",
+   "words": "HOW BEN CERA BUILT AN",
+   "why": "The shocked expression and the provocative question make viewers wonder how an AI can replace a co‑founder.",
+   "id": "a"
+  },
+  {
+   "layout": "before_after",
+   "emotion": "worried",
+   "light": "clean_bright",
+   "text": "short",
+   "accent": "gold",
+   "who": "leo",
+   "side": "right",
+   "labels": [
+    "before",
+    "after"
+   ],
+   "scene_before": "Leo in a cluttered office, papers and multiple monitor screens showing different tools",
+   "scene_after": "Leo in a sleek workspace, a single Polsia dashboard dominates the screen",
+   "emotion_before": "worried",
+   "emotion_after": "relieved",
+   "words": "HOW BEN CERA BUILT AN",
+   "why": "Showing the stark contrast between chaotic tooling and a single solution sparks curiosity about the transformation.",
+   "id": "b",
+   "scene": "A minimalist home office at night, with a large window showing a city skyline"
+  },
+  {
+   "layout": "number_hero",
+   "emotion": "doubtful",
+   "light": "golden",
+   "text": "short",
+   "accent": "cyan",
+   "who": "ben",
+   "label": "Polsia Subscription",
+   "words": "HOW BEN CERA BUILT AN",
+   "why": "A concrete, low cost figure highlighted in cyan draws attention and makes viewers want to know how such a cheap tool can build a startup.",
+   "id": "c",
+   "scene": "A minimalist home office at night, with a large window showing a city skyline",
+   "side": "right"
+  }
+ ],
+ "style": "cartoon",
+ "paint": [
+  {
+   "id": "a_bg",
+   "kind": "bg",
+   "prompt": "Ben sitting in a dim car interior at night, laptop screen glowing, city lights blurred outside, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, soft focus, depth of field, empty, no people",
+   "w": 1344,
+   "h": 768,
+   "takes": 2
+  },
+  {
+   "id": "a_char",
+   "kind": "char",
+   "prompt": "shocked surprised face, wide open eyes, open mouth, stunned, head and shoulders close-up portrait, face large of {ben}, shocked surprised face, wide open eyes, open mouth, stunned, head turned three-quarter toward the right, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, plain dark simple background, whole head in frame",
+   "who": "ben"
+  },
+  {
+   "id": "b_bg",
+   "kind": "bg",
+   "prompt": "A minimalist home office at night, with a large window showing a city skyline, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, cold blue grey, soft focus, depth of field, empty, no people",
+   "w": 1344,
+   "h": 768,
+   "takes": 2
+  },
+  {
+   "id": "b_before",
+   "kind": "char",
+   "prompt": "worried anxious face, furrowed brows, frowning, stressed, head and shoulders close-up portrait, face large of {leo}, worried anxious face, furrowed brows, frowning, stressed, head turned three-quarter toward the right, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, plain dark simple background, whole head in frame, cold desaturated blue grey tones",
+   "who": "leo"
+  },
+  {
+   "id": "b_after",
+   "kind": "char",
+   "prompt": "worried anxious face, furrowed brows, frowning, stressed, head and shoulders close-up portrait, face large of {leo}, worried anxious face, furrowed brows, frowning, stressed, head turned three-quarter toward the left, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
+   "who": "leo"
+  },
+  {
+   "id": "b_bg2",
+   "kind": "bg",
+   "prompt": "Leo in a sleek workspace, a single Polsia dashboard dominates the screen, warm golden sunset rim light, rich orange highlights, deep soft shadows, soft focus, empty, no people",
+   "w": 1344,
+   "h": 768,
+   "takes": 2
+  },
+  {
+   "id": "c_bg",
+   "kind": "bg",
+   "prompt": "A minimalist home office at night, with a large window showing a city skyline, warm golden sunset rim light, rich orange highlights, deep soft shadows, soft focus, depth of field, empty, no people",
+   "w": 1344,
+   "h": 768,
+   "takes": 2
+  },
+  {
+   "id": "c_char",
+   "kind": "char",
+   "prompt": "skeptical suspicious face, one eyebrow raised, unimpressed, waist up portrait of {ben}, skeptical suspicious face, one eyebrow raised, unimpressed, head turned three-quarter toward the left, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
+   "who": "ben"
+  }
+ ]
+}
