@@ -263,11 +263,12 @@
    "title": "Ben Cera (Polsia)",
    "history": [
     "2026-12-20T00:08:00Z research",
-    "2026-12-20T00:32:28Z draft"
+    "2026-12-20T00:32:28Z draft",
+    "2026-12-20T01:13:18Z judge"
    ],
-   "step": "draft",
-   "since": "2026-12-20T00:32:28Z",
-   "run": 50559854048,
+   "step": "judge",
+   "since": "2026-12-20T01:13:18Z",
+   "run": 50563770637,
    "waiting": null,
    "notes": "",
    "kaggle_args": [
