@@ -223,10 +223,22 @@ def cartoon_director(sb, tl, mix, sr, want=None):
 
 def story_voices(sb, kdir):
     """The Short's own voiced lines {id: samples at SR}, or None if any is missing."""
+    import difflib
+    import re
     out = {}
-    for l in sb.get("short", {}).get("lines", []):
+    try:  # what the speech check heard in each recording (kaggle/film/run.py): an OLD recording of a line whose
+        qc = json.load(open(os.path.join(kdir, "voice", "qc.json")))  # words changed must never be used
+    except (OSError, ValueError):
+        qc = {}
+    words = lambda t: " ".join(re.findall(r"[a-z0-9]+", str(t or "").lower()))  # noqa: E731
+    for l in (sb.get("short") or {}).get("lines", []):
         p = os.path.join(kdir, "voice", f"{l['id']}.wav")
         if not os.path.exists(p):
+            return None
+        heard = (qc.get(l["id"]) or {}).get("heard") if isinstance(qc.get(l["id"]), dict) else None
+        if heard and max(difflib.SequenceMatcher(None, words(heard), words(l.get(k))).ratio()
+                         for k in ("text", "sub")) < 0.5:  # (spoken words or the caption: "$22,000" either way)
+            print(f"[trailer] {l['id']}: its recording says other words (an older version of the line)", flush=True)
             return None
         a, sr = sf.read(p, dtype="float32")
         a = a.mean(axis=1) if a.ndim > 1 else a

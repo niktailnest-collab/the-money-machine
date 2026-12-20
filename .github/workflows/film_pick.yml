@@ -71,7 +71,8 @@ jobs:
           miss_s = [s for s in need if not any(h.startswith(f"{s}_") and h.endswith(".png") and "depth" not in h
                                              for h in have)]
           vh = set(os.listdir(voice_dir)) if os.path.isdir(voice_dir) else set()
-          miss_v = [l["id"] for l in sb.get("lines", []) if f"{l['id']}.wav" not in vh]
+          short = sb.get("short") if isinstance(sb.get("short"), dict) else {}  # (the Short's own lines, S01...)
+          miss_v = [l["id"] for l in sb.get("lines", []) + (short.get("lines") or []) if f"{l['id']}.wav" not in vh]
           with open(f"episodes/{r}/pick_report.md", "a") as f:
               f.write(f"\nRevoice: {', '.join(low) or 'none'}\n")
               f.write(f"Missing shots: {', '.join(miss_s) or 'none'}\nMissing voices: {', '.join(miss_v) or 'none'}\n")

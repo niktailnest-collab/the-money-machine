@@ -261,6 +261,7 @@ def start_remake(st, slug, parts, note, quiet=False):
         _adopt_one(st, {"restart": slug, "step": "draft", "fresh": True})
         return
     v["remake"] = {"parts": parts, "note": note}
+    v.pop("redo_missing", None)
     if not quiet:
         say(f"✏️ Redoing {names}" + (f" for your note: \"{note[:200]}\"" if note else "") + ". The link comes again "
             "when it's ready.")
@@ -769,6 +770,14 @@ def advance(st, slug):
                     v["redo_lines"] = ",".join(got[:200])
             if "Music: missing" in rep:  # the film's own music failed: made on its own before the cut
                 v["need_music"] = True
+        else:  # a partial job (e.g. the Short's new lines after "Make it again"): the lines it was asked for and
+            asked = set(str((v.get("kaggle_args") or ["", "", ""])[1]).split(",")) - {"", "none", "music"}
+            m = re.search(r"Missing voices: (.*)", rep)  # didn't make are recorded once more - else the cut would
+            got = {x.strip() for x in m.group(1).split(",")} if m else set()  # use the OLD recording of that line
+            miss = sorted(asked & got)
+            if miss and not v.get("redo_missing") and not v.get("redo_lines"):
+                v["redo_missing"] = True
+                v["redo_lines"] = ",".join(miss)
         revoice = re.search(r"Revoice: (.*)", rep)
         revoice = [] if not revoice or revoice.group(1).strip() == "none" else \
             [x.strip() for x in revoice.group(1).split(",")][:25]

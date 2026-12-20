@@ -287,3 +287,34 @@ def test_doctor_cannot_reach_tests_or_youtube_code_or_sneak_in_network_access(tm
             doctor.apply(bad)
     assert (tmp_path / "tests" / "test_x.py").read_text() == "assert 1 == 2\n"
     assert doctor.apply([{"path": "studio/x.py", "search": "A = 1", "replace": "A = 2  # doctor: why"}]) == ["studio/x.py"]
+
+
+def test_the_shorts_own_lines_never_play_an_old_recording(tmp_path):
+    """After "Make it again: Short" a line whose new recording failed still had the OLD recording from the first
+    film job (same id S05): the Short would say other words than its captions."""
+    import numpy as np
+    import soundfile as sf
+    from studio import trailer
+    os.makedirs(tmp_path / "voice")
+    sb = {"short": {"lines": [{"id": "S01", "text": "Tony built a chat app in one day."},
+                              {"id": "S02", "text": "Within a week, it made money."}]}}
+    for lid in ("S01", "S02"):
+        sf.write(str(tmp_path / "voice" / f"{lid}.wav"), np.zeros(2400, np.float32), 24000)
+    qc = {"S01": {"heard": "Tony built a chat app in one day", "score": 0.95},
+          "S02": {"heard": "Within a week it made money", "score": 0.9}}
+    json.dump(qc, open(tmp_path / "voice" / "qc.json", "w"))
+    assert set(trailer.story_voices(sb, str(tmp_path))) == {"S01", "S02"}
+    qc["S02"]["heard"] = "He quit his job at the bank and moved to Saigon"  # the line's old words
+    json.dump(qc, open(tmp_path / "voice" / "qc.json", "w"))
+    assert trailer.story_voices(sb, str(tmp_path)) is None
+
+
+def test_a_number_heard_as_digits_still_matches_its_line(tmp_path):
+    import numpy as np
+    import soundfile as sf
+    from studio import trailer
+    os.makedirs(tmp_path / "voice")
+    sb = {"short": {"lines": [{"id": "S01", "text": "Twenty-two thousand dollars.", "sub": "$22,000."}]}}
+    sf.write(str(tmp_path / "voice" / "S01.wav"), np.zeros(2400, np.float32), 24000)
+    json.dump({"S01": {"heard": "$22,000."}}, open(tmp_path / "voice" / "qc.json", "w"))
+    assert trailer.story_voices(sb, str(tmp_path))

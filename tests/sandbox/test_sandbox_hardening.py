@@ -98,3 +98,22 @@ def test_stop_never_cuts_off_an_approved_upload(world):
     world.simulate(20, until=step_is(SLUG, "done", "stopped"))
     assert world.video(SLUG)["step"] == "done" and len(world.youtube_uploads) == 1
     assert not world.cancelled
+
+
+def test_a_shorts_new_line_that_wasnt_recorded_is_recorded_again(world):
+    """"Make it again: Short" voices only the Short's new lines; one that failed to record was never asked for
+    again (only full jobs were checked), so the cut used the OLD recording of that line id."""
+    from fakeworld import Run, iso
+    world.file(f"episodes/{SLUG}/storyboard.json", json.dumps({"film": "weekend_app", "lines": [], "shots": {}}))
+    world.file(f"episodes/{SLUG}/pick_report.md",
+               "Redo: none\nRevoice: none\nMissing shots: none\nMissing voices: A01, A02, S02\nMusic: present\n")
+    world.runs[1] = Run(id=1, workflow="film_pick.yml", step="pick", slug=SLUG, created=world.now,
+                        end=world.now, outcome="success", visible=True, status="completed", conclusion="success")
+    world.file("data/state.json", {"videos": {SLUG: {
+        "name": "Tony Dinh", "product": "TypingMind", "kind": "long", "title": "The Weekend App", "step": "pick",
+        "run": 1, "since": iso(world.now), "kaggle_args": ["film", "S01,S02,S03", "none"], "kaggle_tag": "k",
+        "kaggle_tags": ["k0", "k"], "film_tag": "film-typingmind-1", "history": []}},
+        "offset": 0, "paused": False, "current": SLUG, "topics": []})
+    world.round()
+    assert world.file("kaggle/RUN").splitlines()[:3] == ["film", SLUG, "S02"]
+    assert world.video(SLUG)["step"] == "paint"
