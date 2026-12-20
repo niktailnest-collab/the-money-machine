@@ -1,5 +1,40 @@
-Sun Dec 20 11:31:57 UTC 2026
+Sun Dec 20 11:56:51 UTC 2026
+gemini candidates: ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash']
+  gemini:gemini-3.8-flash: OK {'ok': True}
+  gemini:gemini-3.7-flash: OK {'ok': True}
+  gemini:gemini-3.6-flash: FAILED no free AI answered: gemini:gemini-3.6-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error,
+  gemini:gemini-3.5-flash: FAILED no free AI answered: gemini:gemini-3.5-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error,
+mistral candidates: []
+groq candidates: ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b']
+  groq:openai/gpt-oss-120b: OK {'ok': True}
+  groq:qwen/qwen3.8-27b: OK {'ok': True}
+  groq:openai/gpt-oss-20b: OK {'ok': True}
+[ai] could not list github models: JSONDecodeError
+github candidates: ['openai/gpt-4.1', 'openai/gpt-4o', 'openai/gpt-4.1-mini', 'openai/gpt-4o-mini']
+  github:openai/gpt-4.1: FAILED no free AI answered: 
+  github:openai/gpt-4o: FAILED no free AI answered: 
+  github:openai/gpt-4.1-mini: FAILED no free AI answered: 
+  github:openai/gpt-4o-mini: FAILED no free AI answered: 
+openrouter candidates: ['google/gemma-4-26b-a4b-it:free', 'google/gemma-4-31b-it:free', 'z-ai/glm-5.3:free', 'prime-intellect/intellect-4:free']
+  openrouter:google/gemma-4-26b-a4b-it:free: FAILED no free AI answered: openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider returned error
+  openrouter:google/gemma-4-31b-it:free: FAILED no free AI answered: openrouter:google/gemma-4-31b-it:free HTTP 429 Provider returned error
+  openrouter:z-ai/glm-5.3:free: OK {'ok': True}
+  openrouter:prime-intellect/intellect-4:free: FAILED no free AI answered: openrouter:prime-intellect/intellect-4:free HTTP 429 Provider returned error
 [ai] nvidia catalog: 21 chat models, e.g. ['fastino/gliner2-pii', 'google/gemma-3-12b-it', 'google/gemma-3-4b-it', 'minimaxai/minimax-m3.1-flash', 'moonshotai/kimi-k3.1-pro', 'nvidia/ai-synthetic-vide
-nvidia candidates: ['z-ai/glm-5.3-flash', 'moonshotai/kimi-k3.1-pro']
+nvidia candidates: ['z-ai/glm-5.3-flash', 'minimaxai/minimax-m3.1-flash', 'moonshotai/kimi-k3.1-pro']
   nvidia:z-ai/glm-5.3-flash: OK {'ok': True}
+  nvidia:minimaxai/minimax-m3.1-flash: FAILED no free AI answered: nvidia:minimaxai/minimax-m3.1-flash TimeoutError
   nvidia:moonshotai/kimi-k3.1-pro: FAILED no free AI answered: nvidia:moonshotai/kimi-k3.1-pro TimeoutError
+cloudflare candidates: ['@cf/meta/llama-4-scout-17b-16e-instruct', '@cf/openai/gpt-oss-120b', '@cf/qwen/qwen3.8-27b', '@cf/meta/llama-3.3-70b-instruct-fp8-fast']
+  cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct: OK {'ok': True}
+  cloudflare:@cf/openai/gpt-oss-120b: OK {'ok': True}
+  cloudflare:@cf/qwen/qwen3.8-27b: OK {'ok': True}
+  cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast: OK {'ok': True}
+cohere candidates: []
+pictures: OK Anime portrait of
+web search: OK 8 ['https://www.aiolum.com/story/typingmind', 'https://ai-founder-atlas.pages.dev/cases/typingmind', 'https://aidevcases.com/en/cases/typingmind']
+hacker news: OK 10 ['TypingMind introduces Artifacts for any AI model, ', 'TypingMind Custom: Customizable, Self-Hostable “Ch']
+wikipedia: FAILED 0
+read page: OK 23740 https://www.aiolum.com/story/typingmind
+read page: OK 6492 https://ai-founder-atlas.pages.dev/cases/typingmind
+read page: OK 22067 https://www.sofarbot.com/stories/tony-dinh-typingmind-45k-month-vietna
