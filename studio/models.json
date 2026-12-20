@@ -38,13 +38,13 @@
   "^openai/gpt-4o-mini$"
  ],
  "nvidia": [
-  "qwen3.*235b",
-  "deepseek-(r1|v3)",
-  "kimi",
-  "glm",
+  "glm.*flash",
   "llama-3\\.3-70b",
-  "nemotron.*(super|ultra)",
-  "mistral-large",
+  "qwen3.*(235b|next)",
+  "nemotron.*super",
+  "deepseek-v3",
+  "mistral-(medium|large)",
+  "kimi",
   "llama"
  ],
  "cloudflare": [

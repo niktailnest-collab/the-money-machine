@@ -77,7 +77,12 @@ def models(kind):
                      {"Authorization": f"Bearer {os.environ['COHERE_API_KEY']}"})
             names = [m["name"] for m in r.get("models", [])]
     except Exception as e:
-        print(f"[ai] could not list {kind} models: {type(e).__name__}", flush=True)
+        code = getattr(e, "code", "")
+        try:
+            why = json.loads(e.read().decode())["errors"][0]["message"][:80] if code and kind == "cloudflare" else ""
+        except Exception:
+            why = ""
+        print(f"[ai] could not list {kind} models: {type(e).__name__} {code} {why}".rstrip(), flush=True)
         if kind == "github" and os.environ.get("GITHUB_MODELS_TOKEN"):  # catalog unreadable: try well-known ids
             names = ["openai/gpt-4.1", "openai/gpt-4o", "openai/gpt-4.1-mini", "openai/gpt-4o-mini"]
     def newest_first(ns):  # e.g. gemini-3.6-flash before gemini-3-flash-preview; stable releases before previews

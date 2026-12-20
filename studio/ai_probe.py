@@ -11,7 +11,7 @@ KINDS = ("gemini", "mistral", "groq", "github", "openrouter", "nvidia", "cloudfl
 ONLY = [k for k in sys.argv[1:] if k in KINDS]
 for kind in ONLY or KINDS:
     print(f"{kind} candidates:", ai.models(kind))
-    for m in list(ai.models(kind))[:2 if ONLY else 4]:
+    for m in list(ai.models(kind))[:4]:
         saved = dict(ai._live)
         ai._live.update({k: ([m] if k == kind else []) for k in KINDS})
         try:
