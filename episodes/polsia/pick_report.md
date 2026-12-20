@@ -1,9 +1,10 @@
 # Picks for polsia
 
-- **b01** take 0 (REDO: all takes rejected): Both takes fail to show the laptop on the dashboard, the map app with a route from LA to SF, and the blue glow from the dashboard as specified in the description.
+- **b09** take 1: Take 1 is the only one that meets all requirements, including having no readable text on screens.
+- **d02** take 0: Take 1 has a second monitor displaying unreadable text, which is not allowed.
 
-Redo: b01
+Redo: none
 Revoice: none
-Missing shots: a01, a02, a03, a04, b05, b07, b09, c01, c02, c07, d02, f01
+Missing shots: a01, a02, a03, a04, b01, b05, b07, c01, c02, c07, f01
 Missing voices: A01, A02, A03, A04, A05, A06, A07, A08, A09, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, B01, B02, B03, B04, B05, B06, B07, B08, B09, B10, B11, B12, B13, B14, B15, B16, B17, B18, B19, B20, B21, B22, B23, B24, B25, C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, D01, D02, D03, D04, D05, D06, D07, D08, D09, D10, D11, D12, D13, D14, D15, D16, D17, D18, D19, D20, D21, D22, D23, E01, E02, E03, E04, E05, E06, E07, E08, E09, E10, E11, E12, E13, E14, E15, E16, E17, E18, E19, E20, E21, E22, E23, F01, F02, F03, F04, F05, F06, F07, F08, F09, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, S01, S02, S03, S04, S05, S06, S07, S08, S09, S10, S11, S12, S13, S14, S15
 Music: missing
