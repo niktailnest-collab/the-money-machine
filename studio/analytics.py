@@ -213,7 +213,13 @@ def main():
             if not v.get("youtube_id"):
                 continue
             try:
-                v["results"] = results_for(tok, v["youtube_id"], v.get("published", v["made"]))
+                res = results_for(tok, v["youtube_id"], v.get("published", v["made"]))
+                if not res.get("views") and (v.get("results") or {}).get("views"):
+                    # YouTube has no numbers for it any more (deleted, or made private by hand): keep what it
+                    # earned instead of teaching the learners that its format got 0 views
+                    print(f"[analytics] {v['slug']}: no numbers from YouTube now; keeping the last ones", flush=True)
+                    continue
+                v["results"] = res
                 if v.get("kind", "long") != "long":
                     continue  # Shorts: their results feed tool_shorts' format learning, not the film lessons
                 lesson = drop_lessons(v, v["results"])

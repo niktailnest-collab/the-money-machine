@@ -55,8 +55,9 @@ def tool(name, args):
                    sid)
     if not r or "error" in r:
         raise RuntimeError(f"Zapier: {(r or {}).get('error')}")
-    res = r["result"]
-    text = "".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text")
+    res = r.get("result") if isinstance(r.get("result"), dict) else {}
+    text = "".join(str(c.get("text", "")) for c in (res.get("content") or [])
+                   if isinstance(c, dict) and c.get("type") == "text")
     if res.get("isError") or text.lstrip().startswith('{"error"'):
         if re.search(r"task (limit|quota)|plan limit|out of tasks|usage limit", text, re.I):
             raise RuntimeError("Zapier's monthly task allowance is used up (uploads continue when it resets, "
@@ -75,7 +76,9 @@ def connection():
     if "id" in _CONN:
         return _CONN["id"]
     cache = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "zapier_channel.json")
-    cons = tool("list_zapier_connections", {"selected_api": YT}).get("connections", [])  # (no task cost)
+    cons = tool("list_zapier_connections", {"selected_api": YT})  # (no task cost)
+    cons = [c for c in (cons.get("connections") if isinstance(cons, dict) else cons) or []
+            if isinstance(c, dict) and c.get("id")]
     try:  # checked before: use it if it still exists (each channel check costs Zapier tasks)
         known = json.load(open(cache)).get("id")
         if known and any(c["id"] == known for c in cons):
@@ -101,6 +104,20 @@ def connection():
     raise RuntimeError(f"no Zapier YouTube connection for the channel '{CHANNEL}' (checked {len(cons)})")
 
 
+def _first_result(r):
+    """The first result of a Zapier action, whatever shape the reply has ({"results": [...]}, a bare list, ...)."""
+    rs = r if isinstance(r, list) else (r.get("results") if isinstance(r, dict) else None)
+    first = (rs or [{}])[0] if isinstance(rs, list) else {}
+    return first if isinstance(first, dict) else {}
+
+
+def _status(res):
+    try:
+        return int(res.get("status") or 200)
+    except (TypeError, ValueError):
+        return 200
+
+
 def _write(action, tool_name, params):
     return tool("execute_zapier_write_action",
                 {"selected_api": YT, "action": action, "tool_name": tool_name, "params": params,
@@ -113,8 +130,8 @@ def youtube_api(method, url, query=None, body=None):
     if body is not None:
         params["body"] = json.dumps(body)
     r = _write("_zap_raw_request", "youtube_make_api_mutating_request", params)
-    res = (r.get("results") or [{}])[0]
-    if res.get("status", 200) >= 300:
+    res = _first_result(r)
+    if _status(res) >= 300:
         raise RuntimeError(f"YouTube via Zapier: HTTP {res.get('status')} {str(res.get('body'))[:300]}")
     return res.get("body")
 
@@ -125,11 +142,12 @@ def youtube_get(url, query=None):
              {"selected_api": YT, "action": "_zap_raw_request", "tool_name": "youtube_make_api_get_request",
               "connection_id": connection(),
               "params": {"fail_on_errors": "true", "url": url, "querystring": query or {}}})
-    res = (r.get("results") or [{}])[0]
-    if res.get("status", 200) >= 300:
+    res = _first_result(r)
+    if _status(res) >= 300:
         raise RuntimeError(f"YouTube via Zapier: HTTP {res.get('status')} {str(res.get('body'))[:300]}")
     body = res.get("body")
-    return json.loads(body) if isinstance(body, str) else (body or {})
+    body = json.loads(body) if isinstance(body, str) and body.strip() else (body or {})
+    return body if isinstance(body, dict) else {}
 
 
 def find_upload(title):
@@ -178,7 +196,7 @@ def upload(path, title, description, tags, privacy="private", thumb=None, video_
             raise RuntimeError(f"thumbnail {os.path.basename(thumb)} is over YouTube's 2 MB limit")
         params["thumbnail"] = public_url(thumb, thumb_tag)  # fails loudly: a film never goes up without it
     r = _write("upload_video", "youtube_upload_video", params)
-    vid = (r.get("results") or [{}])[0].get("id")
+    vid = _first_result(r).get("id")
     if not vid:
         raise RuntimeError(f"Zapier upload returned no video id: {str(r)[:300]}")
     if on_id:

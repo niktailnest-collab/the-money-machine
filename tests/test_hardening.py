@@ -318,3 +318,60 @@ def test_a_number_heard_as_digits_still_matches_its_line(tmp_path):
     sf.write(str(tmp_path / "voice" / "S01.wav"), np.zeros(2400, np.float32), 24000)
     json.dump({"S01": {"heard": "$22,000."}}, open(tmp_path / "voice" / "qc.json", "w"))
     assert trailer.story_voices(sb, str(tmp_path))
+
+
+def test_a_video_youtube_has_no_numbers_for_keeps_its_last_results(monkeypatch, tmp_path):
+    from studio import analytics as A, variety, thumb_plan
+    led = {"videos": [{"slug": "a", "kind": "long", "title": "A", "made": "2026-12-01", "published": "2026-12-01",
+                       "youtube_id": "GONE", "recipe": {}, "results": {"views": 900, "avg_view_pct": 41}}]}
+    monkeypatch.setattr(variety, "load_ledger", lambda: led)
+    saved = []
+    monkeypatch.setattr(variety, "save_ledger", lambda l: saved.append(json.loads(json.dumps(l))))
+    monkeypatch.setattr(variety, "learn", lambda l: l)
+    monkeypatch.setattr(thumb_plan, "learn", lambda l: l)
+    monkeypatch.setattr(A, "token", lambda: "tok")
+    monkeypatch.setattr(A, "results_for", lambda tok, vid, pub: {"views": 0, "retention": []})
+    monkeypatch.setattr(A, "telegram", lambda m: None)
+    for name in ("thumb_lessons", "short_lessons"):
+        monkeypatch.setattr(A, name, lambda l: None)
+    monkeypatch.setattr(variety, "report", lambda l: "")
+    monkeypatch.setattr(variety, "choose", lambda l: {})
+    monkeypatch.setattr(thumb_plan, "thumb_scores", lambda l: {})
+    from studio import reach
+    monkeypatch.setattr(reach, "update", lambda *a: 0)
+    A.main()
+    assert saved[0]["videos"][0]["results"]["views"] == 900
+
+
+def test_ab_test_of_a_scheduled_film_starts_when_it_went_public(monkeypatch):
+    import datetime
+    from studio import abtest
+    monkeypatch.setattr(abtest, "other_thumb", lambda v, sb, st: ("u", "2"))
+    acts = []
+    monkeypatch.setattr(abtest, "set_thumb", lambda v, url: acts.append(url))
+    v = {"slug": "typingmind", "title": "T", "youtube_id": "Y", "published": "2026-12-18",
+         "publish_at": "2026-12-21T14:00:00Z"}
+    for i in range(0, 7):
+        abtest.step(v, None, {}, datetime.date(2026, 12, 18) + datetime.timedelta(days=i))
+    assert acts == [] and v["test"]["since"] == "2026-12-21"
+    abtest.step(v, None, {}, datetime.date(2026, 12, 25))
+    assert acts == ["u"]
+
+
+def test_zapier_odd_reply_shapes(monkeypatch):
+    from studio import zapier
+    monkeypatch.setattr(zapier, "connection", lambda: "C1")
+    replies = []
+    monkeypatch.setattr(zapier, "tool", lambda name, args: replies.pop(0))
+    replies[:] = [[{"status": "200", "body": "{\"items\": []}"}]]  # a bare list, the status as text
+    assert zapier.youtube_get("https://www.googleapis.com/youtube/v3/videos") == {"items": []}
+    replies[:] = [{"results": [{"status": "404", "body": "not found"}]}]
+    with pytest.raises(RuntimeError, match="404"):
+        zapier.youtube_get("https://www.googleapis.com/youtube/v3/videos")
+    replies[:] = [{"results": [{"status": 200, "body": ""}]}, {"results": "oops"}]
+    assert zapier.youtube_get("u") == {} and zapier.youtube_get("u") == {}
+    monkeypatch.setattr(zapier, "public_url", lambda p, tag=None: "https://files.invalid/x.mp4")
+    got, labels = [], []
+    monkeypatch.setattr(zapier, "finish", lambda *a, **k: labels.append(a[0]))
+    replies[:] = [[{"id": "VID1"}]]
+    assert zapier.upload("x.mp4", "T", "D", [], on_id=got.append) == "VID1" and got == ["VID1"] == labels
