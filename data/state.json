@@ -275,11 +275,12 @@
     "2026-12-20T04:04:32Z draft",
     "2026-12-20T04:33:05Z judge",
     "2026-12-20T04:37:28Z waiting_retry",
-    "2026-12-20T10:38:15Z judge"
+    "2026-12-20T10:38:15Z judge",
+    "2026-12-20T11:08:52Z draft"
    ],
-   "step": "judge",
-   "since": "2026-12-20T10:38:15Z",
-   "run": 50614391060,
+   "step": "draft",
+   "since": "2026-12-20T11:08:52Z",
+   "run": 50617334752,
    "waiting": null,
    "notes": "",
    "kaggle_args": [
@@ -288,8 +289,7 @@
     ""
    ],
    "fails": 0,
-   "quota_waits": 1,
-   "quota_told": true
+   "auto_rewrites": 1
   }
  },
  "offset": 49724889,
