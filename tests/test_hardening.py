@@ -419,3 +419,15 @@ def test_the_upload_step_can_reach_the_free_ai_for_its_themed_playlist():
     step = next(s for s in up["jobs"]["upload"]["steps"] if "studio/upload.py" in (s.get("run") or ""))
     env = set(step.get("env") or {})
     assert {"GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY"} <= env, env
+
+
+def test_the_builders_save_step_never_commits_a_feature_that_was_not_kept():
+    """A try writes its file into engine/extras before it is checked; if the run is killed (time limit, crash) the
+    file stays. The Save step ran `git add engine/extras`, so an unchecked feature was committed and every film loaded
+    it. Kept features are staged by studio/builder.py itself (git add <its path>)."""
+    import yaml
+    wf = yaml.safe_load(open(os.path.join(ROOT, ".github", "workflows", "builder.yml")))
+    save = next(s for s in wf["jobs"]["build"]["steps"] if s.get("name") == "Save")["run"]
+    assert "engine/extras" not in save.replace("git add -u engine/extras", "")
+    src = open(os.path.join(ROOT, "studio", "builder.py")).read()
+    assert 'subprocess.run(["git", "add", feat["path"]]' in src
