@@ -1,8 +1,4 @@
-2026-12-20T14:47:31
-reach: FAILED HTTPError {
-  "error": {
-    "code": 403,
-    "message": "YouTube Reporting API has not been used in project 757154178303 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubereporting.googleapis.com/overview?project=757154178303 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
-    "statu
+2026-12-20T14:56:53
+reach job: ce7c3b8e-fb6c-402e-a100-1e9243c99ef7 (channel_reach_basic_a1), new files read: 0, videos with data: 0
 typingmind: impressions, click %, watch % = (0, 0, 0)
 typingmind-trailer: impressions, click %, watch % = (0, 0, 0)
