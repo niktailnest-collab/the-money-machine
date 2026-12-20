@@ -51,8 +51,16 @@ def key():
     return os.environ.get("GEMINI_WATCH_KEY") or os.environ.get("GEMINI_API_KEY")
 
 
-def watch(video_id, short=False):
-    """Production notes for one public YouTube video, or None (no key, over the daily limit, unreadable)."""
+last_problem = ""  # why the last watch() returned None: "nokey" | "busy" (try again later) | "unreadable"
+
+
+def watch(video_id, short=False, quick=False):
+    """Production notes for one public YouTube video, or None (no key, over the daily limit, unreadable).
+    quick=True: one try per model and no waiting here - the strategist spreads its retries over the whole run
+    (20 Dec 2026: Gemini was busy for a few minutes and only 1 of 4 videos was watched). last_problem says why
+    a None came back, so a busy service is tried again later and an unwatchable video isn't."""
+    global last_problem
+    last_problem = "nokey"
     if not key():
         return None
     from studio import ai
@@ -66,8 +74,16 @@ def watch(video_id, short=False):
                                  "thinkingConfig": {"thinkingLevel": "low"}}}
     import time
     import urllib.error
-    for model, attempt in [(m, a) for m in [m for m in (ai.models("gemini") or ["gemini-3.6-flash"]) if "flash" in m][:3]
-                           for a in range(2)]:
+    try:
+        names = [m for m in (ai.models("gemini") or []) if "flash" in m][:3]
+    except Exception:
+        names = []
+    names = names or ["gemini-3.6-flash"]
+    plan = [(m, a) for m in names for a in range(1 if quick else 2)]
+    busy, k = False, 0
+    while k < len(plan):
+        model, attempt = plan[k]
+        k += 1
         if attempt:
             time.sleep(40 * attempt)  # (busy or per-minute limit: the free service asks us to wait a little)
         try:
@@ -77,16 +93,27 @@ def watch(video_id, short=False):
                                                          "x-goog-api-key": key(), "User-Agent": "mm"})
             r = json.loads(urllib.request.urlopen(req, timeout=180).read())
             text = "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"])
-            notes = json.loads(re.sub(r"^```(json)?|```$", "", text.strip()))
-            return clean(notes)
+            notes = clean(json.loads(re.sub(r"^```(json)?|```$", "", text.strip())))
+            if notes:
+                last_problem = ""
+                return notes
+            busy = True  # (an answer without the numbers: another model or a later try may do better)
         except urllib.error.HTTPError as e:
             print(f"[watcher] {video_id} with {model}: HTTP {e.code}", flush=True)
             if e.code == 400 and "thinkingConfig" in body["generationConfig"]:
                 body["generationConfig"].pop("thinkingConfig")  # (a model that doesn't take that setting)
-            if e.code not in (400, 429, 500, 503):
+                plan.insert(k, (model, 0))
                 continue
+            if e.code in (429, 500, 502, 503, 504):
+                busy = True
+                continue
+            if e.code in (400, 403, 404):  # private, removed or not watchable: no point trying again
+                last_problem = "unreadable"
+                return None
         except Exception as e:
+            busy = True  # (timeouts, cut-off answers)
             print(f"[watcher] {video_id} with {model}: {type(e).__name__} {str(e)[:120]}", flush=True)
+    last_problem = "busy" if busy else "unreadable"
     return None
 
 

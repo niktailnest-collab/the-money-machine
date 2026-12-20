@@ -92,7 +92,7 @@ def on_screen(b, sb):
     return "; ".join(parts)
 
 
-def drop_lessons(video, res):
+def drop_lessons(video, res, prev=None):
     """Find the steepest drops in the retention curve (after the first 5%) and describe what was on screen."""
     tl_path = os.path.join(ROOT, "data", "timelines", f"{video['slug']}.json")
     curve = res.get("retention", [])
@@ -114,9 +114,20 @@ def drop_lessons(video, res):
             where.append(f"at {int(t // 60)}:{int(t % 60):02d} ({on_screen(b, sb)}): {d:.1%} of viewers left")
     if not where:
         return None
-    return ask_ai("A YouTube video lost viewers at these moments:\n" + "\n".join(where) +
-                  f"\nThe video's format: {json.dumps(video['recipe'])}.\nWrite ONE short, concrete rule (max 20 words) "
-                  "for the script writer to avoid this next time. No preamble.", max_tokens=80)
+    res["drops"] = where  # (kept with the results: the strategist judges its trials by where viewers left)
+    if prev and [w.split(" (")[0] for w in where] == [str(w).split(" (")[0] for w in prev]:
+        return None  # (same moments as last week: no new lesson, so one film can't crowd out the others)
+    prompt = ("A YouTube video lost viewers at these moments:\n" + "\n".join(where) +
+              f"\nThe video's format: {json.dumps(video.get('recipe') or {})}.\nWrite ONE short, concrete rule (max 20 "
+              "words) for the script writer to avoid this next time. Honest storytelling only: no clickbait, no "
+              "advice to viewers. No preamble.")
+    try:  # (the studio's AI chain, with live model names; notify.ask_ai's fixed names may be retired)
+        from studio import ai
+        text = ai.generate(prompt, max_tokens=200)
+    except Exception as e:
+        print(f"[analytics] drop lesson: {type(e).__name__}", flush=True)
+        text = ask_ai(prompt, max_tokens=80)
+    return str(text or "").strip().strip('"').split("\n")[0][:240] or None
 
 
 def thumb_lessons(led):
@@ -213,10 +224,14 @@ def main():
             if not v.get("youtube_id"):
                 continue
             try:
+                prev = (v.get("results") or {}).get("drops")
                 v["results"] = results_for(tok, v["youtube_id"], v.get("published", v["made"]))
                 if v.get("kind", "long") != "long":
-                    continue  # Shorts: their results feed tool_shorts' format learning, not the film lessons
-                lesson = drop_lessons(v, v["results"])
+                    st = short_story(v)  # Shorts teach the Short writer (short_lessons below), not the film lessons
+                    if st and st.get("still_watching_at_3s") is not None:
+                        v["results"]["drops"] = [f"still watching at 3 s: {st['still_watching_at_3s']:.0%}"]
+                    continue
+                lesson = drop_lessons(v, v["results"], prev)
                 if lesson and lesson.strip() not in led.setdefault("lessons", []):
                     led["lessons"].append(lesson.strip())
             except Exception as e:

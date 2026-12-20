@@ -2,6 +2,8 @@ name: Film - upload to YouTube
 
 # episodes/UPLOAD: line 1 = episode slug, line 2 = film release tag (film-<slug>-N),
 # line 3 = thumbnails release tag (thumbs-<slug>-N, optional).
+# timeline.json and short_timeline.json (what was on screen when) are kept in data/timelines by upload.py, for the
+# weekly learners (studio/analytics.py: where film and Short viewers left).
 on:
   workflow_dispatch:
   push:
@@ -29,7 +31,7 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           mkdir -p film
-          gh release download "$TAG" --repo ${{ github.repository }} -D film -p "*.mp4" -p "*.txt" -p "*.png" -p "timeline.json"
+          gh release download "$TAG" --repo ${{ github.repository }} -D film -p "*.mp4" -p "*.txt" -p "*.png" -p "*timeline.json"
           if [ -n "$TTAG" ]; then gh release download "$TTAG" --repo ${{ github.repository }} -D film -p "thumbnail*.png" -p "thumbnail*.jpg" --clobber; fi
           ls -la film
       - name: Upload

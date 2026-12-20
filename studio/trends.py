@@ -1,14 +1,16 @@
-"""Every week: what is working on similar channels right now, turned into notes the studio can use.
+"""Every week (Mondays, trends.yml): what is working on similar channels right now, turned into notes the studio can use.
 
 Owner, 16 Dec 2026: "check the trends, what is working on other channels, and see what is best for the channel
 without deviating it too much."
 
-- Searches YouTube (Data API, the owner's YT_* keys) for videos from the last 30 days on founder / AI-business
-  stories, then ranks them by views relative to the channel's size (an "outlier" did unusually well for its size).
+- Searches YouTube (Data API, the owner's YT_* keys) for videos and Shorts from the last 30 days - in the channel's
+  general words plus the last brief's own search terms, so the search moves with the times - keeps the ones about
+  people building businesses, and ranks them by views relative to the channel's size (an "outlier").
 - The free AI reads the top ones (titles, lengths, channels) and writes data/trends.json:
   subjects worth a story, title and hook patterns, typical lengths, thumbnail notes, things to avoid.
-- Used by: research.topics (trending people get priority), the script writer's spine (title/hook notes, as
-  "adapt, never copy") and the thumbnail planner. The channel's own identity always wins: real AI-era founder
+- Used by: research.topics (the brief, its search terms and trending people decide which stories are looked for),
+  the script writer's spine (title/hook notes, as "adapt, never copy"), the Short writer (Shorts openings), the
+  thumbnail planner, and the strategist's scout (the same search). The channel's own identity always wins: real AI-era founder
   journeys, character-driven animated dramatisation, facts from public sources, no advice, no clickbait lies.
 - Sends the owner a 3-line summary on Telegram.
 
@@ -50,6 +52,8 @@ Return JSON:
   "length": "...",               (typical length of the top long videos)
   "thumbnails": "...",           (what the titles/channels suggest about thumbnail text; one or two sentences)
   "avoid": ["..."],              (things that clash with our identity or YouTube's rules, e.g. income-claim bait)
+  "short_hooks": ["..."],        (2-4 kinds of first-3-seconds openings and endings that work in the SHORTS below,
+                                  in general terms; [] if there are no Shorts)
   "story_brief": "...",          (3-4 sentences: which kinds of people's stories are rising RIGHT NOW in these
                                   videos - who they are, the AI tools and platforms in the spotlight, the angle
                                   viewers respond to - and what seems to be fading. Read it from the videos below
@@ -66,7 +70,10 @@ LAST TIME'S BRIEF (to see what changed, not to keep):
 {last_brief}
 
 VIDEOS:
-{videos}"""
+{videos}
+
+SHORTS (vertical, under 3 minutes):
+{shorts}"""
 
 
 def get(tok, path, **params):
@@ -81,14 +88,41 @@ def minutes(iso):
     return round(h * 60 + m + s / 60, 1)
 
 
-def collect(tok):
+NICHE = re.compile(r"\bbuil[dt]|\bfounder|\bstart-?up|\bsaas\b|\brevenue|\bmrr\b|\barr\b|\bbootstrap|"
+                   r"\bindie|\bsolo\b|\bbusiness|\bcompany|\bmillion|\$\s?\d|₹\s?\d|\blaunch|\bapp\b|"
+                   r"\bside project|\bone[- ]person|\bentrepreneur|\bincome|\bprofit|\bcustomers?\b", re.I)
+
+
+def niche(v, names=()):
+    """Is this video about someone building a business (our niche), not e.g. a hacking tool explainer? The words are
+    the channel's identity (people building with AI); WHO is never fixed: this week's trending names also count."""
+    t = v.get("title", "")
+    return bool(NICHE.search(t)) or any(n and n.lower() in t.lower() for n in names)
+
+
+def is_short(v):
+    """A YouTube Short: up to a minute, or up to 3 minutes and tagged #shorts (YouTube's limit since Oct 2024)."""
+    m = v.get("minutes") or 0
+    return m <= 1.05 or (m <= 3 and "#short" in (v.get("title", "") + " " + v.get("tags", "")).lower())
+
+
+def queries():
+    """What to search YouTube for: the channel's identity in general words, plus the latest brief's own search
+    terms (rewritten every week from what's rising), so what we watch moves with the times."""
+    fresh = [q for q in notes("searches").split("|") if q.strip()][:6]
+    return list(dict.fromkeys(fresh + QUERIES))[:10]
+
+
+def collect(tok, shorts=False):
+    """Recent niche videos ranked by views relative to their channel's size. shorts=True: the niche's Shorts."""
     since = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=30)).strftime(
         "%Y-%m-%dT%H:%M:%SZ")
     ids = []
-    for q in QUERIES:
+    for q in (queries()[:5] if shorts else queries()):
         try:
-            r = get(tok, "search", part="id", q=q, type="video", order="viewCount", publishedAfter=since,
-                    relevanceLanguage="en", maxResults=15)
+            extra = {"videoDuration": "short"} if shorts else {}
+            r = get(tok, "search", part="id", q=q + (" #shorts" if shorts else ""), type="video", order="viewCount",
+                    publishedAfter=since, relevanceLanguage="en", maxResults=15, **extra)
             ids += [i["id"]["videoId"] for i in r.get("items", []) if i.get("id", {}).get("videoId")]
         except Exception as e:
             print(f"[trends] search '{q}': {type(e).__name__}", flush=True)
@@ -102,16 +136,20 @@ def collect(tok):
     chans = list(chans)
     for k in range(0, len(chans), 50):
         r = get(tok, "channels", part="statistics", id=",".join(chans[k:k + 50]))
-        subs.update({c["id"]: int(c["statistics"].get("subscriberCount") or 0) for c in r.get("items", [])})
+        subs.update({c["id"]: (None if c["statistics"].get("hiddenSubscriberCount")  # (unknown size: can't rank)
+                               else int(c["statistics"].get("subscriberCount") or 0)) for c in r.get("items", [])})
     out = []
     for v in vids:
         views = int(v["statistics"].get("viewCount") or 0)
-        sub = subs.get(v["snippet"]["channelId"], 0)
+        sub = subs.get(v["snippet"]["channelId"])
+        if sub is None:
+            continue
         th = v["snippet"].get("thumbnails", {})
         out.append({"id": v["id"], "channel_id": v["snippet"]["channelId"],
                     "thumb": (th.get("maxres") or th.get("high") or th.get("medium") or {}).get("url", ""),
                     "published": v["snippet"].get("publishedAt", "")[:10],
                     "title": v["snippet"]["title"], "channel": v["snippet"]["channelTitle"], "views": views,
+                    "tags": " ".join(v["snippet"].get("tags") or [])[:200],
                     "subscribers": sub, "minutes": minutes(v["contentDetails"]["duration"]),
                     "outlier": round(views / max(sub, 1000), 2)})
     return sorted(out, key=lambda x: -x["outlier"])
@@ -122,27 +160,44 @@ def refresh():
     if not tok:
         print("[trends] no YouTube keys (YT_CLIENT_ID/SECRET/REFRESH_TOKEN): skipped", flush=True)
         return None
-    vids = [v for v in collect(tok) if v["minutes"] >= 1.5][:30]  # Shorts tell us little about long films
+    names = [x.split(" (")[0] for x in notes("topics").split("; ") if x]
+    got = [v for v in collect(tok) if niche(v, names)]
+    vids = [v for v in got if v["minutes"] >= 1.5][:30]  # long videos: what works for films
+    try:  # the niche's Shorts too (our trailer Shorts have their own script: owner, 19 Dec 2026)
+        shorts = [v for v in collect(tok, shorts=True) if is_short(v) and niche(v, names)][:12]
+    except Exception as e:
+        shorts = []
+        print(f"[trends] Shorts search: {type(e).__name__}", flush=True)
+    shorts = shorts or [v for v in got if is_short(v)][:12]
     if len(vids) < 5:
-        print(f"[trends] only {len(vids)} videos found: keeping last month's notes", flush=True)
+        print(f"[trends] only {len(vids)} videos found: keeping last time's notes", flush=True)
         return None
     text = "\n".join(f"- {v['title']} | {v['channel']} | {v['views']} views, {v['subscribers']} subs, "
                      f"{v['minutes']} min, outlier x{v['outlier']}" for v in vids)
+    stext = "\n".join(f"- {v['title']} | {v['channel']} | {v['views']} views, {v['subscribers']} subs, "
+                      f"outlier x{v['outlier']}" for v in shorts) or "none found"
     try:
         last_brief = json.load(open(OUT, encoding="utf-8")).get("story_brief", "") if os.path.exists(OUT) else ""
     except ValueError:
         last_brief = ""
-    r = ai.generate(PROMPT.format(identity=IDENTITY, videos=text, audience=audience(tok) or "none yet",
+    r = ai.generate(PROMPT.format(identity=IDENTITY, videos=text, shorts=stext, audience=audience(tok) or "none yet",
                                   today=datetime.date.today().isoformat(),
                                   last_brief=last_brief or "none"), want_json=True, max_tokens=3000, job="bulk")
-    if not isinstance(r.get("story_brief"), str):
+    if not isinstance(r, dict):
+        return None
+    if not isinstance(r.get("story_brief"), str) or not r["story_brief"].strip():
         r["story_brief"] = last_brief
-    r["search_terms"] = [s[:90] for s in (r.get("search_terms") or []) if isinstance(s, str) and s.strip()][:6]
-    names = text.lower()
+    year = str(datetime.date.today().year)  # (an AI writing from memory puts old years in: always search for now)
+    r["search_terms"] = [re.sub(r"\b20\d\d\b", year, s)[:90] for s in (r.get("search_terms") or [])
+                         if isinstance(s, str) and s.strip()][:6]
+    names = (text + stext).lower()
+    r["short_hooks"] = [x[:200] for x in (r.get("short_hooks") or []) if isinstance(x, str) and x.strip()][:4]
     r["subjects"] = [s for s in r.get("subjects", []) if isinstance(s, dict) and s.get("name")
                      and s["name"].lower() in names][:8]  # only people who really appear in the results
     r["month"] = datetime.date.today().isoformat()[:7]
+    r["updated"] = datetime.date.today().isoformat()
     r["top"] = vids[:10]
+    r["top_shorts"] = shorts[:6]
     json.dump(r, open(OUT, "w"), indent=1, ensure_ascii=False)
     if r.get("summary"):
         notify.telegram("📈 Weekly trend check: " + r["summary"][:600])
@@ -172,7 +227,9 @@ def audience(tok):
 
 
 def notes(kind):
-    """Short notes for one consumer: "topics", "writer" or "thumbnails" ('' when there are none)."""
+    """Short notes for one consumer ('' when there are none): "topics" (trending people), "writer" (title and hook
+    patterns for the film's spine), "short" (Shorts openings for the Short writer), "thumbnails", "brief" (which
+    stories to look for now) and "searches" (the brief's web searches, in this year's words)."""
     try:
         return _notes(kind)
     except Exception as e:  # a bad trends file must never stop stories, scripts or thumbnails
@@ -197,6 +254,10 @@ def _notes(kind):
                 + (". Avoid: " + "; ".join(t.get("avoid", [])[:4]) if t.get("avoid") else "")) if parts else ""
     if kind == "thumbnails":
         return t.get("thumbnails", "")
+    if kind == "short":  # the Short writer (studio/short_plan.py write_story)
+        sh = strs("short_hooks")[:3]
+        return ("What works in similar Shorts this week (adapt to our style, never copy): " + "; ".join(sh)
+                + (". Avoid: " + "; ".join(t.get("avoid", [])[:3]) if t.get("avoid") else "")) if sh else ""
     if kind == "brief":  # which stories to look for now (rewritten every refresh: nothing about it is fixed)
         return t.get("story_brief", "") if isinstance(t.get("story_brief"), str) else ""
     if kind == "searches":  # (an AI writing from memory puts old years in: always search for now)

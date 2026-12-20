@@ -25,6 +25,7 @@ The playbook reaches the work through notes(kind): the script writer (hooks, str
 the title and thumbnail planner, and the voices (energy within safe bounds).
 
 python studio/strategist.py scout      -> refresh the study queue (needs YouTube keys)
+python studio/strategist.py watch      -> watch the queue's videos (picture + sound, Gemini) into data/study/watched.json
 python studio/strategist.py decide     -> study the transcripts (data/study/transcripts.json) and update the playbook
 python studio/strategist.py show       -> print the playbook
 """
@@ -44,6 +45,7 @@ from studio import ai  # noqa: E402
 PLAYBOOK = os.path.join(ROOT, "data", "playbook.json")
 QUEUE = os.path.join(ROOT, "data", "study_queue.json")
 STUDY = os.path.join(ROOT, "data", "study")
+WATCHED = os.path.join(STUDY, "watched.json")  # production notes by video id (studio/watcher.py), kept between runs
 MAX_TRIALS = 3
 AREAS = ("hook", "structure", "script", "title", "thumbnail", "voice", "short", "style")  # short: our Shorts' own scripts
 
@@ -69,25 +71,38 @@ def save_playbook(pb):
 
 
 # ------------------------------------------------------------------ 1. scout
-def scout(n=8):
-    """Best recent videos in the niche + our own published films -> data/study_queue.json."""
+def scout(n=8, n_shorts=3):
+    """Best recent videos in the niche + our own published films -> data/study_queue.json.
+    "Best" = an outlier: many views for the size of its channel (views / subscribers), so a small channel's hit
+    teaches more than a big channel's ordinary video. Only videos about people building businesses (the niche), and
+    the niche's best Shorts from their own search (they rarely show up among long videos)."""
     from studio import trends, variety
     vids = []
     try:
         from studio.analytics import token
         tok = token()
         if tok:
-            got = trends.collect(tok)
+            names = [x.split(" (")[0] for x in trends.notes("topics").split("; ") if x]
+            got = [v for v in trends.collect(tok) if trends.niche(v, names)]
             vids = [v for v in got if v["minutes"] >= 4][:n]
             # (owner, 19 Dec 2026: Shorts learn too) - the niche's best Shorts, studied the same way
-            vids += [dict(v, short=True) for v in got if v["minutes"] <= 1.05][:3]
+            try:
+                shorts = [v for v in trends.collect(tok, shorts=True) if trends.is_short(v) and trends.niche(v, names)]
+            except Exception as e:
+                shorts = []
+                print(f"[strategist] Shorts scouting: {type(e).__name__}", flush=True)
+            seen = set()
+            for v in sorted(shorts + [v for v in got if trends.is_short(v)], key=lambda x: -x["outlier"]):
+                if v["id"] not in seen and len(seen) < n_shorts:
+                    seen.add(v["id"])
+                    vids.append(dict(v, short=True))
     except Exception as e:
         print(f"[strategist] scouting failed: {type(e).__name__} {e}", flush=True)
+    led = variety.load_ledger()["videos"]
     ours = [{"id": v["youtube_id"], "title": v.get("title", ""), "channel": "ours", "slug": v["slug"]}
-            for v in variety.load_ledger()["videos"]
-            if v.get("kind", "long") == "long" and v.get("youtube_id")][-3:] + \
+            for v in led if v.get("kind", "long") == "long" and v.get("youtube_id")][-3:] + \
         [{"id": v["youtube_id"], "title": v.get("title", ""), "channel": "ours", "slug": v["slug"], "short": True}
-         for v in variety.load_ledger()["videos"] if v.get("kind") == "short" and v.get("youtube_id")][-2:]
+         for v in led if v.get("kind") == "short" and v.get("youtube_id")][-2:]
     q = {"made": datetime.date.today().isoformat(), "videos": [
         {k: v.get(k) for k in ("id", "title", "channel", "views", "subscribers", "minutes", "outlier", "thumb", "short")}
         for v in vids] + ours}
@@ -127,49 +142,146 @@ def measure(lines):
 
 WATCH_PER_WEEK = 8  # (about 30 minutes of the free 8 hours a day)
 WATCH_BUDGET_S = 40 * 60  # watching never holds the weekly study up longer than this
+RETRY_WAITS = (60, 180, 420)  # a busy Gemini is tried again later in the run, not given up on (20 Dec 2026: 1 of 4)
+CACHE_DAYS = 120  # a video already watched in an earlier week isn't watched again
 
 
-def study(transcripts):
-    q = json.load(open(QUEUE)) if os.path.exists(QUEUE) else {"videos": []}
-    notes, watched, watch_fails, started = [], 0, 0, time.time()
-    for v in q["videos"]:
-        t = transcripts.get(v["id"], {})
-        lines = t.get("lines") or []
-        if len(lines) < 5:
-            continue
-        wpm, sent, text = measure(lines)
-        opening = "\n".join(f"[{x['t']:.0f}s] {x['text']}" for x in lines)[:6000]
-        imgs = []
-        if v.get("thumb"):
+def priority(videos):
+    """The order to watch in: the strongest outliers first, taking turns between their films, their Shorts and
+    ours (ours are needed to compare), so a short watching window still covers the most useful videos."""
+    key = lambda v: -(v.get("outlier") or 0)  # noqa: E731
+    groups = [sorted([v for v in videos if v.get("channel") != "ours" and not v.get("short")], key=key),
+              sorted([v for v in videos if v.get("channel") != "ours" and v.get("short")], key=key),
+              [v for v in videos if v.get("channel") == "ours" and not v.get("short")][::-1],
+              [v for v in videos if v.get("channel") == "ours" and v.get("short")][::-1]]
+    out = []
+    while any(groups):
+        for g in groups:
+            if g:
+                out.append(g.pop(0))
+    return out
+
+
+def watched_before():
+    """Production notes of videos watched in earlier weeks (data/study/<date>.json), by video id."""
+    out = {}
+    if not os.path.isdir(STUDY):
+        return out
+    cut = (datetime.date.today() - datetime.timedelta(days=CACHE_DAYS)).isoformat()
+    try:  # this week's early watching (`strategist.py watch`, while Kaggle reads the transcripts)
+        for vid, p in json.load(open(WATCHED, encoding="utf-8")).items():
+            if isinstance(p, dict) and str(p.get("watched", "")) >= cut:
+                out[vid] = p
+    except (OSError, ValueError, AttributeError):
+        pass
+    for f in sorted(os.listdir(STUDY)):
+        if re.fullmatch(r"\d{4}-\d\d-\d\d\.json", f) and f[:10] >= cut:
             try:
-                imgs = [urllib.request.urlopen(v["thumb"], timeout=30).read()]
-            except Exception:
+                for n in json.load(open(os.path.join(STUDY, f), encoding="utf-8")):
+                    if isinstance(n, dict) and isinstance(n.get("production"), dict):
+                        out[n.get("id")] = dict(n["production"], watched=n["production"].get("watched") or f[:10])
+            except (OSError, ValueError):
                 pass
-        try:
-            b = ai.generate(BREAKDOWN.format(title=v.get("title", ""), channel=v.get("channel", ""),
-                                             minutes=v.get("minutes", "?"), views=v.get("views", "?"),
-                                             outlier=v.get("outlier", "?"), wpm=wpm, sent=sent, opening=opening),
-                            want_json=True, max_tokens=1800, images=imgs or None)
-        except Exception as e:
-            print(f"[strategist] {v['id']}: {type(e).__name__}", flush=True)
-            continue
-        if isinstance(b, dict):
-            b.update(id=v["id"], title=v.get("title"), channel=v.get("channel"), wpm=wpm, sentence_words=sent,
-                     outlier=v.get("outlier"), short=bool(v.get("short")))
-            if watched < WATCH_PER_WEEK and watch_fails < 3 and time.time() - started < WATCH_BUDGET_S:
-                # how it's made, from its picture and sound (studio/watcher.py); a busy day stops early
+    return out
+
+
+def watch_all(videos, sleep=None, clock=None, between=None):
+    """Production notes (studio/watcher.py) for as many of the videos as the free service allows, best first.
+    A busy answer puts the video back in line for a later round (after RETRY_WAITS, while other work runs in
+    `between`); a video that can't be watched (private, removed) is skipped; earlier weeks' notes are reused."""
+    from studio import watcher
+    sleep, clock = sleep or time.sleep, clock or time.time
+    got, start = {}, clock()
+    old = watched_before()
+    line = []
+    for v in priority(videos):
+        if v["id"] in old:
+            got[v["id"]] = old[v["id"]]
+        else:
+            line.append(v)
+    fresh = 0
+    for rnd in range(len(RETRY_WAITS) + 1):
+        if rnd == 1 and between:
+            between()
+        if not line or fresh >= WATCH_PER_WEEK:
+            break
+        if rnd:
+            wait = RETRY_WAITS[rnd - 1]
+            if clock() - start + wait > WATCH_BUDGET_S:
+                break
+            print(f"[strategist] {len(line)} video(s) to watch again in {wait}s (the service was busy)", flush=True)
+            sleep(wait)
+        later = []
+        for v in line:
+            if fresh >= WATCH_PER_WEEK or clock() - start > WATCH_BUDGET_S:
+                later.append(v)
+                continue
+            try:
+                prod = watcher.watch(v["id"], short=bool(v.get("short")), quick=True)
+            except Exception as e:
+                prod = None
+                watcher.last_problem = "busy"
+                print(f"[strategist] watching {v['id']}: {type(e).__name__}", flush=True)
+            if prod:
+                got[v["id"]] = dict(prod, watched=datetime.date.today().isoformat())
+                fresh += 1
+            elif watcher.last_problem == "nokey":
+                return got
+            elif watcher.last_problem == "busy":
+                later.append(v)
+        line = later
+    if between and rnd == 0:
+        between()
+    print(f"[strategist] watched {fresh} new + {len(got) - fresh} from earlier weeks; {len(line)} not reached",
+          flush=True)
+    return got
+
+
+def study(transcripts, sleep=None, clock=None):
+    """A breakdown per video: from what was said (transcripts from Kaggle) and from how it's made (watched by
+    Gemini, picture and sound). A video with no transcript still counts when it could be watched."""
+    q = json.load(open(QUEUE)) if os.path.exists(QUEUE) else {"videos": []}
+    notes = []
+
+    def breakdowns():
+        for v in q["videos"]:
+            t = transcripts.get(v["id"], {})
+            lines = t.get("lines") or []
+            if len(lines) < 5:
+                continue
+            wpm, sent, text = measure(lines)
+            opening = "\n".join(f"[{x['t']:.0f}s] {x['text']}" for x in lines)[:6000]
+            imgs = []
+            if v.get("thumb"):
                 try:
-                    from studio import watcher
-                    prod = watcher.watch(v["id"], short=bool(v.get("short")))
-                except Exception as e:
-                    prod = None
-                    print(f"[strategist] watching {v['id']}: {type(e).__name__}", flush=True)
-                if prod:
-                    b["production"] = prod
-                    watched += 1
-                else:
-                    watch_fails += 1
-            notes.append(b)
+                    imgs = [urllib.request.urlopen(v["thumb"], timeout=30).read()]
+                except Exception:
+                    pass
+            try:
+                b = ai.generate(BREAKDOWN.format(title=v.get("title", ""), channel=v.get("channel", ""),
+                                                 minutes=v.get("minutes", "?"), views=v.get("views", "?"),
+                                                 outlier=v.get("outlier", "?"), wpm=wpm, sent=sent, opening=opening),
+                                want_json=True, max_tokens=1800, images=imgs or None)
+            except Exception as e:
+                print(f"[strategist] {v['id']}: {type(e).__name__}", flush=True)
+                continue
+            if isinstance(b, dict):
+                b.update(id=v["id"], title=v.get("title"), channel=v.get("channel"), wpm=wpm, sentence_words=sent,
+                         outlier=v.get("outlier"), short=bool(v.get("short")))
+                notes.append(b)
+
+    prod = watch_all(q["videos"], sleep=sleep, clock=clock, between=breakdowns)
+    have = {n["id"] for n in notes}
+    for n in notes:
+        if n["id"] in prod:
+            n["production"] = prod[n["id"]]
+    for v in q["videos"]:  # no words, but watched: how it opens and how it's made still teach
+        if v["id"] in prod and v["id"] not in have:
+            p = prod[v["id"]]
+            notes.append({"id": v["id"], "title": v.get("title"), "channel": v.get("channel"),
+                          "outlier": v.get("outlier"), "short": bool(v.get("short")), "from": "watched only",
+                          "hook": p.get("first_10_seconds", ""), "voice": p.get("delivery", ""),
+                          "why_it_works": p.get("standout", ""), "production": p})
     return notes
 
 
@@ -197,9 +309,9 @@ Decide what to change. Rules for you:
   within these limits: {style_bounds}. Small steps (never more than half-way to a limit at once). Only if no other
   style rule is on trial. Never propose a style rule from one video alone.
 - Keep or drop a trial only from the results of the videos that used it ("rules_tried"), compared with ours that
-  didn't: films judge film rules and "style" rules (watch time, where viewers leave); Shorts ("kind": "short")
-  judge "short" rules (how much of the Short people watched, subscribers per 1,000 views). Too few results yet:
-  leave it on trial.
+  didn't: films judge film rules and "style" rules (watch time, where viewers leave; each film's "style" shows the
+  settings it used); Shorts ("kind": "short") judge "short" rules (how much of the Short people watched,
+  subscribers per 1,000 views). Fewer views than min_views_to_judge: too early, leave it on trial.
 - voice: you may nudge delivery energy within bounds (narrator 0.45-0.8, characters 0.6-0.9; default 0.6/0.75)
   if the evidence says our delivery feels flat or over-acted.
 
@@ -221,17 +333,48 @@ Return JSON:
            why, and what our last trials did. No jargon."}}"""
 
 
+MIN_VIEWS_TO_JUDGE = 100  # a trial is only "kept" once a video that used it has at least this many views
+
+
+def rules_of(v, led_by_slug):
+    """The playbook rules a video was made with. A trailer Short ("<film>-trailer") is written with its film's
+    rules, but its ledger entry only appears at upload, after the film's rules were recorded: take the film's."""
+    if v.get("playbook_rules"):
+        return v["playbook_rules"]
+    if v.get("kind") == "short" and v["slug"].endswith("-trailer"):
+        return (led_by_slug.get(v["slug"][:-len("-trailer")]) or {}).get("playbook_rules", [])
+    return []
+
+
 def our_results():
     from studio import variety
+    led = variety.load_ledger()["videos"]
+    by = {v["slug"]: v for v in led}
     out = []
-    for v in variety.load_ledger()["videos"]:
+    for v in led:
         if v.get("youtube_id"):  # films AND Shorts (20 Dec 2026: "short" rules are judged by Shorts' results)
             r = v.get("results", {})
-            out.append({"slug": v["slug"], "kind": v.get("kind", "long"), "title": v.get("title"),
-                        "rules_tried": v.get("playbook_rules", []),
-                        "views": r.get("views"), "avg_watched_pct": r.get("avg_view_pct"), "ctr": r.get("ctr"),
-                        "subs_per_1k": r.get("subs_per_1k"), "score": r.get("score"), "drops": r.get("drops")})
+            o = {"slug": v["slug"], "kind": v.get("kind", "long"), "title": v.get("title"),
+                 "rules_tried": rules_of(v, by),
+                 "views": r.get("views"), "avg_watched_pct": r.get("avg_view_pct"), "ctr": r.get("ctr"),
+                 "subs_per_1k": r.get("subs_per_1k"), "score": r.get("score"), "drops": r.get("drops")}
+            if o["kind"] != "short":  # (the camera / sound / graphics settings it was made with, for "style" rules)
+                try:
+                    from engine import style
+                    sb = json.load(open(os.path.join(ROOT, "episodes", v["slug"], "storyboard.json"),
+                                        encoding="utf-8"))
+                    o["style"] = style.of(sb)
+                except (OSError, ValueError):
+                    pass
+            out.append(o)
     return [o for o in out if o["kind"] != "short"][-6:] + [o for o in out if o["kind"] == "short"][-6:]
+
+
+def judged(rule, results):
+    """Has a video made with this rule been seen by enough people to judge it? ("short" rules: by a Short)."""
+    want = "short" if rule.get("area") == "short" else "long"
+    return any(rule["id"] in (o.get("rules_tried") or []) and (o.get("kind") == "short") == (want == "short")
+               and (o.get("views") or 0) >= MIN_VIEWS_TO_JUDGE for o in results)
 
 
 def decide(transcripts):
@@ -260,16 +403,19 @@ def decide(transcripts):
                                   ours_style=json.dumps(watcher.ours_now()),
                                   style_bounds=json.dumps({k: [style.BOUNDS[k], style.DESCRIBE[k]] for k in style.BOUNDS}),
                                   theirs=json.dumps(theirs, ensure_ascii=False)[:14000],
-                                  ours=json.dumps({"breakdowns": ours, "results": our_results()},
+                                  ours=json.dumps({"breakdowns": ours, "results": our_results(),
+                                                   "min_views_to_judge": MIN_VIEWS_TO_JUDGE},
                                                   ensure_ascii=False)[:6000],
                                   playbook=json.dumps(active, ensure_ascii=False)[:5000]),
                     want_json=True, max_tokens=3000, strong=True)
     if not isinstance(r, dict):
         return pb
     ids = {x["id"] for x in pb["rules"]}
+    results = our_results()
     for x in pb["rules"]:
-        if x["id"] in (r.get("keep") or []) and x.get("status") == "trial" and x.get("tried_in"):
-            x["status"] = "kept"  # (only after it was actually used in a film)
+        if x["id"] in (r.get("keep") or []) and x.get("status") == "trial" and x.get("tried_in") \
+                and judged(x, results):
+            x["status"] = "kept"  # (only after a video made with it was seen by enough people to tell)
         if x["id"] in (r.get("drop") or []) and x.get("status") in ("trial", "kept"):
             x["status"], x["dropped"] = "dropped", week
     n = len(pb["rules"])
@@ -396,7 +542,9 @@ def fit(pb=None):
 
 
 def notes(kind):
-    """Playbook rules for one consumer ('' if none). kind: writer | title | thumbnail."""
+    """Playbook rules for one consumer ('' if none). kind: writer (the film's plan: screenwriter spine) | chapter
+    (each chapter's lines) | title (spine + abtest's second title) | thumbnail (thumb_plan) | short (short_plan's
+    Short script). "style" rules act through their knobs (engine/style.py), "voice" also through voice_energy()."""
     try:
         pb = load_playbook()
         rules = shown(pb, kind)
@@ -412,7 +560,8 @@ def notes(kind):
 def shown(pb, kind):
     """The rules a consumer actually gets (the newest 8 of its areas) - also what a film is credited with."""
     areas = {"writer": ("hook", "structure", "script", "voice"), "title": ("title",), "thumbnail": ("thumbnail",),
-             "short": ("short",), "style": ("style",)}[kind]
+             "short": ("short",), "style": ("style",),
+             "chapter": ("script", "voice")}[kind]  # (line-level rules, given to every chapter's writer too)
     return [r for r in pb["rules"] if r.get("status") in ("trial", "kept") and r.get("area") in areas][-8:]
 
 
@@ -445,6 +594,18 @@ if __name__ == "__main__":
     a = sys.argv[1] if len(sys.argv) > 1 else "show"
     if a == "scout":
         scout()
+    elif a == "watch":  # watch the queue's videos while Kaggle reads their words (more time for a busy service)
+        q = json.load(open(QUEUE)) if os.path.exists(QUEUE) else {"videos": []}
+        got = watch_all(q["videos"])
+        os.makedirs(STUDY, exist_ok=True)
+        old = {}
+        try:
+            old = json.load(open(WATCHED, encoding="utf-8"))
+        except (OSError, ValueError):
+            pass
+        cut = (datetime.date.today() - datetime.timedelta(days=CACHE_DAYS)).isoformat()
+        keep = {k: v for k, v in dict(old, **got).items() if isinstance(v, dict) and str(v.get("watched", "")) >= cut}
+        json.dump(keep, open(WATCHED, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     elif a == "fit":  # check the rules on trial against what the engine can do (also run after every decide)
         save_playbook(fit())
     elif a == "decide":

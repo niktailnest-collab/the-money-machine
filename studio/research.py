@@ -28,14 +28,19 @@ def norm(s):
     return re.sub(r"[^a-z0-9$%.,' ]+", " ", re.sub(r"\s+", " ", s)).strip()
 
 
+FALLBACK_SEARCHES = ["solo founder AI app revenue interview", "AI startup bootstrapped founder story",
+                     "built an AI product revenue interview", "AI business founder how we built it"]
+FALLBACK_HN = ["AI revenue solo", "Show HN AI made", "my AI SaaS MRR"]
+
+
 def topics(n=8):
     done = {v.get("subject", v["title"]).lower() for v in variety.load_ledger()["videos"]}
-    queries = ["solo founder AI app revenue interview", "indie hacker AI product $ per month story",
-               "built an AI tool in a weekend revenue", "AI startup bootstrapped one person million revenue",
-               "starter story AI business founder", "student built AI app revenue"]
     from studio import trends
-    fresh = [s for s in trends.notes("searches").split("|") if s][:6]  # today's words for today's stories
-    queries = fresh + queries[:6 - min(4, len(fresh))]
+    # Who we look for follows the weekly brief (studio/trends.py), never a fixed list: its own search terms in
+    # this year's words, plus the people rising on similar channels. The general words below are only a fallback
+    # for a week without a brief (no YouTube keys yet, or the trend check failed).
+    fresh = [s for s in trends.notes("searches").split("|") if s.strip()][:6]
+    queries = list(fresh or FALLBACK_SEARCHES)
     hot = trends.notes("topics")  # people similar channels are doing well with this month
     for s in [x for x in hot.split("; ") if x][:4]:
         queries.append(f"{s.replace('(', '').replace(')', '')} revenue interview")
@@ -43,9 +48,11 @@ def topics(n=8):
     for q in queries:
         found += search.search(q, 8)
         time.sleep(2)
-    for h in (search.hn("AI revenue solo", 15) + search.hn("Show HN AI made", 10) + search.hn("my AI SaaS MRR", 10)
-              + search.hn("indie hacker AI app revenue", 10)):
-        found.append({"title": h["title"], "url": h["url"], "snippet": f"Hacker News, {h.get('points')} points"})
+    hn_q = list(dict.fromkeys([re.sub(r"\s+", " ", re.sub(r"\b20\d\d\b|\bhow (to|i|we)\b", "", q)).strip()
+                               for q in fresh[:3]] + FALLBACK_HN))[:5]  # (HN's search wants few words)
+    for q in hn_q:
+        for h in search.hn(q, 12):
+            found.append({"title": h["title"], "url": h["url"], "snippet": f"Hacker News, {h.get('points')} points"})
     seen, items = set(), []
     for f in found:
         if f["url"] not in seen:
