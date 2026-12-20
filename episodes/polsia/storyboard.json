@@ -150,18 +150,11 @@
    "light": "night"
   },
   "c01": {
-   "prompt": "A cramped student bedroom with a single desk, a worn-out chair, and a window showing a rainy night. The era is 2024, with a blue desk lamp casting a dim light on scattered notebooks and a laptop. The room is cluttered with empty coffee cups and a half-eaten sandwich. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
+   "prompt": "A modern, minimalist home office with a large window showing a city skyline at dusk. The room has a sleek desk, a single chair, and a few abstract art pieces on the walls. The light is soft and warm, casting long shadows across the empty floor. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
    "who": null,
    "set": true,
    "cam": "still",
-   "light": "night"
-  },
-  "c08": {
-   "prompt": "A cramped student bedroom with a single desk, a worn-out chair, and a window showing a rainy cityscape at night. The room has a faded poster of a mountain range on the wall, a small bookshelf filled with textbooks, and a desk lamp casting a warm glow on the laptop screen. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
-   "who": null,
-   "set": true,
-   "cam": "still",
-   "light": "night"
+   "light": "day"
   },
   "d02": {
    "prompt": "A sleek, modern home office with a large glass desk, a high-tech monitor showing code, and floor-to-ceiling windows revealing a city skyline at dusk. The room is minimalist, with clean lines and soft blue lighting, no clutter or personal items. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
@@ -170,12 +163,12 @@
    "cam": "still",
    "light": "day"
   },
-  "e01": {
-   "prompt": "A modern, minimalist home office with a large window overlooking a city skyline at night. Ben's desk is at the center, with a laptop showing a chart of rising revenue. The room is dimly lit by soft blue desk lamps, with a single plant on the windowsill. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
+  "e12": {
+   "prompt": "A vintage-inspired co-working space with exposed brick walls, wooden tables, and a mix of natural light from large windows. The room has two desks facing each other, each with a laptop and a notebook. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
    "who": null,
    "set": true,
    "cam": "still",
-   "light": "night"
+   "light": "day"
   },
   "e02": {
    "prompt": "A shared co-working space with two desks facing each other, separated by a small gap. One desk has a laptop showing a phone call interface, the other has a laptop with code. The walls are bare, with only a clock showing 10:30 PM. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
@@ -184,19 +177,12 @@
    "cam": "still",
    "light": "evening"
   },
-  "e12": {
-   "prompt": "A vintage-inspired co-working space with exposed brick walls, wooden tables, and a mix of natural light from large windows. The room has two desks facing each other, each with a laptop and a notebook. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
+  "f01": {
+   "prompt": "A modern, minimalist home office with a large window overlooking a city skyline at night. The room is clean, with a wooden desk, a laptop open to a chart, and a single chair. The city lights glow softly in the distance. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
    "who": null,
    "set": true,
    "cam": "still",
-   "light": "day"
-  },
-  "e13": {
-   "prompt": "A vintage-inspired co-working space with exposed brick walls, wooden tables, and a mix of plants. The desk is clean with a laptop showing a growth chart, a notebook open to a business plan, and a cup of tea. The room has warm afternoon light filtering through large windows. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
-   "who": null,
-   "set": true,
-   "cam": "still",
-   "light": "day"
+   "light": "night"
   },
   "f03": {
    "prompt": "A cluttered home office with a desk covered in sticky notes, a laptop open to a chart, and a window showing a rainy cityscape. The room is dimly lit with a desk lamp, creating a cozy but busy atmosphere. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
@@ -658,8 +644,8 @@
   {
    "id": "C01",
    "spk": "narr",
-   "text": "Ben had the prototype, but the environment was a war zone.",
-   "sub": "Ben had the prototype, but the environment was a war zone.",
+   "text": "Ben had the prototype, but the code was just a pile of parts.",
+   "sub": "Ben had the prototype, but the code was just a pile of parts.",
    "ex": 0.65,
    "cfg": 0.35,
    "src": [
@@ -669,8 +655,8 @@
   {
    "id": "C02",
    "spk": "leo",
-   "text": "If the code is done, why aren't you selling it?",
-   "sub": "If the code is done, why aren't you selling it?",
+   "text": "So you just hit 'deploy' and you're in business?",
+   "sub": "So you just hit 'deploy' and you're in business?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -678,8 +664,8 @@
   {
    "id": "C03",
    "spk": "ben",
-   "text": "Because the code is the easy part. Now I have to wire six or more different platforms together just to launch.",
-   "sub": "Because the code is the easy part. Now I have to wire six or more different platforms together just to launch.",
+   "text": "No. To actually launch, I had to connect six or more different platforms just to make it breathe.",
+   "sub": "No. To actually launch, I had to connect six or more different platforms just to make it breathe.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -689,8 +675,8 @@
   {
    "id": "C04",
    "spk": "leo",
-   "text": "Six? What exactly are you connecting?",
-   "sub": "Six? What exactly are you connecting?",
+   "text": "Which ones? How exactly are you connecting them?",
+   "sub": "Which ones? How exactly are you connecting them?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -698,39 +684,41 @@
   {
    "id": "C05",
    "spk": "ben",
-   "text": "CRM, billing, support, hosting... a mess of APIs that don't want to talk to each other.",
-   "sub": "CRM, billing, support, hosting... a mess of APIs that don't want to talk to each other.",
+   "text": "APIs and duct tape. But every time I jump between those dashboards, it takes me thirty to forty-five minutes just to recover my mental context.",
+   "sub": "APIs and duct tape. But every time I jump between those dashboards, it takes me 30 to 45 minutes just to recover my mental context.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
-    "C018"
+    "C140"
    ]
   },
   {
    "id": "C06",
    "spk": "leo",
-   "text": "Use a managed host. Pay the premium, plug it in, and go.",
-   "sub": "Use a managed host. Pay the premium, plug it in, and go.",
+   "text": "forty-five minutes? Just to remember where you left off?",
+   "sub": "45 minutes? Just to remember where you left off?",
    "ex": 0.75,
    "cfg": 0.35,
-   "src": []
+   "src": [
+    "C140"
+   ]
   },
   {
    "id": "C07",
    "spk": "ben",
-   "text": "I ran on Heroku until five major crashes in twelve months forced us out.",
-   "sub": "I ran on Heroku until five major crashes in twelve months forced us out.",
+   "text": "Exactly. You lose the thread.",
+   "sub": "Exactly. You lose the thread.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
-    "C011"
+    "C140"
    ]
   },
   {
    "id": "C08",
    "spk": "leo",
-   "text": "Five? You're telling me you stayed through five crashes?",
-   "sub": "Five? You're telling me you stayed through five crashes?",
+   "text": "Why not just use a visual builder to bridge the gap?",
+   "sub": "Why not just use a visual builder to bridge the gap?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -738,8 +726,92 @@
   {
    "id": "C09",
    "spk": "ben",
-   "text": "The support was abysmal, and transparency was non-existent.",
-   "sub": "\"The support was abysmal, and transparency was non-existent.\"",
+   "text": "Because those layers leak. You get a nice UI, but the moment you need real flexibility, you're back to writing code and fighting overhead.",
+   "sub": "Because those layers leak. You get a nice UI, but the moment you need real flexibility, you're back to writing code and fighting overhead.",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "src": [
+    "C010"
+   ]
+  },
+  {
+   "id": "C10",
+   "spk": "narr",
+   "text": "He looked at the industry and saw the same fragmentation killing larger companies.",
+   "sub": "He looked at the industry and saw the same fragmentation killing larger companies.",
+   "ex": 0.65,
+   "cfg": 0.35,
+   "src": [
+    "C003"
+   ]
+  },
+  {
+   "id": "C11",
+   "spk": "ben",
+   "text": "Look at most SaaS stacks. Sales in HubSpot, support in Intercom, docs in Notion.",
+   "sub": "Look at most SaaS stacks. Sales in HubSpot, support in Intercom, docs in Notion.",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "src": [
+    "C003"
+   ]
+  },
+  {
+   "id": "C12",
+   "spk": "leo",
+   "text": "That's just the standard. What's the actual cost of that?",
+   "sub": "That's just the standard. What's the actual cost of that?",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "src": []
+  },
+  {
+   "id": "C13",
+   "spk": "ben",
+   "text": "It's a waste of human capital. Engineers spend hours on basic things like onboarding or reconciling invoices because nothing talks to each other.",
+   "sub": "It's a waste of human capital. Engineers spend hours on basic things like onboarding or reconciling invoices because nothing talks to each other.",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "src": [
+    "C004"
+   ]
+  },
+  {
+   "id": "C14",
+   "spk": "leo",
+   "text": "So your AI just writes the integration code to fix that?",
+   "sub": "So your AI just writes the integration code to fix that?",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "src": []
+  },
+  {
+   "id": "C15",
+   "spk": "ben",
+   "text": "That's the trap. AI is great for a single-tenant prototype, but it's useless for a fleet of apps if you don't have shared data models and centralized RBAC.",
+   "sub": "That's the trap. AI is great for a single-tenant prototype, but it's useless for a fleet of apps if you don't have shared data models and centralized RBAC.",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "src": [
+    "C010"
+   ]
+  },
+  {
+   "id": "C16",
+   "spk": "narr",
+   "text": "He tried to lean on existing infrastructure, but the stability wasn't there.",
+   "sub": "He tried to lean on existing infrastructure, but the stability wasn't there.",
+   "ex": 0.65,
+   "cfg": 0.35,
+   "src": [
+    "C011"
+   ]
+  },
+  {
+   "id": "C17",
+   "spk": "ben",
+   "text": "I loved Heroku, but having five+ major outages in a single year was unacceptable.",
+   "sub": "\"I loved Heroku, but having 5+ major outages in a single year was unacceptable.\"",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -748,92 +820,10 @@
    "quote": true
   },
   {
-   "id": "C10",
-   "spk": "narr",
-   "text": "He migrated to AWS to stop the bleeding, but the problem shifted from the server to the stack.",
-   "sub": "He migrated to AWS to stop the bleeding, but the problem shifted from the server to the stack.",
-   "ex": 0.65,
-   "cfg": 0.35,
-   "src": [
-    "C011"
-   ]
-  },
-  {
-   "id": "C11",
-   "spk": "leo",
-   "text": "So you've got a stable server now. What's the actual bottleneck?",
-   "sub": "So you've got a stable server now. What's the actual bottleneck?",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": []
-  },
-  {
-   "id": "C12",
-   "spk": "ben",
-   "text": "The fragmentation. I'm jumping between a dozen separate tools just to keep the lights on.",
-   "sub": "The fragmentation. I'm jumping between a dozen separate tools just to keep the lights on.",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": [
-    "C018"
-   ]
-  },
-  {
-   "id": "C13",
-   "spk": "leo",
-   "text": "That's just the SaaS tax. Everyone does it.",
-   "sub": "That's just the SaaS tax. Everyone does it.",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": []
-  },
-  {
-   "id": "C14",
-   "spk": "ben",
-   "text": "It's a waste. Every time I switch tools, it takes me up to forty-five minutes to fully recover my mental context.",
-   "sub": "It's a waste. Every time I switch tools, it takes me up to 45 minutes to fully recover my mental context.",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": [
-    "C140"
-   ]
-  },
-  {
-   "id": "C15",
-   "spk": "leo",
-   "text": "Forty-five minutes? You're an engineer, not a poet. Just open the tab.",
-   "sub": "Forty-five minutes? You're an engineer, not a poet. Just open the tab.",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": []
-  },
-  {
-   "id": "C16",
-   "spk": "ben",
-   "text": "It's not the tab. It's the cognitive load of managing six different logic layers.",
-   "sub": "It's not the tab. It's the cognitive load of managing six different logic layers.",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": [
-    "C018"
-   ]
-  },
-  {
-   "id": "C17",
-   "spk": "narr",
-   "text": "In some real‑world tasks, AI tools were actually increasing completion time by nineteen percent.",
-   "sub": "In some real‑world tasks, AI tools were actually increasing completion time by 19%.",
-   "ex": 0.65,
-   "cfg": 0.35,
-   "src": [
-    "C141"
-   ]
-  },
-  {
    "id": "C18",
    "spk": "leo",
-   "text": "So you're slower now than when you started. What did this \"migration\" cost you in time?",
-   "sub": "So you're slower now than when you started. What did this \"migration\" cost you in time?",
+   "text": "So you move to AWS and the problem goes away?",
+   "sub": "So you move to AWS and the problem goes away?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -841,74 +831,47 @@
   {
    "id": "C19",
    "spk": "ben",
-   "text": "Months of my life spent on plumbing instead of product.",
-   "sub": "Months of my life spent on plumbing instead of product.",
+   "text": "The problem moves. Now you're just managing a different kind of complexity.",
+   "sub": "The problem moves. Now you're just managing a different kind of complexity.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
-    "C018"
+    "C011"
    ]
   },
   {
    "id": "C20",
-   "spk": "leo",
-   "text": "Then hire a DevOps guy and get out of the way.",
-   "sub": "Then hire a DevOps guy and get out of the way.",
-   "ex": 0.75,
+   "spk": "narr",
+   "text": "In real-world tasks, the AI tools he relied on were actually increasing his completion time by nineteen percent.",
+   "sub": "In real-world tasks, the AI tools he relied on were actually increasing his completion time by 19%.",
+   "ex": 0.65,
    "cfg": 0.35,
-   "src": []
+   "src": [
+    "C141"
+   ]
   },
   {
    "id": "C21",
    "spk": "ben",
-   "text": "No. That's exactly the overhead I'm trying to kill.",
-   "sub": "No. That's exactly the overhead I'm trying to kill.",
+   "text": "I'm spending more time auditing the AI's mistakes than I would have spent writing the code.",
+   "sub": "I'm spending more time auditing the AI's mistakes than I would have spent writing the code.",
    "ex": 0.75,
    "cfg": 0.35,
-   "src": []
+   "src": [
+    "C141"
+   ]
   },
   {
    "id": "C22",
    "spk": "leo",
-   "text": "You can't run a company alone if you're stuck fixing API connections all day.",
-   "sub": "You can't run a company alone if you're stuck fixing API connections all day.",
+   "text": "Sounds like you've just built a more expensive way to be stuck.",
+   "sub": "Sounds like you've just built a more expensive way to be stuck.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
   },
   {
    "id": "C23",
-   "spk": "ben",
-   "text": "I know.",
-   "sub": "I know.",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": []
-  },
-  {
-   "id": "C24",
-   "spk": "narr",
-   "text": "He had a prototype that worked, but he was becoming a full-time administrator.",
-   "sub": "He had a prototype that worked, but he was becoming a full-time administrator.",
-   "ex": 0.65,
-   "cfg": 0.35,
-   "src": [
-    "C018"
-   ]
-  },
-  {
-   "id": "C25",
-   "spk": "ben",
-   "text": "I'm not building a product anymore. I'm just building a bridge between a dozen different apps.",
-   "sub": "I'm not building a product anymore. I'm just building a bridge between a dozen different apps.",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": [
-    "C018"
-   ]
-  },
-  {
-   "id": "C26",
    "spk": "narr",
    "text": "But the gap between a 'working prototype' and a 'running business' was still too wide.",
    "sub": "But the gap between a 'working prototype' and a 'running business' was still too wide.",
@@ -1154,20 +1117,19 @@
   {
    "id": "E01",
    "spk": "narr",
-   "text": "Ben pushed the button. Polsia went live at forty-nine dollars per month.",
-   "sub": "Ben pushed the button. Polsia went live at $49 per month.",
+   "text": "Ben hit the switch. Polsia went live.",
+   "sub": "Ben hit the switch. Polsia went live.",
    "ex": 0.65,
    "cfg": 0.35,
    "src": [
-    "C117",
-    "C025"
+    "C205"
    ]
   },
   {
    "id": "E02",
    "spk": "leo",
-   "text": "You just launched a business with a ghost. How do you know it even works?",
-   "sub": "You just launched a business with a ghost. How do you know it even works?",
+   "text": "And you're just launching? No beta? No focus group?",
+   "sub": "And you're just launching? No beta? No focus group?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -1175,184 +1137,8 @@
   {
    "id": "E03",
    "spk": "ben",
-   "text": "I know because it's already making money.",
-   "sub": "I know because it's already making money.",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": [
-    "C205"
-   ]
-  },
-  {
-   "id": "E04",
-   "spk": "leo",
-   "text": "Wait, day one? Who's handling the customers?",
-   "sub": "Wait, day one? Who's handling the customers?",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": []
-  },
-  {
-   "id": "E05",
-   "spk": "ben",
-   "text": "The system is. It handles the marketing and the operations while I sleep.",
-   "sub": "The system is. It handles the marketing and the operations while I sleep.",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": [
-    "C117",
-    "C034"
-   ]
-  },
-  {
-   "id": "E06",
-   "spk": "narr",
-   "text": "The system doesn't just host a site; it builds the database, writes the API endpoints, and deploys the live product.",
-   "sub": "The system doesn't just host a site; it builds the database, writes the API endpoints, and deploys the live product.",
-   "ex": 0.65,
-   "cfg": 0.35,
-   "src": [
-    "C151"
-   ]
-  },
-  {
-   "id": "E07",
-   "spk": "leo",
-   "text": "That sounds like a fancy demo. What happens when a user actually signs up?",
-   "sub": "That sounds like a fancy demo. What happens when a user actually signs up?",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": []
-  },
-  {
-   "id": "E08",
-   "spk": "ben",
-   "text": "The onboarding takes eleven seconds from intake to infrastructure setup.",
-   "sub": "The onboarding takes eleven seconds from intake to infrastructure setup.",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": [
-    "C248"
-   ]
-  },
-  {
-   "id": "E09",
-   "spk": "leo",
-   "text": "Eleven seconds? No welcome email? No \"getting started\" guide?",
-   "sub": "Eleven seconds? No welcome email? No \"getting started\" guide?",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": []
-  },
-  {
-   "id": "E10",
-   "spk": "ben",
-   "text": "It's automated. The goal isn't to be a \"founder\" in the traditional sense; it's to avoid the trap.",
-   "sub": "It's automated. The goal isn't to be a \"founder\" in the traditional sense; it's to avoid the trap.",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": [
-    "C030"
-   ]
-  },
-  {
-   "id": "E11",
-   "spk": "leo",
-   "text": "Which trap?",
-   "sub": "Which trap?",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": []
-  },
-  {
-   "id": "E12",
-   "spk": "ben",
-   "text": "The one where you spend six months building something nobody wants.",
-   "sub": "The one where you spend six months building something nobody wants.",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": [
-    "C033"
-   ]
-  },
-  {
-   "id": "E13",
-   "spk": "narr",
-   "text": "Ben had seen too many founders waste years on technical execution while the market ignored them.",
-   "sub": "Ben had seen too many founders waste years on technical execution while the market ignored them.",
-   "ex": 0.65,
-   "cfg": 0.35,
-   "src": [
-    "C033"
-   ]
-  },
-  {
-   "id": "E14",
-   "spk": "leo",
-   "text": "So the barrier to launching software has effectively collapsed to double digits.",
-   "sub": "So the barrier to launching software has effectively collapsed to double digits.",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": [
-    "C036"
-   ]
-  },
-  {
-   "id": "E15",
-   "spk": "ben",
-   "text": "If you use the right autonomous systems, yes. You move from idea to live product without writing a line of code.",
-   "sub": "If you use the right autonomous systems, yes. You move from idea to live product without writing a line of code.",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": [
-    "C025"
-   ]
-  },
-  {
-   "id": "E16",
-   "spk": "leo",
-   "text": "But a product isn't a business. You still need to sell it.",
-   "sub": "But a product isn't a business. You still need to sell it.",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": []
-  },
-  {
-   "id": "E17",
-   "spk": "ben",
-   "text": "That's why the forty-nine dollars plan includes the automated marketing.",
-   "sub": "That's why the $49 plan includes the automated marketing.",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": [
-    "C117"
-   ]
-  },
-  {
-   "id": "E18",
-   "spk": "narr",
-   "text": "He wasn't managing a team; he was overseeing a governed infrastructure that worked around the clock.",
-   "sub": "He wasn't managing a team; he was overseeing a governed infrastructure that worked around the clock.",
-   "ex": 0.65,
-   "cfg": 0.35,
-   "src": [
-    "C064"
-   ]
-  },
-  {
-   "id": "E19",
-   "spk": "leo",
-   "text": "This feels too clean. Something has to break when you hit a thousand users.",
-   "sub": "This feels too clean. Something has to break when you hit a thousand users.",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": []
-  },
-  {
-   "id": "E20",
-   "spk": "ben",
-   "text": "Then we iterate. Launching the MVP quickly is the only way to validate.",
-   "sub": "Then we iterate. Launching the MVP quickly is the only way to validate.",
+   "text": "Perfecting it first is a trap. You launch the MVP quickly after you validate the idea.",
+   "sub": "Perfecting it first is a trap. You launch the MVP quickly after you validate the idea.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -1360,22 +1146,198 @@
    ]
   },
   {
-   "id": "E21",
+   "id": "E04",
+   "spk": "leo",
+   "text": "Right, but you're a solo guy. Who is doing the onboarding? The billing? The support?",
+   "sub": "Right, but you're a solo guy. Who is doing the onboarding? The billing? The support?",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "src": []
+  },
+  {
+   "id": "E05",
+   "spk": "ben",
+   "text": "Polsia. It handles the roadmap, ships the code, and manages the operations.",
+   "sub": "Polsia. It handles the roadmap, ships the code, and manages the operations.",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "src": [
+    "C034"
+   ]
+  },
+  {
+   "id": "E06",
    "spk": "narr",
-   "text": "Rather than getting stuck in development purgatory, the system moved straight from deployment to live acquisition.",
-   "sub": "Rather than getting stuck in development purgatory, the system moved straight from deployment to live acquisition.",
+   "text": "The price was forty-nine dollars per month.",
+   "sub": "The price was $49 per month.",
    "ex": 0.65,
+   "cfg": 0.35,
+   "src": [
+    "C117"
+   ]
+  },
+  {
+   "id": "E07",
+   "spk": "leo",
+   "text": "Why forty-nine dollars? Why not more?",
+   "sub": "Why $49? Why not more?",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "src": []
+  },
+  {
+   "id": "E08",
+   "spk": "ben",
+   "text": "Because the barrier isn't the price, it's the misconception that you need to be a developer to start.",
+   "sub": "Because the barrier isn't the price, it's the misconception that you need to be a developer to start.",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "src": [
+    "C037"
+   ]
+  },
+  {
+   "id": "E09",
+   "spk": "narr",
+   "text": "The system didn't just sell a tool; it provided the business plan and automated marketing.",
+   "sub": "The system didn't just sell a tool; it provided the business plan and automated marketing.",
+   "ex": 0.65,
+   "cfg": 0.35,
+   "src": [
+    "C117"
+   ]
+  },
+  {
+   "id": "E10",
+   "spk": "leo",
+   "text": "I'll believe it when I see the money.",
+   "sub": "I'll believe it when I see the money.",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "src": []
+  },
+  {
+   "id": "E11",
+   "spk": "ben",
+   "text": "We launched December fifteenth, twenty twenty-five and generated revenue from day one",
+   "sub": "\"We launched December 15, 2025 and generated revenue from day one\"",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "src": [
+    "C205"
+   ],
+   "quote": true
+  },
+  {
+   "id": "E12",
+   "spk": "leo",
+   "text": "Wait. Day one? How is the user experience not a disaster?",
+   "sub": "Wait. Day one? How is the user experience not a disaster?",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "src": []
+  },
+  {
+   "id": "E13",
+   "spk": "narr",
+   "text": "The onboarding takes eleven seconds.",
+   "sub": "The onboarding takes 11 seconds.",
+   "ex": 0.65,
+   "cfg": 0.35,
+   "src": [
+    "C248"
+   ]
+  },
+  {
+   "id": "E14",
+   "spk": "leo",
+   "text": "Eleven seconds? That's impossible.",
+   "sub": "Eleven seconds? That's impossible.",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "src": []
+  },
+  {
+   "id": "E15",
+   "spk": "ben",
+   "text": "It's possible when the system handles the database structure and API endpoints without a human handoff.",
+   "sub": "It's possible when the system handles the database structure and API endpoints without a human handoff.",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "src": [
+    "C151"
+   ]
+  },
+  {
+   "id": "E16",
+   "spk": "leo",
+   "text": "Okay, so you made a few bucks. That's a hobby, not a company.",
+   "sub": "Okay, so you made a few bucks. That's a hobby, not a company.",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "src": []
+  },
+  {
+   "id": "E17",
+   "spk": "ben",
+   "text": "thirty-five percent of startups fail because they build things nobody wants.",
+   "sub": "35% of startups fail because they build things nobody wants.",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "src": [
+    "C033"
+   ]
+  },
+  {
+   "id": "E18",
+   "spk": "narr",
+   "text": "Ben didn't have to guess. The system executed continuous development cycles based on real usage patterns.",
+   "sub": "Ben didn't have to guess. The system executed continuous development cycles based on real usage patterns.",
+   "ex": 0.65,
+   "cfg": 0.35,
+   "src": [
+    "C029"
+   ]
+  },
+  {
+   "id": "E19",
+   "spk": "leo",
+   "text": "So you've basically automated yourself out of the \"founder\" part of being a founder.",
+   "sub": "So you've basically automated yourself out of the \"founder\" part of being a founder.",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "src": []
+  },
+  {
+   "id": "E20",
+   "spk": "ben",
+   "text": "I've automated the assembly. Now I can actually make high-leverage decisions.",
+   "sub": "I've automated the assembly. Now I can actually make high-leverage decisions.",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "src": [
+    "C030"
+   ]
+  },
+  {
+   "id": "E21",
+   "spk": "leo",
+   "text": "Until the system hits a wall it can't code its way around.",
+   "sub": "Until the system hits a wall it can't code its way around.",
+   "ex": 0.75,
    "cfg": 0.35,
    "src": []
   },
   {
    "id": "E22",
-   "spk": "leo",
-   "text": "Okay, you proved it can make a few bucks. But can one person actually run a company?",
-   "sub": "Okay, you proved it can make a few bucks. But can one person actually run a company?",
-   "ex": 0.75,
+   "spk": "narr",
+   "text": "Revenue was flowing, and the \"AI co-founder\" was paying for itself.",
+   "sub": "Revenue was flowing, and the \"AI co-founder\" was paying for itself.",
+   "ex": 0.65,
    "cfg": 0.35,
-   "src": []
+   "src": [
+    "C205"
+   ]
   },
   {
    "id": "E23",
@@ -2527,7 +2489,7 @@
      ]
     },
     "moods": {
-     "C01": "worried",
+     "C01": "focused",
      "C02": "sceptical"
     },
     "react": {
@@ -2547,11 +2509,10 @@
   {
    "lines": [
     "C03",
-    "C04",
-    "C05"
+    "C04"
    ],
    "shots": [
-    "c01"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -2564,33 +2525,28 @@
       "think"
      ],
      "C04": [
-      "point"
-     ],
-     "C05": [
-      "explain",
+      "point",
       "worried"
      ]
     },
     "moods": {
      "C03": "focused",
-     "C04": "sceptical",
-     "C05": "worried"
+     "C04": "worried"
     },
     "react": {
-     "C05": {
-      "leo": "surprised"
+     "C03": {
+      "leo": "sceptical"
      }
     },
     "screen": "code",
     "shows": {
-     "C05": {
+     "C03": {
       "kind": "steps",
-      "label": "APIs",
+      "label": "Connecting Platforms",
       "items": [
-       "CRM",
-       "billing",
-       "support",
-       "hosting"
+       "APIs",
+       "Duct Tape",
+       "Context Recovery"
       ]
      }
     }
@@ -2599,13 +2555,59 @@
   },
   {
    "lines": [
+    "C05",
     "C06",
-    "C07",
+    "C07"
+   ],
+   "shots": [
+    "a01"
+   ],
+   "scene": {
+    "who": {
+     "ben": "desk",
+     "leo": "desk_right"
+    },
+    "acts": {
+     "C05": [
+      "type",
+      "think"
+     ],
+     "C06": [
+      "point",
+      "worried"
+     ],
+     "C07": [
+      "shrug"
+     ]
+    },
+    "moods": {
+     "C05": "tired",
+     "C06": "surprised",
+     "C07": "neutral"
+    },
+    "react": {
+     "C05": {
+      "leo": "worried"
+     }
+    },
+    "screen": "code",
+    "shows": {
+     "C05": {
+      "kind": "icon",
+      "value": "clock",
+      "label": "Context Loss"
+     }
+    }
+   },
+   "mood": "grind"
+  },
+  {
+   "lines": [
     "C08",
     "C09"
    ],
    "shots": [
-    "c01"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -2613,41 +2615,28 @@
      "ben": "desk"
     },
     "acts": {
-     "C06": [
-      "explain2"
-     ],
-     "C07": [
-      "type",
-      "worried"
-     ],
      "C08": [
       "point"
      ],
      "C09": [
-      "read",
-      "worried"
+      "cross"
      ]
     },
     "moods": {
-     "C06": "proud",
-     "C07": "worried",
-     "C08": "surprised",
-     "C09": "worried"
+     "C08": "excited",
+     "C09": "sceptical"
     },
     "react": {
-     "C07": {
-      "leo": "sceptical"
-     },
-     "C09": {
-      "leo": "worried"
+     "C08": {
+      "ben": "worried"
      }
     },
-    "screen": "phone",
+    "screen": "code",
     "shows": {
-     "C07": {
-      "kind": "chart_down",
-      "value": "5",
-      "label": "outages"
+     "C09": {
+      "kind": "icon",
+      "value": "bug",
+      "label": "Leaky Layers"
      }
     }
    },
@@ -2658,7 +2647,7 @@
     "C10"
    ],
    "shots": [
-    "a01"
+    "c01"
    ],
    "scene": {
     "who": {
@@ -2666,23 +2655,26 @@
     },
     "acts": {
      "C10": [
-      "type",
-      "think"
+      "think",
+      "point"
      ]
     },
     "moods": {
-     "C10": "focused"
+     "C10": "worried"
     },
     "screen": "blank",
     "shows": {
      "C10": {
-      "kind": "icon",
-      "value": "down",
-      "label": "problem shifted"
+      "kind": "map",
+      "label": "Industry Fragmentation",
+      "items": [
+       "Startups",
+       "Enterprises"
+      ]
      }
     }
    },
-   "mood": "climb"
+   "mood": "outro"
   },
   {
    "lines": [
@@ -2690,78 +2682,117 @@
     "C12"
    ],
    "shots": [
-    "b06"
+    "a01"
    ],
    "scene": {
     "who": {
-     "leo": "right",
-     "ben": "left"
+     "ben": "right",
+     "leo": "left"
     },
     "acts": {
      "C11": [
-      "point",
+      "type",
       "think"
      ],
      "C12": [
-      "type"
+      "point"
      ]
     },
     "moods": {
-     "C11": "sceptical",
-     "C12": "focused"
+     "C11": "focused",
+     "C12": "sceptical"
     },
     "screen": "chart"
+   },
+   "mood": "build"
+  },
+  {
+   "lines": [
+    "C13",
+    "C14"
+   ],
+   "shots": [
+    "a01"
+   ],
+   "scene": {
+    "who": {
+     "ben": "right",
+     "leo": "left"
+    },
+    "acts": {
+     "C13": [
+      "explain",
+      "worried"
+     ],
+     "C14": [
+      "point"
+     ]
+    },
+    "moods": {
+     "C13": "worried",
+     "C14": "sceptical"
+    },
+    "react": {
+     "C13": {}
+    },
+    "screen": "code",
+    "shows": {
+     "C13": {
+      "kind": "steps",
+      "items": [
+       "onboarding",
+       "reconciling invoices",
+       "basic tasks"
+      ]
+     }
+    }
    },
    "mood": "tension"
   },
   {
    "lines": [
-    "C13",
-    "C14",
-    "C15"
+    "C15",
+    "C16"
    ],
    "shots": [
-    "b06"
+    "a01"
    ],
    "scene": {
     "who": {
-     "leo": "right",
-     "ben": "left"
+     "ben": "right"
     },
     "acts": {
-     "C13": [
-      "shrug"
+     "C15": [
+      "explain2"
      ],
-     "C14": [
+     "C16": [
       "slump",
       "worried"
-     ],
-     "C15": [
-      "point"
      ]
     },
     "moods": {
-     "C13": "neutral",
-     "C14": "worried",
-     "C15": "sceptical"
+     "C15": "sceptical",
+     "C16": "worried"
     },
     "react": {
-     "C14": {}
+     "C15": {}
     },
-    "screen": "blank",
+    "screen": "code",
     "shows": {
-     "C14": {
-      "kind": "counter",
-      "value": "45",
-      "label": "minutes"
+     "C15": {
+      "kind": "icon",
+      "value": "laptop",
+      "label": "single-tenant",
+      "items": [
+       "prototype"
+      ]
      }
     }
    },
-   "mood": "grind"
+   "mood": "tension"
   },
   {
    "lines": [
-    "C16",
     "C17",
     "C18"
    ],
@@ -2774,32 +2805,24 @@
      "leo": "left"
     },
     "acts": {
-     "C16": [
-      "point"
-     ],
      "C17": [
-      "explain"
+      "read",
+      "worried"
      ],
      "C18": [
-      "think",
-      "worried"
+      "point"
      ]
     },
     "moods": {
-     "C16": "focused",
-     "C17": "focused",
-     "C18": "worried"
+     "C17": "worried",
+     "C18": "sceptical"
     },
-    "screen": "code",
-    "shows": {
-     "C17": {
-      "kind": "chart_up",
-      "value": "19%",
-      "label": "time increase"
-     }
-    }
+    "react": {
+     "C17": {}
+    },
+    "screen": "phone"
    },
-   "mood": "climb"
+   "mood": "tension"
   },
   {
    "lines": [
@@ -2811,34 +2834,37 @@
    ],
    "scene": {
     "who": {
-     "ben": "right",
-     "leo": "left"
+     "ben": "right"
     },
     "acts": {
      "C19": [
-      "slump"
+      "shrug"
      ],
      "C20": [
-      "shrug"
+      "slump",
+      "worried"
      ]
     },
     "moods": {
-     "C19": "tired",
-     "C20": "neutral"
+     "C19": "neutral",
+     "C20": "worried"
     },
     "react": {
      "C19": {}
     },
-    "screen": "blank",
+    "screen": "chart",
     "shows": {
-     "C19": {
-      "kind": "icon",
-      "value": "clock",
-      "label": "months"
+     "C20": {
+      "kind": "chart_down",
+      "value": "19%",
+      "label": "completion time",
+      "items": [
+       "AI tools"
+      ]
      }
     }
    },
-   "mood": "outro"
+   "mood": "grind"
   },
   {
    "lines": [
@@ -2846,7 +2872,7 @@
     "C22"
    ],
    "shots": [
-    "c08"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -2859,8 +2885,7 @@
       "think"
      ],
      "C22": [
-      "point",
-      "explain"
+      "point"
      ]
     },
     "moods": {
@@ -2868,8 +2893,8 @@
      "C22": "sceptical"
     },
     "react": {
-     "C22": {
-      "ben": "worried"
+     "C21": {
+      "leo": "worried"
      }
     },
     "screen": "chart"
@@ -2878,11 +2903,10 @@
   },
   {
    "lines": [
-    "C23",
-    "C24"
+    "C23"
    ],
    "shots": [
-    "c08"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -2890,68 +2914,24 @@
     },
     "acts": {
      "C23": [
-      "slump",
-      "think"
-     ],
-     "C24": [
-      "idle"
+      "slump"
      ]
     },
     "moods": {
-     "C23": "tired",
-     "C24": "neutral"
+     "C23": "tired"
     },
-    "screen": "code",
+    "screen": "blank",
     "shows": {
-     "C24": {
-      "kind": "icon",
-      "value": "rocket",
-      "label": "prototype"
-     }
-    }
-   },
-   "mood": "tension"
-  },
-  {
-   "lines": [
-    "C25",
-    "C26"
-   ],
-   "shots": [
-    "c08"
-   ],
-   "scene": {
-    "who": {
-     "ben": "desk"
-    },
-    "acts": {
-     "C25": [
-      "type",
-      "point"
-     ],
-     "C26": [
-      "idle"
-     ]
-    },
-    "moods": {
-     "C25": "worried",
-     "C26": "neutral"
-    },
-    "screen": "code",
-    "shows": {
-     "C25": {
-      "kind": "app",
-      "value": "API connections",
-      "label": "app bridge",
+     "C23": {
+      "kind": "versus",
       "items": [
-       "CRM",
-       "Analytics",
-       "Billing"
+       "working prototype",
+       "running business"
       ]
      }
     }
    },
-   "mood": "climb"
+   "mood": "tension"
   },
   {
    "lines": [
@@ -3437,23 +3417,34 @@
   },
   {
    "lines": [
-    "E01"
+    "E01",
+    "E02"
    ],
    "shots": [
-    "e01"
+    "a01"
    ],
    "scene": {
     "who": {
+     "leo": "right",
      "ben": "desk"
     },
     "acts": {
      "E01": [
       "type",
       "think"
+     ],
+     "E02": [
+      "point"
      ]
     },
     "moods": {
-     "E01": "focused"
+     "E01": "focused",
+     "E02": "sceptical"
+    },
+    "react": {
+     "E02": {
+      "ben": "worried"
+     }
     },
     "screen": "chart"
    },
@@ -3466,155 +3457,174 @@
   },
   {
    "lines": [
-    "E02",
-    "E03"
+    "E03",
+    "E04"
    ],
    "shots": [
-    "e02"
+    "a01"
    ],
    "scene": {
     "who": {
-     "leo": "desk_right",
-     "ben": "desk_left"
+     "ben": "desk",
+     "leo": "desk_right"
     },
     "acts": {
-     "E02": [
-      "point"
-     ],
      "E03": [
-      "type"
-     ]
-    },
-    "moods": {
-     "E02": "sceptical",
-     "E03": "proud"
-    },
-    "react": {
-     "E02": {
-      "ben": "neutral"
-     }
-    },
-    "screen": "phone"
-   },
-   "mood": "tension"
-  },
-  {
-   "lines": [
-    "E04",
-    "E05"
-   ],
-   "shots": [
-    "e02"
-   ],
-   "scene": {
-    "who": {
-     "leo": "desk_right",
-     "ben": "desk_left"
-    },
-    "acts": {
-     "E04": [
-      "worried"
+      "explain"
      ],
-     "E05": [
-      "type"
+     "E04": [
+      "cross"
      ]
     },
     "moods": {
-     "E04": "worried",
-     "E05": "focused"
+     "E03": "focused",
+     "E04": "sceptical"
     },
     "react": {
      "E04": {
-      "ben": "neutral"
-     }
-    },
-    "screen": "phone"
-   },
-   "mood": "tension"
-  },
-  {
-   "lines": [
-    "E06",
-    "E07"
-   ],
-   "shots": [
-    "c01"
-   ],
-   "scene": {
-    "who": {
-     "leo": "right",
-     "ben": "desk"
-    },
-    "acts": {
-     "E06": [
-      "explain"
-     ],
-     "E07": [
-      "point"
-     ]
-    },
-    "moods": {
-     "E06": "focused",
-     "E07": "sceptical"
-    },
-    "react": {
-     "E07": {
-      "ben": "neutral"
+      "ben": "worried"
      }
     },
     "screen": "code",
     "shows": {
-     "E06": {
+     "E03": {
       "kind": "steps",
-      "label": "system does",
+      "label": "MVP strategy",
       "items": [
-       "build database",
-       "write API",
-       "deploy product"
+       "Validate idea",
+       "Build MVP",
+       "Launch fast"
       ]
      }
     }
    },
-   "mood": "low"
+   "mood": "lift"
   },
   {
    "lines": [
-    "E08",
-    "E09",
-    "E10"
+    "E05",
+    "E06"
    ],
    "shots": [
-    "e02"
+    "a01"
+   ],
+   "scene": {
+    "who": {
+     "ben": "desk",
+     "leo": "desk_right"
+    },
+    "acts": {
+     "E05": [
+      "explain2"
+     ],
+     "E06": [
+      "shrug"
+     ]
+    },
+    "moods": {
+     "E05": "proud",
+     "E06": "neutral"
+    },
+    "react": {
+     "E06": {
+      "leo": "sceptical"
+     }
+    },
+    "screen": "code",
+    "shows": {
+     "E05": {
+      "kind": "app",
+      "value": "Polsia",
+      "label": "Operations"
+     }
+    }
+   },
+   "mood": "climb"
+  },
+  {
+   "lines": [
+    "E07",
+    "E08"
+   ],
+   "shots": [
+    "a01"
    ],
    "scene": {
     "who": {
      "leo": "desk_right",
-     "ben": "desk_left"
+     "ben": "desk"
     },
     "acts": {
-     "E08": [
-      "type"
-     ],
-     "E09": [
+     "E07": [
       "point"
      ],
-     "E10": [
+     "E08": [
       "explain"
      ]
     },
     "moods": {
-     "E08": "focused",
-     "E09": "surprised",
-     "E10": "focused"
+     "E07": "sceptical",
+     "E08": "focused"
     },
     "react": {
-     "E09": {
-      "ben": "neutral"
+     "E08": {
+      "leo": "worried"
      }
     },
-    "screen": "phone"
+    "screen": "code",
+    "shows": {
+     "E08": {
+      "kind": "icon",
+      "value": "idea",
+      "label": "Barrier broken"
+     }
+    }
    },
-   "mood": "build"
+   "mood": "tension"
+  },
+  {
+   "lines": [
+    "E09",
+    "E10"
+   ],
+   "shots": [
+    "a01"
+   ],
+   "scene": {
+    "who": {
+     "leo": "desk_right",
+     "ben": "desk"
+    },
+    "acts": {
+     "E09": [
+      "explain2"
+     ],
+     "E10": [
+      "shrug"
+     ]
+    },
+    "moods": {
+     "E09": "proud",
+     "E10": "sceptical"
+    },
+    "react": {
+     "E10": {
+      "ben": "worried"
+     }
+    },
+    "screen": "chart",
+    "shows": {
+     "E09": {
+      "kind": "versus",
+      "label": "Polsia's value",
+      "items": [
+       "Tool only",
+       "Business plan + marketing"
+      ]
+     }
+    }
+   },
+   "mood": "hype"
   },
   {
    "lines": [
@@ -3622,32 +3632,62 @@
     "E12"
    ],
    "shots": [
-    "d01"
+    "a01"
    ],
    "scene": {
     "who": {
-     "leo": "desk",
-     "ben": "desk_left"
+     "ben": "desk",
+     "leo": "right"
     },
     "acts": {
      "E11": [
-      "point",
-      "worried"
-     ],
-     "E12": [
-      "type"
+      "type",
+      "think"
      ]
     },
     "moods": {
-     "E11": "worried",
-     "E12": "focused"
+     "E11": "focused"
     },
-    "screen": "chart",
+    "screen": "chart"
+   },
+   "mood": "build"
+  },
+  {
+   "lines": [
+    "E13",
+    "E14"
+   ],
+   "shots": [
+    "a01"
+   ],
+   "scene": {
+    "who": {
+     "leo": "desk_right",
+     "ben": "desk"
+    },
+    "acts": {
+     "E13": [
+      "explain"
+     ],
+     "E14": [
+      "point"
+     ]
+    },
+    "moods": {
+     "E13": "neutral",
+     "E14": "sceptical"
+    },
+    "react": {
+     "E13": {
+      "leo": "sceptical"
+     }
+    },
+    "screen": "blank",
     "shows": {
-     "E11": {
+     "E13": {
       "kind": "icon",
-      "value": "bug",
-      "label": "trap"
+      "value": "clock",
+      "label": "11 seconds"
      }
     }
    },
@@ -3655,145 +3695,80 @@
   },
   {
    "lines": [
-    "E13"
+    "E15",
+    "E16"
    ],
    "shots": [
-    "d01"
+    "a01"
    ],
    "scene": {
     "who": {
-     "ben": "desk_left"
+     "ben": "desk",
+     "leo": "desk_right"
     },
     "acts": {
-     "E13": [
-      "explain"
+     "E15": [
+      "explain2"
+     ],
+     "E16": [
+      "cross"
      ]
     },
     "moods": {
-     "E13": "focused"
+     "E15": "focused",
+     "E16": "sceptical"
+    },
+    "react": {
+     "E15": {
+      "leo": "sceptical"
+     }
     },
     "screen": "code",
     "shows": {
-     "E13": {
-      "kind": "timeline",
-      "label": "Wasted Years",
+     "E15": {
+      "kind": "steps",
+      "label": "Automated process",
       "items": [
-       "Idea",
-       "Build",
-       "Ignored"
+       "Database structure",
+       "API endpoints",
+       "No human handoff"
       ]
      }
     }
    },
-   "mood": "low"
+   "mood": "tension"
   },
   {
    "lines": [
-    "E14",
-    "E15"
-   ],
-   "shots": [
-    "d01"
-   ],
-   "scene": {
-    "who": {
-     "leo": "desk",
-     "ben": "desk_left"
-    },
-    "acts": {
-     "E14": [
-      "shrug"
-     ],
-     "E15": [
-      "explain2"
-     ]
-    },
-    "moods": {
-     "E14": "sceptical",
-     "E15": "proud"
-    },
-    "react": {
-     "E14": {
-      "ben": "sceptical"
-     }
-    },
-    "screen": "phone"
-   },
-   "mood": "lift"
-  },
-  {
-   "lines": [
-    "E16",
-    "E17"
-   ],
-   "shots": [
-    "e12"
-   ],
-   "scene": {
-    "who": {
-     "leo": "desk",
-     "ben": "desk_left"
-    },
-    "acts": {
-     "E16": [
-      "point",
-      "worried"
-     ],
-     "E17": [
-      "explain"
-     ]
-    },
-    "moods": {
-     "E16": "worried",
-     "E17": "focused"
-    },
-    "react": {
-     "E16": {
-      "ben": "neutral"
-     }
-    },
-    "screen": "phone",
-    "shows": {
-     "E17": {
-      "kind": "app",
-      "label": "Automated Marketing",
-      "items": [
-       "Email",
-       "Social",
-       "Ads"
-      ]
-     }
-    }
-   },
-   "mood": "build"
-  },
-  {
-   "lines": [
+    "E17",
     "E18"
    ],
    "shots": [
-    "e12"
+    "a01"
    ],
    "scene": {
     "who": {
-     "ben": "desk_left"
+     "ben": "desk",
+     "leo": "desk_right"
     },
     "acts": {
-     "E18": [
+     "E17": [
       "explain"
+     ],
+     "E18": [
+      "think"
      ]
     },
     "moods": {
-     "E18": "focused"
+     "E17": "focused",
+     "E18": "neutral"
     },
-    "screen": "code",
-    "shows": {
-     "E18": {
-      "kind": "icon",
-      "value": "laptop",
-      "label": "Infrastructure"
+    "react": {
+     "E17": {
+      "leo": "worried"
      }
-    }
+    },
+    "screen": "blank"
    },
    "mood": "low"
   },
@@ -3803,44 +3778,40 @@
     "E20"
    ],
    "shots": [
-    "b06"
+    "a01"
    ],
    "scene": {
     "who": {
-     "leo": "desk",
-     "ben": "desk_left"
+     "ben": "desk",
+     "leo": "desk_right"
     },
     "acts": {
      "E19": [
-      "cross"
+      "shrug"
      ],
      "E20": [
-      "explain"
+      "thumbsup"
      ]
     },
     "moods": {
      "E19": "sceptical",
-     "E20": "focused"
+     "E20": "proud"
     },
     "react": {
      "E19": {
-      "ben": "neutral"
+      "leo": "worried"
      }
     },
-    "screen": "chart",
+    "screen": "blank",
     "shows": {
      "E20": {
-      "kind": "steps",
-      "label": "MVP Process",
-      "items": [
-       "Launch",
-       "Validate",
-       "Iterate"
-      ]
+      "kind": "icon",
+      "value": "rocket",
+      "label": "High-leverage decisions"
      }
     }
    },
-   "mood": "climb"
+   "mood": "hype"
   },
   {
    "lines": [
@@ -3848,7 +3819,7 @@
     "E22"
    ],
    "shots": [
-    "d01"
+    "a01"
    ],
    "scene": {
     "who": {
@@ -3860,12 +3831,12 @@
       "think"
      ],
      "E22": [
-      "point"
+      "idle"
      ]
     },
     "moods": {
      "E21": "focused",
-     "E22": "sceptical"
+     "E22": "neutral"
     },
     "screen": "chart"
    },
@@ -3876,7 +3847,7 @@
     "E23"
    ],
    "shots": [
-    "e13"
+    "c01"
    ],
    "scene": {
     "who": {
@@ -3884,15 +3855,16 @@
     },
     "acts": {
      "E23": [
-      "explain"
+      "point",
+      "think"
      ]
     },
     "moods": {
-     "E23": "focused"
+     "E23": "worried"
     },
-    "screen": "chart"
+    "screen": "code"
    },
-   "mood": "climb"
+   "mood": "tension"
   },
   {
    "lines": [
@@ -3900,7 +3872,7 @@
     "F02"
    ],
    "shots": [
-    "e01"
+    "f01"
    ],
    "scene": {
     "who": {
@@ -3940,7 +3912,7 @@
     "F04"
    ],
    "shots": [
-    "e01"
+    "f01"
    ],
    "scene": {
     "who": {
@@ -4318,7 +4290,7 @@
     "F22"
    ],
    "shots": [
-    "e01"
+    "f01"
    ],
    "scene": {
     "who": {
@@ -4361,7 +4333,7 @@
     "F23"
    ],
    "shots": [
-    "e01"
+    "f01"
    ],
    "scene": {
     "who": {
@@ -4455,43 +4427,238 @@
   "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo"
  ],
  "recap": [
-  "Ben built an AI platform named Polsia.",
-  "He replaced the entire startup team with automated systems.",
-  "He launched the service for $49 a month.",
-  "Polsia ran thousands of online businesses without human overhead."
+  "Ben walked away from high-profile venture capital roles to avoid corporate overhead.",
+  "He experimented with 'vibe coding' to build a prototype called 'blanks' alone.",
+  "He struggled with AI hallucinations and the fragmentation of existing SaaS tools.",
+  "Ben developed Polsia, an autonomous system that handles the entire operational lifecycle.",
+  "He launched the platform for $49 a month and generated revenue from day one.",
+  "By 2026, he used the system to autonomously operate over 3,000 businesses."
  ],
  "trailer": {
-  "hook": "He built an AI team to replace his startup crew",
-  "end": "How one man runs 3,000 businesses: full story",
+  "hook": "He built an AI system to replace startup teams",
+  "end": "How he built an AI co-founder: full story",
   "segments": [
    [
     [
      "A09",
-     "A10"
+     "A10",
+     "A11"
     ],
     "crop",
     0.5,
-    "The Wall Street Builder"
+    "The Problem"
    ],
    [
     [
-     "A14",
-     "A15"
+     "B06",
+     "B07",
+     "B08"
     ],
     "crop",
     0.5,
-    "The Expensive Mistake"
+    "The Prototype"
    ],
    [
     [
-     "F09",
-     "F10"
+     "D05",
+     "D06",
+     "D07"
     ],
     "crop",
     0.5,
-    "2026 · The Scale"
+    "The Result"
    ]
   ],
-  "clarity": 4.0
+  "clarity": 7.0
+ },
+ "short": {
+  "hook": "Ben Cera runs 3,000 companies for $49",
+  "end": "How he built an autonomous AI co-founder",
+  "lines": [
+   {
+    "id": "S01",
+    "spk": "narr",
+    "text": "Ben Cera is running over three thousand autonomously operated businesses.",
+    "sub": "Ben Cera is running over 3,000 autonomously operated businesses.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S02",
+    "spk": "ben",
+    "text": "I just removed the overhead.",
+    "sub": "I just removed the overhead.",
+    "ex": 0.75,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S03",
+    "spk": "narr",
+    "text": "A former Barclays quant trader, Ben had the pedigree and the network.",
+    "sub": "A former Barclays quant trader, Ben had the pedigree and the network.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S04",
+    "spk": "narr",
+    "text": "But he saw traditional MVPs cost up to one hundred fifty thousand dollars just to test an idea.",
+    "sub": "But he saw traditional MVPs cost up to $150,000 just to test an idea.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S05",
+    "spk": "narr",
+    "text": "He risked it all to build a system that replaces the entire startup team.",
+    "sub": "He risked it all to build a system that replaces the entire startup team.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S06",
+    "spk": "leo",
+    "text": "You can't automate a business partner.",
+    "sub": "You can't automate a business partner.",
+    "ex": 0.75,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S07",
+    "spk": "ben",
+    "text": "It's the team.",
+    "sub": "It's the team.",
+    "ex": 0.75,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S08",
+    "spk": "narr",
+    "text": "He created Polsia, a platform that automates validation, planning, and operations.",
+    "sub": "He created Polsia, a platform that automates validation, planning, and operations.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S09",
+    "spk": "narr",
+    "text": "Now, he manages a fleet of companies for a forty-nine dollars subscription.",
+    "sub": "Now, he manages a fleet of companies for a $49 subscription.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   }
+  ],
+  "beats": [
+   {
+    "lines": [
+     "S01",
+     "S02"
+    ],
+    "shots": [
+     "f03"
+    ],
+    "scene": {
+     "who": {
+      "ben": "centre"
+     },
+     "moods": {
+      "S02": "proud"
+     },
+     "shows": {
+      "S01": {
+       "kind": "counter",
+       "value": "3,000",
+       "label": "Businesses"
+      }
+     }
+    },
+    "mood": "hype"
+   },
+   {
+    "lines": [
+     "S03",
+     "S04"
+    ],
+    "shots": [
+     "d02"
+    ],
+    "scene": {
+     "who": {
+      "ben": "centre"
+     },
+     "shows": {
+      "S03": {
+       "kind": "icon",
+       "value": "trophy",
+       "label": "Pedigree"
+      }
+     }
+    },
+    "mood": "hype"
+   },
+   {
+    "lines": [
+     "S05",
+     "S06",
+     "S07"
+    ],
+    "shots": [
+     "b01"
+    ],
+    "scene": {
+     "who": {
+      "ben": "left",
+      "leo": "right"
+     },
+     "moods": {
+      "S06": "sceptical",
+      "S07": "focused"
+     },
+     "shows": {
+      "S05": {
+       "kind": "icon",
+       "value": "rocket",
+       "label": "Solo Build"
+      }
+     }
+    },
+    "mood": "hype"
+   },
+   {
+    "lines": [
+     "S08",
+     "S09"
+    ],
+    "shots": [
+     "f16"
+    ],
+    "scene": {
+     "who": {
+      "ben": "centre"
+     },
+     "shows": {
+      "S08": {
+       "kind": "steps",
+       "items": [
+        "Validation",
+        "Planning",
+        "Ops"
+       ]
+      }
+     }
+    },
+    "mood": "hype"
+   }
+  ],
+  "clarity": 6.0
  }
 }

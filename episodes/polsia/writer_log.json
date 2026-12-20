@@ -1,5 +1,5 @@
 {
- "made": "2026-12-20T03:44:17.804268+00:00",
+ "made": "2026-12-20T04:11:32.902950+00:00",
  "recipe": {
   "structure": "then_and_now",
   "voice_of_story": "narrator",
@@ -157,21 +157,7 @@
   "key": "297d4d4aab0d"
  },
  "problems": [
-  "beat 28: shot 'b06' is not in shots",
-  "beat 29: shot 'b06' is not in shots",
-  "beat 54: shot 'd01' is not in shots",
-  "beat 55: shot 'd01' is not in shots",
-  "beat 56: shot 'd01' is not in shots",
-  "beat 59: shot 'b06' is not in shots",
-  "beat 60: shot 'd01' is not in shots",
-  "beat 28: a cartoon scene needs a painted set, not 'b06'",
-  "beat 29: a cartoon scene needs a painted set, not 'b06'",
-  "beat 54: a cartoon scene needs a painted set, not 'd01'",
-  "beat 55: a cartoon scene needs a painted set, not 'd01'",
-  "beat 56: a cartoon scene needs a painted set, not 'd01'",
-  "beat 59: a cartoon scene needs a painted set, not 'b06'",
-  "beat 60: a cartoon scene needs a painted set, not 'd01'",
-  "the script didn't reach the quality bar (judge average 6.67, lowest 5.0, policy 10)"
+  "chapter 5: numbers without a cited fact: Why $49? Why not more?"
  ],
  "chapter_problems": {
   "0": [],
@@ -180,10 +166,13 @@
   "3": [
    "nobody asks how / why / what it cost: the companion should press for specifics"
   ],
-  "4": [],
+  "4": [
+   "numbers without a cited fact: Why $49? Why not more?"
+  ],
   "5": []
  },
  "notes": [
-  "nobody asks how / why / what it cost: the companion should press for specifics"
+  "nobody asks how / why / what it cost: the companion should press for specifics",
+  "numbers without a cited fact: Why $49? Why not more?"
  ]
 }
