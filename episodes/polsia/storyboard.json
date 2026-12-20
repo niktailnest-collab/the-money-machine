@@ -217,8 +217,8 @@
   {
    "id": "A01",
    "spk": "narr",
-   "text": "A split screen. On the left, the average cost to build a startup MVP: one hundred fifty thousand dollars. On the right, a forty-nine dollars monthly subscription.",
-   "sub": "A split screen. On the left, the average cost to build a startup MVP: $150,000. On the right, a $49 monthly subscription.",
+   "text": "A zero one Narrator: A split screen. On the left, the average cost to build a startup MVP: one hundred fifty thousand dollars. On the right, a forty-nine dollars monthly subscription.",
+   "sub": "A01 Narrator: A split screen. On the left, the average cost to build a startup MVP: $150,000. On the right, a $49 monthly subscription.",
    "ex": 0.65,
    "cfg": 0.35,
    "src": [
@@ -229,8 +229,8 @@
   {
    "id": "A02",
    "spk": "narr",
-   "text": "Ben Cera watches a dashboard of three thousand autonomously operated businesses.",
-   "sub": "Ben Cera watches a dashboard of 3,000 autonomously operated businesses.",
+   "text": "A zero two Narrator: Ben Cera watches a dashboard of three thousand autonomously operated businesses.",
+   "sub": "A02 Narrator: Ben Cera watches a dashboard of 3,000 autonomously operated businesses.",
    "ex": 0.65,
    "cfg": 0.35,
    "src": [
@@ -283,8 +283,8 @@
   {
    "id": "A07",
    "spk": "leo",
-   "text": "You didn't just wake up with a bot. You had a career.",
-   "sub": "You didn't just wake up with a bot. You had a career.",
+   "text": "A zero seven Leo: You had the pedigree and the network. Why walk away from that to be a solo builder?",
+   "sub": "A07 Leo: You had the pedigree and the network. Why walk away from that to be a solo builder?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -304,8 +304,8 @@
   {
    "id": "A09",
    "spk": "narr",
-   "text": "Ben started on Wall Street doing quantitative trading at Barclays.",
-   "sub": "Ben started on Wall Street doing quantitative trading at Barclays.",
+   "text": "A zero nine Narrator: Ben started on Wall Street doing quantitative trading at Barclays.",
+   "sub": "A09 Narrator: Ben started on Wall Street doing quantitative trading at Barclays.",
    "ex": 0.65,
    "cfg": 0.35,
    "src": [
@@ -315,8 +315,8 @@
   {
    "id": "A10",
    "spk": "narr",
-   "text": "Then he became Employee #two at CloudKitchens and co-founded Future Foods with Travis Kalanick.",
-   "sub": "Then he became Employee #2 at CloudKitchens and co-founded Future Foods with Travis Kalanick.",
+   "text": "A one zero Narrator: Then he became Employee #two at CloudKitchens and co-founded Future Foods with Travis Kalanick.",
+   "sub": "A10 Narrator: Then he became Employee #2 at CloudKitchens and co-founded Future Foods with Travis Kalanick.",
    "ex": 0.65,
    "cfg": 0.35,
    "src": [
@@ -468,8 +468,8 @@
   {
    "id": "B01",
    "spk": "narr",
-   "text": "In October, Ben spent the drive from Los Angeles to San Francisco building an early project called blanks.",
-   "sub": "In October, Ben spent the drive from Los Angeles to San Francisco building an early project called blanks.",
+   "text": "B zero one Narrator: In October, Ben spent the drive from Los Angeles to San Francisco building an early project called blanks.",
+   "sub": "B01 Narrator: In October, Ben spent the drive from Los Angeles to San Francisco building an early project called blanks.",
    "ex": 0.65,
    "cfg": 0.35,
    "src": [
@@ -520,8 +520,8 @@
   {
    "id": "B06",
    "spk": "narr",
-   "text": "The real risk was market validation—building in isolation before verifying anyone actually wanted it.",
-   "sub": "The real risk was market validation—building in isolation before verifying anyone actually wanted it.",
+   "text": "B zero six Narrator: The real risk was market validation—building in isolation before verifying anyone actually wanted it.",
+   "sub": "B06 Narrator: The real risk was market validation—building in isolation before verifying anyone actually wanted it.",
    "ex": 0.65,
    "cfg": 0.35,
    "src": [
@@ -572,8 +572,8 @@
   {
    "id": "B11",
    "spk": "narr",
-   "text": "In terms of money, almost nothing. In terms of process, it collapsed afternoons of work into minutes.",
-   "sub": "In terms of money, almost nothing. In terms of process, it collapsed afternoons of work into minutes.",
+   "text": "B one one Narrator: In terms of money, almost nothing. In terms of process, it collapsed afternoons of work into minutes.",
+   "sub": "B11 Narrator: In terms of money, almost nothing. In terms of process, it collapsed afternoons of work into minutes.",
    "ex": 0.65,
    "cfg": 0.35,
    "src": [
@@ -769,8 +769,8 @@
   {
    "id": "C07",
    "spk": "ben",
-   "text": "I ran on Heroku until five major crashes in twelve months forced us out.",
-   "sub": "I ran on Heroku until five major crashes in twelve months forced us out.",
+   "text": "C zero seven Ben Cera: I ran on Heroku until five major crashes in twelve months forced us out.",
+   "sub": "C07 Ben Cera: I ran on Heroku until five major crashes in twelve months forced us out.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -1010,8 +1010,8 @@
   {
    "id": "D05",
    "spk": "ben",
-   "text": "I'm automating the roles. Polsia handles the development, transforming wireframes into software so I don't have to touch React.",
-   "sub": "I'm automating the roles. Polsia handles the development, transforming wireframes into software so I don't have to touch React.",
+   "text": "D zero five Ben Cera: I'm automating the roles. Polsia handles the development, transforming wireframes into software so I don't have to touch React.",
+   "sub": "D05 Ben Cera: I'm automating the roles. Polsia handles the development, transforming wireframes into software so I don't have to touch React.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -4586,15 +4586,13 @@
   "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo"
  ],
  "recap": [
-  "Ben left a high-stakes career on Wall Street to avoid operational drag.",
-  "He built a functional prototype during a road trip using AI.",
-  "He struggled with fragmented APIs and server crashes while scaling.",
-  "He developed Polsia, an autonomous AI co-founder system.",
-  "He launched the platform to automate development and marketing.",
-  "He scaled the system to operate over 3,000 autonomous businesses."
+  "Ben quit his high‑stakes jobs and built a prototype on a road trip",
+  "He used AI prompts to generate code without writing functions",
+  "He created Polsia, an autonomous system that runs the entire stack",
+  "Polsia launched at $49/month and began operating thousands of businesses"
  ],
  "trailer": {
-  "hook": "He built an AI to replace his staff",
+  "hook": "He quit Wall Street to build an AI co-founder",
   "end": "How he built it: full story on our channel",
   "segments": [
    [
@@ -4604,103 +4602,129 @@
     ],
     "crop",
     0.5,
-    "The Wall Street Pedigree"
+    "Wall Street to Startups"
    ],
    [
     [
-     "C03",
-     "C04",
-     "C05"
+     "A12",
+     "A13"
     ],
     "crop",
     0.5,
-    "The Infrastructure Mess"
+    "The Cost of Teams"
    ],
    [
     [
-     "F05",
-     "F06"
+     "F09",
+     "F10"
     ],
     "crop",
     0.5,
-    "The Result"
+    "2026 · 3,000 Businesses"
    ]
   ],
-  "clarity": 6.0
+  "clarity": 3.0
  },
  "short": {
-  "hook": "Ben Cera built an AI to run 3,000 businesses",
-  "end": "How he built an AI Co-Founder",
+  "hook": "Ben Cera runs 3,000 businesses for $49/month.",
+  "end": "How exactly does one person run 3,000 businesses?",
   "lines": [
    {
     "id": "S01",
     "spk": "narr",
-    "text": "Ben Cera built an AI system that autonomously operates over three thousand businesses.",
-    "sub": "Ben Cera built an AI system that autonomously operates over 3,000 businesses.",
+    "text": "Most startups cost one hundred fifty thousand dollars to build. Ben Cera pays forty-nine dollars a month.",
+    "sub": "Most startups cost $150,000 to build. Ben Cera pays $49 a month.",
     "ex": 0.6,
     "cfg": 0.35,
     "src": []
    },
    {
     "id": "S02",
-    "spk": "ben",
-    "text": "I just watch the telemetry.",
-    "sub": "I just watch the telemetry.",
+    "spk": "leo",
+    "text": "You're running three thousand companies for fifty bucks a month?",
+    "sub": "You're running three thousand companies for fifty bucks a month?",
     "ex": 0.75,
     "cfg": 0.35,
     "src": []
    },
    {
     "id": "S03",
-    "spk": "narr",
-    "text": "A former Wall Street trader and co-founder, Ben had a high-stakes career and a gold-plated cage.",
-    "sub": "A former Wall Street trader and co-founder, Ben had a high-stakes career and a gold-plated cage.",
-    "ex": 0.6,
+    "spk": "ben",
+    "text": "Not running them. The system does. I just watch the data.",
+    "sub": "Not running them. The system does. I just watch the data.",
+    "ex": 0.75,
     "cfg": 0.35,
     "src": []
    },
    {
     "id": "S04",
-    "spk": "ben",
-    "text": "The operational drag was disgusting.",
-    "sub": "The operational drag was disgusting.",
-    "ex": 0.75,
+    "spk": "narr",
+    "text": "Ben started on Wall Street, then co-founded startups with big backers.",
+    "sub": "Ben started on Wall Street, then co-founded startups with big backers.",
+    "ex": 0.6,
     "cfg": 0.35,
     "src": []
    },
    {
     "id": "S05",
-    "spk": "narr",
-    "text": "He risked it all to eliminate the traditional tax on innovation: spending two hundred thousand dollars and six months just for a prototype.",
-    "sub": "He risked it all to eliminate the traditional tax on innovation: spending $200,000 and six months just for a prototype.",
-    "ex": 0.6,
-    "cfg": 0.35,
-    "src": []
-   },
-   {
-    "id": "S06",
     "spk": "ben",
-    "text": "I wanted a functional prototype before I crossed the Bay Bridge.",
-    "sub": "I wanted a functional prototype before I crossed the Bay Bridge.",
+    "text": "I quit to eliminate the twenty-person operations team.",
+    "sub": "I quit to eliminate the twenty-person operations team.",
     "ex": 0.75,
     "cfg": 0.35,
     "src": []
    },
    {
-    "id": "S07",
+    "id": "S06",
     "spk": "narr",
-    "text": "He spent eleven months building Polsia, reducing the MVP cost from one hundred fifty thousand dollars to a forty-nine dollars monthly subscription.",
-    "sub": "He spent 11 months building Polsia, reducing the MVP cost from $150,000 to a $49 monthly subscription.",
+    "text": "He built a working prototype in a car from LA to SF in October.",
+    "sub": "He built a working prototype in a car from LA to SF in October.",
     "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S07",
+    "spk": "ben",
+    "text": "I described user flows in plain language and the AI gave me the software.",
+    "sub": "I described user flows in plain language and the AI gave me the software.",
+    "ex": 0.75,
     "cfg": 0.35,
     "src": []
    },
    {
     "id": "S08",
     "spk": "narr",
-    "text": "Now, onboarding takes just eleven seconds from intake to infrastructure.",
-    "sub": "Now, onboarding takes just eleven seconds from intake to infrastructure.",
+    "text": "Five server crashes in twelve months forced him off Heroku to AWS.",
+    "sub": "Five server crashes in twelve months forced him off Heroku to AWS.",
     "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S09",
+    "spk": "ben",
+    "text": "The code was easy. Wiring six separate platforms together was the hard part.",
+    "sub": "The code was easy. Wiring six separate platforms together was the hard part.",
+    "ex": 0.75,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S10",
+    "spk": "narr",
+    "text": "By twenty twenty-six, Polsia was running over three thousand businesses at forty-nine dollars per month.",
+    "sub": "By 2026, Polsia was running over 3,000 businesses at $49 per month.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S11",
+    "spk": "ben",
+    "text": "The system handles marketing and operations while I sleep.",
+    "sub": "The system handles marketing and operations while I sleep.",
+    "ex": 0.75,
     "cfg": 0.35,
     "src": []
    }
@@ -4709,55 +4733,29 @@
    {
     "lines": [
      "S01",
-     "S02"
+     "S02",
+     "S03"
     ],
     "shots": [
      "a01"
     ],
     "scene": {
      "who": {
-      "ben": "centre"
-     },
-     "acts": {
-      "S02": [
-       "point"
-      ]
+      "ben": "left",
+      "leo": "right"
      },
      "moods": {
-      "S02": "proud"
+      "S02": "sceptical"
      }
     },
     "mood": "hype"
    },
    {
     "lines": [
-     "S03",
-     "S04"
-    ],
-    "shots": [
-     "f01"
-    ],
-    "scene": {
-     "who": {
-      "ben": "centre"
-     },
-     "moods": {
-      "S04": "angry"
-     },
-     "shows": {
-      "S03": {
-       "kind": "icon",
-       "value": "cash",
-       "label": "Career"
-      }
-     }
-    },
-    "mood": "hype"
-   },
-   {
-    "lines": [
+     "S04",
      "S05",
-     "S06"
+     "S06",
+     "S07"
     ],
     "shots": [
      "b01"
@@ -4767,34 +4765,45 @@
       "ben": "centre"
      },
      "moods": {
-      "S06": "focused"
+      "S07": "excited"
+     },
+     "shows": {
+      "S04": {
+       "kind": "timeline",
+       "value": "Wall Street to Solo Builder",
+       "label": "Career Path",
+       "items": [
+        "Barclays Quant",
+        "CloudKitchens Co-founder",
+        "Hutch Co-founder"
+       ]
+      }
      }
     },
     "mood": "hype"
    },
    {
     "lines": [
-     "S07",
-     "S08"
+     "S08",
+     "S09",
+     "S10",
+     "S11"
     ],
     "shots": [
      "e01"
     ],
     "scene": {
      "who": {
-      "ben": "centre"
+      "ben": "left",
+      "leo": "right"
      },
-     "shows": {
-      "S07": {
-       "kind": "chart_down",
-       "value": "150,000",
-       "label": "MVP Cost"
-      }
+     "moods": {
+      "S11": "proud"
      }
     },
     "mood": "hype"
    }
   ],
-  "clarity": 5.0
+  "clarity": 4.0
  }
 }

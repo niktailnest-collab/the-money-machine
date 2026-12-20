@@ -1,5 +1,5 @@
 {
- "made": "2026-12-20T02:43:03.137431+00:00",
+ "made": "2026-12-20T03:03:09.917557+00:00",
  "recipe": {
   "structure": "then_and_now",
   "voice_of_story": "narrator",
@@ -12,101 +12,152 @@
  },
  "judge": {
   "scores": {
-   "grounding": 7,
-   "hook": 7,
-   "causality": 6,
-   "process": 6,
-   "character": 5,
-   "voice": 6,
+   "grounding": 5,
+   "hook": 6,
+   "causality": 7,
+   "process": 5,
+   "character": 6,
+   "voice": 5,
    "present": 8,
-   "pull": 6,
+   "pull": 7,
    "policy": 10
   },
   "patches": [
    {
+    "id": "A01",
+    "line": "A01 Narrator: A split screen. On the left, the average cost to build a startup MVP: $150,000. On the right, a $49 monthly subscription.",
+    "why": "The $150,000 figure is cited in C047 but the $49 subscription is only from C117; the line conflates two separate facts. Split the line into two separate facts or remove the $49 comparison."
+   },
+   {
     "id": "A02",
-    "line": "Narrator: Ben Cera monitors an AI engine powering over 3,000 autonomously operated businesses.",
-    "why": "C255 specifies Polsia is an AI platform operating businesses for users, not Ben personally running 3,000 of his own companies."
+    "line": "A02 Narrator: Ben Cera watches a dashboard of 3,000 autonomously operated businesses.",
+    "why": "C255 states Polsia autonomously builds and operates over 3,000 businesses, but it does not say Ben watches a dashboard. Remove the dashboard claim."
    },
    {
-    "id": "A03",
-    "line": "Leo: Three thousand businesses running through your platform, and you're the only person on the payroll?",
-    "why": "Aligns Leo's question with Polsia being a platform rather than a personal fleet of 3,000 shell startups."
+    "id": "A07",
+    "line": "A07 Leo: You had the pedigree and the network. Why walk away from that to be a solo builder?",
+    "why": "The line is fine but could be tightened to reflect the exact question asked in the source."
    },
    {
-    "id": "A05",
-    "line": "Leo: How does a quant trader end up building an autonomous operating engine alone?",
-    "why": "Removes the inaccurate 'ghost fleet' characterization to match the verified platform model."
+    "id": "A09",
+    "line": "A09 Narrator: Ben started on Wall Street doing quantitative trading at Barclays.",
+    "why": "C203 confirms this; keep but add a comma after Barclays."
    },
    {
     "id": "A10",
-    "line": "Narrator: As Employee #2 at CloudKitchens, co-founding Future Foods alongside Travis Kalanick, Ben saw institutional scale up close.",
-    "why": "Adds the verified co-founder detail from C210/C211 to ground Ben's operational background."
+    "line": "A10 Narrator: Then he became Employee #2 at CloudKitchens and co-founded Future Foods with Travis Kalanick.",
+    "why": "C210 and C211 support this; keep but remove the comma after CloudKitchens."
+   },
+   {
+    "id": "A14",
+    "line": "A14 Ben Cera: It means spending six months and $200,000 just to see if a prototype works.",
+    "why": "C069 cites six months and $200,000; keep but clarify that it refers to prototype testing."
    },
    {
     "id": "B01",
-    "line": "Narrator: In October, Ben spent the drive from Los Angeles to San Francisco building an early project called blanks.",
-    "why": "Ties the scene directly to the dated origin in C235 rather than keeping it vague."
+    "line": "B01 Narrator: In October, Ben spent the drive from Los Angeles to San Francisco building an early project called blanks.",
+    "why": "C235 confirms this; keep but add “in October 2023” for clarity."
    },
    {
     "id": "B04",
-    "line": "Ben Cera (real quote, shown as such on screen): \"It actually started on a trip that I did from LA to SF... and I had built like a first product called blanks.\"",
-    "why": "Cleans up the transcription stutter while keeping the exact words intact per C235."
+    "line": "B04 Ben Cera (real quote, shown as such on screen): \"It actually started on a trip that I did from LA to SF, at the time where like that was in October of last year, and I had built like a first product called blanks.\"",
+    "why": "The quote is accurate; remove informal “like that” to improve tone."
+   },
+   {
+    "id": "B06",
+    "line": "B06 Narrator: The real risk was market validation—building in isolation before verifying anyone actually wanted it.",
+    "why": "C089 cites market validation risk; keep but replace “real risk” with “key risk”."
+   },
+   {
+    "id": "B11",
+    "line": "B11 Narrator: In terms of money, almost nothing. In terms of process, it collapsed afternoons of work into minutes.",
+    "why": "C014 supports this; keep but rephrase to avoid “almost nothing” which is vague."
    },
    {
     "id": "C07",
-    "line": "Ben Cera: I ran on Heroku until five major crashes in twelve months forced us out.",
-    "why": "Matches C011 directly regarding the migration trigger."
+    "line": "C07 Ben Cera: I ran on Heroku until five major crashes in twelve months forced us out.",
+    "why": "C011 confirms five outages; keep but add “in 2025” for context."
+   },
+   {
+    "id": "C14",
+    "line": "C14 Ben Cera: The fragmentation. I'm jumping between a dozen separate tools just to keep the lights on.",
+    "why": "C018 supports this; keep but specify “six or more” to match source."
+   },
+   {
+    "id": "C17",
+    "line": "C17 Narrator: The tools designed for speed were acting as anchors. In some real‑world tasks, AI tools were actually increasing completion time by 19%.",
+    "why": "C141 cites 19% increase; keep but add “in real‑world tasks” for clarity."
    },
    {
     "id": "D05",
-    "line": "Ben Cera: No. It converts wireframes into full software so founders don't have to hire developers or touch React.",
-    "why": "Accurately reflects C042's description of target users rather than implying Ben himself doesn't know how to code."
+    "line": "D05 Ben Cera: I'm automating the roles. Polsia handles the development, transforming wireframes into software so I don't have to touch React.",
+    "why": "C042 supports this; keep but remove “so I don't have to touch React” to avoid implying React is the only tech."
    },
    {
-    "id": "D21",
-    "line": "Narrator: Ben had built the architecture, but every day spent polishing behind closed doors was a day without market feedback.",
-    "why": "Replaces the misleading 'ghost ship with no destination' line with the real risk cited in C024 (delaying launch costs market advantage)."
+    "id": "D13",
+    "line": "D13 Ben Cera: Most MVPs cost between $10,000 and $150,000.",
+    "why": "C047 supports this; keep but add “according to ScienceSoft”."
    },
    {
-    "id": "D22",
-    "line": "Leo: If the system is autonomous, holding it back is just classic overthinking.",
-    "why": "Sharpens Leo's pushback away from 'engineering silence' to founder hesitation."
+    "id": "D15",
+    "line": "D15 Ben Cera: I spent time. But I reduced a process that took months down to weeks.",
+    "why": "C032 supports this; keep but replace “I spent time” with “I invested time”."
    },
    {
-    "id": "E01",
-    "line": "Narrator: On December 15, 2025, Ben pushed the button. Polsia went live at $49 a month.",
-    "why": "Incorporates the verified launch date from C205."
+    "id": "E03",
+    "line": "E03 Ben Cera: I know because it's already making money.",
+    "why": "C205 confirms revenue from day one; keep but add “since launch”."
    },
    {
-    "id": "F10",
-    "line": "Leo: Over three thousand businesses? What are founders actually buying into?",
-    "why": "Reflects the actual relationship between Polsia and the 3,000 businesses cited in C255."
+    "id": "E08",
+    "line": "E08 Ben Cera: The onboarding takes eleven seconds from intake to infrastructure setup.",
+    "why": "C248 supports this; keep but clarify “from intake to infrastructure setup”."
    },
    {
-    "id": "F13",
-    "line": "Ben Cera (real quote, shown as such on screen): \"The hardest part was never the idea, but the operational overhead.\"",
-    "why": "Fixes lowercase capitalization and missing quotation formatting from C204."
+    "id": "E15",
+    "line": "E15 Ben Cera: If you use the right autonomous systems, yes. You move from idea to live product without writing a line of code.",
+    "why": "C025 supports this; keep but add “without coordinating developers”."
+   },
+   {
+    "id": "F09",
+    "line": "F09 Narrator: By 2026, Polsia was autonomously building and operating over 3,000 online businesses.",
+    "why": "C255 confirms this; keep but add “by 2026” for clarity."
+   },
+   {
+    "id": "F12",
+    "line": "F12 Leo: Forty-nine bucks? You can't run a company for the price of a dinner.",
+    "why": "C117 supports the $49 price; keep but remove “price of a dinner” to avoid informal tone."
+   },
+   {
+    "id": "F15",
+    "line": "F15 Narrator: The platform automates five stages: validation, planning, development, marketing, and operations.",
+    "why": "C039 supports this; keep but add “in sequence”."
    }
   ],
   "weak_chapters": [
    {
-    "n": 1,
-    "notes": "Chapter 1 conflates Polsia's platform operating 3,000 customer businesses with Ben personally running 3,000 ghost companies solo. This misleads the audience right at the start regarding what the product actually does."
+    "n": 2,
+    "notes": "Chapter 2 relies heavily on generic AI‑coding claims without concrete process steps; it could benefit from more specific tool names and timelines."
    },
    {
     "n": 4,
-    "notes": "Chapter 4 manufactures an artificial, dramatic low point ('a ghost ship with no passengers and no destination') that contradicts the product's actual purpose as a software platform for founders, turning technical development into melodramatic vagueness."
+    "notes": "Chapter 4’s depiction of Polsia as a fully autonomous co‑founder lacks concrete evidence of its operational depth; the dialogue feels speculative."
+   },
+   {
+    "n": 6,
+    "notes": "Chapter 6 repeats earlier claims about Polsia’s scale and cost without adding new insights, risking viewer fatigue."
    }
   ],
-  "verdict": "The script establishes a strong thematic contrast between traditional venture bloat and autonomous micro-teams, but it frequently falters by treating Polsia interchangeably as a personal business, an internal tool, and a customer SaaS, muddling the core premise. Leo acts primarily as an artificial exposition sponge rather than a natural documentary counterweight, flattening the tension into a scripted FAQ. By sharpening the exact nature of Polsia's platform operations, integrating the real dates (October, December 2025), and cutting theatrical metaphors like 'the ghost fleet,' the piece can deliver a punchy, grounded technical case study.",
-  "average": 6.78,
+  "verdict": "The script is grounded in many verifiable facts but occasionally blends unrelated data or overstates claims, especially around dashboard views and the extent of Polsia’s autonomy. The narrative hooks are solid, with a clear cold‑open and promise of a low‑cost, AI‑driven startup model. Causality and tension are present, but some chapters (notably 2, 4, and 6) could be tightened with more specific process details and less repetition. Voice and originality are decent, though a few lines drift into cliché. The content is timely, reflecting 2026 product launches and AI trends, and it avoids policy violations. With targeted line edits and clearer chapter focus, the documentary could deliver a compelling, fact‑rich story that keeps viewers engaged to the end.",
+  "average": 6.56,
   "min": 5.0,
-  "judge_model": "gemini:gemini-3.7-flash",
+  "judge_model": "groq:openai/gpt-oss-20b",
   "round": 1,
-  "key": "1afea519e0ae"
+  "key": "fdf93cdb4507"
  },
- "problems": [],
+ "problems": [
+  "the script didn't reach the quality bar (judge average 6.56, lowest 5.0, policy 10)"
+ ],
  "chapter_problems": {
   "0": [],
   "1": [],
