@@ -1,0 +1,28 @@
+{
+ "made": "2026-12-20T00:47:26.581819+00:00",
+ "recipe": {
+  "structure": "then_and_now",
+  "voice_of_story": "narrator",
+  "companion": "in_person",
+  "chapter_style": "numbered_cards",
+  "palette": "high_contrast",
+  "music": "synthwave",
+  "ending": "question_to_viewers",
+  "_screenwriter": true
+ },
+ "judge": null,
+ "problems": [],
+ "chapter_problems": {
+  "0": [],
+  "1": [],
+  "2": [
+   "nobody asks how / why / what it cost: the companion should press for specifics"
+  ],
+  "3": [],
+  "4": [],
+  "5": []
+ },
+ "notes": [
+  "nobody asks how / why / what it cost: the companion should press for specifics"
+ ]
+}

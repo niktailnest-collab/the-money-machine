@@ -42,7 +42,8 @@
    "url": "https://news.ycombinator.com/threads?id=seyz",
    "source": "primary",
    "strong": true,
-   "id": "C001"
+   "id": "C001",
+   "about": "person"
   },
   {
    "claim": "Forest Admin is a SaaS used by hundreds of companies, sometimes with thousands of employees per account.",
@@ -60,7 +61,8 @@
    "url": "https://news.ycombinator.com/threads?id=seyz",
    "source": "primary",
    "strong": true,
-   "id": "C002"
+   "id": "C002",
+   "about": "Forest Admin"
   },
   {
    "claim": "The internal SaaS stack became fragmented with many separate tools for sales, support, docs, communications, BI, automation, and data modeling.",
@@ -78,7 +80,8 @@
    "url": "https://news.ycombinator.com/threads?id=seyz",
    "source": "primary",
    "strong": true,
-   "id": "C003"
+   "id": "C003",
+   "about": "person"
   },
   {
    "claim": "Engineers spent hours on onboarding/offboarding and invoice reconciliation due to the fragmented stack.",
@@ -96,7 +99,8 @@
    "url": "https://news.ycombinator.com/threads?id=seyz",
    "source": "primary",
    "strong": true,
-   "id": "C004"
+   "id": "C004",
+   "about": "person"
   },
   {
    "claim": "Sandro announced the launch of Forest Admin Cloud, a low-code internal tool builder.",
@@ -114,7 +118,8 @@
    "url": "https://news.ycombinator.com/threads?id=seyz",
    "source": "primary",
    "strong": true,
-   "id": "C005"
+   "id": "C005",
+   "about": "Forest Admin"
   },
   {
    "claim": "Forest Admin Cloud automatically generates a custom UI and necessary API endpoints for admin panels.",
@@ -132,7 +137,8 @@
    "url": "https://news.ycombinator.com/threads?id=seyz",
    "source": "primary",
    "strong": true,
-   "id": "C006"
+   "id": "C006",
+   "about": "Forest Admin"
   },
   {
    "claim": "Forest Admin Cloud supports large customers with over 2,000 active users on the same account.",
@@ -150,7 +156,8 @@
    "url": "https://news.ycombinator.com/threads?id=seyz",
    "source": "primary",
    "strong": true,
-   "id": "C007"
+   "id": "C007",
+   "about": "Forest Admin"
   },
   {
    "claim": "Ben Cera is a second‑time founder building RootCX, a customer operating system that replaces dozens of SaaS tools.",
@@ -168,7 +175,8 @@
    "url": "https://news.ycombinator.com/threads?id=seyz",
    "source": "primary",
    "strong": true,
-   "id": "C008"
+   "id": "C008",
+   "about": "RootCX"
   },
   {
    "claim": "RootCX plugs CRM, support, billing, workflows and AI into one shared customer base.",
@@ -186,7 +194,8 @@
    "url": "https://news.ycombinator.com/threads?id=seyz",
    "source": "primary",
    "strong": true,
-   "id": "C009"
+   "id": "C009",
+   "about": "RootCX"
   },
   {
    "claim": "He built RootCX because SaaS fragmentation, legacy ERPs, visual UI builders and modern AI tools each created lock‑in, overhead, or lack of governance.",
@@ -204,7 +213,8 @@
    "url": "https://news.ycombinator.com/threads?id=seyz",
    "source": "primary",
    "strong": true,
-   "id": "C010"
+   "id": "C010",
+   "about": "RootCX"
   },
   {
    "claim": "He left Heroku after experiencing five major outages in a single year and poor support, forcing a migration to AWS.",
@@ -222,7 +232,8 @@
    "url": "https://news.ycombinator.com/threads?id=seyz",
    "source": "primary",
    "strong": true,
-   "id": "C011"
+   "id": "C011",
+   "about": "person"
   },
   {
    "claim": "Ben Cera describes RootCX as a governed infrastructure that adds security, auditability, hosting and permissioning primitives needed for enterprise trust.",
@@ -240,7 +251,8 @@
    "url": "https://news.ycombinator.com/threads?id=seyz",
    "source": "primary",
    "strong": true,
-   "id": "C012"
+   "id": "C012",
+   "about": "RootCX"
   },
   {
    "claim": "Vibe Coding lets developers write code faster by trusting their natural problem‑solving abilities instead of lengthy preparation phases.",
@@ -258,7 +270,8 @@
    "url": "https://polsia.com/blog/vibe-coding",
    "source": "primary",
    "strong": true,
-   "id": "C013"
+   "id": "C013",
+   "about": "person"
   },
   {
    "claim": "AI‑assisted development tools are used daily by 92% of US developers, collapsing tasks that once took whole afternoons into minutes.",
@@ -276,7 +289,8 @@
    "url": "https://polsia.com/blog/vibe-coding",
    "source": "primary",
    "strong": true,
-   "id": "C014"
+   "id": "C014",
+   "about": "person"
   },
   {
    "claim": "CB Insights reports that 35% to 42% of startups fail due to a lack of market need, not poor code quality.",
@@ -294,7 +308,8 @@
    "url": "https://polsia.com/blog/vibe-coding",
    "source": "primary",
    "strong": true,
-   "id": "C015"
+   "id": "C015",
+   "about": "person"
   },
   {
    "claim": "After about 8 to 10 messages with AI coding tools, developers notice the system starts suggesting increasingly complex solutions that don’t address core problems.",
@@ -312,7 +327,8 @@
    "url": "https://polsia.com/blog/vibe-coding",
    "source": "primary",
    "strong": true,
-   "id": "C016"
+   "id": "C016",
+   "about": "person"
   },
   {
    "claim": "Vibe coding removed the dependency on writing functions, allowing founders to describe user flows in plain language and receive functional software.",
@@ -330,7 +346,8 @@
    "url": "https://polsia.com/blog/vibe-coding",
    "source": "primary",
    "strong": true,
-   "id": "C017"
+   "id": "C017",
+   "about": "person"
   },
   {
    "claim": "The bottleneck shifted from code generation to system integration, requiring connection of six or more platforms to launch.",
@@ -348,7 +365,8 @@
    "url": "https://polsia.com/blog/vibe-coding",
    "source": "primary",
    "strong": true,
-   "id": "C018"
+   "id": "C018",
+   "about": "person"
   },
   {
    "claim": "Polsia handles the complete operational lifecycle, including infrastructure, testing, and iteration, eliminating the need for manual deployment.",
@@ -366,7 +384,8 @@
    "url": "https://polsia.com/blog/vibe-coding",
    "source": "primary",
    "strong": true,
-   "id": "C019"
+   "id": "C019",
+   "about": "Polsia"
   },
   {
    "claim": "Speed matters early because most early‑stage products fail by building the wrong thing, not by poor code quality.",
@@ -384,7 +403,8 @@
    "url": "https://polsia.com/blog/vibe-coding",
    "source": "primary",
    "strong": true,
-   "id": "C020"
+   "id": "C020",
+   "about": "person"
   },
   {
    "claim": "Polsia runs distribution campaigns across email, paid ads, and social channels as part of the same operational cycle that handles development.",
@@ -402,7 +422,8 @@
    "url": "https://polsia.com/blog/vibe-coding",
    "source": "primary",
    "strong": true,
-   "id": "C021"
+   "id": "C021",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia manages operational layers independently, processing inquiries, maintaining infrastructure, and handling routine support without requiring user involvement in execution details.",
@@ -420,7 +441,8 @@
    "url": "https://polsia.com/blog/vibe-coding",
    "source": "primary",
    "strong": true,
-   "id": "C022"
+   "id": "C022",
+   "about": "Polsia"
   },
   {
    "claim": "When operations run smoothly in the background, founders stop being the bottleneck for everything that keeps the business functioning.",
@@ -438,7 +460,8 @@
    "url": "https://polsia.com/blog/vibe-coding",
    "source": "primary",
    "strong": true,
-   "id": "C023"
+   "id": "C023",
+   "about": "person"
   },
   {
    "claim": "Delaying launch to wait for perfect runway, team, or confidence costs market position, customer relationships, and the compounding advantage of starting today.",
@@ -456,7 +479,8 @@
    "url": "https://polsia.com/blog/vibe-coding",
    "source": "primary",
    "strong": true,
-   "id": "C024"
+   "id": "C024",
+   "about": "person"
   },
   {
    "claim": "Polsia is offered for $49 per month and enables moving from idea to live product without writing code or coordinating developers.",
@@ -474,7 +498,8 @@
    "url": "https://polsia.com/blog/vibe-coding",
    "source": "primary",
    "strong": true,
-   "id": "C025"
+   "id": "C025",
+   "about": "Polsia"
   },
   {
    "claim": "The first session on Polsia takes a concept to a planned, build‑ready system with development mapping, implementation, launch strategy, and operational workflows.",
@@ -492,7 +517,8 @@
    "url": "https://polsia.com/blog/vibe-coding",
    "source": "primary",
    "strong": true,
-   "id": "C026"
+   "id": "C026",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia’s platform handles the complete cycle: building features, managing infrastructure, running distribution campaigns, processing customer interactions, and refining based on usage data.",
@@ -510,7 +536,8 @@
    "url": "https://polsia.com/blog/vibe-coding",
    "source": "primary",
    "strong": true,
-   "id": "C027"
+   "id": "C027",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia replaces manual coding, coordination across multiple developers, and handoffs with no‑code development and autonomous system workflow.",
@@ -528,7 +555,8 @@
    "url": "https://polsia.com/blog/vibe-coding",
    "source": "primary",
    "strong": true,
-   "id": "C028"
+   "id": "C028",
+   "about": "Polsia"
   },
   {
    "claim": "Continuous development cycles execute toward product outcomes without requiring the founder to prompt each step, shipping features and deploying improvements based on real patterns.",
@@ -546,7 +574,8 @@
    "url": "https://polsia.com/blog/vibe-coding",
    "source": "primary",
    "strong": true,
-   "id": "C029"
+   "id": "C029",
+   "about": "person"
   },
   {
    "claim": "The system is especially valuable for solo founders or small teams because it frees their time for high‑leverage decisions rather than assembling operational pieces.",
@@ -564,7 +593,8 @@
    "url": "https://polsia.com/blog/vibe-coding",
    "source": "primary",
    "strong": true,
-   "id": "C030"
+   "id": "C030",
+   "about": "person"
   },
   {
    "claim": "Modern no‑code platforms and drag‑and‑drop builders let entrepreneurs create functional apps without programming.",
@@ -582,7 +612,8 @@
    "url": "https://polsia.com/blog/how-to-create-an-app",
    "source": "primary",
    "strong": true,
-   "id": "C031"
+   "id": "C031",
+   "about": "person"
   },
   {
    "claim": "The development process that once took months can now be completed in weeks using intuitive design systems and automated workflows.",
@@ -600,7 +631,8 @@
    "url": "https://polsia.com/blog/how-to-create-an-app",
    "source": "primary",
    "strong": true,
-   "id": "C032"
+   "id": "C032",
+   "about": "person"
   },
   {
    "claim": "35% of failed startups collapsed because they built products nobody wanted, not because of technical execution problems.",
@@ -621,7 +653,8 @@
     "https://polsia.com/blog/how-to-create-an-app"
    ],
    "strong": true,
-   "id": "C033"
+   "id": "C033",
+   "about": "person"
   },
   {
    "claim": "Polsia works as an independent system that plans roadmaps, ships code, and manages development without requiring a team or large upfront spend.",
@@ -639,7 +672,8 @@
    "url": "https://polsia.com/blog/how-to-create-an-app",
    "source": "primary",
    "strong": true,
-   "id": "C034"
+   "id": "C034",
+   "about": "Polsia"
   },
   {
    "claim": "A solo founder reached $1 M ARR in 30 days by using autonomous systems that handled development, marketing, and operations simultaneously.",
@@ -660,7 +694,8 @@
     "https://polsia.com/blog/how-to-create-an-app"
    ],
    "strong": true,
-   "id": "C035"
+   "id": "C035",
+   "about": "person"
   },
   {
    "claim": "Many projects can start for under $100 using modern no‑code platforms.",
@@ -678,7 +713,8 @@
    "url": "https://polsia.com/blog/how-to-create-an-app",
    "source": "primary",
    "strong": true,
-   "id": "C036"
+   "id": "C036",
+   "about": "person"
   },
   {
    "claim": "The biggest barrier to app creation is the misconception that you need to be a developer, not technical complexity.",
@@ -696,7 +732,8 @@
    "url": "https://polsia.com/blog/how-to-create-an-app",
    "source": "primary",
    "strong": true,
-   "id": "C037"
+   "id": "C037",
+   "about": "person"
   },
   {
    "claim": "Creating an app means building a business, not shipping software.",
@@ -714,7 +751,8 @@
    "url": "https://polsia.com/blog/how-to-create-an-app",
    "source": "primary",
    "strong": true,
-   "id": "C038"
+   "id": "C038",
+   "about": "person"
   },
   {
    "claim": "The work is divided into five distinct stages: validation, planning, development, marketing, and operations.",
@@ -732,7 +770,8 @@
    "url": "https://polsia.com/blog/how-to-create-an-app",
    "source": "primary",
    "strong": true,
-   "id": "C039"
+   "id": "C039",
+   "about": "person"
   },
   {
    "claim": "Skipping the validation stage is the fastest way to build something nobody wants.",
@@ -750,7 +789,8 @@
    "url": "https://polsia.com/blog/how-to-create-an-app",
    "source": "primary",
    "strong": true,
-   "id": "C040"
+   "id": "C040",
+   "about": "person"
   },
   {
    "claim": "Polsia eliminates the traditional barriers that prevent first‑time founders from launching their app ideas by providing end‑to‑end operational support.",
@@ -768,7 +808,8 @@
    "url": "https://polsia.com/blog/how-to-create-an-app",
    "source": "primary",
    "strong": true,
-   "id": "C041"
+   "id": "C041",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia handles all development work, transforming wireframes into working software so founders no longer need to learn React or hire developers.",
@@ -786,7 +827,8 @@
    "url": "https://polsia.com/blog/how-to-create-an-app",
    "source": "primary",
    "strong": true,
-   "id": "C042"
+   "id": "C042",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia runs automated marketing across multiple channels, including cold email outreach, Meta advertising, and social media.",
@@ -807,7 +849,8 @@
     "https://polsia.com/blog/how-to-start-an-ai-company"
    ],
    "strong": true,
-   "id": "C043"
+   "id": "C043",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia manages infrastructure and deployment processes, reducing the operational burden that typically requires dedicated DevOps expertise.",
@@ -825,7 +868,8 @@
    "url": "https://polsia.com/blog/how-to-create-an-app",
    "source": "primary",
    "strong": true,
-   "id": "C044"
+   "id": "C044",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia lets you build and launch your web app fast, so you can focus on finding product‑market fit, refining pricing, and growing customers.",
@@ -843,7 +887,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-software-company",
    "source": "primary",
    "strong": true,
-   "id": "C045"
+   "id": "C045",
+   "about": "Polsia"
   },
   {
    "claim": "Skipping validation is the most expensive mistake a founder can make.",
@@ -861,7 +906,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-software-company",
    "source": "primary",
    "strong": true,
-   "id": "C046"
+   "id": "C046",
+   "about": "person"
   },
   {
    "claim": "ScienceSoft reports that MVP development typically costs between $10,000 and $150,000.",
@@ -879,7 +925,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-software-company",
    "source": "primary",
    "strong": true,
-   "id": "C047"
+   "id": "C047",
+   "about": "person"
   },
   {
    "claim": "CB Insights found that 42% of startups collapse due to a lack of market need for their product.",
@@ -897,7 +944,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-software-company",
    "source": "primary",
    "strong": true,
-   "id": "C048"
+   "id": "C048",
+   "about": "person"
   },
   {
    "claim": "Polsia addresses solo founders by covering planning, coding, marketing, and operations without requiring a team before demand is proven.",
@@ -915,7 +963,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-software-company",
    "source": "primary",
    "strong": true,
-   "id": "C049"
+   "id": "C049",
+   "about": "Polsia"
   },
   {
    "claim": "Research from MIT Sloan shows that an estimated 8% of the U.S. workforce performs invisible work keeping software systems functional.",
@@ -933,7 +982,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-software-company",
    "source": "primary",
    "strong": true,
-   "id": "C050"
+   "id": "C050",
+   "about": "person"
   },
   {
    "claim": "Polsia gives solo founders an autonomous system that covers planning, coding, and marketing without requiring a hire for each function.",
@@ -951,7 +1001,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-software-company",
    "source": "primary",
    "strong": true,
-   "id": "C051"
+   "id": "C051",
+   "about": "Polsia"
   },
   {
    "claim": "Subscription pricing creates predictable cash flow and aligns incentives with long‑term customer success.",
@@ -969,7 +1020,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-software-company",
    "source": "primary",
    "strong": true,
-   "id": "C052"
+   "id": "C052",
+   "about": "person"
   },
   {
    "claim": "90% of startups fail within the first few years because they build a product without confirmed demand and distribute through channels chosen too late.",
@@ -987,7 +1039,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-software-company",
    "source": "primary",
    "strong": true,
-   "id": "C053"
+   "id": "C053",
+   "about": "person"
   },
   {
    "claim": "Learning to code buys control but costs months.",
@@ -1005,7 +1058,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-software-company",
    "source": "primary",
    "strong": true,
-   "id": "C054"
+   "id": "C054",
+   "about": "person"
   },
   {
    "claim": "Freelancers move faster but require more management overhead, especially when bugs surface at 2 a.m. in a different timezone.",
@@ -1023,7 +1077,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-software-company",
    "source": "primary",
    "strong": true,
-   "id": "C055"
+   "id": "C055",
+   "about": "person"
   },
   {
    "claim": "According to CB Insights, 38% of startups that fail cite running out of cash as a primary cause.",
@@ -1041,7 +1096,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-software-company",
    "source": "primary",
    "strong": true,
-   "id": "C056"
+   "id": "C056",
+   "about": "person"
   },
   {
    "claim": "The failure point is usually not the product itself but the gap between shipping something functional and building something people consistently choose, pay for, and return to.",
@@ -1059,7 +1115,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-software-company",
    "source": "primary",
    "strong": true,
-   "id": "C057"
+   "id": "C057",
+   "about": "person"
   },
   {
    "claim": "Polsia is designed to function as an autonomous AI co‑founder, helping founders move from idea to execution without relying on a traditional startup team.",
@@ -1077,7 +1134,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-software-company",
    "source": "primary",
    "strong": true,
-   "id": "C058"
+   "id": "C058",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia handles front‑end, back‑end, databases, integrations, and infrastructure, reducing the need for founders to coordinate multiple technical specialists.",
@@ -1095,7 +1153,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-software-company",
    "source": "primary",
    "strong": true,
-   "id": "C059"
+   "id": "C059",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia enables founders to plan, build, and execute more efficiently, shortening the path from concept to market.",
@@ -1113,7 +1172,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-software-company",
    "source": "primary",
    "strong": true,
-   "id": "C060"
+   "id": "C060",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia helps founders execute marketing activities alongside product development, reducing the mistake of launching without a plan for attracting users.",
@@ -1131,7 +1191,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-software-company",
    "source": "primary",
    "strong": true,
-   "id": "C061"
+   "id": "C061",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia helps support these activities, making it easier for founders to stay connected with customers while focusing on strategic priorities and business growth.",
@@ -1149,7 +1210,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-software-company",
    "source": "primary",
    "strong": true,
-   "id": "C062"
+   "id": "C062",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia helps automate and manage many of these operational tasks, reducing administrative overhead and allowing founders to spend more time on growth, customers, and product development.",
@@ -1167,7 +1229,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-software-company",
    "source": "primary",
    "strong": true,
-   "id": "C063"
+   "id": "C063",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia is designed to support founders continuously, helping them move projects forward, manage activities, and execute business functions around the clock.",
@@ -1185,7 +1248,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-software-company",
    "source": "primary",
    "strong": true,
-   "id": "C064"
+   "id": "C064",
+   "about": "Polsia"
   },
   {
    "claim": "Instead of relying on multiple specialists from day one, founders can use a single platform to support many of the activities involved in planning, building, launching, marketing, and operating a software company.",
@@ -1203,7 +1267,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-software-company",
    "source": "primary",
    "strong": true,
-   "id": "C065"
+   "id": "C065",
+   "about": "Polsia"
   },
   {
    "claim": "Using Polsia, they refine the business concept, validate demand, build an MVP, launch the product, begin marketing to potential customers, and establish the foundations of a growing software business without assembling a traditional startup team.",
@@ -1221,7 +1286,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-software-company",
    "source": "primary",
    "strong": true,
-   "id": "C066"
+   "id": "C066",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia acts as an autonomous AI co‑founder, handling the planning, coding, marketing, and operations that would otherwise require a team of five.",
@@ -1239,7 +1305,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-software-company",
    "source": "primary",
    "strong": true,
-   "id": "C067"
+   "id": "C067",
+   "about": "Polsia"
   },
   {
    "claim": "If you have a real problem to solve and the drive to execute, Polsia gives you the infrastructure to start tonight.",
@@ -1257,7 +1324,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-software-company",
    "source": "primary",
    "strong": true,
-   "id": "C068"
+   "id": "C068",
+   "about": "Polsia"
   },
   {
    "claim": "When building a prototype took six months and $200,000, founders needed certainty before taking action; now testing an idea happens in days.",
@@ -1275,7 +1343,8 @@
    "url": "https://polsia.com/blog/how-to-start-an-ai-company",
    "source": "primary",
    "strong": true,
-   "id": "C069"
+   "id": "C069",
+   "about": "person"
   },
   {
    "claim": "74% of AI projects fail to meet their objectives because teams skipped confirming the problem was worth solving.",
@@ -1293,7 +1362,8 @@
    "url": "https://polsia.com/blog/how-to-start-an-ai-company",
    "source": "primary",
    "strong": true,
-   "id": "C070"
+   "id": "C070",
+   "about": "person"
   },
   {
    "claim": "Polsia enables solo founders to plan, build, and market a product without first assembling a team.",
@@ -1311,7 +1381,8 @@
    "url": "https://polsia.com/blog/how-to-start-an-ai-company",
    "source": "primary",
    "strong": true,
-   "id": "C071"
+   "id": "C071",
+   "about": "Polsia"
   },
   {
    "claim": "Solo founders can validate, build, and launch an MVP faster than most multi-person teams bogged down by decision overhead.",
@@ -1329,7 +1400,8 @@
    "url": "https://polsia.com/blog/how-to-start-an-ai-company",
    "source": "primary",
    "strong": true,
-   "id": "C072"
+   "id": "C072",
+   "about": "person"
   },
   {
    "claim": "Polsia provides a no-code or AI‑assisted prototype as the MVP build step for solo founders.",
@@ -1347,7 +1419,8 @@
    "url": "https://polsia.com/blog/how-to-start-an-ai-company",
    "source": "primary",
    "strong": true,
-   "id": "C073"
+   "id": "C073",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia helps founders move from a validated idea to a working product without assembling a team.",
@@ -1365,7 +1438,8 @@
    "url": "https://polsia.com/blog/how-to-start-an-ai-company",
    "source": "primary",
    "strong": true,
-   "id": "C074"
+   "id": "C074",
+   "about": "Polsia"
   },
   {
    "claim": "The bottleneck for solo founders is not the idea but the overhead required to act on it.",
@@ -1383,7 +1457,8 @@
    "url": "https://polsia.com/blog/how-to-start-an-ai-company",
    "source": "primary",
    "strong": true,
-   "id": "C075"
+   "id": "C075",
+   "about": "person"
   },
   {
    "claim": "Polsia removes the need for founders to assemble a development, marketing, and operations team before shipping.",
@@ -1401,7 +1476,8 @@
    "url": "https://polsia.com/blog/how-to-start-an-ai-company",
    "source": "primary",
    "strong": true,
-   "id": "C076"
+   "id": "C076",
+   "about": "Polsia"
   },
   {
    "claim": "AI startups can grow three times faster than traditional businesses.",
@@ -1419,7 +1495,8 @@
    "url": "https://polsia.com/blog/how-to-start-an-ai-company",
    "source": "primary",
    "strong": true,
-   "id": "C077"
+   "id": "C077",
+   "about": "person"
   },
   {
    "claim": "95% of generative AI pilots fail because companies cannot integrate AI into real workflows.",
@@ -1437,7 +1514,8 @@
    "url": "https://polsia.com/blog/how-to-start-an-ai-company",
    "source": "primary",
    "strong": true,
-   "id": "C078"
+   "id": "C078",
+   "about": "person"
   },
   {
    "claim": "Polsia acts as an autonomous AI co‑founder that executes many tasks required to build and grow a company.",
@@ -1455,7 +1533,8 @@
    "url": "https://polsia.com/blog/how-to-start-an-ai-company",
    "source": "primary",
    "strong": true,
-   "id": "C079"
+   "id": "C079",
+   "about": "Polsia"
   },
   {
    "claim": "Delaying launch for a polished product postpones the feedback that matters most.",
@@ -1473,7 +1552,8 @@
    "url": "https://polsia.com/blog/how-to-start-an-ai-company",
    "source": "primary",
    "strong": true,
-   "id": "C080"
+   "id": "C080",
+   "about": "person"
   },
   {
    "claim": "AI‑driven operations can reduce operational costs by up to 30% according to PwC's 2026 report.",
@@ -1491,7 +1571,8 @@
    "url": "https://polsia.com/blog/how-to-start-an-ai-company",
    "source": "primary",
    "strong": true,
-   "id": "C081"
+   "id": "C081",
+   "about": "person"
   },
   {
    "claim": "Polsia provides full‑stack product development capabilities that support the creation of software products, web applications, and online businesses.",
@@ -1509,7 +1590,8 @@
    "url": "https://polsia.com/blog/how-to-start-an-ai-company",
    "source": "primary",
    "strong": true,
-   "id": "C082"
+   "id": "C082",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia offers 24/7 execution capabilities so entrepreneurs need neither large teams nor advanced technical skills to build a company.",
@@ -1527,7 +1609,8 @@
    "url": "https://polsia.com/blog/how-to-start-an-ai-company",
    "source": "primary",
    "strong": true,
-   "id": "C083"
+   "id": "C083",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia acts as an independent AI co‑founder handling product planning, development, marketing, and daily operations in one place.",
@@ -1545,7 +1628,8 @@
    "url": "https://polsia.com/blog/how-to-start-an-ai-company",
    "source": "primary",
    "strong": true,
-   "id": "C084"
+   "id": "C084",
+   "about": "Polsia"
   },
   {
    "claim": "The bottleneck for launching an AI product is no longer the number of people on the team, but the decision to begin.",
@@ -1563,7 +1647,8 @@
    "url": "https://polsia.com/blog/how-to-start-an-ai-company",
    "source": "primary",
    "strong": true,
-   "id": "C085"
+   "id": "C085",
+   "about": "Polsia"
   },
   {
    "claim": "Most aspiring founders hit the same wall: a solid software idea with no clear path to building it without a large budget or a technical team.",
@@ -1581,7 +1666,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-saas-business",
    "source": "primary",
    "strong": true,
-   "id": "C086"
+   "id": "C086",
+   "about": "person"
   },
   {
    "claim": "No‑code SaaS builder tools have changed the game, making it possible to launch a fully functional product without writing a single line of code.",
@@ -1599,7 +1685,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-saas-business",
    "source": "primary",
    "strong": true,
-   "id": "C087"
+   "id": "C087",
+   "about": "another product's name"
   },
   {
    "claim": "Polsia provides solo founders with a business plan, product roadmap, and MVP strategy in a single session, without requiring them to hire a development team first.",
@@ -1617,7 +1704,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-saas-business",
    "source": "primary",
    "strong": true,
-   "id": "C088"
+   "id": "C088",
+   "about": "Polsia"
   },
   {
    "claim": "Research from CB Insights (2023) found that 35% of startups fail due to a lack of market need.",
@@ -1638,7 +1726,8 @@
     "https://polsia.com/blog/no-code-ai-tools"
    ],
    "strong": true,
-   "id": "C089"
+   "id": "C089",
+   "about": "person"
   },
   {
    "claim": "Top SaaS companies achieve annual customer churn rates below 5% and net revenue retention above 120%, growing twice as fast.",
@@ -1656,7 +1745,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-saas-business",
    "source": "primary",
    "strong": true,
-   "id": "C090"
+   "id": "C090",
+   "about": "person"
   },
   {
    "claim": "Solo founder share rose from 23.7% in 2019 to 36.3% in the first half of 2025.",
@@ -1677,7 +1767,8 @@
     "https://polsia.com/blog/how-to-start-a-saas-business"
    ],
    "strong": true,
-   "id": "C091"
+   "id": "C091",
+   "about": "person"
   },
   {
    "claim": "A landing page, short survey, or direct conversations with ten potential customers can confirm market existence before any development budget is committed.",
@@ -1695,7 +1786,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-saas-business",
    "source": "primary",
    "strong": true,
-   "id": "C092"
+   "id": "C092",
+   "about": "person"
   },
   {
    "claim": "Early investment in content marketing and SEO produces compounding returns that paid acquisition channels rarely match at the same cost efficiency.",
@@ -1713,7 +1805,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-saas-business",
    "source": "primary",
    "strong": true,
-   "id": "C093"
+   "id": "C093",
+   "about": "person"
   },
   {
    "claim": "The biggest obstacle between most founders and their SaaS business isn't capital, code, or competition — it's the perception of how high the barrier to entry actually is.",
@@ -1731,7 +1824,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-saas-business",
    "source": "primary",
    "strong": true,
-   "id": "C094"
+   "id": "C094",
+   "about": "person"
   },
   {
    "claim": "The correct order of operations — validate → launch → improve — is the single most important framework for SaaS success.",
@@ -1749,7 +1843,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-saas-business",
    "source": "primary",
    "strong": true,
-   "id": "C095"
+   "id": "C095",
+   "about": "person"
   },
   {
    "claim": "Founders should engage with real customers to identify pain points before writing any code.",
@@ -1767,7 +1862,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-saas-business",
    "source": "primary",
    "strong": true,
-   "id": "C096"
+   "id": "C096",
+   "about": "person"
   },
   {
    "claim": "Launching an MVP quickly after validation is more effective than perfecting it first.",
@@ -1785,7 +1881,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-saas-business",
    "source": "primary",
    "strong": true,
-   "id": "C097"
+   "id": "C097",
+   "about": "person"
   },
   {
    "claim": "Polsia’s platform removes the need to hire a technical co‑founder or internal dev team.",
@@ -1803,7 +1900,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-saas-business",
    "source": "primary",
    "strong": true,
-   "id": "C098"
+   "id": "C098",
+   "about": "Polsia"
   },
   {
    "claim": "Solo founders who ship an MVP within a week receive feedback before sunk costs become emotional.",
@@ -1821,7 +1919,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-saas-business",
    "source": "primary",
    "strong": true,
-   "id": "C099"
+   "id": "C099",
+   "about": "person"
   },
   {
    "claim": "Polsia validates ideas using AI-driven research to test and confirm market demand before you invest time.",
@@ -1839,7 +1938,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-saas-business",
    "source": "primary",
    "strong": true,
-   "id": "C100"
+   "id": "C100",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia creates clear, structured roadmaps and feature sets to keep development focused.",
@@ -1857,7 +1957,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-saas-business",
    "source": "primary",
    "strong": true,
-   "id": "C101"
+   "id": "C101",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia provides guided technical support to ensure the product is built efficiently.",
@@ -1875,7 +1976,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-saas-business",
    "source": "primary",
    "strong": true,
-   "id": "C102"
+   "id": "C102",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia automates marketing across cold email, Meta ads, and social media to help founders attract customers.",
@@ -1893,7 +1995,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-saas-business",
    "source": "primary",
    "strong": true,
-   "id": "C103"
+   "id": "C103",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia handles customer communication, inbox management, infrastructure setup, and ongoing operations.",
@@ -1911,7 +2014,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-saas-business",
    "source": "primary",
    "strong": true,
-   "id": "C104"
+   "id": "C104",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia is a web app development company built for solo founders that delivers a business plan, product roadmap, and MVP execution strategy in the first session.",
@@ -1929,7 +2033,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-saas-business",
    "source": "primary",
    "strong": true,
-   "id": "C105"
+   "id": "C105",
+   "about": "Polsia"
   },
   {
    "claim": "The gap between a SaaS idea and a working product is smaller than you think, and solo founders can go from concept to execution in a single session.",
@@ -1947,7 +2052,8 @@
    "url": "https://polsia.com/blog/how-to-start-a-saas-business",
    "source": "primary",
    "strong": true,
-   "id": "C106"
+   "id": "C106",
+   "about": "Polsia"
   },
   {
    "claim": "Non‑code AI tools eliminate coding barriers by providing drag‑and‑drop interfaces that turn concepts into working intelligent applications.",
@@ -1965,7 +2071,8 @@
    "url": "https://polsia.com/blog/no-code-ai-tools",
    "source": "primary",
    "strong": true,
-   "id": "C107"
+   "id": "C107",
+   "about": "another product's name"
   },
   {
    "claim": "Polsia autonomously manages roadmaps, ships code, runs marketing campaigns, handles customer communications, and scales operations as demand increases.",
@@ -1983,7 +2090,8 @@
    "url": "https://polsia.com/blog/no-code-ai-tools",
    "source": "primary",
    "strong": true,
-   "id": "C108"
+   "id": "C108",
+   "about": "Polsia"
   },
   {
    "claim": "CB Insights found that 38% of startups run out of cash, 35% build something nobody wants, and 20% get outcompeted.",
@@ -2001,7 +2109,8 @@
    "url": "https://polsia.com/blog/no-code-ai-tools",
    "source": "primary",
    "strong": true,
-   "id": "C109"
+   "id": "C109",
+   "about": "person"
   },
   {
    "claim": "According to Qualtrics' 2025 research, 75% of organizations now use AI in some capacity, yet startup success rates haven't improved.",
@@ -2019,7 +2128,8 @@
    "url": "https://polsia.com/blog/no-code-ai-tools",
    "source": "primary",
    "strong": true,
-   "id": "C110"
+   "id": "C110",
+   "about": "person"
   },
   {
    "claim": "Gartner's 2024 forecast projects that low‑code development technologies will exceed $30 billion in revenue.",
@@ -2037,7 +2147,8 @@
    "url": "https://polsia.com/blog/no-code-ai-tools",
    "source": "primary",
    "strong": true,
-   "id": "C111"
+   "id": "C111",
+   "about": "another product's name"
   },
   {
    "claim": "Polsia works as an AI co‑founder that plans business strategy, develops products, launches marketing campaigns, manages customer communications, and handles ongoing operations.",
@@ -2055,7 +2166,8 @@
    "url": "https://polsia.com/blog/no-code-ai-tools",
    "source": "primary",
    "strong": true,
-   "id": "C112"
+   "id": "C112",
+   "about": "Polsia"
   },
   {
    "claim": "Bubble provides a visual programming interface for database management, user authentication, workflow automation and integrates with an extensive plugin ecosystem.",
@@ -2073,7 +2185,8 @@
    "url": "https://polsia.com/blog/no-code-ai-tools",
    "source": "primary",
    "strong": true,
-   "id": "C113"
+   "id": "C113",
+   "about": "another product's name"
   },
   {
    "claim": "Lovable generates functional applications from natural‑language prompts, allowing rapid prototyping of MVPs.",
@@ -2091,7 +2204,8 @@
    "url": "https://polsia.com/blog/no-code-ai-tools",
    "source": "primary",
    "strong": true,
-   "id": "C114"
+   "id": "C114",
+   "about": "another product's name"
   },
   {
    "claim": "Zapier connects thousands of applications and automates repetitive tasks by running actions in other apps when a trigger occurs.",
@@ -2109,7 +2223,8 @@
    "url": "https://polsia.com/blog/no-code-ai-tools",
    "source": "primary",
    "strong": true,
-   "id": "C115"
+   "id": "C115",
+   "about": "another product's name"
   },
   {
    "claim": "The biggest mistake founders make with no‑code AI tools is confusing product creation with business creation, leading to products that launch without customers or revenue.",
@@ -2127,7 +2242,8 @@
    "url": "https://polsia.com/blog/no-code-ai-tools",
    "source": "primary",
    "strong": true,
-   "id": "C116"
+   "id": "C116",
+   "about": "person"
   },
   {
    "claim": "Polsia starts at $49 per month and includes a structured business plan, roadmap, and automated marketing and operations.",
@@ -2145,7 +2261,8 @@
    "url": "https://polsia.com/blog/no-code-ai-tools",
    "source": "primary",
    "strong": true,
-   "id": "C117"
+   "id": "C117",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia raised $30 million at a $250 million valuation while operating with only one human and zero employees.",
@@ -2163,7 +2280,8 @@
    "url": "https://polsia.com/blog/no-code-ai-tools",
    "source": "primary",
    "strong": true,
-   "id": "C118"
+   "id": "C118",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia handles roadmap planning, code deployment, marketing execution, and customer service independently.",
@@ -2181,7 +2299,8 @@
    "url": "https://polsia.com/blog/no-code-ai-tools",
    "source": "primary",
    "strong": true,
-   "id": "C119"
+   "id": "C119",
+   "about": "Polsia"
   },
   {
    "claim": "Automation without strategic direction is expensive busy work.",
@@ -2199,7 +2318,8 @@
    "url": "https://polsia.com/blog/no-code-ai-tools",
    "source": "primary",
    "strong": true,
-   "id": "C120"
+   "id": "C120",
+   "about": "person"
   },
   {
    "claim": "Vibe coding tools reached mainstream adoption faster than expected, with over 77,000 organizations using Copilot within two years of its 2021 launch.",
@@ -2217,7 +2337,8 @@
    "url": "https://polsia.com/blog/best-vibe-coding-tools",
    "source": "primary",
    "strong": true,
-   "id": "C121"
+   "id": "C121",
+   "about": "another product's name"
   },
   {
    "claim": "Developers completing tasks 55% faster with AI assistance drove the shift from experimental tooling to standard workflow infrastructure almost overnight.",
@@ -2235,7 +2356,8 @@
    "url": "https://polsia.com/blog/best-vibe-coding-tools",
    "source": "primary",
    "strong": true,
-   "id": "C122"
+   "id": "C122",
+   "about": "person"
   },
   {
    "claim": "Polsia handles roadmap planning, marketing workflows, customer interactions, and sales processes alongside development to bridge the gap between code generation and business operations.",
@@ -2253,7 +2375,8 @@
    "url": "https://polsia.com/blog/best-vibe-coding-tools",
    "source": "primary",
    "strong": true,
-   "id": "C123"
+   "id": "C123",
+   "about": "Polsia"
   },
   {
    "claim": "Traditional development required assembling designers, developers, DevOps engineers, and product managers before shipping anything meaningful, adding salary costs, equity dilution, and coordination overhead.",
@@ -2271,7 +2394,8 @@
    "url": "https://polsia.com/blog/best-vibe-coding-tools",
    "source": "primary",
    "strong": true,
-   "id": "C124"
+   "id": "C124",
+   "about": "person"
   },
   {
    "claim": "A solo founder using AI‑assisted development can test 10 ideas in the time it takes a traditional startup to validate 1.",
@@ -2289,7 +2413,8 @@
    "url": "https://polsia.com/blog/best-vibe-coding-tools",
    "source": "primary",
    "strong": true,
-   "id": "C125"
+   "id": "C125",
+   "about": "person"
   },
   {
    "claim": "Polsia sees development as one part of a larger system that includes planning, marketing, customer service, and sales.",
@@ -2307,7 +2432,8 @@
    "url": "https://polsia.com/blog/best-vibe-coding-tools",
    "source": "primary",
    "strong": true,
-   "id": "C126"
+   "id": "C126",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia’s platform works like an independent co‑founder, handling technical work and day‑to‑day tasks that convert software into revenue.",
@@ -2325,7 +2451,8 @@
    "url": "https://polsia.com/blog/best-vibe-coding-tools",
    "source": "primary",
    "strong": true,
-   "id": "C127"
+   "id": "C127",
+   "about": "Polsia"
   },
   {
    "claim": "First‑time founders, solo entrepreneurs, and non‑technical builders benefit most from Polsia’s comprehensive approach.",
@@ -2343,7 +2470,8 @@
    "url": "https://polsia.com/blog/best-vibe-coding-tools",
    "source": "primary",
    "strong": true,
-   "id": "C128"
+   "id": "C128",
+   "about": "Polsia"
   },
   {
    "claim": "Most no‑code founders focus on product features rather than business fundamentals in their first six months.",
@@ -2361,7 +2489,8 @@
    "url": "https://polsia.com/blog/best-vibe-coding-tools",
    "source": "primary",
    "strong": true,
-   "id": "C129"
+   "id": "C129",
+   "about": "person"
   },
   {
    "claim": "Technical execution is often the easiest part of the entrepreneurial journey; the hardest challenges are finding product‑market fit, building sales funnels, and scaling customer acquisition.",
@@ -2379,7 +2508,8 @@
    "url": "https://polsia.com/blog/best-vibe-coding-tools",
    "source": "primary",
    "strong": true,
-   "id": "C130"
+   "id": "C130",
+   "about": "person"
   },
   {
    "claim": "AI‑first startups are achieving three times faster time‑to‑market than traditional approaches, with sixty percent lower operational costs in their first year.",
@@ -2397,7 +2527,8 @@
    "url": "https://polsia.com/blog/best-vibe-coding-tools",
    "source": "primary",
    "strong": true,
-   "id": "C131"
+   "id": "C131",
+   "about": "person"
   },
   {
    "claim": "The biggest mistake is trying to automate everything at once; successful founders focus on one workflow at a time.",
@@ -2415,7 +2546,8 @@
    "url": "https://polsia.com/blog/best-vibe-coding-tools",
    "source": "primary",
    "strong": true,
-   "id": "C132"
+   "id": "C132",
+   "about": "person"
   },
   {
    "claim": "Building software is no longer the main problem—the challenge is turning products into sustainable businesses.",
@@ -2433,7 +2565,8 @@
    "url": "https://polsia.com/blog/best-vibe-coding-tools",
    "source": "primary",
    "strong": true,
-   "id": "C133"
+   "id": "C133",
+   "about": "person"
   },
   {
    "claim": "Polsia functions as an autonomous AI co‑founder that supports planning, development, marketing, operations, and ongoing execution from a single environment.",
@@ -2451,7 +2584,8 @@
    "url": "https://polsia.com/blog/best-vibe-coding-tools",
    "source": "primary",
    "strong": true,
-   "id": "C134"
+   "id": "C134",
+   "about": "Polsia"
   },
   {
    "claim": "Solo founders can now compete with funded teams by automating work that traditionally required a developer, marketer, support agent, and sales rep.",
@@ -2469,7 +2603,8 @@
    "url": "https://polsia.com/blog/best-vibe-coding-tools",
    "source": "primary",
    "strong": true,
-   "id": "C135"
+   "id": "C135",
+   "about": "person"
   },
   {
    "claim": "One person with the right system can now do what once required an entire team.",
@@ -2487,7 +2622,8 @@
    "url": "https://polsia.com/blog/best-vibe-coding-tools",
    "source": "primary",
    "strong": true,
-   "id": "C136"
+   "id": "C136",
+   "about": "person"
   },
   {
    "claim": "Most product managers lose over two hours per week to tool fatigue, with some switching between apps more than 100 times daily.",
@@ -2505,7 +2641,8 @@
    "url": "https://polsia.com/blog/ai-tools-for-product-managers",
    "source": "primary",
    "strong": true,
-   "id": "C137"
+   "id": "C137",
+   "about": "person"
   },
   {
    "claim": "75% of workers report time savings from AI, but up to 40% of that time is lost correcting AI outputs.",
@@ -2523,7 +2660,8 @@
    "url": "https://polsia.com/blog/ai-tools-for-product-managers",
    "source": "primary",
    "strong": true,
-   "id": "C138"
+   "id": "C138",
+   "about": "person"
   },
   {
    "claim": "Only 2% of workers see AI outputs that require no revisions.",
@@ -2541,7 +2679,8 @@
    "url": "https://polsia.com/blog/ai-tools-for-product-managers",
    "source": "primary",
    "strong": true,
-   "id": "C139"
+   "id": "C139",
+   "about": "person"
   },
   {
    "claim": "Context switching between tools can take 30 to 45 minutes to fully recover mental context.",
@@ -2559,7 +2698,8 @@
    "url": "https://polsia.com/blog/ai-tools-for-product-managers",
    "source": "primary",
    "strong": true,
-   "id": "C140"
+   "id": "C140",
+   "about": "person"
   },
   {
    "claim": "Controlled studies found AI tools can increase completion time by 19% in real‑world development tasks.",
@@ -2577,7 +2717,8 @@
    "url": "https://polsia.com/blog/ai-tools-for-product-managers",
    "source": "primary",
    "strong": true,
-   "id": "C141"
+   "id": "C141",
+   "about": "person"
   },
   {
    "claim": "Polsia maintains persistent context across planning, development, and deployment as a single autonomous system.",
@@ -2595,7 +2736,8 @@
    "url": "https://polsia.com/blog/ai-tools-for-product-managers",
    "source": "primary",
    "strong": true,
-   "id": "C142"
+   "id": "C142",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia’s platform handles planning, building, and marketing without constant human coordination.",
@@ -2613,7 +2755,8 @@
    "url": "https://polsia.com/blog/ai-tools-for-product-managers",
    "source": "primary",
    "strong": true,
-   "id": "C143"
+   "id": "C143",
+   "about": "Polsia"
   },
   {
    "claim": "Analysis of over 70 AI tools shows they collectively address only 2‑3 of the top 10 things product managers need.",
@@ -2631,7 +2774,8 @@
    "url": "https://polsia.com/blog/ai-tools-for-product-managers",
    "source": "primary",
    "strong": true,
-   "id": "C144"
+   "id": "C144",
+   "about": "person"
   },
   {
    "claim": "Polsia autonomously plans, builds, markets, and operates a full online business around the clock.",
@@ -2649,7 +2793,8 @@
    "url": "https://polsia.com/blog/ai-tools-for-product-managers",
    "source": "primary",
    "strong": true,
-   "id": "C145"
+   "id": "C145",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia costs $49 per month and removes structural barriers for product managers launching without a co‑founder.",
@@ -2667,7 +2812,8 @@
    "url": "https://polsia.com/blog/ai-tools-for-product-managers",
    "source": "primary",
    "strong": true,
-   "id": "C146"
+   "id": "C146",
+   "about": "Polsia"
   },
   {
    "claim": "Notion AI can write PRDs from bullet points, extract action items from meeting recordings, and maintain documentation without app switching.",
@@ -2685,7 +2831,8 @@
    "url": "https://polsia.com/blog/ai-tools-for-product-managers",
    "source": "primary",
    "strong": true,
-   "id": "C147"
+   "id": "C147",
+   "about": "another product's name"
   },
   {
    "claim": "Jira's AI additions reduce administrative overhead through AI‑assisted ticket writing, sprint summarization, and backlog prioritization suggestions.",
@@ -2703,7 +2850,8 @@
    "url": "https://polsia.com/blog/ai-tools-for-product-managers",
    "source": "primary",
    "strong": true,
-   "id": "C148"
+   "id": "C148",
+   "about": "another product's name"
   },
   {
    "claim": "Polsia consolidates the full product lifecycle into a single autonomous system, removing the relay between planning and execution.",
@@ -2721,7 +2869,8 @@
    "url": "https://polsia.com/blog/ai-tools-for-product-managers",
    "source": "primary",
    "strong": true,
-   "id": "C149"
+   "id": "C149",
+   "about": "Polsia"
   },
   {
    "claim": "There is no translation layer between thinking and building, no misunderstood PRD, and no loss of information when switching from planning to execution.",
@@ -2739,7 +2888,8 @@
    "url": "https://polsia.com/blog/ai-tools-for-product-managers",
    "source": "primary",
    "strong": true,
-   "id": "C150"
+   "id": "C150",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia takes a product vision, creates the database structure, writes API endpoints, and deploys it live without handoffs between teams or tool switching.",
@@ -2757,7 +2907,8 @@
    "url": "https://polsia.com/blog/ai-tools-for-product-managers",
    "source": "primary",
    "strong": true,
-   "id": "C151"
+   "id": "C151",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia runs marketing automatically across channels and handles customer communication without manual intervention after launch.",
@@ -2775,7 +2926,8 @@
    "url": "https://polsia.com/blog/ai-tools-for-product-managers",
    "source": "primary",
    "strong": true,
-   "id": "C152"
+   "id": "C152",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia costs $49 per month to move from idea to shipped product while the system handles execution continuously.",
@@ -2793,7 +2945,8 @@
    "url": "https://polsia.com/blog/ai-tools-for-product-managers",
    "source": "primary",
    "strong": true,
-   "id": "C153"
+   "id": "C153",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia helps solo founders build functional products before hiring anyone, changing the cofounder search from persuasion to proof.",
@@ -2811,7 +2964,8 @@
    "url": "https://polsia.com/blog/how-to-find-a-cofounder",
    "source": "primary",
    "strong": true,
-   "id": "C154"
+   "id": "C154",
+   "about": "Polsia"
   },
   {
    "claim": "Using a no-code SaaS builder lets founders get a working prototype faster, improving cofounder conversations.",
@@ -2829,7 +2983,8 @@
    "url": "https://polsia.com/blog/how-to-find-a-cofounder",
    "source": "primary",
    "strong": true,
-   "id": "C155"
+   "id": "C155",
+   "about": "person"
   },
   {
    "claim": "Founders who cannot clearly articulate what they need from a cofounder struggle to attract strong partners.",
@@ -2847,7 +3002,8 @@
    "url": "https://polsia.com/blog/how-to-find-a-cofounder",
    "source": "primary",
    "strong": true,
-   "id": "C156"
+   "id": "C156",
+   "about": "person"
   },
   {
    "claim": "Teams with complementary skill sets are three times more likely to succeed.",
@@ -2865,7 +3021,8 @@
    "url": "https://polsia.com/blog/how-to-find-a-cofounder",
    "source": "primary",
    "strong": true,
-   "id": "C157"
+   "id": "C157",
+   "about": "person"
   },
   {
    "claim": "AI adoption among startups grew 270% over the past four years, making solo founders more capable.",
@@ -2883,7 +3040,8 @@
    "url": "https://polsia.com/blog/how-to-find-a-cofounder",
    "source": "primary",
    "strong": true,
-   "id": "C158"
+   "id": "C158",
+   "about": "person"
   },
   {
    "claim": "Polsia functions as an autonomous AI cofounder designed to help entrepreneurs plan, build, market, and operate startups.",
@@ -2901,7 +3059,8 @@
    "url": "https://polsia.com/blog/how-to-find-a-cofounder",
    "source": "primary",
    "strong": true,
-   "id": "C159"
+   "id": "C159",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia helps founders move from concept to execution faster by leveraging AI‑powered product development capabilities.",
@@ -2919,7 +3078,8 @@
    "url": "https://polsia.com/blog/how-to-find-a-cofounder",
    "source": "primary",
    "strong": true,
-   "id": "C160"
+   "id": "C160",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia can automate marketing activities that would traditionally require additional team members or external agencies.",
@@ -2937,7 +3097,8 @@
    "url": "https://polsia.com/blog/how-to-find-a-cofounder",
    "source": "primary",
    "strong": true,
-   "id": "C161"
+   "id": "C161",
+   "about": "Polsia"
   },
   {
    "claim": "According to Swisspreneur, AI adoption among startups grew by 270% over the past four years.",
@@ -2955,7 +3116,8 @@
    "url": "https://polsia.com/blog/how-to-find-a-cofounder",
    "source": "primary",
    "strong": true,
-   "id": "C162"
+   "id": "C162",
+   "about": "person"
   },
   {
    "claim": "65% of high‑potential startups fail due to co‑founder conflict, mainly from misaligned expectations about effort, ownership, and direction.",
@@ -2973,7 +3135,8 @@
    "url": "https://polsia.com/blog/how-to-find-a-cofounder",
    "source": "primary",
    "strong": true,
-   "id": "C163"
+   "id": "C163",
+   "about": "person"
   },
   {
    "claim": "Polsia helps automate customer support workflows, enabling founders to respond to users more efficiently while maintaining momentum elsewhere in the business.",
@@ -2991,7 +3154,8 @@
    "url": "https://polsia.com/blog/how-to-find-a-cofounder",
    "source": "primary",
    "strong": true,
-   "id": "C164"
+   "id": "C164",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia helps founders handle many operational responsibilities so they can spend less time navigating administrative complexity and more time focusing on growth.",
@@ -3009,7 +3173,8 @@
    "url": "https://polsia.com/blog/how-to-find-a-cofounder",
    "source": "primary",
    "strong": true,
-   "id": "C165"
+   "id": "C165",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia is a web app development company that gives solo founders an autonomous AI system to plan, build, market, and operate a company without hiring a team.",
@@ -3027,7 +3192,8 @@
    "url": "https://polsia.com/blog/how-to-find-a-cofounder",
    "source": "primary",
    "strong": true,
-   "id": "C166"
+   "id": "C166",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia helps founders reach the stage of validated demand, launched MVP, early users, and identified challenges faster.",
@@ -3045,7 +3211,8 @@
    "url": "https://polsia.com/blog/how-to-find-a-cofounder",
    "source": "primary",
    "strong": true,
-   "id": "C167"
+   "id": "C167",
+   "about": "Polsia"
   },
   {
    "claim": "The cofounder question is worth asking honestly, but many founders needed execution capacity, not a partner.",
@@ -3063,7 +3230,8 @@
    "url": "https://polsia.com/blog/how-to-find-a-cofounder",
    "source": "primary",
    "strong": true,
-   "id": "C168"
+   "id": "C168",
+   "about": "person"
   },
   {
    "claim": "Polsia offers guidance on building a serverless web application that scales efficiently, reduces infrastructure overhead, and adapts as traffic grows.",
@@ -3081,7 +3249,8 @@
    "url": "https://polsia.com/blog/how-to-find-a-cofounder",
    "source": "primary",
    "strong": true,
-   "id": "C169"
+   "id": "C169",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia is a web app development company that helps users build products without coding or a team.",
@@ -3099,7 +3268,8 @@
    "url": "https://polsia.com/blog/how-to-create-a-digital-product",
    "source": "primary",
    "strong": true,
-   "id": "C170"
+   "id": "C170",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia uses a no-code SaaS builder approach to move from idea to product without code or hiring.",
@@ -3117,7 +3287,8 @@
    "url": "https://polsia.com/blog/how-to-create-a-digital-product",
    "source": "primary",
    "strong": true,
-   "id": "C171"
+   "id": "C171",
+   "about": "Polsia"
   },
   {
    "claim": "Over 90% of startups fail, with many digital products never reaching launch due to lack of market validation.",
@@ -3135,7 +3306,8 @@
    "url": "https://polsia.com/blog/how-to-create-a-digital-product",
    "source": "primary",
    "strong": true,
-   "id": "C172"
+   "id": "C172",
+   "about": "person"
   },
   {
    "claim": "Businesses that blog generate 67% more leads than those that do not.",
@@ -3153,7 +3325,8 @@
    "url": "https://polsia.com/blog/how-to-create-a-digital-product",
    "source": "primary",
    "strong": true,
-   "id": "C173"
+   "id": "C173",
+   "about": "person"
   },
   {
    "claim": "Digital products can carry profit margins of up to 85%.",
@@ -3174,7 +3347,8 @@
     "https://polsia.com/blog/how-to-create-a-digital-product"
    ],
    "strong": true,
-   "id": "C174"
+   "id": "C174",
+   "about": "person"
   },
   {
    "claim": "The e-learning market is projected to reach $457.8 billion by 2026.",
@@ -3195,7 +3369,8 @@
     "https://polsia.com/blog/how-to-create-a-digital-product"
    ],
    "strong": true,
-   "id": "C175"
+   "id": "C175",
+   "about": "person"
   },
   {
    "claim": "35% of startups fail because they build things nobody needs.",
@@ -3216,7 +3391,8 @@
     "https://polsia.com/blog/how-to-create-a-digital-product"
    ],
    "strong": true,
-   "id": "C176"
+   "id": "C176",
+   "about": "person"
   },
   {
    "claim": "AI-powered personalization can increase marketing ROI by up to 30%.",
@@ -3237,7 +3413,8 @@
     "https://polsia.com/blog/how-to-create-a-digital-product"
    ],
    "strong": true,
-   "id": "C177"
+   "id": "C177",
+   "about": "person"
   },
   {
    "claim": "80% of marketers are already using AI in their workflows.",
@@ -3255,7 +3432,8 @@
    "url": "https://polsia.com/blog/how-to-create-a-digital-product",
    "source": "primary",
    "strong": true,
-   "id": "C178"
+   "id": "C178",
+   "about": "person"
   },
   {
    "claim": "Polsia handles planning, development, marketing, and customer operations within a single system for solo founders.",
@@ -3273,7 +3451,8 @@
    "url": "https://polsia.com/blog/how-to-create-a-digital-product",
    "source": "primary",
    "strong": true,
-   "id": "C179"
+   "id": "C179",
+   "about": "Polsia"
   },
   {
    "claim": "87% of digital products fail and never make $1,000.",
@@ -3291,7 +3470,8 @@
    "url": "https://polsia.com/blog/how-to-create-a-digital-product",
    "source": "primary",
    "strong": true,
-   "id": "C180"
+   "id": "C180",
+   "about": "person"
   },
   {
    "claim": "53% of website traffic comes from organic search.",
@@ -3309,7 +3489,8 @@
    "url": "https://polsia.com/blog/how-to-create-a-digital-product",
    "source": "primary",
    "strong": true,
-   "id": "C181"
+   "id": "C181",
+   "about": "person"
   },
   {
    "claim": "Polsia operates as an autonomous system that handles planning, coding, marketing, and customer communication in one place so a single founder can move through the entire product creation cycle without hiring or delegating.",
@@ -3327,7 +3508,8 @@
    "url": "https://polsia.com/blog/how-to-create-a-digital-product",
    "source": "primary",
    "strong": true,
-   "id": "C182"
+   "id": "C182",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia acts as an autonomous AI co‑founder that helps founders move from idea to execution without assembling a traditional startup team.",
@@ -3345,7 +3527,8 @@
    "url": "https://polsia.com/blog/how-to-create-a-digital-product",
    "source": "primary",
    "strong": true,
-   "id": "C183"
+   "id": "C183",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia helps business owners build custom automated tools without writing a single line of code.",
@@ -3363,7 +3546,8 @@
    "url": "https://polsia.com/blog/how-to-automate-my-business",
    "source": "primary",
    "strong": true,
-   "id": "C184"
+   "id": "C184",
+   "about": "Polsia"
   },
   {
    "claim": "Only 30% of automation initiatives actually succeed.",
@@ -3381,7 +3565,8 @@
    "url": "https://polsia.com/blog/how-to-automate-my-business",
    "source": "primary",
    "strong": true,
-   "id": "C185"
+   "id": "C185",
+   "about": "person"
   },
   {
    "claim": "The most effective automation approach starts with low‑risk tasks, then moves to revenue‑generating workflows, and finally to operational systems.",
@@ -3399,7 +3584,8 @@
    "url": "https://polsia.com/blog/how-to-automate-my-business",
    "source": "primary",
    "strong": true,
-   "id": "C186"
+   "id": "C186",
+   "about": "person"
   },
   {
    "claim": "Organizations that follow a structured automation sequence see up to a 40% improvement in process efficiency.",
@@ -3417,7 +3603,8 @@
    "url": "https://polsia.com/blog/how-to-automate-my-business",
    "source": "primary",
    "strong": true,
-   "id": "C187"
+   "id": "C187",
+   "about": "person"
   },
   {
    "claim": "Low‑risk tasks are recommended first because they carry almost no consequence if something breaks and they produce immediate time savings.",
@@ -3435,7 +3622,8 @@
    "url": "https://polsia.com/blog/how-to-automate-my-business",
    "source": "primary",
    "strong": true,
-   "id": "C188"
+   "id": "C188",
+   "about": "person"
   },
   {
    "claim": "Most solo founders handle operations manually while trying to automate marketing first.",
@@ -3453,7 +3641,8 @@
    "url": "https://polsia.com/blog/how-to-automate-my-business",
    "source": "primary",
    "strong": true,
-   "id": "C189"
+   "id": "C189",
+   "about": "person"
   },
   {
    "claim": "Only 4% of organizations have fully automated their business processes according to Pipefy's 2025 report.",
@@ -3471,7 +3660,8 @@
    "url": "https://polsia.com/blog/how-to-automate-my-business",
    "source": "primary",
    "strong": true,
-   "id": "C190"
+   "id": "C190",
+   "about": "person"
   },
   {
    "claim": "85% of businesses say data silos are a major barrier to automation.",
@@ -3489,7 +3679,8 @@
    "url": "https://polsia.com/blog/how-to-automate-my-business",
    "source": "primary",
    "strong": true,
-   "id": "C191"
+   "id": "C191",
+   "about": "person"
   },
   {
    "claim": "AI‑driven systems can handle up to 80% of routine business tasks without human intervention.",
@@ -3507,7 +3698,8 @@
    "url": "https://polsia.com/blog/how-to-automate-my-business",
    "source": "primary",
    "strong": true,
-   "id": "C192"
+   "id": "C192",
+   "about": "person"
   },
   {
    "claim": "Polsia functions as an autonomous AI co‑founder that helps founders plan, build, market, and operate a business from idea to growth.",
@@ -3525,7 +3717,8 @@
    "url": "https://polsia.com/blog/how-to-automate-my-business",
    "source": "primary",
    "strong": true,
-   "id": "C193"
+   "id": "C193",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia can handle full‑stack product development and help founders ship MVPs without coding skills.",
@@ -3543,7 +3736,8 @@
    "url": "https://polsia.com/blog/how-to-automate-my-business",
    "source": "primary",
    "strong": true,
-   "id": "C194"
+   "id": "C194",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia runs customer acquisition through cold email, Meta advertising, and social media marketing.",
@@ -3561,7 +3755,8 @@
    "url": "https://polsia.com/blog/how-to-automate-my-business",
    "source": "primary",
    "strong": true,
-   "id": "C195"
+   "id": "C195",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia also manages hosting, deployment, infrastructure setup, and ongoing maintenance.",
@@ -3579,7 +3774,8 @@
    "url": "https://polsia.com/blog/how-to-automate-my-business",
    "source": "primary",
    "strong": true,
-   "id": "C196"
+   "id": "C196",
+   "about": "Polsia"
   },
   {
    "claim": "The hidden bottleneck to full automation is a missing structure, not a missing tool.",
@@ -3597,7 +3793,8 @@
    "url": "https://polsia.com/blog/how-to-automate-my-business",
    "source": "primary",
    "strong": true,
-   "id": "C197"
+   "id": "C197",
+   "about": "person"
   },
   {
    "claim": "Polsia costs $49 per month and acts as an AI co‑founder that plans product roadmaps, writes and deploys code, runs marketing, and handles customer interactions.",
@@ -3615,7 +3812,8 @@
    "url": "https://polsia.com/blog/how-to-automate-my-business",
    "source": "primary",
    "strong": true,
-   "id": "C198"
+   "id": "C198",
+   "about": "Polsia"
   },
   {
    "claim": "Automation’s goal has shifted from saving a few hours each week to removing operational barriers that prevent people from starting and scaling businesses.",
@@ -3633,7 +3831,8 @@
    "url": "https://polsia.com/blog/how-to-automate-my-business",
    "source": "primary",
    "strong": true,
-   "id": "C199"
+   "id": "C199",
+   "about": "person"
   },
   {
    "claim": "Founders can use platforms like Polsia to move from idea to execution faster, with fewer barriers and significantly less operational burden.",
@@ -3651,7 +3850,8 @@
    "url": "https://polsia.com/blog/how-to-automate-my-business",
    "source": "primary",
    "strong": true,
-   "id": "C200"
+   "id": "C200",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia enables the MVP to be built, marketing campaigns launched, customer communication managed, and operational tasks continued while the founder focuses on high‑level decisions.",
@@ -3669,7 +3869,8 @@
    "url": "https://polsia.com/blog/how-to-automate-my-business",
    "source": "primary",
    "strong": true,
-   "id": "C201"
+   "id": "C201",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia allows a single person to automate product development, marketing, operations, and customer communication that previously required an entire team.",
@@ -3687,7 +3888,8 @@
    "url": "https://polsia.com/blog/how-to-automate-my-business",
    "source": "primary",
    "strong": true,
-   "id": "C202"
+   "id": "C202",
+   "about": "Polsia"
   },
   {
    "claim": "Ben has an engineering degree from Columbia and previously worked on Wall Street doing quantitative trading at Barclays.",
@@ -3705,7 +3907,8 @@
    "url": "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo",
    "source": "reputable",
    "strong": true,
-   "id": "C203"
+   "id": "C203",
+   "about": "person"
   },
   {
    "claim": "Ben says the hardest part of building companies was operational overhead, not the idea.",
@@ -3723,7 +3926,8 @@
    "url": "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo",
    "source": "reputable",
    "strong": true,
-   "id": "C204"
+   "id": "C204",
+   "about": "person"
   },
   {
    "claim": "Polsia was launched on December 15, 2025 and generated revenue from day one.",
@@ -3741,7 +3945,8 @@
    "url": "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo",
    "source": "reputable",
    "strong": true,
-   "id": "C205"
+   "id": "C205",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia is run by a solo founder with zero employees.",
@@ -3759,7 +3964,8 @@
    "url": "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo",
    "source": "reputable",
    "strong": true,
-   "id": "C206"
+   "id": "C206",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia reached nearly $500k per month in revenue less than three months after launch.",
@@ -3777,7 +3983,8 @@
    "url": "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo",
    "source": "reputable",
    "strong": true,
-   "id": "C207"
+   "id": "C207",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia is an AI‑powered platform that lets a single founder run entire companies without hiring employees.",
@@ -3795,7 +4002,8 @@
    "url": "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo",
    "source": "reputable",
    "strong": true,
-   "id": "C208"
+   "id": "C208",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia handles marketing, ops, support, and execution through AI agents.",
@@ -3813,7 +4021,8 @@
    "url": "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo",
    "source": "reputable",
    "strong": true,
-   "id": "C209"
+   "id": "C209",
+   "about": "Polsia"
   },
   {
    "claim": "Ben Cera was Employee #2 at CloudKitchens.",
@@ -3831,7 +4040,8 @@
    "url": "https://podcasts.apple.com/us/podcast/ben-cera-polsia-founder-on-autonomous-ai-companies/id1729243199",
    "source": "reputable",
    "strong": true,
-   "id": "C210"
+   "id": "C210",
+   "about": "person"
   },
   {
    "claim": "He co‑founded Future Foods with Travis Kalanick.",
@@ -3849,7 +4059,8 @@
    "url": "https://podcasts.apple.com/us/podcast/ben-cera-polsia-founder-on-autonomous-ai-companies/id1729243199",
    "source": "reputable",
    "strong": true,
-   "id": "C211"
+   "id": "C211",
+   "about": "person"
   },
   {
    "claim": "He co‑founded Hutch, a venture‑backed 3D rendering and interior design startup backed by Founders Fund and Zillow.",
@@ -3867,7 +4078,8 @@
    "url": "https://podcasts.apple.com/us/podcast/ben-cera-polsia-founder-on-autonomous-ai-companies/id1729243199",
    "source": "reputable",
    "strong": true,
-   "id": "C212"
+   "id": "C212",
+   "about": "person"
   },
   {
    "claim": "Polsia is an autonomous AI platform designed to run companies around the clock by planning, building, and promoting products with minimal human involvement.",
@@ -3885,7 +4097,8 @@
    "url": "https://podcasts.apple.com/us/podcast/ben-cera-polsia-founder-on-autonomous-ai-companies/id1729243199",
    "source": "reputable",
    "strong": true,
-   "id": "C213"
+   "id": "C213",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia runs more than 8,700 companies autonomously with one founder and zero employees.",
@@ -3903,7 +4116,8 @@
    "url": "https://podcasts.apple.com/us/podcast/ben-cera-polsia-founder-on-autonomous-ai-companies/id1729243199",
    "source": "reputable",
    "strong": true,
-   "id": "C214"
+   "id": "C214",
+   "about": "Polsia"
   },
   {
    "claim": "Nebius provides AI infrastructure that can save venture‑backed startups up to $150,000 on compute costs.",
@@ -3921,7 +4135,8 @@
    "url": "https://podcasts.apple.com/us/podcast/ben-cera-polsia-founder-on-autonomous-ai-companies/id1729243199",
    "source": "reputable",
    "strong": true,
-   "id": "C215"
+   "id": "C215",
+   "about": "Nebius"
   },
   {
    "claim": "Ben generated revenue from day one of the product launch.",
@@ -3939,7 +4154,8 @@
    "url": "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo",
    "source": "reputable",
    "strong": true,
-   "id": "C216"
+   "id": "C216",
+   "about": "person"
   },
   {
    "claim": "The business reached $500k per month with zero employees.",
@@ -3957,7 +4173,8 @@
    "url": "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo",
    "source": "reputable",
    "strong": true,
-   "id": "C217"
+   "id": "C217",
+   "about": "Polsia"
   },
   {
    "claim": "Ben used a dogfooding approach, running the company with his own product.",
@@ -3975,7 +4192,8 @@
    "url": "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo",
    "source": "reputable",
    "strong": true,
-   "id": "C218"
+   "id": "C218",
+   "about": "Polsia"
   },
   {
    "claim": "Dogfooding creates a much tighter feedback loop than most teams get.",
@@ -3993,7 +4211,8 @@
    "url": "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo",
    "source": "reputable",
    "strong": true,
-   "id": "C219"
+   "id": "C219",
+   "about": "Polsia"
   },
   {
    "claim": "AI shifted the mindset from hiring people to building systems first.",
@@ -4011,7 +4230,8 @@
    "url": "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo",
    "source": "reputable",
    "strong": true,
-   "id": "C220"
+   "id": "C220",
+   "about": "person"
   },
   {
    "claim": "The multi‑layer memory system for agents is described as the secret sauce.",
@@ -4029,7 +4249,8 @@
    "url": "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo",
    "source": "reputable",
    "strong": true,
-   "id": "C221"
+   "id": "C221",
+   "about": "Polsia"
   },
   {
    "claim": "Ben acknowledges the need for guardrails because autonomous agents can make bad calls.",
@@ -4047,7 +4268,8 @@
    "url": "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo",
    "source": "reputable",
    "strong": true,
-   "id": "C222"
+   "id": "C222",
+   "about": "person"
   },
   {
    "claim": "Ben’s model relies on human review for high‑stakes actions such as payments, support, or ad spend.",
@@ -4065,7 +4287,8 @@
    "url": "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo",
    "source": "reputable",
    "strong": true,
-   "id": "C223"
+   "id": "C223",
+   "about": "person"
   },
   {
    "claim": "Ben’s approach reduced human resources and increased margins.",
@@ -4083,7 +4306,8 @@
    "url": "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo",
    "source": "reputable",
    "strong": true,
-   "id": "C224"
+   "id": "C224",
+   "about": "person"
   },
   {
    "claim": "Ben’s system uses monitoring tools like UptimeRobot and Healthchecks.io for infrastructure automation.",
@@ -4101,7 +4325,8 @@
    "url": "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo",
    "source": "reputable",
    "strong": true,
-   "id": "C225"
+   "id": "C225",
+   "about": "person"
   },
   {
    "claim": "The business reached $500,000 in monthly recurring revenue within three months using an autonomous setup.",
@@ -4119,7 +4344,8 @@
    "url": "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo",
    "source": "reputable",
    "strong": true,
-   "id": "C226"
+   "id": "C226",
+   "about": "Polsia"
   },
   {
    "claim": "The revenue model charges a $49 per month base fee plus 20% of all economic activity.",
@@ -4137,7 +4363,8 @@
    "url": "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo",
    "source": "reputable",
    "strong": true,
-   "id": "C227"
+   "id": "C227",
+   "about": "Polsia"
   },
   {
    "claim": "The company operated with zero employees during the three‑month growth period.",
@@ -4155,7 +4382,8 @@
    "url": "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo",
    "source": "reputable",
    "strong": true,
-   "id": "C228"
+   "id": "C228",
+   "about": "Polsia"
   },
   {
    "claim": "The founder dog‑fooded the product by running Polsia on Polsia, providing a high‑integrity proof of concept.",
@@ -4173,7 +4401,8 @@
    "url": "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo",
    "source": "reputable",
    "strong": true,
-   "id": "C229"
+   "id": "C229",
+   "about": "Polsia"
   },
   {
    "claim": "Stripe disputes were a major risk for the solo autonomous operation.",
@@ -4191,7 +4420,8 @@
    "url": "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo",
    "source": "reputable",
    "strong": true,
-   "id": "C230"
+   "id": "C230",
+   "about": "person"
   },
   {
    "claim": "Building in public and sharing real numbers acted as a core growth driver.",
@@ -4209,7 +4439,8 @@
    "url": "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo",
    "source": "reputable",
    "strong": true,
-   "id": "C231"
+   "id": "C231",
+   "about": "person"
   },
   {
    "claim": "The “stop hiring, use AI instead” mindset removed coordination bottlenecks and increased speed.",
@@ -4227,7 +4458,8 @@
    "url": "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo",
    "source": "reputable",
    "strong": true,
-   "id": "C232"
+   "id": "C232",
+   "about": "person"
   },
   {
    "claim": "Monitoring was built into the architecture from day one to catch silent failures.",
@@ -4245,7 +4477,8 @@
    "url": "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo",
    "source": "reputable",
    "strong": true,
-   "id": "C233"
+   "id": "C233",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia takes a 20% cut of the revenue its users' companies generate, and Ben says he does not make money on the subscription today.",
@@ -4263,7 +4496,8 @@
    "url": "https://solofounders.com/people/ben-cera",
    "source": "other",
    "strong": true,
-   "id": "C234"
+   "id": "C234",
+   "about": "Polsia"
   },
   {
    "claim": "The initial product called \"blanks\" was built during a trip from LA to SF in October of the previous year.",
@@ -4281,7 +4515,8 @@
    "url": "https://solofounders.com/people/ben-cera",
    "source": "other",
    "strong": false,
-   "id": "C235"
+   "id": "C235",
+   "about": "blanks"
   },
   {
    "claim": "The biggest risk is not launching at all; speed to market beats perfection when validating an app concept.",
@@ -4299,7 +4534,8 @@
    "url": "https://polsia.com/blog/how-to-create-an-app",
    "source": "other",
    "strong": false,
-   "id": "C236"
+   "id": "C236",
+   "about": "person"
   },
   {
    "claim": "70% of startups fail because they build products nobody wants, not due to competition or funding.",
@@ -4317,7 +4553,8 @@
    "url": "https://polsia.com/blog/how-to-create-an-app",
    "source": "other",
    "strong": true,
-   "id": "C237"
+   "id": "C237",
+   "about": "person"
   },
   {
    "claim": "Most startups fail because founders spend too much time on operational tasks instead of focusing on product‑market fit and customer validation.",
@@ -4335,7 +4572,8 @@
    "url": "https://polsia.com/blog/how-to-create-an-app",
    "source": "other",
    "strong": false,
-   "id": "C238"
+   "id": "C238",
+   "about": "person"
   },
   {
    "claim": "AI tools are making it easier for individuals to start businesses on their own, leading to a big increase in the number of entrepreneurs.",
@@ -4353,7 +4591,8 @@
    "url": "https://polsia.com/blog/how-to-start-an-ai-company",
    "source": "other",
    "strong": false,
-   "id": "C239"
+   "id": "C239",
+   "about": "person"
   },
   {
    "claim": "The biggest mistake early-stage AI founders make is waiting for the perfect team before taking the next step.",
@@ -4371,7 +4610,8 @@
    "url": "https://polsia.com/blog/how-to-start-an-ai-company",
    "source": "other",
    "strong": false,
-   "id": "C240"
+   "id": "C240",
+   "about": "person"
   },
   {
    "claim": "Low‑code development technologies are projected to exceed $30 billion in market size, showing businesses treat these platforms as alternatives to traditional development.",
@@ -4389,7 +4629,8 @@
    "url": "https://polsia.com/blog/no-code-ai-tools",
    "source": "other",
    "strong": true,
-   "id": "C241"
+   "id": "C241",
+   "about": "Polsia"
   },
   {
    "claim": "According to McKinsey Digital Strategy Report 2024, 73 % of businesses that identify their primary constraint before selecting automation tools achieve 2× faster implementation and 40 % better ROI.",
@@ -4407,7 +4648,8 @@
    "url": "https://polsia.com/blog/no-code-ai-tools",
    "source": "other",
    "strong": true,
-   "id": "C242"
+   "id": "C242",
+   "about": "Polsia"
   },
   {
    "claim": "95 % of startups fail due to problems that could have been prevented with better planning, market understanding, and operational efficiency.",
@@ -4425,7 +4667,8 @@
    "url": "https://polsia.com/blog/no-code-ai-tools",
    "source": "other",
    "strong": true,
-   "id": "C243"
+   "id": "C243",
+   "about": "Polsia"
   },
   {
    "claim": "The most successful entrepreneurs automate everything that doesn't require their unique judgment and then focus on strategic decisions.",
@@ -4443,7 +4686,8 @@
    "url": "https://polsia.com/blog/no-code-ai-tools",
    "source": "other",
    "strong": false,
-   "id": "C244"
+   "id": "C244",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia helped its platform reach $1.25 M ARR in under three months with 1,300 active companies.",
@@ -4461,7 +4705,8 @@
    "url": "https://polsia.com/blog/best-vibe-coding-tools",
    "source": "other",
    "strong": false,
-   "id": "C245"
+   "id": "C245",
+   "about": "Polsia"
   },
   {
    "claim": "Product managers who focus on targeted tool adoption see 40% faster decision‑making cycles compared to those who collect tools without strategic purpose.",
@@ -4479,7 +4724,8 @@
    "url": "https://polsia.com/blog/ai-tools-for-product-managers",
    "source": "other",
    "strong": true,
-   "id": "C246"
+   "id": "C246",
+   "about": "Polsia"
   },
   {
    "claim": "Context handoffs between multiple AI tools can increase project completion time by 300% compared to single autonomous systems.",
@@ -4497,7 +4743,8 @@
    "url": "https://polsia.com/blog/ai-tools-for-product-managers",
    "source": "other",
    "strong": false,
-   "id": "C247"
+   "id": "C247",
+   "about": "Polsia"
   },
   {
    "claim": "The product’s onboarding takes eleven seconds.",
@@ -4515,7 +4762,8 @@
    "url": "https://polsia.com/about",
    "source": "other",
    "strong": false,
-   "id": "C248"
+   "id": "C248",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia is presented as an AI that runs a company.",
@@ -4533,7 +4781,8 @@
    "url": "https://news.ycombinator.com/threads?id=seyz",
    "source": "other",
    "strong": false,
-   "id": "C249"
+   "id": "C249",
+   "about": "Polsia"
   },
   {
    "claim": "RootCX was announced on Hacker News with a Show HN post on April 6 2026.",
@@ -4551,7 +4800,8 @@
    "url": "https://news.ycombinator.com/threads?id=seyz",
    "source": "other",
    "strong": false,
-   "id": "C250"
+   "id": "C250",
+   "about": "RootCX"
   },
   {
    "claim": "Ben Cera is a true solo founder who has no full‑time human teammates, only AI and contractors.",
@@ -4569,7 +4819,8 @@
    "url": "https://solofounders.com/people/ben-cera",
    "source": "other",
    "strong": false,
-   "id": "C251"
+   "id": "C251",
+   "about": "person"
   },
   {
    "claim": "He lets his AI agents ship to production without his direct approval as long as they stay within a narrow scope.",
@@ -4587,7 +4838,8 @@
    "url": "https://solofounders.com/people/ben-cera",
    "source": "other",
    "strong": false,
-   "id": "C252"
+   "id": "C252",
+   "about": "person"
   },
   {
    "claim": "After an earlier app‑building product failed to retain users, he stopped guessing what users wanted and built what he wanted, basing Polsia’s design on the game Universal Paperclips.",
@@ -4605,7 +4857,8 @@
    "url": "https://solofounders.com/people/ben-cera",
    "source": "other",
    "strong": false,
-   "id": "C253"
+   "id": "C253",
+   "about": "person"
   },
   {
    "claim": "When support tickets overwhelmed him, he spent five hours designing a support agent that now issues refunds, credits, and escalates big issues to him.",
@@ -4623,7 +4876,8 @@
    "url": "https://solofounders.com/people/ben-cera",
    "source": "other",
    "strong": false,
-   "id": "C254"
+   "id": "C254",
+   "about": "person"
   },
   {
    "claim": "Polsia is an AI platform that autonomously builds and operates over 3,000 online businesses.",
@@ -4641,7 +4895,8 @@
    "url": "https://open.spotify.com/episode/0v84eN6SwhSCYyJGtM7DdF",
    "source": "other",
    "strong": false,
-   "id": "C255"
+   "id": "C255",
+   "about": "Polsia"
   },
   {
    "claim": "Polsia generates $4.5 million in annual run rate while having zero human employees.",
@@ -4659,7 +4914,8 @@
    "url": "https://open.spotify.com/episode/0v84eN6SwhSCYyJGtM7DdF",
    "source": "other",
    "strong": true,
-   "id": "C256"
+   "id": "C256",
+   "about": "Polsia"
   }
  ],
  "sheets": {
