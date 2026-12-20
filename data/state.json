@@ -284,19 +284,31 @@
     "2026-12-20T13:10:17Z judge",
     "2026-12-20T13:16:43Z stopped",
     "2026-12-20T13:35:03Z judge",
-    "2026-12-20T13:43:26Z cast"
+    "2026-12-20T13:43:26Z cast",
+    "2026-12-20T14:36:21Z paint"
    ],
-   "step": "cast",
-   "since": "2026-12-20T13:43:26Z",
-   "run": 50632841676,
+   "step": "paint",
+   "since": "2026-12-20T14:36:21Z",
+   "run": 50638377787,
    "waiting": null,
    "notes": "",
    "kaggle_args": [
-    "cast",
+    "film",
     "",
     ""
    ],
-   "fails": 0
+   "fails": 0,
+   "cast_tag": "kaggle-cast-polsia-87",
+   "cast_picks": {
+    "ben": [
+     0,
+     1
+    ],
+    "leo": [
+     0,
+     1
+    ]
+   }
   }
  },
  "offset": 49724889,
