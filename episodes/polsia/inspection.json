@@ -1,36 +1,34 @@
 {
- "made": "2026-12-20T18:51:09Z",
+ "made": "2026-12-20T20:26:28Z",
  "problems": [
-  {
-   "where": "set",
-   "set": "b09",
-   "kind": "text",
-   "severity": 3,
-   "file": "kaggle-film-polsia-88_b09_1.png",
-   "what": "the b09 background: Code is visible on the laptop screen."
-  },
   {
    "where": "set",
    "set": "d02",
    "kind": "text",
    "severity": 3,
-   "file": "kaggle-film-polsia-88_d02_1.png",
-   "what": "the d02 background: The computer screen displays readable code text."
+   "file": "kaggle-film-polsia-92_d02_0.png",
+   "what": "the d02 background: The monitor screen displays lines of code, which counts as readable text."
+  },
+  {
+   "where": "thumb",
+   "thumb": 2,
+   "kind": "words",
+   "severity": 2,
+   "what": "thumbnail 2: The word 'AN' is cut off at the right edge of the thumbnail."
   }
  ],
  "actions": {
   "repaint": [
-   "b09",
    "d02"
   ],
   "recut": false,
-  "rethumb": false
+  "rethumb": true
  },
  "checked": {
   "sets": 13,
   "film": 72,
   "short": 8,
-  "thumbs": 2
+  "thumbs": 3
  },
  "missed": []
 }
