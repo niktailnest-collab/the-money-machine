@@ -62,7 +62,12 @@ def watch(video_id, short=False):
     body = {"contents": [{"parts": [part, {"text": ASK}]}],
             "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": 1500,
                                  "temperature": 0.2, "mediaResolution": "MEDIA_RESOLUTION_LOW"}}
-    for model in [m for m in (ai.models("gemini") or ["gemini-3.6-flash"]) if "flash" in m][:2]:
+    import time
+    import urllib.error
+    for model, attempt in [(m, a) for m in [m for m in (ai.models("gemini") or ["gemini-3.6-flash"]) if "flash" in m][:3]
+                           for a in range(3)]:
+        if attempt:
+            time.sleep(40 * attempt)  # (busy or per-minute limit: the free service asks us to wait a little)
         try:
             req = urllib.request.Request(
                 f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
@@ -72,6 +77,10 @@ def watch(video_id, short=False):
             text = "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"])
             notes = json.loads(re.sub(r"^```(json)?|```$", "", text.strip()))
             return clean(notes)
+        except urllib.error.HTTPError as e:
+            print(f"[watcher] {video_id} with {model}: HTTP {e.code}", flush=True)
+            if e.code not in (429, 500, 503):
+                continue
         except Exception as e:
             print(f"[watcher] {video_id} with {model}: {type(e).__name__} {str(e)[:120]}", flush=True)
     return None
