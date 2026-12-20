@@ -1,6 +1,5 @@
-Sun Dec 20 11:25:16 UTC 2026
+Sun Dec 20 11:31:57 UTC 2026
+[ai] nvidia catalog: 21 chat models, e.g. ['fastino/gliner2-pii', 'google/gemma-3-12b-it', 'google/gemma-3-4b-it', 'minimaxai/minimax-m3.1-flash', 'moonshotai/kimi-k3.1-pro', 'nvidia/ai-synthetic-vide
 nvidia candidates: ['z-ai/glm-5.3-flash', 'moonshotai/kimi-k3.1-pro']
-  nvidia:z-ai/glm-5.3-flash: FAILED no free AI answered: nvidia:z-ai/glm-5.3-flash TimeoutError
+  nvidia:z-ai/glm-5.3-flash: OK {'ok': True}
   nvidia:moonshotai/kimi-k3.1-pro: FAILED no free AI answered: nvidia:moonshotai/kimi-k3.1-pro TimeoutError
-[ai] could not list cloudflare models: HTTPError 403 Authentication error
-cloudflare candidates: []
