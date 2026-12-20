@@ -67,7 +67,7 @@ def watch(video_id, short=False):
     import time
     import urllib.error
     for model, attempt in [(m, a) for m in [m for m in (ai.models("gemini") or ["gemini-3.6-flash"]) if "flash" in m][:3]
-                           for a in range(3)]:
+                           for a in range(2)]:
         if attempt:
             time.sleep(40 * attempt)  # (busy or per-minute limit: the free service asks us to wait a little)
         try:
@@ -75,7 +75,7 @@ def watch(video_id, short=False):
                 f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                 data=json.dumps(body).encode(), headers={"Content-Type": "application/json",
                                                          "x-goog-api-key": key(), "User-Agent": "mm"})
-            r = json.loads(urllib.request.urlopen(req, timeout=300).read())
+            r = json.loads(urllib.request.urlopen(req, timeout=180).read())
             text = "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"])
             notes = json.loads(re.sub(r"^```(json)?|```$", "", text.strip()))
             return clean(notes)

@@ -31,6 +31,7 @@ python studio/strategist.py show       -> print the playbook
 import base64
 import datetime
 import json
+import time
 import os
 import re
 import sys
@@ -125,11 +126,12 @@ def measure(lines):
 
 
 WATCH_PER_WEEK = 8  # (about 30 minutes of the free 8 hours a day)
+WATCH_BUDGET_S = 40 * 60  # watching never holds the weekly study up longer than this
 
 
 def study(transcripts):
     q = json.load(open(QUEUE)) if os.path.exists(QUEUE) else {"videos": []}
-    notes, watched = [], 0
+    notes, watched, watch_fails, started = [], 0, 0, time.time()
     for v in q["videos"]:
         t = transcripts.get(v["id"], {})
         lines = t.get("lines") or []
@@ -154,7 +156,8 @@ def study(transcripts):
         if isinstance(b, dict):
             b.update(id=v["id"], title=v.get("title"), channel=v.get("channel"), wpm=wpm, sentence_words=sent,
                      outlier=v.get("outlier"), short=bool(v.get("short")))
-            if watched < WATCH_PER_WEEK:  # how it's made, from its picture and sound (studio/watcher.py)
+            if watched < WATCH_PER_WEEK and watch_fails < 3 and time.time() - started < WATCH_BUDGET_S:
+                # how it's made, from its picture and sound (studio/watcher.py); a busy day stops early
                 try:
                     from studio import watcher
                     prod = watcher.watch(v["id"], short=bool(v.get("short")))
@@ -164,6 +167,8 @@ def study(transcripts):
                 if prod:
                     b["production"] = prod
                     watched += 1
+                else:
+                    watch_fails += 1
             notes.append(b)
     return notes
 
