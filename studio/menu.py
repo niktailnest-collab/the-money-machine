@@ -147,8 +147,8 @@ def next_film(st, now_lines):
             from studio.upload import FILM_GAP_DAYS
             nxt = max(datetime.date.fromisoformat(last) + datetime.timedelta(days=FILM_GAP_DAYS), datetime.date.today())
             out.append(f"• It goes public as soon as you approve it (earliest {nxt:%a %d %b}: two films are kept "
-                       f"{FILM_GAP_DAYS} days apart so a film and a Short never go up the same day). Its trailer "
-                       "Short follows a day later.")
+                       f"{FILM_GAP_DAYS} days apart so a film and a Short never go up the same day). Its Short "
+                       "follows a day later.")
         except Exception:
             pass
     return "\n".join(out)

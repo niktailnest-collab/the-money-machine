@@ -322,7 +322,7 @@ def send_review(v, slug, note=""):
             + "\n".join(f"{o['n']}. {o['layout']}: {o.get('words') or '(no text)'}" for o in ch["options"]))
     except Exception as e:
         print(f"[conductor] thumbnail summary: {e}", flush=True)
-    say(f"🎬 {v.get('title', slug)} is ready to watch: the film, its Shorts, thumbnails and description.\n"
+    say(f"🎬 {v.get('title', slug)} is ready to watch: the film, its Short, thumbnails and description.\n"
         f"👉 Watch and approve it here (ready in a few minutes): {SITE}\n"
         f"(originals: https://github.com/{REPO}/releases/tag/{tag})"
         + (f"\n\n🔎 The final check noticed (it couldn't fix these by itself):\n{note}\nYou decide: Approve, "
@@ -811,7 +811,7 @@ def advance(st, slug):
             t = datetime.datetime.fromisoformat(iso.replace("Z", "")) + datetime.timedelta(hours=5, minutes=30)
             return t.strftime("%a %d %b, %I:%M %p").replace(" 0", " ")
         say(f"📺 On YouTube (goes public {when(up.get('film_publish_at'))}):\nFilm: https://youtu.be/{up['film_id']}\n"
-            + (f"Trailer Short (public {when(up.get('short_publish_at'))}, a day after the film): "
+            + (f"Its Short (public {when(up.get('short_publish_at'))}, a day after the film): "
                f"https://youtu.be/{up['short_id']}\n" if up.get("short_id") else "")
             + "(marked as altered/synthetic content, as YouTube asks for AI voices and dramatised scenes)")
         set_step(v, "done")
@@ -1131,7 +1131,7 @@ def _cmd(st, text):
                 cfg["films_autopilot"] = True  # the first approved film proves the pipeline: from now on, films
                 json.dump(cfg, open(sp, "w"), indent=1)  # start by themselves (FILMS_PER_MONTH)
             if os.environ.get("YT_READY"):
-                say("✅ Film approved. Uploading the film and its trailer Short to YouTube...")
+                say("✅ Film approved. Uploading the film and its Short to YouTube...")
                 write_file("episodes/UPLOAD", f"{slug}\n{v['film_tag']}\n{v.get('thumbs_tag', '')}\n# {NOW}\n")
                 commit_push(f"Conductor: upload {slug}")
                 set_step(v, "upload", dispatch("film_upload.yml"))
@@ -1242,7 +1242,14 @@ def _cmd(st, text):
             apply_cast(st, slug)
             start_kaggle(st, slug, "film")
     elif c == "/stop":
-        if v and v.get("step") == "clip_review":  # "No" to the extra Short: the film itself stays as it is
+        if not v:
+            say("Nothing to stop right now. /status to see where things are.")
+        elif v.get("step") in ("done", "upload") or (v.get("step") == "waiting_retry"
+                                                     and v.get("retry_step") == "upload"):
+            # (an approved film is never cut off halfway on YouTube; a finished one stays as it is)
+            say(f"{v.get('title', slug)} is already approved and {'on YouTube' if v.get('step') == 'done' else 'being uploaded'}"
+                "; it can't be stopped from here. Pause the studio with /pause if you need to.")
+        elif v.get("step") == "clip_review":  # "No" to the extra Short: the film itself stays as it is
             set_step(v, "done")
             say(f"👍 Skipped the extra Short from {v.get('title', slug)}.")
         elif v:

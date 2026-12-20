@@ -88,3 +88,13 @@ def test_a_remake_that_keeps_failing_gives_the_film_back_instead_of_dropping_it(
     assert "stopped" not in world.steps_of(SLUG)
     assert any("back as it was" in m for m in world.owner_messages())
     assert len([m for m in world.owner_messages() if m.startswith("✏️ Redoing")]) == 1  # (retries are quiet)
+
+
+def test_stop_never_cuts_off_an_approved_upload(world):
+    """A plain /stop while the approved film was uploading cancelled the upload run halfway and dropped the film."""
+    world.inbox.append("/make Tony Dinh | TypingMind")
+    world.simulate(200, until=step_is(SLUG, "upload"))
+    world.inbox.append("/stop")
+    world.simulate(20, until=step_is(SLUG, "done", "stopped"))
+    assert world.video(SLUG)["step"] == "done" and len(world.youtube_uploads) == 1
+    assert not world.cancelled
