@@ -409,3 +409,13 @@ def test_new_title_survives_a_list_answer(monkeypatch, tmp_path):
     monkeypatch.setattr(ai, "generate", lambda *a, **k: [{"title": "A new honest title", "description": "New."}])
     sb = {"title": "Old title", "lines": [{"text": "hi"}], "recap": []}
     assert remake.title_desc("x", sb, ["title"], "punchier")[0] == "A new honest title"
+
+
+def test_the_upload_step_can_reach_the_free_ai_for_its_themed_playlist():
+    """playlists.add (called by studio/upload.py) asks the free AI which themed playlist a film belongs in. The
+    upload step had no AI keys, so every film went only into "All stories" and never into a themed playlist."""
+    import yaml
+    up = yaml.safe_load(open(os.path.join(ROOT, ".github", "workflows", "film_upload.yml")))
+    step = next(s for s in up["jobs"]["upload"]["steps"] if "studio/upload.py" in (s.get("run") or ""))
+    env = set(step.get("env") or {})
+    assert {"GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY"} <= env, env
