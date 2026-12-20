@@ -1,5 +1,5 @@
 {
- "made": "2026-12-20T02:20:15.353477+00:00",
+ "made": "2026-12-20T02:43:03.137431+00:00",
  "recipe": {
   "structure": "then_and_now",
   "voice_of_story": "narrator",
@@ -106,16 +106,18 @@
   "round": 1,
   "key": "1afea519e0ae"
  },
- "problems": [
-  "the script didn't reach the quality bar (judge average 6.78, lowest 5.0, policy 10)"
- ],
+ "problems": [],
  "chapter_problems": {
   "0": [],
   "1": [],
   "2": [],
-  "3": [],
+  "3": [
+   "nobody asks how / why / what it cost: the companion should press for specifics"
+  ],
   "4": [],
   "5": []
  },
- "notes": []
+ "notes": [
+  "nobody asks how / why / what it cost: the companion should press for specifics"
+ ]
 }
