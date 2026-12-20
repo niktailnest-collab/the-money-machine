@@ -1297,6 +1297,32 @@ def write(slug, notes="", judge_mode="inline"):
     elif not passes(j):
         problems.append(f"the script didn't reach the quality bar (judge average {j and j.get('average')}, lowest "
                         f"{j and j.get('min')}, policy {j and j.get('scores', {}).get('policy')})")
+    # 20 Dec 2026: a good script was stopped after 3 rewrites over ONE line with an unsourced price ("Why $49?").
+    # A chapter rewrite kept missing it, so such lines are fixed one by one: said again without the number.
+    for i, (ch, rows) in enumerate(chapters):
+        bad = [t for t in done[str(i)]["problems"] if t.startswith(("numbers without a cited fact", "numbers ["))]
+        if not bad or len(bad) > 3:
+            continue
+        for r in rows:
+            if not any(r["line"][:40] in t for t in bad):
+                continue
+            try:
+                new_line = gen("Say this line from a documentary script again with the same meaning and tone, "
+                               "but WITHOUT any number, price, amount, percentage or date (we can't source them). "
+                               "Return JSON {\"line\": \"...\"}.\nLINE: " + r["line"], want_json=True,
+                               max_tokens=300).get("line", "")
+            except ai.AIUnavailable:
+                raise
+            except Exception:
+                new_line = ""
+            new = dict(r, line=str(new_line).strip())
+            if new["line"] and not numbers_of(new["line"]) and \
+                    not any(w == 3 for w, _ in chapter_problems([new], dict(ch, lines=1), research, set(), True)):
+                print(f"[screenwriter] unsourced number taken out: {r['line'][:60]} -> {new['line'][:60]}", flush=True)
+                r["line"] = new["line"]
+        done[str(i)]["problems"] = [t for t in done[str(i)]["problems"]
+                                    if not (t in bad and not any(r["line"][:40] in t for r in rows))]
+    sb["lines"] = [to_line(r, chars) for _, rows in chapters for r in rows]
     must = [t for k in done for t in done[k]["problems"] if not t.startswith(("too long", "line too long"))]
     hard = [f"chapter {int(k) + 1}: {t}" for k in done for w, t in
             [(3, x) for x in done[k]["problems"]] if re.search(r"numbers|talks to the viewer|advice|not English|"
