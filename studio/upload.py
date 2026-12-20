@@ -117,6 +117,7 @@ FILM_GAP_DAYS = 2      # (owner, 20 Dec 2026: "if it's made, why wait" - a film 
                        # only if two are approved within 2 days does the second wait, so a film and the other's Short
                        # never go up on the same day)
 PUBLISH_HOUR_UTC = 14  # 7:30 pm in India, 9 am in New York: an hour that suits the channel's main audiences
+ATTEMPT_WAIT_MIN = 30  # an upload try that ended without an id is looked for on the channel only after this long
 SHORT_DELAY_H = 24     # the trailer Short goes up a day after its film, never at the same time
 
 
@@ -133,6 +134,8 @@ def publish_plan(led, now=None, slug=None):
             t = datetime.datetime.fromisoformat(str(v.get("publish_at") or v["published"]).replace("Z", ""))
         except ValueError:
             continue
+        if t.tzinfo:  # ("...+00:00": compared with the naive UTC clock, it would crash the upload)
+            t = t.astimezone(datetime.timezone.utc).replace(tzinfo=None)
         last = t if last is None or t > last else last
     slot = now if last is None else max(now, last + datetime.timedelta(days=FILM_GAP_DAYS))
     if slot - now < datetime.timedelta(hours=2):  # the slot is now: publish at once (no waiting for the hour)
@@ -144,6 +147,28 @@ def publish_plan(led, now=None, slug=None):
         film_at = film_t.strftime("%Y-%m-%dT%H:%M:%SZ")
     short_at = (film_t + datetime.timedelta(hours=SHORT_DELAY_H)).strftime("%Y-%m-%dT%H:%M:%SZ")
     return film_at, short_at
+
+
+def short_hook(sb, film_dir, fallback=None):
+    """The Short's hook for its title: from its own script (sb["short"]), or from the trailer cut from the film when
+    that is what was made (film release short_source.txt, written by studio/trailer.py build_all)."""
+    try:
+        src = open(os.path.join(film_dir, "short_source.txt")).read().strip()
+    except OSError:
+        src = ""
+    own = (sb.get("short") or {}).get("hook") if isinstance(sb.get("short"), dict) else None
+    cut = (sb.get("trailer") or {}).get("hook") if isinstance(sb.get("trailer"), dict) else None
+    for h in ((cut, own) if src == "cut" else (own, cut)) + (fallback,):
+        if isinstance(h, str) and h.strip():
+            return h.strip()
+    return ""
+
+
+def short_text(sb, hook, film_id):
+    title = (hook[:85] + " #shorts") if hook else f"{str(sb.get('title') or '')[:85]} #shorts"
+    body = (f"{hook}\nWatch the full story: https://youtu.be/{film_id}\n\n{sb.get('disclaimer', '')}\n\n"
+            "#shorts #ai #startup")
+    return title, body
 
 
 def main(slug, film_dir):
@@ -179,6 +204,8 @@ def main(slug, film_dir):
     out.update(slug=slug, uploaded=out.get("uploaded") or datetime.date.today().isoformat())
     if "film_publish_at" not in out:  # decided once: a retry keeps the same schedule
         out["film_publish_at"], out["short_publish_at"] = publish_plan(led, slug=slug)
+        if not out["film_publish_at"]:  # public right away: when exactly (the next film is spaced from it)
+            out["public_at"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     def save():
         json.dump(out, open(done_path, "w"), indent=1)
@@ -202,8 +229,28 @@ def main(slug, film_dir):
             out.pop(key + "_labels_pending")
             save()
 
+    def earlier_try(key, t):
+        """An earlier run started this upload but never got its id back (e.g. Zapier timed out while YouTube went on
+        with it): look for it on the channel instead of uploading it a second time."""
+        if out.get(key) or not out.get(key + "_attempt") or tok:
+            return
+        at = datetime.datetime.strptime(out[key + "_attempt"], "%Y-%m-%dT%H:%M:%SZ")
+        if datetime.datetime.utcnow() - at < datetime.timedelta(minutes=ATTEMPT_WAIT_MIN):
+            raise RuntimeError("an earlier upload try may still be finishing on YouTube: checking again later")
+        vid = zapier.find_upload(t)  # (if this can't be read, the run fails and is retried: never a blind re-upload)
+        if vid:
+            print(f"[upload] the earlier try did reach YouTube ({vid}): finishing it, not uploading again", flush=True)
+            out[key], out[key + "_labels_pending"] = vid, True
+            save()
+
+    def trying(key):
+        out[key + "_attempt"] = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+        save()
+
     ftags = [t for t in tags if t]
+    earlier_try("film_id", title or sb["title"])
     if not out.get("film_id"):
+        trying("film_id")
         out["film_id"] = upload_video(tok, film, title or sb["title"], body, ftags, thumb=thumb, video_tag=tag,
                                       thumb_tag=ttag or tag, on_id=got("film_id"),
                                       publish_at=out.get("film_publish_at"))
@@ -218,34 +265,30 @@ def main(slug, film_dir):
     if tok and os.path.exists(thumb):  # (through Zapier the thumbnail goes with the upload)
         out["thumbnail"] = set_thumbnail(tok, out["film_id"], thumb)
     trailer = os.path.join(film_dir, f"{sb['film']}_trailer_short.mp4")
-    t_title = None
+    t_title, t_body = short_text(sb, short_hook(sb, film_dir, title), out["film_id"])
+    if os.path.exists(trailer):
+        earlier_try("short_id", t_title)
     if os.path.exists(trailer) and not out.get("short_id"):
-        hook = ((sb.get("short") or {}).get("hook") or sb.get("trailer", {}).get("hook", title))
-        t_title = (hook[:85] + " #shorts") if hook else f"{sb['title']} #shorts"
-        t_body = (f"{hook}\nWatch the full story: https://youtu.be/{out['film_id']}\n\n"
-                  f"{sb.get('disclaimer', '')}\n\n#shorts #ai #startup")
+        trying("short_id")
         out["short_id"] = upload_video(tok, trailer, t_title, t_body, tags[:5], short=True, video_tag=tag,
                                        on_id=got("short_id"), publish_at=out.get("short_publish_at"))
         out.pop("short_id_labels_pending", None)
         save()
     if out.get("short_id_labels_pending"):
-        hook = ((sb.get("short") or {}).get("hook") or sb.get("trailer", {}).get("hook", title))
-        finish_pending("short_id", (hook[:85] + " #shorts") if hook else f"{sb['title']} #shorts",
-                       f"{hook}\nWatch the full story: https://youtu.be/{out['film_id']}\n\n{sb.get('disclaimer', '')}"
-                       "\n\n#shorts #ai #startup", tags[:5])
+        finish_pending("short_id", t_title, t_body, tags[:5])
         print(f"[upload] trailer Short: https://youtu.be/{out['short_id']}", flush=True)
     led = variety.load_ledger()
     for v in led["videos"]:
         if v["slug"] == slug:
             v["youtube_id"], v["published"] = out["film_id"], out["uploaded"]
-            v["publish_at"] = out.get("film_publish_at") or out["uploaded"]  # (spaces the next film's slot)
-    if out.get("short_id") and not t_title:
-        hook = ((sb.get("short") or {}).get("hook") or sb.get("trailer", {}).get("hook", title))
-        t_title = (hook[:85] + " #shorts") if hook else f"{sb['title']} #shorts"
+            # (spaces the next film's slot: the real time, not just the day - a film that went public late in the
+            # evening would otherwise let the next one out barely a day later)
+            v["publish_at"] = out.get("film_publish_at") or out.get("public_at") or out["uploaded"]
     if out.get("short_id") and slug + "-trailer" not in {v["slug"] for v in led["videos"]}:
-        led["videos"].append({"slug": slug + "-trailer", "kind": "short", "title": t_title, "made": out["uploaded"],
-                              "youtube_id": out["short_id"], "published": out["uploaded"],
-                              "recipe": sb.get("recipe", {}), "results": {}})
+        led["videos"].append({"slug": slug + "-trailer", "kind": "short", "film": slug, "title": t_title,
+                              "made": out["uploaded"], "youtube_id": out["short_id"], "published": out["uploaded"],
+                              "publish_at": out.get("short_publish_at"), "recipe": sb.get("recipe", {}),
+                              "results": {}})
     variety.save_ledger(led)
     save()
     return out

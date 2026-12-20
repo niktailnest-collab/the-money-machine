@@ -23,6 +23,12 @@ class FakeYouTube:
         self.uploads.append(params["title"])
         return {"results": [{"id": f"vid{len(self.uploads)}"}]}
 
+    def get(self, url, query=None):  # zapier.youtube_get: the channel's uploads list (newest first)
+        if url.endswith("/channels"):
+            return {"items": [{"contentDetails": {"relatedPlaylists": {"uploads": "UUx"}}}]}
+        return {"items": [{"snippet": {"title": t[:100], "resourceId": {"videoId": f"vid{i}"}}}
+                          for i, t in reversed(list(enumerate(self.uploads, 1)))]}
+
     def api(self, method, url, query=None, body=None):
         if body["id"] in self.fail_labels:
             raise RuntimeError("YouTube via Zapier: HTTP 500")
@@ -51,6 +57,10 @@ def yt(tmp_path, monkeypatch):
     monkeypatch.setattr(zapier, "public_url", lambda path, tag=None: "https://files.invalid/" + os.path.basename(path))
     monkeypatch.setattr(zapier, "_write", f.write)
     monkeypatch.setattr(zapier, "youtube_api", f.api)
+    monkeypatch.setattr(zapier, "youtube_get", f.get)
+    monkeypatch.setattr(U, "ATTEMPT_WAIT_MIN", 0)
+    from studio import playlists
+    monkeypatch.setattr(playlists, "FILE", str(root / "data" / "playlists.json"))
     monkeypatch.setattr(time, "sleep", lambda s: None)
     f.root, f.film = root, str(film)
     f.run = lambda: U.main(SLUG, str(film))  # one film_upload.yml run (upload.json is kept between runs)
@@ -107,3 +117,71 @@ def test_held_film_is_never_uploaded(yt):
     with pytest.raises(SystemExit):
         yt.run()
     assert yt.uploads == []
+
+
+def test_upload_reaches_youtube_but_zapier_times_out_is_never_uploaded_twice(yt, monkeypatch):
+    """Zapier's call fails after YouTube already took the video (no id came back): the retry finds it on the
+    channel and only finishes it."""
+    real = yt.write
+
+    def lost_reply(action, tool_name, params):
+        real(action, tool_name, params)
+        raise TimeoutError("The read operation timed out")
+    yt.write = lost_reply
+    monkeypatch.setattr(zapier, "_write", lambda *a: yt.write(*a))
+    with pytest.raises(TimeoutError):
+        yt.run()
+    yt.write = real
+    out = yt.run()
+    assert yt.uploads.count("The Weekend App") == 1
+    assert out["film_id"] == "vid1" and "vid1" in yt.labels and out["short_id"] == "vid2"
+
+
+def test_retry_right_after_an_unfinished_upload_waits_instead_of_uploading(yt, monkeypatch):
+    yt.fail_upload = {"The Weekend App"}
+    with pytest.raises(RuntimeError):
+        yt.run()
+    yt.fail_upload = set()
+    monkeypatch.setattr(U, "ATTEMPT_WAIT_MIN", 30)
+    with pytest.raises(RuntimeError, match="may still be finishing"):
+        yt.run()
+    assert yt.uploads == []
+    monkeypatch.setattr(U, "ATTEMPT_WAIT_MIN", 0)  # (half an hour later: not on the channel -> uploaded once)
+    assert yt.run()["film_id"] == "vid1" and yt.uploads.count("The Weekend App") == 1
+
+
+def test_short_title_follows_the_short_that_was_made(yt):
+    sbp = yt.root / "episodes" / SLUG / "storyboard.json"
+    sb = json.loads(sbp.read_text())
+    sb["short"] = {"hook": "She quit her job for one app", "lines": [{"id": "S01"}]}
+    sbp.write_text(json.dumps(sb))
+    (yt.root.parent / "film" / "short_source.txt").write_text("cut\n")  # its own Short failed: the clip went in
+    yt.run()
+    assert yt.uploads[1] == "He built it in a weekend #shorts"
+
+
+def test_short_title_uses_its_own_script_and_survives_a_null_trailer(yt):
+    sbp = yt.root / "episodes" / SLUG / "storyboard.json"
+    sb = json.loads(sbp.read_text())
+    sb.update(trailer=None, short={"hook": "She quit her job for one app", "lines": [{"id": "S01"}]})
+    sbp.write_text(json.dumps(sb))
+    (yt.root.parent / "film" / "short_source.txt").write_text("own\n")
+    yt.run()
+    assert yt.uploads[1] == "She quit her job for one app #shorts"
+
+
+def test_film_gap_counts_from_the_real_time_it_went_public():
+    """A film public at 20:00 on the 20th: one approved at 01:00 on the 22nd (29 h later) waits for its slot."""
+    import datetime as dt
+    led = {"videos": [{"slug": "a", "kind": "long", "publish_at": "2026-12-20T20:00:00Z", "published": "2026-12-20"},
+                      {"slug": "b", "kind": "long", "publish_at": "2026-12-19T10:00:00+00:00"}]}
+    film_at, short_at = U.publish_plan(led, now=dt.datetime(2026, 12, 22, 1, 0), slug="c")
+    assert film_at == "2026-12-23T14:00:00Z" and short_at == "2026-12-24T14:00:00Z"
+    assert U.publish_plan(led, now=dt.datetime(2026, 12, 22, 21, 0), slug="c")[0] is None  # 49 h later: at once
+
+
+def test_a_film_that_goes_public_at_once_records_the_time(yt):
+    out = yt.run()
+    led = json.load(open(yt.root / "data" / "videos.json"))
+    film = next(v for v in led["videos"] if v["slug"] == SLUG)
+    assert out["film_publish_at"] is None and film["publish_at"] == out["public_at"] and "T" in film["publish_at"]

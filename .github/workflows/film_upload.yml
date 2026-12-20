@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }  # the newest upload.json, not the one from when this run was queued: a run that waited
+                             # behind another upload must see the ids that one saved (never upload twice)
       - run: |
           echo "EP=$(sed -n 1p episodes/UPLOAD | tr -d '[:space:]')" >> $GITHUB_ENV
           echo "TAG=$(sed -n 2p episodes/UPLOAD | tr -d '[:space:]')" >> $GITHUB_ENV

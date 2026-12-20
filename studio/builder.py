@@ -32,6 +32,9 @@ PATH = re.compile(r"^engine/extras/[a-z][a-z0-9_]{2,30}\.py$")
 IMPORTS_OK = re.compile(r"^\s*(import (math|random|colorsys|numpy as np|numpy|cairocffi as cairo|cairocffi)"
                         r"|from (math|random|engine(\.\w+)?) import [\w, ]+)\s*(#.*)?$")
 MAX_LINES = 260
+# reaching the system through a module the feature may import (e.g. SH.os.unlink) or through Python's own internals
+SNEAKY = re.compile(r"\bos\.|\bsys\.|\bpathlib\b|importlib|__builtins__|__subclasses__|__globals__|__code__|"
+                    r"\bcompile\(|\bglobals\(|\bvars\(|\bsetattr\(|\bdelattr\(|\bopen\(")
 
 PROMPT = """You extend an animated YouTube studio's engine. Films are 2D cut-out cartoons drawn in code with cairo
 (characters on painted sets, explainer graphics, captions). Build this NEW feature:
@@ -83,7 +86,7 @@ def safe(path, code):
         s = ln.strip()
         if s.startswith(("import ", "from ")) and not IMPORTS_OK.match(s):
             return f"import not allowed: {s[:60]}"
-    if doctor.RISKY.search(code):
+    if doctor.RISKY.search(code) or SNEAKY.search(code):
         return "uses network, files, secrets or other programs"
     if not re.search(r"^DESCRIBE\s*=", code, re.M):
         return "no DESCRIBE"
@@ -198,7 +201,10 @@ def main(idea_text=None):
     from studio import notify
     feat, why = None, item.get("last_problem", "")  # (yesterday's problem is today's first note)
     for n in range(2):
-        feat, why = attempt(item["idea"], item.get("needs", ""), why)
+        try:
+            feat, why = attempt(item["idea"], item.get("needs", ""), why)
+        except Exception as e:  # (e.g. the free AI is out today: a failed try, the idea stays on the list)
+            feat, why = None, f"{type(e).__name__}: {str(e)[:200]}"
         if feat:
             break
         print(f"[builder] try {n + 1} failed: {why}", flush=True)
@@ -218,7 +224,10 @@ def main(idea_text=None):
         item["tries"] = item.get("tries", 0) + 1
         if item["tries"] >= 2:
             item["state"] = "parked"
-        item["last_problem"] = why[:300]
+            if item.get("owner"):  # (the owner was told he'd hear back either way)
+                notify.telegram(f"⏸ The studio couldn't build your idea safely yet: {item['idea'][:160]}\n"
+                                f"Last problem: {str(why)[:200]}\nIt stays listed in 🧭 Plans.")
+        item["last_problem"] = str(why)[:300]
     strategist.save_playbook(pb)
     if feat and not feat.get("outside"):
         subprocess.run(["git", "add", feat["path"]], cwd=ROOT)

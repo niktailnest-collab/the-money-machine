@@ -83,14 +83,22 @@ def title_desc(slug, sb, parts, note):
 def trailer(slug, sb, note):
     """A new trailer Short plan that tells a small story a stranger can follow (studio/short_plan.py)."""
     from studio import short_plan
+    if sb.get("style") == "cartoon":  # its own little film: new lines, voiced on Kaggle (conductor remake_next)
+        own = short_plan.write_story(sb, note or "make it better")
+        if not own:  # (never the same Short again, nor a clip from the film, while saying it was redone: the step
+            raise RuntimeError("no usable new script for the Short in the answers")  # fails and is tried again)
+        sb["short"] = own
+        tr = None
+        try:  # (the fallback cut, only used if the new Short can't be drawn)
+            tr = short_plan.plan(sb, note or "make it better")
+        except Exception as e:
+            print(f"[remake] fallback trailer plan: {type(e).__name__} {e}", flush=True)
+        if tr:
+            sb["trailer"] = tr
+        return dict(tr or {}, own_lines=[l["id"] for l in own["lines"]])
     tr = short_plan.plan(sb, note or "make it better")
     if tr:
         sb["trailer"] = tr
-    if sb.get("style") == "cartoon":  # its own little film: new lines, voiced on Kaggle (conductor remake_next)
-        own = short_plan.write_story(sb, note or "make it better")
-        if own:
-            sb["short"] = own
-            return dict(tr or {}, own_lines=[l["id"] for l in own["lines"]])
     if not tr:
         raise RuntimeError("no usable trailer plan in the answers")
     return tr

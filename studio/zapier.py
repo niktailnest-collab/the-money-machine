@@ -132,6 +132,23 @@ def youtube_get(url, query=None):
     return json.loads(body) if isinstance(body, str) else (body or {})
 
 
+def find_upload(title):
+    """The id of a recent upload on the channel with exactly this title (also private / scheduled ones), or None.
+    Used when an earlier upload try ended without an id, so a film is never put on YouTube twice."""
+    ch = youtube_get("https://www.googleapis.com/youtube/v3/channels", {"part": "contentDetails", "mine": "true"})
+    up = (((ch.get("items") or [{}])[0].get("contentDetails") or {}).get("relatedPlaylists") or {}).get("uploads")
+    if not up:
+        raise RuntimeError(f"couldn't read the channel's uploads list: {str(ch)[:200]}")
+    r = youtube_get("https://www.googleapis.com/youtube/v3/playlistItems",
+                    {"part": "snippet", "playlistId": up, "maxResults": "25"})
+    want = title[:100].strip()
+    for it in r.get("items") or []:
+        sn = it.get("snippet") or {}
+        if str(sn.get("title", "")).strip() == want:
+            return (sn.get("resourceId") or {}).get("videoId")
+    return None
+
+
 def public_url(path, tag=None):
     """The public download link of a file we already published in a GitHub release: in release `tag` when given
     (file names like thumbnail_2.png repeat across videos), else the newest release that has that file name."""

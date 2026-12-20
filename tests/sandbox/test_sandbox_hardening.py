@@ -1,0 +1,90 @@
+"""Leftovers and odd cases found by trying to break the studio (20 Dec 2026), through the real conductor."""
+import datetime as dt
+import json
+
+from fakeworld import Scenario, step_is
+
+from studio import conductor as C
+
+SLUG = "typingmind"
+
+
+def test_owner_build_command_really_starts_the_builder(world):
+    """/build wrote ops/BUILD and only pushed it: a push made with the workflow token starts no workflow, so the
+    owner's idea was never built although he was told it was being built."""
+    world.inbox.append("/build a ticking countdown timer for deadlines")
+    world.round()
+    assert world.dispatches.get("builder.yml") == 1
+    assert world.file("ops/BUILD").splitlines()[0] == "a ticking countdown timer for deadlines"
+    assert any(m.startswith("🛠") for m in world.owner_messages())
+
+
+def test_no_extra_shorts_message_after_upload(world):
+    """Every upload used to tell the owner "📱 <slug>'s extra Shorts are in the Shorts calendar (N in the queue)"
+    although extra Shorts cut from a film are off."""
+    world.inbox.append("/make Tony Dinh | TypingMind")
+    world.simulate(200, until=step_is(SLUG, "done", "stopped"))
+    assert world.video(SLUG)["step"] == "done"
+    assert not [m for m in world.owner_messages() if "extra Short" in m]
+
+
+def test_an_upload_waiting_to_retry_does_not_stop_the_next_films(make_world):
+    """An approved film whose upload keeps failing (e.g. Zapier's monthly allowance) is retried for ever - and
+    used to count as 'being made', so no new film started for as long as that lasted."""
+    world = make_world(step=dt.timedelta(hours=1))
+    s = json.loads(world.file("data/settings.json"))
+    s["films_autopilot"] = True
+    world.file("data/settings.json", s)
+    world.file("data/state.json", {"videos": {SLUG: {
+        "name": "Tony Dinh", "product": "TypingMind", "kind": "long", "title": "The Weekend App",
+        "step": "waiting_retry", "retry_step": "upload", "retry_at": "2099-01-01T00:00:00Z", "film_tag": "film-x-1",
+        "history": ["2027-01-01T00:00:00Z research", "2027-01-02T00:00:00Z film_review"], "since": "2027-01-03"}},
+        "offset": 0, "paused": False, "current": SLUG, "topics": []})
+    world.round()
+    assert world.runs_of("topics"), "the next story search should start"
+
+
+def test_unknown_again_button_and_pick_zero_are_harmless(world):
+    """/pick 0 took the LAST idea of the list (index -1) and started a film about it."""
+    world.file("data/state.json", {"videos": {}, "offset": 0, "paused": False, "current": None,
+                                   "topics": [{"name": "Ann Lee", "product": "Lumo", "hook": "x"}]})
+    world.inbox.append("/menu_again_bogus")
+    world.inbox.append("/pick 0")
+    world.round()
+    msgs = world.owner_messages()
+    assert not [m for m in msgs if "Something went wrong" in m]
+    assert any("/pick with a number" in m for m in msgs)
+    assert world.state()["videos"] == {}
+
+
+def test_approve_survives_a_thumbnail_pick_that_does_not_exist(world):
+    """/thumb 3 when only one thumbnail could be made, then Approve: the approval crashed (IndexError) and the
+    film never went up."""
+    world.inbox.append("/make Tony Dinh | TypingMind")
+    picked = {"done": False}
+
+    def owner(w, slug, v):
+        if not picked["done"]:
+            picked["done"] = True
+            return [f"/thumb 3 @{slug}", f"/approve @{slug}"]
+        return []
+    world.simulate(200, Scenario(owner=owner), until=step_is(SLUG, "done", "stopped"))
+    assert world.video(SLUG)["step"] == "done", world.steps_of(SLUG)
+    assert not [m for m in world.owner_messages() if "Something went wrong" in m]
+    assert len(world.youtube_uploads) == 1
+
+
+def test_a_remake_that_keeps_failing_gives_the_film_back_instead_of_dropping_it(world):
+    world.inbox.append("/make Tony Dinh | TypingMind")
+    asked = {"n": 0}
+
+    def owner(w, slug, v):
+        asked["n"] += 1
+        return [f"/change @{slug} [short] make it clearer"] if asked["n"] == 1 else []
+    world.simulate(24 * 2 * 8, Scenario(owner=owner, plan={"remake": "fail"}),
+                   until=lambda w: asked["n"] >= 2)
+    v = world.video(SLUG)
+    assert v["step"] == "film_review" and v.get("waiting"), world.steps_of(SLUG)
+    assert "stopped" not in world.steps_of(SLUG)
+    assert any("back as it was" in m for m in world.owner_messages())
+    assert len([m for m in world.owner_messages() if m.startswith("✏️ Redoing")]) == 1  # (retries are quiet)
