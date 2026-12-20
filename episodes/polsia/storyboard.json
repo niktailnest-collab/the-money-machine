@@ -210,8 +210,8 @@
   {
    "id": "A01",
    "spk": "narr",
-   "text": "A split screen. Left side: a traditional MVP budget of one hundred fifty thousand dollars. Right side: a Polsia subscription for forty-nine dollars.",
-   "sub": "A split screen. Left side: a traditional MVP budget of $150,000. Right side: a Polsia subscription for $49.",
+   "text": "a traditional MVP budget of one hundred fifty thousand dollars. Right side: a Polsia subscription for forty-nine dollars.",
+   "sub": "a traditional MVP budget of $150,000. Right side: a Polsia subscription for $49.",
    "ex": 0.65,
    "cfg": 0.35,
    "src": [
@@ -264,8 +264,8 @@
   {
    "id": "A06",
    "spk": "ben",
-   "text": "I spent years in the high-stakes lane. I was employee number two at CloudKitchens and co-founded Future Foods with Travis Kalanick.",
-   "sub": "I spent years in the high-stakes lane. I was employee number 2 at CloudKitchens and co-founded Future Foods with Travis Kalanick.",
+   "text": "I was employee number two at CloudKitchens and co-founded Future Foods with Travis Kalanick.",
+   "sub": "I was employee number 2 at CloudKitchens and co-founded Future Foods with Travis Kalanick.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -718,8 +718,8 @@
   {
    "id": "C07",
    "spk": "ben",
-   "text": "C zero seven Ben Cera: I ran on Heroku until five major crashes in twelve months forced us out.",
-   "sub": "C07 Ben Cera: I ran on Heroku until five major crashes in twelve months forced us out.",
+   "text": "I ran on Heroku until five major crashes in twelve months forced us out.",
+   "sub": "I ran on Heroku until five major crashes in twelve months forced us out.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -821,8 +821,8 @@
   {
    "id": "C17",
    "spk": "narr",
-   "text": "The tools designed for speed were acting as anchors. In some real-world tasks, AI tools were actually increasing completion time by nineteen percent.",
-   "sub": "The tools designed for speed were acting as anchors. In some real-world tasks, AI tools were actually increasing completion time by 19%.",
+   "text": "In some real‑world tasks, AI tools were actually increasing completion time by nineteen percent.",
+   "sub": "In some real‑world tasks, AI tools were actually increasing completion time by 19%.",
    "ex": 0.65,
    "cfg": 0.35,
    "src": [
@@ -959,8 +959,8 @@
   {
    "id": "D05",
    "spk": "narr",
-   "text": "Polsia was designed to take a concept and turn it into a build-ready system with development mapping and launch strategies in one session.",
-   "sub": "Polsia was designed to take a concept and turn it into a build-ready system with development mapping and launch strategies in one session.",
+   "text": "Polsia was designed to take a concept and turn it into a build‑ready system with development mapping and launch strategies in one session.",
+   "sub": "Polsia was designed to take a concept and turn it into a build‑ready system with development mapping and launch strategies in one session.",
    "ex": 0.65,
    "cfg": 0.35,
    "src": [
@@ -979,8 +979,8 @@
   {
    "id": "D07",
    "spk": "ben",
-   "text": "Polsia does. It handles the front-end, back-end, databases, and the infrastructure.",
-   "sub": "Polsia does. It handles the front-end, back-end, databases, and the infrastructure.",
+   "text": "Polsia does. It handles the front‑end, back‑end, databases, and the infrastructure.",
+   "sub": "Polsia does. It handles the front‑end, back‑end, databases, and the infrastructure.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -4455,47 +4455,43 @@
   "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo"
  ],
  "recap": [
-  "Ben Cera left high-stakes finance to avoid traditional startup overhead.",
-  "He used AI to 'vibe code' a prototype called blanks.",
-  "He struggled with API fragmentation and server crashes while scaling.",
-  "He developed Polsia, an autonomous system to replace the entire startup team.",
-  "He launched the platform and scaled it to operate 3,000 businesses."
+  "Ben built an AI platform named Polsia.",
+  "He replaced the entire startup team with automated systems.",
+  "He launched the service for $49 a month.",
+  "Polsia ran thousands of online businesses without human overhead."
  ],
  "trailer": {
-  "hook": "He built a system that replaces the startup team",
-  "end": "How he did it: full story on our channel",
+  "hook": "He built an AI team to replace his startup crew",
+  "end": "How one man runs 3,000 businesses: full story",
   "segments": [
    [
     [
-     "A04",
-     "A05",
-     "A06"
+     "A09",
+     "A10"
     ],
     "crop",
     0.5,
-    "The Background"
+    "The Wall Street Builder"
    ],
    [
     [
-     "C03",
-     "C04",
-     "C05"
+     "A14",
+     "A15"
     ],
     "crop",
     0.5,
-    "The Bottleneck"
+    "The Expensive Mistake"
    ],
    [
     [
-     "F05",
-     "F06",
-     "F07"
+     "F09",
+     "F10"
     ],
     "crop",
     0.5,
-    "The Result"
+    "2026 · The Scale"
    ]
   ],
-  "clarity": 6.0
+  "clarity": 4.0
  }
 }
