@@ -1,5 +1,5 @@
 {
- "made": "2026-12-20T10:38:53.852635+00:00",
+ "made": "2026-12-20T11:20:17.464638+00:00",
  "recipe": {
   "structure": "then_and_now",
   "voice_of_story": "narrator",
@@ -102,12 +102,14 @@
   "key": "3d07fba152fe"
  },
  "problems": [
-  "the script didn't reach the quality bar (judge average 7.22, lowest 6.0, policy 10)",
   "chapter 5: numbers without a cited fact: Why $49? Why not more?"
  ],
  "chapter_problems": {
   "0": [],
-  "1": [],
+  "1": [
+   "uses only 1 of the 4 planned facts",
+   "repeated line: The drift?"
+  ],
   "2": [],
   "3": [
    "nobody asks how / why / what it cost: the companion should press for specifics"
@@ -118,6 +120,8 @@
   "5": []
  },
  "notes": [
+  "uses only 1 of the 4 planned facts",
+  "repeated line: The drift?",
   "nobody asks how / why / what it cost: the companion should press for specifics",
   "numbers without a cited fact: Why $49? Why not more?"
  ]
