@@ -1,5 +1,5 @@
 {
- "made": "2026-12-20T00:47:26.581819+00:00",
+ "made": "2026-12-20T01:14:46.648707+00:00",
  "recipe": {
   "structure": "then_and_now",
   "voice_of_story": "narrator",
@@ -10,8 +10,119 @@
   "ending": "question_to_viewers",
   "_screenwriter": true
  },
- "judge": null,
- "problems": [],
+ "judge": {
+  "scores": {
+   "grounding": 6,
+   "hook": 7,
+   "causality": 6,
+   "process": 5,
+   "character": 5,
+   "voice": 5,
+   "present": 7,
+   "pull": 6,
+   "policy": 8
+  },
+  "patches": [
+   {
+    "id": "A02",
+    "line": "Narrator: Years before scaling to thousands of autonomous businesses, Ben Cera was trapped in venture-backed bureaucracy.",
+    "why": "Staring at a 3,000-business dashboard in Chapter 1 spoils the climax and creates chronological confusion before Polsia is even conceived."
+   },
+   {
+    "id": "A16",
+    "line": "Ben Cera: In enterprise software, you're constantly forced to pick your poison between SaaS lock-in or millions lost customizing legacy ERPs.",
+    "why": "Grounds the quote directly to C010's specific critique of enterprise architecture rather than generic founder angst."
+   },
+   {
+    "id": "B04",
+    "line": "Ben Cera (real quote, shown as such on screen): \"It actually started on a trip that I did from LA to SF... in October of last year, and I had built like a first product called blanks.\"",
+    "why": "Cleans up formatting of the real quote citation so the cadence flows naturally in documentary narration."
+   },
+   {
+    "id": "B06",
+    "line": "Narrator: The real risk was market validation—building in isolation before verifying anyone actually wanted it.",
+    "why": "Removes premature citation of the 35% statistic which gets repeated multiple times later in the script."
+   },
+   {
+    "id": "B07",
+    "line": "Ben Cera: Most founders spend months refining a deck. I wanted a functional prototype running before I crossed the Bay Bridge.",
+    "why": "Grounds the scene in specific physical geography of the LA-to-SF drive instead of generic corporate jargon."
+   },
+   {
+    "id": "C05",
+    "line": "Ben Cera: It's the context switching. Every time you jump between Stripe, a CRM, and a database, you lose over half an hour just rebuilding mental context.",
+    "why": "Makes Ben speak like a builder recounting his workflow rather than reading a cognitive psychology research paper."
+   },
+   {
+    "id": "C10",
+    "line": "Ben Cera: The AI speeds up writing isolated functions, but in messy real-world development, integration gaps and endless revisions actually slow you down.",
+    "why": "Translates the 19% study cited in C141 into a founder's firsthand technical frustration rather than an awkward academic citation."
+   },
+   {
+    "id": "D06",
+    "line": "Narrator: Ben set out to build Polsia to unify front-end, back-end, and database deployments into a single automated cycle.",
+    "why": "Removes 'eleven months' which was entirely unsourced in C059, maintaining strict factual grounding."
+   },
+   {
+    "id": "D18",
+    "line": "Ben Cera: A traditional MVP costs up to $150,000 before you validate a single customer. I built the architecture to push execution costs toward zero.",
+    "why": "Ties C047 and C028 directly to the engineering thesis instead of conversational fluff."
+   },
+   {
+    "id": "E01",
+    "line": "Narrator: On December 15, 2025, Polsia went live at $49 a month—and collected revenue on day one.",
+    "why": "Directly integrates the exact verified launch date from C205 for strong documentary grounding."
+   },
+   {
+    "id": "E08",
+    "line": "Ben Cera: The onboarding takes eleven seconds from intake to infrastructure setup.",
+    "why": "Anchors C248 to concrete technical workflow."
+   },
+   {
+    "id": "E14",
+    "line": "Leo: So the barrier to launching software has effectively collapsed to double digits.",
+    "why": "Removes prescriptive consumer advice tone to comply with policy guidelines while retaining C036."
+   },
+   {
+    "id": "E21",
+    "line": "Narrator: Rather than getting stuck in development purgatory, the system moved straight from deployment to live acquisition.",
+    "why": "Removes unsourced speculative claim about April 2026 revenue metrics."
+   },
+   {
+    "id": "F13",
+    "line": "Ben Cera (real quote, shown as such on screen): \"The hardest part was never the idea, but the operational overhead.\"",
+    "why": "Applies proper capitalization and punctuation to the on-screen primary source quote from C204."
+   },
+   {
+    "id": "F22",
+    "line": "Narrator: On one side, the bloated headcount of traditional software companies. On the other, a solo engineer orchestrating an autonomous platform.",
+    "why": "Provides a sharper narrative conclusion instead of looping the exact same $49/3,000 businesses split-screen visual from scene A01."
+   }
+  ],
+  "weak_chapters": [
+   {
+    "n": 1,
+    "notes": "Chapter 1 spoils the climax in line A02 by stating Ben is already running 3,000 autonomous businesses, completely deflating the dramatic arc of Chapters 2 through 5. Additionally, Leo acts as an artificial rhetorical sparring partner firing interview questions rather than an organic scene participant."
+   },
+   {
+    "n": 3,
+    "notes": "Chapter 3 devolves into an abstract discussion about SaaS tools and statistics rather than showing an authentic technical failure. Having Ben recite formal research studies (C140, C141) out loud breaks conversational realism and slows pacing."
+   },
+   {
+    "n": 6,
+    "notes": "Chapter 6 repeats almost word-for-word the visual metaphor, metrics ($49 / 3,000 businesses), and thematic claims established in Chapters 1 and 5 without providing technical depth on how the autonomous multi-agent orchestration actually functions at scale."
+   }
+  ],
+  "verdict": "While the script effectively leverages strong verified source material detailing Ben Cera's pedigree and Polsia's autonomous architecture, it suffers from a podcast-interview format where Leo serves as a generic foil lobbing leading prompts rather than driving authentic narrative conflict. Crucial chronological discipline is broken early by exposing the 3,000-business metric in Chapter 1, while several dialogue lines read like recited research papers rather than visceral dialogue from an experienced quant builder. Tightening the timeline, purging ungrounded claims like 'eleven months,' and replacing repetitive data dumps with tangible workflow mechanics will transform this from an extended pitch into an engrossing documentary.",
+  "average": 6.11,
+  "min": 5.0,
+  "judge_model": "gemini:gemini-3.8-flash",
+  "round": 1,
+  "key": "1be15c7ffcfa"
+ },
+ "problems": [
+  "the script didn't reach the quality bar (judge average 6.11, lowest 5.0, policy 8)"
+ ],
  "chapter_problems": {
   "0": [],
   "1": [],

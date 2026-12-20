@@ -215,8 +215,8 @@
   {
    "id": "A02",
    "spk": "narr",
-   "text": "Ben Cera stares at a dashboard of three thousand autonomous businesses.",
-   "sub": "Ben Cera stares at a dashboard of 3,000 autonomous businesses.",
+   "text": "Years before scaling to thousands of autonomous businesses, Ben Cera was trapped in venture-backed bureaucracy.",
+   "sub": "Years before scaling to thousands of autonomous businesses, Ben Cera was trapped in venture-backed bureaucracy.",
    "ex": 0.65,
    "cfg": 0.35,
    "src": [
@@ -363,8 +363,8 @@
   {
    "id": "A16",
    "spk": "ben",
-   "text": "I was tired of the \"poison\" choice between vendor lock-in or spending millions on customization.",
-   "sub": "I was tired of the \"poison\" choice between vendor lock-in or spending millions on customization.",
+   "text": "In enterprise software, you're constantly forced to pick your poison between SaaS lock-in or millions lost customizing legacy ERPs.",
+   "sub": "In enterprise software, you're constantly forced to pick your poison between SaaS lock-in or millions lost customizing legacy ERPs.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -462,8 +462,8 @@
   {
    "id": "B06",
    "spk": "narr",
-   "text": "The risk was time. thirty-five percent of startups fail because they build things nobody wants.",
-   "sub": "The risk was time. 35% of startups fail because they build things nobody wants.",
+   "text": "The real risk was market validation—building in isolation before verifying anyone actually wanted it.",
+   "sub": "The real risk was market validation—building in isolation before verifying anyone actually wanted it.",
    "ex": 0.65,
    "cfg": 0.35,
    "src": [
@@ -473,8 +473,8 @@
   {
    "id": "B07",
    "spk": "ben",
-   "text": "Most people waste months on a roadmap. I wanted a functional prototype before I hit the city limits.",
-   "sub": "Most people waste months on a roadmap. I wanted a functional prototype before I hit the city limits.",
+   "text": "Most founders spend months refining a deck. I wanted a functional prototype running before I crossed the Bay Bridge.",
+   "sub": "Most founders spend months refining a deck. I wanted a functional prototype running before I crossed the Bay Bridge.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -691,8 +691,8 @@
   {
    "id": "C05",
    "spk": "ben",
-   "text": "It's the friction. Every time I jump between a billing tool and a CRM, I lose thirty to forty-five minutes just getting my head back in the game.",
-   "sub": "It's the friction. Every time I jump between a billing tool and a CRM, I lose 30 to 45 minutes just getting my head back in the game.",
+   "text": "It's the context switching. Every time you jump between Stripe, a CRM, and a database, you lose over half an hour just rebuilding mental context.",
+   "sub": "It's the context switching. Every time you jump between Stripe, a CRM, and a database, you lose over half an hour just rebuilding mental context.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -740,8 +740,8 @@
   {
    "id": "C10",
    "spk": "ben",
-   "text": "Not just money. Time. Some studies show AI tools can actually increase completion time by nineteen percent when you're fighting real-world dev tasks.",
-   "sub": "Not just money. Time. Some studies show AI tools can actually increase completion time by 19% when you're fighting real-world dev tasks.",
+   "text": "The AI speeds up writing isolated functions, but in messy real-world development, integration gaps and endless revisions actually slow you down.",
+   "sub": "The AI speeds up writing isolated functions, but in messy real-world development, integration gaps and endless revisions actually slow you down.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -938,8 +938,8 @@
   {
    "id": "D06",
    "spk": "narr",
-   "text": "He spent eleven months building Polsia to handle the front-end, back-end, and databases in one loop.",
-   "sub": "He spent eleven months building Polsia to handle the front-end, back-end, and databases in one loop.",
+   "text": "Ben set out to build Polsia to unify front-end, back-end, and database deployments into a single automated cycle.",
+   "sub": "Ben set out to build Polsia to unify front-end, back-end, and database deployments into a single automated cycle.",
    "ex": 0.65,
    "cfg": 0.35,
    "src": [
@@ -1063,8 +1063,8 @@
   {
    "id": "D18",
    "spk": "ben",
-   "text": "Most MVPs cost between ten thousand dollars and one hundred fifty thousand dollars. I spent my own time to make the cost of execution near zero.",
-   "sub": "Most MVPs cost between $10,000 and $150,000. I spent my own time to make the cost of execution near zero.",
+   "text": "A traditional MVP costs up to one hundred fifty thousand dollars before you validate a single customer. I built the architecture to push execution costs toward zero.",
+   "sub": "A traditional MVP costs up to $150,000 before you validate a single customer. I built the architecture to push execution costs toward zero.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -1197,8 +1197,8 @@
   {
    "id": "E08",
    "spk": "ben",
-   "text": "The onboarding takes eleven seconds.",
-   "sub": "The onboarding takes eleven seconds.",
+   "text": "The onboarding takes eleven seconds from intake to infrastructure setup.",
+   "sub": "The onboarding takes eleven seconds from intake to infrastructure setup.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -1259,8 +1259,8 @@
   {
    "id": "E14",
    "spk": "leo",
-   "text": "So you're telling me I can start a company for under one hundred dollars now?",
-   "sub": "So you're telling me I can start a company for under $100 now?",
+   "text": "So the barrier to launching software has effectively collapsed to double digits.",
+   "sub": "So the barrier to launching software has effectively collapsed to double digits.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -1332,8 +1332,8 @@
   {
    "id": "E21",
    "spk": "narr",
-   "text": "By April twenty twenty-six, the dashboard showed a steady climb in monthly recurring revenue.",
-   "sub": "By April 2026, the dashboard showed a steady climb in monthly recurring revenue.",
+   "text": "Rather than getting stuck in development purgatory, the system moved straight from deployment to live acquisition.",
+   "sub": "Rather than getting stuck in development purgatory, the system moved straight from deployment to live acquisition.",
    "ex": 0.65,
    "cfg": 0.35,
    "src": []
@@ -1582,8 +1582,8 @@
   {
    "id": "F22",
    "spk": "narr",
-   "text": "A split screen appears. On the left, a traditional corporate structure. On the right, a forty-nine dollars subscription and a dashboard of three thousand active businesses.",
-   "sub": "A split screen appears. On the left, a traditional corporate structure. On the right, a $49 subscription and a dashboard of 3,000 active businesses.",
+   "text": "On one side, the bloated headcount of traditional software companies. On the other, a solo engineer orchestrating an autonomous platform.",
+   "sub": "On one side, the bloated headcount of traditional software companies. On the other, a solo engineer orchestrating an autonomous platform.",
    "ex": 0.65,
    "cfg": 0.35,
    "src": [
@@ -4297,46 +4297,212 @@
   "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo"
  ],
  "recap": [
-  "Ben left a high-profile quantitative trading career to avoid corporate overhead.",
-  "He built a functional prototype during a road trip from LA to SF using AI.",
-  "He struggled with the 'integration wall' of fragmented SaaS tools.",
-  "He spent eleven months developing Polsia to automate the entire operational lifecycle.",
-  "He launched the platform at $49 per month to enable low-cost business creation.",
-  "He scaled the system to autonomously operate over 3,000 businesses by 2026."
+  "Ben left corporate jobs and built a prototype on a road trip.",
+  "He created Polsia, an autonomous AI co‑founder platform that automated development and operations.",
+  "He launched the service for $49 a month and scaled it to thousands of online businesses.",
+  "He eliminated operational overhead, turning the system into a self‑running company."
  ],
  "trailer": {
-  "hook": "He built an AI co-founder to avoid overhead",
-  "end": "How he built it: full story on our channel",
+  "hook": "Ben quits corporate to build AI co‑founder",
+  "end": "Full story on our channel",
   "segments": [
    [
     [
-     "A07",
-     "A08"
+     "A02",
+     "A03",
+     "A04"
     ],
     "crop",
     0.5,
-    "The Background"
+    null
    ],
    [
     [
-     "C03",
-     "C04",
-     "C05"
+     "B06",
+     "B07",
+     "B08"
     ],
     "crop",
     0.5,
-    "The Integration Wall"
+    "Roadtrip prototype"
    ],
    [
     [
-     "F05",
-     "F06"
+     "D06",
+     "D07",
+     "D08"
     ],
     "crop",
     0.5,
-    "The Result"
+    "Autonomous launch"
    ]
   ],
-  "clarity": 6.0
+  "clarity": 5.0
+ },
+ "short": {
+  "hook": "Ben Cera built an AI co‑founder for $49",
+  "end": "How did he automate a whole company?",
+  "lines": [
+   {
+    "id": "S01",
+    "spk": "narr",
+    "text": "Ben Cera turned a forty-nine dollars subscription into an autonomous startup engine.",
+    "sub": "Ben Cera turned a $49 subscription into an autonomous startup engine.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S02",
+    "spk": "narr",
+    "text": "He was a quant at Barclays, CloudKitchens employee two, and co‑founder of Future Foods.",
+    "sub": "He was a quant at Barclays, CloudKitchens employee 2, and co‑founder of Future Foods.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S03",
+    "spk": "ben",
+    "text": "I quit the corporate ladder to kill the overhead of launching.",
+    "sub": "I quit the corporate ladder to kill the overhead of launching.",
+    "ex": 0.75,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S04",
+    "spk": "narr",
+    "text": "The risk? Building a functional prototype on a road trip without any users.",
+    "sub": "The risk? Building a functional prototype on a road trip without any users.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S05",
+    "spk": "leo",
+    "text": "You built a product in a car? That's insane.",
+    "sub": "You built a product in a car? That's insane.",
+    "ex": 0.75,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S06",
+    "spk": "narr",
+    "text": "He let AI write code from plain‑language prompts, collapsing weeks of work into minutes.",
+    "sub": "He let AI write code from plain‑language prompts, collapsing weeks of work into minutes.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S07",
+    "spk": "narr",
+    "text": "But integration was the wall – six platforms, half‑hour context switches each.",
+    "sub": "But integration was the wall – six platforms, half‑hour context switches each.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S08",
+    "spk": "ben",
+    "text": "I built Polsia to automate the whole operational lifecycle.",
+    "sub": "I built Polsia to automate the whole operational lifecycle.",
+    "ex": 0.75,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S09",
+    "spk": "narr",
+    "text": "Polsia now runs three thousand businesses at forty-nine dollars a month, handling dev, marketing, and ops.",
+    "sub": "Polsia now runs 3,000 businesses at $49 a month, handling dev, marketing, and ops.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   }
+  ],
+  "beats": [
+   {
+    "lines": [
+     "S01",
+     "S02",
+     "S03"
+    ],
+    "shots": [
+     "a01"
+    ],
+    "scene": {
+     "who": {
+      "ben": "centre"
+     },
+     "moods": {
+      "S03": "proud"
+     },
+     "shows": {
+      "S01": {
+       "kind": "counter",
+       "value": "49",
+       "label": "$49 plan"
+      }
+     }
+    },
+    "mood": "hype"
+   },
+   {
+    "lines": [
+     "S04",
+     "S05",
+     "S06"
+    ],
+    "shots": [
+     "b01"
+    ],
+    "scene": {
+     "who": {
+      "leo": "left"
+     },
+     "moods": {
+      "S05": "surprised"
+     },
+     "shows": {
+      "S06": {
+       "kind": "icon",
+       "value": "rocket",
+       "label": "Speed"
+      }
+     }
+    },
+    "mood": "hype"
+   },
+   {
+    "lines": [
+     "S07",
+     "S08",
+     "S09"
+    ],
+    "shots": [
+     "e12"
+    ],
+    "scene": {
+     "who": {
+      "ben": "right"
+     },
+     "acts": {
+      "S08": [
+       "type"
+      ]
+     },
+     "moods": {
+      "S08": "focused"
+     }
+    },
+    "mood": "hype"
+   }
+  ],
+  "clarity": 4.0
  }
 }
