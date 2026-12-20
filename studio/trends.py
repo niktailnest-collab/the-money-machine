@@ -16,6 +16,7 @@ python studio/trends.py          -> refresh (skips quietly without YouTube keys)
 """
 import datetime
 import json
+import re
 import os
 import sys
 import urllib.parse
@@ -55,6 +56,8 @@ Return JSON:
                                   and from who watches us; never from old assumptions. It replaces last time's brief.)
   "search_terms": ["..."],       (4-6 web searches that would find such stories now, in today's words)
   "summary": "..."}}             (two plain sentences for the channel owner)
+
+TODAY: {today}. Search terms are for finding stories happening now.
 
 WHO WATCHES US (YouTube Analytics, last 90 days; empty while the channel is new):
 {audience}
@@ -130,6 +133,7 @@ def refresh():
     except ValueError:
         last_brief = ""
     r = ai.generate(PROMPT.format(identity=IDENTITY, videos=text, audience=audience(tok) or "none yet",
+                                  today=datetime.date.today().isoformat(),
                                   last_brief=last_brief or "none"), want_json=True, max_tokens=3000, job="bulk")
     if not isinstance(r.get("story_brief"), str):
         r["story_brief"] = last_brief
@@ -195,8 +199,9 @@ def _notes(kind):
         return t.get("thumbnails", "")
     if kind == "brief":  # which stories to look for now (rewritten every refresh: nothing about it is fixed)
         return t.get("story_brief", "") if isinstance(t.get("story_brief"), str) else ""
-    if kind == "searches":
-        return "|".join(s for s in (t.get("search_terms") or []) if isinstance(s, str))
+    if kind == "searches":  # (an AI writing from memory puts old years in: always search for now)
+        year = str(datetime.date.today().year)
+        return "|".join(re.sub(r"\b20\d\d\b", year, s) for s in (t.get("search_terms") or []) if isinstance(s, str))
     return ""
 
 
