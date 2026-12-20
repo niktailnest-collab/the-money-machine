@@ -196,7 +196,7 @@ def main(idea_text=None):
         item = todo[0]
     pb["built_day"] = today
     from studio import notify
-    feat, why = None, ""
+    feat, why = None, item.get("last_problem", "")  # (yesterday's problem is today's first note)
     for n in range(2):
         feat, why = attempt(item["idea"], item.get("needs", ""), why)
         if feat:
