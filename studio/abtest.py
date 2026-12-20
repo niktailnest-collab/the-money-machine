@@ -234,7 +234,26 @@ def check():
                 out.append(f"{v['slug']}: impressions, click %, watch % = "
                            f"{reach(tok, v['youtube_id'], day(v.get('published') or v['made']), datetime.date.today())}")
             except Exception as e:
-                out.append(f"{v['slug']}: FAILED {type(e).__name__} {str(getattr(e, 'code', ''))} {str(e)[:150]}")
+                body = ""
+                try:
+                    body = e.read().decode()[:400]
+                except Exception:
+                    pass
+                out.append(f"{v['slug']}: FAILED {type(e).__name__} {body or str(e)[:150]}")
+        for metrics in ("views,impressions,impressionsClickThroughRate", "videoThumbnailImpressions",
+                        "videoThumbnailImpressionsClickRate", "views,averageViewPercentage"):
+            try:
+                from studio.analytics import query
+                r = query(tok, startDate="2026-12-18", endDate=datetime.date.today().isoformat(),
+                          filters=f"video=={v['youtube_id']}", metrics=metrics)
+                out.append(f"  metrics {metrics}: OK {r}")
+            except Exception as e:
+                try:
+                    body = e.read().decode()[:300]
+                except Exception:
+                    body = str(e)[:100]
+                out.append(f"  metrics {metrics}: FAILED {body}")
+        break
     open(os.path.join(ROOT, "ops", "ABTEST_RESULT"), "w").write("\n".join(out) + "\n")
 
 
