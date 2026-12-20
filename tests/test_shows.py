@@ -118,3 +118,26 @@ def test_watcher_keeps_only_sane_numbers():
     assert n["camera_changes_per_min"] == 12 and n["sfx_per_min"] == 60 and n["camera_moves_share"] == 1.0
     assert n["shot_sizes"]["close"] == 0.5
     assert watcher.clean({"standout": "x"}) is None  # no numbers: not a production note
+
+
+def test_more_free_ai_services_join_the_chain(monkeypatch):
+    from studio import ai
+    tried = []
+    for k in ("NVIDIA_API_KEY", "CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID", "COHERE_API_KEY", "GROQ_API_KEY"):
+        monkeypatch.setenv(k, "x")
+    for k in ("GEMINI_API_KEY", "MISTRAL_API_KEY", "OPENROUTER_API_KEY", "LOCAL_LLM_URL", "GITHUB_MODELS_ON"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setattr(ai, "models", lambda k: {"groq": ["g1"], "nvidia": ["n1"], "cloudflare": ["c1"],
+                                                 "cohere": ["co1"]}.get(k, []))
+    def fake(url, key, model, *a, **kw):
+        tried.append(model)
+        raise KeyError("busy")
+    monkeypatch.setattr(ai, "_openai_style", fake)
+    monkeypatch.setattr(ai, "_spent", set())
+    for job, first in (("bulk", "n1"), (None, "g1")):
+        tried.clear()
+        try:
+            ai.generate("hi", retries=0, job=job)
+        except Exception:
+            pass
+        assert tried[0] == first and {"n1", "c1", "co1", "g1"} <= set(tried), tried

@@ -62,6 +62,20 @@ def models(kind):
         elif kind == "openrouter" and os.environ.get("OPENROUTER_API_KEY"):
             r = _get("https://openrouter.ai/api/v1/models", {"Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}"})
             names = [m["id"] for m in r.get("data", []) if m["id"].endswith(":free")]
+        # (owner, 20 Dec 2026: "if it's free, why not": more free services in the chain, each with its own limits)
+        elif kind == "nvidia" and os.environ.get("NVIDIA_API_KEY"):
+            r = _get("https://integrate.api.nvidia.com/v1/models", {"Authorization": f"Bearer {os.environ['NVIDIA_API_KEY']}"})
+            names = [m["id"] for m in r.get("data", []) if not re.search(r"embed|rerank|vision|vl|guard|reward|parse|"
+                                                                          r"retriever|clip|safety|coder", m["id"])]
+        elif kind == "cloudflare" and os.environ.get("CLOUDFLARE_API_TOKEN") and os.environ.get("CLOUDFLARE_ACCOUNT_ID"):
+            r = _get(f"https://api.cloudflare.com/client/v4/accounts/{os.environ['CLOUDFLARE_ACCOUNT_ID']}"
+                     "/ai/models/search?task=Text%20Generation&per_page=100",
+                     {"Authorization": f"Bearer {os.environ['CLOUDFLARE_API_TOKEN']}"})
+            names = [m["name"] for m in r.get("result", []) if "lora" not in m["name"]]
+        elif kind == "cohere" and os.environ.get("COHERE_API_KEY"):
+            r = _get("https://api.cohere.com/v1/models?endpoint=chat",
+                     {"Authorization": f"Bearer {os.environ['COHERE_API_KEY']}"})
+            names = [m["name"] for m in r.get("models", [])]
     except Exception as e:
         print(f"[ai] could not list {kind} models: {type(e).__name__}", flush=True)
         if kind == "github" and os.environ.get("GITHUB_MODELS_TOKEN"):  # catalog unreadable: try well-known ids
@@ -213,6 +227,11 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
         if os.environ.get("GITHUB_MODELS_ON") == "1":  # off: the service answered with web pages, not AI (13 Dec 2026)
             order += [("github", m) for m in models("github") if size < 7500]  # 8k in / 4k out per request
         order += [("openrouter", m) for m in models("openrouter")]
+        extra = [(k, m) for k in ("nvidia", "cloudflare", "cohere") for m in models(k)[:2]]
+        if job == "bulk":  # (routine work goes to the high-volume free services first, saving the scarce ones)
+            order = extra + order
+        else:
+            order += extra
     elif images and not search:  # pictures: OpenRouter's free vision models as the backup
         order += [("openrouter", m) for m in models("openrouter") if re.search(r"vl|vision|gemma|llama-4", m)]
     if strong:
@@ -232,7 +251,8 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
     effort = "low" if (job == "bulk" or want_json) else "medium"
     for kind, model in order:
         key = {"gemini": "GEMINI_API_KEY", "groq": "GROQ_API_KEY", "openrouter": "OPENROUTER_API_KEY",
-               "mistral": "MISTRAL_API_KEY", "github": "GITHUB_MODELS_TOKEN", "local": "LOCAL_LLM_URL"}[kind]
+               "mistral": "MISTRAL_API_KEY", "github": "GITHUB_MODELS_TOKEN", "local": "LOCAL_LLM_URL",
+               "nvidia": "NVIDIA_API_KEY", "cloudflare": "CLOUDFLARE_API_TOKEN", "cohere": "COHERE_API_KEY"}[kind]
         if not os.environ.get(key):
             continue
         for attempt in range(retries + 1):
@@ -251,6 +271,17 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
                 elif kind == "github":
                     text = _openai_style("https://models.github.ai/inference/chat/completions", os.environ[key],
                                          model, prompt, want_json, min(max_tokens, 4000))
+                elif kind == "nvidia":
+                    text = _openai_style("https://integrate.api.nvidia.com/v1/chat/completions", os.environ[key],
+                                         model, prompt, want_json, min(max_tokens, 8000), temperature=temperature)
+                elif kind == "cloudflare":
+                    text = _openai_style(f"https://api.cloudflare.com/client/v4/accounts/"
+                                         f"{os.environ['CLOUDFLARE_ACCOUNT_ID']}/ai/v1/chat/completions",
+                                         os.environ[key], model, prompt, want_json, min(max_tokens, 4000),
+                                         temperature=temperature)
+                elif kind == "cohere":
+                    text = _openai_style("https://api.cohere.ai/compatibility/v1/chat/completions", os.environ[key],
+                                         model, prompt, want_json, min(max_tokens, 4000), temperature=temperature)
                 else:
                     text = _openai_style("https://openrouter.ai/api/v1/chat/completions", os.environ[key], model,
                                          prompt, want_json, max_tokens, images, temperature=temperature)

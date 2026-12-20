@@ -38,6 +38,9 @@ count carefully. Return JSON only:
            "energy": "calm"|"steady"|"driving"},
  "silences": "how and when the sound goes quiet for effect, or 'none'",
  "voice_pace": "slow"|"medium"|"fast",
+ "delivery": "how the narrator explains: tone, how relatable, jokes or asides, words a young viewer uses, in one sentence",
+ "reveals": "how and how often it holds back and then reveals (numbers, twists, questions it answers later)",
+ "pattern_interrupts": "what breaks the rhythm to win back attention (a sudden sound, a cut to black, a zoom...)",
  "first_10_seconds": "what you see and hear in the first 10 seconds, in one sentence",
  "standout": "the one production choice that most keeps a viewer watching, in one sentence"}"""
 
@@ -99,7 +102,8 @@ def clean(n):
     for k in ("graphics_kinds", "sfx_on"):
         if isinstance(n.get(k), list):
             out[k] = [str(x)[:40] for x in n[k][:5]]
-    for k in ("on_screen_text", "silences", "voice_pace", "first_10_seconds", "standout"):
+    for k in ("on_screen_text", "silences", "voice_pace", "first_10_seconds", "standout", "delivery", "reveals",
+              "pattern_interrupts"):
         if isinstance(n.get(k), str):
             out[k] = n[k][:200]
     if isinstance(n.get("music"), dict):
