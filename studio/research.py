@@ -34,6 +34,8 @@ def topics(n=8):
                "built an AI tool in a weekend revenue", "AI startup bootstrapped one person million revenue",
                "starter story AI business founder", "student built AI app revenue"]
     from studio import trends
+    fresh = [s for s in trends.notes("searches").split("|") if s][:6]  # today's words for today's stories
+    queries = fresh + queries[:6 - min(4, len(fresh))]
     hot = trends.notes("topics")  # people similar channels are doing well with this month
     for s in [x for x in hot.split("; ") if x][:4]:
         queries.append(f"{s.replace('(', '').replace(')', '')} revenue interview")
@@ -55,14 +57,15 @@ def topics(n=8):
         "(interviews, their own posts, revenue they shared). Prefer people who explained HOW they did it in detail "
         "(their tools, steps, marketing, numbers) in their own blog posts, threads or podcast interviews, and clear "
         "arcs: struggle, a turning point, specific tools, real numbers. Strongly prefer stories from the present AI era "
-        "(key events in the last 2 years) with a public update in the last 6 months, about young builders of today "
-        "(Gen Z and millennials) using the AI tools people are actually using right now (owner, 20 Dec 2026: what "
-        "they did and what they use, as it is now, not how it was done a few years ago), and people who publish in their "
+        "(key events in the last 2 years) with a public update in the last 6 months, using the AI tools people are "
+        "actually using right now (owner, 20 Dec 2026: what they did and what they use, as it is now; nothing about "
+        "who we cover is fixed - follow the brief below, which is rewritten every week from what's rising). %sPrefer people who publish in their "
         "own words (their blog, newsletter, posts, podcast interviews) - those are the only stories we can tell "
         "exactly. %sSkip these people, already covered: %s. Skip big companies, scams, get-rich-quick "
         "and anyone under 18. Only use URLs that appear in the results.\n\nReturn JSON: {\"topics\": [{\"name\", "
         "\"product\", \"hook\" (one sentence), \"why\" (one sentence), \"urls\": [..]}]}\n\nRESULTS:\n%s"
-        % (n, f"Getting attention on similar channels this month (prefer them when well documented): {hot}. " if hot
+        % (n, f"This week's brief: {trends.notes('brief')} " if trends.notes("brief") else "",
+           f"Getting attention on similar channels this month (prefer them when well documented): {hot}. " if hot
            else "", ", ".join(sorted(done)) or "none",
            "\n".join(f"- {i['title']} | {i['url']} | {i.get('snippet', '')[:200]}" for i in items[:80])))
     out = ai.generate(prompt, want_json=True, max_tokens=4000)

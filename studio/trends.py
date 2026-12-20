@@ -1,4 +1,4 @@
-"""Monthly: what is working on similar channels right now, turned into notes the studio can use.
+"""Every week: what is working on similar channels right now, turned into notes the studio can use.
 
 Owner, 16 Dec 2026: "check the trends, what is working on other channels, and see what is best for the channel
 without deviating it too much."
@@ -49,7 +49,18 @@ Return JSON:
   "length": "...",               (typical length of the top long videos)
   "thumbnails": "...",           (what the titles/channels suggest about thumbnail text; one or two sentences)
   "avoid": ["..."],              (things that clash with our identity or YouTube's rules, e.g. income-claim bait)
+  "story_brief": "...",          (3-4 sentences: which kinds of people's stories are rising RIGHT NOW in these
+                                  videos - who they are, the AI tools and platforms in the spotlight, the angle
+                                  viewers respond to - and what seems to be fading. Read it from the videos below
+                                  and from who watches us; never from old assumptions. It replaces last time's brief.)
+  "search_terms": ["..."],       (4-6 web searches that would find such stories now, in today's words)
   "summary": "..."}}             (two plain sentences for the channel owner)
+
+WHO WATCHES US (YouTube Analytics, last 90 days; empty while the channel is new):
+{audience}
+
+LAST TIME'S BRIEF (to see what changed, not to keep):
+{last_brief}
 
 VIDEOS:
 {videos}"""
@@ -114,7 +125,15 @@ def refresh():
         return None
     text = "\n".join(f"- {v['title']} | {v['channel']} | {v['views']} views, {v['subscribers']} subs, "
                      f"{v['minutes']} min, outlier x{v['outlier']}" for v in vids)
-    r = ai.generate(PROMPT.format(identity=IDENTITY, videos=text), want_json=True, max_tokens=2500, job="bulk")
+    try:
+        last_brief = json.load(open(OUT, encoding="utf-8")).get("story_brief", "") if os.path.exists(OUT) else ""
+    except ValueError:
+        last_brief = ""
+    r = ai.generate(PROMPT.format(identity=IDENTITY, videos=text, audience=audience(tok) or "none yet",
+                                  last_brief=last_brief or "none"), want_json=True, max_tokens=3000, job="bulk")
+    if not isinstance(r.get("story_brief"), str):
+        r["story_brief"] = last_brief
+    r["search_terms"] = [s[:90] for s in (r.get("search_terms") or []) if isinstance(s, str) and s.strip()][:6]
     names = text.lower()
     r["subjects"] = [s for s in r.get("subjects", []) if isinstance(s, dict) and s.get("name")
                      and s["name"].lower() in names][:8]  # only people who really appear in the results
@@ -122,8 +141,30 @@ def refresh():
     r["top"] = vids[:10]
     json.dump(r, open(OUT, "w"), indent=1, ensure_ascii=False)
     if r.get("summary"):
-        notify.telegram("📈 Monthly trend check: " + r["summary"][:600])
+        notify.telegram("📈 Weekly trend check: " + r["summary"][:600])
     return r
+
+
+def audience(tok):
+    """Who watches us: age groups, gender and top countries from YouTube Analytics (last 90 days), in words."""
+    from studio.analytics import query
+    end = datetime.date.today()
+    span = dict(startDate=(end - datetime.timedelta(days=90)).isoformat(), endDate=end.isoformat())
+    out = []
+    try:
+        rows = query(tok, dimensions="ageGroup,gender", metrics="viewerPercentage", **span)
+        ages = {}
+        for r in rows:
+            ages[r["ageGroup"]] = ages.get(r["ageGroup"], 0) + r["viewerPercentage"]
+        if ages:
+            out.append("ages: " + ", ".join(f"{k.replace('age', '')} {v:.0f}%" for k, v in
+                                            sorted(ages.items(), key=lambda x: -x[1])[:4]))
+        rows = query(tok, dimensions="country", metrics="views", sort="-views", maxResults=5, **span)
+        if rows:
+            out.append("top countries: " + ", ".join(f"{r['country']} {r['views']}" for r in rows))
+    except Exception as e:
+        print(f"[trends] audience unavailable: {type(e).__name__}", flush=True)
+    return "; ".join(out)
 
 
 def notes(kind):
@@ -152,6 +193,10 @@ def _notes(kind):
                 + (". Avoid: " + "; ".join(t.get("avoid", [])[:4]) if t.get("avoid") else "")) if parts else ""
     if kind == "thumbnails":
         return t.get("thumbnails", "")
+    if kind == "brief":  # which stories to look for now (rewritten every refresh: nothing about it is fixed)
+        return t.get("story_brief", "") if isinstance(t.get("story_brief"), str) else ""
+    if kind == "searches":
+        return "|".join(s for s in (t.get("search_terms") or []) if isinstance(s, str))
     return ""
 
 

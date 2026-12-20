@@ -141,3 +141,20 @@ def test_more_free_ai_services_join_the_chain(monkeypatch):
         except Exception:
             pass
         assert tried[0] == first and {"n1", "c1", "co1", "g1"} <= set(tried), tried
+
+
+def test_story_search_follows_the_weekly_brief(monkeypatch):
+    from studio import research, trends, search, ai
+    monkeypatch.setattr(trends, "notes", lambda k: {"brief": "Teen-run AI agents are rising.",
+                                                    "searches": "AI agent startup founder 2026|vibe coded app revenue",
+                                                    "topics": ""}.get(k, ""))
+    asked, prompts = [], []
+    monkeypatch.setattr(search, "search", lambda q, n: asked.append(q) or [])
+    monkeypatch.setattr(research.time, "sleep", lambda s: None)
+    monkeypatch.setattr(ai, "generate", lambda p, **k: prompts.append(p) or {"topics": []})
+    try:
+        research.topics()
+    except Exception:
+        pass
+    assert asked[:2] == ["AI agent startup founder 2026", "vibe coded app revenue"]
+    assert not prompts or ("Teen-run AI agents are rising." in prompts[0] and "Gen Z" not in prompts[0])

@@ -45,7 +45,7 @@ Approve, Make it again or No.
 - **Weekly strategy notes** (Saturdays): the studio's strategist studies the best recent videos in our niche and
   our own films (their openings, pace, titles, thumbnails), and tells you what it will try next and how its last
   tries did. Its rules live in `data/playbook.json` and the writer, voices and thumbnails follow them.
-- **Monthly trend check** (2nd of the month): which people and topics are getting attention on similar channels.
+- **Weekly trend check** (Mondays): which people, tools and angles are rising on similar channels right now, and who watches us. It rewrites the brief for which stories to look for, so the channel moves with the times instead of staying fixed.
 - **Rules check** (weekly): only if YouTube changed its monetization or AI-content rules.
 - **Problems**: only if something needs you, which should be rare. Most problems fix themselves: a failed step
   is retried (soon, then once a day); a video that keeps failing for 3 days is dropped and the next one starts.

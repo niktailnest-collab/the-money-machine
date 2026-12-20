@@ -4,7 +4,7 @@ name: Monthly trend check
 # the story picker, the script writer and the thumbnail planner.
 on:
   schedule:
-    - cron: "23 5 2 * *"
+    - cron: "23 5 * * 1"  # every Monday (owner, 20 Dec 2026: keep up as things change)
   workflow_dispatch:
   push:
     branches: [main]
