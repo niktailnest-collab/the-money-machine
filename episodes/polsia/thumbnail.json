@@ -70,52 +70,45 @@
  },
  "concepts": [
   {
-   "layout": "face_text_split",
-   "emotion": "quiet_shock",
-   "light": "night_glow",
-   "text": "short",
-   "accent": "gold",
+   "layout": "two_characters",
+   "emotion": "focused",
+   "light": "golden",
+   "text": "hook",
+   "accent": "cyan",
    "who": "ben",
+   "who2": "leo",
+   "emotion2": "doubtful",
    "side": "left",
-   "scene": "Ben sitting in a dim car interior at night, laptop screen glowing, city lights blurred outside",
+   "scene": "Ben sitting in a car, dashboard glowing with Polsia UI, night highway view",
    "words": "HOW BEN CERA BUILT AN",
-   "why": "The shocked expression and the provocative question make viewers wonder how an AI can replace a co‑founder.",
+   "why": "Shows the founder confronting the AI tool, sparking curiosity about building a startup without a human partner.",
    "id": "a"
   },
   {
-   "layout": "before_after",
-   "emotion": "worried",
-   "light": "clean_bright",
-   "text": "short",
-   "accent": "gold",
-   "who": "leo",
-   "side": "right",
-   "labels": [
-    "before",
-    "after"
-   ],
-   "scene_before": "Leo in a cluttered office, papers and multiple monitor screens showing different tools",
-   "scene_after": "Leo in a sleek workspace, a single Polsia dashboard dominates the screen",
-   "emotion_before": "worried",
-   "emotion_after": "relieved",
-   "words": "HOW BEN CERA BUILT AN",
-   "why": "Showing the stark contrast between chaotic tooling and a single solution sparks curiosity about the transformation.",
-   "id": "b",
-   "scene": "A minimalist home office at night, with a large window showing a city skyline"
-  },
-  {
-   "layout": "number_hero",
+   "layout": "face_text_split",
    "emotion": "doubtful",
    "light": "golden",
-   "text": "short",
+   "text": "hook",
+   "accent": "cyan",
+   "who": "leo",
+   "side": "right",
+   "scene": "Leo leaning back in a cluttered home office, laptop screen displaying a $49 Polsia subscription badge",
+   "words": "HOW BEN CERA BUILT AN",
+   "why": "The stark price contrast hints at a cheap alternative to traditional startup costs, prompting clicks.",
+   "id": "b"
+  },
+  {
+   "layout": "face_only",
+   "emotion": "worried",
+   "light": "neon",
+   "text": "none",
    "accent": "cyan",
    "who": "ben",
-   "label": "Polsia Subscription",
-   "words": "HOW BEN CERA BUILT AN",
-   "why": "A concrete, low cost figure highlighted in cyan draws attention and makes viewers want to know how such a cheap tool can build a startup.",
-   "id": "c",
-   "scene": "A minimalist home office at night, with a large window showing a city skyline",
-   "side": "right"
+   "side": "left",
+   "scene": "Ben in a dim neon-lit garage, surrounded by tangled cables and multiple service icons hovering",
+   "words": "",
+   "why": "A worried expression against a chaotic tech backdrop signals a hidden problem many founders face, driving intrigue.",
+   "id": "c"
   }
  ],
  "style": "cartoon",
@@ -123,7 +116,7 @@
   {
    "id": "a_bg",
    "kind": "bg",
-   "prompt": "Ben sitting in a dim car interior at night, laptop screen glowing, city lights blurred outside, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, soft focus, depth of field, empty, no people",
+   "prompt": "Ben sitting in a car, dashboard glowing with Polsia UI, night highway view, warm golden sunset rim light, rich orange highlights, deep soft shadows, soft focus, depth of field, empty, no people",
    "w": 1344,
    "h": 768,
    "takes": 2
@@ -131,41 +124,33 @@
   {
    "id": "a_char",
    "kind": "char",
-   "prompt": "shocked surprised face, wide open eyes, open mouth, stunned, head and shoulders close-up portrait, face large of {ben}, shocked surprised face, wide open eyes, open mouth, stunned, head turned three-quarter toward the right, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, plain dark simple background, whole head in frame",
+   "prompt": "intense determined focused face, narrowed eyes, waist up portrait of {ben}, intense determined focused face, narrowed eyes, head turned three-quarter toward the right, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
    "who": "ben"
+  },
+  {
+   "id": "a_char2",
+   "kind": "char",
+   "prompt": "skeptical suspicious face, one eyebrow raised, unimpressed, waist up portrait of {leo}, skeptical suspicious face, one eyebrow raised, unimpressed, head turned three-quarter toward the left, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
+   "who": "leo"
   },
   {
    "id": "b_bg",
    "kind": "bg",
-   "prompt": "A minimalist home office at night, with a large window showing a city skyline, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, cold blue grey, soft focus, depth of field, empty, no people",
+   "prompt": "Leo leaning back in a cluttered home office, laptop screen displaying a $49 Polsia subscription badge, warm golden sunset rim light, rich orange highlights, deep soft shadows, soft focus, depth of field, empty, no people",
    "w": 1344,
    "h": 768,
    "takes": 2
   },
   {
-   "id": "b_before",
+   "id": "b_char",
    "kind": "char",
-   "prompt": "worried anxious face, furrowed brows, frowning, stressed, head and shoulders close-up portrait, face large of {leo}, worried anxious face, furrowed brows, frowning, stressed, head turned three-quarter toward the right, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, plain dark simple background, whole head in frame, cold desaturated blue grey tones",
+   "prompt": "skeptical suspicious face, one eyebrow raised, unimpressed, head and shoulders close-up portrait, face large of {leo}, skeptical suspicious face, one eyebrow raised, unimpressed, head turned three-quarter toward the left, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
    "who": "leo"
-  },
-  {
-   "id": "b_after",
-   "kind": "char",
-   "prompt": "worried anxious face, furrowed brows, frowning, stressed, head and shoulders close-up portrait, face large of {leo}, worried anxious face, furrowed brows, frowning, stressed, head turned three-quarter toward the left, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
-   "who": "leo"
-  },
-  {
-   "id": "b_bg2",
-   "kind": "bg",
-   "prompt": "Leo in a sleek workspace, a single Polsia dashboard dominates the screen, warm golden sunset rim light, rich orange highlights, deep soft shadows, soft focus, empty, no people",
-   "w": 1344,
-   "h": 768,
-   "takes": 2
   },
   {
    "id": "c_bg",
    "kind": "bg",
-   "prompt": "A minimalist home office at night, with a large window showing a city skyline, warm golden sunset rim light, rich orange highlights, deep soft shadows, soft focus, depth of field, empty, no people",
+   "prompt": "Ben in a dim neon-lit garage, surrounded by tangled cables and multiple service icons hovering, dark room, vivid teal and magenta accent lights, glowing rim light, soft focus, depth of field, empty, no people",
    "w": 1344,
    "h": 768,
    "takes": 2
@@ -173,7 +158,7 @@
   {
    "id": "c_char",
    "kind": "char",
-   "prompt": "skeptical suspicious face, one eyebrow raised, unimpressed, waist up portrait of {ben}, skeptical suspicious face, one eyebrow raised, unimpressed, head turned three-quarter toward the left, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
+   "prompt": "worried anxious face, furrowed brows, frowning, stressed, head and shoulders close-up portrait, face large of {ben}, worried anxious face, furrowed brows, frowning, stressed, looking straight at the viewer, dark room, vivid teal and magenta accent lights, glowing rim light, plain dark simple background, whole head in frame",
    "who": "ben"
   }
  ]
