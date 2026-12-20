@@ -1,4 +1,5 @@
 """Check which free AI models answer, and whether Google search and pictures work (prints results only)."""
+import json
 import os
 import sys
 import urllib.request
@@ -9,6 +10,14 @@ from studio import ai  # noqa: E402
 
 KINDS = ("gemini", "mistral", "groq", "github", "openrouter", "nvidia", "cloudflare", "cohere")
 ONLY = [k for k in sys.argv[1:] if k in KINDS]
+WATCH = [a.split(":", 1)[1] for a in sys.argv[1:] if a.startswith("watch:")]
+if WATCH:  # test the video watcher (studio/watcher.py) on public videos
+    from studio import watcher
+    for vid in WATCH:
+        short = vid.endswith("!short")
+        n = watcher.watch(vid.replace("!short", ""), short=short)
+        print(f"watch {vid}: {'OK' if n else 'FAILED'} {json.dumps(n)[:900] if n else ''}")
+    sys.exit(0)
 for kind in ONLY or KINDS:
     print(f"{kind} candidates:", ai.models(kind))
     for m in list(ai.models(kind))[:4]:
