@@ -117,3 +117,18 @@ def test_a_shorts_new_line_that_wasnt_recorded_is_recorded_again(world):
     world.round()
     assert world.file("kaggle/RUN").splitlines()[:3] == ["film", SLUG, "S02"]
     assert world.video(SLUG)["step"] == "paint"
+
+
+def test_a_remake_that_hits_the_free_ai_limit_waits_for_it_instead_of_failing(world):
+    world.inbox.append("/make Tony Dinh | TypingMind")
+    asked = {"n": 0}
+
+    def owner(w, slug, v):
+        asked["n"] += 1
+        return [f"/change @{slug} [title] punchier"] if asked["n"] == 1 else [f"/approve @{slug}"]
+    world.simulate(800, Scenario(owner=owner, plan={"remake": ["quota"] * 5}),
+                   until=step_is(SLUG, "done", "stopped"))
+    v = world.video(SLUG)
+    assert v["step"] == "done", world.steps_of(SLUG)
+    assert "waiting_retry" in world.steps_of(SLUG) and world.video(SLUG).get("fails", 0) == 0
+    assert not any("failed again" in m or "failed 4 times" in m for m in world.owner_messages())

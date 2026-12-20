@@ -399,3 +399,13 @@ def test_a_calendar_short_whose_upload_reply_was_lost_is_found_not_posted_again(
     monkeypatch.setattr(zapier, "finish", lambda vid, *a, **k: finished.append(vid))
     assert shorts_queue.upload("b-short-1", "x.mp4") == "S9"
     assert uploads == ["A clip #shorts"] and finished == ["S9"]
+
+
+def test_new_title_survives_a_list_answer(monkeypatch, tmp_path):
+    from studio import remake, ai
+    monkeypatch.setattr(remake, "ROOT", str(tmp_path))
+    os.makedirs(tmp_path / "episodes" / "x")
+    (tmp_path / "episodes" / "x" / "description.md").write_text("TITLE\nOld title\n\nDESCRIPTION\nOld.\n")
+    monkeypatch.setattr(ai, "generate", lambda *a, **k: [{"title": "A new honest title", "description": "New."}])
+    sb = {"title": "Old title", "lines": [{"text": "hi"}], "recap": []}
+    assert remake.title_desc("x", sb, ["title"], "punchier")[0] == "A new honest title"

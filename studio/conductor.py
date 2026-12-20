@@ -578,7 +578,8 @@ def advance(st, slug):
     if concl != "success":
         ex_p = os.path.join(ROOT, "data", "ai_exhausted.json")
         ex = json.load(open(ex_p)) if os.path.exists(ex_p) else {}
-        quota = v["step"] in AI_STEPS + ("draft", "cast", "thumb_make") and ex.get("at", "") >= v.get("since", "9")
+        quota = v["step"] in AI_STEPS + ("draft", "cast", "thumb_make", "remake") and \
+            ex.get("at", "") >= v.get("since", "9")  # (a remake needs the free AI too: its quota is a wait)
         kq_p = os.path.join(ROOT, "data", "kaggle_quota.json")
         kq = json.load(open(kq_p)) if os.path.exists(kq_p) else {}
         if v["step"] in ("draft", "cast", "paint", "thumb_paint") and kq.get("at", "") >= v.get("since", "9"):

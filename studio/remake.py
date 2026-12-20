@@ -68,6 +68,9 @@ def title_desc(slug, sb, parts, note):
         f"Title tests on our own films: {open(os.path.join(ROOT, 'data', 'title_lessons.json')).read()[-800:] if os.path.exists(os.path.join(ROOT, 'data', 'title_lessons.json')) else 'none yet'}\n"
         "Return JSON {\"title\": \"new title, at most 70 characters\", \"description\": \"2-4 sentences\"}.",
         want_json=True, max_tokens=800)
+    if isinstance(r, list):  # (some free AIs wrap the object in a list)
+        r = next((x for x in r if isinstance(x, dict)), {})
+    r = r if isinstance(r, dict) else {}
     ok = said(sb)
     if "title" in want and isinstance(r.get("title"), str) and r["title"].strip() and digits(r["title"]) <= ok:
         s["TITLE"] = r["title"].strip()[:100]
