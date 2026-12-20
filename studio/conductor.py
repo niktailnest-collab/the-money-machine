@@ -28,7 +28,8 @@ Owner commands (Telegram):
   /queue                      videos waiting to be started
   /shorts                     the Shorts calendar
   /publish                    make the last uploaded film and its Short public
-  /build <idea>               have the studio build itself a new feature (a graphic, gesture, effect or sound)
+  /build <idea>               have the studio build itself a new feature (a graphic, gesture, effect, sound, prop or
+                              scene transition)
   /stop                       stop the current video
   /pause  /resume             pause or resume the whole studio
   /site                       the link to the studio website (every message also has an "Open the studio" button)

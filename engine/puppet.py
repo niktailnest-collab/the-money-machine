@@ -122,7 +122,7 @@ class State:
     look: float = 0.0       # eyes -1..1 sideways
     nod: float = 0.0        # head offset while talking
     breath: float = 0.0
-    prop: str = ""          # "phone" | "" ; drawn in the near (left) hand
+    prop: object = ""       # "phone" | "" | a workshop prop: draw(ctx, x, y, scale) ; drawn in the near (left) hand
     walk: object = None     # walking phase in radians, None = standing
     legs: bool = True       # False when a desk or the frame hides them
     type_phase: float = 0.0
@@ -240,6 +240,19 @@ def _arm(ctx, d, side, sx, sy, tx, ty, sleeve, prop="", thumb=False):
         ctx.move_to(cx - math.cos(ang) * hw, cy - math.sin(ang) * hw)
         ctx.line_to(cx + math.cos(ang) * hw, cy + math.sin(ang) * hw)
         ctx.stroke()
+    if callable(prop):  # a workshop prop (engine/extras): held just above the hand, upright, 2/3 of a head tall
+        ctx.save()
+        px = hx  # (kept clear of the face: near the head it is held out to the side, by its edge)
+        if hy < 200 and abs(hx) < 100:
+            px = (100 if hx >= 0 else -100) * (1 - max(0.0, hy - 120) / 80) + hx * max(0.0, hy - 120) / 80
+        ctx.translate(px, hy - 30)
+        if ctx.get_matrix().xx < 0:  # (never mirrored: a word or a label on it reads the right way round)
+            ctx.scale(-1, 1)
+        try:
+            prop(ctx, 0.0, 0.0, 0.8)
+        except Exception as e:  # (a broken prop never stops a film)
+            print(f"[puppet] prop failed: {type(e).__name__}", flush=True)
+        ctx.restore()
     if prop == "phone":
         ctx.save()
         ctx.translate(hx, hy - 8)
@@ -703,6 +716,10 @@ def draw(ctx, d, x, y, scale, t, st):
     sw = 70 * d.width * (0.9 if d.feminine else 1.0)
     typing = p.get("typing", 0.0)
     tl, tr = 7 * typing * math.sin(st.type_phase), 7 * typing * math.sin(st.type_phase + 1.9)
+    # moving gestures: "clap" parts and meets the hands (about 2.5 times a second), "pump" bounces both fists
+    clap = p.get("clap", 0.0) * 18 * (0.5 + 0.5 * math.sin(st.type_phase * 0.8))
+    pump = p.get("pump", 0.0) * 16 * math.sin(st.type_phase * 0.6)
+    tl, tr = tl + pump, tr + pump
     hx, hy = st.nod * 0.6, 8 + st.nod
     tilt = p.get("tilt", 0) + st.head_tilt
 
@@ -718,7 +735,7 @@ def draw(ctx, d, x, y, scale, t, st):
         ctx.rotate(math.radians(-st.head_tilt * 0.6))  # long hair lags a little behind the head
         _hair_back(ctx, d)
         ctx.restore()
-    _arm(ctx, d, 1, sw * 0.88, sy, p["rx"], p["ry"] + tr, shade(sleeve, 0.86))
+    _arm(ctx, d, 1, sw * 0.88, sy, p["rx"] + clap, p["ry"] + tr, shade(sleeve, 0.86))
     _torso(ctx, d, 1)
     nw = 13 if d.feminine else 16
     ctx.move_to(-nw, 46)
@@ -737,5 +754,5 @@ def draw(ctx, d, x, y, scale, t, st):
     prop = "phone" if p.get("phone", 0) > 0.5 else st.prop
     if p.get("paper", 0) > 0.05:
         _paper(ctx, p["paper"])
-    _arm(ctx, d, -1, -sw * 0.88, sy, -p["lx"], p["ly"] + tl, sleeve, prop, thumb=p.get("thumb", 0) > 0.5)
+    _arm(ctx, d, -1, -sw * 0.88, sy, -(p["lx"] + clap), p["ly"] + tl, sleeve, prop, thumb=p.get("thumb", 0) > 0.5)
     ctx.restore()

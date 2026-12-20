@@ -804,7 +804,8 @@ Use exactly the line ids above (they start with {first}) and new set ids startin
 Return JSON {{"scenes": [{{"lines": ["{first}", "{second}"], "set": "{sp}01", "who": {{"<char id>": "desk"}},
 "acts": {{"{first}": ["type", "think"]}}, "moods": {{"{first}": "focused"}}, "react": {{}}, "enter": [],
 "shows": {{"{first}": {{"kind": "counter", "value": "$1,000", "label": "first month"}}}},
-"screen": "chart", "insert": null, "music": "build", "caption": ""}}],
+"screen": "chart", "insert": null, "effects": {{}}, "props": {{}}, "transition": "", "music": "build",
+"caption": ""}}],
 "new_sets": {{"{sp}01": {{"prompt": "...", "light": "night"}}}}}}"""
 LAYOUT_VERSION = "4"  # (a change here re-stages every film's scenes on its next draft)
 SET_TAIL = (" Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, "
@@ -896,11 +897,7 @@ def _layout_cartoon(ch, rows, caps, chars, library, prefix, cap):
                                           first=ids[0], second=ids[1] if len(ids) > 1 else ids[0],
                                           sp=prefix.lower(), poses=", ".join(sorted(POSE_NAMES)),
                                           icons=", ".join(SH.ICONS),
-                                          extras=(f"- Features the studio built for itself, use them where they "
-                                                  f"fit: {__import__('engine.extras', fromlist=['describe']).describe()}."
-                                                  " A graphic goes in \"shows\" like any kind; an effect goes in "
-                                                  "\"effects\": {{line_id: name}}; a gesture in \"acts\".\n")
-                                          if __import__('engine.extras', fromlist=['describe']).describe() else "",
+                                          extras=workshop_text(),
                                           gshare=int((KNOBS or __import__("engine.style", fromlist=["load"]).load())["graphics_share"] * 100),
                                           moods=", ".join(sorted(MOOD_NAMES))),
                     want_json=True, max_tokens=6000, job="layout")
@@ -990,6 +987,7 @@ def _layout_cartoon(ch, rows, caps, chars, library, prefix, cap):
                 if digits(str(ins["value"])) <= said and short:  # an insert never shows a number the lines don't say
                     scene["insert"] = {"kind": ins["kind"], "value": str(ins["value"])[:60]}
             scene["shows"] = clean_shows(b.get("shows"), bl, by_id)
+            scene.update(clean_workshop(b, bl, scene["who"]))
             if not scene["who"] and "insert" not in scene:  # never an empty room for long: the story's person is there
                 main = next((by_id[l]["spk"] for l in bl if by_id[l]["spk"] in actors), actors[0] if actors else None)
                 if main:
@@ -1016,6 +1014,50 @@ def _layout_cartoon(ch, rows, caps, chars, library, prefix, cap):
     raise RuntimeError(f"chapter {ch['n']}: no complete layout")
 
 
+def workshop_text():
+    """The layout prompt's lines about the workshop's features (engine/extras): what each is and where it goes."""
+    from engine import extras
+    d = extras.describe()
+    if not d:
+        return ""
+    return ("- WORKSHOP features the studio built for itself. Use them where they truly fit the words (a few per "
+            "chapter, never on every line):\n  " + d.replace("\n", "\n  ") +
+            "\n  At most one effect per scene; a transition on at most a third of the scenes; a prop for the "
+            "speaker by default, or {\"name\": ..., \"who\": \"<char id>\"}.\n")
+
+
+def clean_workshop(b, bl, who):
+    """A scene's workshop effects, props and transition, kept only when they name real features (and lines and
+    people of this scene)."""
+    from engine import extras
+    x = extras.load()
+    out = {}
+    fx = b.get("effects") if isinstance(b.get("effects"), dict) else {}
+    eff = {}
+    for l in bl:
+        v = fx.get(l)
+        if name_in(v, x["effects"]):
+            eff[l] = v
+        elif isinstance(v, dict) and name_in(v.get("name"), x["effects"]):
+            lab = str(v.get("label") or "").strip()[:40]
+            eff[l] = {"name": v["name"], "label": lab} if lab else v["name"]
+    if eff:
+        out["effects"] = dict(list(eff.items())[:2])
+    pr = b.get("props") if isinstance(b.get("props"), dict) else {}
+    props = {}
+    for l in bl:
+        v = pr.get(l)
+        if name_in(v, x["props"]):
+            props[l] = v
+        elif isinstance(v, dict) and name_in(v.get("name"), x["props"]):
+            props[l] = {"name": v["name"], **({"who": v["who"]} if name_in(v.get("who"), who) else {})}
+    if props:
+        out["props"] = props
+    if name_in(b.get("transition"), x["transitions"]):
+        out["transition"] = b["transition"]
+    return out
+
+
 def clean_shows(raw, bl, by_id):
     """The scene's explainer graphics (engine/shows.py), kept only when they are sound: a known kind and icon,
     short words, and no number the line doesn't say (a graphic never invents a fact)."""
@@ -1027,7 +1069,8 @@ def clean_shows(raw, bl, by_id):
         if not isinstance(sh, dict) or sh.get("kind") not in SH.KINDS:
             continue
         clean = {"kind": sh["kind"]}
-        for k, n in (("value", 30), ("label", 40)):
+        long_value = sh["kind"] in ("quote_card", "search_bar")  # (workshop graphics whose value is a sentence)
+        for k, n in (("value", 100 if long_value else 30), ("label", 40)):
             if isinstance(sh.get(k), (str, int, float)) and str(sh[k]).strip():
                 clean[k] = str(sh[k]).strip()[:n]
         items = [str(x).strip()[:32] for x in sh.get("items", []) if isinstance(x, (str, int, float)) and str(x).strip()] \

@@ -74,7 +74,8 @@ def plans(st):
         icon = {"open": "🛠 being built", "built": "✅ built", "parked": "⏸ couldn't build safely yet",
                 "needs_key": "🔑 needs a free key from you"}
         out.append("\nNew features the studio is building for itself:")
-        out += [f"• {icon.get(x.get('state', 'open'), '🛠')}: {x.get('idea', '')[:140]}" for x in nb[-4:]]
+        out += [f"• {icon.get(x.get('state', 'open'), '🛠')}: {x.get('idea', '')[:140]}"
+                + (f"\n   {x['note'][:160]}" if x.get("note") else "") for x in nb[-4:]]
     memo = (pb.get("memos") or [{}])[-1].get("memo")
     if memo:
         out.append(f"\nLatest strategy note: {memo[:700]}")

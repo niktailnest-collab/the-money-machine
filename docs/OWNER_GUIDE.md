@@ -73,11 +73,24 @@ the learning from YouTube's numbers pauses until the key is renewed.
 
 ## The studio builds what it needs (20 Dec 2026)
 When the weekly study learns an idea the animation engine can't do yet (a new kind of graphic, a gesture, a
-full-screen effect, a sound), the **builder** makes it by itself, usually within a day: it writes the new feature as
+full-screen effect, a sound, an object a character holds, a way to move between scenes), the **builder** makes it
+by itself, usually within a day (up to 3 ideas a day when several wait): it writes the new feature as
 a separate file in `engine/extras/`, and keeps it only if the code is safe, every test passes, and an AI looking at
 a test picture agrees it shows the idea and looks right. You get a "🛠 The studio built itself a new ..." message,
 and the next films can use it. 🧭 Plans shows what is being built. Your own ideas: send `/build <idea>` in Telegram,
-e.g. `/build a ticking countdown timer for deadlines`. Limits that stay: $0 (it asks you for a free key if an idea
+e.g. `/build a ticking countdown timer for deadlines`.
+
+**What the films can already do (20 Dec 2026):** besides the original charts and icons, the workshop has 17
+animated graphics (a printing receipt, growing cash stacks, phone notifications, a progress bar, before/after,
+a ranking board, flipping calendar, countdown stopwatch, quote card, flowchart, comparison bars, globe with pins,
+inbox counter, pie chart, search box, price tag, a drawer that reveals a tool), 14 effects (punch-in zoom, screen
+shake, tense vignette, gentle glitch, sparkles, freeze-frame with a label, split screen, rain, snow, confetti,
+money rain, speed lines, flashback, spotlight), 12 gestures (cheer, whisper, typing fast, idea, head in hands,
+clap, hold up, arms wide, stop, fist pump, counting, nervous), 12 props characters hold or keep on their desk
+(coffee, cash, envelope, contract, trophy, notebook, money bag, microphone, card, plant, energy drink, light
+bulb), 5 scene transitions (iris, colour swipe, dip to black, blinds, spinning coin) and 14 made-in-code sounds.
+The writers see all of them and use them where they fit. To look at them: `python studio/builder.py --sheet
+out.png`. Limits that stay: $0 (it asks you for a free key if an idea
 truly needs an outside service), YouTube's rules, no real logos or famous characters, nothing that could break the
 studio.
 

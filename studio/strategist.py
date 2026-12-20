@@ -497,7 +497,7 @@ def features():
     from engine import extras
     x = extras.load()
     return (set(POSE_NAMES) | set(INSERTS) | set(MOOD_NAMES) | set(SH.KINDS) | set(SH.ICONS) | set(sfx) |
-            set(x["effects"]) | set(x["sounds"]) |
+            set(extras.names()) |
             set(style.DESCRIBE) | {"caption", "chapter card", "narration", "dialogue", "music", "camera", "close-up",
                                    "wide shot", "two-shot", "camera move", "set", "title", "thumbnail", "short",
                                    "hook text", "end card", "pause", "voice"})
