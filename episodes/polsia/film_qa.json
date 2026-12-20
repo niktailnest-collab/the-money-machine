@@ -1,0 +1,49 @@
+{
+ "made": "2026-12-20T18:31:20Z",
+ "frames": 72,
+ "problems": [
+  {
+   "tile": 4,
+   "shot": "a01",
+   "kind": "anatomy",
+   "what": "The red beanie character is overlapping directly behind the blue shirt character, causing a broken merged body glitch.",
+   "severity": 3
+  },
+  {
+   "tile": 6,
+   "shot": "a01",
+   "kind": "anatomy",
+   "what": "The red beanie character is clipped directly behind the blue shirt character.",
+   "severity": 3
+  },
+  {
+   "tile": 7,
+   "shot": "a01",
+   "kind": "anatomy",
+   "what": "The red beanie character is clipped directly behind the blue shirt character.",
+   "severity": 3
+  },
+  {
+   "tile": 13,
+   "shot": "a04",
+   "kind": "caption",
+   "what": "The speaker tag contains garbled text and a question mark symbol ('BE LEO ?A').",
+   "severity": 2
+  },
+  {
+   "tile": 21,
+   "shot": "a01",
+   "kind": "anatomy",
+   "what": "The red beanie character is clipped directly behind the blue shirt character.",
+   "severity": 3
+  },
+  {
+   "tile": 24,
+   "shot": "a01",
+   "kind": "anatomy",
+   "what": "The red beanie character is clipped directly behind the blue shirt character.",
+   "severity": 3
+  }
+ ],
+ "repaint": []
+}
