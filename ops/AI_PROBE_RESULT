@@ -1,21 +1,4 @@
-Sun Dec 20 12:32:05 UTC 2026
-[watcher] fx7EjeyC_gI with gemini-3.8-flash: JSONDecodeError Unterminated string starting at: line 23 column 5 (char 474)
-[watcher] fx7EjeyC_gI with gemini-3.8-flash: JSONDecodeError Unterminated string starting at: line 35 column 22 (char 1168)
+Sun Dec 20 12:39:47 UTC 2026
 [watcher] fx7EjeyC_gI with gemini-3.8-flash: HTTP 429
-[watcher] fx7EjeyC_gI with gemini-3.7-flash: HTTP 429
-[watcher] fx7EjeyC_gI with gemini-3.7-flash: HTTP 429
-[watcher] fx7EjeyC_gI with gemini-3.7-flash: HTTP 429
-[watcher] fx7EjeyC_gI with gemini-3.6-flash: HTTP 503
-[watcher] fx7EjeyC_gI with gemini-3.6-flash: JSONDecodeError Unterminated string starting at: line 31 column 17 (char 648)
-[watcher] fx7EjeyC_gI with gemini-3.6-flash: HTTP 503
-watch fx7EjeyC_gI!short: FAILED 
-[watcher] YNrRN7Y5j8c with gemini-3.8-flash: HTTP 429
-[watcher] YNrRN7Y5j8c with gemini-3.8-flash: HTTP 429
-[watcher] YNrRN7Y5j8c with gemini-3.8-flash: HTTP 429
-[watcher] YNrRN7Y5j8c with gemini-3.7-flash: HTTP 429
-[watcher] YNrRN7Y5j8c with gemini-3.7-flash: HTTP 429
-[watcher] YNrRN7Y5j8c with gemini-3.7-flash: HTTP 429
-[watcher] YNrRN7Y5j8c with gemini-3.6-flash: JSONDecodeError Expecting ',' delimiter: line 6 column 17 (char 106)
-[watcher] YNrRN7Y5j8c with gemini-3.6-flash: HTTP 429
-[watcher] YNrRN7Y5j8c with gemini-3.6-flash: JSONDecodeError Extra data: line 1 column 2 (char 1)
-watch YNrRN7Y5j8c: FAILED 
+[watcher] fx7EjeyC_gI with gemini-3.8-flash: HTTP 429
+watch fx7EjeyC_gI!short: OK {"camera_changes_per_min": 24.8, "graphics_per_min": 19.9, "sfx_per_min": 27.9, "camera_moves_share": 0.0, "shot_sizes": {"wide": 0.0, "medium": 0.79, "close": 0.21}, "graphics_kinds": ["animated counters", "icon overlays", "growth charts", "call-to-action text cards"], "sfx_on": ["digital counter ticking up", "icon pop-ins", "character dialogue transitions", "whoosh transitions between full-screen g"], "on_screen_text": "heavy", "silences": "none", "voice_pace": "medium", "first_10_seconds": "We see animated Tony introduced alongside a ticking monthly salary counter and an alert sign indicating he quit his software engineering job while energetic music plays.", "standout": "Fast-paced visual storytelling powered by ticking revenue counters and animated character dialogues transforms a simple case study into an engaging narrative.", "delivery": "Energetic, story-driven narration paired w
