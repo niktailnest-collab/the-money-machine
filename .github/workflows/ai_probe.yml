@@ -7,7 +7,7 @@ on:
     paths: ["ops/AI_PROBE"]
 
 permissions:
-  contents: read
+  contents: write
   models: read
 
 jobs:
@@ -27,4 +27,9 @@ jobs:
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           GITHUB_MODELS_TOKEN: ${{ github.token }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: python studio/ai_probe.py
+        run: |
+          python studio/ai_probe.py $(cat ops/AI_PROBE | grep -o '^only:.*' | cut -d: -f2) 2>&1 | tee /tmp/r.txt
+          # (only names and OK/FAILED lines are kept: never a key)
+          (date -u; grep -E "candidates|: OK|: FAILED|could not list" /tmp/r.txt | cut -c1-200) > ops/AI_PROBE_RESULT
+          git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
+          git add ops/AI_PROBE_RESULT && bash .github/push.sh "AI probe result"

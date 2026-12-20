@@ -7,10 +7,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from studio import ai  # noqa: E402
 
-KINDS = ("gemini", "mistral", "groq", "github", "openrouter")
-for kind in KINDS:
+KINDS = ("gemini", "mistral", "groq", "github", "openrouter", "nvidia", "cloudflare", "cohere")
+ONLY = [k for k in sys.argv[1:] if k in KINDS]
+for kind in ONLY or KINDS:
     print(f"{kind} candidates:", ai.models(kind))
-    for m in list(ai.models(kind)):
+    for m in list(ai.models(kind))[:2 if ONLY else 4]:
         saved = dict(ai._live)
         ai._live.update({k: ([m] if k == kind else []) for k in KINDS})
         try:
@@ -20,6 +21,8 @@ for kind in KINDS:
             print(f"  {kind}:{m}: FAILED {e}")
         ai._live.clear()
         ai._live.update(saved)
+if ONLY:
+    sys.exit(0)
 try:
     png = urllib.request.urlopen(urllib.request.Request(
         "https://raw.githubusercontent.com/niktailnest-collab/the-money-machine/main/char_bank/tony.png",
