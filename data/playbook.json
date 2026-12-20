@@ -179,7 +179,10 @@
    "id": "R009",
    "idea": "Place a \"Toolbox Moment\" at roughly 2:00 min where the animated character opens a drawer and pulls out the AI tool they’ll adopt, accompanied by a 5‑second on‑screen spec sheet.",
    "needs": "drawer prop animation (new object)",
-   "state": "open"
+   "state": "open",
+   "tries": 1,
+   "last_problem": "the picture check said: The spec sheet is visible and legible, but the visual elements are overlapping in a messy way. The teal box and the smaller dark box behind the spec sheet appear cut off or poorly positioned, and the character/drawer element mentioned in the prompt is completely missing from "
   }
- ]
+ ],
+ "built_day": "2026-12-20"
 }
