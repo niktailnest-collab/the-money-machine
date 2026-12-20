@@ -208,8 +208,8 @@
   {
    "id": "A02",
    "spk": "narr",
-   "text": "Ben Cera watches a dashboard of over three thousand autonomously operated businesses.",
-   "sub": "Ben Cera watches a dashboard of over 3,000 autonomously operated businesses.",
+   "text": "Ben Cera monitors an AI engine powering over three thousand autonomously operated businesses.",
+   "sub": "Ben Cera monitors an AI engine powering over 3,000 autonomously operated businesses.",
    "ex": 0.65,
    "cfg": 0.35,
    "src": [
@@ -219,8 +219,8 @@
   {
    "id": "A03",
    "spk": "leo",
-   "text": "Three thousand companies? You're telling me you're the only person on the payroll?",
-   "sub": "Three thousand companies? You're telling me you're the only person on the payroll?",
+   "text": "Three thousand businesses running through your platform, and you're the only person on the payroll?",
+   "sub": "Three thousand businesses running through your platform, and you're the only person on the payroll?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -239,8 +239,8 @@
   {
    "id": "A05",
    "spk": "leo",
-   "text": "That sounds like a marketing pitch. How did a quant trader end up running a ghost fleet?",
-   "sub": "That sounds like a marketing pitch. How did a quant trader end up running a ghost fleet?",
+   "text": "How does a quant trader end up building an autonomous operating engine alone?",
+   "sub": "How does a quant trader end up building an autonomous operating engine alone?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -290,8 +290,8 @@
   {
    "id": "A10",
    "spk": "narr",
-   "text": "As Employee #two at CloudKitchens and a co-founder of Future Foods, Ben saw how the big machines worked.",
-   "sub": "As Employee #2 at CloudKitchens and a co-founder of Future Foods, Ben saw how the big machines worked.",
+   "text": "As Employee #two at CloudKitchens, co-founding Future Foods alongside Travis Kalanick, Ben saw institutional scale up close.",
+   "sub": "As Employee #2 at CloudKitchens, co-founding Future Foods alongside Travis Kalanick, Ben saw institutional scale up close.",
    "ex": 0.65,
    "cfg": 0.35,
    "src": [
@@ -412,8 +412,8 @@
   {
    "id": "B01",
    "spk": "narr",
-   "text": "Ben spent the drive from Los Angeles to San Francisco building.",
-   "sub": "Ben spent the drive from Los Angeles to San Francisco building.",
+   "text": "In October, Ben spent the drive from Los Angeles to San Francisco building an early project called blanks.",
+   "sub": "In October, Ben spent the drive from Los Angeles to San Francisco building an early project called blanks.",
    "ex": 0.65,
    "cfg": 0.35,
    "src": [
@@ -713,8 +713,8 @@
   {
    "id": "C07",
    "spk": "ben",
-   "text": "I tried Heroku. I had five major outages in a single year.",
-   "sub": "I tried Heroku. I had 5 major outages in a single year.",
+   "text": "I ran on Heroku until five major crashes in twelve months forced us out.",
+   "sub": "I ran on Heroku until five major crashes in twelve months forced us out.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -954,8 +954,8 @@
   {
    "id": "D05",
    "spk": "ben",
-   "text": "No. It's an autonomous workflow. It transforms wireframes into working software so I don't have to hire a dev or learn React.",
-   "sub": "No. It's an autonomous workflow. It transforms wireframes into working software so I don't have to hire a dev or learn React.",
+   "text": "No. It converts wireframes into full software so founders don't have to hire developers or touch React.",
+   "sub": "No. It converts wireframes into full software so founders don't have to hire developers or touch React.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -1122,8 +1122,8 @@
   {
    "id": "D21",
    "spk": "narr",
-   "text": "Ben had built a ghost ship—a fully functional company with no passengers and no destination.",
-   "sub": "Ben had built a ghost ship—a fully functional company with no passengers and no destination.",
+   "text": "Ben had built the architecture, but every day spent polishing behind closed doors was a day without market feedback.",
+   "sub": "Ben had built the architecture, but every day spent polishing behind closed doors was a day without market feedback.",
    "ex": 0.65,
    "cfg": 0.35,
    "src": []
@@ -1131,8 +1131,8 @@
   {
    "id": "D22",
    "spk": "leo",
-   "text": "You're over-engineering the silence.",
-   "sub": "You're over-engineering the silence.",
+   "text": "If the system is autonomous, holding it back is just classic overthinking.",
+   "sub": "If the system is autonomous, holding it back is just classic overthinking.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -1481,8 +1481,8 @@
   {
    "id": "F10",
    "spk": "leo",
-   "text": "three thousand? That's impossible. Who is paying for this and how much?",
-   "sub": "3,000? That's impossible. Who is paying for this and how much?",
+   "text": "Over three thousand businesses? What are founders actually buying into?",
+   "sub": "Over three thousand businesses? What are founders actually buying into?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -4380,272 +4380,46 @@
   "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo"
  ],
  "recap": [
-  "Ben left a high-profile career in quant trading and venture-backed startups.",
-  "He built a functional prototype using AI during a road trip from LA to SF.",
-  "He struggled with the cognitive load of managing fragmented SaaS tools and APIs.",
-  "He developed Polsia to automate the entire operational lifecycle of a business.",
-  "He launched the platform and scaled it to operate over 3,000 autonomous businesses."
+  "Ben left Wall Street to build an autonomous AI co‑founder platform.",
+  "He coded a prototype on a road trip using AI prompts.",
+  "He created Polsia to automate validation, development, and operations.",
+  "Polsia launched at $49/month and ran thousands of businesses autonomously."
  ],
  "trailer": {
-  "hook": "He built an AI to run 3,000 businesses",
-  "end": "How he built an AI co-founder: full story",
+  "hook": "Ben Cera built an AI co‑founder alone",
+  "end": "Full story of the autonomous startup",
   "segments": [
    [
     [
-     "A07",
-     "A08",
-     "A09"
+     "A01",
+     "A02",
+     "A03",
+     "A04"
     ],
     "crop",
     0.5,
-    "The Wall Street Engineer"
+    "Who is Ben?"
    ],
    [
     [
-     "C01",
-     "C02",
      "C03",
      "C04",
-     "C05"
+     "C05",
+     "C06"
     ],
     "crop",
     0.5,
-    "The Technical Mess"
+    "The bottleneck"
    ],
    [
     [
-     "D01",
-     "D02"
+     "E01"
     ],
     "crop",
     0.5,
-    "The AI Solution"
+    "Result"
    ]
   ],
-  "clarity": 6.0
- },
- "short": {
-  "hook": "Ben Cera built 3,000 autonomous businesses alone.",
-  "end": "How did he build an AI co-founder?",
-  "lines": [
-   {
-    "id": "S01",
-    "spk": "narr",
-    "text": "Ben Cera manages over three thousand autonomously operated businesses.",
-    "sub": "Ben Cera manages over 3,000 autonomously operated businesses.",
-    "ex": 0.6,
-    "cfg": 0.35,
-    "src": []
-   },
-   {
-    "id": "S02",
-    "spk": "narr",
-    "text": "A former Barclays quant trader, he had the pedigree and funding to succeed traditionally.",
-    "sub": "A former Barclays quant trader, he had the pedigree and funding to succeed traditionally.",
-    "ex": 0.6,
-    "cfg": 0.35,
-    "src": []
-   },
-   {
-    "id": "S03",
-    "spk": "ben",
-    "text": "Building a company usually feels like fighting the tools.",
-    "sub": "Building a company usually feels like fighting the tools.",
-    "ex": 0.75,
-    "cfg": 0.35,
-    "src": []
-   },
-   {
-    "id": "S04",
-    "spk": "narr",
-    "text": "He risked it all to build a prototype during a road trip from LA to SF.",
-    "sub": "He risked it all to build a prototype during a road trip from LA to SF.",
-    "ex": 0.6,
-    "cfg": 0.35,
-    "src": []
-   },
-   {
-    "id": "S05",
-    "spk": "narr",
-    "text": "But he hit a wall: managing six different platforms created a cognitive mess.",
-    "sub": "But he hit a wall: managing six different platforms created a cognitive mess.",
-    "ex": 0.6,
-    "cfg": 0.35,
-    "src": []
-   },
-   {
-    "id": "S06",
-    "spk": "ben",
-    "text": "I'm just building a bridge between a dozen different apps.",
-    "sub": "I'm just building a bridge between a dozen different apps.",
-    "ex": 0.75,
-    "cfg": 0.35,
-    "src": []
-   },
-   {
-    "id": "S07",
-    "spk": "narr",
-    "text": "Traditional MVPs cost one hundred fifty thousand dollars, but Ben wanted execution costs at zero.",
-    "sub": "Traditional MVPs cost 150,000 dollars, but Ben wanted execution costs at zero.",
-    "ex": 0.6,
-    "cfg": 0.35,
-    "src": []
-   },
-   {
-    "id": "S08",
-    "spk": "narr",
-    "text": "He built Polsia to automate validation, development, and marketing into one cycle.",
-    "sub": "He built Polsia to automate validation, development, and marketing into one cycle.",
-    "ex": 0.6,
-    "cfg": 0.35,
-    "src": []
-   },
-   {
-    "id": "S09",
-    "spk": "ben",
-    "text": "The system is the team.",
-    "sub": "The system is the team.",
-    "ex": 0.75,
-    "cfg": 0.35,
-    "src": []
-   },
-   {
-    "id": "S10",
-    "spk": "narr",
-    "text": "Now, he orchestrates a ghost fleet for forty-nine dollars a month.",
-    "sub": "Now, he orchestrates a ghost fleet for 49 dollars a month.",
-    "ex": 0.6,
-    "cfg": 0.35,
-    "src": []
-   },
-   {
-    "id": "S11",
-    "spk": "narr",
-    "text": "He stopped being the engine and became the architect.",
-    "sub": "He stopped being the engine and became the architect.",
-    "ex": 0.6,
-    "cfg": 0.35,
-    "src": []
-   }
-  ],
-  "beats": [
-   {
-    "lines": [
-     "S01",
-     "S02",
-     "S03"
-    ],
-    "shots": [
-     "a01"
-    ],
-    "scene": {
-     "who": {
-      "ben": "centre"
-     },
-     "moods": {
-      "S03": "tired"
-     },
-     "shows": {
-      "S02": {
-       "kind": "icon",
-       "value": "trophy",
-       "label": "Pedigree"
-      }
-     }
-    },
-    "mood": "hype"
-   },
-   {
-    "lines": [
-     "S04",
-     "S05",
-     "S06"
-    ],
-    "shots": [
-     "b05"
-    ],
-    "scene": {
-     "who": {
-      "ben": "centre"
-     },
-     "moods": {
-      "S06": "angry"
-     },
-     "shows": {
-      "S05": {
-       "kind": "versus",
-       "items": [
-        "Product",
-        "Plumbing"
-       ]
-      }
-     }
-    },
-    "mood": "hype"
-   },
-   {
-    "lines": [
-     "S07",
-     "S08",
-     "S09"
-    ],
-    "shots": [
-     "f03"
-    ],
-    "scene": {
-     "who": {
-      "ben": "centre"
-     },
-     "moods": {
-      "S09": "proud"
-     },
-     "shows": {
-      "S07": {
-       "kind": "chart_down",
-       "value": "150,000",
-       "label": "MVP Cost"
-      },
-      "S08": {
-       "kind": "steps",
-       "items": [
-        "Validate",
-        "Plan",
-        "Build",
-        "Market"
-       ]
-      }
-     }
-    },
-    "mood": "hype"
-   },
-   {
-    "lines": [
-     "S10",
-     "S11"
-    ],
-    "shots": [
-     "a01"
-    ],
-    "scene": {
-     "who": {
-      "ben": "centre"
-     },
-     "shows": {
-      "S10": {
-       "kind": "icon",
-       "value": "cash",
-       "label": "$49/mo"
-      },
-      "S11": {
-       "kind": "icon",
-       "value": "rocket",
-       "label": "Architect"
-      }
-     }
-    },
-    "mood": "hype"
-   }
-  ],
-  "clarity": 6.0
+  "clarity": 5.0
  }
 }
