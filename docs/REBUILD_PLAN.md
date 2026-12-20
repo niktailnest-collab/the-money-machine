@@ -2,7 +2,8 @@
 
 Owner direction (15 Dec 2026): long videos only for now. They must be legit: long, informative, fun to listen to,
 real info on the journey and exactly how it was done, current, with good looks and good voices, and above all a
-great script. Shorts: one trailer per film; one extra Short only after release if viewers' data and the AI agree it
+great script. (History - for the current design see OWNER_GUIDE.md and SYSTEM_MAP.md; since 19 Dec 2026 each
+film's Short has its own script and the extra clip Shorts are off for drawn films.) Shorts: one trailer per film; one extra Short only after release if viewers' data and the AI agree it
 is truly the best moment (done: `shorts_plan.py peak`, `shorts_peak.yml`). AI-tool Shorts paused.
 
 Owner, 15 Dec 2026 (later): fully automatic until the finished film. The owner only gets a Telegram link when a film

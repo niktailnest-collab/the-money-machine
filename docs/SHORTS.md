@@ -1,11 +1,16 @@
-# Shorts (owner, 15 Dec 2026: long videos first)
+# Shorts (current: 20 Dec 2026)
 
-**Now:** each long film gets ONE trailer Short (posted with the film). At most one more Short per film, and only
-after release: a week or more after the film is out, `studio/shorts_plan.py peak` finds the moments that held
-viewers best (YouTube retention compared with the film's usual decline), the AI checks whether one truly works on
-its own (8/10 or better; usually none does), and if so it is built in 9:16 (`shorts_peak.yml`) and sent to the owner
-to approve. AI-tool Shorts are paused (`data/settings.json` "tool_shorts": false); their code stays for later.
-Needs the YouTube analytics keys (YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN) to read retention.
+**Now:** each film gets ONE Short with its OWN ~45-second script, written for people who never saw the film
+(owner, 19 Dec 2026: clips cut from a film don't make sense on their own). `studio/short_plan.py write_story`
+writes it (narrator-led: who, what they risked, what went wrong, the result; ends on the question the film
+answers), a cold-read AI must understand it or it is rewritten, its lines (S01...) are voiced with the film on
+Kaggle, and `studio/trailer.py build_story` draws it upright with the film's sets, people, graphics, effects and
+sounds. It goes public a day after its film; its title is its own hook. It learns from Shorts results
+(`analytics.short_lessons`), the strategist's "short" rules and the trend check's Shorts notes.
+A clip cut from the film is only a fallback when the Short can't be drawn, and the old extra "best moment" clip
+Shorts are OFF for drawn films. AI-tool Shorts stay paused (`data/settings.json` "tool_shorts": false).
+
+The sections below describe the older clip-based Shorts system (kept for older, non-drawn films).
 
 # Shorts
 
