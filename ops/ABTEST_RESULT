@@ -1,3 +1,34 @@
-2026-12-20T14:40:01
-typingmind: FAILED HTTPError 400 HTTP Error 400: Bad Request
-typingmind-trailer: FAILED HTTPError 400 HTTP Error 400: Bad Request
+2026-12-20T14:42:42
+typingmind: FAILED HTTPError {
+  "error": {
+    "code": 400,
+    "message": "The query is not supported. Check the documentation at https://developers.google.com/youtube/analytics/v2/available_reports for a list of supported queries.",
+    "errors": [
+      {
+        "message": "The query is not supported. Check the documentation at https://developers.google.com/youtube/analytics/v2/available_reports for a list of supported q
+  metrics views,impressions,impressionsClickThroughRate: FAILED {
+  "error": {
+    "code": 400,
+    "message": "Unknown identifier (impressions) given in field parameters.metrics.",
+    "errors": [
+      {
+        "message": "Unknown identifier (impressions) given in field parameters.metrics.",
+        "domain": "global",
+        "reason": "invalid"
+      }
+    
+  metrics videoThumbnailImpressions: FAILED {
+  "error": {
+    "code": 400,
+    "message": "The query is not supported. Check the documentation at https://developers.google.com/youtube/analytics/v2/available_reports for a list of supported queries.",
+    "errors": [
+      {
+        "message": "The query is not supported. Check the documentati
+  metrics videoThumbnailImpressionsClickRate: FAILED {
+  "error": {
+    "code": 400,
+    "message": "The query is not supported. Check the documentation at https://developers.google.com/youtube/analytics/v2/available_reports for a list of supported queries.",
+    "errors": [
+      {
+        "message": "The query is not supported. Check the documentati
+  metrics views,averageViewPercentage: OK []
