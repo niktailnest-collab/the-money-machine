@@ -1,0 +1,36 @@
+{
+ "made": "2026-12-20T18:51:09Z",
+ "problems": [
+  {
+   "where": "set",
+   "set": "b09",
+   "kind": "text",
+   "severity": 3,
+   "file": "kaggle-film-polsia-88_b09_1.png",
+   "what": "the b09 background: Code is visible on the laptop screen."
+  },
+  {
+   "where": "set",
+   "set": "d02",
+   "kind": "text",
+   "severity": 3,
+   "file": "kaggle-film-polsia-88_d02_1.png",
+   "what": "the d02 background: The computer screen displays readable code text."
+  }
+ ],
+ "actions": {
+  "repaint": [
+   "b09",
+   "d02"
+  ],
+  "recut": false,
+  "rethumb": false
+ },
+ "checked": {
+  "sets": 13,
+  "film": 72,
+  "short": 8,
+  "thumbs": 2
+ },
+ "missed": []
+}
