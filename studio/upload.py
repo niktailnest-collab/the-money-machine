@@ -149,6 +149,26 @@ def publish_plan(led, now=None, slug=None):
     return film_at, short_at
 
 
+def uploaded_films(exclude=None):
+    """Every film already on YouTube, from its own episodes/<slug>/upload.json (written the moment YouTube returns an
+    id). The ledger can lose a film's entry when two pushes clash; these files can't, so two films approved together
+    are still kept apart."""
+    import glob
+    out = []
+    for p in glob.glob(os.path.join(ROOT, "episodes", "*", "upload.json")):
+        try:
+            u = json.load(open(p))
+        except (OSError, ValueError):
+            continue
+        if not isinstance(u, dict) or not u.get("film_id") or u.get("slug") == exclude:
+            continue
+        when = u.get("film_publish_at") or u.get("public_at") or u.get("uploaded")
+        if when:
+            out.append({"slug": u.get("slug") or os.path.basename(os.path.dirname(p)), "kind": "long",
+                        "publish_at": when})
+    return out
+
+
 def short_hook(sb, film_dir, fallback=None):
     """The Short's hook for its title: from its own script (sb["short"]), or from the trailer cut from the film when
     that is what was made (film release short_source.txt, written by studio/trailer.py build_all)."""
@@ -203,7 +223,8 @@ def main(slug, film_dir):
     out = json.load(open(done_path)) if os.path.exists(done_path) else {}
     out.update(slug=slug, uploaded=out.get("uploaded") or datetime.date.today().isoformat())
     if "film_publish_at" not in out:  # decided once: a retry keeps the same schedule
-        out["film_publish_at"], out["short_publish_at"] = publish_plan(led, slug=slug)
+        out["film_publish_at"], out["short_publish_at"] = publish_plan(
+            {"videos": led["videos"] + uploaded_films(exclude=slug)}, slug=slug)
         if not out["film_publish_at"]:  # public right away: when exactly (the next film is spaced from it)
             out["public_at"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 

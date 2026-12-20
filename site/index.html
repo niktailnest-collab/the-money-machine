@@ -88,14 +88,16 @@
 const REPO = "niktailnest-collab/the-money-machine";
 let ST = {}, REVIEW = {};
 const STEP = {
-  research: ["Researching the story", ""], write: ["Writing the script", ""],
+  research: ["Researching the story", ""], write: ["Writing the script", ""], draft: ["Writing the script", ""],
+  judge: ["Checking the script", ""], inspect: ["Final check of the film, its Short and thumbnails", ""],
+  remake: ["Making the parts you asked for again", ""],
   script_review: ["Script ready: needs your OK", "need"], cast: ["Making faces and voices", ""],
   cast_review: ["Pick faces and voices", "need"], paint: ["Painting scenes and recording voices", ""],
   pick: ["Choosing the best pictures", ""], cut: ["Editing the film", ""],
   thumb_plan: ["Planning thumbnails", ""], thumb_paint: ["Painting thumbnails", ""], thumb_make: ["Making thumbnails", ""],
   film_review: ["Ready to watch: needs your OK", "need"], upload: ["Uploading to YouTube", ""],
   clip: ["Checking which moment viewers liked most", ""], clip_review: ["Extra Short from viewers' favourite moment: needs your OK", "need"],
-  done: ["Done", "ok"], stopped: ["Stopped", ""], waiting_retry: ["Paused: the free AI limit for today ran out", ""],
+  done: ["Done", "ok"], stopped: ["Stopped", ""], waiting_retry: ["Waiting to try a step again (it continues by itself)", ""],
 };
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const when = iso => { if (!iso) return ""; const d = new Date(iso.replace(/\.\d+Z$/, "Z"));
@@ -265,7 +267,7 @@ async function load() {
   document.getElementById("shorts").innerHTML = (waiting.length || sent.length)
     ? waiting.map(i => `<div class="row"><span>${esc(i.title)}</span><span class="muted">waiting</span></div>`).join("") +
       sent.map(i => `<div class="row"><span>${esc(i.title)}</span><span class="muted">${esc(i.status)}${i.published ? " · " + esc(i.published) : ""}</span></div>`).join("")
-    : `<span class="muted">No Shorts waiting yet. They go out Mon, Wed and Fri.</span>`;
+    : `<span class="muted">Nothing extra waiting. Each film's own Short goes up with it and turns public a day after the film.</span>`;
   const pill = document.getElementById("pill");
   pill.textContent = ST.paused ? "Paused" : need.length ? `${need.length} need${need.length > 1 ? "" : "s"} you` : "Running";
   pill.className = "pill " + (ST.paused ? "warn" : need.length ? "" : "ok");

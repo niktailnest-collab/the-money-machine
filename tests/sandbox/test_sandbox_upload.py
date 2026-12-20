@@ -185,3 +185,15 @@ def test_a_film_that_goes_public_at_once_records_the_time(yt):
     led = json.load(open(yt.root / "data" / "videos.json"))
     film = next(v for v in led["videos"] if v["slug"] == SLUG)
     assert out["film_publish_at"] is None and film["publish_at"] == out["public_at"] and "T" in film["publish_at"]
+
+
+def test_two_films_approved_together_are_kept_apart_even_if_the_ledger_lost_one(yt):
+    """The other film's ledger entry was lost in a push clash: its upload.json still spaces this one."""
+    other = yt.root / "episodes" / "other"
+    other.mkdir()
+    import datetime as dt
+    now = dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+    (other / "upload.json").write_text(json.dumps({"slug": "other", "film_id": "X", "public_at": now,
+                                                   "film_publish_at": None, "uploaded": now[:10]}))
+    out = yt.run()
+    assert out["film_publish_at"] is not None  # (scheduled at least 2 days after the other film)
