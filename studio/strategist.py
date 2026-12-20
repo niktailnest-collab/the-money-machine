@@ -341,33 +341,52 @@ def capabilities():
             "graphics not listed here.")
 
 
+def features():
+    """Every feature name the engine has (a rule may only use these)."""
+    from engine.cartoon_spec import POSE_NAMES, INSERTS, MOOD_NAMES
+    from engine import shows as SH, style
+    sfx = [f for f in os.listdir(os.path.join(ROOT, "assets", "sfx")) if "." not in f]
+    return (set(POSE_NAMES) | set(INSERTS) | set(MOOD_NAMES) | set(SH.KINDS) | set(SH.ICONS) | set(sfx) |
+            set(style.DESCRIBE) | {"caption", "chapter card", "narration", "dialogue", "music", "camera", "close-up",
+                                   "wide shot", "two-shot", "camera move", "set", "title", "thumbnail", "short",
+                                   "hook text", "end card", "pause", "voice"})
+
+
 def fit(pb=None):
-    """Each untried rule must be doable with what the engine can do: kept, rewritten to fit, or moved to
-    "needs_build" (ideas for building the engine further; listed for the owner, never tried by accident)."""
+    """Each untried rule must be doable with what the engine can do (20 Dec 2026: rules like "an animated receipt"
+    or "pulls the AI out of a drawer" would silently never happen). Every rule is said again in the engine's own
+    feature names, and the code checks those names exist; otherwise it is set aside in "needs_build" (ideas for
+    building the engine further, listed for the owner, never tried by accident)."""
     from studio import ai
     pb = pb or load_playbook()
     todo = [r for r in pb["rules"] if r.get("status") == "trial" and not r.get("tried_in") and not r.get("fit")]
     if not todo:
         return pb
-    r = ai.generate(capabilities() + "\n\nThese are new rules for our next films. For each, decide: 'ok' (doable "
-                    "exactly as written), 'rewrite' (keep its purpose, say it with what we can do - give the new "
-                    "wording) or 'build' (impossible without new engine work - say what would need building). "
-                    "JSON {\"rules\": [{\"id\": \"...\", \"verdict\": \"ok|rewrite|build\", \"rule\": \"new wording "
-                    "if rewrite\", \"needs\": \"what to build if build\"}]}\nRULES: " +
+    names = features()
+    r = ai.generate(capabilities() + "\n\nThese are new rules for our next films. Be strict. For each rule, either "
+                    "say it again using ONLY the features above (same purpose; name each feature exactly as listed) "
+                    "and list the features it uses, or, if its idea needs anything not listed (a new object, prop, "
+                    "gesture, graphic, effect, live footage...), mark it 'build' and say what would need building. "
+                    "Rules about titles, thumbnails, the script's words or its structure use no special features: "
+                    "uses = []. JSON {\"rules\": [{\"id\": \"...\", \"verdict\": \"fits|build\", \"rule\": \"the rule in "
+                    "our features' words\", \"uses\": [\"exact feature names\"], \"needs\": \"what to build\"}]}\nRULES: " +
                     json.dumps([{"id": x["id"], "area": x["area"], "rule": x["rule"]} for x in todo]),
-                    want_json=True, max_tokens=2000)
+                    want_json=True, max_tokens=2500, strong=True)
     by = {x["id"]: x for x in todo}
     for v in r.get("rules", []) if isinstance(r, dict) else []:
         x = by.get(v.get("id"))
         if not x:
             continue
-        if v.get("verdict") == "rewrite" and isinstance(v.get("rule"), str) and v["rule"].strip():
-            x["was"], x["rule"] = x["rule"], v["rule"].strip()[:400]
-        elif v.get("verdict") == "build":
-            x["status"] = "needs_build"
-            pb.setdefault("needs_build", []).append({"id": x["id"], "idea": x["rule"],
-                                                    "needs": str(v.get("needs", ""))[:300]})
-        x["fit"] = v.get("verdict", "ok")
+        uses = [str(u).strip().lower() for u in (v.get("uses") or []) if str(u).strip()]
+        unknown = [u for u in uses if u not in {n.lower() for n in names}]
+        if v.get("verdict") == "fits" and not unknown and isinstance(v.get("rule"), str) and v["rule"].strip():
+            if v["rule"].strip() != x["rule"]:
+                x["was"], x["rule"] = x.get("was") or x["rule"], v["rule"].strip()[:400]
+            x["fit"], x["uses"] = "fits", uses
+        else:
+            x["status"], x["fit"] = "needs_build", "build"
+            pb.setdefault("needs_build", []).append({"id": x["id"], "idea": x.get("was") or x["rule"],
+                                                    "needs": str(v.get("needs") or ", ".join(unknown))[:300]})
     return pb
 
 

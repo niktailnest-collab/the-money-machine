@@ -60,8 +60,7 @@
    ],
    "status": "trial",
    "added": "2026-12-19",
-   "tried_in": [],
-   "fit": "ok"
+   "tried_in": []
   },
   {
    "id": "R005",
@@ -75,8 +74,7 @@
    ],
    "status": "trial",
    "added": "2026-12-19",
-   "tried_in": [],
-   "fit": "ok"
+   "tried_in": []
   },
   {
    "id": "R006",
@@ -90,8 +88,7 @@
    ],
    "status": "trial",
    "added": "2026-12-19",
-   "tried_in": [],
-   "fit": "ok"
+   "tried_in": []
   },
   {
    "id": "R007",
@@ -105,8 +102,7 @@
    "status": "trial",
    "added": "2026-12-20",
    "tried_in": [],
-   "was": "Open the animation with a live‑action crisis: show the protagonist’s AI system flashing an error or a countdown timer as something blows up, then cut back to the origin story.",
-   "fit": "rewrite"
+   "was": "Open the animation with a live‑action crisis: show the protagonist’s AI system flashing an error or a countdown timer as something blows up, then cut back to the origin story."
   },
   {
    "id": "R008",
@@ -119,8 +115,7 @@
    ],
    "status": "trial",
    "added": "2026-12-20",
-   "tried_in": [],
-   "fit": "ok"
+   "tried_in": []
   },
   {
    "id": "R009",
@@ -133,8 +128,7 @@
    ],
    "status": "trial",
    "added": "2026-12-20",
-   "tried_in": [],
-   "fit": "ok"
+   "tried_in": []
   }
  ],
  "voice": {

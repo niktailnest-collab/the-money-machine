@@ -199,11 +199,11 @@ def test_rules_must_be_doable_by_the_engine(monkeypatch):
                     {"id": "R8", "area": "script", "rule": "animated receipt for money", "status": "trial", "tried_in": []},
                     {"id": "R1", "area": "hook", "rule": "old", "status": "kept", "tried_in": ["a"]}]}
     monkeypatch.setattr(ai, "generate", lambda p, **k: {"rules": [
-        {"id": "R7", "verdict": "build", "needs": "a drawer prop and a pull-out gesture"},
-        {"id": "R8", "verdict": "rewrite", "rule": "show money with a counter graphic"}]})
+        {"id": "R7", "verdict": "fits", "rule": "a drawer opens", "uses": ["drawer", "open"]},  # no drawer: caught
+        {"id": "R8", "verdict": "fits", "rule": "show money with a counter graphic", "uses": ["counter", "chime"]}]})
     pb = S.fit(pb)
     r7, r8 = pb["rules"][0], pb["rules"][1]
-    assert r7["status"] == "needs_build" and pb["needs_build"][0]["id"] == "R7"
+    assert r7["status"] == "needs_build" and pb["needs_build"][0]["id"] == "R7" and "drawer" in pb["needs_build"][0]["needs"]
     assert r8["rule"] == "show money with a counter graphic" and r8["was"] == "animated receipt for money"
     assert "R7" not in S.shown_ids.__wrapped__(pb) if hasattr(S.shown_ids, "__wrapped__") else True
     assert all(x["id"] != "R7" for x in S.shown(pb, "writer"))  # never sent to the writer
