@@ -279,11 +279,12 @@
     "2026-12-20T11:08:52Z draft",
     "2026-12-20T11:41:36Z judge",
     "2026-12-20T11:52:03Z draft",
-    "2026-12-20T12:25:06Z judge"
+    "2026-12-20T12:25:06Z judge",
+    "2026-12-20T12:35:34Z draft"
    ],
-   "step": "judge",
-   "since": "2026-12-20T12:25:06Z",
-   "run": 50624837187,
+   "step": "draft",
+   "since": "2026-12-20T12:35:34Z",
+   "run": 50625913733,
    "waiting": null,
    "notes": "",
    "kaggle_args": [
@@ -292,7 +293,7 @@
     ""
    ],
    "fails": 0,
-   "auto_rewrites": 2
+   "auto_rewrites": 3
   }
  },
  "offset": 49724889,
