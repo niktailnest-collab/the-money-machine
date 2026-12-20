@@ -25,6 +25,14 @@ last_finish = ""
 last_model = None
 
 
+def _cf():
+    """Cloudflare Workers AI: (token, account id). New names first (owner, 20 Dec 2026: older keys with the plain
+    names already existed), then the old names."""
+    tok = os.environ.get("CF_AI_TOKEN") or os.environ.get("CLOUDFLARE_API_TOKEN")
+    acc = os.environ.get("CF_AI_ACCOUNT_ID") or os.environ.get("CLOUDFLARE_ACCOUNT_ID")
+    return (tok, acc) if tok and acc else (None, None)
+
+
 class AIUnavailable(Exception):
     pass
 
@@ -68,10 +76,10 @@ def models(kind):
             names = [m["id"] for m in r.get("data", []) if not re.search(r"embed|rerank|vision|vl|guard|reward|parse|"
                                                                           r"retriever|clip|safety|coder", m["id"])]
             print(f"[ai] nvidia catalog: {len(names)} chat models, e.g. {names[:12]}", flush=True)
-        elif kind == "cloudflare" and os.environ.get("CLOUDFLARE_API_TOKEN") and os.environ.get("CLOUDFLARE_ACCOUNT_ID"):
-            r = _get(f"https://api.cloudflare.com/client/v4/accounts/{os.environ['CLOUDFLARE_ACCOUNT_ID']}"
+        elif kind == "cloudflare" and _cf()[0]:
+            r = _get(f"https://api.cloudflare.com/client/v4/accounts/{_cf()[1]}"
                      "/ai/models/search?task=Text%20Generation&per_page=100",
-                     {"Authorization": f"Bearer {os.environ['CLOUDFLARE_API_TOKEN']}"})
+                     {"Authorization": f"Bearer {_cf()[0]}"})
             names = [m["name"] for m in r.get("result", []) if "lora" not in m["name"]]
         elif kind == "cohere" and os.environ.get("COHERE_API_KEY"):
             r = _get("https://api.cohere.com/v1/models?endpoint=chat",
@@ -259,7 +267,8 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
         key = {"gemini": "GEMINI_API_KEY", "groq": "GROQ_API_KEY", "openrouter": "OPENROUTER_API_KEY",
                "mistral": "MISTRAL_API_KEY", "github": "GITHUB_MODELS_TOKEN", "local": "LOCAL_LLM_URL",
                "nvidia": "NVIDIA_API_KEY", "cloudflare": "CLOUDFLARE_API_TOKEN", "cohere": "COHERE_API_KEY"}[kind]
-        if not os.environ.get(key):
+        secret = _cf()[0] if kind == "cloudflare" else os.environ.get(key)
+        if not secret:
             continue
         for attempt in range(retries + 1):
             try:
@@ -282,8 +291,8 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
                                          model, prompt, want_json, min(max_tokens, 8000), temperature=temperature)
                 elif kind == "cloudflare":
                     text = _openai_style(f"https://api.cloudflare.com/client/v4/accounts/"
-                                         f"{os.environ['CLOUDFLARE_ACCOUNT_ID']}/ai/v1/chat/completions",
-                                         os.environ[key], model, prompt, want_json, min(max_tokens, 4000),
+                                         f"{_cf()[1]}/ai/v1/chat/completions",
+                                         _cf()[0], model, prompt, want_json, min(max_tokens, 4000),
                                          temperature=temperature)
                 elif kind == "cohere":
                     text = _openai_style("https://api.cohere.ai/compatibility/v1/chat/completions", os.environ[key],
