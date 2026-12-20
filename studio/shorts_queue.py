@@ -92,6 +92,11 @@ def upload(iid, path):
         item.get("disclaimer", "")
     title = item["title"][:85] + " #shorts"
     body = f"{item.get('hook', '')}{link}\n{disc}\n\n#shorts #ai #startup"
+    if not item.get("youtube_id") and item.get("attempt") and not tok:  # an earlier try ended without an id:
+        found = zapier.find_upload(title)                                # look on the channel first (never twice)
+        if found:
+            item.update(status="uploading", youtube_id=found)
+            save(q)
     if item.get("youtube_id"):  # already went up on an earlier try: never post it twice, just finish it
         from studio import zapier
         zapier.finish(item["youtube_id"], title, body, ["AI", "startup", "Shorts"], "public")
@@ -107,6 +112,8 @@ def upload(iid, path):
     def got(v):
         item.update(status="uploading", youtube_id=v)
         save(q)
+    item["attempt"] = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+    save(q)
 
     vid = U.upload_video(tok, path, title, body, ["AI", "startup", "Shorts"], short=True, video_tag=item.get("tag"),
                          on_id=got)
