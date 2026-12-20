@@ -279,8 +279,8 @@ def remake_next(st, slug):
     rm = v.pop("remake", None) or {}
     parts, note = rm.get("parts", []), rm.get("note", "")
     v["inspect_round"] = 1  # (one final check of the new version)
-    if "thumb" in parts:
-        v.pop("thumbs_tag", None)  # (the next cut is followed by new thumbnails; or they're made right now)
+    if "thumb" in parts:  # (the next cut is followed by new thumbnails; or they're made right now)
+        v["prev_thumbs_tag"] = v.pop("thumbs_tag", None) or v.get("prev_thumbs_tag")
     if "film" in parts:
         from studio import writer
         got = writer.revise(slug, note or "Make the weakest scenes clearer and livelier; keep every fact.")
@@ -513,13 +513,17 @@ def count_failure(v, slug):
         # no developer is watching: wait a day and try again (outages and upstream changes often clear by
         # themselves); after 3 such days, give up on this video so the channel keeps moving
         v["stuck_days"] = v.get("stuck_days", 0) + 1
-        if v["stuck_days"] > 3 and v["step"] == "remake" and v.get("film_tag"):
-            # redoing a part of a FINISHED film kept failing: the film comes back as it was, never dropped
+        if v["stuck_days"] > 3 and v["step"] != "upload" and v.get("film_tag") and \
+                (v.get("thumbs_tag") or v.get("prev_thumbs_tag")) and \
+                any(h.endswith(" film_review") for h in v.get("history", [])):
+            # redoing a part of a film the owner already had (Make it again, /change) kept failing: the film comes
+            # back as it was, never dropped
             parts = (v.pop("remake", None) or {}).get("parts", [])
+            v["thumbs_tag"] = v.get("thumbs_tag") or v.pop("prev_thumbs_tag", None)
             v.pop("stuck_days", None)
             v["fails"] = 0
-            say(f"⚠️ {v.get('title', slug)}: redoing {', '.join(parts) or 'it'} kept failing for 3 days, so the film "
-                f"is back as it was. Approve it, or try Make it again later: {SITE}")
+            say(f"⚠️ {v.get('title', slug)}: redoing {', '.join(parts) or 'the changes'} kept failing for 3 days, so "
+                f"the film is back as it was. Approve it, or try Make it again later: {SITE}")
             set_step(v, "film_review", waiting="your OK on the film")
             return
         if v["stuck_days"] > 3 and v["step"] != "upload":  # (an approved film is never dropped: keep trying)

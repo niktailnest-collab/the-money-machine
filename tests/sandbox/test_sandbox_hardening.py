@@ -132,3 +132,19 @@ def test_a_remake_that_hits_the_free_ai_limit_waits_for_it_instead_of_failing(wo
     assert v["step"] == "done", world.steps_of(SLUG)
     assert "waiting_retry" in world.steps_of(SLUG) and world.video(SLUG).get("fails", 0) == 0
     assert not any("failed again" in m or "failed 4 times" in m for m in world.owner_messages())
+
+
+def test_a_film_redo_that_keeps_failing_gives_the_film_back(world):
+    """/change on a finished film whose repaint then failed for 3 days dropped the whole finished film."""
+    world.inbox.append("/make Tony Dinh | TypingMind")
+    asked = {"n": 0}
+
+    def owner(w, slug, v):
+        asked["n"] += 1
+        return [f"/change @{slug} [film] make Tony look more tired"] if asked["n"] == 1 else []
+    world.simulate(24 * 2 * 9, Scenario(owner=owner, plan={"paint": ["success"] + ["fail"] * 40}),
+                   until=lambda w: asked["n"] >= 2)
+    v = world.video(SLUG)
+    assert v["step"] == "film_review" and v.get("thumbs_tag"), world.steps_of(SLUG)
+    assert "stopped" not in world.steps_of(SLUG) and "paint" in world.steps_of(SLUG)[-4:]
+    assert any("back as it was" in m for m in world.owner_messages())
