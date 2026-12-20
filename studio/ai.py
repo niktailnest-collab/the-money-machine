@@ -67,6 +67,7 @@ def models(kind):
             r = _get("https://integrate.api.nvidia.com/v1/models", {"Authorization": f"Bearer {os.environ['NVIDIA_API_KEY']}"})
             names = [m["id"] for m in r.get("data", []) if not re.search(r"embed|rerank|vision|vl|guard|reward|parse|"
                                                                           r"retriever|clip|safety|coder", m["id"])]
+            print(f"[ai] nvidia catalog: {len(names)} chat models, e.g. {names[:12]}", flush=True)
         elif kind == "cloudflare" and os.environ.get("CLOUDFLARE_API_TOKEN") and os.environ.get("CLOUDFLARE_ACCOUNT_ID"):
             r = _get(f"https://api.cloudflare.com/client/v4/accounts/{os.environ['CLOUDFLARE_ACCOUNT_ID']}"
                      "/ai/models/search?task=Text%20Generation&per_page=100",
@@ -319,6 +320,8 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
                 break
             except Exception as e:
                 tried.append(f"{kind}:{model} {type(e).__name__}")
+                if kind in ("nvidia", "cloudflare", "cohere") and "Timeout" in type(e).__name__:
+                    _spent.add((kind, model))  # (a slow free service is skipped for the rest of this run)
                 break
     online = [t for t in tried if not t.startswith("local")]
     quota = online and sum(" HTTP 429" in t for t in online) * 2 >= len(online)
