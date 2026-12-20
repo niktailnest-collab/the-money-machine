@@ -1,12 +1,12 @@
 {
- "made": "2026-12-19",
+ "made": "2026-12-20",
  "ai": "gemini:gemini-3.8-flash",
  "topics": [
   {
    "name": "Jake Van Clief",
-   "product": "ICM Architect Folder / Ace Surfaces Brand Agent",
-   "hook": "Jake Van Clief made $753,000 in just three months by replacing complex AI agent frameworks with a single structured desktop folder.",
-   "why": "He publicly broke down his entire no-framework AI file architecture and workflow in detailed video tutorials and posts, demonstrating massive verified earnings.",
+   "product": "ICM Architect Brand Agent System",
+   "hook": "How a simple folder setup without complex frameworks generated $753K in just three months.",
+   "why": "He shared his exact methodology and numbers in detailed videos and posts explaining how file structures beat complicated AI agent stacks.",
    "urls": [
     "https://www.youtube.com/watch?v=KLRIjQHptxo",
     "https://moderncreator.app/2026-10-10-jake-van-clief-do-you-actually-need-ai-agents-why-i-use-folders-instead",
@@ -16,20 +16,19 @@
   {
    "name": "Ben Cera",
    "product": "Polsia",
-   "hook": "Ben Cera built an AI operating system solo to $10M ARR with zero employees, using 9 AI agents to run operations and close a $30M funding round at a $250M valuation.",
-   "why": "He shared detailed public podcast interviews and case studies explaining the exact autonomous agent setup handling software development, marketing, and sales.",
+   "hook": "Meet the solo founder who built an AI operating system to $10M+ ARR with zero employees and raised $30M at a $250M valuation.",
+   "why": "He detailed in podcast interviews and public posts how he uses nine autonomous AI agents to run coding, sales, and even fundraising.",
    "urls": [
     "https://howtomakemoney.io/cases/polsia-ben-cera-ai-company-builder-solo-founder",
-    "https://podcasts.apple.com/in/podcast/how-he-built-a-$250m-company-with-zero-employees/id1369291464?i=1000770233739&amp%3Bl=kn",
     "https://www.youtube.com/watch?v=bQBXxF_S5_g",
-    "https://www.theaidb.net/blog/polsias-solo-founder-reports-nearly-20m-annual-revenue-run-rate-with-ai-agents"
+    "https://podcasts.apple.com/in/podcast/how-he-built-a-$250m-company-with-zero-employees/id1369291464?i=1000770233739&amp%3Bl=kn"
    ]
   },
   {
    "name": "Riley Brown",
-   "product": "Agent Native Newsletter & AI Workflows",
-   "hook": "AI educator and creator Riley Brown built a dedicated business and audience detailing future-looking practical AI use cases and automated workflow systems.",
-   "why": "He systematically publishes in-depth breakdowns, videos, and newsletters detailing his creator workflows and practical commercial use cases.",
+   "product": "AI Content & Agent Native Workflows",
+   "hook": "How an AI educator built a massive following and business predicting tactical 2027 AI use cases without letting AI write his content.",
+   "why": "He published his detailed framework in articles, interviews, and newsletters outlining specific practical workflows for the upcoming agent economy.",
    "urls": [
     "https://learn.agentnative.inc/p/9-ways-smart-people-will-use-ai-in",
     "https://podimo.com/dk/shows/creator-science/episode/4bfaa380-57c9-5e5d-b300-beae2c404a88",
@@ -39,8 +38,8 @@
   {
    "name": "Danny Postma",
    "product": "HeadshotPro",
-   "hook": "Danny Postma scaled HeadshotPro to $300K per month as a solo founder by riding the early wave of generative AI photo generation.",
-   "why": "His journey, pricing breakdowns, and tech stack are thoroughly documented with real revenue stats in founder interviews and case studies.",
+   "hook": "How an indie maker leveraged Stable Diffusion to scale an automated AI headshot generator to $300K per month as a solo team.",
+   "why": "Postma openly breaks down his revenue numbers, MVP development speed, and transition from early experiments to a multi-million-dollar ARR business.",
    "urls": [
     "https://www.starterstory.com/stories/headshotpro-breakdown",
     "https://www.onepersonunicorn.co/blog/solo-founder-revenue"
@@ -48,9 +47,9 @@
   },
   {
    "name": "Ivan Nedelkovski",
-   "product": "Lancer AI Agent",
-   "hook": "Ivan Nedelkovski automated his entire Upwork sales and proposal process using a custom AI agent named Lancer to hit $10,000 a month.",
-   "why": "He shared transparent revenue figures and the direct operational design of how his AI agent handles client outreach and pipeline management.",
+   "product": "Lancer",
+   "hook": "How a solo freelancer automated his entire client acquisition pipeline to reach $10,000 a month on Upwork using a custom AI agent.",
+   "why": "His story demonstrates a relatable, practical turning point where an autonomous agent transformed manual Upwork prospecting into a predictable revenue stream.",
    "urls": [
     "https://neuex.ai/ai-agent-upwork-sales-10000-month-lancer"
    ]
@@ -58,30 +57,29 @@
   {
    "name": "Cedric Roberge",
    "product": "PepAI",
-   "hook": "College student Cedric Roberge capitalized on a trending biohacking niche to build PepAI with AI tools and generate $50,000 in just seven weeks.",
-   "why": "The case study reveals how a non-technical student used no-code and AI builders to validate and monetize an app rapidly with clear financial milestones.",
+   "hook": "A college student with no iOS coding experience turned a trending biohacking niche into a $50,000 app in just seven weeks using AI.",
+   "why": "Provides a clean student-turned-founder arc showing rapid MVP development and monetization using no-code and AI builder tools.",
    "urls": [
     "https://www.stork.ai/blog/viral-app-blueprint-50k-in-49-days",
-    "https://www.stork.ai/blog/ai-built-this-app-it-made-50k-in-7-weeks",
-    "https://www.stork.ai/blog/he-built-a-50k-app-with-ai"
-   ]
-  },
-  {
-   "name": "Seva Ustinov",
-   "product": "Plurio AI",
-   "hook": "Veteran marketer Seva Ustinov pivoted from traditional performance marketing to create Plurio, scaling the AI agent business to $150K per month.",
-   "why": "He provided an extensive founder interview explaining his transition, product iteration, and marketing channels that generated substantial monthly recurring revenue.",
-   "urls": [
-    "https://www.starterstory.com/stories/plurio-ai"
+    "https://www.stork.ai/blog/ai-built-this-app-it-made-50k-in-7-weeks"
    ]
   },
   {
    "name": "Erik Cupsa",
    "product": "Resumax AI",
-   "hook": "Student founder Erik Cupsa coded Resumax AI in just 23 days of work, reaching 16,500 users and $12,000 in revenue while documenting the entire build on YouTube.",
-   "why": "He documented his exact build-in-public process, timeline, tech stack, and user milestones transparently on YouTube and X.",
+   "hook": "How a student built his first AI SaaS in 23 days, attracted 16,500 users, and made $12,000 while documenting the entire build on YouTube.",
+   "why": "He shared his exact stats, timeline, and journey publicly on social platforms and video logs, capturing the classic transparent indie hacker arc.",
    "urls": [
     "https://x.com/swerikcodes/status/2053584465675366844"
+   ]
+  },
+  {
+   "name": "Seva Ustinov",
+   "product": "Plurio",
+   "hook": "A former performance marketing agency owner leveraged AI agents to build a scalable B2B automation platform reaching $150K per month.",
+   "why": "He publicly detailed his background, product evolution, and revenue breakdown on Starter Story showing how agency knowledge translates to high-MRR AI tools.",
+   "urls": [
+    "https://www.starterstory.com/stories/plurio-ai"
    ]
   }
  ]
