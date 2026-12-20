@@ -82,3 +82,20 @@ def test_builder_keeps_a_good_feature_and_refuses_unsafe_code(monkeypatch, tmp_p
         if os.path.exists(path):
             os.remove(path)
         extras._cache = None
+
+
+def test_builder_finds_a_feature_named_differently_inside(monkeypatch):
+    from studio import builder, ai, doctor
+    from engine import extras
+    path = os.path.join(ROOT, "engine", "extras", "timer_widget.py")
+    answers = iter([{"name": "timer_widget", "type": "effect", "code": GRAPHIC, "demo": {}},  # file says KIND stopwatch
+                    {"shows_the_idea": True, "looks_good": True}])
+    monkeypatch.setattr(ai, "generate", lambda *a, **k: next(answers))
+    monkeypatch.setattr(doctor, "verify", lambda: None)
+    try:
+        feat, why = builder.attempt("a stopwatch", "")
+        assert why is None and feat["name"] == "stopwatch" and feat["type"] == "graphic"
+    finally:
+        if os.path.exists(path):
+            os.remove(path)
+        extras._cache = None

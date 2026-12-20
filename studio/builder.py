@@ -56,6 +56,7 @@ Only standard library math/random/colorsys, numpy and cairocffi; no files, netwo
 draw a real company's logo, a real person or a famous character. At most {max_lines} lines. Make it look good in a
 flat, friendly, modern cartoon style.
 
+The file's KIND / POSE / EFFECT / SOUND value must be the same as "name".
 Return JSON {{"name": "short_snake_case", "type": "graphic|gesture|effect|sound",
  "code": "the whole file", "demo": {{"show": {{...}}}} for a graphic (a sample show), {{}} otherwise,
  "outside_service": "" or the free outside service this truly can't be done without}}"""
@@ -89,8 +90,8 @@ def safe(path, code):
     return None
 
 
-def render(name, kind, demo):
-    """A test picture (or a sound check). Returns (png bytes or None, problem or None)."""
+def render(fname, kind, demo):
+    """A test picture (or a sound check). Returns (png bytes or None, problem or None, (name, kind) found)."""
     import cairocffi as cairo
     import numpy as np
     from engine import extras
@@ -99,15 +100,18 @@ def render(name, kind, demo):
     for m in [m for m in sys.modules if m.startswith("engine.extras.")]:
         del sys.modules[m]
     x = extras.load()
-    group = {"graphic": "graphics", "gesture": "poses", "effect": "effects", "sound": "sounds"}.get(kind)
-    if not group or name not in x.get(group, {}):
-        return None, "the file didn't register its feature (check KIND/POSE/EFFECT/SOUND and DESCRIBE)"
-    mod = x[group][name]
+    # find the feature by its file, whatever it calls itself inside (the AI sometimes names them differently)
+    found = [(g, n, m) for g, d in x.items() for n, m in d.items() if m.__name__ == f"engine.extras.{fname}"]
+    if not found:
+        return None, ("the file didn't register a feature: it needs DESCRIBE plus KIND + draw(ctx, show, u), or "
+                      "POSE + HANDS, or EFFECT + draw(ctx, t, u, fw, fh), or SOUND + make(sr, rng)"), None
+    group, name, mod = found[0]
+    kind = {"graphics": "graphic", "poses": "gesture", "effects": "effect", "sounds": "sound"}[group]
     if kind == "sound":
         a = np.asarray(mod.make(24000, np.random.default_rng(1)), dtype=np.float32).ravel()
         if not (0.1 * 24000 <= a.size <= 3.5 * 24000) or not np.isfinite(a).all() or np.abs(a).max() < 0.05:
-            return None, f"sound is not usable (length {a.size / 24000:.2f}s, peak {float(np.abs(a).max()):.2f})"
-        return None, None
+            return None, f"sound is not usable (length {a.size / 24000:.2f}s, peak {float(np.abs(a).max()):.2f})", None
+        return None, None, (name, kind)
     W, H = 1280, 720
     surf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
     ctx = cairo.Context(surf)
@@ -133,10 +137,10 @@ def render(name, kind, demo):
     surf.flush()
     px = np.frombuffer(surf.get_data(), np.uint8)
     if px.reshape(-1, 4)[:, :3].std() < 6:  # (a blank picture never passes, whatever a vision check says)
-        return None, "the test picture is blank: the feature didn't draw anything"
+        return None, "the test picture is blank: the feature didn't draw anything", None
     p = os.path.join("/tmp", f"build_{name}.png")
     surf.write_to_png(p)
-    return open(p, "rb").read(), None
+    return open(p, "rb").read(), None, (name, kind)
 
 
 def attempt(idea, needs, notes=""):
@@ -158,7 +162,9 @@ def attempt(idea, needs, notes=""):
     full = os.path.join(ROOT, path)
     open(full, "w", encoding="utf-8").write(code)
     try:
-        png, why = render(name, kind, r.get("demo"))
+        png, why, got = render(name, kind, r.get("demo"))
+        if got:
+            name, kind = got
         if not why:
             why = doctor.verify()
         if not why and png:
@@ -173,7 +179,7 @@ def attempt(idea, needs, notes=""):
     from engine import extras as X
     X._cache = None
     return {"name": name, "type": kind, "path": path, "describe": getattr(X.load()[{"graphic": "graphics",
-            "gesture": "poses", "effect": "effects", "sound": "sounds"}[kind]][name], "DESCRIBE", "")}, None
+            "gesture": "poses", "effect": "effects", "sound": "sounds"}[kind]].get(name), "DESCRIBE", "")}, None
 
 
 def main(idea_text=None):

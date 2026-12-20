@@ -179,9 +179,7 @@
    "id": "R009",
    "idea": "Place a \"Toolbox Moment\" at roughly 2:00 min where the animated character opens a drawer and pulls out the AI tool they’ll adopt, accompanied by a 5‑second on‑screen spec sheet.",
    "needs": "drawer prop animation (new object)",
-   "tries": 1,
-   "last_problem": "the file didn't register its feature (check KIND/POSE/EFFECT/SOUND and DESCRIBE)"
+   "state": "open"
   }
- ],
- "built_day": "2026-12-20"
+ ]
 }
