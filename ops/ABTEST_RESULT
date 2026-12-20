@@ -1,34 +1,8 @@
-2026-12-20T14:42:42
-typingmind: FAILED HTTPError {
+2026-12-20T14:47:31
+reach: FAILED HTTPError {
   "error": {
-    "code": 400,
-    "message": "The query is not supported. Check the documentation at https://developers.google.com/youtube/analytics/v2/available_reports for a list of supported queries.",
-    "errors": [
-      {
-        "message": "The query is not supported. Check the documentation at https://developers.google.com/youtube/analytics/v2/available_reports for a list of supported q
-  metrics views,impressions,impressionsClickThroughRate: FAILED {
-  "error": {
-    "code": 400,
-    "message": "Unknown identifier (impressions) given in field parameters.metrics.",
-    "errors": [
-      {
-        "message": "Unknown identifier (impressions) given in field parameters.metrics.",
-        "domain": "global",
-        "reason": "invalid"
-      }
-    
-  metrics videoThumbnailImpressions: FAILED {
-  "error": {
-    "code": 400,
-    "message": "The query is not supported. Check the documentation at https://developers.google.com/youtube/analytics/v2/available_reports for a list of supported queries.",
-    "errors": [
-      {
-        "message": "The query is not supported. Check the documentati
-  metrics videoThumbnailImpressionsClickRate: FAILED {
-  "error": {
-    "code": 400,
-    "message": "The query is not supported. Check the documentation at https://developers.google.com/youtube/analytics/v2/available_reports for a list of supported queries.",
-    "errors": [
-      {
-        "message": "The query is not supported. Check the documentati
-  metrics views,averageViewPercentage: OK []
+    "code": 403,
+    "message": "YouTube Reporting API has not been used in project 757154178303 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubereporting.googleapis.com/overview?project=757154178303 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
+    "statu
+typingmind: impressions, click %, watch % = (0, 0, 0)
+typingmind-trailer: impressions, click %, watch % = (0, 0, 0)
