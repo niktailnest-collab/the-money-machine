@@ -223,5 +223,24 @@ def main():
         notify.telegram("\n".join(news))
 
 
+def check():
+    """Can we read the numbers the tests need? Writes ops/ABTEST_RESULT (numbers only)."""
+    from studio import variety
+    from studio.analytics import token
+    tok, out = token(), [datetime.datetime.utcnow().isoformat(timespec="seconds")]
+    for v in variety.load_ledger()["videos"]:
+        if v.get("youtube_id"):
+            try:
+                out.append(f"{v['slug']}: impressions, click %, watch % = "
+                           f"{reach(tok, v['youtube_id'], day(v.get('published') or v['made']), datetime.date.today())}")
+            except Exception as e:
+                out.append(f"{v['slug']}: FAILED {type(e).__name__} {str(getattr(e, 'code', ''))} {str(e)[:150]}")
+    open(os.path.join(ROOT, "ops", "ABTEST_RESULT"), "w").write("\n".join(out) + "\n")
+
+
 if __name__ == "__main__":
-    main()
+    if "check" in open(os.path.join(ROOT, "ops", "ABTEST")).read() if os.path.exists(os.path.join(ROOT, "ops", "ABTEST")) \
+            and os.environ.get("GITHUB_EVENT_NAME") == "push" else False:
+        check()
+    else:
+        main()

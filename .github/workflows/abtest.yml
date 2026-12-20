@@ -43,9 +43,10 @@ jobs:
           ZAPIER_MCP_URL: ${{ secrets.ZAPIER_MCP_URL }}
           ZAPIER_MCP_TOKEN: ${{ secrets.ZAPIER_MCP_TOKEN }}
           GH_TOKEN: ${{ github.token }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
         run: python studio/abtest.py
       - name: Save
         run: |
           git config user.name "money-machines-bot"; git config user.email "bot@users.noreply.github.com"
-          git add data/videos.json; for f in data/title_lessons.json data/thumb_lessons.json; do [ -f $f ] && git add $f; done
+          git add data/videos.json; [ -f ops/ABTEST_RESULT ] && git add ops/ABTEST_RESULT; for f in data/title_lessons.json data/thumb_lessons.json; do [ -f $f ] && git add $f; done
           bash .github/push.sh "Thumbnail and title tests $(date -u +%F)"
