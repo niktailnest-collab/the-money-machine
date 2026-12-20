@@ -260,15 +260,16 @@
    "name": "Ben Cera",
    "product": "Polsia",
    "kind": "long",
-   "title": "Ben Cera (Polsia)",
+   "title": "How Ben Cera Built an AI Co-Founder in 3 Years",
    "history": [
     "2026-12-20T00:08:00Z research",
     "2026-12-20T00:32:28Z draft",
-    "2026-12-20T01:13:18Z judge"
+    "2026-12-20T01:13:18Z judge",
+    "2026-12-20T01:53:06Z draft"
    ],
-   "step": "judge",
-   "since": "2026-12-20T01:13:18Z",
-   "run": 50563770637,
+   "step": "draft",
+   "since": "2026-12-20T01:53:06Z",
+   "run": 50567298875,
    "waiting": null,
    "notes": "",
    "kaggle_args": [
@@ -276,7 +277,8 @@
     "",
     ""
    ],
-   "fails": 0
+   "fails": 0,
+   "auto_rewrites": 1
   }
  },
  "offset": 49724888,
