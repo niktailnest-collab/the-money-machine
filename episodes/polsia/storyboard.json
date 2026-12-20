@@ -212,7 +212,7 @@
    "spk": "narr",
    "text": "On one side, the standard cost of a minimum viable product: up to one hundred fifty thousand dollars. On the other, a Polsia subscription: forty-nine dollars.",
    "sub": "On one side, the standard cost of a minimum viable product: up to $150,000. On the other, a Polsia subscription: $49.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C047",
@@ -224,7 +224,7 @@
    "spk": "narr",
    "text": "Ben Cera watches a dashboard of over three thousand autonomously operated businesses.",
    "sub": "Ben Cera watches a dashboard of over 3,000 autonomously operated businesses.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C255"
@@ -273,7 +273,7 @@
    "spk": "narr",
    "text": "Ben had the pedigree. An engineering degree from Columbia and a career in quantitative trading at Barclays.",
    "sub": "Ben had the pedigree. An engineering degree from Columbia and a career in quantitative trading at Barclays.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C203"
@@ -284,7 +284,7 @@
    "spk": "narr",
    "text": "He was Employee #two at CloudKitchens and co-founded Future Foods with Travis Kalanick.",
    "sub": "He was Employee #2 at CloudKitchens and co-founded Future Foods with Travis Kalanick.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C210",
@@ -334,7 +334,7 @@
    "spk": "narr",
    "text": "In high-stakes environments, a prototype could take six months and two hundred thousand dollars.",
    "sub": "In high-stakes environments, a prototype could take 6 months and $200,000.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C069"
@@ -392,7 +392,7 @@
    "spk": "narr",
    "text": "But the tools for building were changing faster than the businesses themselves.",
    "sub": "But the tools for building were changing faster than the businesses themselves.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": []
   },
@@ -401,7 +401,7 @@
    "spk": "narr",
    "text": "Ben didn't start with a whiteboard or a business plan. He started with a laptop in the passenger seat.",
    "sub": "Ben didn't start with a whiteboard or a business plan. He started with a laptop in the passenger seat.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C235"
@@ -465,7 +465,7 @@
    "spk": "narr",
    "text": "Tasks that used to take an entire afternoon were collapsing into minutes.",
    "sub": "Tasks that used to take an entire afternoon were collapsing into minutes.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C014"
@@ -517,7 +517,7 @@
    "spk": "narr",
    "text": "Every prompt had to stay disciplined, or the model would drift into complex workarounds that derailed the build.",
    "sub": "Every prompt had to stay disciplined, or the model would drift into complex workarounds that derailed the build.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C016"
@@ -567,7 +567,7 @@
    "spk": "narr",
    "text": "It was the fastest prototype of his life, but the high was temporary.",
    "sub": "It was the fastest prototype of his life, but the high was temporary.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C017"
@@ -598,7 +598,7 @@
    "spk": "narr",
    "text": "Generating the code was the easy part.",
    "sub": "Generating the code was the easy part.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C018"
@@ -620,7 +620,7 @@
    "spk": "narr",
    "text": "Instead of being blocked by syntax, he was suddenly stuck having to stitch together six or more external services just to get live.",
    "sub": "Instead of being blocked by syntax, he was suddenly stuck having to stitch together six or more external services just to get live.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C018"
@@ -651,7 +651,7 @@
    "spk": "narr",
    "text": "But as the tools grew, the fragmentation of the ecosystem became a new kind of prison.",
    "sub": "But as the tools grew, the fragmentation of the ecosystem became a new kind of prison.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C018"
@@ -662,7 +662,7 @@
    "spk": "narr",
    "text": "Ben had a prototype, but he was hitting a wall.",
    "sub": "Ben had a prototype, but he was hitting a wall.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C018"
@@ -713,7 +713,7 @@
    "spk": "narr",
    "text": "He was trapped in the gap between a demo and a business.",
    "sub": "He was trapped in the gap between a demo and a business.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C018"
@@ -764,7 +764,7 @@
    "spk": "narr",
    "text": "Every day spent tweaking the stack is a day spent losing customer relationships.",
    "sub": "Every day spent tweaking the stack is a day spent losing customer relationships.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C024"
@@ -795,7 +795,7 @@
    "spk": "narr",
    "text": "That mental shift can eat thirty to forty-five minutes of deep focus every time it happens.",
    "sub": "That mental shift can eat 30 to 45 minutes of deep focus every time it happens.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C140"
@@ -835,7 +835,7 @@
    "spk": "narr",
    "text": "In real-world tasks, some studies show AI tools can actually increase completion time by nineteen percent.",
    "sub": "In real-world tasks, some studies show AI tools can actually increase completion time by 19%.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C141"
@@ -886,7 +886,7 @@
    "spk": "narr",
    "text": "CB Insights found that over a third of startup collapses happen for one reason: building something the market never wanted.",
    "sub": "CB Insights found that over a third of startup collapses happen for one reason: building something the market never wanted.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C015"
@@ -908,7 +908,7 @@
    "spk": "narr",
    "text": "But the gap between a 'working prototype' and a 'running business' was still too wide.",
    "sub": "But the gap between a 'working prototype' and a 'running business' was still too wide.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C018"
@@ -919,7 +919,7 @@
    "spk": "narr",
    "text": "Ben stopped building a bridge between apps and started building a system to replace the builder.",
    "sub": "Ben stopped building a bridge between apps and started building a system to replace the builder.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C019"
@@ -959,7 +959,7 @@
    "spk": "narr",
    "text": "Polsia was designed to take a concept and turn it into a build‑ready system with development mapping and launch strategies in one session.",
    "sub": "Polsia was designed to take a concept and turn it into a build‑ready system with development mapping and launch strategies in one session.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C026"
@@ -1010,7 +1010,7 @@
    "spk": "narr",
    "text": "The system could transform wireframes into working software, removing the need for Ben to hire developers or learn React.",
    "sub": "The system could transform wireframes into working software, removing the need for Ben to hire developers or learn React.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C042"
@@ -1061,7 +1061,7 @@
    "spk": "narr",
    "text": "The goal was to stop the founder from being the bottleneck for everything that keeps a business functioning.",
    "sub": "The goal was to stop the founder from being the bottleneck for everything that keeps a business functioning.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C023"
@@ -1114,7 +1114,7 @@
    "spk": "narr",
    "text": "Polsia now handled the full cycle: building features, managing the servers, and refining the product based on usage data.",
    "sub": "Polsia now handled the full cycle: building features, managing the servers, and refining the product based on usage data.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C027"
@@ -1143,7 +1143,7 @@
    "spk": "narr",
    "text": "But a perfect product is a dead product if it never hits the market.",
    "sub": "But a perfect product is a dead product if it never hits the market.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C024"
@@ -1154,7 +1154,7 @@
    "spk": "narr",
    "text": "Ben hit the switch. Polsia went live.",
    "sub": "Ben hit the switch. Polsia went live.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C205"
@@ -1205,7 +1205,7 @@
    "spk": "narr",
    "text": "The price was forty-nine dollars per month.",
    "sub": "The price was $49 per month.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C117"
@@ -1214,8 +1214,8 @@
   {
    "id": "E07",
    "spk": "leo",
-   "text": "Why forty-nine dollars? Why not more?",
-   "sub": "Why $49? Why not more?",
+   "text": "Why that price? Why not more?",
+   "sub": "Why that price? Why not more?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -1236,7 +1236,7 @@
    "spk": "narr",
    "text": "The system didn't just sell a tool; it provided the business plan and automated marketing.",
    "sub": "The system didn't just sell a tool; it provided the business plan and automated marketing.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C117"
@@ -1277,7 +1277,7 @@
    "spk": "narr",
    "text": "For onboarding users, getting through the initial setup took just eleven seconds.",
    "sub": "For onboarding users, getting through the initial setup took just eleven seconds.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C248"
@@ -1328,7 +1328,7 @@
    "spk": "narr",
    "text": "Ben didn't have to guess. The system executed continuous development cycles based on real usage patterns.",
    "sub": "Ben didn't have to guess. The system executed continuous development cycles based on real usage patterns.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C029"
@@ -1368,7 +1368,7 @@
    "spk": "narr",
    "text": "Revenue was flowing, and the \"AI co-founder\" was paying for itself.",
    "sub": "Revenue was flowing, and the \"AI co-founder\" was paying for itself.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C205"
@@ -1379,7 +1379,7 @@
    "spk": "narr",
    "text": "But the real test wasn't the launch—it was the scale.",
    "sub": "But the real test wasn't the launch—it was the scale.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": []
   },
@@ -1388,7 +1388,7 @@
    "spk": "narr",
    "text": "Ben looks at a dashboard showing three thousand active businesses running on Polsia.",
    "sub": "Ben looks at a dashboard showing 3,000 active businesses running on Polsia.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C255"
@@ -1428,7 +1428,7 @@
    "spk": "narr",
    "text": "Polsia now automates the full stack: strategy, product development, marketing, and customer ops.",
    "sub": "Polsia now automates the full stack: strategy, product development, marketing, and customer ops.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C112"
@@ -1494,7 +1494,7 @@
    "spk": "narr",
    "text": "He didn't build a tool to write code; he built a system to kill that overhead.",
    "sub": "He didn't build a tool to write code; he built a system to kill that overhead.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C028",
@@ -1546,7 +1546,7 @@
    "spk": "narr",
    "text": "The main question wasn't about the tech, but if a solo founder could actually eliminate the team.",
    "sub": "The main question wasn't about the tech, but if a solo founder could actually eliminate the team.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C112"
@@ -1586,7 +1586,7 @@
    "spk": "narr",
    "text": "The payoff is a business that runs itself, leaving the human to be the architect.",
    "sub": "The payoff is a business that runs itself, leaving the human to be the architect.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": []
   },
@@ -1595,7 +1595,7 @@
    "spk": "narr",
    "text": "A split screen appears: the high cost of a traditional team versus a forty-nine dollars subscription.",
    "sub": "A split screen appears: the high cost of a traditional team versus a $49 subscription.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C117"
@@ -1606,7 +1606,7 @@
    "spk": "narr",
    "text": "The traditional costs fade away, leaving only the forty-nine dollars price and the dashboard of three thousand businesses.",
    "sub": "The traditional costs fade away, leaving only the $49 price and the dashboard of 3,000 businesses.",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": [
     "C117",
@@ -1618,7 +1618,7 @@
    "spk": "narr",
    "text": "Who should we follow next?",
    "sub": "Who should we follow next?",
-   "ex": 0.65,
+   "ex": 0.6,
    "cfg": 0.35,
    "src": []
   }
@@ -4252,6 +4252,9 @@
   "R002",
   "R004",
   "R005",
+  "R007",
+  "R008",
+  "R009",
   "R006",
   "R003"
  ],
@@ -4284,16 +4287,15 @@
   "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo"
  ],
  "recap": [
-  "Ben Cera left traditional venture-backed scaling to eliminate administrative bloat.",
-  "He used prompt-based vibe coding to build rapid initial software prototypes.",
-  "Ben recognized that juggling fragmented tools created severe workflow bottlenecks.",
-  "He created Polsia to automate software development, infrastructure, and marketing.",
-  "Ben launched Polsia at $49 per month and generated immediate revenue on day one.",
-  "The platform scaled to autonomously manage and operate over 3,000 businesses."
+  "Ben engineered an AI system called Polsia that replaces an entire startup team.",
+  "He used “vibe coding” to prototype a product in a car with only a laptop and API.",
+  "He built Polsia to automate design, development, deployment, marketing and support.",
+  "He launched the platform for $49 a month and generated revenue from day one.",
+  "Polsia now runs over 3,000 autonomous businesses, eliminating founder‑level overhead."
  ],
  "trailer": {
-  "hook": "He built an AI co-founder for $49 a month",
-  "end": "How he replaced his team with AI",
+  "hook": "He replaced his startup team with an AI.",
+  "end": "How he built it: full story on our channel",
   "segments": [
    [
     [
@@ -4302,38 +4304,38 @@
     ],
     "crop",
     0.5,
-    "The Setup"
+    "The Startup Veteran"
    ],
    [
     [
-     "B21",
-     "B22"
+     "B11",
+     "B12"
     ],
     "crop",
     0.5,
-    "The Problem"
+    "The Coding Trap"
    ],
    [
     [
-     "F01",
-     "F02"
+     "F15",
+     "F16"
     ],
     "crop",
     0.5,
-    "The Result"
+    "The Final Result"
    ]
   ],
-  "clarity": 4.0
+  "clarity": 3.0
  },
  "short": {
-  "hook": "Ben Cera runs 3,000 businesses alone.",
-  "end": "How does one person run 3,000 businesses?",
+  "hook": "Ben Cera built 3,000 businesses alone.",
+  "end": "How exactly did he do it?",
   "lines": [
    {
     "id": "S01",
     "spk": "narr",
-    "text": "Ben Cera runs three thousand businesses alone.",
-    "sub": "Ben Cera runs 3,000 businesses alone.",
+    "text": "Ben Cera built three thousand businesses alone.",
+    "sub": "Ben Cera built 3,000 businesses alone.",
     "ex": 0.6,
     "cfg": 0.35,
     "src": []
@@ -4341,8 +4343,8 @@
    {
     "id": "S02",
     "spk": "narr",
-    "text": "He has a Columbia engineering degree.",
-    "sub": "He has a Columbia engineering degree.",
+    "text": "He had a Columbia degree and Barclays trading career.",
+    "sub": "He had a Columbia degree and Barclays trading career.",
     "ex": 0.6,
     "cfg": 0.35,
     "src": []
@@ -4350,59 +4352,32 @@
    {
     "id": "S03",
     "spk": "narr",
-    "text": "He was Employee #two at CloudKitchens.",
-    "sub": "He was Employee #2 at CloudKitchens.",
+    "text": "Standard MVPs cost up to one hundred fifty thousand dollars.",
+    "sub": "Standard MVPs cost up to $150,000.",
     "ex": 0.6,
     "cfg": 0.35,
     "src": []
    },
    {
     "id": "S04",
-    "spk": "narr",
-    "text": "He co-founded Future Foods with Travis Kalanick.",
-    "sub": "He co-founded Future Foods with Travis Kalanick.",
-    "ex": 0.6,
+    "spk": "ben",
+    "text": "I started with a credit card.",
+    "sub": "I started with a credit card.",
+    "ex": 0.75,
     "cfg": 0.35,
     "src": []
    },
    {
     "id": "S05",
     "spk": "narr",
-    "text": "Traditional MVPs cost up to one hundred fifty thousand dollars.",
-    "sub": "Traditional MVPs cost up to $150,000.",
+    "text": "He coded in a car using plain language.",
+    "sub": "He coded in a car using plain language.",
     "ex": 0.6,
     "cfg": 0.35,
     "src": []
    },
    {
     "id": "S06",
-    "spk": "ben",
-    "text": "I was tired of administrative bloat.",
-    "sub": "I was tired of administrative bloat.",
-    "ex": 0.75,
-    "cfg": 0.35,
-    "src": []
-   },
-   {
-    "id": "S07",
-    "spk": "narr",
-    "text": "He started coding in a car.",
-    "sub": "He started coding in a car.",
-    "ex": 0.6,
-    "cfg": 0.35,
-    "src": []
-   },
-   {
-    "id": "S08",
-    "spk": "narr",
-    "text": "He used plain language to build software.",
-    "sub": "He used plain language to build software.",
-    "ex": 0.6,
-    "cfg": 0.35,
-    "src": []
-   },
-   {
-    "id": "S09",
     "spk": "narr",
     "text": "But the AI drifted after ten messages.",
     "sub": "But the AI drifted after 10 messages.",
@@ -4411,10 +4386,37 @@
     "src": []
    },
    {
+    "id": "S07",
+    "spk": "narr",
+    "text": "He had code, but no live business.",
+    "sub": "He had code, but no live business.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S08",
+    "spk": "ben",
+    "text": "Connecting it to live services took weeks.",
+    "sub": "Connecting it to live services took weeks.",
+    "ex": 0.75,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S09",
+    "spk": "narr",
+    "text": "So he built Polsia to replace the team.",
+    "sub": "So he built Polsia to replace the team.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
     "id": "S10",
     "spk": "narr",
-    "text": "He had code, but no business.",
-    "sub": "He had code, but no business.",
+    "text": "It handles code, servers, and marketing.",
+    "sub": "It handles code, servers, and marketing.",
     "ex": 0.6,
     "cfg": 0.35,
     "src": []
@@ -4422,8 +4424,8 @@
    {
     "id": "S11",
     "spk": "narr",
-    "text": "Connecting six services took weeks.",
-    "sub": "Connecting six services took weeks.",
+    "text": "The subscription costs just forty-nine dollars a month.",
+    "sub": "The subscription costs just $49 a month.",
     "ex": 0.6,
     "cfg": 0.35,
     "src": []
@@ -4431,8 +4433,8 @@
    {
     "id": "S12",
     "spk": "ben",
-    "text": "Code is the easy part.",
-    "sub": "Code is the easy part.",
+    "text": "We launched December fifteenth, twenty twenty-five.",
+    "sub": "We launched December 15, 2025.",
     "ex": 0.75,
     "cfg": 0.35,
     "src": []
@@ -4440,8 +4442,8 @@
    {
     "id": "S13",
     "spk": "narr",
-    "text": "So he built Polsia.",
-    "sub": "So he built Polsia.",
+    "text": "It generated revenue from day one.",
+    "sub": "It generated revenue from day one.",
     "ex": 0.6,
     "cfg": 0.35,
     "src": []
@@ -4449,8 +4451,8 @@
    {
     "id": "S14",
     "spk": "narr",
-    "text": "It handles infrastructure and deployment.",
-    "sub": "It handles infrastructure and deployment.",
+    "text": "Now three thousand businesses run on it.",
+    "sub": "Now 3,000 businesses run on it.",
     "ex": 0.6,
     "cfg": 0.35,
     "src": []
@@ -4458,36 +4460,9 @@
    {
     "id": "S15",
     "spk": "narr",
-    "text": "It runs marketing and support.",
-    "sub": "It runs marketing and support.",
+    "text": "How did one man eliminate the team?",
+    "sub": "How did one man eliminate the team?",
     "ex": 0.6,
-    "cfg": 0.35,
-    "src": []
-   },
-   {
-    "id": "S16",
-    "spk": "narr",
-    "text": "It launched on December fifteenth, twenty twenty-five.",
-    "sub": "It launched on December 15, 2025.",
-    "ex": 0.6,
-    "cfg": 0.35,
-    "src": []
-   },
-   {
-    "id": "S17",
-    "spk": "narr",
-    "text": "It made revenue from day one.",
-    "sub": "It made revenue from day one.",
-    "ex": 0.6,
-    "cfg": 0.35,
-    "src": []
-   },
-   {
-    "id": "S18",
-    "spk": "ben",
-    "text": "The barrier is the misconception.",
-    "sub": "The barrier is the misconception.",
-    "ex": 0.75,
     "cfg": 0.35,
     "src": []
    }
@@ -4498,9 +4473,7 @@
      "S01",
      "S02",
      "S03",
-     "S04",
-     "S05",
-     "S06"
+     "S04"
     ],
     "shots": [
      "b01"
@@ -4510,26 +4483,17 @@
       "ben": "left"
      },
      "moods": {
-      "S06": "tired"
-     },
-     "shows": {
-      "S02": {
-       "kind": "icon",
-       "value": "laptop",
-       "label": "Columbia Degree"
-      }
+      "S04": "focused"
      }
     },
     "mood": "hype"
    },
    {
     "lines": [
+     "S05",
+     "S06",
      "S07",
-     "S08",
-     "S09",
-     "S10",
-     "S11",
-     "S12"
+     "S08"
     ],
     "shots": [
      "c07"
@@ -4539,23 +4503,13 @@
       "ben": "centre"
      },
      "moods": {
-      "S12": "focused"
+      "S08": "worried"
      },
      "shows": {
-      "S07": {
-       "kind": "icon",
-       "value": "laptop",
-       "label": "Car Coding"
-      },
-      "S09": {
+      "S06": {
        "kind": "chart_down",
        "value": "10",
        "label": "Message Limit"
-      },
-      "S10": {
-       "kind": "icon",
-       "value": "bug",
-       "label": "Integration Gap"
       }
      }
     },
@@ -4563,12 +4517,10 @@
    },
    {
     "lines": [
-     "S13",
-     "S14",
-     "S15",
-     "S16",
-     "S17",
-     "S18"
+     "S09",
+     "S10",
+     "S11",
+     "S12"
     ],
     "shots": [
      "d02"
@@ -4578,24 +4530,35 @@
       "ben": "right"
      },
      "moods": {
-      "S18": "proud"
+      "S12": "proud"
      },
      "shows": {
-      "S13": {
-       "kind": "icon",
-       "value": "rocket",
-       "label": "Polsia Launch"
-      },
-      "S15": {
-       "kind": "icon",
-       "value": "users",
-       "label": "Auto-Marketing"
+      "S11": {
+       "kind": "counter",
+       "value": "49",
+       "label": "Monthly Cost"
       }
+     }
+    },
+    "mood": "hype"
+   },
+   {
+    "lines": [
+     "S13",
+     "S14",
+     "S15"
+    ],
+    "shots": [
+     "b09"
+    ],
+    "scene": {
+     "who": {
+      "ben": "centre"
      }
     },
     "mood": "hype"
    }
   ],
-  "clarity": 4.0
+  "clarity": 2.0
  }
 }

@@ -1,5 +1,5 @@
 {
- "made": "2026-12-20T13:10:56.322371+00:00",
+ "made": "2026-12-20T13:39:02.310330+00:00",
  "recipe": {
   "structure": "then_and_now",
   "voice_of_story": "narrator",
@@ -96,9 +96,7 @@
   "round": 1,
   "key": "4ae0ef275cb4"
  },
- "problems": [
-  "chapter 5: numbers without a cited fact: Why $49? Why not more?"
- ],
+ "problems": [],
  "chapter_problems": {
   "0": [],
   "1": [
@@ -109,15 +107,12 @@
   "3": [
    "nobody asks how / why / what it cost: the companion should press for specifics"
   ],
-  "4": [
-   "numbers without a cited fact: Why $49? Why not more?"
-  ],
+  "4": [],
   "5": []
  },
  "notes": [
   "uses only 1 of the 4 planned facts",
   "repeated line: The drift?",
-  "nobody asks how / why / what it cost: the companion should press for specifics",
-  "numbers without a cited fact: Why $49? Why not more?"
+  "nobody asks how / why / what it cost: the companion should press for specifics"
  ]
 }
