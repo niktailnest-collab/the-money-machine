@@ -89,8 +89,25 @@ def clean_scene(sc):
     shows = sc.get("shows") if isinstance(sc.get("shows"), dict) else {}
     out["shows"] = {l: v for l, v in shows.items() if isinstance(v, dict) and v.get("kind") in SH.KINDS}
     from engine import extras
+    X = extras.load()
     fx = sc.get("effects") if isinstance(sc.get("effects"), dict) else {}  # (the studio's own built effects)
-    out["effects"] = {l: v for l, v in fx.items() if isinstance(v, str) and v in extras.load()["effects"]}
+    out["effects"], out["effect_labels"] = {}, {}
+    for l, v in fx.items():  # {line: "name"} or {line: {"name": ..., "label": "short words"}}
+        name = v.get("name") if isinstance(v, dict) else v
+        if isinstance(name, str) and name in X["effects"]:
+            out["effects"][l] = name
+            lab = v.get("label") if isinstance(v, dict) else None
+            if isinstance(lab, str) and lab.strip():
+                out["effect_labels"][l] = lab.strip()[:40]
+    props = sc.get("props") if isinstance(sc.get("props"), dict) else {}
+    out["props"] = {}
+    for l, v in props.items():  # {line: "coffee"} or {line: {"name": "coffee", "who": actor, "at": "hand"|"desk"}}
+        v = {"name": v} if isinstance(v, str) else v
+        if isinstance(v, dict) and isinstance(v.get("name"), str) and v["name"] in X["props"]:
+            out["props"][l] = {"name": v["name"], **({"who": v["who"]} if isinstance(v.get("who"), str) else {}),
+                               **({"at": v["at"]} if v.get("at") in ("hand", "desk") else {})}
+    if not (isinstance(sc.get("transition"), str) and sc["transition"] in X["transitions"]):
+        out.pop("transition", None)
     return out
 
 
@@ -173,6 +190,8 @@ class Scene:
         self.windows = self._show_windows()
         self.shots = self._direct()
         ins = sc.get("insert")
+        from engine import extras
+        self.transition = extras.load()["transitions"].get(sc.get("transition") or "")
         self.insert = ins if isinstance(ins, dict) and isinstance(ins.get("kind"), str) and ins["kind"] in INSERTS else None
         if self.insert and self.insert["kind"] == "text" and len(str(self.insert.get("value", "")).split()) > 6:
             self.insert = None  # (a long quote on screen only repeats the caption under it: the actors play it)
@@ -210,6 +229,52 @@ class Scene:
                 return extras.load()["effects"].get(name), (t - vs) / max(0.3, ve - vs)
         return None
 
+    def effect_label(self, t):
+        for lid, vs, ve in self.lines:
+            if self.sc.get("effects", {}).get(lid) and vs - 0.1 <= t < ve:
+                return self.sc.get("effect_labels", {}).get(lid, "")
+        return ""
+
+    def held_time(self, t):
+        """The moment the picture shows: an effect with HOLD (a freeze-frame) stops the picture at that point of
+        its line until the line ends (captions and the effect itself go on)."""
+        fx = self.effect_at(t)
+        hold = getattr(fx[0], "HOLD", None) if fx and fx[0] is not None else None
+        if isinstance(hold, (int, float)) and not isinstance(hold, bool) and 0 <= hold < 1 and fx[1] > hold:
+            lid, vs, ve = next(((l, a, b) for l, a, b in self.lines if a - 0.1 <= t < b), (None, t, t))
+            return vs + hold * max(0.3, ve - vs)
+        return t
+
+    def cut(self):
+        """When this scene's picture takes over from the one before: the film (studio/film.py) fades scenes in just
+        before their start; Director.scene_at (trailers, Shorts) switches 0.7 s early, or here when the scene has
+        a transition, so the switch is hidden under it."""
+        return self.t0 - 0.1 if self.transition is not None else self.t0 - 0.7
+
+    def transition_window(self):
+        if self.transition is None:
+            return None
+        d = getattr(self.transition, "DURATION", 0.8)
+        d = min(1.5, max(0.3, d)) if isinstance(d, (int, float)) else 0.8
+        return self.cut() - d / 2, self.cut() + d / 2
+
+    def prop_for(self, aid, t):
+        """The workshop prop this actor holds (or has on their desk) at time t: from the line it is given on until
+        the scene ends or another prop replaces it. Given to the speaker (narration: the main actor) unless
+        "who" says otherwise. ("*" as the line: the whole scene.)"""
+        props, cur = self.sc.get("props") or {}, None
+        if "*" in props and props["*"].get("who", self.main) == aid:
+            cur = props["*"]
+        for lid, vs, ve in self.lines:
+            p = props.get(lid)
+            if not p or vs - 0.1 > t:
+                continue
+            spk = self.spk.get(lid)
+            who = p.get("who") if p.get("who") in self.actors else spk if spk in self.actors else self.main
+            if who == aid:
+                cur = p
+        return cur
+
     def show_at(self, t):
         return next(((w0, w1, sh) for w0, w1, sh in self.windows if w0 <= t < w1), None)
 
@@ -227,6 +292,14 @@ class Scene:
             m = extras.load()["effects"].get(self.sc.get("effects", {}).get(lid) or "")
             if m is not None and isinstance(getattr(m, "SFX", None), str):
                 ev.append((vs, m.SFX))
+        for lid, vs, ve in self.lines:  # a prop's sound when it is first handed over
+            p = (self.sc.get("props") or {}).get(lid)
+            m = extras.load()["props"].get(p["name"]) if p else None
+            if m is not None and isinstance(getattr(m, "SFX", None), str):
+                ev.append((vs, m.SFX))
+        tw = self.transition_window()
+        if tw and isinstance(getattr(self.transition, "SFX", None), str):
+            ev.append((max(0.0, tw[0]), self.transition.SFX))
         if self.insert:
             ev.append((self.t0 + 0.05, {"number": "chime", "date": "paper", "phone": "ping"}.get(
                 self.insert["kind"], "click")))
@@ -310,6 +383,9 @@ class Scene:
         return z, min(1 - hw, max(hw, cx)), min(1 - hh, max(hh, cy))
 
     # ------------------------------------------------------------ drawing
+    def line_start(self, lid):
+        return next((vs for l, vs, ve in self.lines if l == lid), self.t0)
+
     def line_before(self, lid):
         ids = [l[0] for l in self.lines]
         i = ids.index(lid) if lid in ids else 0
@@ -328,6 +404,9 @@ class Scene:
         a = self.actors[aid]
         if lid is not None and (spk == aid or (spk not in self.actors and aid == self.main)):
             seq = [p for p in (acts.get(lid) or []) if p in POSE_NAMES][:4]
+            pr = self.prop_for(aid, self.line_start(lid))
+            if not seq and pr and pr.get("at", "desk" if a["seated"] else "hand") == "hand" and "hold_up" in POSE_NAMES:
+                seq = ["hold_up"]  # (showing what they hold, when the line has no gesture of its own)
             if not seq:
                 seq = ["type"] if a["seated"] and spk != aid else \
                     [TALK_POSES[h32(lid, k) % 3] for k in range(1 + int(max(0.0, dur) // 2.5))][:3]
@@ -376,9 +455,16 @@ class Scene:
                 pose["lx"] += math.sin(walk) * 26
                 pose["ry"] -= math.sin(walk) * 22
                 pose["rx"] -= math.sin(walk) * 26
+            pr = self.prop_for(aid, t)
+            from engine import extras
+            pm = extras.load()["props"].get(pr["name"]) if pr else None
+            at = (pr.get("at") or ("desk" if a["seated"] else "hand")) if pm else ""
+            if at == "desk" and not a["seated"]:
+                at = "hand"  # (no desk to put it on)
             st = P.State(pose=pose, emotion=self.mood_for(aid, lid), facing=a["facing"], walk=walk,
                          legs=not a["seated"],
-                         prop="phone" if self.sc.get("screen") == "phone" and not a["seated"] and spk != aid else "")
+                         prop=(lambda m: lambda c, px, py, k: m.draw(c, px, py, k, t))(pm) if at == "hand" else
+                         "phone" if self.sc.get("screen") == "phone" and not a["seated"] and spk != aid else "")
             seed = h32(aid) % 1000
             st.blink = S.blink_at(seed, t)
             st.breath = t * 2 * math.pi / 3.6 + h32(aid) % 7
@@ -417,6 +503,16 @@ class Scene:
                 if scr not in ("none", "phone"):
                     S.laptop(ctx, x * W + a["facing"] * 45 * s, a["y"] * H, 175 * s, t,
                              screen=scr if scr in ("chart", "code") else "blank")
+                if at == "desk":  # a workshop prop standing on the desk, beside the laptop
+                    px = x * W - a["facing"] * min(165 * s, desk_w * 0.36)
+                    S.soft_shadow(ctx, px, a["y"] * H + 2, 50 * s, 8 * s, 0.3)
+                    try:
+                        ctx.save()
+                        pm.draw(ctx, px, a["y"] * H - 40 * s, 0.8 * s, t)
+                        ctx.restore()
+                    except Exception as e:  # (a broken prop never stops a film)
+                        ctx.restore()
+                        print(f"[cartoon] prop failed: {type(e).__name__}", flush=True)
             if self.light:
                 ctx.set_operator(cairo.OPERATOR_ATOP)
                 ctx.set_source_rgba(*self.light)
@@ -511,7 +607,7 @@ class Director:
     def scene_at(self, t):
         cur = None
         for s in self.scenes:
-            if s.t0 - 0.7 <= t:
+            if s.cut() <= t:
                 cur = s
         return cur
 
@@ -528,6 +624,8 @@ class Director:
         ctx.paint()
         if sc is None:
             return _rgb(surf, fw, fh)
+        real_t = t
+        t = sc.held_time(t) if not sc.insert else t  # (a freeze-frame effect holds the picture)
         lid, vs, ve = sc.line_at(t)
         z, cx, cy = sc.camera(t, vertical, sc.spk.get(lid))
         ctx.save()
@@ -563,11 +661,12 @@ class Director:
         ctx.restore()
         if sc.insert:
             sc.draw_insert(ctx, t, fw, fh)
-        fxa = None if sc.insert else sc.effect_at(t)
+        fxa = None if sc.insert else sc.effect_at(real_t)
         if fxa and fxa[0] is not None:  # a workshop effect over the frame (never allowed to stop a film)
             try:
                 ctx.save()
-                fxa[0].draw(ctx, t, min(1.0, max(0.0, fxa[1])), fw, fh)
+                kw = {"label": sc.effect_label(real_t)} if _takes_label(fxa[0]) else {}
+                fxa[0].draw(ctx, real_t, min(1.0, max(0.0, fxa[1])), fw, fh, **kw)
                 ctx.restore()
             except Exception as e:
                 print(f"[cartoon] effect failed: {type(e).__name__}", flush=True)
@@ -579,11 +678,43 @@ class Director:
             ctx.paint()
             # (the animation plays out in the first 2.4 s at most, so a number has landed before the line ends)
             SH.draw(ctx, sh, (t - w0) / 0.35, (t - w0) / min(2.4, max(0.5, w1 - w0)), fw, fh)
+        tr = self.transition_at(real_t)
+        if tr:  # a workshop transition over the cut between two scenes (never allowed to stop a film)
+            try:
+                ctx.save()
+                tr[0].draw(ctx, tr[1], fw, fh)
+                ctx.restore()
+            except Exception as e:
+                ctx.restore()
+                print(f"[cartoon] transition failed: {type(e).__name__}", flush=True)
         return _rgb(surf, fw, fh)
+
+    def transition_at(self, t):
+        """(transition module, progress 0..1) when t is inside a scene's opening transition, else None."""
+        for s in self.scenes:
+            w = s.transition_window()
+            if w and w[0] <= t < w[1]:
+                return s.transition, (t - w[0]) / (w[1] - w[0])
+        return None
 
     def events(self):
         """Every sound effect of the film: [(time, sfx kind)], sorted."""
         return sorted(e for sc in self.scenes for e in sc.events())
+
+
+_LABEL_OK = {}
+
+
+def _takes_label(mod):
+    """Does this workshop effect take a label= (its scene's short words)?"""
+    if mod not in _LABEL_OK:
+        import inspect
+        try:
+            ps = inspect.signature(mod.draw).parameters
+            _LABEL_OK[mod] = "label" in ps or any(p.kind == p.VAR_KEYWORD for p in ps.values())
+        except (TypeError, ValueError):
+            _LABEL_OK[mod] = False
+    return _LABEL_OK[mod]
 
 
 class _LazySet:

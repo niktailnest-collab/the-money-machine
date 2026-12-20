@@ -195,7 +195,7 @@ def clean_story(sb, r):
         who = {a: str(p) for a, p in (sc.get("who") or {}).items() if a in chars and a != "narr"} \
             if isinstance(sc.get("who"), dict) else {}
         who = {a: p if any(w in SPOTS for w in p.lower().replace("-", "_").split()) else "centre" for a, p in who.items()}
-        bl, raw_shows, acts, moods = [], {}, {}, {}
+        bl, raw_shows, acts, moods, extra = [], {}, {}, {}, {}
         for ln in (sc.get("lines") or [])[:6]:
             if not isinstance(ln, dict) or not isinstance(ln.get("line"), str) or not ln["line"].strip():
                 continue
@@ -217,6 +217,9 @@ def clean_story(sb, r):
                 acts[lid] = [p for p in a if p in POSE_NAMES][:2]
             if ln.get("mood") in MOOD_NAMES:
                 moods[lid] = ln["mood"]
+            for k in ("effect", "prop"):  # the studio's own built features (engine/extras), by name
+                if ln.get(k):
+                    extra.setdefault(k + "s", {})[lid] = ln[k]
         if not bl:
             continue
         if not who:  # never an empty room: the story's person is there
@@ -226,6 +229,7 @@ def clean_story(sb, r):
         by_id = {l["id"]: {"line": l["sub"]} for l in lines}
         scene = {"who": dict(list(who.items())[:3]), "acts": acts, "moods": moods,
                  "shows": S.clean_shows(raw_shows, bl, by_id)}
+        scene.update(S.clean_workshop(dict(extra, transition=sc.get("transition")), bl, scene["who"]))
         beats.append({"lines": bl, "shots": [sc["set"]], "scene": {k: v for k, v in scene.items() if v},
                       "mood": "hype"})
     words = sum(len(l["sub"].split()) for l in lines)
@@ -276,7 +280,9 @@ def write_story(sb, note=None, tries=3):
             f"- At least {int(__import__('engine.style', fromlist=['of']).of(sb)['graphics_share'] * 100)}% of "
             "narration lines show a graphic: {\"kind\": counter|chart_up|chart_down|timeline|versus|steps|"
             f"map|icon, \"value\", \"label\", \"items\"}} (icons: {', '.join(SH.ICONS)}); numbers only from that line.\n"
-            + (f"- Features the studio built for itself (graphics go in \"show\" by name): "
+            + (f"- Features the studio built for itself (a graphic goes in a line's \"show\" by its name, a gesture "
+               "in \"act\", an effect in the line's \"effect\": name, a prop in its \"prop\": name, a transition in "
+               "the scene's \"transition\": name; use a few where they fit):\n"
                f"{__import__('engine.extras', fromlist=['describe']).describe()}\n"
                if __import__('engine.extras', fromlist=['describe']).describe() else "") +
             "The hook is the top text for the first seconds (who did what, max 9 words). The end card says what the "

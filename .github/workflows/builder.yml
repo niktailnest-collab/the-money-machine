@@ -1,6 +1,6 @@
 name: Studio builder
 
-# Builds the features the studio learns it needs (a graphic, gesture, effect or sound) as new files in
+# Builds the features the studio learns it needs (a graphic, gesture, effect, sound, prop or transition) as files in
 # engine/extras/, kept only when safe, tested and checked by eye (studio/builder.py). Daily; ops/BUILD = the owner's
 # own idea (/build in Telegram).
 on:

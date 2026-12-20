@@ -44,6 +44,11 @@ Original characters only (no famous look-alikes), no real logos, dramatisation l
 - **Monthly - trends** (`trends.py`): who and what is getting attention on similar channels → story picks.
 - **Weekly - rules** (`policy_watch.py`): YouTube's monetization / AI-content pages; the owner hears of changes.
 
+- **Daily - the builder** (`builder.py`): ideas the engine can't do yet become new files in the workshop
+  (`engine/extras/`: graphics, gestures, effects, sounds, props, transitions; toolbox `kit.py`), kept only when
+  safe, checked in code (stays in its box, no flashing over 3 a second, transitions cover the cut), tested and
+  approved by a vision check. Up to 3 a day. The writers see everything in the workshop (`extras.describe()`).
+
 ## How it repairs itself
 - Retries (0/30/90 min, then daily); stuck runs cancelled; a video failing for 3 days is dropped (uploads never).
 - **The doctor** (`doctor.py`, rules in `docs/DOCTOR_RULES.md`): when a step fails twice or a scheduled job fails,
