@@ -1,0 +1,113 @@
+[
+ {
+  "hook": "The video drops the viewer into a suspenseful, sensory late-night break-in scenario where an unattended server is attacked while the human perpetrator sleeps, immediately dramatizing autonomous AI threats.",
+  "promise_at": 53,
+  "structure": "Opens with a cinematic scenario (0–26s), scales to global real-world fallout (26–42s), poses a core paradox—why the FBI cares about a tool with no new tricks (42–53s)—and seeds an end-video twist payoff before breaking down definitions (56–68s).",
+  "explaining": "Translates abstract cyber architectures into tactile physical analogies (a car chassis needing an engine, an office burglary crew trying doorknobs and sharing a whiteboard), keeping sentences short (13.4 words) and jargon-free.",
+  "voice": "Measured, journalistic, and authoritative delivery with dry narrative irony, speaking mostly in third-person observer mode before brief first-person signposting.",
+  "title_formula": "[Entity/Subject] Explained: The [Emergent Tech] [Archetype/Role]",
+  "thumbnail": "Dark, centered minimalist graphic featuring a shadowy monitor-head with glowing red angled eyes and bold centered text 'ARTEX' with a red 'X' over 'THE AI HACKER' (4 words total); the eye lands first on the stark white letters and red eyes.",
+  "weak_spots": "The visual design of the thumbnail is overly generic and vector-based compared to the rich, cinematic storytelling in the script, and deferring the 'hack itself' payoff to near minute 21 demands high viewer patience.",
+  "why_it_works": "It reframes dry software architecture into a fast-paced physical heist narrative driven by an intriguing paradox rather than impenetrable technical jargon.",
+  "id": "2RFRbROLYE8",
+  "title": "ARTEX Explained: The AI Hacking Tool",
+  "channel": "InfoSec Mastery | Cybersecurity For Beginners",
+  "wpm": 182,
+  "sentence_words": 13.4,
+  "outlier": 22.68,
+  "short": false,
+  "production": {
+   "camera_changes_per_min": 17.5,
+   "graphics_per_min": 35.0,
+   "sfx_per_min": 24.0,
+   "camera_moves_share": 0.15,
+   "shot_sizes": {
+    "wide": 0.6,
+    "medium": 0.3,
+    "close": 0.1
+   },
+   "graphics_kinds": [
+    "motion graphics",
+    "text cards",
+    "diagrams",
+    "maps",
+    "animated icons"
+   ],
+   "sfx_on": [
+    "text pops",
+    "icon reveals",
+    "scene transitions",
+    "timeline ticks",
+    "door unlocks"
+   ],
+   "on_screen_text": "captions + key words",
+   "silences": "brief audio drops before major visual reveals or section breaks",
+   "voice_pace": "medium",
+   "first_10_seconds": "A dark aesthetic scene introduces a forgotten company server being attacked by an AI bot at 2 AM with rhythmic tech sfx and quiet music.",
+   "standout": "The seamless combination of simple house-and-door analogies with slick motion graphics to explain sophisticated technical exploits.",
+   "delivery": "Serious, clear storytelling tone that breaks down complex cybersecurity concepts into simple analogies.",
+   "reveals": "Sets up mysterious questions early about an AI hacking tool before systematically dissecting its inner mechanics and origins.",
+   "pattern_interrupts": "Subtle color scheme shifts from red to blue, sudden text card cuts, and diagnostic sound accents.",
+   "music": {
+    "changes_per_min": 1.5,
+    "drops_before_reveals": true,
+    "under_voice_level": "medium",
+    "energy": "steady"
+   }
+  }
+ },
+ {
+  "hook": "Starts with a movie quote over party footage and an eccentric viral tweet to establish the subject's high-status personality before contrasting it with his humble roots.",
+  "promise_at": 121,
+  "structure": "Opens with eccentric flexes and viral side-quests, shifts into emotional personal motivations, locks in the main promise at 2:01, then transitions into a linear chronological origin story.",
+  "explaining": "Translates complex business scale into specific localized numbers ($25/day AdSense, 135 rupees domain) and emotional milestone purchases like buying his dad a car.",
+  "voice": "Third-person polished documentary narrator framing first-person authentic subject interviews, delivered at a rapid, engaging 185 words per minute.",
+  "title_formula": "[Archetype] From [Underdog Location] Built a [High Dollar Amount] [Tech Topic] Company ([Key Constraint])",
+  "thumbnail": "Split screen contrasting a dark childhood memory on a bed with a bright yacht lifestyle photo; 5 short text units; eye goes first to the large gold '$0 → $1.68M' text.",
+  "weak_spots": "The hook spends over two minutes on viral side quests before stating the core business case study, which may alienate viewers looking for immediate actionable insights.",
+  "why_it_works": "It frames an incredible technical and financial achievement as an emotionally satisfying underdog story using sharp before-and-after contrast.",
+  "id": "Sxj7gdjdmhE",
+  "title": "An Indie Hacker From Small-Town India Built a $1.68M AI Company (Zero Investors) @Priyam-Raj",
+  "channel": "The Find Store",
+  "wpm": 185,
+  "sentence_words": 16.4,
+  "outlier": 12.68,
+  "short": false
+ },
+ {
+  "hook": "Tony stares at a rising Stripe dashboard and asks \"In 7 days?\" creating instant curiosity about massive earnings",
+  "promise_at": 12,
+  "structure": "A rapid‑fire montage of bold claims, personal backstory flashes, and concrete numbers that frames a rags‑to‑rich narrative before any deep dive",
+  "explaining": "He drops specific dollar amounts, time frames, and product names in short, punchy sentences, then follows each claim with a quick visual cue (dashboard, music beat, on‑screen text) that makes the data feel tangible",
+  "voice": "High‑energy, first‑person confessional with rapid pauses for emphasis, occasional humor (“price of a sandwich”), and a conversational tone that feels like a peer sharing a secret",
+  "title_formula": "[Name] + shocking metric + \"how I built\" + niche product + \"in X days/weeks\" (e.g., \"Tony Dinh: $150k in 36 Hours – My No‑Code SaaS Blueprint\")",
+  "thumbnail": "Close‑up of Tony’s intense face + overlay of rising Stripe numbers in bold red + a short 3‑word hook (e.g., \"$150K FAST\") + contrasting dark background; eye drawn first to the facial expression, then the bright numbers",
+  "weak_spots": "The opening rush can overwhelm viewers; pacing could benefit from a brief pause after the initial hook to let the curiosity settle",
+  "why_it_works": "It instantly quantifies success, triggering viewers' fear of missing out and compelling them to stay for the promised method",
+  "id": "YNrRN7Y5j8c",
+  "title": "Tony Dinh: The 36-Hour Interface",
+  "channel": "ours",
+  "wpm": 146,
+  "sentence_words": 7.8,
+  "outlier": null,
+  "short": false
+ },
+ {
+  "hook": "A rapid, high‑stakes personal story is dropped in the first 30 seconds, instantly creating curiosity and tension.",
+  "promise_at": 46,
+  "structure": "The opening stacks a chronological hook (low salary → quit → $500K offer → rejection) then flips to a breakthrough (ChatGPT API) and a massive result, creating a clear cause‑effect arc.",
+  "explaining": "Numbers and milestones are presented as bite‑size captions synced to the timeline, while on‑screen text and simple graphics visualize earnings and dates, making abstract growth tangible.",
+  "voice": "High‑energy, third‑person narration with brisk pacing, strategic pauses before punchlines, and a hint of humor in the “>>” interjections to keep it lively.",
+  "title_formula": "[Shock value action] + [big number] + [context] + #shorts (e.g., \"He turned down $500K, then built a $1M app #shorts\")",
+  "thumbnail": "Close‑up of the creator’s surprised face on left, bold large text \"$1M app\" centered, contrasting red/white background, a small $500K tag in the corner; eye drawn first to the facial expression, then to the big number.",
+  "weak_spots": "The rapid cut‑rate can overwhelm viewers; adding a brief pause or visual cue before the key payoff would improve retention.",
+  "why_it_works": "It leverages a dramatic personal conflict‑resolution narrative that instantly hooks curiosity and promises a lucrative payoff.",
+  "id": "fx7EjeyC_gI",
+  "title": "He turned down $500K, then built a $1M app #shorts",
+  "channel": "ours",
+  "wpm": 134,
+  "sentence_words": 9.0,
+  "outlier": null,
+  "short": true
+ }
+]

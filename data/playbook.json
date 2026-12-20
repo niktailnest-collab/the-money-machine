@@ -89,10 +89,49 @@
    "status": "trial",
    "added": "2026-12-19",
    "tried_in": []
+  },
+  {
+   "id": "R007",
+   "area": "hook",
+   "rule": "Open the animation with a live‑action crisis: show the protagonist’s AI system flashing an error or a countdown timer as something blows up, then cut back to the origin story.",
+   "why": "Top videos hook viewers by putting the highest‑stakes moment in the first 20 seconds, creating immediate tension.",
+   "evidence": [
+    "2RFRbROLYE8",
+    "Sxj7gdjdmhE"
+   ],
+   "status": "trial",
+   "added": "2026-12-20",
+   "tried_in": []
+  },
+  {
+   "id": "R008",
+   "area": "script",
+   "rule": "When a monetary figure is spoken, overlay a quick animated receipt that breaks the amount into everyday equivalents (e.g., “$150 k ≈ 300 coffees”) to make the cost instantly relatable.",
+   "why": "Concrete visual breakdowns of money keep abstract numbers grounded for a general audience.",
+   "evidence": [
+    "2RFRbROLYE8",
+    "Sxj7gdjdmhE"
+   ],
+   "status": "trial",
+   "added": "2026-12-20",
+   "tried_in": []
+  },
+  {
+   "id": "R009",
+   "area": "structure",
+   "rule": "Place a \"Toolbox Moment\" at roughly 2:00 min where the animated character opens a drawer and pulls out the AI tool they’ll adopt, accompanied by a 5‑second on‑screen spec sheet.",
+   "why": "A visual “tool reveal” gives a clear narrative beat that audiences can anticipate and remember.",
+   "evidence": [
+    "2RFRbROLYE8",
+    "Sxj7gdjdmhE"
+   ],
+   "status": "trial",
+   "added": "2026-12-20",
+   "tried_in": []
   }
  ],
  "voice": {
-  "narr_ex": 0.65,
+  "narr_ex": 0.6,
   "char_ex": 0.75
  },
  "memos": [
@@ -103,6 +142,10 @@
   {
    "week": "2026-12-19",
    "memo": "Across the niche, the strongest films hook audiences by pairing relatable, low-budget beginnings with an upfront roadmap in the first 45 seconds. Our first film nailed the financial reality and skepticism, but delaying our core promise until 91 seconds and jumping rapidly between four tools created narrative whiplash. We are keeping our visual breaking-point hooks and everyday physical analogies while testing an explicit early roadmap before 45 seconds. We are also introducing on-screen friction logs whenever software breaks so viewers clearly see what failed and why. Finally, we are adjusting our titles to highlight the real constraints overcome rather than just naming the builder."
+  },
+  {
+   "week": "2026-12-20",
+   "memo": "The best channels start with a high‑stakes, visual crisis and keep viewers hooked with concrete analogies and fast‑moving graphics. We will add a crisis hook, clearer money visuals, and a dedicated tool‑reveal beat to make the story easier to follow. A modest boost in graphics share should match the successful style of top videos without overwhelming production. Existing hook, script‑analogy, and thumbnail rules have proven solid, so we keep them. Our trial titles and structure rules stay on the test list until we have enough data."
   }
  ],
  "empty_weeks": 0
