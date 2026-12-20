@@ -1,47 +1,26 @@
 {
- "made": "2026-12-20T18:31:20Z",
+ "made": "2026-12-20T20:10:57Z",
  "frames": 72,
  "problems": [
   {
-   "tile": 4,
+   "tile": 40,
    "shot": "a01",
    "kind": "anatomy",
-   "what": "The red beanie character is overlapping directly behind the blue shirt character, causing a broken merged body glitch.",
+   "what": "Floating hand appearing from the right edge of the frame",
    "severity": 3
   },
   {
-   "tile": 6,
-   "shot": "a01",
+   "tile": 51,
+   "shot": "c07",
    "kind": "anatomy",
-   "what": "The red beanie character is clipped directly behind the blue shirt character.",
+   "what": "Character in the background is melted/merged into the main character's back",
    "severity": 3
   },
   {
-   "tile": 7,
-   "shot": "a01",
+   "tile": 64,
+   "shot": "d02",
    "kind": "anatomy",
-   "what": "The red beanie character is clipped directly behind the blue shirt character.",
-   "severity": 3
-  },
-  {
-   "tile": 13,
-   "shot": "a04",
-   "kind": "caption",
-   "what": "The speaker tag contains garbled text and a question mark symbol ('BE LEO ?A').",
-   "severity": 2
-  },
-  {
-   "tile": 21,
-   "shot": "a01",
-   "kind": "anatomy",
-   "what": "The red beanie character is clipped directly behind the blue shirt character.",
-   "severity": 3
-  },
-  {
-   "tile": 24,
-   "shot": "a01",
-   "kind": "anatomy",
-   "what": "The red beanie character is clipped directly behind the blue shirt character.",
+   "what": "Character in the background is melted/merged into the main character's back",
    "severity": 3
   }
  ],
