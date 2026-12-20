@@ -1,0 +1,7 @@
+Sun Dec 20 11:15:39 UTC 2026
+nvidia candidates: ['moonshotai/kimi-k3.1-pro', 'z-ai/glm-5.3-flash', 'nvidia/nemotron-3-ultra-550b-a55b']
+  nvidia:moonshotai/kimi-k3.1-pro: FAILED no free AI answered: nvidia:moonshotai/kimi-k3.1-pro TimeoutError
+  nvidia:z-ai/glm-5.3-flash: FAILED no free AI answered: nvidia:z-ai/glm-5.3-flash TimeoutError
+[ai] could not list cloudflare models: HTTPError
+cloudflare candidates: []
+cohere candidates: []
