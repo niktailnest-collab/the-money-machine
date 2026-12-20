@@ -7,7 +7,7 @@ free AI APIs, Zapier, Telegram) with nobody watching. The owner only approves fi
 
 | Type | Per month | Made by |
 |---|---|---|
-| Long film: a real person's present-era AI journey, exactly how they did it | 4: one a week (≥6 days apart) | `screenwriter.py` + the film pipeline |
+| Long film: a real person's present-era AI journey, exactly how they did it | at least 4 a month, one after another | `screenwriter.py` + the film pipeline |
 | Trailer Short (one per film, uploaded with it) | 2 | `trailer.py` |
 | Best-moment Short (at most 1 per film, only if viewer retention shows a truly best moment) | 0–2 | `shorts_plan.py peak` |
 | AI-tool Shorts | paused (`data/settings.json` `tool_shorts`) | `tool_shorts.py` |
@@ -33,7 +33,7 @@ Original characters only (no famous look-alikes), no real logos, dramatisation l
 | Final check | A Kaggle GPU vision AI looks at a moment from every scene, the Short and the thumbnails (people in sets, gibberish, logos, blank frames, faces cut off or covered, captions, words over faces); repaints / re-cuts / remakes thumbnails once by itself; anything left is told to the owner in plain words; never holds a film back | `inspector.py`, `kaggle/inspect` | Kaggle GPU |
 | Thumbnails | 3 options from the film's own sets with the characters drawn big (the emotion and pose of each concept), fact-checked words, AI pick | `thumb_plan.py`, `thumbnail.py` | GitHub |
 | **Owner** | Telegram link → website: watch, pick a thumbnail, Approve / Make it again / No. `/change` notes on a drawn film can change lines, sets (kept empty) and how the characters act (faces, gestures: a new cut only) | `site/`, conductor | phone |
-| Upload | Film + trailer through Zapier to the Money & Machines channel, with the synthetic-content label; never twice. Films go public a week apart (14:00 UTC; YouTube's own scheduled publishing), each trailer Short 24 h after its film (`upload.publish_plan`) | `upload.py`, `zapier.py` | GitHub |
+| Upload | Film + trailer through Zapier to the Money & Machines channel, with the synthetic-content label; never twice. Films go public when approved (2 days apart at most; otherwise YouTube's scheduled publishing at 14:00 UTC), each trailer Short 24 h after its film (`upload.publish_plan`) | `upload.py`, `zapier.py` | GitHub |
 
 ## How it improves itself
 - **Weekly - own results** (`analytics.py`): views, retention, click-through → lessons for scripts and thumbnails,

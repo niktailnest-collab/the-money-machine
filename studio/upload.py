@@ -113,7 +113,9 @@ def set_thumbnail(tok, vid, png):
         return False
 
 
-FILM_GAP_DAYS = 6      # (owner, 18 Dec 2026: one long film a week)
+FILM_GAP_DAYS = 2      # (owner, 20 Dec 2026: "if it's made, why wait" - a film goes public as soon as it is approved;
+                       # only if two are approved within 2 days does the second wait, so a film and the other's Short
+                       # never go up on the same day)
 PUBLISH_HOUR_UTC = 14  # 7:30 pm in India, 9 am in New York: an hour that suits the channel's main audiences
 SHORT_DELAY_H = 24     # the trailer Short goes up a day after its film, never at the same time
 

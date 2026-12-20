@@ -130,7 +130,7 @@ def test_say_filter(world):
 
 
 # ------------------------------------------------------------------ films autopilot
-def test_films_autopilot_spacing_and_monthly_cap(make_world):
+def test_films_autopilot_keeps_films_coming(make_world):
     world = make_world(step=dt.timedelta(hours=1))
     world.simulate(24 * 20)
     assert world.state()["videos"] == {}  # never starts on its own before the first approved film
@@ -141,10 +141,10 @@ def test_films_autopilot_spacing_and_monthly_cap(make_world):
                    for s, v in world.state()["videos"].items() if v.get("kind") == "long")
     starts = [t for t, _ in films]
     assert len(starts) >= 5, films
-    gaps = [(b.date() - a.date()).days for a, b in zip(starts, starts[1:])]  # (calendar days, by design)
-    assert min(gaps) >= C.FILM_GAP_DAYS, gaps
+    # (owner, 20 Dec 2026: no monthly cap - at least FILMS_PER_MONTH a month, one film made after another)
     per_month = collections.Counter(t.strftime("%Y-%m") for t in starts)
-    assert max(per_month.values()) <= C.FILMS_PER_MONTH, per_month
+    full = [m for m in sorted(per_month)[1:-1]]  # whole months only
+    assert all(per_month[m] >= C.FILMS_PER_MONTH for m in full), per_month
     st = world.state()["videos"]
     assert all(st[s]["step"] == "done" for _, s in films[:-1])
     assert len(world.youtube_uploads) == len(world.runs_of("upload")) >= len(films) - 1

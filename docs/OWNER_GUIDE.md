@@ -13,8 +13,8 @@ whoever is talking.
 1. A Telegram message arrives with a link when a **film is finished**.
 2. Open the link, watch the film, and if you like, pick one of the thumbnails.
 3. Press one button:
-   - **Approve** - it goes up on YouTube. Films go public **a week apart** at 7:30 pm India time (right away if
-     the week's slot is free; otherwise YouTube publishes it by itself on its day). Its trailer Short goes public
+   - **Approve** - it goes up on YouTube **right away**. Only if another film went public in the last 2 days does
+     it wait (YouTube publishes it by itself at 7:30 pm India time on its day). Its trailer Short goes public
      **a day after** the film, never at the same time. Telegram tells you both dates.
    - **Make it again** - tick what you don't like: 🎬 the long film, 📱 the Short, 🖼 the thumbnail, 🔤 the title,
      📝 the description (any mix), or ♻️ everything fresh - and optionally say why. Only those parts are redone
@@ -51,9 +51,10 @@ Approve, Make it again or No.
   is retried (soon, then once a day); a video that keeps failing for 3 days is dropped and the next one starts.
 
 ## How often
-About **4 long films a month: one a week**, plus one trailer Short per film (a day after the film) and at most
-one extra Short when viewers show a moment is truly the best. Films are made by themselves, even while another
-waits for your OK; publishing keeps them a week apart, so approving two at once is fine.
+**At least 4 long films a month, more is fine** (owner, 20 Dec 2026): the next film starts as soon as the last
+one is made, one after another, pausing only while 2 films wait for your OK. Each gets one trailer Short (a day
+after the film) and at most one extra Short when viewers show a moment is truly the best. The free GPU and AI
+allowances are the only speed limit.
 
 ## The menu (whenever you're curious)
 Send **/start** (or tap it in the bot's "/" list) and pick a button: 📊 Progress · ⏰ Next film ·

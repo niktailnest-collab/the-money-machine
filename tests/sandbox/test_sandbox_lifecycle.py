@@ -25,10 +25,12 @@ def test_happy_path_long_film_goes_research_to_done(world):
         len([m for m in world.owner_messages() if "ready to watch" in m]) == 1
     assert any(m.startswith("📺") for m in world.owner_messages())
     assert n < 60  # about a day of simulated time
-    # nothing more happens for a finished film
+    # nothing more happens for the finished film (the autopilot may start the NEXT film: owner, 20 Dec 2026)
     before = len(world.runs)
     world.simulate(48)
-    assert all(r.step in ("site.yml",) for r in list(world.runs.values())[before:])
+    assert world.video(SLUG)["step"] == "done"
+    assert not any(SLUG in str(getattr(r, "inputs", "")) or r.step in ("film_upload.yml", "film_cut.yml")
+                   and SLUG in str(r.__dict__) for r in list(world.runs.values())[before:])
 
 
 # every step of the pipeline, failing once (Kaggle ERROR = a failed kaggle_run.yml run)

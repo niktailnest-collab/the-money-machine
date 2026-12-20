@@ -1248,8 +1248,9 @@ def apply_cast(st, slug):
     commit_push(f"Cast for {slug}")
 
 
-FILMS_PER_MONTH = 4  # (owner, 18 Dec 2026: one a week, now that drawn films are quicker to make)
-FILM_GAP_DAYS = 6
+FILMS_PER_MONTH = 4  # a minimum goal, not a limit (owner, 20 Dec 2026: "minimum 4 videos a month or more")
+FILM_GAP_DAYS = 0    # (owner, 20 Dec 2026: the next film starts as soon as the last one is made)
+MAX_WAITING = 2      # films waiting for the owner's OK before the studio pauses making more
 
 
 # ---------------------------------------------------------------- the owner's daily update (owner, 16 Dec 2026)
@@ -1323,6 +1324,12 @@ def progress_lines(st, doctor_days=1):
                              "that film should reach you about 2 days later.")
         else:
             lines.append("• Nothing being made right now.")
+    month = now.strftime("%Y-%m")
+    made = sum(1 for v in st["videos"].values() if v.get("kind", "long") == "long" and v.get("step") in
+               ("done", "upload", "film_review") and any(h[:7] == month and h.endswith((" film_review", " upload"))
+                                                       for h in v.get("history", [])))
+    lines.append(f"• This month: {made} film{'s' if made != 1 else ''} made (goal: at least {FILMS_PER_MONTH}; "
+                 "more is fine).")
     try:  # what the doctor did in the last day (fixes are normal commits; a developer can undo them)
         dl = json.load(open(os.path.join(ROOT, "data", "doctor_log.json")))
         since = (now - datetime.timedelta(days=doctor_days)).replace(tzinfo=None).isoformat()
@@ -1343,8 +1350,9 @@ def progress_lines(st, doctor_days=1):
 
 
 def keep_films_coming(st):
-    """Owner, 15 Dec 2026: fully automatic. When no long film is being made and fewer than FILMS_PER_MONTH were
-    started this month, find stories and start the best documented one by itself."""
+    """Owner, 15 Dec 2026: fully automatic. When no long film is being made, find stories and start the best
+    documented one by itself - one after another (owner, 20 Dec 2026: at least FILMS_PER_MONTH a month, more is
+    fine), pausing only while MAX_WAITING films wait for his OK."""
     sp = os.path.join(ROOT, "data", "settings.json")
     auto = json.load(open(sp)).get("films_autopilot") if os.path.exists(sp) else False
     # also on once any film reached the owner and was decided (approved, made again, or said no to / dropped):
@@ -1362,7 +1370,9 @@ def keep_films_coming(st):
     month = NOW[:7]
     started = sum(1 for v in st["videos"].values() if v.get("kind", "long") == "long"
                   and (v.get("history") or [""])[0][:7] == month and v.get("step") != "stopped")
-    if started >= FILMS_PER_MONTH:
+    waiting = sum(1 for v in st["videos"].values() if v.get("kind", "long") == "long"
+                  and v.get("step") == "film_review")
+    if waiting >= MAX_WAITING:  # (never a pile of films the owner hasn't watched: they'd go stale)
         return
     # (19 Dec 2026: a search that fails because the free AI is busy is tried again 3 hours later, up to 4 times a
     # day - it used to wait until the next day while the owner's menu said the search had started)
@@ -1370,8 +1380,9 @@ def keep_films_coming(st):
         return
     last = max((v["history"][0][:10] for v in st["videos"].values() if v.get("kind", "long") == "long"
                 and v.get("history") and v.get("step") != "stopped"), default="")
-    if last and (datetime.date.fromisoformat(NOW[:10]) - datetime.date.fromisoformat(last)).days < FILM_GAP_DAYS:
-        return  # spread the films over the month (viewers get a steady rhythm, quotas get a rest)
+    if FILM_GAP_DAYS and last and \
+            (datetime.date.fromisoformat(NOW[:10]) - datetime.date.fromisoformat(last)).days < FILM_GAP_DAYS:
+        return
     if st.get("films_auto_day") != NOW[:10]:
         st["search_tries"] = 0
     st["films_auto_day"] = NOW[:10]

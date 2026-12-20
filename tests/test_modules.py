@@ -108,7 +108,7 @@ def test_thumbnail_plan_reads_screenwriter_storyboards(monkeypatch):
     assert "Tony" in seen["prompt"]
 
 
-def test_films_are_published_a_week_apart_and_shorts_a_day_later():
+def test_films_go_public_when_approved_and_shorts_a_day_later():
     import datetime
     from studio import upload
     now = datetime.datetime(2026, 12, 20, 9, 0)
@@ -117,9 +117,11 @@ def test_films_are_published_a_week_apart_and_shorts_a_day_later():
     led = {"videos": [{"slug": "a", "kind": "film", "publish_at": "2026-12-19T14:00:00Z"},
                       {"slug": "a-trailer", "kind": "short", "published": "2026-12-20"}]}
     film_at, short_at = upload.publish_plan(led, now=now)
-    assert film_at == "2026-12-25T14:00:00Z" and short_at == "2026-12-26T14:00:00Z"
+    assert film_at == "2026-12-21T14:00:00Z" and short_at == "2026-12-22T14:00:00Z"  # 2 days after the last film
     led["videos"].append({"slug": "b", "kind": "film", "publish_at": film_at})  # two approved together
-    assert upload.publish_plan(led, now=now)[0] == "2026-12-31T14:00:00Z"
+    assert upload.publish_plan(led, now=now)[0] == "2026-12-23T14:00:00Z"
+    later = datetime.datetime(2026, 12, 24, 9, 0)
+    assert upload.publish_plan(led, now=later)[0] is None  # nothing recent: straight away
 
 
 def test_remake_parts_title_and_trailer(monkeypatch, tmp_path):
