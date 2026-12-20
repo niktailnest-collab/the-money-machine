@@ -299,17 +299,18 @@
     "2026-12-20T19:42:58Z pick",
     "2026-12-20T19:45:16Z cut",
     "2026-12-20T20:13:44Z thumb_plan",
-    "2026-12-20T20:16:02Z thumb_make"
+    "2026-12-20T20:16:02Z thumb_make",
+    "2026-12-20T20:20:21Z inspect"
    ],
-   "step": "thumb_make",
-   "since": "2026-12-20T20:16:02Z",
-   "run": 50674665506,
+   "step": "inspect",
+   "since": "2026-12-20T20:20:21Z",
+   "run": 50675123666,
    "waiting": null,
    "notes": "",
    "kaggle_args": [
-    "film",
-    "none",
-    "b09,d02"
+    "inspect",
+    "film-polsia-16",
+    "thumbs-polsia-7"
    ],
    "fails": 0,
    "cast_tag": "kaggle-cast-polsia-87",
@@ -334,8 +335,9 @@
    "redone": true,
    "film_tag": "film-polsia-16",
    "thumb_kaggle_tag": "kaggle-film-polsia-88 kaggle-film-polsia-89 kaggle-film-polsia-90 kaggle-film-polsia-92",
-   "inspect_round": 1,
-   "qa_repainted": true
+   "inspect_round": 2,
+   "qa_repainted": true,
+   "thumbs_tag": "thumbs-polsia-7"
   }
  },
  "offset": 49724892,
