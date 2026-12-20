@@ -57,12 +57,9 @@ def results_for(tok, vid, published):
     start, end = published, datetime.date.today().isoformat()
     base = query(tok, startDate=start, endDate=end, filters=f"video=={vid}",
                  metrics="views,averageViewPercentage,averageViewDuration,subscribersGained,likes,comments")
-    reach = []
-    try:
-        reach = query(tok, startDate=start, endDate=end, filters=f"video=={vid}",
-                      metrics="videoThumbnailImpressions,videoThumbnailImpressionsClickRate")
-    except Exception as e:  # reach metrics are not available for every channel or date range
-        print(f"[analytics] reach for {vid}: {type(e).__name__}", flush=True)
+    from studio import reach as R  # (thumbnail impressions/clicks only come in YouTube's daily reach reports)
+    imp, ctr = R.window(vid, start, end)
+    reach = [{"videoThumbnailImpressions": imp, "videoThumbnailImpressionsClickRate": ctr}] if imp else []
     curve = query(tok, startDate=start, endDate=end, dimensions="elapsedVideoTimeRatio",
                   filters=f"video=={vid};audienceType==ORGANIC", metrics="audienceWatchRatio,relativeRetentionPerformance")
     b = base[0] if base else {}
@@ -196,6 +193,11 @@ def short_lessons(led):
 
 
 def main():
+    try:
+        from studio import reach as R
+        R.update()
+    except Exception as e:
+        print(f"[analytics] reach reports: {type(e).__name__}", flush=True)
     led = variety.load_ledger()
     tok = None
     try:

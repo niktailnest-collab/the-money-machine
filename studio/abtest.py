@@ -38,13 +38,11 @@ def day(s):
 
 def reach(tok, vid, start, end):
     """(impressions, click rate %, average % watched) for the video between two dates."""
+    from studio import reach as R
     from studio.analytics import query
-    r = query(tok, startDate=start.isoformat(), endDate=end.isoformat(), filters=f"video=={vid}",
-              metrics="videoThumbnailImpressions,videoThumbnailImpressionsClickRate")
+    imp, ctr = R.window(vid, start, end)  # (YouTube's daily reach reports: studio/reach.py)
     w = query(tok, startDate=start.isoformat(), endDate=end.isoformat(), filters=f"video=={vid}",
               metrics="averageViewPercentage")
-    imp = (r[0].get("videoThumbnailImpressions") or 0) if r else 0
-    ctr = (r[0].get("videoThumbnailImpressionsClickRate") or 0) if r else 0
     watch = (w[0].get("averageViewPercentage") or 0) if w else 0
     return imp, ctr, watch
 
@@ -202,6 +200,11 @@ def main():
     if not tok:
         print("[abtest] YouTube Analytics isn't connected: skipped", flush=True)
         return
+    try:
+        from studio import reach as R
+        print(f"[abtest] reach reports read: {R.update(tok)}", flush=True)
+    except Exception as e:
+        print(f"[abtest] reach reports: {type(e).__name__} {str(e)[:200]}", flush=True)
     st = json.load(open(os.path.join(ROOT, "data", "state.json")))
     led = variety.load_ledger()
     today = datetime.date.today()
@@ -228,6 +231,19 @@ def check():
     from studio import variety
     from studio.analytics import token
     tok, out = token(), [datetime.datetime.utcnow().isoformat(timespec="seconds")]
+    try:
+        from studio import reach as R
+        n = R.update(tok)
+        r = R.load()
+        out.append(f"reach job: {r.get('job')} ({r.get('report_type')}), new files read: {n}, "
+                   f"videos with data: {len(r['videos'])}")
+    except Exception as e:
+        body = ""
+        try:
+            body = e.read().decode()[:400]
+        except Exception:
+            pass
+        out.append(f"reach: FAILED {type(e).__name__} {body or str(e)[:200]}")
     for v in variety.load_ledger()["videos"]:
         if v.get("youtube_id"):
             try:
@@ -240,20 +256,7 @@ def check():
                 except Exception:
                     pass
                 out.append(f"{v['slug']}: FAILED {type(e).__name__} {body or str(e)[:150]}")
-        for metrics in ("views,impressions,impressionsClickThroughRate", "videoThumbnailImpressions",
-                        "videoThumbnailImpressionsClickRate", "views,averageViewPercentage"):
-            try:
-                from studio.analytics import query
-                r = query(tok, startDate="2026-12-18", endDate=datetime.date.today().isoformat(),
-                          filters=f"video=={v['youtube_id']}", metrics=metrics)
-                out.append(f"  metrics {metrics}: OK {r}")
-            except Exception as e:
-                try:
-                    body = e.read().decode()[:300]
-                except Exception:
-                    body = str(e)[:100]
-                out.append(f"  metrics {metrics}: FAILED {body}")
-        break
+
     open(os.path.join(ROOT, "ops", "ABTEST_RESULT"), "w").write("\n".join(out) + "\n")
 
 

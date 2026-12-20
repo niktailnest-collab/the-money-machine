@@ -154,3 +154,22 @@ def test_clickbait_loses(monkeypatch, tmp_path):
     for i in range(0, 13):
         abtest.step(v, None, {}, datetime.date(2026, 12, 18) + datetime.timedelta(days=i))
     assert v["test"]["results"]["thumbnail"]["verdict"] == "A"
+
+
+def test_reach_reports_are_read_into_daily_numbers(monkeypatch, tmp_path):
+    from studio import reach
+    monkeypatch.setattr(reach, "FILE", str(tmp_path / "reach.json"))
+    csv_text = ("date,channel_id,video_id,video_thumbnail_impressions,video_thumbnail_impressions_ctr\n"
+                "20261221,C,YNr,300,0.05\n20261221,C,YNr,100,0.01\n20261222,C,YNr,600,0.04\n")
+    def fake(tok, url, raw=False):
+        if url.endswith("/reportTypes"):
+            return {"reportTypes": [{"id": "channel_basic_a2"}, {"id": "channel_reach_basic_a1"}]}
+        if url.endswith("/jobs"):
+            return {"jobs": [{"id": "J1", "reportTypeId": "channel_reach_basic_a1"}]}
+        if url.endswith("/reports"):
+            return {"reports": [{"id": "R1", "startTime": "2026-12-21", "downloadUrl": "http://d/1"}]}
+        return csv_text.encode()
+    monkeypatch.setattr(reach, "_get", fake)
+    assert reach.update("tok") == 1 and reach.update("tok") == 0  # each daily file read once
+    imp, ctr = reach.window("YNr", "2026-12-21", "2026-12-22")
+    assert imp == 1000 and abs(ctr - 3.9) < 0.01  # (300*5% + 100*1% + 600*4%) / 1000 = 3.9%
