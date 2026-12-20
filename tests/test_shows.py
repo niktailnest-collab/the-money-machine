@@ -143,8 +143,10 @@ def test_more_free_ai_services_join_the_chain(monkeypatch):
         assert tried[0] == first and {"n1", "c1", "co1", "g1"} <= set(tried), tried
 
 
-def test_story_search_follows_the_weekly_brief(monkeypatch):
+def test_story_search_follows_the_weekly_brief(monkeypatch, tmp_path):
     from studio import research, trends, search, ai
+    (tmp_path / "data").mkdir()
+    monkeypatch.setattr(research, "ROOT", str(tmp_path))  # (never touches the real data/topics.json)
     monkeypatch.setattr(trends, "notes", lambda k: {"brief": "Teen-run AI agents are rising.",
                                                     "searches": "AI agent startup founder 2026|vibe coded app revenue",
                                                     "topics": ""}.get(k, ""))
