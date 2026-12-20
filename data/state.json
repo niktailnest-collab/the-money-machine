@@ -289,11 +289,12 @@
     "2026-12-20T16:15:52Z pick",
     "2026-12-20T16:18:13Z paint",
     "2026-12-20T16:54:53Z pick",
-    "2026-12-20T16:57:14Z paint"
+    "2026-12-20T16:57:14Z paint",
+    "2026-12-20T17:44:21Z pick"
    ],
-   "step": "paint",
-   "since": "2026-12-20T16:57:14Z",
-   "run": 50653469164,
+   "step": "pick",
+   "since": "2026-12-20T17:44:21Z",
+   "run": 50658516794,
    "waiting": null,
    "notes": "",
    "kaggle_args": [
@@ -315,9 +316,10 @@
    },
    "kaggle_tags": [
     "kaggle-film-polsia-88",
-    "kaggle-film-polsia-89"
+    "kaggle-film-polsia-89",
+    "kaggle-film-polsia-90"
    ],
-   "kaggle_tag": "kaggle-film-polsia-89",
+   "kaggle_tag": "kaggle-film-polsia-90",
    "revoiced": true,
    "redone": true
   }
