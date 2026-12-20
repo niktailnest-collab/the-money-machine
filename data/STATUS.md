@@ -7,4 +7,4 @@ Paused: no
 - **Tony Dinh: The 36-Hour Interface** (typingmind): done since 2026-12-18T15:07:42Z
 - **Pieter Levels (Photo AI)** (photo-ai): stopped since 2026-12-15T13:04:29Z
 - **Jake Van Clief (ICM Architect Folder / Ace Surfaces Brand Agent)** (icm-architect-folder-ace-surfaces-brand-): stopped since 2026-12-19T17:45:50Z
-- **Ben Cera (Polsia)** (polsia): research since 2026-12-20T00:08:00Z
+- **Ben Cera (Polsia)** (polsia): draft since 2026-12-20T00:32:28Z
