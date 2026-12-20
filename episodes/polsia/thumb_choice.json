@@ -1,0 +1,52 @@
+{
+ "slug": "polsia",
+ "chosen": 2,
+ "judge": {
+  "scores": [
+   {
+    "option": 0,
+    "focal_point": 8,
+    "emotion_read": 9,
+    "word_readability": 7,
+    "curiosity": 6,
+    "stand_out": 7,
+    "total_average": 7.4
+   },
+   {
+    "option": 1,
+    "focal_point": 9,
+    "emotion_read": 7,
+    "word_readability": 10,
+    "curiosity": 9,
+    "stand_out": 9,
+    "total_average": 8.8
+   }
+  ],
+  "best": 1,
+  "why": "The 'Before vs After' visual storytelling creates much higher psychological curiosity and uses highly readable, high-contrast text that works better at small scales."
+ },
+ "options": [
+  {
+   "n": 1,
+   "layout": "face_text_split",
+   "emotion": "quiet_shock",
+   "text": "short",
+   "light": "night_glow",
+   "accent": "gold",
+   "words": "HOW BEN CERA BUILT AN",
+   "why": "The shocked expression and the provocative question make viewers wonder how an AI can replace a co\u2011founder.",
+   "problems": []
+  },
+  {
+   "n": 2,
+   "layout": "before_after",
+   "emotion": "worried",
+   "text": "short",
+   "light": "clean_bright",
+   "accent": "gold",
+   "words": "HOW BEN CERA BUILT AN",
+   "why": "Showing the stark contrast between chaotic tooling and a single solution sparks curiosity about the transformation.",
+   "problems": []
+  }
+ ]
+}
