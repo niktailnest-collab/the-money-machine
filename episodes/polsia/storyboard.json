@@ -115,32 +115,32 @@
  },
  "shots": {
   "a01": {
-   "prompt": "A dimly lit home office at night, 2026. A single desk with a laptop showing a dashboard, a coffee mug, and a small plant. The walls are bare, the floor is wooden, and the only light comes from the screen. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
+   "prompt": "A minimalist home office at night, with a large window showing a city skyline. A sleek desk with a laptop, a single chair, and a small plant on the desk. The walls are white, and the light comes from a desk lamp and the city lights outside. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
    "who": null,
    "set": true,
    "cam": "still",
    "light": "night"
   },
   "a02": {
-   "prompt": "A shared co-working space during the day. Two desks with laptops, a whiteboard with scribbles, and a window showing a city skyline. The room is modern, with beige walls and neutral furniture. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
+   "prompt": "A shared co-working space during the day, with two desks facing each other. Each desk has a laptop, a coffee mug, and a notebook. The walls are beige, and the light comes from large windows showing a sunny street outside. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
    "who": null,
    "set": true,
    "cam": "still",
    "light": "day"
   },
   "a03": {
-   "prompt": "A New York City apartment kitchen in the pre-2023 era. A small counter with a coffee pot, a fridge, and a calendar on the wall. The room is clean but cramped, with warm lighting from a pendant lamp. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
+   "prompt": "A vintage office from the early 2000s, with a wooden desk, a leather chair, and a bookshelf filled with engineering textbooks. The walls are covered in old maps and blueprints, and the light comes from a desk lamp. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
    "who": null,
    "set": true,
    "cam": "still",
-   "light": "day"
+   "light": "evening"
   },
-  "a06": {
-   "prompt": "A shared co-working space during the day, 2026. Two desks with laptops, a whiteboard with scribbled notes, wooden floor, large windows showing a city skyline. Light is bright and natural, filling the open space. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
+  "a04": {
+   "prompt": "A dimly lit home office at night, 2026. A single desk with a laptop showing a dashboard, a bookshelf filled with tech manuals, and a window overlooking a quiet suburban street. The room is tidy but sparse, with soft blue lighting from the desk lamp. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
    "who": null,
    "set": true,
    "cam": "still",
-   "light": "day"
+   "light": "night"
   },
   "b01": {
    "prompt": "A cramped car interior at night. The driver's seat is empty, passenger seat has a laptop open on the dashboard. A map app shows a route from LA to SF. The car's dashboard lights are dim, casting a blue glow on the empty seat. Wide view at standing eye level with open floor space in the middle. Nobody in the scene: no people, no posters or photos of people. Screens blank, no readable text, no logos.",
@@ -233,19 +233,17 @@
   {
    "id": "A03",
    "spk": "leo",
-   "text": "A solo builder replacing an entire engineering department for forty-nine bucks a month?",
-   "sub": "A solo builder replacing an entire engineering department for forty-nine bucks a month?",
+   "text": "You're telling me this isn't just a fancy dashboard?",
+   "sub": "You're telling me this isn't just a fancy dashboard?",
    "ex": 0.75,
    "cfg": 0.35,
-   "src": [
-    "C117"
-   ]
+   "src": []
   },
   {
    "id": "A04",
    "spk": "ben",
-   "text": "I didn't just replace the team. I killed the overhead.",
-   "sub": "I didn't just replace the team. I killed the overhead.",
+   "text": "It's an AI system that replaces the entire startup team.",
+   "sub": "It's an AI system that replaces the entire startup team.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -255,8 +253,8 @@
   {
    "id": "A05",
    "spk": "leo",
-   "text": "How? You didn't just wake up with a magic button.",
-   "sub": "How? You didn't just wake up with a magic button.",
+   "text": "Most people start with a co-founder and a seed round. You started with a credit card.",
+   "sub": "Most people start with a co-founder and a seed round. You started with a credit card.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -264,20 +262,17 @@
   {
    "id": "A06",
    "spk": "ben",
-   "text": "I spent years in systems where \"certainty\" cost millions.",
-   "sub": "I spent years in systems where \"certainty\" cost millions.",
+   "text": "Because I've seen the other side. I've seen how much it costs to be \"certain.",
+   "sub": "Because I've seen the other side. I've seen how much it costs to be \"certain.\"",
    "ex": 0.75,
    "cfg": 0.35,
-   "src": [
-    "C203",
-    "C210"
-   ]
+   "src": []
   },
   {
    "id": "A07",
    "spk": "narr",
-   "text": "Ben started with a Columbia engineering degree and quantitative trading at Barclays.",
-   "sub": "Ben started with a Columbia engineering degree and quantitative trading at Barclays.",
+   "text": "Ben had the pedigree. An engineering degree from Columbia and a career in quantitative trading at Barclays.",
+   "sub": "Ben had the pedigree. An engineering degree from Columbia and a career in quantitative trading at Barclays.",
    "ex": 0.65,
    "cfg": 0.35,
    "src": [
@@ -286,40 +281,41 @@
   },
   {
    "id": "A08",
+   "spk": "narr",
+   "text": "He was Employee #two at CloudKitchens and co-founded Future Foods with Travis Kalanick.",
+   "sub": "He was Employee #2 at CloudKitchens and co-founded Future Foods with Travis Kalanick.",
+   "ex": 0.65,
+   "cfg": 0.35,
+   "src": [
+    "C210",
+    "C211"
+   ]
+  },
+  {
+   "id": "A09",
    "spk": "leo",
-   "text": "Wall Street. High stakes, high precision. Why leave that for the chaos of a startup?",
-   "sub": "Wall Street. High stakes, high precision. Why leave that for the chaos of a startup?",
+   "text": "You were at the top of the food chain. Why walk away from that to build alone?",
+   "sub": "You were at the top of the food chain. Why walk away from that to build alone?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
   },
   {
-   "id": "A09",
+   "id": "A10",
    "spk": "ben",
-   "text": "Because in quant trading, you pay for certainty. In startups, you usually pay for mistakes.",
-   "sub": "Because in quant trading, you pay for certainty. In startups, you usually pay for mistakes.",
+   "text": "I'd already co-founded a venture-backed threeD startup with Founders Fund and Zillow.",
+   "sub": "I'd already co-founded a venture-backed 3D startup with Founders Fund and Zillow.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
-    "C203"
-   ]
-  },
-  {
-   "id": "A10",
-   "spk": "narr",
-   "text": "He moved from the trading floor to the kitchen, joining CloudKitchens as Employee #two.",
-   "sub": "He moved from the trading floor to the kitchen, joining CloudKitchens as Employee #2.",
-   "ex": 0.65,
-   "cfg": 0.35,
-   "src": [
-    "C210"
+    "C212"
    ]
   },
   {
    "id": "A11",
    "spk": "leo",
-   "text": "Employee #two? That's the inner circle. You had the dream setup.",
-   "sub": "Employee #2? That's the inner circle. You had the dream setup.",
+   "text": "So you know how to scale. What was the problem?",
+   "sub": "So you know how to scale. What was the problem?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -327,110 +323,72 @@
   {
    "id": "A12",
    "spk": "ben",
-   "text": "I had a front-row seat to how much it costs to scale physical infrastructure.",
-   "sub": "I had a front-row seat to how much it costs to scale physical infrastructure.",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": [
-    "C210"
-   ]
-  },
-  {
-   "id": "A13",
-   "spk": "narr",
-   "text": "He co-founded Future Foods with Travis Kalanick and launched Hutch with backing from Founders Fund and Zillow.",
-   "sub": "He co-founded Future Foods with Travis Kalanick and launched Hutch with backing from Founders Fund and Zillow.",
-   "ex": 0.65,
-   "cfg": 0.35,
-   "src": [
-    "C211",
-    "C212"
-   ]
-  },
-  {
-   "id": "A14",
-   "spk": "leo",
-   "text": "Founders Fund, Zillow... you were playing the venture game. You had the money and the names.",
-   "sub": "Founders Fund, Zillow... you were playing the venture game. You had the money and the names.",
+   "text": "The overhead. The friction.",
+   "sub": "The overhead. The friction.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
   },
   {
-   "id": "A15",
-   "spk": "ben",
-   "text": "I had the names, but I also had the friction.",
-   "sub": "I had the names, but I also had the friction.",
-   "ex": 0.75,
+   "id": "A13",
+   "spk": "narr",
+   "text": "In high-stakes environments, a prototype could take six months and two hundred thousand dollars.",
+   "sub": "In high-stakes environments, a prototype could take 6 months and $200,000.",
+   "ex": 0.65,
    "cfg": 0.35,
    "src": [
-    "C212"
+    "C069"
    ]
   },
   {
-   "id": "A16",
+   "id": "A14",
+   "spk": "ben",
+   "text": "You spend months planning because you can't afford to be wrong.",
+   "sub": "You spend months planning because you can't afford to be wrong.",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "src": [
+    "C069"
+   ]
+  },
+  {
+   "id": "A15",
    "spk": "leo",
-   "text": "What friction is there when you're backed by venture heavyweights?",
-   "sub": "What friction is there when you're backed by venture heavyweights?",
+   "text": "That's just how business works. You hire a team to mitigate the risk.",
+   "sub": "That's just how business works. You hire a team to mitigate the risk.",
+   "ex": 0.75,
+   "cfg": 0.35,
+   "src": []
+  },
+  {
+   "id": "A16",
+   "spk": "ben",
+   "text": "No, you hire a team and then you spend half your time managing the people instead of the product.",
+   "sub": "No, you hire a team and then you spend half your time managing the people instead of the product.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
   },
   {
    "id": "A17",
-   "spk": "ben",
-   "text": "The friction of needing a dozen people and six months just to see if an idea actually works.",
-   "sub": "The friction of needing a dozen people and six months just to see if an idea actually works.",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": [
-    "C069"
-   ]
-  },
-  {
-   "id": "A18",
-   "spk": "narr",
-   "text": "In that world, a prototype often cost two hundred thousand dollars and took half a year to build.",
-   "sub": "In that world, a prototype often cost $200,000 and took half a year to build.",
-   "ex": 0.65,
-   "cfg": 0.35,
-   "src": [
-    "C069"
-   ]
-  },
-  {
-   "id": "A19",
-   "spk": "ben",
-   "text": "If you spend two hundred thousand dollars before you launch, you're not innovating. You're gambling on a guess.",
-   "sub": "If you spend $200,000 before you launch, you're not innovating. You're gambling on a guess.",
-   "ex": 0.75,
-   "cfg": 0.35,
-   "src": [
-    "C069"
-   ]
-  },
-  {
-   "id": "A20",
    "spk": "leo",
-   "text": "So you just walked away from all that to go solo?",
-   "sub": "So you just walked away from all that to go solo?",
+   "text": "But you can't just \"AI\" your way through a company. You need a co-founder for the heavy lifting.",
+   "sub": "But you can't just \"AI\" your way through a company. You need a co-founder for the heavy lifting.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
   },
   {
-   "id": "A21",
+   "id": "A18",
    "spk": "ben",
-   "text": "I realized the bottleneck wasn't the capital. It was the human coordination.",
-   "sub": "I realized the bottleneck wasn't the capital. It was the human coordination.",
+   "text": "I'm tired of the \"heavy lifting\" being administrative bloat.",
+   "sub": "I'm tired of the \"heavy lifting\" being administrative bloat.",
    "ex": 0.75,
    "cfg": 0.35,
-   "src": [
-    "C069"
-   ]
+   "src": []
   },
   {
-   "id": "A22",
+   "id": "A19",
    "spk": "narr",
    "text": "But the tools for building were changing faster than the businesses themselves.",
    "sub": "But the tools for building were changing faster than the businesses themselves.",
@@ -473,8 +431,8 @@
   {
    "id": "B04",
    "spk": "leo",
-   "text": "You just prompt a model while driving down I five and expect a software company to appear?",
-   "sub": "You just prompt a model while driving down I-5 and expect a software company to appear?",
+   "text": "So you just talked to a bot and it spat out a business?",
+   "sub": "So you just talked to a bot and it spat out a business?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -589,8 +547,8 @@
   {
    "id": "B15",
    "spk": "leo",
-   "text": "Fast syntax is great, but sloppy code collapses under load. What did that experiment cost?",
-   "sub": "Fast syntax is great, but sloppy code collapses under load. What did that experiment cost?",
+   "text": "Right, until it crashes. How much did this \"vibe\" cost you?",
+   "sub": "Right, until it crashes. How much did this \"vibe\" cost you?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -733,8 +691,8 @@
   {
    "id": "C04",
    "spk": "leo",
-   "text": "If it's so easy, why did the roadmap stall right at deployment?",
-   "sub": "If it's so easy, why did the roadmap stall right at deployment?",
+   "text": "How exactly is it \"easy\" if you're not launching?",
+   "sub": "How exactly is it \"easy\" if you're not launching?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -815,8 +773,8 @@
   {
    "id": "C12",
    "spk": "leo",
-   "text": "Modern dev stacks have automated pipelines. Why are you drowning in configuration?",
-   "sub": "Modern dev stacks have automated pipelines. Why are you drowning in configuration?",
+   "text": "But you've got the tools. Why is it taking so long?",
+   "sub": "But you've got the tools. Why is it taking so long?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -886,8 +844,8 @@
   {
    "id": "C19",
    "spk": "leo",
-   "text": "So the modern AI toolchain actually bogged you down instead of accelerating you?",
-   "sub": "So the modern AI toolchain actually bogged you down instead of accelerating you?",
+   "text": "Great. So you paid for a tool that makes you slower?",
+   "sub": "Great. So you paid for a tool that makes you slower?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -990,8 +948,8 @@
   {
    "id": "D04",
    "spk": "leo",
-   "text": "That sounds like an orchestration wrapper over existing APIs. How is that an actual co-founder?",
-   "sub": "That sounds like an orchestration wrapper over existing APIs. How is that an actual co-founder?",
+   "text": "That sounds like a fancy wrapper. How exactly is it doing the work?",
+   "sub": "That sounds like a fancy wrapper. How exactly is it doing the work?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -1061,8 +1019,8 @@
   {
    "id": "D11",
    "spk": "leo",
-   "text": "Generating an app is one thing, but customer acquisition kills solo projects. Who runs growth?",
-   "sub": "Generating an app is one thing, but customer acquisition kills solo projects. Who runs growth?",
+   "text": "Fine, the tech is there. But a business isn't just code. Who's doing the sales? Who's talking to customers?",
+   "sub": "Fine, the tech is there. But a business isn't just code. Who's doing the sales? Who's talking to customers?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -1134,8 +1092,8 @@
   {
    "id": "D18",
    "spk": "leo",
-   "text": "Without human operators managing the edge cases, you've just built an automated shell.",
-   "sub": "Without human operators managing the edge cases, you've just built an automated shell.",
+   "text": "But you're still just playing in a sandbox. You've built a ghost ship.",
+   "sub": "But you're still just playing in a sandbox. You've built a ghost ship.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -1225,8 +1183,8 @@
   {
    "id": "E04",
    "spk": "leo",
-   "text": "You're solo in production. Who handles the backlog, the hotfixes, and the customer pipeline?",
-   "sub": "You're solo in production. Who handles the backlog, the hotfixes, and the customer pipeline?",
+   "text": "But you're on your own. Who handles the roadmap, the code, the day-to-day operations?",
+   "sub": "But you're on your own. Who handles the roadmap, the code, the day-to-day operations?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -1348,8 +1306,8 @@
   {
    "id": "E16",
    "spk": "leo",
-   "text": "Day-one revenue can be a fluke from your personal network. How does that prove viability?",
-   "sub": "Day-one revenue can be a fluke from your personal network. How does that prove viability?",
+   "text": "Okay, so you made a few bucks. That's a hobby, not a company.",
+   "sub": "Okay, so you made a few bucks. That's a hobby, not a company.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -1459,8 +1417,8 @@
   {
    "id": "F04",
    "spk": "leo",
-   "text": "Autonomous execution across three thousand companies means thousands of failure points. Where's the oversight?",
-   "sub": "Autonomous execution across three thousand companies means thousands of failure points. Where's the oversight?",
+   "text": "That's the magic word again. How does it actually handle the day-to-day without a team?",
+   "sub": "That's the magic word again. How does it actually handle the day-to-day without a team?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -1566,8 +1524,8 @@
   {
    "id": "F14",
    "spk": "leo",
-   "text": "It still sounds like an extreme edge case for technical founders who already know how to architect systems.",
-   "sub": "It still sounds like an extreme edge case for technical founders who already know how to architect systems.",
+   "text": "I still think you've just built a very expensive hobby.",
+   "sub": "I still think you've just built a very expensive hobby.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -1694,7 +1652,7 @@
     "screen": "chart"
    },
    "mood": "build",
-   "caption": "2026 · Ben's Home Office",
+   "caption": "2026 · Ben's Office",
    "chapter": [
     1,
     "The Cost of Certainty"
@@ -1705,15 +1663,16 @@
    "lines": [
     "A03",
     "A04",
-    "A05"
+    "A05",
+    "A06"
    ],
    "shots": [
     "a02"
    ],
    "scene": {
     "who": {
-     "leo": "desk_right",
-     "ben": "desk_left"
+     "leo": "desk_left",
+     "ben": "desk_right"
     },
     "acts": {
      "A03": [
@@ -1723,72 +1682,31 @@
       "explain"
      ],
      "A05": [
-      "cross"
+      "point"
+     ],
+     "A06": [
+      "shrug"
      ]
     },
     "moods": {
-     "A03": "sceptical",
-     "A04": "proud",
-     "A05": "sceptical"
+     "A03": "worried",
+     "A04": "focused",
+     "A05": "sceptical",
+     "A06": "proud"
     },
     "react": {
      "A05": {
-      "ben": "focused"
+      "ben": "sceptical"
      }
     },
-    "screen": "phone"
+    "screen": "blank"
    },
    "mood": "tension"
   },
   {
    "lines": [
-    "A06",
     "A07",
-    "A08",
-    "A09"
-   ],
-   "shots": [
-    "a03"
-   ],
-   "scene": {
-    "who": {
-     "ben": "desk",
-     "leo": "back_right"
-    },
-    "acts": {
-     "A06": [
-      "think",
-      "worried"
-     ],
-     "A07": [
-      "read"
-     ],
-     "A08": [
-      "point"
-     ],
-     "A09": [
-      "explain"
-     ]
-    },
-    "moods": {
-     "A06": "worried",
-     "A07": "focused",
-     "A08": "surprised",
-     "A09": "proud"
-    },
-    "react": {
-     "A08": {
-      "leo": "surprised"
-     }
-    },
-    "screen": "code"
-   },
-   "mood": "climb",
-   "caption": "Pre-2023 · New York City"
-  },
-  {
-   "lines": [
-    "A10"
+    "A08"
    ],
    "shots": [
     "a03"
@@ -1798,23 +1716,69 @@
      "ben": "desk"
     },
     "acts": {
-     "A10": [
-      "type"
+     "A07": [
+      "read",
+      "think"
+     ],
+     "A08": [
+      "read",
+      "think"
      ]
     },
     "moods": {
-     "A10": "focused"
+     "A07": "neutral",
+     "A08": "neutral"
     },
     "screen": "code",
     "shows": {
-     "A10": {
+     "A07": {
       "kind": "icon",
       "value": "laptop",
-      "label": "startup kitchen"
+      "label": "Columbia Degree"
+     },
+     "A08": {
+      "kind": "icon",
+      "value": "trophy",
+      "label": "CloudKitchens #2"
      }
     }
    },
-   "mood": "outro"
+   "mood": "low",
+   "caption": "Pre-2023 · New York / CloudKitchens"
+  },
+  {
+   "lines": [
+    "A09",
+    "A10"
+   ],
+   "shots": [
+    "a02"
+   ],
+   "scene": {
+    "who": {
+     "leo": "desk_left",
+     "ben": "desk_right"
+    },
+    "acts": {
+     "A09": [
+      "point"
+     ],
+     "A10": [
+      "shrug"
+     ]
+    },
+    "moods": {
+     "A09": "surprised",
+     "A10": "neutral"
+    },
+    "react": {
+     "A09": {
+      "ben": "neutral"
+     }
+    },
+    "screen": "blank"
+   },
+   "mood": "tension"
   },
   {
    "lines": [
@@ -1836,162 +1800,48 @@
      ],
      "A12": [
       "type",
-      "slump"
+      "think"
      ]
     },
     "moods": {
      "A11": "sceptical",
-     "A12": "tired"
+     "A12": "focused"
     },
-    "react": {
-     "A11": {
-      "ben": "worried"
-     }
-    },
-    "screen": "chart",
-    "shows": {
-     "A11": {
-      "kind": "icon",
-      "value": "trophy",
-      "label": "inner circle"
-     }
-    }
+    "screen": "chart"
    },
    "mood": "build"
   },
   {
    "lines": [
-    "A13"
+    "A13",
+    "A14"
    ],
    "shots": [
-    "a02"
+    "a01"
    ],
    "scene": {
     "who": {
-     "ben": "desk"
+     "ben": "desk_left"
     },
     "acts": {
      "A13": [
       "read",
       "think"
-     ]
-    },
-    "moods": {
-     "A13": "focused"
-    },
-    "screen": "code"
-   },
-   "mood": "climb"
-  },
-  {
-   "lines": [
-    "A14",
-    "A15"
-   ],
-   "shots": [
-    "a01"
-   ],
-   "scene": {
-    "who": {
-     "leo": "desk_right",
-     "ben": "desk_left"
-    },
-    "acts": {
-     "A14": [
-      "point"
      ],
-     "A15": [
+     "A14": [
       "slump",
       "think"
      ]
     },
     "moods": {
-     "A14": "excited",
-     "A15": "worried"
-    },
-    "react": {
-     "A14": {
-      "ben": "sceptical"
-     }
+     "A13": "worried",
+     "A14": "tired"
     },
     "screen": "chart",
     "shows": {
-     "A14": {
-      "kind": "icon",
-      "value": "deal",
-      "label": "venture game"
-     }
-    }
-   },
-   "mood": "tension"
-  },
-  {
-   "lines": [
-    "A16",
-    "A17"
-   ],
-   "shots": [
-    "a01"
-   ],
-   "scene": {
-    "who": {
-     "leo": "desk_right",
-     "ben": "desk_left"
-    },
-    "acts": {
-     "A16": [
-      "point",
-      "worried"
-     ],
-     "A17": [
-      "type",
-      "slump"
-     ]
-    },
-    "moods": {
-     "A16": "surprised",
-     "A17": "tired"
-    },
-    "react": {
-     "A16": {
-      "ben": "worried"
-     }
-    },
-    "screen": "chart"
-   },
-   "mood": "grind"
-  },
-  {
-   "lines": [
-    "A18",
-    "A19"
-   ],
-   "shots": [
-    "a02"
-   ],
-   "scene": {
-    "who": {
-     "ben": "desk"
-    },
-    "acts": {
-     "A18": [
-      "read",
-      "think"
-     ],
-     "A19": [
-      "type",
-      "slump"
-     ]
-    },
-    "moods": {
-     "A18": "focused",
-     "A19": "tired"
-    },
-    "screen": "chart",
-    "shows": {
-     "A18": {
+     "A13": {
       "kind": "chart_down",
-      "value": "200,000",
+      "value": "$200,000",
       "label": "cost"
      }
     }
@@ -2000,83 +1850,113 @@
   },
   {
    "lines": [
-    "A20"
-   ],
-   "shots": [
-    "a02"
-   ],
-   "scene": {
-    "who": {
-     "leo": "desk_right"
-    },
-    "acts": {
-     "A20": [
-      "point"
-     ]
-    },
-    "moods": {
-     "A20": "surprised"
-    },
-    "react": {
-     "A20": {}
-    },
-    "screen": "blank",
-    "shows": {
-     "A20": {
-      "kind": "icon",
-      "value": "laptop",
-      "label": "go solo"
-     }
-    }
-   },
-   "mood": "lift"
-  },
-  {
-   "lines": [
-    "A21"
+    "A15",
+    "A16"
    ],
    "shots": [
     "a01"
    ],
    "scene": {
     "who": {
-     "ben": "desk"
+     "leo": "desk_right",
+     "ben": "desk_left"
     },
     "acts": {
-     "A21": [
-      "type",
-      "think"
+     "A15": [
+      "shrug",
+      "explain"
+     ],
+     "A16": [
+      "cross",
+      "slump"
      ]
     },
     "moods": {
-     "A21": "focused"
+     "A15": "neutral",
+     "A16": "sceptical"
     },
-    "screen": "chart"
+    "react": {
+     "A15": {
+      "ben": "worried"
+     }
+    },
+    "screen": "chart",
+    "shows": {
+     "A16": {
+      "kind": "icon",
+      "value": "bug",
+      "label": "admin bloat"
+     }
+    }
    },
-   "mood": "build"
+   "mood": "tension"
   },
   {
    "lines": [
-    "A22"
+    "A17",
+    "A18"
    ],
    "shots": [
-    "a06"
+    "a01"
    ],
    "scene": {
     "who": {
-     "leo": "desk_left"
+     "leo": "desk_right",
+     "ben": "desk_left"
     },
     "acts": {
-     "A22": [
-      "read"
+     "A17": [
+      "point",
+      "explain"
+     ],
+     "A18": [
+      "slump",
+      "worried"
      ]
     },
     "moods": {
-     "A22": "neutral"
+     "A17": "proud",
+     "A18": "tired"
     },
-    "screen": "code"
+    "react": {
+     "A17": {
+      "ben": "worried"
+     }
+    },
+    "screen": "chart",
+    "shows": {
+     "A18": {
+      "kind": "icon",
+      "value": "down",
+      "label": "product focus"
+     }
+    }
    },
-   "mood": "lift"
+   "mood": "tension"
+  },
+  {
+   "lines": [
+    "A19"
+   ],
+   "shots": [
+    "a01"
+   ],
+   "scene": {
+    "who": {
+     "ben": "desk_left"
+    },
+    "acts": {
+     "A19": [
+      "think",
+      "point"
+     ]
+    },
+    "moods": {
+     "A19": "focused"
+    },
+    "screen": "chart"
+   },
+   "mood": "climb"
   },
   {
    "lines": [
@@ -2192,7 +2072,7 @@
     "B08"
    ],
    "shots": [
-    "a01"
+    "a04"
    ],
    "scene": {
     "who": {
@@ -2223,7 +2103,7 @@
     "B10"
    ],
    "shots": [
-    "a01"
+    "a04"
    ],
    "scene": {
     "who": {
@@ -4375,6 +4255,14 @@
   "R006",
   "R003"
  ],
+ "style_knobs": {
+  "camera_secs": 4.2,
+  "close_share": 0.5,
+  "glide_share": 0.35,
+  "graphics_share": 0.67,
+  "sfx_level": 0.7,
+  "cut_whoosh": 0.0
+ },
  "disclaimer": "Dramatised retelling of Ben Cera's public story: people are shown as animated characters; lines marked as quotes are their own words, other dialogue is dramatised. Figures are as reported at the time. Not financial advice.",
  "seed": 4648,
  "sources": [
@@ -4396,14 +4284,15 @@
   "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo"
  ],
  "recap": [
-  "Ben left Wall Street to build solo products.",
-  "He used AI prompting to code prototypes on the road.",
-  "He created Polsia, an automated co‑founder system.",
-  "He launched Polsia for $49/month and scaled to 3,000 businesses."
+  "Ben left high-profile roles to avoid the overhead of traditional startup teams.",
+  "He used 'vibe coding' to rapidly prototype a product on a laptop.",
+  "He struggled with the 'integration gap' between a working demo and a real business.",
+  "Ben developed Polsia, an autonomous system that handles coding, infrastructure, and marketing.",
+  "He launched the platform and scaled it to support 3,000 autonomous businesses."
  ],
  "trailer": {
-  "hook": "Ben Cera quit Wall Street for a $49 AI co‑founder",
-  "end": "How a solo founder built an AI co‑founder",
+  "hook": "He built an AI system to replace startup teams",
+  "end": "How he did it: full story on our channel",
   "segments": [
    [
     [
@@ -4412,27 +4301,27 @@
     ],
     "crop",
     0.5,
-    "Wall Street to Startups"
+    "The Background"
    ],
    [
     [
-     "C04",
-     "C05"
+     "C05",
+     "C06"
     ],
     "crop",
     0.5,
-    "Prototype to Wall"
+    "The Wall"
    ],
    [
     [
-     "F01",
-     "F02"
+     "D05",
+     "D06"
     ],
     "crop",
     0.5,
-    "3,000 Businesses Live"
+    "The Solution"
    ]
   ],
-  "clarity": 4.0
+  "clarity": 6.0
  }
 }
