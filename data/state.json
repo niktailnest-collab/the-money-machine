@@ -285,11 +285,12 @@
     "2026-12-20T13:16:43Z stopped",
     "2026-12-20T13:35:03Z judge",
     "2026-12-20T13:43:26Z cast",
-    "2026-12-20T14:36:21Z paint"
+    "2026-12-20T14:36:21Z paint",
+    "2026-12-20T16:15:52Z pick"
    ],
-   "step": "paint",
-   "since": "2026-12-20T14:36:21Z",
-   "run": 50638377787,
+   "step": "pick",
+   "since": "2026-12-20T16:15:52Z",
+   "run": 50649035243,
    "waiting": null,
    "notes": "",
    "kaggle_args": [
@@ -308,7 +309,11 @@
      0,
      1
     ]
-   }
+   },
+   "kaggle_tags": [
+    "kaggle-film-polsia-88"
+   ],
+   "kaggle_tag": "kaggle-film-polsia-88"
   }
  },
  "offset": 49724890,
