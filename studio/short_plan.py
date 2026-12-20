@@ -276,6 +276,9 @@ def write_story(sb, note=None, tries=3):
             f"- At least {int(__import__('engine.style', fromlist=['of']).of(sb)['graphics_share'] * 100)}% of "
             "narration lines show a graphic: {\"kind\": counter|chart_up|chart_down|timeline|versus|steps|"
             f"map|icon, \"value\", \"label\", \"items\"}} (icons: {', '.join(SH.ICONS)}); numbers only from that line.\n"
+            + (f"- Features the studio built for itself (graphics go in \"show\" by name): "
+               f"{__import__('engine.extras', fromlist=['describe']).describe()}\n"
+               if __import__('engine.extras', fromlist=['describe']).describe() else "") +
             "The hook is the top text for the first seconds (who did what, max 9 words). The end card says what the "
             "full film shows (max 8 words).\n"
             + (f"The owner's note: \"{note}\".\n" if note else "")

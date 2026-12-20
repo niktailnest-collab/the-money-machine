@@ -250,6 +250,15 @@ def ambience(kind, n, rng):
 
 
 def sfx(kind, rng):
+    try:  # sounds the studio built for itself (engine/extras)
+        from engine import extras
+        m = extras.load()["sounds"].get(kind)
+        if m is not None:
+            a = np.asarray(m.make(SR, rng), dtype=np.float32).ravel()[: int(4 * SR)]
+            if a.size and np.isfinite(a).all():
+                return np.clip(a, -1, 1) * 0.6
+    except Exception as ex:
+        print(f"[ep1] built sound {kind}: {type(ex).__name__}", flush=True)
     rec = library_clip(kind, rng)
     if rec is not None:
         rec = rec[: int(3 * SR)]

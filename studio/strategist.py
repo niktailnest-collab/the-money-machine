@@ -328,7 +328,7 @@ def guard(rule):
 def capabilities():
     """What our films can actually show and do, read from the engine itself (so it grows as the engine grows)."""
     from engine.cartoon_spec import POSE_NAMES, INSERTS, MOOD_NAMES
-    from engine import shows as SH, style
+    from engine import shows as SH, style, extras
     sfx = sorted(f for f in os.listdir(os.path.join(ROOT, "assets", "sfx")) if "." not in f)
     return ("WHAT OUR FILMS CAN DO (2D cut-out cartoon made in code): characters on painted sets with lip sync; "
             f"gestures: {', '.join(sorted(POSE_NAMES))}; moods: {', '.join(sorted(MOOD_NAMES))}; "
@@ -336,9 +336,11 @@ def capabilities():
             f"(icons: {', '.join(SH.ICONS)}); captions with the speaker's name; chapter cards; "
             f"automatic camera (wide, medium, close, two-shot, moves) tuned by: {', '.join(style.DESCRIBE.values())}; "
             f"sound effects: {', '.join(sfx)}; music moods per scene; narration and character voices; a separate "
-            "45-second Short with its own script. It CANNOT: live action or real footage, real logos or app "
-            "screenshots, new props or objects beyond a desk, laptop, phone and chair, new gestures, effects or "
-            "graphics not listed here.")
+            "45-second Short with its own script."
+            + (f" Built by the studio itself: {extras.describe()}." if extras.describe() else "") +
+            " Anything else (a new graphic, gesture, prop, effect or sound drawn in code) the studio's builder can "
+            "BUILD (owner, 20 Dec 2026: no limits) - say what it needs. Never: real footage of real people, real "
+            "logos or app screenshots, famous characters, anything that breaks YouTube's rules.")
 
 
 def features():
@@ -346,7 +348,10 @@ def features():
     from engine.cartoon_spec import POSE_NAMES, INSERTS, MOOD_NAMES
     from engine import shows as SH, style
     sfx = [f for f in os.listdir(os.path.join(ROOT, "assets", "sfx")) if "." not in f]
+    from engine import extras
+    x = extras.load()
     return (set(POSE_NAMES) | set(INSERTS) | set(MOOD_NAMES) | set(SH.KINDS) | set(SH.ICONS) | set(sfx) |
+            set(x["effects"]) | set(x["sounds"]) |
             set(style.DESCRIBE) | {"caption", "chapter card", "narration", "dialogue", "music", "camera", "close-up",
                                    "wide shot", "two-shot", "camera move", "set", "title", "thumbnail", "short",
                                    "hook text", "end card", "pause", "voice"})
@@ -385,7 +390,7 @@ def fit(pb=None):
             x["fit"], x["uses"] = "fits", uses
         else:
             x["status"], x["fit"] = "needs_build", "build"
-            pb.setdefault("needs_build", []).append({"id": x["id"], "idea": x.get("was") or x["rule"],
+            pb.setdefault("needs_build", []).append({"id": x["id"], "idea": x.get("was") or x["rule"], "state": "open",
                                                     "needs": str(v.get("needs") or ", ".join(unknown))[:300]})
     return pb
 

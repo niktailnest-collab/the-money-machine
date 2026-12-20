@@ -1,0 +1,84 @@
+"""The studio's workshop (engine/extras) and builder (studio/builder.py): every feature there is - including ones
+the studio builds for itself later - must draw (or sound) without errors, and the builder keeps only safe,
+working, checked features."""
+import json
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+GRAPHIC = '''DESCRIBE = "a stopwatch graphic that counts down, for deadlines"
+KIND = "stopwatch"
+SFX = "click"
+
+
+def draw(ctx, show, u):
+    import math
+    from engine import shows as SH
+    SH.card(ctx, 500, 150, 600, 600, SH.PAPER, r=300)
+    ctx.set_source_rgb(*SH.RED)
+    ctx.set_line_width(24)
+    ctx.arc(800, 450, 250, -math.pi / 2, -math.pi / 2 + 2 * math.pi * (1 - SH.ease(u)))
+    ctx.stroke()
+    SH.text(ctx, str(show.get("label") or "deadline")[:20], 800, 470, 60, SH.INK)
+'''
+
+
+def test_everything_in_the_workshop_and_engine_draws():
+    import cairocffi as cairo
+    import numpy as np
+    from engine import extras, shows as SH, puppet as P, cartoon_spec  # noqa: F401
+    surf = cairo.ImageSurface(cairo.FORMAT_RGB24, 320, 180)
+    ctx = cairo.Context(surf)
+    for k in SH.KINDS:
+        ctx.save()
+        SH.draw(ctx, {"kind": k, "value": "$1,000", "label": "test", "items": ["a", "b", "c"]}, 1, 0.7, 320, 180)
+        ctx.restore()
+    for name in P.POSES:
+        st = P.State()
+        st.pose = dict(P.POSES[name])
+        P.draw(ctx, P.Design(), 160, 40, 0.25, 1.0, st)
+    x = extras.load()
+    for m in x["effects"].values():
+        ctx.save()
+        m.draw(ctx, 1.0, 0.5, 320, 180)
+        ctx.restore()
+    for m in x["sounds"].values():
+        a = np.asarray(m.make(24000, np.random.default_rng(0)), dtype=np.float32)
+        assert a.size and np.isfinite(a).all()
+
+
+def test_builder_keeps_a_good_feature_and_refuses_unsafe_code(monkeypatch, tmp_path):
+    from studio import builder, ai, doctor
+    from engine import extras
+    path = os.path.join(ROOT, "engine", "extras", "stopwatch.py")
+    assert not os.path.exists(path)
+    answers = iter([{"name": "stopwatch", "type": "graphic", "code": GRAPHIC, "demo": {"show": {"label": "Day 7"}}},
+                    {"shows_the_idea": True, "looks_good": True}])
+    monkeypatch.setattr(ai, "generate", lambda *a, **k: next(answers))
+    monkeypatch.setattr(doctor, "verify", lambda: None)  # (the real one runs these tests again)
+    try:
+        feat, why = builder.attempt("a countdown stopwatch for deadlines", "")
+        assert why is None and feat["name"] == "stopwatch" and os.path.exists(path)
+        extras._cache = None
+        assert "stopwatch" in extras.load()["graphics"]
+    finally:
+        if os.path.exists(path):
+            os.remove(path)
+        extras._cache = None
+    bad = GRAPHIC.replace("import math", "import os\n    os.remove('x')")
+    assert builder.safe("engine/extras/stopwatch.py", bad)
+    assert builder.safe("engine/cartoon.py", GRAPHIC)  # never the core engine
+    assert builder.safe("engine/extras/stopwatch.py", GRAPHIC.replace("from engine import shows as SH",
+                                                                      "import urllib.request")) 
+    # a picture that doesn't show the idea is not kept
+    answers = iter([{"name": "stopwatch", "type": "graphic", "code": GRAPHIC, "demo": {}},
+                    {"shows_the_idea": False, "looks_good": True, "notes": "it's a circle, not a stopwatch"}])
+    try:
+        feat, why = builder.attempt("a stopwatch", "")
+        assert feat is None and "circle" in why and not os.path.exists(path)
+    finally:
+        if os.path.exists(path):
+            os.remove(path)
+        extras._cache = None

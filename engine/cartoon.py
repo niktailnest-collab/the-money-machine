@@ -88,6 +88,9 @@ def clean_scene(sc):
     from engine import shows as SH
     shows = sc.get("shows") if isinstance(sc.get("shows"), dict) else {}
     out["shows"] = {l: v for l, v in shows.items() if isinstance(v, dict) and v.get("kind") in SH.KINDS}
+    from engine import extras
+    fx = sc.get("effects") if isinstance(sc.get("effects"), dict) else {}  # (the studio's own built effects)
+    out["effects"] = {l: v for l, v in fx.items() if isinstance(v, str) and v in extras.load()["effects"]}
     return out
 
 
@@ -198,6 +201,15 @@ class Scene:
             out.append((w0, w1 + 0.1, show))
         return out
 
+    def effect_at(self, t):
+        """A workshop effect over the line being said: (module, progress 0..1) or None."""
+        from engine import extras
+        for lid, vs, ve in self.lines:
+            name = self.sc.get("effects", {}).get(lid)
+            if name and vs - 0.1 <= t < ve:
+                return extras.load()["effects"].get(name), (t - vs) / max(0.3, ve - vs)
+        return None
+
     def show_at(self, t):
         return next(((w0, w1, sh) for w0, w1, sh in self.windows if w0 <= t < w1), None)
 
@@ -210,6 +222,11 @@ class Scene:
         if whoosh:  # (a strategist trial: a soft whoosh on some camera cuts)
             ev += [(s[0] + 0.02, "whoosh") for s in self.shots[1:] if not s[5] and s[0] > self.t0
                    and h32(round(s[0], 2), "wh") % 100 < whoosh * 100]
+        from engine import extras
+        for lid, vs, ve in self.lines:
+            m = extras.load()["effects"].get(self.sc.get("effects", {}).get(lid) or "")
+            if m is not None and isinstance(getattr(m, "SFX", None), str):
+                ev.append((vs, m.SFX))
         if self.insert:
             ev.append((self.t0 + 0.05, {"number": "chime", "date": "paper", "phone": "ping"}.get(
                 self.insert["kind"], "click")))
@@ -546,7 +563,16 @@ class Director:
         ctx.restore()
         if sc.insert:
             sc.draw_insert(ctx, t, fw, fh)
-        elif show:  # the narration shows what it says (engine/shows.py)
+        fxa = None if sc.insert else sc.effect_at(t)
+        if fxa and fxa[0] is not None:  # a workshop effect over the frame (never allowed to stop a film)
+            try:
+                ctx.save()
+                fxa[0].draw(ctx, t, min(1.0, max(0.0, fxa[1])), fw, fh)
+                ctx.restore()
+            except Exception as e:
+                print(f"[cartoon] effect failed: {type(e).__name__}", flush=True)
+                ctx.restore()
+        if show and not sc.insert:  # the narration shows what it says (engine/shows.py)
             from engine import shows as SH
             w0, w1, sh = show
             ctx.set_source_rgba(0.04, 0.05, 0.09, 0.55)

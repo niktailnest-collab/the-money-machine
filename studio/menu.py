@@ -70,9 +70,11 @@ def plans(st):
         out += [f"• {'✅ kept' if r['status'] == 'kept' else '🧪 testing'} ({r['area']}): {r['rule'][:200]}"
                 for r in rules]
     nb = pb.get("needs_build") or []
-    if nb:  # learned ideas the engine can't do yet (a developer or the Doctor could add them)
-        out.append("\nIdeas it learned that need new animation features first:")
-        out += [f"• {x.get('idea', '')[:150]} (needs: {x.get('needs', '')[:120]})" for x in nb[-3:]]
+    if nb:  # learned ideas the engine couldn't do yet: the builder makes them (studio/builder.py)
+        icon = {"open": "🛠 being built", "built": "✅ built", "parked": "⏸ couldn't build safely yet",
+                "needs_key": "🔑 needs a free key from you"}
+        out.append("\nNew features the studio is building for itself:")
+        out += [f"• {icon.get(x.get('state', 'open'), '🛠')}: {x.get('idea', '')[:140]}" for x in nb[-4:]]
     memo = (pb.get("memos") or [{}])[-1].get("memo")
     if memo:
         out.append(f"\nLatest strategy note: {memo[:700]}")

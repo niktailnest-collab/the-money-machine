@@ -28,6 +28,7 @@ Owner commands (Telegram):
   /queue                      videos waiting to be started
   /shorts                     the Shorts calendar
   /publish                    make the last uploaded film and its Short public
+  /build <idea>               have the studio build itself a new feature (a graphic, gesture, effect or sound)
   /stop                       stop the current video
   /pause  /resume             pause or resume the whole studio
   /site                       the link to the studio website (every message also has an "Open the studio" button)
@@ -428,7 +429,7 @@ def call_doctor(run_id, slug="", step=""):
         print(f"[conductor] doctor: {type(e).__name__} {e}", flush=True)
 
 
-WATCHED = ("tests.yml", "health.yml", "strategist.yml", "trends.yml", "analytics.yml", "policy_watch.yml", "shorts_upload.yml", "site.yml",
+WATCHED = ("tests.yml", "builder.yml", "health.yml", "strategist.yml", "trends.yml", "analytics.yml", "policy_watch.yml", "shorts_upload.yml", "site.yml",
            "shorts_peak.yml", "conductor_duty.yml")
 
 
@@ -988,6 +989,14 @@ def _cmd(st, text):
         menu_answer(st, c[len("/menu_"):], arg)
     elif c == "/help":
         say(__doc__.split("Owner commands (Telegram):")[1].strip())
+    elif c == "/build":  # the owner's own idea for a new feature: the builder makes it (studio/builder.py)
+        if not arg.strip():
+            say("Tell me what to build, e.g. /build a ticking bomb timer graphic for deadlines")
+        else:
+            write_file("ops/BUILD", arg.strip()[:300] + f"\n# {NOW}\n")
+            commit_push("Conductor: build request")
+            say(f"🛠 Building it: {arg.strip()[:200]}\nI'll message you when it's ready (or if it can't be done "
+                "safely).")
     elif c == "/site":
         SITE_DIRTY["on"] = True  # also refresh the review files
         say(f"🔗 The studio website: {SITE}")

@@ -787,7 +787,7 @@ drawn cut-out figures who act on painted, EMPTY sets (the sets never contain peo
   pressure, storm for a setback, trophy for a win, deal for a sale or partnership, mail for launches/emails, warning,
   heart for fans, users for customers, laptop for building, down for a drop. Numbers only from that line. Words
   short (labels up to 5 words, items up to 4 words). Never the same kind twice in a row.
-- "music" per scene: intro, low, lift, build, hype, tension, grind, climb, outro. "caption" (optional): a time/place
+{extras}- "music" per scene: intro, low, lift, build, hype, tension, grind, climb, outro. "caption" (optional): a time/place
   card such as "Singapore, 2019".
 CHARACTERS: {chars}
 LIBRARY (existing sets): {library}
@@ -879,6 +879,11 @@ def _layout_cartoon(ch, rows, caps, chars, library, prefix, cap):
                                           first=ids[0], second=ids[1] if len(ids) > 1 else ids[0],
                                           sp=prefix.lower(), poses=", ".join(sorted(POSE_NAMES)),
                                           icons=", ".join(SH.ICONS),
+                                          extras=(f"- Features the studio built for itself, use them where they "
+                                                  f"fit: {__import__('engine.extras', fromlist=['describe']).describe()}."
+                                                  " A graphic goes in \"shows\" like any kind; an effect goes in "
+                                                  "\"effects\": {{line_id: name}}; a gesture in \"acts\".\n")
+                                          if __import__('engine.extras', fromlist=['describe']).describe() else "",
                                           gshare=int(__import__("engine.style", fromlist=["load"]).load()["graphics_share"] * 100),
                                           moods=", ".join(sorted(MOOD_NAMES))),
                     want_json=True, max_tokens=6000, job="layout")

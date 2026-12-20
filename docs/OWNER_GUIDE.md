@@ -69,3 +69,13 @@ TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, ZAPIER_MCP_URL (uploads), YT_CLIENT_ID, YT
 
 If a key stops working (for example Google cancels the YouTube refresh token), the studio keeps making films; only
 the learning from YouTube's numbers pauses until the key is renewed.
+
+## The studio builds what it needs (20 Dec 2026)
+When the weekly study learns an idea the animation engine can't do yet (a new kind of graphic, a gesture, a
+full-screen effect, a sound), the **builder** makes it by itself, usually within a day: it writes the new feature as
+a separate file in `engine/extras/`, and keeps it only if the code is safe, every test passes, and an AI looking at
+a test picture agrees it shows the idea and looks right. You get a "🛠 The studio built itself a new ..." message,
+and the next films can use it. 🧭 Plans shows what is being built. Your own ideas: send `/build <idea>` in Telegram,
+e.g. `/build a ticking countdown timer for deadlines`. Limits that stay: $0 (it asks you for a free key if an idea
+truly needs an outside service), YouTube's rules, no real logos or famous characters, nothing that could break the
+studio.

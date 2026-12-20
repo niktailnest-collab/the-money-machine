@@ -573,6 +573,17 @@ DRAW = {"chart_up": lambda c, s, u: chart(c, s, u, True), "chart_down": lambda c
         "icon": icon}
 
 
+try:  # graphics the studio built for itself (engine/extras)
+    from engine import extras as _X
+    for _k, _m in _X.load()["graphics"].items():
+        if _k not in DRAW:
+            DRAW[_k] = (lambda m: lambda c, s, u: m.draw(c, s, u))(_m)
+            KINDS = KINDS + (_k,)
+            SFX[_k] = getattr(_m, "SFX", "pop") if isinstance(getattr(_m, "SFX", None), str) else "click"
+except Exception as _e:
+    print(f"[shows] extras: {type(_e).__name__}", flush=True)
+
+
 def draw(ctx, show, k, u, fw, fh):
     """The graphic, centred in the frame, popping in (k) and animating (u)."""
     kind = show.get("kind")
