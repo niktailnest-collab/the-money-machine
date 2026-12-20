@@ -1,5 +1,5 @@
 {
- "made": "2026-12-20T03:03:09.917557+00:00",
+ "made": "2026-12-20T03:24:12.235262+00:00",
  "recipe": {
   "structure": "then_and_now",
   "voice_of_story": "narrator",
@@ -156,7 +156,20 @@
   "key": "fdf93cdb4507"
  },
  "problems": [
-  "the script didn't reach the quality bar (judge average 6.56, lowest 5.0, policy 10)"
+  "beat 28: shot 'b06' is not in shots",
+  "beat 29: shot 'b06' is not in shots",
+  "beat 54: shot 'd01' is not in shots",
+  "beat 55: shot 'd01' is not in shots",
+  "beat 56: shot 'd01' is not in shots",
+  "beat 59: shot 'b06' is not in shots",
+  "beat 60: shot 'd01' is not in shots",
+  "beat 28: a cartoon scene needs a painted set, not 'b06'",
+  "beat 29: a cartoon scene needs a painted set, not 'b06'",
+  "beat 54: a cartoon scene needs a painted set, not 'd01'",
+  "beat 55: a cartoon scene needs a painted set, not 'd01'",
+  "beat 56: a cartoon scene needs a painted set, not 'd01'",
+  "beat 59: a cartoon scene needs a painted set, not 'b06'",
+  "beat 60: a cartoon scene needs a painted set, not 'd01'"
  ],
  "chapter_problems": {
   "0": [],
