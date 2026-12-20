@@ -196,8 +196,8 @@
   {
    "id": "A01",
    "spk": "narr",
-   "text": "a traditional MVP budget of one hundred fifty thousand dollars. Right side: a Polsia subscription for forty-nine dollars.",
-   "sub": "a traditional MVP budget of $150,000. Right side: a Polsia subscription for $49.",
+   "text": "a traditional MVP budget of one hundred fifty thousand dollars. On the right: a Polsia subscription for forty-nine dollars.",
+   "sub": "a traditional MVP budget of $150,000. On the right: a Polsia subscription for $49.",
    "ex": 0.65,
    "cfg": 0.35,
    "src": [
@@ -349,8 +349,8 @@
   {
    "id": "A16",
    "spk": "ben",
-   "text": "And thirty-five percent to forty-two percent of those teams fail because there was no market need, not because the code was bad.",
-   "sub": "And 35% to 42% of those teams fail because there was no market need, not because the code was bad.",
+   "text": "Up to forty-two percent of startups collapse because there was no market need, not because the code was bad.",
+   "sub": "Up to 42% of startups collapse because there was no market need, not because the code was bad.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -515,8 +515,8 @@
   {
    "id": "B10",
    "spk": "ben",
-   "text": "The catch is that thirty-five percent of startups fail because they build something nobody actually needs.",
-   "sub": "The catch is that 35% of startups fail because they build something nobody actually needs.",
+   "text": "The catch is that rushing preparation doesn't protect you when building something nobody wants is the real risk.",
+   "sub": "The catch is that rushing preparation doesn't protect you when building something nobody wants is the real risk.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -575,8 +575,8 @@
   {
    "id": "B16",
    "spk": "narr",
-   "text": "By early twenty twenty-four, the prototype was functional, but the high was short-lived.",
-   "sub": "By early 2024, the prototype was functional, but the high was short-lived.",
+   "text": "Following that October drive, the prototype was functional, but the high was short-lived.",
+   "sub": "Following that October drive, the prototype was functional, but the high was short-lived.",
    "ex": 0.65,
    "cfg": 0.35,
    "src": [
@@ -726,8 +726,8 @@
   {
    "id": "C09",
    "spk": "ben",
-   "text": "Because those layers leak. You get a nice UI, but the moment you need real flexibility, you're back to writing code and fighting overhead.",
-   "sub": "Because those layers leak. You get a nice UI, but the moment you need real flexibility, you're back to writing code and fighting overhead.",
+   "text": "Visual builders leak. The moment you need real flexibility, you're back to writing code and fighting abstraction overhead.",
+   "sub": "Visual builders leak. The moment you need real flexibility, you're back to writing code and fighting abstraction overhead.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -788,8 +788,8 @@
   {
    "id": "C15",
    "spk": "ben",
-   "text": "That's the trap. AI is great for a single-tenant prototype, but it's useless for a fleet of apps if you don't have shared data models and centralized RBAC.",
-   "sub": "That's the trap. AI is great for a single-tenant prototype, but it's useless for a fleet of apps if you don't have shared data models and centralized RBAC.",
+   "text": "That's the trap. Current AI tools work for single-tenant prototypes, but fail on fleet operations without shared data models and centralized RBAC.",
+   "sub": "That's the trap. Current AI tools work for single-tenant prototypes, but fail on fleet operations without shared data models and centralized RBAC.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -973,8 +973,8 @@
   {
    "id": "D10",
    "spk": "narr",
-   "text": "By November twenty twenty-five, the system could transform wireframes into working software, removing the need for Ben to hire developers or learn React.",
-   "sub": "By November 2025, the system could transform wireframes into working software, removing the need for Ben to hire developers or learn React.",
+   "text": "The system could transform wireframes into working software, removing the need for Ben to hire developers or learn React.",
+   "sub": "The system could transform wireframes into working software, removing the need for Ben to hire developers or learn React.",
    "ex": 0.65,
    "cfg": 0.35,
    "src": [
@@ -1148,8 +1148,8 @@
   {
    "id": "E04",
    "spk": "leo",
-   "text": "Right, but you're a solo guy. Who is doing the onboarding? The billing? The support?",
-   "sub": "Right, but you're a solo guy. Who is doing the onboarding? The billing? The support?",
+   "text": "But you're on your own. Who handles the roadmap, the code, the day-to-day operations?",
+   "sub": "But you're on your own. Who handles the roadmap, the code, the day-to-day operations?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -1280,8 +1280,8 @@
   {
    "id": "E17",
    "spk": "ben",
-   "text": "thirty-five percent of startups fail because they build things nobody wants.",
-   "sub": "35% of startups fail because they build things nobody wants.",
+   "text": "Startup post-mortems show companies collapse because they built what nobody wanted, not from flawed code.",
+   "sub": "Startup post-mortems show companies collapse because they built what nobody wanted, not from flawed code.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -1446,8 +1446,8 @@
   {
    "id": "F10",
    "spk": "leo",
-   "text": "Over three thousand businesses? What are founders actually buying into?",
-   "sub": "Over three thousand businesses? What are founders actually buying into?",
+   "text": "Over three thousand businesses? What are these founders actually paying for?",
+   "sub": "Over three thousand businesses? What are these founders actually paying for?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -1457,8 +1457,8 @@
   {
    "id": "F11",
    "spk": "ben",
-   "text": "Founders. forty-nine dollars a month.",
-   "sub": "Founders. $49 a month.",
+   "text": "Forty-nine dollars a month to eliminate the technical and marketing barrier entirely.",
+   "sub": "Forty-nine dollars a month to eliminate the technical and marketing barrier entirely.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -1520,8 +1520,8 @@
   {
    "id": "F17",
    "spk": "ben",
-   "text": "Polsia. It’s designed to eliminate the traditional barriers that stop people from launching.",
-   "sub": "Polsia. It’s designed to eliminate the traditional barriers that stop people from launching.",
+   "text": "Polsia. The system eliminates the operational roadblocks that keep first-time founders from ever launching.",
+   "sub": "Polsia. The system eliminates the operational roadblocks that keep first-time founders from ever launching.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -4427,131 +4427,119 @@
   "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo"
  ],
  "recap": [
-  "Ben walked away from high-profile venture capital roles to avoid corporate overhead.",
-  "He experimented with 'vibe coding' to build a prototype called 'blanks' alone.",
-  "He struggled with AI hallucinations and the fragmentation of existing SaaS tools.",
-  "Ben developed Polsia, an autonomous system that handles the entire operational lifecycle.",
-  "He launched the platform for $49 a month and generated revenue from day one.",
-  "By 2026, he used the system to autonomously operate over 3,000 businesses."
+  "Ben built a system that replaced the entire startup team",
+  "He sketched the first prototype while driving from LA to SF",
+  "He launched Polsia, an autonomous AI co‑founder platform",
+  "Polsia ran thousands of online businesses for $49 a month"
  ],
  "trailer": {
-  "hook": "He built an AI system to replace startup teams",
-  "end": "How he built an AI co-founder: full story",
+  "hook": "Ben Cera builds AI co‑founder for $49",
+  "end": "Full story of the AI co‑founder",
   "segments": [
    [
     [
-     "A09",
-     "A10",
-     "A11"
+     "A02",
+     "A03"
     ],
     "crop",
     0.5,
-    "The Problem"
+    "2025 · Launch"
    ],
    [
     [
-     "B06",
-     "B07",
-     "B08"
+     "B08",
+     "B09",
+     "B10"
     ],
     "crop",
     0.5,
-    "The Prototype"
+    "Risk of AI"
    ],
    [
     [
-     "D05",
-     "D06",
-     "D07"
+     "F09",
+     "F10",
+     "F11"
     ],
     "crop",
     0.5,
-    "The Result"
+    "Result"
    ]
   ],
-  "clarity": 7.0
+  "clarity": 4.0
  },
  "short": {
-  "hook": "Ben Cera runs 3,000 companies for $49",
-  "end": "How he built an autonomous AI co-founder",
+  "hook": "Ben Cera built an AI co‑founder for $49",
+  "end": "Full film shows how he did it",
   "lines": [
    {
     "id": "S01",
     "spk": "narr",
-    "text": "Ben Cera is running over three thousand autonomously operated businesses.",
-    "sub": "Ben Cera is running over 3,000 autonomously operated businesses.",
+    "text": "Ben Cera, ex‑Barclays quant, created an AI that runs three thousand businesses.",
+    "sub": "Ben Cera, ex‑Barclays quant, created an AI that runs 3,000 businesses.",
     "ex": 0.6,
     "cfg": 0.35,
     "src": []
    },
    {
     "id": "S02",
-    "spk": "ben",
-    "text": "I just removed the overhead.",
-    "sub": "I just removed the overhead.",
-    "ex": 0.75,
+    "spk": "narr",
+    "text": "He left a one hundred fifty thousand dollars MVP budget and a two hundred thousand dollars startup overhead behind.",
+    "sub": "He left a $150,000 MVP budget and a $200,000 startup overhead behind.",
+    "ex": 0.6,
     "cfg": 0.35,
     "src": []
    },
    {
     "id": "S03",
     "spk": "narr",
-    "text": "A former Barclays quant trader, Ben had the pedigree and the network.",
-    "sub": "A former Barclays quant trader, Ben had the pedigree and the network.",
+    "text": "The risk? AI started hallucinating after just ten messages, breaking integration.",
+    "sub": "The risk? AI started hallucinating after just 10 messages, breaking integration.",
     "ex": 0.6,
     "cfg": 0.35,
     "src": []
    },
    {
     "id": "S04",
-    "spk": "narr",
-    "text": "But he saw traditional MVPs cost up to one hundred fifty thousand dollars just to test an idea.",
-    "sub": "But he saw traditional MVPs cost up to $150,000 just to test an idea.",
-    "ex": 0.6,
+    "spk": "leo",
+    "text": "You’re running three thousand companies with a fifty‑dollar bill?",
+    "sub": "You’re running three thousand companies with a fifty‑dollar bill?",
+    "ex": 0.75,
     "cfg": 0.35,
     "src": []
    },
    {
     "id": "S05",
-    "spk": "narr",
-    "text": "He risked it all to build a system that replaces the entire startup team.",
-    "sub": "He risked it all to build a system that replaces the entire startup team.",
-    "ex": 0.6,
+    "spk": "ben",
+    "text": "Polsia does the code, servers, marketing, and support for forty-nine dollars a month.",
+    "sub": "Polsia does the code, servers, marketing, and support for $49 a month.",
+    "ex": 0.75,
     "cfg": 0.35,
     "src": []
    },
    {
     "id": "S06",
-    "spk": "leo",
-    "text": "You can't automate a business partner.",
-    "sub": "You can't automate a business partner.",
-    "ex": 0.75,
+    "spk": "narr",
+    "text": "Connecting six platforms took thirty‑forty-five minutes each, inflating time by nineteen percent.",
+    "sub": "Connecting six platforms took 30‑45 minutes each, inflating time by 19%.",
+    "ex": 0.6,
     "cfg": 0.35,
     "src": []
    },
    {
     "id": "S07",
-    "spk": "ben",
-    "text": "It's the team.",
-    "sub": "It's the team.",
-    "ex": 0.75,
+    "spk": "narr",
+    "text": "The onboarding now finishes in eleven seconds, and revenue started on Dec fifteen twenty twenty-five.",
+    "sub": "The onboarding now finishes in 11 seconds, and revenue started on Dec 15 2025.",
+    "ex": 0.6,
     "cfg": 0.35,
     "src": []
    },
    {
     "id": "S08",
     "spk": "narr",
-    "text": "He created Polsia, a platform that automates validation, planning, and operations.",
-    "sub": "He created Polsia, a platform that automates validation, planning, and operations.",
-    "ex": 0.6,
-    "cfg": 0.35,
-    "src": []
-   },
-   {
-    "id": "S09",
-    "spk": "narr",
-    "text": "Now, he manages a fleet of companies for a forty-nine dollars subscription.",
-    "sub": "Now, he manages a fleet of companies for a $49 subscription.",
+    "text": "How exactly does Polsia turn a concept into a fully operating startup?",
+    "sub": "How exactly does Polsia turn a concept into a fully operating startup?",
     "ex": 0.6,
     "cfg": 0.35,
     "src": []
@@ -4561,104 +4549,63 @@
    {
     "lines": [
      "S01",
-     "S02"
+     "S02",
+     "S03"
     ],
     "shots": [
-     "f03"
+     "a01"
     ],
     "scene": {
      "who": {
       "ben": "centre"
-     },
-     "moods": {
-      "S02": "proud"
-     },
-     "shows": {
-      "S01": {
-       "kind": "counter",
-       "value": "3,000",
-       "label": "Businesses"
-      }
      }
     },
     "mood": "hype"
    },
    {
     "lines": [
-     "S03",
-     "S04"
+     "S04",
+     "S05"
+    ],
+    "shots": [
+     "b04"
+    ],
+    "scene": {
+     "who": {
+      "leo": "left",
+      "ben": "right"
+     },
+     "moods": {
+      "S04": "surprised",
+      "S05": "proud"
+     }
+    },
+    "mood": "hype"
+   },
+   {
+    "lines": [
+     "S06",
+     "S07",
+     "S08"
     ],
     "shots": [
      "d02"
     ],
     "scene": {
      "who": {
-      "ben": "centre"
+      "ben": "right"
      },
      "shows": {
-      "S03": {
-       "kind": "icon",
-       "value": "trophy",
-       "label": "Pedigree"
-      }
-     }
-    },
-    "mood": "hype"
-   },
-   {
-    "lines": [
-     "S05",
-     "S06",
-     "S07"
-    ],
-    "shots": [
-     "b01"
-    ],
-    "scene": {
-     "who": {
-      "ben": "left",
-      "leo": "right"
-     },
-     "moods": {
-      "S06": "sceptical",
-      "S07": "focused"
-     },
-     "shows": {
-      "S05": {
-       "kind": "icon",
-       "value": "rocket",
-       "label": "Solo Build"
-      }
-     }
-    },
-    "mood": "hype"
-   },
-   {
-    "lines": [
-     "S08",
-     "S09"
-    ],
-    "shots": [
-     "f16"
-    ],
-    "scene": {
-     "who": {
-      "ben": "centre"
-     },
-     "shows": {
-      "S08": {
-       "kind": "steps",
-       "items": [
-        "Validation",
-        "Planning",
-        "Ops"
-       ]
+      "S06": {
+       "kind": "chart_up",
+       "value": "19",
+       "label": "time ↑%"
       }
      }
     },
     "mood": "hype"
    }
   ],
-  "clarity": 6.0
+  "clarity": 3.0
  }
 }

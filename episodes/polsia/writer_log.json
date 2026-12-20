@@ -1,5 +1,5 @@
 {
- "made": "2026-12-20T04:11:32.902950+00:00",
+ "made": "2026-12-20T10:38:53.852635+00:00",
  "recipe": {
   "structure": "then_and_now",
   "voice_of_story": "narrator",
@@ -12,151 +12,97 @@
  },
  "judge": {
   "scores": {
-   "grounding": 8,
+   "grounding": 7,
    "hook": 7,
-   "causality": 6,
-   "process": 5,
+   "causality": 7,
+   "process": 8,
    "character": 6,
-   "voice": 5,
-   "present": 7,
+   "voice": 6,
+   "present": 8,
    "pull": 6,
    "policy": 10
   },
   "patches": [
    {
     "id": "A01",
-    "line": "Narrator: A split screen. Left side: a traditional MVP budget of $150,000. Right side: a Polsia subscription for $49.",
-    "why": "The line correctly cites C047 and C117; no invented numbers."
-   },
-   {
-    "id": "A02",
-    "line": "Narrator: Ben Cera stares at a dashboard of over 3,000 autonomously operated businesses.",
-    "why": "Matches C255; no extra claim."
-   },
-   {
-    "id": "A04",
-    "line": "Ben Cera: I'm telling you I built a system that replaces the entire startup team.",
-    "why": "C117 supports the claim; no overstatement."
-   },
-   {
-    "id": "A06",
-    "line": "Ben Cera: I was employee number 2 at CloudKitchens and co-founded Future Foods with Travis Kalanick.",
-    "why": "C210 & C211 provide the facts; line is accurate."
-   },
-   {
-    "id": "A14",
-    "line": "Ben Cera: The overhead. You spend six months and $200,000 just to see if a prototype works.",
-    "why": "C069 supplies the figure; line is grounded."
+    "line": "Narrator: On the left: a traditional MVP budget of $150,000. On the right: a Polsia subscription for $49.",
+    "why": "Fixes broken sentence fragment syntax to establish the visual split-screen hook cleanly."
    },
    {
     "id": "A16",
-    "line": "Ben Cera: And 35% to 42% of those teams fail because there was no market need, not because the code was bad.",
-    "why": "C015 gives the range; line is correct."
+    "line": "Ben Cera: Up to 42% of startups collapse because there was no market need, not because the code was bad.",
+    "why": "Diversifies phrasing from C015 so the 35% stat isn't repeated verbatim three separate times in the script."
    },
    {
-    "id": "B05",
-    "line": "Ben Cera: I didn't architect it. I vibe coded it.",
-    "why": "C013 supports the term \"vibe coding\"; line is factual."
-   },
-   {
-    "id": "B06",
-    "line": "Narrator: He stopped writing rigid functions and started describing user flows in plain language to AI.",
-    "why": "C017 backs this claim; line is grounded."
-   },
-   {
-    "id": "B08",
-    "line": "Ben Cera: Exactly. Tasks that used to take a whole afternoon collapsed into minutes.",
-    "why": "C014 supports the speed claim; line is accurate."
+    "id": "B10",
+    "line": "Ben Cera: The catch is that rushing preparation doesn't protect you when building something nobody wants is the real risk.",
+    "why": "Draws on C089's point about risk and preparation rather than repeating the exact 35% failure statistic already stated in A16."
    },
    {
     "id": "B16",
-    "line": "Narrator: By early 2024, the prototype was functional, but the high was short-lived.",
-    "why": "C235 indicates the prototype was functional by early 2024; no extra claim."
-   },
-   {
-    "id": "C07",
-    "line": "Ben Cera: I ran on Heroku until five major crashes in twelve months forced us out.",
-    "why": "C011 provides the five crashes; line is grounded."
-   },
-   {
-    "id": "C14",
-    "line": "Ben Cera: It's a waste. Every time I switch tools, it takes me up to 45 minutes to fully recover my mental context.",
-    "why": "C140 gives the 30‑45 minute figure; line is accurate."
-   },
-   {
-    "id": "C17",
-    "line": "Narrator: In some real‑world tasks, AI tools were actually increasing completion time by 19%.",
-    "why": "C141 supports the 19% figure; line is grounded."
-   },
-   {
-    "id": "D05",
-    "line": "Narrator: Polsia was designed to take a concept and turn it into a build‑ready system with development mapping and launch strategies in one session.",
-    "why": "C026 backs this description; line is accurate."
-   },
-   {
-    "id": "D07",
-    "line": "Ben Cera: Polsia does. It handles the front‑end, back‑end, databases, and the infrastructure.",
-    "why": "C059 supports the claim; line is grounded."
+    "line": "Narrator: Following that October drive, the prototype was functional, but the high was short-lived.",
+    "why": "Removes 'early 2024' which is ungrounded in C235 (which only dates the drive to October of the prior year)."
    },
    {
     "id": "D10",
-    "line": "Narrator: By November 2025, the system could transform wireframes into working software, removing the need for Ben to hire developers or learn React.",
-    "why": "C042 provides this; line is accurate."
+    "line": "Narrator: The system could transform wireframes into working software, removing the need for Ben to hire developers or learn React.",
+    "why": "Removes 'By November 2025', an invented timestamp not found in citation C042."
    },
    {
-    "id": "D12",
-    "line": "Ben Cera: The same system. It runs distribution campaigns across email, paid ads, and social channels.",
-    "why": "C021 backs the claim; line is grounded."
+    "id": "E17",
+    "line": "Ben Cera: Startup post-mortems show companies collapse because they built what nobody wanted, not from flawed code.",
+    "why": "Prevents Ben from quoting the 35% statistic for a third time, rephrasing C033 cleanly to advance the scene."
    },
    {
-    "id": "E03",
-    "line": "Ben Cera: I know because it's already making money.",
-    "why": "C205 states revenue from day one; line is grounded."
+    "id": "F10",
+    "line": "Leo: Over three thousand businesses? What are these founders actually paying for?",
+    "why": "Fixes unnatural dialogue phrasing to set up the value proposition."
    },
    {
-    "id": "E08",
-    "line": "Ben Cera: The onboarding takes eleven seconds from intake to infrastructure setup.",
-    "why": "C248 gives the 11‑second figure; line is accurate."
+    "id": "F11",
+    "line": "Ben Cera: Forty-nine dollars a month to eliminate the technical and marketing barrier entirely.",
+    "why": "Replaces the disjointed fragment 'Founders. $49 a month.' with coherent character dialogue grounded in C117."
    },
    {
-    "id": "E15",
-    "line": "Ben Cera: If you use the right autonomous systems, yes. You move from idea to live product without writing a line of code.",
-    "why": "C025 supports the claim; line is grounded."
+    "id": "C09",
+    "line": "Ben Cera: Visual builders leak. The moment you need real flexibility, you're back to writing code and fighting abstraction overhead.",
+    "why": "Aligns dialogue more directly with C010's specific critique of UI builders."
    },
    {
-    "id": "F09",
-    "line": "Narrator: By 2026, Polsia was autonomously building and operating over 3,000 online businesses.",
-    "why": "C255 confirms the figure; line is accurate."
+    "id": "C15",
+    "line": "Ben Cera: That's the trap. Current AI tools work for single-tenant prototypes, but fail on fleet operations without shared data models and centralized RBAC.",
+    "why": "Faithfully reflects C010's technical vocabulary rather than generic summary."
    },
    {
-    "id": "F13",
-    "line": "Ben Cera: the hardest part was never the idea, but the operational overhead.",
-    "why": "C204 provides this quote; line is grounded."
+    "id": "E04",
+    "line": "Leo: But you're on your own. Who handles the roadmap, the code, the day-to-day operations?",
+    "why": "Sharpened question to create better setup for E05 and C034."
    },
    {
-    "id": "F15",
-    "line": "Narrator: The platform automates five stages: validation, planning, development, marketing, and operations.",
-    "why": "C039 lists the five stages; line is accurate."
+    "id": "F17",
+    "line": "Ben Cera: Polsia. The system eliminates the operational roadblocks that keep first-time founders from ever launching.",
+    "why": "Grounds Ben's response directly in the specific claim of C041."
    }
   ],
   "weak_chapters": [
    {
-    "n": 3,
-    "notes": "Chapter 3 relies heavily on generic statements about integration pain and tool fatigue without concrete examples or specific metrics beyond the 45‑minute context switch. It could be tightened by adding a brief anecdote or a specific API failure to illustrate the bottleneck."
+    "n": 6,
+    "notes": "Chapter 6 degenerates into repetitive marketing recap. It loops through Polsia's five stages, price point ($49), and zero-employee promises that were already established in Chapters 4 and 5. Leo acts as a passive sounding board while Ben recites promotional copy."
    },
    {
-    "n": 5,
-    "notes": "Chapter 5’s hook is strong, but the narrative quickly devolves into a list of claims. The tension drops after the revenue claim; a cliffhanger about scaling challenges would keep viewers engaged."
+    "n": 2,
+    "notes": "Chapter 2 suffers from artificial interview ping-pong. Leo challenges Ben on basic logistics while Ben responds with soundbites ('I vibe coded it') without showing the tactile friction of coding on a road trip before the AI began degrading at message 10."
    }
   ],
-  "verdict": "The script is well‑grounded, with most lines directly supported by cited facts. It offers a clear hook and maintains causality, though some chapters could benefit from tighter narrative focus and more vivid, specific scenes to sustain viewer interest. The policy score is perfect, with no disallowed content or misattributed speech.",
-  "average": 6.67,
-  "min": 5.0,
-  "judge_model": "groq:openai/gpt-oss-20b",
+  "verdict": "The script establishes a strong thematic contrast between high-overhead venture development and solo AI orchestration, anchored by Ben Cera's impressive background at Barclays and CloudKitchens. However, the dialogue frequently lapses into a staged corporate Q&A where 'Leo' functions merely as an interrogator teeing up pitch-deck talking points. Grounding errors include interpolating unverified dates ('November 2025' in D10, 'early 2024' in B16) and applying a 2024 onboarding stat (C248) to a late-2025 launch. Pacing also falters due to verbatim repetition of CB Insights' 35% failure rate across three separate chapters.",
+  "average": 7.22,
+  "min": 6.0,
+  "judge_model": "gemini:gemini-3.8-flash",
   "round": 1,
-  "key": "297d4d4aab0d"
+  "key": "3d07fba152fe"
  },
  "problems": [
+  "the script didn't reach the quality bar (judge average 7.22, lowest 6.0, policy 10)",
   "chapter 5: numbers without a cited fact: Why $49? Why not more?"
  ],
  "chapter_problems": {
