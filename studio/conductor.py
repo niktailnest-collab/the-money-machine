@@ -429,7 +429,7 @@ def call_doctor(run_id, slug="", step=""):
         print(f"[conductor] doctor: {type(e).__name__} {e}", flush=True)
 
 
-WATCHED = ("tests.yml", "builder.yml", "health.yml", "strategist.yml", "trends.yml", "analytics.yml", "policy_watch.yml", "shorts_upload.yml", "site.yml",
+WATCHED = ("tests.yml", "builder.yml", "abtest.yml", "health.yml", "strategist.yml", "trends.yml", "analytics.yml", "policy_watch.yml", "shorts_upload.yml", "site.yml",
            "shorts_peak.yml", "conductor_duty.yml")
 
 
@@ -1631,6 +1631,9 @@ def check_peaks(st):
         x = led.get(slug, {})
         if v.get("kind", "long") != "long" or v.get("step") != "done" or v.get("peak") or not v.get("film_tag") \
                 or not x.get("youtube_id") or not x.get("published"):
+            continue
+        if is_cartoon(slug):  # (owner, 19 Dec 2026: a clip cut from the film doesn't make sense to someone who
+            v["peak"] = "off: every Short has its own script now"  # never saw it - each film's Short is its own)
             continue
         age = (today - datetime.date.fromisoformat(x["published"][:10])).days
         res = x.get("results", {})

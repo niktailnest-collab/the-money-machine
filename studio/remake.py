@@ -65,6 +65,7 @@ def title_desc(slug, sb, parts, note):
         f"A YouTube film's {' and '.join(PARTS[k] for k in want)} must be redone. The owner says: \"{note or 'make it better'}\".\n"
         f"Current title: {s.get('TITLE', sb['title'])}\nCurrent description: {s.get('DESCRIPTION', '')}\n"
         f"What the film covers: {recap}\n{RULES}\n"
+        f"Title tests on our own films: {open(os.path.join(ROOT, 'data', 'title_lessons.json')).read()[-800:] if os.path.exists(os.path.join(ROOT, 'data', 'title_lessons.json')) else 'none yet'}\n"
         "Return JSON {\"title\": \"new title, at most 70 characters\", \"description\": \"2-4 sentences\"}.",
         want_json=True, max_tokens=800)
     ok = said(sb)

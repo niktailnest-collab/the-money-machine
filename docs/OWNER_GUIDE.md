@@ -52,8 +52,9 @@ Approve, Make it again or No.
 
 ## How often
 **At least 4 long films a month, more is fine** (owner, 20 Dec 2026): the next film starts as soon as the last
-one is made, one after another, pausing only while 2 films wait for your OK. Each gets one trailer Short (a day
-after the film) and at most one extra Short when viewers show a moment is truly the best. The free GPU and AI
+one is made, one after another, pausing only while 2 films wait for your OK. Each gets one Short (a day after the film) with
+its own script, made for people who never saw the film. (Extra Shorts cut from a film are off: a clip doesn't make
+sense without the film.) The free GPU and AI
 allowances are the only speed limit.
 
 ## The menu (whenever you're curious)
@@ -79,3 +80,10 @@ and the next films can use it. 🧭 Plans shows what is being built. Your own id
 e.g. `/build a ticking countdown timer for deadlines`. Limits that stay: $0 (it asks you for a free key if an idea
 truly needs an outside service), YouTube's rules, no real logos or famous characters, nothing that could break the
 studio.
+
+## Thumbnails and titles test themselves (20 Dec 2026)
+Every film runs two tests on YouTube, one after the other, judged by YouTube's own numbers (how many people who saw
+it clicked, and whether they kept watching): first its second thumbnail for a week against the first, then a second
+honest title for a week against the first. The winner stays, and the result becomes a lesson the next films'
+thumbnails and titles follow. Telegram tells you when a test starts and who won ("🧪 ..."). A test with too few
+viewers ends "not enough data" and the original stays. Clickbait can't win: more clicks with less watching loses.

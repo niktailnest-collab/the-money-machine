@@ -1072,6 +1072,12 @@ def write(slug, notes="", judge_mode="inline"):
     prog["recipe"]["_screenwriter"] = True
     prog.setdefault("style", "cartoon")  # (18 Dec 2026: every new film is drawn in the cartoon style)
     lessons = "; ".join(led.get("lessons", [])[-8:]) or "none yet"
+    try:  # what our own title tests showed (studio/abtest.py)
+        tl = json.load(open(os.path.join(ROOT, "data", "title_lessons.json")))
+        if tl:
+            lessons += ". Title tests on our own films: " + " | ".join(tl[-5:])
+    except (OSError, ValueError):
+        pass
     from studio import trends, strategist
     for extra in (trends.notes("writer"), strategist.notes("writer"), strategist.notes("title")):
         if extra:

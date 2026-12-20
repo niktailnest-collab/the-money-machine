@@ -119,6 +119,19 @@ def youtube_api(method, url, query=None, body=None):
     return res.get("body")
 
 
+def youtube_get(url, query=None):
+    """A read-only GET to YouTube's API through the owner's Zapier connection."""
+    r = tool("execute_zapier_read_action",
+             {"selected_api": YT, "action": "_zap_raw_request", "tool_name": "youtube_make_api_get_request",
+              "connection_id": connection(),
+              "params": {"fail_on_errors": "true", "url": url, "querystring": query or {}}})
+    res = (r.get("results") or [{}])[0]
+    if res.get("status", 200) >= 300:
+        raise RuntimeError(f"YouTube via Zapier: HTTP {res.get('status')} {str(res.get('body'))[:300]}")
+    body = res.get("body")
+    return json.loads(body) if isinstance(body, str) else (body or {})
+
+
 def public_url(path, tag=None):
     """The public download link of a file we already published in a GitHub release: in release `tag` when given
     (file names like thumbnail_2.png repeat across videos), else the newest release that has that file name."""

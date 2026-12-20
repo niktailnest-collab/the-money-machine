@@ -114,3 +114,43 @@ def test_films_are_filed_into_playlists(monkeypatch, tmp_path):
     assert [c[0] for c in calls] == ["playlists", "playlistItems", "playlists", "playlistItems"]
     assert playlists.add("vid2", {"title": "Ben"}, api=api)  # existing playlists are reused
     assert [c[0] for c in calls[4:]] == ["playlistItems", "playlistItems"]
+
+
+def test_thumbnail_then_title_test_keeps_the_winner(monkeypatch, tmp_path):
+    import datetime
+    from studio import abtest
+    monkeypatch.setattr(abtest, "TITLE_LESSONS", str(tmp_path / "t.json"))
+    monkeypatch.setattr(abtest, "THUMB_LESSONS", str(tmp_path / "th.json"))
+    acts = []
+    monkeypatch.setattr(abtest, "other_thumb", lambda v, sb, st: ("http://x/thumbnail_2.jpg", "2"))
+    monkeypatch.setattr(abtest, "set_thumb", lambda v, url: acts.append(("thumb", url)))
+    monkeypatch.setattr(abtest, "set_title", lambda v, t: acts.append(("title", t)))
+    monkeypatch.setattr(abtest, "alt_title", lambda v, sb: "He turned down $500K")
+    numbers = {"A": (400, 3.0, 40.0), "B": (420, 4.5, 41.0)}
+    def reach(tok, vid, s, e):
+        return numbers["B"] if s >= datetime.date(2026, 12, 22) and e >= datetime.date(2026, 12, 28) else numbers["A"]
+    monkeypatch.setattr(abtest, "reach", reach)
+    v = {"slug": "typingmind", "title": "Tony Dinh: The 36-Hour Interface", "youtube_id": "Y", "published": "2026-12-18"}
+    d = datetime.date(2026, 12, 18)
+    lines = [abtest.step(v, None, {}, d + datetime.timedelta(days=i)) for i in range(0, 26)]
+    lines = [x for x in lines if x]
+    assert acts[0] == ("thumb", "http://x/thumbnail_2.jpg")           # thumbnail B on day 5
+    assert v["test"]["results"]["thumbnail"]["verdict"] == "B" and v["thumb_option"] == "2"
+    assert ("title", "He turned down $500K") in acts                    # then the title test
+    assert v["test"]["stage"] == "done" and v["test"]["results"]["title"]["verdict"] in ("A", "B")
+    assert json.load(open(tmp_path / "th.json"))  # a real lesson was written
+    assert len(lines) == 4  # owner told: thumbnail started, its result, title started, its result
+
+
+def test_clickbait_loses(monkeypatch, tmp_path):
+    import datetime
+    from studio import abtest
+    monkeypatch.setattr(abtest, "THUMB_LESSONS", str(tmp_path / "th.json"))
+    monkeypatch.setattr(abtest, "other_thumb", lambda v, sb, st: ("u", "2"))
+    monkeypatch.setattr(abtest, "set_thumb", lambda v, url: None)
+    monkeypatch.setattr(abtest, "reach", lambda tok, vid, s, e: (500, 6.0, 20.0) if s > datetime.date(2026, 12, 22)
+                        else (500, 3.0, 40.0))  # twice the clicks, half the watching
+    v = {"slug": "typingmind", "title": "T", "youtube_id": "Y", "published": "2026-12-18"}
+    for i in range(0, 13):
+        abtest.step(v, None, {}, datetime.date(2026, 12, 18) + datetime.timedelta(days=i))
+    assert v["test"]["results"]["thumbnail"]["verdict"] == "A"
