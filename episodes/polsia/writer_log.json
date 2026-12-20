@@ -1,5 +1,5 @@
 {
- "made": "2026-12-20T11:42:01.891871+00:00",
+ "made": "2026-12-20T12:06:27.702191+00:00",
  "recipe": {
   "structure": "then_and_now",
   "voice_of_story": "narrator",
@@ -97,7 +97,6 @@
   "key": "dcd979077a9f"
  },
  "problems": [
-  "the script didn't reach the quality bar (judge average 6.33, lowest 5.0, policy 10)",
   "chapter 5: numbers without a cited fact: Why $49? Why not more?"
  ],
  "chapter_problems": {
