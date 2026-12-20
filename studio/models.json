@@ -39,13 +39,13 @@
  ],
  "nvidia": [
   "glm.*flash",
+  "minimax.*flash",
   "llama-3\\.3-70b",
   "qwen3.*(235b|next)",
   "nemotron.*super",
   "deepseek-v3",
   "mistral-(medium|large)",
-  "kimi",
-  "llama"
+  "kimi"
  ],
  "cloudflare": [
   "llama-4",
