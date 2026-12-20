@@ -288,17 +288,18 @@
     "2026-12-20T14:36:21Z paint",
     "2026-12-20T16:15:52Z pick",
     "2026-12-20T16:18:13Z paint",
-    "2026-12-20T16:54:53Z pick"
+    "2026-12-20T16:54:53Z pick",
+    "2026-12-20T16:57:14Z paint"
    ],
-   "step": "pick",
-   "since": "2026-12-20T16:54:53Z",
-   "run": 50653227219,
+   "step": "paint",
+   "since": "2026-12-20T16:57:14Z",
+   "run": 50653469164,
    "waiting": null,
    "notes": "",
    "kaggle_args": [
     "film",
-    "A01,A02,A13,D13,D16,E06,E11,F02,F08,F22,S01,S03,S11,S12,S14",
-    "none"
+    "none",
+    "b01"
    ],
    "fails": 0,
    "cast_tag": "kaggle-cast-polsia-87",
@@ -318,9 +319,7 @@
    ],
    "kaggle_tag": "kaggle-film-polsia-89",
    "revoiced": true,
-   "pending_shots": [
-    "b01"
-   ]
+   "redone": true
   }
  },
  "offset": 49724890,
