@@ -13,3 +13,5 @@ instead of casting again; cast only when a story needs a new kind of voice, and 
 | woman_late20s_direct.wav | Mai, Episode 2 | Dia seed 7, ~263-300 Hz; middle of the 3 options |
 | typingmind_tony.wav | tony, typingmind | studio pick: voice 1 of 3 (2026-12-16) |
 | typingmind_leo.wav | leo, typingmind | studio pick: voice 1 of 3 (2026-12-16) |
+| polsia_ben.wav | ben, polsia | studio pick: voice 1 of 3 (2026-12-20) |
+| polsia_leo.wav | leo, polsia | studio pick: voice 1 of 3 (2026-12-20) |

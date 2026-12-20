@@ -34,11 +34,7 @@
    "desc": "30s, clean-cut, wearing a simple dark t-shirt, focused expression",
    "fictional": false,
    "face": null,
-   "voice": null,
-   "cast": {
-    "face_prompt": "30s, clean-cut, wearing a simple dark t-shirt, focused expression",
-    "voice_brief": "Male, 30s, American, calm, precise energy"
-   },
+   "voice": "polsia_ben.wav",
    "design": {
     "feminine": false,
     "skin": [
@@ -78,11 +74,7 @@
    "desc": "30s, slightly disheveled, wearing a hoodie, leaning back in a chair",
    "fictional": true,
    "face": null,
-   "voice": null,
-   "cast": {
-    "face_prompt": "30s, slightly disheveled, wearing a hoodie, leaning back in a chair",
-    "voice_brief": "Male, 30s, American, energetic, slightly sarcastic"
-   },
+   "voice": "polsia_leo.wav",
    "design": {
     "feminine": false,
     "skin": [
