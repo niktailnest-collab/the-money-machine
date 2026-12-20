@@ -172,4 +172,4 @@ def test_reach_reports_are_read_into_daily_numbers(monkeypatch, tmp_path):
     monkeypatch.setattr(reach, "_get", fake)
     assert reach.update("tok") == 1 and reach.update("tok") == 0  # each daily file read once
     imp, ctr = reach.window("YNr", "2026-12-21", "2026-12-22")
-    assert imp == 1000 and abs(ctr - 3.9) < 0.01  # (300*5% + 100*1% + 600*4%) / 1000 = 3.9%
+    assert imp == 1000 and abs(ctr - 4.0) < 0.01  # (300*5% + 100*1% + 600*4%) / 1000 = 4.0%
