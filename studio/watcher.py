@@ -60,8 +60,10 @@ def watch(video_id, short=False):
     if not short:
         part["video_metadata"] = {"start_offset": "0s", "end_offset": f"{LONG_WATCH_S}s"}
     body = {"contents": [{"parts": [part, {"text": ASK}]}],
-            "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": 1500,
-                                 "temperature": 0.2, "mediaResolution": "MEDIA_RESOLUTION_LOW"}}
+            "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": 8000,
+                                 "temperature": 0.2, "mediaResolution": "MEDIA_RESOLUTION_LOW",
+                                 # (20 Dec 2026 test: answers were cut off - the model's thinking used the space)
+                                 "thinkingConfig": {"thinkingLevel": "low"}}}
     import time
     import urllib.error
     for model, attempt in [(m, a) for m in [m for m in (ai.models("gemini") or ["gemini-3.6-flash"]) if "flash" in m][:3]
@@ -79,7 +81,9 @@ def watch(video_id, short=False):
             return clean(notes)
         except urllib.error.HTTPError as e:
             print(f"[watcher] {video_id} with {model}: HTTP {e.code}", flush=True)
-            if e.code not in (429, 500, 503):
+            if e.code == 400 and "thinkingConfig" in body["generationConfig"]:
+                body["generationConfig"].pop("thinkingConfig")  # (a model that doesn't take that setting)
+            if e.code not in (400, 429, 500, 503):
                 continue
         except Exception as e:
             print(f"[watcher] {video_id} with {model}: {type(e).__name__} {str(e)[:120]}", flush=True)
