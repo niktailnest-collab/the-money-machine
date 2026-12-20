@@ -1,91 +1,139 @@
 {
- "made": "2026-12-19",
+ "made": "2026-12-20",
  "videos": [
+  {
+   "id": "2RFRbROLYE8",
+   "title": "ARTEX Explained: The AI Hacking Tool",
+   "channel": "InfoSec Mastery | Cybersecurity For Beginners",
+   "views": 415030,
+   "subscribers": 18300,
+   "minutes": 21.6,
+   "outlier": 22.68,
+   "thumb": "https://i.ytimg.com/vi/2RFRbROLYE8/maxresdefault.jpg",
+   "short": null
+  },
   {
    "id": "Sxj7gdjdmhE",
    "title": "An Indie Hacker From Small-Town India Built a $1.68M AI Company (Zero Investors) @Priyam-Raj",
    "channel": "The Find Store",
-   "views": 82133,
-   "subscribers": 6240,
+   "views": 82276,
+   "subscribers": 6490,
    "minutes": 14.2,
-   "outlier": 13.16,
-   "thumb": "https://i.ytimg.com/vi/Sxj7gdjdmhE/maxresdefault.jpg"
+   "outlier": 12.68,
+   "thumb": "https://i.ytimg.com/vi/Sxj7gdjdmhE/maxresdefault.jpg",
+   "short": null
   },
   {
    "id": "9nLdsJxp3Kw",
    "title": "I Built a $2.1m ARR SaaS With 0 Employees: Here's How",
    "channel": "Henry SaaS",
-   "views": 30814,
-   "subscribers": 3310,
+   "views": 32309,
+   "subscribers": 3370,
    "minutes": 26.2,
-   "outlier": 9.31,
-   "thumb": "https://i.ytimg.com/vi/9nLdsJxp3Kw/maxresdefault.jpg"
+   "outlier": 9.59,
+   "thumb": "https://i.ytimg.com/vi/9nLdsJxp3Kw/maxresdefault.jpg",
+   "short": null
   },
   {
    "id": "IMSYKloMFrE",
    "title": "Anthropic's Engineers Stopped Building AI Agents (Here's What They Build Instead)",
    "channel": "Jay E | RoboNuggets",
-   "views": 1649295,
-   "subscribers": 268000,
+   "views": 1663168,
+   "subscribers": 271000,
    "minutes": 16.6,
-   "outlier": 6.15,
-   "thumb": "https://i.ytimg.com/vi/IMSYKloMFrE/maxresdefault.jpg"
+   "outlier": 6.14,
+   "thumb": "https://i.ytimg.com/vi/IMSYKloMFrE/maxresdefault.jpg",
+   "short": null
   },
   {
    "id": "p8Mms9hCe3o",
    "title": "I Built a $60k MRR SaaS: Here's How",
    "channel": "Henry SaaS",
-   "views": 11877,
-   "subscribers": 3310,
+   "views": 14480,
+   "subscribers": 3370,
    "minutes": 22.4,
-   "outlier": 3.59,
-   "thumb": "https://i.ytimg.com/vi/p8Mms9hCe3o/maxresdefault.jpg"
+   "outlier": 4.3,
+   "thumb": "https://i.ytimg.com/vi/p8Mms9hCe3o/maxresdefault.jpg",
+   "short": null
   },
   {
    "id": "oXqDllZfe5g",
    "title": "OpenAI CEO on Where AI Takes Us Next",
    "channel": "a16z",
-   "views": 1007174,
+   "views": 1033571,
    "subscribers": 328000,
    "minutes": 46.5,
-   "outlier": 3.07,
-   "thumb": "https://i.ytimg.com/vi/oXqDllZfe5g/maxresdefault.jpg"
+   "outlier": 3.15,
+   "thumb": "https://i.ytimg.com/vi/oXqDllZfe5g/maxresdefault.jpg",
+   "short": null
   },
   {
    "id": "NzBelP6Srgo",
    "title": "Dear OpenAI, Anthropic and Google Employees",
    "channel": "AI In Context",
-   "views": 1152112,
-   "subscribers": 473000,
+   "views": 1274409,
+   "subscribers": 475000,
    "minutes": 24.9,
-   "outlier": 2.44,
-   "thumb": "https://i.ytimg.com/vi/NzBelP6Srgo/maxresdefault.jpg"
+   "outlier": 2.68,
+   "thumb": "https://i.ytimg.com/vi/NzBelP6Srgo/maxresdefault.jpg",
+   "short": null
   },
   {
-   "id": "iY--CAd5F8E",
-   "title": "The Only SaaS Moats That Matter in the AI Era",
-   "channel": "Jason Cohen",
-   "views": 4883,
-   "subscribers": 3200,
-   "minutes": 89.1,
-   "outlier": 1.53,
-   "thumb": "https://i.ytimg.com/vi/iY--CAd5F8E/maxresdefault.jpg"
+   "id": "WkjLmy-0lJc",
+   "title": "how i built a $1M/yr saas with claude code in 6 weeks [full breakdown]",
+   "channel": "nick saraev talks",
+   "views": 7464,
+   "subscribers": 5120,
+   "minutes": 21.6,
+   "outlier": 1.46,
+   "thumb": "https://i.ytimg.com/vi/WkjLmy-0lJc/maxresdefault.jpg",
+   "short": null
   },
   {
-   "id": "eJUb_zPKXaI",
-   "title": "J’ai créé un #saas  qui m’a générer des Milliers de francs CFA sans montrer mon visage copie moi .",
-   "channel": "Sarah Adanon ",
-   "views": 12647,
-   "subscribers": 9170,
-   "minutes": 14.0,
-   "outlier": 1.38,
-   "thumb": "https://i.ytimg.com/vi/eJUb_zPKXaI/maxresdefault.jpg"
+   "id": "jOxOmcGVOE0",
+   "title": "Why I Won't Build an AI SaaS App Targeting India #shorts #ytshorts",
+   "channel": "Ayushman Shorts ",
+   "views": 1296,
+   "subscribers": 26,
+   "minutes": 0.6,
+   "outlier": 1.3,
+   "thumb": "https://i.ytimg.com/vi/jOxOmcGVOE0/maxresdefault.jpg",
+   "short": true
+  },
+  {
+   "id": "0iz7YpA8r1E",
+   "title": "How a 19-Year-Old Built a ₹40 Lakh/Mo AI App in 48 Hours #shorts",
+   "channel": "ByteBreakdown AI",
+   "views": 1273,
+   "subscribers": 6,
+   "minutes": 0.9,
+   "outlier": 1.27,
+   "thumb": "https://i.ytimg.com/vi/0iz7YpA8r1E/maxresdefault.jpg",
+   "short": true
+  },
+  {
+   "id": "D6qHJT_p3HE",
+   "title": "The solo founder of 2025 has access to capabilities that the best-funded startup — Marc Andreessen",
+   "channel": "aiworkflow",
+   "views": 839,
+   "subscribers": 16,
+   "minutes": 0.1,
+   "outlier": 0.84,
+   "thumb": "https://i.ytimg.com/vi/D6qHJT_p3HE/maxresdefault.jpg",
+   "short": true
   },
   {
    "id": "YNrRN7Y5j8c",
    "title": "Tony Dinh: The 36-Hour Interface",
    "channel": "ours",
    "slug": "typingmind"
+  },
+  {
+   "id": "fx7EjeyC_gI",
+   "title": "He turned down $500K, then built a $1M app #shorts",
+   "channel": "ours",
+   "slug": "typingmind-trailer",
+   "short": true
   }
  ]
 }
