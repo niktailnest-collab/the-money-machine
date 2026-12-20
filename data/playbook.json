@@ -60,7 +60,9 @@
    ],
    "status": "trial",
    "added": "2026-12-19",
-   "tried_in": []
+   "tried_in": [],
+   "fit": "fits",
+   "uses": []
   },
   {
    "id": "R005",
@@ -74,7 +76,14 @@
    ],
    "status": "trial",
    "added": "2026-12-19",
-   "tried_in": []
+   "tried_in": [],
+   "fit": "fits",
+   "uses": [
+    "text",
+    "number",
+    "code",
+    "chart"
+   ]
   },
   {
    "id": "R006",
@@ -88,7 +97,9 @@
    ],
    "status": "trial",
    "added": "2026-12-19",
-   "tried_in": []
+   "tried_in": [],
+   "fit": "fits",
+   "uses": []
   },
   {
    "id": "R007",
@@ -102,12 +113,19 @@
    "status": "trial",
    "added": "2026-12-20",
    "tried_in": [],
-   "was": "Open the animation with a live‑action crisis: show the protagonist’s AI system flashing an error or a countdown timer as something blows up, then cut back to the origin story."
+   "was": "Open the animation with a live‑action crisis: show the protagonist’s AI system flashing an error or a countdown timer as something blows up, then cut back to the origin story.",
+   "fit": "fits",
+   "uses": [
+    "code",
+    "number",
+    "chart_up",
+    "icon"
+   ]
   },
   {
    "id": "R008",
    "area": "script",
-   "rule": "When a monetary figure is spoken, overlay a quick animated receipt that breaks the amount into everyday equivalents (e.g., “$150 k ≈ 300 coffees”) to make the cost instantly relatable.",
+   "rule": "When a monetary figure is spoken, overlay a quick animated receipt that breaks the amount into everyday equivalents (e.g., “$150k ≈ 300 coffees”) to make the cost instantly relatable.",
    "why": "Concrete visual breakdowns of money keep abstract numbers grounded for a general audience.",
    "evidence": [
     "2RFRbROLYE8",
@@ -115,7 +133,12 @@
    ],
    "status": "trial",
    "added": "2026-12-20",
-   "tried_in": []
+   "tried_in": [],
+   "was": "When a monetary figure is spoken, overlay a quick animated receipt that breaks the amount into everyday equivalents (e.g., “$150 k ≈ 300 coffees”) to make the cost instantly relatable.",
+   "fit": "fits",
+   "uses": [
+    "text"
+   ]
   },
   {
    "id": "R009",
@@ -126,9 +149,10 @@
     "2RFRbROLYE8",
     "Sxj7gdjdmhE"
    ],
-   "status": "trial",
+   "status": "needs_build",
    "added": "2026-12-20",
-   "tried_in": []
+   "tried_in": [],
+   "fit": "build"
   }
  ],
  "voice": {
@@ -149,5 +173,12 @@
    "memo": "The best channels start with a high‑stakes, visual crisis and keep viewers hooked with concrete analogies and fast‑moving graphics. We will add a crisis hook, clearer money visuals, and a dedicated tool‑reveal beat to make the story easier to follow. A modest boost in graphics share should match the successful style of top videos without overwhelming production. Existing hook, script‑analogy, and thumbnail rules have proven solid, so we keep them. Our trial titles and structure rules stay on the test list until we have enough data."
   }
  ],
- "empty_weeks": 0
+ "empty_weeks": 0,
+ "needs_build": [
+  {
+   "id": "R009",
+   "idea": "Place a \"Toolbox Moment\" at roughly 2:00 min where the animated character opens a drawer and pulls out the AI tool they’ll adopt, accompanied by a 5‑second on‑screen spec sheet.",
+   "needs": "drawer prop animation (new object)"
+  }
+ ]
 }
