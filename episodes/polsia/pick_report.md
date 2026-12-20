@@ -1,21 +1,8 @@
 # Picks for polsia
 
-- **a01** take 1: Take 1 correctly shows the desk lamp lit, matching the described lighting conditions.
-- **a02** take 0: Take 0 perfectly matches the description with two desks facing each other, laptops, mugs, notebooks, beige walls, and large windows showing a sunny street, with no people or extra details.
-- **a03** take 0: Take 1 has altered background elements that don't match the reference shot.
-- **a04** take 1: Take 1 correctly shows a blank laptop screen and no logos or readable text, while Take 0 violates the rules.
-- **b01** take 0 (REDO: all takes rejected): Both takes are identical and match the description perfectly, so neither is rejected.
-- **b07** take 0: Take 1 introduces extra furniture (wall-mounted shelf, office chair, nightstand) not in the original description, while Take 0 matches all specified elements exactly.
-- **b09** take 1: Take 1 is the only one that meets all requirements, including having no readable text on the laptop screen.
-- **c02** take 0: AI unavailable
-- **c01** take 1: Take 1 correctly shows a blank screen on the laptop, while Take 0 has readable code.
-- **b05** take 1: Take 1 matches the description perfectly: a cramped, dimly lit student bedroom with a single desk, laptop, textbooks, and city skyline at night, with no people or readable text.
-- **d02** take 1: Take 1 is valid as it shows no readable text on the screen, while Take 0 violates the rule by displaying code.
-- **c07** take 1: Take 1 matches the description perfectly with no extra or missing people, no logos, no readable text, and all background details consistent with the cluttered home office at night.
-- **f01** take 1: Both takes perfectly match the description: dimly lit home office at night with a desk, laptop showing a financial chart, bookshelves, city skyline window, and warm desk lamp glow, with no people or logos.
 
-Redo: b01
+Redo: none
 Revoice: A01, A02, A13, D13, D16, E06, E11, F02, F08, F22, S01, S03, S11, S12, S14
-Missing shots: none
-Missing voices: none
-Music: present
+Missing shots: a01, a02, a03, a04, b01, b05, b07, b09, c01, c02, c07, d02, f01
+Missing voices: A03, A04, A05, A06, A07, A08, A09, A10, A11, A12, A14, A15, A16, A17, A18, A19, B01, B02, B03, B04, B05, B06, B07, B08, B09, B10, B11, B12, B13, B14, B15, B16, B17, B18, B19, B20, B21, B22, B23, B24, B25, C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, D01, D02, D03, D04, D05, D06, D07, D08, D09, D10, D11, D12, D14, D15, D17, D18, D19, D20, D21, D22, D23, E01, E02, E03, E04, E05, E07, E08, E09, E10, E12, E13, E14, E15, E16, E17, E18, E19, E20, E21, E22, E23, F01, F03, F04, F05, F06, F07, F09, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F23, S02, S04, S05, S06, S07, S08, S09, S10, S13, S15
+Music: missing
