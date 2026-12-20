@@ -298,3 +298,30 @@ def test_builder_writes_a_prop_with_the_engine_api_in_its_prompt(monkeypatch):
     assert "K.seg(u, a, b)" in p and "TYPE prop" in p and "PROP = " in p  # the API, its type and a real example
     assert "graphic receipt" in p  # (it knows what exists already)
     assert prompts[1][1] and prompts[1][1][0][:4] == b"\x89PNG"  # the vision check sees the test renders
+
+
+def test_builder_refuses_system_access_through_aliases_numpy_and_cairo_files():
+    """safe() only looked at words: `from engine.cartoon import os as q` then `q.unlink(...)` (or q.system), an import
+    after a semicolon, numpy's file and native-library calls and cairo's file writing all passed - and a feature is
+    run by the builder and every film. Ideas come from studying other channels' videos, so this must hold."""
+    from studio import builder as B
+    base = 'DESCRIBE = "a harmless looking effect here"\nEFFECT = "fx"\n\n\ndef draw(ctx, t, u, fw, fh):\n'
+    for body in ("    from engine.cartoon import os as q\n    q.unlink('x')\n",
+                 "    from engine.style import json as q\n    q.dumps({})\n",
+                 "    x = 1; import shutil as q\n    q.rmtree('x')\n",
+                 "    from engine import animate\n",
+                 "    from engine import extras as X\n    X.pkgutil.get_data('a', 'b')\n",
+                 "    import random\n    random._os.unlink('x')\n",
+                 "    import numpy as np\n    np.save('x.npy', np.zeros(3))\n",
+                 "    import numpy as np\n    np.fromfile('x')\n",
+                 "    import numpy as np\n    np.ctypeslib.load_library('c', '.')\n",
+                 "    import numpy as np\n    np.lib.format.open_memmap('x', mode='w+', shape=(3,))\n",
+                 "    import numpy as np\n    np.zeros(3).tofile('x')\n",
+                 "    ctx.get_target().write_to_png('x.png')\n",
+                 "    import cairocffi as cairo\n    cairo.ffi.dlopen('c')\n"):
+        assert B.safe("engine/extras/fx_test.py", base + body), body
+    ok = ("    import numpy as np\n    import random\n    import cairocffi as cairo\n    from engine.extras import kit as K\n"
+          "    from engine import shows as SH, puppet as P\n    rng = np.random.default_rng(1)\n"
+          "    g = cairo.RadialGradient(0, 0, 1, 0, 0, 2)\n    ctx.save()\n    P._rrect(ctx, 0, 0, 1, 1, 1)\n"
+          "    ctx.restore()\n    random.Random(2)\n")
+    assert B.safe("engine/extras/fx_test.py", base + ok) is None
