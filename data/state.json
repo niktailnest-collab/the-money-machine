@@ -297,11 +297,12 @@
     "2026-12-20T18:37:54Z inspect",
     "2026-12-20T18:54:18Z paint",
     "2026-12-20T19:42:58Z pick",
-    "2026-12-20T19:45:16Z cut"
+    "2026-12-20T19:45:16Z cut",
+    "2026-12-20T20:13:44Z thumb_plan"
    ],
-   "step": "cut",
-   "since": "2026-12-20T19:45:16Z",
-   "run": 50671431027,
+   "step": "thumb_plan",
+   "since": "2026-12-20T20:13:44Z",
+   "run": 50674407428,
    "waiting": null,
    "notes": "",
    "kaggle_args": [
@@ -330,7 +331,7 @@
    "kaggle_tag": "kaggle-film-polsia-92",
    "revoiced": true,
    "redone": true,
-   "film_tag": "film-polsia-15",
+   "film_tag": "film-polsia-16",
    "thumb_kaggle_tag": "kaggle-film-polsia-88 kaggle-film-polsia-89 kaggle-film-polsia-90",
    "inspect_round": 1,
    "qa_repainted": true
