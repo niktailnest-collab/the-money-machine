@@ -211,12 +211,16 @@ def main(slug, film_dir):
         save()
     finish_pending("film_id", title or sb["title"], body, ftags)
     print(f"[upload] film: https://youtu.be/{out['film_id']}", flush=True)
+    if not out.get("playlists"):  # (owner, 20 Dec 2026: themed playlists keep viewers watching one after another)
+        from studio import playlists
+        out["playlists"] = playlists.add(out["film_id"], sb)
+        save()
     if tok and os.path.exists(thumb):  # (through Zapier the thumbnail goes with the upload)
         out["thumbnail"] = set_thumbnail(tok, out["film_id"], thumb)
     trailer = os.path.join(film_dir, f"{sb['film']}_trailer_short.mp4")
     t_title = None
     if os.path.exists(trailer) and not out.get("short_id"):
-        hook = sb.get("trailer", {}).get("hook", title)
+        hook = ((sb.get("short") or {}).get("hook") or sb.get("trailer", {}).get("hook", title))
         t_title = (hook[:85] + " #shorts") if hook else f"{sb['title']} #shorts"
         t_body = (f"{hook}\nWatch the full story: https://youtu.be/{out['film_id']}\n\n"
                   f"{sb.get('disclaimer', '')}\n\n#shorts #ai #startup")
@@ -225,7 +229,7 @@ def main(slug, film_dir):
         out.pop("short_id_labels_pending", None)
         save()
     if out.get("short_id_labels_pending"):
-        hook = sb.get("trailer", {}).get("hook", title)
+        hook = ((sb.get("short") or {}).get("hook") or sb.get("trailer", {}).get("hook", title))
         finish_pending("short_id", (hook[:85] + " #shorts") if hook else f"{sb['title']} #shorts",
                        f"{hook}\nWatch the full story: https://youtu.be/{out['film_id']}\n\n{sb.get('disclaimer', '')}"
                        "\n\n#shorts #ai #startup", tags[:5])
@@ -236,7 +240,7 @@ def main(slug, film_dir):
             v["youtube_id"], v["published"] = out["film_id"], out["uploaded"]
             v["publish_at"] = out.get("film_publish_at") or out["uploaded"]  # (spaces the next film's slot)
     if out.get("short_id") and not t_title:
-        hook = sb.get("trailer", {}).get("hook", title)
+        hook = ((sb.get("short") or {}).get("hook") or sb.get("trailer", {}).get("hook", title))
         t_title = (hook[:85] + " #shorts") if hook else f"{sb['title']} #shorts"
     if out.get("short_id") and slug + "-trailer" not in {v["slug"] for v in led["videos"]}:
         led["videos"].append({"slug": slug + "-trailer", "kind": "short", "title": t_title, "made": out["uploaded"],

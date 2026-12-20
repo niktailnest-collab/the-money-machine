@@ -99,3 +99,18 @@ def test_builder_finds_a_feature_named_differently_inside(monkeypatch):
         if os.path.exists(path):
             os.remove(path)
         extras._cache = None
+
+
+def test_films_are_filed_into_playlists(monkeypatch, tmp_path):
+    from studio import playlists, ai
+    monkeypatch.setattr(playlists, "FILE", str(tmp_path / "playlists.json"))
+    monkeypatch.setattr(ai, "generate", lambda *a, **k: {"playlist": "Solo founders"})
+    calls = []
+    def api(method, url, q, body):
+        calls.append((url.rsplit("/", 1)[1], body))
+        return {"id": f"PL{len(calls)}"} if url.endswith("playlists") else {}
+    assert playlists.add("vid1", {"title": "Tony"}, api=api) == [playlists.ALL, "Solo founders"]
+    assert playlists.add("vid1", {"title": "Tony"}, api=api) == [playlists.ALL, "Solo founders"]  # never twice
+    assert [c[0] for c in calls] == ["playlists", "playlistItems", "playlists", "playlistItems"]
+    assert playlists.add("vid2", {"title": "Ben"}, api=api)  # existing playlists are reused
+    assert [c[0] for c in calls[4:]] == ["playlistItems", "playlistItems"]
