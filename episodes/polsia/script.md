@@ -109,7 +109,7 @@ Format: structure = then_and_now, voice_of_story = narrator, companion = in_pers
 - **Leo**: But you're on your own. Who handles the roadmap, the code, the day-to-day operations?
 - **Ben Cera**: Polsia. It handles the roadmap, ships the code, and manages the operations.
 - **Narrator**: The price was $49 per month.
-- **Leo**: Why $49? Why not more?
+- **Leo**: Why that price? Why not more?
 - **Ben Cera**: Because the barrier isn't the price, it's the misconception that you need to be a developer to start.
 - **Narrator**: The system didn't just sell a tool; it provided the business plan and automated marketing.
 - **Leo**: I'll believe it when I see the money.
