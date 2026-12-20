@@ -169,5 +169,5 @@ jobs:
               crf=$((crf + 3))
             done
           done
-          gh release create "film-${EP}-${{ github.run_number }}" out/film/*.mp4 out/film/*.txt out/film/_tmp/mix.wav out/film/timeline.json --prerelease \
+          gh release create "film-${EP}-${{ github.run_number }}" out/film/*.mp4 out/film/*.txt out/film/_tmp/mix.wav out/film/timeline.json $(ls out/film/short_timeline.json 2>/dev/null) --prerelease \
             --repo ${{ github.repository }} --title "Film ${EP} cut ${{ github.run_number }}" --notes "From $TAGS"

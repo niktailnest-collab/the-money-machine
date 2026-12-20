@@ -97,6 +97,24 @@ def set_thumb(v, url):
                   {"video_id": v["youtube_id"], "thumbnail": url})
 
 
+def option(slug, n):
+    """Thumbnail option n of a film (episodes/<slug>/thumb_choice.json), or {}."""
+    try:
+        ch = json.load(open(os.path.join(ROOT, "episodes", slug, "thumb_choice.json"), encoding="utf-8"))
+        return next((o for o in ch.get("options", []) if str(o.get("n")) == str(n)), {})
+    except (OSError, ValueError):
+        return {}
+
+
+def looks(slug, n):
+    """What a thumbnail option looked like, in the planner's own words (a lesson must say what won, not a number)."""
+    o = option(slug, n)
+    bits = [f"{o[k]}".replace("_", " ") for k in ("layout", "emotion", "light") if o.get(k)]
+    if o.get("words"):
+        bits.append(f"words \"{o['words']}\"")
+    return ", ".join(bits) or f"option {n}"
+
+
 def lesson(path, text):
     old = json.load(open(path)) if os.path.exists(path) else []
     if text not in old:
@@ -120,7 +138,8 @@ def step(v, tok, st, today, act=True):
             if not url:
                 t.update(stage="title", phase="A", since=today.isoformat(), thumbnail="no second thumbnail")
                 return None
-            t["b"] = {"thumb_url": url, "option": alt}
+            t["b"] = {"thumb_url": url, "option": alt,
+                      "orig": str(sb.get("thumbnail_pick") or v.get("thumb_option") or "1")}
             if act:
                 set_thumb(v, url)
         else:
@@ -176,14 +195,19 @@ def step(v, tok, st, today, act=True):
         v["title"] = t["b"]["title"]
     if verdict == "B" and stage == "thumbnail":
         v["thumb_option"] = t["b"]["option"]
+        o = option(v["slug"], t["b"]["option"])  # (its clicks from now on teach the planner about this recipe)
+        if o:
+            v["thumb"] = {k: o[k] for k in ("layout", "emotion", "text", "light", "accent") if k in o}
     if verdict != "not enough data":
         win = "the new one" if verdict == "B" else "the original"
         if stage == "title":
             lesson(TITLE_LESSONS, f"Title test ({v['slug']}): new \"{t['b']['title']}\" {cb:.1f}% clicks vs original "
                                   f"\"{t.get('a_title', '')}\" {ca:.1f}% (watch {wb:.0f}% vs {wa:.0f}%): {win} won.")
         else:
-            lesson(THUMB_LESSONS, f"Thumbnail test ({v['slug']}): option {t['b']['option']} {cb:.1f}% clicks vs the "
-                                  f"original {ca:.1f}% (watch {wb:.0f}% vs {wa:.0f}%): {win} won.")
+            a_opt = t["b"].get("orig") or str(sb.get("thumbnail_pick") or v.get("thumb_option") or "1")
+            lesson(THUMB_LESSONS, f"Thumbnail test ({v['slug']}): new ({looks(v['slug'], t['b']['option'])}) "
+                                  f"{cb:.1f}% clicks vs original ({looks(v['slug'], a_opt)}) {ca:.1f}% "
+                                  f"(watch {wb:.0f}% vs {wa:.0f}%): {win} won.")
     nxt = "title" if stage == "thumbnail" else None
     if nxt:
         t.update(stage=nxt, phase="A", since=today.isoformat())

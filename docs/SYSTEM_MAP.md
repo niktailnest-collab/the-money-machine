@@ -39,10 +39,18 @@ for on the channel (`zapier.find_upload`) before anything is uploaded again | `u
 ## How it improves itself
 - **Weekly - own results** (`analytics.py`): views, retention, click-through → lessons for scripts and thumbnails,
   format scores (`variety.py`).
-- **Weekly - the strategist** (`strategist.py`, `kaggle/study`): studies the niche's best recent videos and our own
-  (openings, pace, explanation, titles, thumbnails) and keeps a playbook (`data/playbook.json`) of trial rules that
-  are kept or dropped by our results. Writer, titles, thumbnails and voice energy follow it.
-- **Monthly - trends** (`trends.py`): who and what is getting attention on similar channels → story picks.
+- **Weekly - the strategist** (`strategist.py`, `kaggle/study`, `watcher.py`): studies the niche's best recent videos
+  and Shorts (outliers: many views for their channel's size) and our own - their words (Kaggle) and their picture and
+  sound (Gemini watches them; a busy service is retried later in the run) - and keeps a playbook
+  (`data/playbook.json`) of trial rules, kept only once a video that used them has enough views, or dropped. The
+  film's plan and every chapter, titles, thumbnails, the Short's script, voice energy and the camera/sound/graphics
+  settings (`engine/style.py`, frozen into each storyboard) follow it.
+- **Weekly - trends** (`trends.py`, Mondays): who and what is rising on similar channels → a new story brief and
+  search terms (who we look for is never fixed), title/hook notes for the writer, Shorts openings for the Short
+  writer, thumbnail notes.
+- **Daily - title and thumbnail tests** (`abtest.py`, `reach.py`): the winner stays; each result is a lesson (what
+  won, in words) for the next titles and thumbnails.
+- Every loop, end to end, with its test: `docs/SELF_IMPROVEMENT.md` and `tests/test_learning_loops.py`.
 - **Weekly - rules** (`policy_watch.py`): YouTube's monetization / AI-content pages; the owner hears of changes.
 
 ## How it repairs itself
@@ -53,7 +61,7 @@ for on the channel (`zapier.find_upload`) before anything is uploaded again | `u
 - Details and diagnostic switches: `docs/TROUBLESHOOTING.md`.
 
 ## What the owner hears (Telegram)
-Daily update · a link when a film is ready · weekly report · weekly strategy notes · monthly trends · policy changes ·
+Daily update · a link when a film is ready · weekly report · weekly strategy notes · weekly trends · policy changes ·
 rare problems. Guide: `docs/OWNER_GUIDE.md`.
 
 ## Where things live

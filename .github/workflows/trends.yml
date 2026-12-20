@@ -1,6 +1,6 @@
-name: Monthly trend check
+name: Weekly trend check
 
-# The 2nd of every month: what is working on similar channels (studio/trends.py), saved to data/trends.json for
+# Every Monday: what is working on similar channels (studio/trends.py), saved to data/trends.json for
 # the story picker, the script writer and the thumbnail planner.
 on:
   schedule:
@@ -41,4 +41,4 @@ jobs:
       - name: Save
         run: |
           git add data/trends.json 2>/dev/null || true
-          bash .github/push.sh "Monthly trend check $(date -u +%F)"
+          bash .github/push.sh "Weekly trend check $(date -u +%F)"

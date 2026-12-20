@@ -80,7 +80,7 @@ def plans(st):
         out.append(f"\nLatest strategy note: {memo[:700]}")
     t = _load("trends.json", {})
     if t.get("summary"):
-        out.append(f"\nTrends this month: {t['summary'][:400]}")
+        out.append(f"\nThis week's trend check: {t['summary'][:400]}")
     return "\n".join(out) if len(out) > 1 else "🧭 No plans written yet: the strategist studies the niche every Saturday."
 
 

@@ -38,7 +38,7 @@ env:
 jobs:
   study:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -58,6 +58,9 @@ jobs:
            "dataset_sources": [], "kernel_sources": [], "competition_sources": []}
           META
           kaggle kernels push -p push
+          # while Kaggle reads the words, Gemini watches the same videos (picture + sound); a busy service is
+          # tried again later in this wait and once more in "Study and decide" (20 Dec 2026: 1 of 4 watched)
+          timeout 45m python studio/strategist.py watch || echo "watching stopped early"
           sleep 60
           bash .github/kaggle_wait.sh mm-study 90 > /tmp/wait.txt 2>&1 || true
           mkdir -p kout && python kaggle/fetch_out.py "${KAGGLE_USERNAME}/mm-study" kout || true
@@ -72,5 +75,5 @@ jobs:
         if: always()
         run: |
           rm -f data/study/transcripts.json  # (other creators' words are never published - only our breakdowns)
-          git add data/playbook.json data/study 2>/dev/null || true
+          git add data/playbook.json data/study data/study_queue.json 2>/dev/null || true
           bash .github/push.sh "Strategist: playbook $(date -u +%F)"

@@ -244,12 +244,10 @@ def clean_story(sb, r):
             "lines": lines, "beats": beats}
 
 
-def write_story(sb, note=None, tries=3):
-    """The Short's own script (sb["short"]), checked by a cold read; None if no try was usable."""
-    names = {k: (c.get("name") or "Narrator") for k, c in sb["chars"].items()}
-    film = "\n".join(f"{names.get(l['spk'], 'Narrator')}: {(l.get('sub') or l['text'])[:160]}" for l in sb["lines"])
-    cast = ", ".join(f"{k} ({c.get('name')})" for k, c in sb["chars"].items() if k != "narr")
-    from engine import shows as SH
+def learned_text():
+    """What the Short writer must use from the studio's learning (each part '' until there is something):
+    our own Shorts' results (studio/analytics.py short_lessons), the playbook's "short" rules (studio/strategist.py,
+    from the niche's best Shorts) and this week's Shorts openings on similar channels (studio/trends.py)."""
     learned = ""
     try:  # what our own Shorts' results taught us (studio/analytics.py short_lessons, weekly)
         les = json.load(open(os.path.join(ROOT, "data", "short_lessons.json"), encoding="utf-8"))
@@ -260,9 +258,28 @@ def write_story(sb, note=None, tries=3):
         pass
     try:  # what the strategist learned from the niche's best Shorts (area "short" of the playbook)
         from studio import strategist
-        learned += strategist.notes("short") + "\n" if strategist.notes("short") else ""
+        n = strategist.notes("short")
+        learned += n + "\n" if n else ""
     except Exception:
         pass
+    try:  # what's working in similar Shorts this week (the weekly trend check)
+        from studio import trends
+        n = trends.notes("short")
+        learned += n + "\n" if n else ""
+    except Exception:
+        pass
+    return learned
+
+
+def write_story(sb, note=None, tries=3, learned=None):
+    """The Short's own script (sb["short"]), checked by a cold read; None if no try was usable.
+    learned: the learning block to follow (default: today's, from learned_text())."""
+    names = {k: (c.get("name") or "Narrator") for k, c in sb["chars"].items()}
+    film = "\n".join(f"{names.get(l['spk'], 'Narrator')}: {(l.get('sub') or l['text'])[:160]}" for l in sb["lines"])
+    cast = ", ".join(f"{k} ({c.get('name')})" for k, c in sb["chars"].items() if k != "narr")
+    from engine import shows as SH
+    if learned is None:
+        learned = learned_text()
     best, best_score, feedback = None, -1.0, ""
     for attempt in range(tries):
         r = ask(

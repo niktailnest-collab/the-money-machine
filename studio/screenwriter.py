@@ -501,6 +501,10 @@ def score(problems, rows, target):
     return s + (100 if len(rows) < 0.5 * target else 0)
 
 
+LEARNED_CH = ""  # set by write(): what the chapter writer must follow from the playbook and our viewers
+KNOBS = None  # set by write(): the style settings this film is made with (engine/style.py), frozen with its plan
+
+
 def write_chapter(sp, research, ch, so_far, used, voices, outline, name_to_id, last, nxt, notes=""):
     ex_name = next((c["name"].upper() for c in sp["characters"] if c.get("real")), "TONY")
     special = ""
@@ -514,6 +518,8 @@ def write_chapter(sp, research, ch, so_far, used, voices, outline, name_to_id, l
         special = (f"This is the LAST chapter: where they are now ({pdy.get('date')}: {pdy.get('status')}, facts "
                    f"{pdy.get('ids')}), what has changed since, answer the main question, and end on the callback: "
                    f"{end.get('callback')} - last line: {end.get('last_line')}")
+    if LEARNED_CH:  # line-level rules learned from viewers and the niche (frozen when the film's plan was made)
+        special += f"\n{LEARNED_CH}"
     if notes:
         special += f"\nEDITOR'S NOTES FOR THIS CHAPTER: {notes}"
     ids = list(dict.fromkeys(ch.get("ids", []) + (sp.get("cold_open", {}).get("ids", []) if ch["n"] == 1 else [])
@@ -895,7 +901,7 @@ def _layout_cartoon(ch, rows, caps, chars, library, prefix, cap):
                                                   " A graphic goes in \"shows\" like any kind; an effect goes in "
                                                   "\"effects\": {{line_id: name}}; a gesture in \"acts\".\n")
                                           if __import__('engine.extras', fromlist=['describe']).describe() else "",
-                                          gshare=int(__import__("engine.style", fromlist=["load"]).load()["graphics_share"] * 100),
+                                          gshare=int((KNOBS or __import__("engine.style", fromlist=["load"]).load())["graphics_share"] * 100),
                                           moods=", ".join(sorted(MOOD_NAMES))),
                     want_json=True, max_tokens=6000, job="layout")
         except ai.AIUnavailable:
@@ -1056,6 +1062,33 @@ def to_line(r, chars):
     return line
 
 
+def learned_now(led):
+    """Everything the studio has learned that the writer must use, gathered once per film:
+    spine: viewers' drop-off lessons (studio/analytics.py), title tests (studio/abtest.py), trend notes
+           (studio/trends.py) and the playbook's writer + title rules (studio/strategist.py);
+    chapter: the line-level part (playbook script/voice rules and the viewers' lessons) for every chapter;
+    rules / style_knobs: what the film is credited with, so its results keep or drop exactly those."""
+    from studio import trends, strategist
+    from engine import style
+    viewers = "; ".join(led.get("lessons", [])[-8:])
+    lessons = viewers or "none yet"
+    try:  # what our own title tests showed (studio/abtest.py)
+        tl = json.load(open(os.path.join(ROOT, "data", "title_lessons.json")))
+        if tl:
+            lessons += ". Title tests on our own films: " + " | ".join(str(x) for x in tl[-5:])
+    except (OSError, ValueError):
+        pass
+    for extra in (trends.notes("writer"), strategist.notes("writer"), strategist.notes("title")):
+        if extra:
+            lessons += ". " + extra
+    chapter = " ".join(x for x in (strategist.notes("chapter"),
+                                   f"LESSONS FROM OUR VIEWERS (where they left before): {viewers}" if viewers else "")
+                       if x)
+    from studio import short_plan
+    return {"spine": lessons, "chapter": chapter, "short": short_plan.learned_text(), "rules": strategist.shown_ids(),
+            "style_knobs": style.load()}
+
+
 def write(slug, notes="", judge_mode="inline"):
     global NARR_EX, CHAR_EX
     from studio import strategist
@@ -1082,17 +1115,11 @@ def write(slug, notes="", judge_mode="inline"):
         prog["recipe"]["companion"] = "in_person"
     prog["recipe"]["_screenwriter"] = True
     prog.setdefault("style", "cartoon")  # (18 Dec 2026: every new film is drawn in the cartoon style)
-    lessons = "; ".join(led.get("lessons", [])[-8:]) or "none yet"
-    try:  # what our own title tests showed (studio/abtest.py)
-        tl = json.load(open(os.path.join(ROOT, "data", "title_lessons.json")))
-        if tl:
-            lessons += ". Title tests on our own films: " + " | ".join(tl[-5:])
-    except (OSError, ValueError):
-        pass
-    from studio import trends, strategist
-    for extra in (trends.notes("writer"), strategist.notes("writer"), strategist.notes("title")):
-        if extra:
-            lessons += ". " + extra
+    global LEARNED_CH, KNOBS
+    if not prog.get("learned") or not prog.get("spine"):  # (frozen with the plan: a resumed or re-judged film
+        prog["learned"] = learned_now(led)               #  keeps the rules it was written with, and is credited
+    LEARNED_CH, KNOBS = prog["learned"]["chapter"], prog["learned"]["style_knobs"]  # with exactly those)
+    lessons = prog["learned"]["spine"]
     log = {"made": datetime.datetime.now(datetime.timezone.utc).isoformat(), "recipe": prog["recipe"]}
 
     if not prog.get("spine"):
@@ -1276,8 +1303,8 @@ def write(slug, notes="", judge_mode="inline"):
           "style": prog["style"],
           "main_question": sp.get("main_question", ""),
           "label": "Dramatised · real story · facts from public sources",
-          "playbook_rules": strategist.shown_ids(),
-          "style_knobs": __import__("engine.style", fromlist=["load"]).load(),  # (frozen: what this film uses)
+          "playbook_rules": prog["learned"]["rules"],  # (frozen with the plan: what this film was written with)
+          "style_knobs": prog["learned"]["style_knobs"],
           "disclaimer": (f"Dramatised retelling of {research['subject']}'s public story: people are shown as animated "
                          "characters; lines marked as quotes are their own words, other dialogue is dramatised. "
                          "Figures are as reported at the time. Not financial advice."),
@@ -1296,7 +1323,7 @@ def write(slug, notes="", judge_mode="inline"):
     from studio import short_plan
     if sb.get("style") == "cartoon":  # the Short as its own little film, for people who never saw the film - first,
         try:                          # so a problem with the old cut-from-the-film plan can never stop it
-            own = short_plan.write_story(sb)
+            own = short_plan.write_story(sb, learned=prog["learned"].get("short"))
             if own:
                 sb["short"] = own
         except ai.AIUnavailable:
