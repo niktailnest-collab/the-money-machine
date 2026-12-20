@@ -1,0 +1,54 @@
+{
+ "a01": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "a02": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "a03": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "a04": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "b01": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "b07": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "b09": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "c02": {
+  "take": 0,
+  "upscaled": 2
+ },
+ "c01": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "b05": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "d02": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "c07": {
+  "take": 1,
+  "upscaled": 2
+ },
+ "f01": {
+  "take": 1,
+  "upscaled": 2
+ }
+}
