@@ -210,8 +210,8 @@
   {
    "id": "A01",
    "spk": "narr",
-   "text": "A split screen. On the left, a traditional MVP budget: one hundred fifty thousand dollars. On the right, a Polsia subscription: forty-nine dollars.",
-   "sub": "A split screen. On the left, a traditional MVP budget: $150,000. On the right, a Polsia subscription: $49.",
+   "text": "On one side, the standard cost of a minimum viable product: up to one hundred fifty thousand dollars. On the other, a Polsia subscription: forty-nine dollars.",
+   "sub": "On one side, the standard cost of a minimum viable product: up to $150,000. On the other, a Polsia subscription: $49.",
    "ex": 0.65,
    "cfg": 0.35,
    "src": [
@@ -294,8 +294,8 @@
   {
    "id": "A09",
    "spk": "leo",
-   "text": "You were at the top of the food chain. Why walk away from that to build alone?",
-   "sub": "You were at the top of the food chain. Why walk away from that to build alone?",
+   "text": "You had institutional backing and proven scaling track records. Why walk away to build on your own?",
+   "sub": "You had institutional backing and proven scaling track records. Why walk away to build on your own?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -363,8 +363,8 @@
   {
    "id": "A16",
    "spk": "ben",
-   "text": "No, you hire a team and then you spend half your time managing the people instead of the product.",
-   "sub": "No, you hire a team and then you spend half your time managing the people instead of the product.",
+   "text": "You hire a full team, and suddenly half your week is consumed managing coordination instead of shaping the product.",
+   "sub": "You hire a full team, and suddenly half your week is consumed managing coordination instead of shaping the product.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -515,8 +515,8 @@
   {
    "id": "B12",
    "spk": "narr",
-   "text": "Ben had to keep the prompts lean or risk the code becoming a mess of hallucinations.",
-   "sub": "Ben had to keep the prompts lean or risk the code becoming a mess of hallucinations.",
+   "text": "Every prompt had to stay disciplined, or the model would drift into complex workarounds that derailed the build.",
+   "sub": "Every prompt had to stay disciplined, or the model would drift into complex workarounds that derailed the build.",
    "ex": 0.65,
    "cfg": 0.35,
    "src": [
@@ -671,8 +671,8 @@
   {
    "id": "C02",
    "spk": "leo",
-   "text": "If the AI writes the code, why are you still staring at six different monitors?",
-   "sub": "If the AI writes the code, why are you still staring at six different monitors?",
+   "text": "If vibe coding writes the functions, why are you still trapped juggling multiple platforms?",
+   "sub": "If vibe coding writes the functions, why are you still trapped juggling multiple platforms?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -782,8 +782,8 @@
   {
    "id": "C13",
    "spk": "ben",
-   "text": "Because I'm context switching between six platforms.",
-   "sub": "Because I'm context switching between six platforms.",
+   "text": "Because every new feature requires jumping between six or more different services just to reach production.",
+   "sub": "Because every new feature requires jumping between six or more different services just to reach production.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -884,8 +884,8 @@
   {
    "id": "C23",
    "spk": "narr",
-   "text": "According to CB Insights, up to forty-two percent of startups fail not because the code is bad, but because there's no market need.",
-   "sub": "According to CB Insights, up to 42% of startups fail not because the code is bad, but because there's no market need.",
+   "text": "CB Insights found that over a third of startup collapses happen for one reason: building something the market never wanted.",
+   "sub": "CB Insights found that over a third of startup collapses happen for one reason: building something the market never wanted.",
    "ex": 0.65,
    "cfg": 0.35,
    "src": [
@@ -948,8 +948,8 @@
   {
    "id": "D04",
    "spk": "leo",
-   "text": "That sounds like a fancy wrapper. How exactly is it doing the work?",
-   "sub": "That sounds like a fancy wrapper. How exactly is it doing the work?",
+   "text": "That sounds like an orchestration layer. What is it actually executing under the hood?",
+   "sub": "That sounds like an orchestration layer. What is it actually executing under the hood?",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -1092,8 +1092,8 @@
   {
    "id": "D18",
    "spk": "leo",
-   "text": "But you're still just playing in a sandbox. You've built a ghost ship.",
-   "sub": "But you're still just playing in a sandbox. You've built a ghost ship.",
+   "text": "But without a team operating it, you've just automated an empty shell.",
+   "sub": "But without a team operating it, you've just automated an empty shell.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -1315,8 +1315,8 @@
   {
    "id": "E17",
    "spk": "ben",
-   "text": "Startup post-mortems show companies collapse because they built what nobody wanted, not from flawed code.",
-   "sub": "Startup post-mortems show companies collapse because they built what nobody wanted, not from flawed code.",
+   "text": "Post-mortems prove products fail when nobody wants them, not because the underlying code had flaws.",
+   "sub": "Post-mortems prove products fail when nobody wants them, not because the underlying code had flaws.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": [
@@ -1524,8 +1524,8 @@
   {
    "id": "F14",
    "spk": "leo",
-   "text": "I still think you've just built a very expensive hobby.",
-   "sub": "I still think you've just built a very expensive hobby.",
+   "text": "An automated workflow sounds great on paper, but it doesn't prove businesses can survive on it.",
+   "sub": "An automated workflow sounds great on paper, but it doesn't prove businesses can survive on it.",
    "ex": 0.75,
    "cfg": 0.35,
    "src": []
@@ -4284,15 +4284,16 @@
   "https://indiehackers.com/post/growing-a-fully-autonomus-business-to-a-500k-mo-in-3-months-diZ8gkqMHm0CvEsc7Pfo"
  ],
  "recap": [
-  "Ben left high-profile roles to avoid the overhead of traditional startup teams.",
-  "He used 'vibe coding' to rapidly prototype a product on a laptop.",
-  "He struggled with the 'integration gap' between a working demo and a real business.",
-  "Ben developed Polsia, an autonomous system that handles coding, infrastructure, and marketing.",
-  "He launched the platform and scaled it to support 3,000 autonomous businesses."
+  "Ben Cera left traditional venture-backed scaling to eliminate administrative bloat.",
+  "He used prompt-based vibe coding to build rapid initial software prototypes.",
+  "Ben recognized that juggling fragmented tools created severe workflow bottlenecks.",
+  "He created Polsia to automate software development, infrastructure, and marketing.",
+  "Ben launched Polsia at $49 per month and generated immediate revenue on day one.",
+  "The platform scaled to autonomously manage and operate over 3,000 businesses."
  ],
  "trailer": {
-  "hook": "He built an AI system to replace startup teams",
-  "end": "How he did it: full story on our channel",
+  "hook": "He built an AI co-founder for $49 a month",
+  "end": "How he replaced his team with AI",
   "segments": [
    [
     [
@@ -4301,27 +4302,300 @@
     ],
     "crop",
     0.5,
-    "The Background"
+    "The Setup"
    ],
    [
     [
-     "C05",
-     "C06"
+     "B21",
+     "B22"
     ],
     "crop",
     0.5,
-    "The Wall"
+    "The Problem"
    ],
    [
     [
-     "D05",
-     "D06"
+     "F01",
+     "F02"
     ],
     "crop",
     0.5,
-    "The Solution"
+    "The Result"
    ]
   ],
-  "clarity": 6.0
+  "clarity": 4.0
+ },
+ "short": {
+  "hook": "Ben Cera runs 3,000 businesses alone.",
+  "end": "How does one person run 3,000 businesses?",
+  "lines": [
+   {
+    "id": "S01",
+    "spk": "narr",
+    "text": "Ben Cera runs three thousand businesses alone.",
+    "sub": "Ben Cera runs 3,000 businesses alone.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S02",
+    "spk": "narr",
+    "text": "He has a Columbia engineering degree.",
+    "sub": "He has a Columbia engineering degree.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S03",
+    "spk": "narr",
+    "text": "He was Employee #two at CloudKitchens.",
+    "sub": "He was Employee #2 at CloudKitchens.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S04",
+    "spk": "narr",
+    "text": "He co-founded Future Foods with Travis Kalanick.",
+    "sub": "He co-founded Future Foods with Travis Kalanick.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S05",
+    "spk": "narr",
+    "text": "Traditional MVPs cost up to one hundred fifty thousand dollars.",
+    "sub": "Traditional MVPs cost up to $150,000.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S06",
+    "spk": "ben",
+    "text": "I was tired of administrative bloat.",
+    "sub": "I was tired of administrative bloat.",
+    "ex": 0.75,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S07",
+    "spk": "narr",
+    "text": "He started coding in a car.",
+    "sub": "He started coding in a car.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S08",
+    "spk": "narr",
+    "text": "He used plain language to build software.",
+    "sub": "He used plain language to build software.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S09",
+    "spk": "narr",
+    "text": "But the AI drifted after ten messages.",
+    "sub": "But the AI drifted after 10 messages.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S10",
+    "spk": "narr",
+    "text": "He had code, but no business.",
+    "sub": "He had code, but no business.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S11",
+    "spk": "narr",
+    "text": "Connecting six services took weeks.",
+    "sub": "Connecting six services took weeks.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S12",
+    "spk": "ben",
+    "text": "Code is the easy part.",
+    "sub": "Code is the easy part.",
+    "ex": 0.75,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S13",
+    "spk": "narr",
+    "text": "So he built Polsia.",
+    "sub": "So he built Polsia.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S14",
+    "spk": "narr",
+    "text": "It handles infrastructure and deployment.",
+    "sub": "It handles infrastructure and deployment.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S15",
+    "spk": "narr",
+    "text": "It runs marketing and support.",
+    "sub": "It runs marketing and support.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S16",
+    "spk": "narr",
+    "text": "It launched on December fifteenth, twenty twenty-five.",
+    "sub": "It launched on December 15, 2025.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S17",
+    "spk": "narr",
+    "text": "It made revenue from day one.",
+    "sub": "It made revenue from day one.",
+    "ex": 0.6,
+    "cfg": 0.35,
+    "src": []
+   },
+   {
+    "id": "S18",
+    "spk": "ben",
+    "text": "The barrier is the misconception.",
+    "sub": "The barrier is the misconception.",
+    "ex": 0.75,
+    "cfg": 0.35,
+    "src": []
+   }
+  ],
+  "beats": [
+   {
+    "lines": [
+     "S01",
+     "S02",
+     "S03",
+     "S04",
+     "S05",
+     "S06"
+    ],
+    "shots": [
+     "b01"
+    ],
+    "scene": {
+     "who": {
+      "ben": "left"
+     },
+     "moods": {
+      "S06": "tired"
+     },
+     "shows": {
+      "S02": {
+       "kind": "icon",
+       "value": "laptop",
+       "label": "Columbia Degree"
+      }
+     }
+    },
+    "mood": "hype"
+   },
+   {
+    "lines": [
+     "S07",
+     "S08",
+     "S09",
+     "S10",
+     "S11",
+     "S12"
+    ],
+    "shots": [
+     "c07"
+    ],
+    "scene": {
+     "who": {
+      "ben": "centre"
+     },
+     "moods": {
+      "S12": "focused"
+     },
+     "shows": {
+      "S07": {
+       "kind": "icon",
+       "value": "laptop",
+       "label": "Car Coding"
+      },
+      "S09": {
+       "kind": "chart_down",
+       "value": "10",
+       "label": "Message Limit"
+      },
+      "S10": {
+       "kind": "icon",
+       "value": "bug",
+       "label": "Integration Gap"
+      }
+     }
+    },
+    "mood": "hype"
+   },
+   {
+    "lines": [
+     "S13",
+     "S14",
+     "S15",
+     "S16",
+     "S17",
+     "S18"
+    ],
+    "shots": [
+     "d02"
+    ],
+    "scene": {
+     "who": {
+      "ben": "right"
+     },
+     "moods": {
+      "S18": "proud"
+     },
+     "shows": {
+      "S13": {
+       "kind": "icon",
+       "value": "rocket",
+       "label": "Polsia Launch"
+      },
+      "S15": {
+       "kind": "icon",
+       "value": "users",
+       "label": "Auto-Marketing"
+      }
+     }
+    },
+    "mood": "hype"
+   }
+  ],
+  "clarity": 4.0
  }
 }

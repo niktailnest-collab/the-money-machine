@@ -1,5 +1,5 @@
 {
- "made": "2026-12-20T12:54:30.430304+00:00",
+ "made": "2026-12-20T13:10:56.322371+00:00",
  "recipe": {
   "structure": "then_and_now",
   "voice_of_story": "narrator",
@@ -12,9 +12,9 @@
  },
  "judge": {
   "scores": {
-   "grounding": 8,
-   "hook": 8,
-   "causality": 8,
+   "grounding": 9,
+   "hook": 7,
+   "causality": 7,
    "process": 7,
    "character": 6,
    "voice": 6,
@@ -24,92 +24,77 @@
   },
   "patches": [
    {
-    "id": "A03",
-    "line": "Leo: A solo builder replacing an entire engineering department for forty-nine bucks a month?",
-    "why": "Cuts the clichéd 'You're telling me' podcast setup into sharper, more direct conversational skepticism."
+    "id": "A01",
+    "line": "Narrator: On one side, the standard cost of a minimum viable product: up to $150,000. On the other, a Polsia subscription: $49.",
+    "why": "C047 establishes a range of $10,000 to $150,000, so phrasing it as 'up to $150,000' is more strictly grounded than stating a flat $150,000 budget."
+   },
+   {
+    "id": "A09",
+    "line": "Leo: You had institutional backing and proven scaling track records. Why walk away to build on your own?",
+    "why": "Replaces the generic cliché 'top of the food chain' with grounded references to his venture background."
    },
    {
     "id": "A16",
-    "line": "Leo: What friction is there when you're backed by venture heavyweights?",
-    "why": "Makes Leo's challenge concrete to Hutch and the venture backing mentioned in the previous line."
+    "line": "Ben Cera: You hire a full team, and suddenly half your week is consumed managing coordination instead of shaping the product.",
+    "why": "Sharpens Ben's voice away from generic founder banter to reflect the specific operational overhead problem."
    },
    {
-    "id": "B04",
-    "line": "Leo: You just prompt a model while driving down I-5 and expect a software company to appear?",
-    "why": "Grounds the line in the specific scene established in B01/B06 instead of a generic 'talked to a bot'."
+    "id": "B12",
+    "line": "Narrator: Every prompt had to stay disciplined, or the model would drift into complex workarounds that derailed the build.",
+    "why": "C016 mentions complex bloat and lack of core fixes rather than hallucinations; aligning closer to source wording improves grounding."
    },
    {
-    "id": "B15",
-    "line": "Leo: Fast syntax is great, but sloppy code collapses under load. What did that experiment cost?",
-    "why": "Sharpens the technical critique instead of using vague sarcasm."
+    "id": "C02",
+    "line": "Leo: If vibe coding writes the functions, why are you still trapped juggling multiple platforms?",
+    "why": "Removes the melodrama of 'staring at six different monitors' and focuses cleanly on C018's platform integration hurdle."
    },
    {
-    "id": "C04",
-    "line": "Leo: If it's so easy, why did the roadmap stall right at deployment?",
-    "why": "Drives causality directly into the integration wall rather than generic disbelief."
+    "id": "C13",
+    "line": "Ben Cera: Because every new feature requires jumping between six or more different services just to reach production.",
+    "why": "Grounds the line directly in C018's 'connecting 6+ different platforms just to launch'."
    },
    {
-    "id": "C12",
-    "line": "Leo: Modern dev stacks have automated pipelines. Why are you drowning in configuration?",
-    "why": "Replaces generic 'you've got the tools' with a specific engineering friction point."
-   },
-   {
-    "id": "C19",
-    "line": "Leo: So the modern AI toolchain actually bogged you down instead of accelerating you?",
-    "why": "Tightens the reaction to the 19% slowdown data in C18 without sounding cartoonish."
+    "id": "C23",
+    "line": "Narrator: CB Insights found that over a third of startup collapses happen for one reason: building something the market never wanted.",
+    "why": "More accurately conveys the 35% to 42% range from C015 without flattening the stat into an isolated figure."
    },
    {
     "id": "D04",
-    "line": "Leo: That sounds like an orchestration wrapper over existing APIs. How is that an actual co-founder?",
-    "why": "Elevates the technical sophistication of the interrogation, challenging the core premise."
-   },
-   {
-    "id": "D11",
-    "line": "Leo: Generating an app is one thing, but customer acquisition kills solo projects. Who runs growth?",
-    "why": "Transitions logically from engineering to distribution, directly cueing C021."
+    "line": "Leo: That sounds like an orchestration layer. What is it actually executing under the hood?",
+    "why": "Replaces the tired tech buzzword 'wrapper' with language reflecting autonomous operational systems."
    },
    {
     "id": "D18",
-    "line": "Leo: Without human operators managing the edge cases, you've just built an automated shell.",
-    "why": "Sharpens the metaphor away from generic 'sandbox/ghost ship' filler into operational risk."
+    "line": "Leo: But without a team operating it, you've just automated an empty shell.",
+    "why": "Cuts the dramatic cliché 'ghost ship' in favor of a crisper operational skepticism."
    },
    {
-    "id": "E04",
-    "line": "Leo: You're solo in production. Who handles the backlog, the hotfixes, and the customer pipeline?",
-    "why": "Replaces repetitive phrasing with realistic operational demands."
-   },
-   {
-    "id": "E16",
-    "line": "Leo: Day-one revenue can be a fluke from your personal network. How does that prove viability?",
-    "why": "Forces Ben to defend product-market validation rather than just trading rhetorical barbs."
-   },
-   {
-    "id": "F04",
-    "line": "Leo: Autonomous execution across three thousand companies means thousands of failure points. Where's the oversight?",
-    "why": "Directly confronts the scale tension of managing 3,000 businesses solo."
+    "id": "E17",
+    "line": "Ben Cera: Post-mortems prove products fail when nobody wants them, not because the underlying code had flaws.",
+    "why": "Tightens the delivery and mirrors the phrasing in C033."
    },
    {
     "id": "F14",
-    "line": "Leo: It still sounds like an extreme edge case for technical founders who already know how to architect systems.",
-    "why": "Replaces 'expensive hobby' with a substantive objection about accessibility."
+    "line": "Leo: An automated workflow sounds great on paper, but it doesn't prove businesses can survive on it.",
+    "why": "Removes the repeated 'expensive hobby' trope and sets up Ben's answer on active live businesses more naturally."
    }
   ],
   "weak_chapters": [
    {
     "n": 3,
-    "notes": "Chapter 3 turns into a dry seminar trading industry benchmark statistics (CB Insights 42%, 19% AI slowdown, 30-45 minute context switching). Ben and Leo debate abstract metrics rather than detailing a specific operational breakdown or showing the actual code/integration nightmare on Ben's screen."
+    "notes": "Chapter 3 devolves into an expository stat-trading match between Leo and the Narrator (citing CB Insights, context switching minutes, and percentage slow-downs). It stalls the narrative momentum because neither character takes an action; they just restate the integration problem four different ways."
    },
    {
-    "n": 4,
-    "notes": "Chapter 4 slips into promotional brochure territory. Instead of showing the architectural breakthrough or engineering decisions behind building Polsia, the dialogue reads like a feature checklist (handles databases, writes React, deploys ads, answers tickets)."
+    "n": 1,
+    "notes": "Chapter 1 relies on a rapid-fire resume checklist (Columbia, Barclays, CloudKitchens, Hutch) paired with a generic split-screen visual. It lacks a tactile cold open or visceral stakes to grab the audience before launching into the interview format."
    }
   ],
-  "verdict": "The script establishes a compelling premise with rapid pacing and tight factual anchoring to Ben Cera's trajectory from Wall Street quant to autonomous software architect. However, the dialogue frequently leans on a formulaic, cynical-interviewer trope where Leo merely tees up Ben's philosophical soundbites, and the middle acts risk drifting from a gritty documentary process into a polished product-feature checklist.",
-  "average": 7.67,
+  "verdict": "The script is factually disciplined and closely anchored to verified sources and dates, avoiding policy pitfalls and promotional exaggeration. However, its dramatic impact is held back by a rigid Q&A ping-pong structure where the interviewer serves as an overt skeptic tossing out rhetorical setups, turning what should be a cinematic tech documentary into an expository podcast transcript. Integrating more observational scene work and pruning repeated debates about operational bloat will significantly raise the narrative pull.",
+  "average": 7.56,
   "min": 6.0,
-  "judge_model": "gemini:gemini-3.7-flash",
+  "judge_model": "gemini:gemini-3.8-flash",
   "round": 1,
-  "key": "e4814d9e362a"
+  "key": "4ae0ef275cb4"
  },
  "problems": [
   "chapter 5: numbers without a cited fact: Why $49? Why not more?"
