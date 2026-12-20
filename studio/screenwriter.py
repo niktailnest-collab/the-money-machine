@@ -1255,6 +1255,7 @@ def write(slug, notes="", judge_mode="inline"):
           "main_question": sp.get("main_question", ""),
           "label": "Dramatised · real story · facts from public sources",
           "playbook_rules": strategist.shown_ids(),
+          "style_knobs": __import__("engine.style", fromlist=["load"]).load(),  # (frozen: what this film uses)
           "disclaimer": (f"Dramatised retelling of {research['subject']}'s public story: people are shown as animated "
                          "characters; lines marked as quotes are their own words, other dialogue is dramatised. "
                          "Figures are as reported at the time. Not financial advice."),

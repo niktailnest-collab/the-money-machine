@@ -1086,7 +1086,7 @@ def _cmd(st, text):
                 used = strategist.record_use(slug)
                 led = variety.load_ledger()
                 for x in led["videos"]:
-                    if x["slug"] == slug:
+                    if x["slug"] in (slug, f"{slug}-trailer"):  # (its Short was written with the same rules)
                         x["playbook_rules"] = used
                 variety.save_ledger(led)
             except Exception as e:

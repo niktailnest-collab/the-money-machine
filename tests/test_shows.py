@@ -160,3 +160,33 @@ def test_story_search_follows_the_weekly_brief(monkeypatch, tmp_path):
         pass
     assert asked[:2] == ["AI agent startup founder 2026", "vibe coded app revenue"]
     assert not prompts or ("Teen-run AI agents are rising." in prompts[0] and "Gen Z" not in prompts[0])
+
+
+def test_learned_style_is_really_used_in_films_and_shorts(monkeypatch, tmp_path):
+    """End to end: a style trial in the playbook changes the camera of the next film AND its Short, is frozen in the
+    storyboard, and an older trial value can't leak into a film written before it."""
+    import json
+    from engine import style, cartoon
+    sb = json.load(open("episodes/typingmind/storyboard.json"))
+    beat = dict(sb["beats"][1], t0=0.0, t1=30.0, lines=[(sb["beats"][1]["lines"][0], 0.0, 30.0)])
+    def shots(knobs):
+        s = dict(sb, style_knobs=knobs)
+        return len(cartoon.Scene(s, beat, None, {})._direct())
+    slow, fast = shots(dict(style.DEFAULTS, camera_secs=6.0)), shots(dict(style.DEFAULTS, camera_secs=2.5))
+    assert fast > slow  # a faster-camera trial really makes more camera changes
+    monkeypatch.setattr(style, "ROOT", str(tmp_path))
+    (tmp_path / "data").mkdir()
+    json.dump({"rules": [{"id": "R1", "area": "style", "status": "trial", "knobs": {"sfx_level": 0.95}}]},
+              open(tmp_path / "data" / "playbook.json", "w"))
+    assert style.load()["sfx_level"] == 0.95  # what the next script freezes
+    assert style.of({"style_knobs": style.DEFAULTS})["sfx_level"] == style.DEFAULTS["sfx_level"]  # older film keeps its own
+
+
+def test_short_rules_are_judged_by_shorts(monkeypatch):
+    from studio import strategist, variety
+    monkeypatch.setattr(variety, "load_ledger", lambda: {"videos": [
+        {"slug": "a", "kind": "film", "youtube_id": "x", "playbook_rules": ["R1"], "results": {"views": 10}},
+        {"slug": "a-trailer", "kind": "short", "youtube_id": "y", "playbook_rules": ["R1", "R2"],
+         "results": {"views": 900, "avg_view_pct": 71, "subs_per_1k": 2}}]})
+    res = strategist.our_results()
+    assert {r["kind"] for r in res} == {"film", "short"} and res[-1]["rules_tried"] == ["R1", "R2"]

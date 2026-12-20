@@ -896,7 +896,7 @@ def main(slug, kdir, out_dir, rhubarb, face_model):
         for at, kind in director.events():
             try:
                 from engine import style
-                fxs = more_sfx(kind, srng) * style.load()["sfx_level"]
+                fxs = more_sfx(kind, srng) * style.of(sb)["sfx_level"]
             except Exception:
                 continue
             st = max(0, int(at * SR))

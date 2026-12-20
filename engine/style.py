@@ -47,3 +47,10 @@ def load():
     except (OSError, ValueError):
         pass
     return s
+
+
+def of(sb):
+    """The settings a film was written with (frozen in its storyboard when the script was made, so its results
+    judge the settings it really used); the current ones for an older storyboard without them."""
+    k = (sb or {}).get("style_knobs") if isinstance(sb, dict) else None
+    return dict(DEFAULTS, **bounded(k)) if isinstance(k, dict) else load()

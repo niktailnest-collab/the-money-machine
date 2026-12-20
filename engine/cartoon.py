@@ -142,6 +142,7 @@ class Scene:
     def __init__(self, sb, beat, set_surface, cues):
         sc = clean_scene(beat.get("scene"))
         self.sc = sc
+        self.sb = sb
         self.t0, self.t1 = beat["t0"], beat["t1"]
         self.lines = [(lid, vs, max(vs, ve)) for lid, vs, ve in beat.get("lines") or []]
         self.spk = {l["id"]: l["spk"] for l in sb["lines"]}
@@ -205,7 +206,7 @@ class Scene:
         from engine import shows as SH
         from engine import style
         ev = [(w0 + 0.05, SH.SFX.get(sh["kind"], "click")) for w0, w1, sh in self.windows]
-        whoosh = style.load()["cut_whoosh"]
+        whoosh = style.of(self.sb)["cut_whoosh"]
         if whoosh:  # (a strategist trial: a soft whoosh on some camera cuts)
             ev += [(s[0] + 0.02, "whoosh") for s in self.shots[1:] if not s[5] and s[0] > self.t0
                    and h32(round(s[0], 2), "wh") % 100 < whoosh * 100]
@@ -219,7 +220,7 @@ class Scene:
         inside long lines, about every 4 seconds (19 Dec 2026: something should change on screen every few
         seconds), alternating close / two-shot / wide / medium so it never sits still."""
         from engine import style
-        sty = style.load()  # (camera rhythm, close-ups and moves can be tuned by the strategist's trials)
+        sty = style.of(self.sb)  # (camera rhythm, close-ups and moves can be tuned by the strategist's trials)
         close_pc, glide_pc = int(sty["close_share"] * 100), int(sty["glide_share"] * 100)
         shots, last = [], None
         n_act = len(self.actors)

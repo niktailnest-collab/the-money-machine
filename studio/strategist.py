@@ -191,6 +191,10 @@ Decide what to change. Rules for you:
   watching, propose at most ONE rule in area "style" with "knobs": the setting(s) to change and the new value,
   within these limits: {style_bounds}. Small steps (never more than half-way to a limit at once). Only if no other
   style rule is on trial. Never propose a style rule from one video alone.
+- Keep or drop a trial only from the results of the videos that used it ("rules_tried"), compared with ours that
+  didn't: films judge film rules and "style" rules (watch time, where viewers leave); Shorts ("kind": "short")
+  judge "short" rules (how much of the Short people watched, subscribers per 1,000 views). Too few results yet:
+  leave it on trial.
 - voice: you may nudge delivery energy within bounds (narrator 0.45-0.8, characters 0.6-0.9; default 0.6/0.75)
   if the evidence says our delivery feels flat or over-acted.
 
@@ -216,12 +220,13 @@ def our_results():
     from studio import variety
     out = []
     for v in variety.load_ledger()["videos"]:
-        if v.get("kind", "long") == "long" and v.get("youtube_id"):
+        if v.get("youtube_id"):  # films AND Shorts (20 Dec 2026: "short" rules are judged by Shorts' results)
             r = v.get("results", {})
-            out.append({"slug": v["slug"], "title": v.get("title"), "rules_tried": v.get("playbook_rules", []),
+            out.append({"slug": v["slug"], "kind": v.get("kind", "long"), "title": v.get("title"),
+                        "rules_tried": v.get("playbook_rules", []),
                         "views": r.get("views"), "avg_watched_pct": r.get("avg_view_pct"), "ctr": r.get("ctr"),
-                        "score": r.get("score"), "drops": r.get("drops")})
-    return out[-6:]
+                        "subs_per_1k": r.get("subs_per_1k"), "score": r.get("score"), "drops": r.get("drops")})
+    return [o for o in out if o["kind"] != "short"][-6:] + [o for o in out if o["kind"] == "short"][-6:]
 
 
 def decide(transcripts):

@@ -330,7 +330,7 @@ def build_story(slug, out_dir, kdir=None, name="trailer_short"):
     for at, kind in director.events():  # a sound for every graphic
         try:
             from engine import style
-            fx = sfx(kind, rng) * style.load()["sfx_level"] * 0.85
+            fx = sfx(kind, rng) * style.of(sb)["sfx_level"] * 0.85
         except Exception:
             continue
         st = int(at * SR)
