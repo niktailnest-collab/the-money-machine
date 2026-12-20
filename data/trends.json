@@ -1,62 +1,61 @@
 {
  "subjects": [
   {
-   "name": "Jake Van Clief",
-   "product": "AI‑agent workflow that generated $753K in 3 months from a single folder",
-   "why": "Concrete numbers and a simple, reproducible system attract curiosity without promising copy‑pasting"
+   "name": "Nick Saraev",
+   "product": "Claude‑code generated SaaS built in 6 weeks",
+   "why": "Highlights rapid prototyping with Claude, appealing to creators who want a concrete timeline and tool‑specific walkthrough."
   },
   {
-   "name": "Ben Cera",
-   "product": "Solo founder running a $250M AI‑driven company using agents",
-   "why": "Scale‑up narrative proves a single person can manage massive revenue, fitting the “real‑people” angle"
+   "name": "Greg Isenberg",
+   "product": "One‑person AI‑agent business framework",
+   "why": "Provides a repeatable blueprint for solo founders, mixing narrative with actionable tool lists (n8n, GPT‑4, Zapier)."
   },
   {
    "name": "Sarah Adanon",
-   "product": "CFA‑based SaaS that earns thousands without showing a face",
-   "why": "Highlights non‑English, low‑cost markets and anonymity, expanding audience diversity"
-  },
-  {
-   "name": "Riley Brown",
-   "product": "Future‑looking AI use‑case compilation for 2027",
-   "why": "Speculative yet grounded scenarios spark imagination while staying factual"
-  },
-  {
-   "name": "Himanshu Singhal",
-   "product": "Step‑by‑step AI SaaS launch without funding",
-   "why": "Provides a concise roadmap that aligns with the channel’s educational, no‑advice stance"
+   "product": "Low‑visibility French‑language SaaS that earns steady CFA revenue",
+   "why": "Demonstrates that AI‑enabled income isn’t limited to English‑speaking markets, opening a niche for non‑English creators."
   }
  ],
  "title_patterns": [
-  "How [Person] Built a $[Number] AI Business With [Tool/Method] in [Timeframe]",
-  "[Number] Real‑World AI Projects That Generated $[Number] in [Period]",
-  "From Zero to $[Number] ARR: The Exact AI Stack Used by [Person]"
+  "How I Scaled an AI‑Powered Business to $X in Y Months",
+  "From Zero to $X ARR Using Only [Tool] – Full Breakdown",
+  "The Real Numbers Behind My $X AI Venture (No Hype, All Data)"
  ],
  "hooks": [
-  "Start with a bold, verifiable metric (“$753K in 90 days”) and a quick visual of the dashboard.",
-  "Show a behind‑the‑scenes clip of the founder’s workspace or codebase before any narration.",
-  "Pose a provocative question that the video answers (“Can one person really run a $250M AI company?”)."
+  "Start with a raw, unfiltered profit dashboard screenshot from day 1.",
+  "Open with a personal “I was broke/just graduated” confession that leads into the AI experiment.",
+  "Show a quick 5‑second timelapse of the product’s UI evolving from a sketch to a live dashboard."
  ],
- "length": "22‑28 minutes (average of top‑performing long videos)",
- "thumbnails": "Bold, data‑driven text (e.g., “$1.68M ARR”) paired with a real‑person portrait or a screenshot of a revenue chart; high contrast colors to highlight the monetary figure.",
+ "length": "15‑22 minutes (average 18 min) – long enough for deep tool walkthroughs but still digestible for the typical viewer.",
+ "thumbnails": "Bold, data‑driven visuals dominate: a large, colored revenue figure (e.g., $1.68 M) paired with a screenshot of the AI tool’s interface, plus a small “real story” badge. Text is minimal – usually just the dollar amount and a concise hook like “Zero Funding”.",
  "avoid": [
-  "Click‑bait income guarantees or “make $X per day” promises.",
+  "Click‑bait income guarantees (“Make $10k/day”) that conflict with our documentary style.",
   "Using other creators’ branding, logos, or exact phrasing.",
-  "Overly sensational language that could be flagged as misinformation."
+  "Overly sensational titles that imply “secret formula” without data backing.",
+  "Any claims that could be interpreted as financial advice or investment solicitation."
  ],
- "summary": "Focus on authentic, data‑backed stories of real founders who built AI businesses from scratch. Keep the tone documentary‑like, with clear visuals of numbers and tools, and avoid any direct advice or copy‑cat titles.",
+ "story_brief": "Viewers are gravitating toward authentic, data‑rich narratives of solo or tiny‑team founders who leveraged specific AI tools (Claude, GPT‑4, n8n, Zapier) to launch revenue‑generating SaaS products. The most engaging angles combine a clear timeline, transparent cost/revenue sheets, and a focus on bootstrapped growth rather than venture‑backed hype. Content that dwells on speculative AI futures or generic “passive income” lists is losing traction, while stories that spotlight concrete engineering decisions, prompt‑engineering tricks, and real‑world market validation are rising.",
+ "search_terms": [
+  "AI SaaS founder story 2024",
+  "how to build a $1M AI business solo",
+  "Claude code SaaS case study",
+  "bootstrapped AI startup revenue breakdown",
+  "real AI entrepreneur earnings 2024"
+ ],
+ "summary": "Your channel should double‑down on real‑world, data‑driven AI founder stories, emphasizing transparent numbers and specific tool workflows. Keep titles factual, thumbnails data‑centric, and avoid any hint of guaranteed income advice.",
  "month": "2026-12",
  "top": [
   {
-   "id": "TbLJnf0Dsvw",
-   "channel_id": "UCcF7KdX1bmIsyQ8k8UYqsxQ",
-   "thumb": "https://i.ytimg.com/vi/TbLJnf0Dsvw/maxresdefault.jpg",
-   "published": "2026-12-06",
-   "title": "How He Runs His Work From Home Business With 15 AI Agents",
-   "channel": "IndiaGoesGlobal",
-   "views": 19639,
-   "subscribers": 486,
-   "minutes": 25.8,
-   "outlier": 19.64
+   "id": "VeHi5-bZcSc",
+   "channel_id": "UCuz4RL4QawjLA_B7_U9LciA",
+   "thumb": "https://i.ytimg.com/vi/VeHi5-bZcSc/maxresdefault.jpg",
+   "published": "2026-12-15",
+   "title": "I Told 3 AI's to Get Rich. One Made $30 Million.",
+   "channel": "Zippi",
+   "views": 360429,
+   "subscribers": 3590,
+   "minutes": 11.7,
+   "outlier": 100.4
   },
   {
    "id": "Sxj7gdjdmhE",
@@ -65,10 +64,10 @@
    "published": "2026-11-22",
    "title": "An Indie Hacker From Small-Town India Built a $1.68M AI Company (Zero Investors) @Priyam-Raj",
    "channel": "The Find Store",
-   "views": 81708,
-   "subscribers": 5440,
+   "views": 82276,
+   "subscribers": 6470,
    "minutes": 14.2,
-   "outlier": 15.02
+   "outlier": 12.72
   },
   {
    "id": "9nLdsJxp3Kw",
@@ -77,10 +76,10 @@
    "published": "2026-12-09",
    "title": "I Built a $2.1m ARR SaaS With 0 Employees: Here's How",
    "channel": "Henry SaaS",
-   "views": 26490,
-   "subscribers": 3040,
+   "views": 32136,
+   "subscribers": 3360,
    "minutes": 26.2,
-   "outlier": 8.71
+   "outlier": 9.56
   },
   {
    "id": "IMSYKloMFrE",
@@ -89,34 +88,70 @@
    "published": "2026-11-23",
    "title": "Anthropic's Engineers Stopped Building AI Agents (Here's What They Build Instead)",
    "channel": "Jay E | RoboNuggets",
-   "views": 1608655,
-   "subscribers": 264000,
+   "views": 1661847,
+   "subscribers": 271000,
    "minutes": 16.6,
-   "outlier": 6.09
+   "outlier": 6.13
   },
   {
-   "id": "KLRIjQHptxo",
-   "channel_id": "UCPR4DV8qMQVs_YBa-CQZQBQ",
-   "thumb": "https://i.ytimg.com/vi/KLRIjQHptxo/maxresdefault.jpg",
-   "published": "2026-12-10",
-   "title": "Stop Building AI Agents. One Folder Helped Me Make $753,000 in 3 Months",
-   "channel": "Jake Van Clief",
-   "views": 459968,
-   "subscribers": 85800,
-   "minutes": 39.0,
-   "outlier": 5.36
+   "id": "p8Mms9hCe3o",
+   "channel_id": "UCGve3nBwcbzeqe4GA0Kgz2g",
+   "thumb": "https://i.ytimg.com/vi/p8Mms9hCe3o/maxresdefault.jpg",
+   "published": "2026-12-17",
+   "title": "I Built a $60k MRR SaaS: Here's How",
+   "channel": "Henry SaaS",
+   "views": 14208,
+   "subscribers": 3360,
+   "minutes": 22.4,
+   "outlier": 4.23
   },
   {
-   "id": "6-QC_XOCDws",
-   "channel_id": "UCvONzA-juYE_H7cd9MQhXdw",
-   "thumb": "https://i.ytimg.com/vi/6-QC_XOCDws/maxresdefault.jpg",
-   "published": "2026-11-18",
-   "title": "How I Use AI Agents As a $250M Solo Founder",
-   "channel": "Ben Cera",
-   "views": 119677,
-   "subscribers": 26800,
-   "minutes": 14.8,
-   "outlier": 4.47
+   "id": "oXqDllZfe5g",
+   "channel_id": "UC9cn0TuPq4dnbTY-CBsm8XA",
+   "thumb": "https://i.ytimg.com/vi/oXqDllZfe5g/maxresdefault.jpg",
+   "published": "2026-12-06",
+   "title": "OpenAI CEO on Where AI Takes Us Next",
+   "channel": "a16z",
+   "views": 1030878,
+   "subscribers": 328000,
+   "minutes": 46.5,
+   "outlier": 3.14
+  },
+  {
+   "id": "NzBelP6Srgo",
+   "channel_id": "UCwicfou4Ewu-koikmga-bEg",
+   "thumb": "https://i.ytimg.com/vi/NzBelP6Srgo/maxresdefault.jpg",
+   "published": "2026-12-08",
+   "title": "Dear OpenAI, Anthropic and Google Employees",
+   "channel": "AI In Context",
+   "views": 1264127,
+   "subscribers": 475000,
+   "minutes": 24.9,
+   "outlier": 2.66
+  },
+  {
+   "id": "iY--CAd5F8E",
+   "channel_id": "UCsWuhXktJ4bFogLI-xMhfAA",
+   "thumb": "https://i.ytimg.com/vi/iY--CAd5F8E/maxresdefault.jpg",
+   "published": "2026-12-13",
+   "title": "The Only SaaS Moats That Matter in the AI Era",
+   "channel": "Jason Cohen",
+   "views": 5120,
+   "subscribers": 3210,
+   "minutes": 89.1,
+   "outlier": 1.6
+  },
+  {
+   "id": "WkjLmy-0lJc",
+   "channel_id": "UCV2a1Cds8-ORkD85QB7shng",
+   "thumb": "https://i.ytimg.com/vi/WkjLmy-0lJc/maxresdefault.jpg",
+   "published": "2026-12-18",
+   "title": "how i built a $1M/yr saas with claude code in 6 weeks [full breakdown]",
+   "channel": "nick saraev talks",
+   "views": 7310,
+   "subscribers": 5110,
+   "minutes": 21.6,
+   "outlier": 1.43
   },
   {
    "id": "eJUb_zPKXaI",
@@ -125,46 +160,10 @@
    "published": "2026-12-01",
    "title": "J’ai créé un #saas  qui m’a générer des Milliers de francs CFA sans montrer mon visage copie moi .",
    "channel": "Sarah Adanon ",
-   "views": 12450,
-   "subscribers": 9150,
+   "views": 12681,
+   "subscribers": 9170,
    "minutes": 14.0,
-   "outlier": 1.36
-  },
-  {
-   "id": "vpUoj0qHPRk",
-   "channel_id": "UCekW8nt6up6h4scko5VDB9Q",
-   "thumb": "https://i.ytimg.com/vi/vpUoj0qHPRk/maxresdefault.jpg",
-   "published": "2026-11-19",
-   "title": "I Built My First SaaS Startup Using AI",
-   "channel": "Pranav Mendiratta",
-   "views": 1159,
-   "subscribers": 959,
-   "minutes": 6.6,
-   "outlier": 1.16
-  },
-  {
-   "id": "bkPkPmwCaU0",
-   "channel_id": "UCMcoud_ZW7cfxeIugBflSBw",
-   "thumb": "https://i.ytimg.com/vi/bkPkPmwCaU0/maxresdefault.jpg",
-   "published": "2026-12-02",
-   "title": "How Smart People Use AI in 2027 (9 Insane Use Cases)",
-   "channel": "Riley Brown",
-   "views": 374450,
-   "subscribers": 327000,
-   "minutes": 37.0,
-   "outlier": 1.15
-  },
-  {
-   "id": "fM8Gc9687ig",
-   "channel_id": "UCS2X9J6VxL1DNP1Dc7cw31g",
-   "thumb": "https://i.ytimg.com/vi/fM8Gc9687ig/maxresdefault.jpg",
-   "published": "2026-11-18",
-   "title": "How to Build an AI SaaS Startup Without Funding | 4 Steps From Idea to Paying Customers",
-   "channel": "Himanshu Singhal",
-   "views": 914,
-   "subscribers": 874,
-   "minutes": 1.6,
-   "outlier": 0.91
+   "outlier": 1.38
   }
  ]
 }
