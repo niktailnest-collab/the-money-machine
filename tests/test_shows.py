@@ -95,3 +95,26 @@ def test_upload_sends_the_ai_label_on_its_own(monkeypatch):
     Z._label("v1", "t", "d", ["a"], "private", "2026-12-26T14:00:00Z")  # (never fails on a read-back)
     assert calls[-1][2] == {"part": "status"} and calls[-1][3]["status"]["containsSyntheticMedia"] is True
     assert calls[-1][3]["status"]["publishAt"] == "2026-12-26T14:00:00Z"
+
+
+def test_style_trials_are_bounded_and_undo_themselves(tmp_path, monkeypatch):
+    import json
+    from engine import style
+    monkeypatch.setattr(style, "ROOT", str(tmp_path))
+    (tmp_path / "data").mkdir()
+    rule = {"id": "R9", "area": "style", "status": "trial", "knobs": {"camera_secs": 1.0, "nonsense": 5, "cut_whoosh": 0.3}}
+    json.dump({"rules": [rule]}, open(tmp_path / "data" / "playbook.json", "w"))
+    s = style.load()
+    assert s["camera_secs"] == style.BOUNDS["camera_secs"][0] and s["cut_whoosh"] == 0.3 and "nonsense" not in s
+    rule["status"] = "dropped"  # our results didn't improve: back to the approved settings
+    json.dump({"rules": [rule]}, open(tmp_path / "data" / "playbook.json", "w"))
+    assert style.load() == style.DEFAULTS
+
+
+def test_watcher_keeps_only_sane_numbers():
+    from studio import watcher
+    n = watcher.clean({"camera_changes_per_min": "12", "sfx_per_min": 900, "camera_moves_share": 2,
+                       "shot_sizes": {"wide": 1, "medium": 1, "close": 2}, "standout": "fast cuts on numbers"})
+    assert n["camera_changes_per_min"] == 12 and n["sfx_per_min"] == 60 and n["camera_moves_share"] == 1.0
+    assert n["shot_sizes"]["close"] == 0.5
+    assert watcher.clean({"standout": "x"}) is None  # no numbers: not a production note

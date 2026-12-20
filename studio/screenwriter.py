@@ -777,8 +777,8 @@ drawn cut-out figures who act on painted, EMPTY sets (the sets never contain peo
   date or a message is the point: {{"kind": "number"|"date"|"text"|"phone"|"chart"|"code", "value": "short text"}}.
   The value must come from those lines (same numbers). Use it rarely (at most 2 per chapter).
 - "shows": SHOW what the narration says, so the screen keeps changing (viewers leave when people only talk). For
-  most narration lines (at least 2 of every 3) and for dialogue lines where a number, a plan or a result is the
-  point, add an animated graphic: {{"kind": ..., "value": "...", "label": "...", "items": [...]}}. Kinds:
+  most narration lines (at least {gshare}% of them) and for dialogue lines where a number, a plan or a result is
+  the point, add an animated graphic: {{"kind": ..., "value": "...", "label": "...", "items": [...]}}. Kinds:
   chart_up / chart_down (value = the number it reaches, label = what it measures), counter (a big number counting
   up: value = "$22,000", label = "in 7 days"), timeline (items = 2-4 dated steps), versus (items = the two sides),
   steps (items = 2-4 things done, in order), app (a generic chat-app window while someone builds or uses an AI tool),
@@ -879,6 +879,7 @@ def _layout_cartoon(ch, rows, caps, chars, library, prefix, cap):
                                           first=ids[0], second=ids[1] if len(ids) > 1 else ids[0],
                                           sp=prefix.lower(), poses=", ".join(sorted(POSE_NAMES)),
                                           icons=", ".join(SH.ICONS),
+                                          gshare=int(__import__("engine.style", fromlist=["load"]).load()["graphics_share"] * 100),
                                           moods=", ".join(sorted(MOOD_NAMES))),
                     want_json=True, max_tokens=6000, job="layout")
         except ai.AIUnavailable:
@@ -1213,15 +1214,32 @@ def write(slug, notes="", judge_mode="inline"):
     library = {}
     beats = []
     lay = prog.setdefault("layout", {})
+    every_set = prog.setdefault("all_sets", {})  # every set ever laid out, so a kept chapter's references survive
+    for v in lay.values():
+        every_set.update({k: x for k, x in v.get("shots", {}).items() if k not in every_set})
     for i, (ch, rows) in enumerate(chapters):
         prefix = chr(ord("A") + i)
         key = [r["id"] + " " + r["spk"] for r in rows] + [prog["style"] + LAYOUT_VERSION]  # same lines, speakers, style -> still fits
+        if str(i) in lay and lay[str(i)].get("ids") == key:
+            # 20 Dec 2026: a kept chapter may use a set that an earlier chapter laid out before that chapter was
+            # rewritten (its sets got new names). Bring such a set back from the record; if it's lost, lay out again.
+            own = set(lay[str(i)]["shots"]) | set(library)
+            for b in lay[str(i)]["beats"]:
+                for sid in b.get("shots", [])[:1]:
+                    if sid not in own and sid in every_set:
+                        library[sid] = every_set[sid]
+                        own.add(sid)
+            if any(b.get("shots") and b["shots"][0] not in own for b in lay[str(i)]["beats"]):
+                print(f"[screenwriter] chapter {i + 1}: its layout uses a set that no longer exists: laid out again",
+                      flush=True)
+                lay.pop(str(i))
         if str(i) not in lay or lay[str(i)].get("ids") != key:
             if judge_mode == "only":  # layout is done on the Kaggle GPU; the judge only patches lines
                 raise SystemExit(f"chapter {i + 1} has no layout yet")
             lay_fn = layout_cartoon if prog["style"] == "cartoon" else layout
             bts, new = lay_fn(ch, rows, done[str(i)]["caps"], chars, library, prefix)
             lay[str(i)] = {"beats": bts, "shots": new, "ids": key}
+            every_set.update(new)
             save()
         library.update(lay[str(i)]["shots"])
         bts = json.loads(json.dumps(lay[str(i)]["beats"]))

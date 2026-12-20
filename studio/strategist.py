@@ -44,7 +44,7 @@ PLAYBOOK = os.path.join(ROOT, "data", "playbook.json")
 QUEUE = os.path.join(ROOT, "data", "study_queue.json")
 STUDY = os.path.join(ROOT, "data", "study")
 MAX_TRIALS = 3
-AREAS = ("hook", "structure", "script", "title", "thumbnail", "voice", "short")  # short: our Shorts' own scripts
+AREAS = ("hook", "structure", "script", "title", "thumbnail", "voice", "short", "style")  # short: our Shorts' own scripts
 
 IDENTITY = ("Money & Machines: long, animated, character-driven retellings of REAL people's journeys building with "
             "AI in the present era - exactly how they did it, which tools, what it cost, what broke - from public "
@@ -124,9 +124,12 @@ def measure(lines):
     return round(words / span * 60), round(words / max(1, len(sents)), 1), text
 
 
+WATCH_PER_WEEK = 8  # (about 30 minutes of the free 8 hours a day)
+
+
 def study(transcripts):
     q = json.load(open(QUEUE)) if os.path.exists(QUEUE) else {"videos": []}
-    notes = []
+    notes, watched = [], 0
     for v in q["videos"]:
         t = transcripts.get(v["id"], {})
         lines = t.get("lines") or []
@@ -151,6 +154,16 @@ def study(transcripts):
         if isinstance(b, dict):
             b.update(id=v["id"], title=v.get("title"), channel=v.get("channel"), wpm=wpm, sentence_words=sent,
                      outlier=v.get("outlier"), short=bool(v.get("short")))
+            if watched < WATCH_PER_WEEK:  # how it's made, from its picture and sound (studio/watcher.py)
+                try:
+                    from studio import watcher
+                    prod = watcher.watch(v["id"], short=bool(v.get("short")))
+                except Exception as e:
+                    prod = None
+                    print(f"[strategist] watching {v['id']}: {type(e).__name__}", flush=True)
+                if prod:
+                    b["production"] = prod
+                    watched += 1
             notes.append(b)
     return notes
 
@@ -172,6 +185,12 @@ Decide what to change. Rules for you:
 - Videos marked "short": true are YouTube Shorts. Rules learned from them go in area "short" (our 45-second
   Shorts each have their own script for viewers who never saw the film: the first 3 seconds, the hook text, which
   lines keep people, where they swipe away, the ending). Don't apply Shorts lessons to the long films or back.
+- Breakdowns may carry "production": how the video is MADE, measured by watching its picture and sound (camera
+  changes per minute, shot sizes, camera moves, graphics, sound effects and what they land on, music, silences).
+  Compare the best videos' production with ours ({ours_style}). If a clear, repeated difference could keep viewers
+  watching, propose at most ONE rule in area "style" with "knobs": the setting(s) to change and the new value,
+  within these limits: {style_bounds}. Small steps (never more than half-way to a limit at once). Only if no other
+  style rule is on trial. Never propose a style rule from one video alone.
 - voice: you may nudge delivery energy within bounds (narrator 0.45-0.8, characters 0.6-0.9; default 0.6/0.75)
   if the evidence says our delivery feels flat or over-acted.
 
@@ -185,7 +204,8 @@ CURRENT PLAYBOOK:
 {playbook}
 
 Return JSON:
-{{"new_rules": [{{"area": one of {areas}, "rule": "...", "why": "evidence in one sentence", "evidence": [video ids]}}],
+{{"new_rules": [{{"area": one of {areas}, "rule": "...", "why": "evidence in one sentence", "evidence": [video ids],
+                 "knobs": {{"only for area style": "setting: new value"}}}}],
   "keep": [rule ids whose trials worked], "drop": [rule ids that didn't help or no longer fit],
   "voice": {{"narr_ex": number, "char_ex": number}},
   "memo": "4-6 plain sentences for the channel owner: what's working out there right now, what we will try next and
@@ -223,7 +243,11 @@ def decide(transcripts):
     week = datetime.date.today().isoformat()
     json.dump(notes, open(os.path.join(STUDY, f"{week}.json"), "w"), indent=1, ensure_ascii=False)
     active = [r for r in pb["rules"] if r.get("status") in ("trial", "kept")]
+    from engine import style
+    from studio import watcher
     r = ai.generate(DECIDE.format(identity=IDENTITY, max_new=MAX_TRIALS, areas=list(AREAS),
+                                  ours_style=json.dumps(watcher.ours_now()),
+                                  style_bounds=json.dumps({k: [style.BOUNDS[k], style.DESCRIBE[k]] for k in style.BOUNDS}),
                                   theirs=json.dumps(theirs, ensure_ascii=False)[:14000],
                                   ours=json.dumps({"breakdowns": ours, "results": our_results()},
                                                   ensure_ascii=False)[:6000],
@@ -245,9 +269,22 @@ def decide(transcripts):
         while rid in ids:
             n += 1
             rid = f"R{n + i + 1:03d}"
+        knobs = {}
+        if nr["area"] == "style":  # a style trial changes real settings: bounded, small steps, one at a time
+            if any(x.get("area") == "style" and x.get("status") == "trial" for x in pb["rules"]):
+                continue
+            now_s = style.load()
+            for k2, v2 in style.bounded(nr.get("knobs")).items():
+                lo, hi = style.BOUNDS[k2]
+                lim = hi if v2 > now_s[k2] else lo
+                knobs[k2] = round(now_s[k2] + max(-abs(lim - now_s[k2]) / 2, min(abs(lim - now_s[k2]) / 2,
+                                                                             v2 - now_s[k2])), 2)
+            knobs = {k2: v2 for k2, v2 in knobs.items() if v2 != now_s[k2]}
+            if not knobs:
+                continue
         pb["rules"].append({"id": rid, "area": nr["area"], "rule": str(nr["rule"])[:400],
                             "why": str(nr.get("why", ""))[:300], "evidence": nr.get("evidence", [])[:5],
-                            "status": "trial", "added": week, "tried_in": []})
+                            "status": "trial", "added": week, "tried_in": [], **({"knobs": knobs} if knobs else {})})
         ids.add(rid)
     v = r.get("voice") or {}
     try:
@@ -290,13 +327,13 @@ def notes(kind):
 def shown(pb, kind):
     """The rules a consumer actually gets (the newest 8 of its areas) - also what a film is credited with."""
     areas = {"writer": ("hook", "structure", "script", "voice"), "title": ("title",), "thumbnail": ("thumbnail",),
-             "short": ("short",)}[kind]
+             "short": ("short",), "style": ("style",)}[kind]
     return [r for r in pb["rules"] if r.get("status") in ("trial", "kept") and r.get("area") in areas][-8:]
 
 
 def shown_ids():
     pb = load_playbook()
-    return [r["id"] for k in ("writer", "title", "thumbnail", "short") for r in shown(pb, k)]
+    return [r["id"] for k in ("writer", "title", "thumbnail", "short", "style") for r in shown(pb, k)]
 
 
 def voice_energy():

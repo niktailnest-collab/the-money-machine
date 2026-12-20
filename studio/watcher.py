@@ -1,0 +1,122 @@
+"""Watch top videos - picture AND sound - and write down how they're made (owner, 20 Dec 2026: "the camera angle
+and the background sound when an action is going on and other factors... learn them too, according to what works").
+
+The strategist only had transcripts (words). This sends a public YouTube video's link to Gemini, which takes the
+video's frames and audio itself (Google's documented YouTube-URL input: nothing is downloaded or re-uploaded),
+and returns production notes as numbers: camera changes per minute, shot sizes, camera moves, graphics, sound
+effects and what they land on, music changes, silences, text on screen.
+
+Long films: only the first 4 minutes are watched (where viewers decide to stay, and to stay inside the free daily
+limit of 8 hours of YouTube video). Shorts are watched whole. Our own public videos are watched too, so the
+strategist can compare ours with theirs. The notes feed studio/strategist.py, which turns differences into style
+trials (engine/style.py) that are kept or dropped by our own results like every other rule.
+
+Key: GEMINI_WATCH_KEY if set (a second free key from another Google project, so watching never uses up the
+writers' quota), else GEMINI_API_KEY.
+"""
+import json
+import os
+import re
+import sys
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+LONG_WATCH_S = 240
+ASK = """You are a film editor studying how this YouTube video is made: its picture AND its sound. Watch it and
+count carefully. Return JSON only:
+{"camera_changes_per_min": number (cuts, angle changes and new shots, together),
+ "shot_sizes": {"wide": share 0-1, "medium": share, "close": share},
+ "camera_moves_share": share 0-1 of shots where the camera moves (zoom, pan, push-in),
+ "graphics_per_min": number (charts, counters, maps, icons, diagrams, text cards),
+ "graphics_kinds": ["the kinds used most"],
+ "on_screen_text": "none" | "captions" | "captions + key words" | "heavy",
+ "sfx_per_min": number (whooshes, pops, impacts, clicks, risers, ambience changes),
+ "sfx_on": ["what the sound effects land on: cuts, numbers appearing, reveals, actions, transitions..."],
+ "music": {"changes_per_min": number, "drops_before_reveals": true|false, "under_voice_level": "low"|"medium"|"high",
+           "energy": "calm"|"steady"|"driving"},
+ "silences": "how and when the sound goes quiet for effect, or 'none'",
+ "voice_pace": "slow"|"medium"|"fast",
+ "first_10_seconds": "what you see and hear in the first 10 seconds, in one sentence",
+ "standout": "the one production choice that most keeps a viewer watching, in one sentence"}"""
+
+KEYS = ("camera_changes_per_min", "camera_moves_share", "graphics_per_min", "sfx_per_min")
+
+
+def key():
+    return os.environ.get("GEMINI_WATCH_KEY") or os.environ.get("GEMINI_API_KEY")
+
+
+def watch(video_id, short=False):
+    """Production notes for one public YouTube video, or None (no key, over the daily limit, unreadable)."""
+    if not key():
+        return None
+    from studio import ai
+    part = {"file_data": {"file_uri": f"https://www.youtube.com/watch?v={video_id}"}}
+    if not short:
+        part["video_metadata"] = {"start_offset": "0s", "end_offset": f"{LONG_WATCH_S}s"}
+    body = {"contents": [{"parts": [part, {"text": ASK}]}],
+            "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": 1500,
+                                 "temperature": 0.2, "mediaResolution": "MEDIA_RESOLUTION_LOW"}}
+    for model in [m for m in (ai.models("gemini") or ["gemini-3.6-flash"]) if "flash" in m][:2]:
+        try:
+            req = urllib.request.Request(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                data=json.dumps(body).encode(), headers={"Content-Type": "application/json",
+                                                         "x-goog-api-key": key(), "User-Agent": "mm"})
+            r = json.loads(urllib.request.urlopen(req, timeout=300).read())
+            text = "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"])
+            notes = json.loads(re.sub(r"^```(json)?|```$", "", text.strip()))
+            return clean(notes)
+        except Exception as e:
+            print(f"[watcher] {video_id} with {model}: {type(e).__name__} {str(e)[:120]}", flush=True)
+    return None
+
+
+def clean(n):
+    """Numbers kept as numbers within sane ranges (a misread never becomes a style rule)."""
+    if not isinstance(n, dict):
+        return None
+    out = {}
+    for k, hi in (("camera_changes_per_min", 60), ("graphics_per_min", 40), ("sfx_per_min", 60)):
+        try:
+            out[k] = round(min(hi, max(0.0, float(n.get(k)))), 1)
+        except (TypeError, ValueError):
+            pass
+    try:
+        out["camera_moves_share"] = round(min(1.0, max(0.0, float(n.get("camera_moves_share")))), 2)
+    except (TypeError, ValueError):
+        pass
+    sizes = n.get("shot_sizes") if isinstance(n.get("shot_sizes"), dict) else {}
+    try:
+        s = {k: max(0.0, float(sizes.get(k, 0))) for k in ("wide", "medium", "close")}
+        tot = sum(s.values())
+        if tot:
+            out["shot_sizes"] = {k: round(v / tot, 2) for k, v in s.items()}
+    except (TypeError, ValueError):
+        pass
+    for k in ("graphics_kinds", "sfx_on"):
+        if isinstance(n.get(k), list):
+            out[k] = [str(x)[:40] for x in n[k][:5]]
+    for k in ("on_screen_text", "silences", "voice_pace", "first_10_seconds", "standout"):
+        if isinstance(n.get(k), str):
+            out[k] = n[k][:200]
+    if isinstance(n.get("music"), dict):
+        out["music"] = {k: n["music"][k] for k in ("changes_per_min", "drops_before_reveals", "under_voice_level",
+                                                    "energy") if k in n["music"]}
+    return out if any(k in out for k in KEYS) else None
+
+
+def ours_now():
+    """Our own current settings in the same words, measured from what the code does (engine/style.py)."""
+    from engine import style
+    s = style.load()
+    return {"camera_changes_per_min": round(60 / s["camera_secs"], 1),
+            "shot_sizes_target_close": s["close_share"], "camera_moves_share": s["glide_share"],
+            "graphics_share_of_narration": s["graphics_share"], "sfx_level": s["sfx_level"],
+            "whoosh_on_camera_cuts": s["cut_whoosh"]}
+
+
+if __name__ == "__main__":
+    print(json.dumps(watch(sys.argv[1], short="--short" in sys.argv), indent=1))

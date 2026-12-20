@@ -203,7 +203,12 @@ class Scene:
     def events(self):
         """Sound effects that go with what's on screen: [(time, sfx kind)]."""
         from engine import shows as SH
+        from engine import style
         ev = [(w0 + 0.05, SH.SFX.get(sh["kind"], "click")) for w0, w1, sh in self.windows]
+        whoosh = style.load()["cut_whoosh"]
+        if whoosh:  # (a strategist trial: a soft whoosh on some camera cuts)
+            ev += [(s[0] + 0.02, "whoosh") for s in self.shots[1:] if not s[5] and s[0] > self.t0
+                   and h32(round(s[0], 2), "wh") % 100 < whoosh * 100]
         if self.insert:
             ev.append((self.t0 + 0.05, {"number": "chime", "date": "paper", "phone": "ping"}.get(
                 self.insert["kind"], "click")))
@@ -213,20 +218,23 @@ class Scene:
         """Camera set-ups: [(from time, zoom, centre x, centre y, kind, glide)]. A new set-up at every line and,
         inside long lines, about every 4 seconds (19 Dec 2026: something should change on screen every few
         seconds), alternating close / two-shot / wide / medium so it never sits still."""
+        from engine import style
+        sty = style.load()  # (camera rhythm, close-ups and moves can be tuned by the strategist's trials)
+        close_pc, glide_pc = int(sty["close_share"] * 100), int(sty["glide_share"] * 100)
         shots, last = [], None
         n_act = len(self.actors)
         for i, (lid, vs, ve) in enumerate(self.lines):
             spk = self.spk.get(lid)
             dur = max(0.3, ve - vs)
-            n_seg = max(1, int(round(dur / 4.2)))
+            n_seg = max(1, int(round(dur / sty["camera_secs"])))
             for j in range(n_seg):
                 r = h32(lid, j) % 100
                 at = vs + dur * j / n_seg
                 if i == 0 and j == 0 or not n_act:
                     kind = "wide"
                 elif spk in self.actors and n_act > 1:
-                    kind = ("close" if last != "close" or r < 25 else "two") if j == 0 else \
-                        ("two" if last == "close" else "close")
+                    kind = ("close" if (last != "close" and r < close_pc + 25) or r < close_pc // 2 else "two") \
+                        if j == 0 else ("two" if last == "close" else "close")
                 elif spk in self.actors:
                     kind = "medium" if last != "medium" else "wide"
                 else:  # narration: wide and medium on the main actor, by turns
@@ -245,7 +253,8 @@ class Scene:
                     z, cx, cy = 1.14, (min(xs) + max(xs)) / 2, 0.5
                 # now and then the camera moves to the next set-up instead of cutting (never on the first one)
                 glide = 0.0
-                if shots and shots[-1][4] != kind and h32(lid, j, "glide") % 100 < (35 if j == 0 else 60) \
+                if shots and shots[-1][4] != kind and h32(lid, j, "glide") % 100 < (
+                        glide_pc if j == 0 else min(90, glide_pc + 25)) \
                         and dur / n_seg > 1.6:
                     glide = 0.8
                 shots.append(((vs - 0.12 if j == 0 else at) if (i or j) else self.t0 - 1, z, cx, cy, kind, glide))
