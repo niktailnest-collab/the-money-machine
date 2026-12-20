@@ -194,7 +194,8 @@
    "film_tag": "film-typingmind-14",
    "thumb_kaggle_tag": "kaggle-film-typingmind-68 kaggle-film-typingmind-69 kaggle-film-typingmind-70 kaggle-film-typingmind-71",
    "thumbs_tag": "thumbs-typingmind-5",
-   "fails": 0
+   "fails": 0,
+   "peak": "off: every Short has its own script now"
   },
   "photo-ai": {
    "name": "Pieter Levels",
