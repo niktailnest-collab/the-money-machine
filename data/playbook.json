@@ -60,7 +60,8 @@
    ],
    "status": "trial",
    "added": "2026-12-19",
-   "tried_in": []
+   "tried_in": [],
+   "fit": "ok"
   },
   {
    "id": "R005",
@@ -74,7 +75,8 @@
    ],
    "status": "trial",
    "added": "2026-12-19",
-   "tried_in": []
+   "tried_in": [],
+   "fit": "ok"
   },
   {
    "id": "R006",
@@ -88,12 +90,13 @@
    ],
    "status": "trial",
    "added": "2026-12-19",
-   "tried_in": []
+   "tried_in": [],
+   "fit": "ok"
   },
   {
    "id": "R007",
    "area": "hook",
-   "rule": "Open the animation with a live‑action crisis: show the protagonist’s AI system flashing an error or a countdown timer as something blows up, then cut back to the origin story.",
+   "rule": "Open the animation with an urgent animated crisis: show the protagonist’s AI interface flashing a red error code and a countdown timer, accompanied by a quick‑burst visual effect (e.g., chart_up or icon‑fire) to convey imminent failure, then transition to the origin story.",
    "why": "Top videos hook viewers by putting the highest‑stakes moment in the first 20 seconds, creating immediate tension.",
    "evidence": [
     "2RFRbROLYE8",
@@ -101,7 +104,9 @@
    ],
    "status": "trial",
    "added": "2026-12-20",
-   "tried_in": []
+   "tried_in": [],
+   "was": "Open the animation with a live‑action crisis: show the protagonist’s AI system flashing an error or a countdown timer as something blows up, then cut back to the origin story.",
+   "fit": "rewrite"
   },
   {
    "id": "R008",
@@ -114,7 +119,8 @@
    ],
    "status": "trial",
    "added": "2026-12-20",
-   "tried_in": []
+   "tried_in": [],
+   "fit": "ok"
   },
   {
    "id": "R009",
@@ -127,7 +133,8 @@
    ],
    "status": "trial",
    "added": "2026-12-20",
-   "tried_in": []
+   "tried_in": [],
+   "fit": "ok"
   }
  ],
  "voice": {
