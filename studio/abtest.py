@@ -105,7 +105,9 @@ def lesson(path, text):
 
 def step(v, tok, st, today, act=True):
     """Moves one film's tests on by a day. Returns a line for the owner when something changed, else None."""
-    t = v.setdefault("test", {"stage": "thumbnail", "phase": "A", "since": v.get("published") or v.get("made")})
+    # (a film scheduled to go public later is tested from the day it really went public, not the upload day)
+    t = v.setdefault("test", {"stage": "thumbnail", "phase": "A", "since": max(
+        str(v.get("published") or v.get("made"))[:10], str(v.get("publish_at") or "")[:10])})
     if t.get("stage") == "done":
         return None
     sb = json.load(open(os.path.join(ROOT, "episodes", v["slug"], "storyboard.json"), encoding="utf-8"))

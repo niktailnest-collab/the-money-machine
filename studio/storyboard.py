@@ -204,15 +204,22 @@ def check(sb, repo=ROOT, draft=False):
             if bad:
                 errs.append(f"beat {i}: on-screen text '{t}' has characters the font can't draw: {' '.join(bad)}")
     tr = sb.get("trailer")
-    if tr:
+    own_short = isinstance(sb.get("short"), dict) and bool(sb["short"].get("lines"))
+    if tr and not own_short:  # (a film whose Short has its own script keeps the cut trailer only as a fallback: a
+        if not isinstance(tr, dict):  # flaw there must never send a good script back for rewriting)
+            tr = {"segments": "?"}
         if not tr.get("hook"):
             errs.append("trailer: needs a 'hook' line")
-        for seg in tr.get("segments", []):
+        segs = tr.get("segments", [])
+        for seg in segs if isinstance(segs, list) else ["?"]:
+            if not isinstance(seg, list) or len(seg) < 2 or not isinstance(seg[0], list):
+                errs.append(f"trailer: a segment isn't [[line ids], layout, ...]: {str(seg)[:60]}")
+                continue
             ids, mode = seg[0], seg[1]
             if mode not in ("call", "crop", "full"):
                 errs.append(f"trailer: unknown layout '{mode}'")
             for lid in ids:
-                if lid not in lines:
+                if not isinstance(lid, str) or lid not in lines:
                     errs.append(f"trailer: line '{lid}' does not exist")
     # variety gate (YouTube demonetizes "generic, repetitive or template-based" channels): a new video must differ
     # enough from recent ones. Videos already in the ledger (already made) are not re-judged.

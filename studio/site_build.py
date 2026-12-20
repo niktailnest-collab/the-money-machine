@@ -46,7 +46,7 @@ def film_review(slug, v, d, tmp):
         elif "short" in name:
             out = name.replace(sb["film"] + "_", "")
             review_copy(f, os.path.join(d, out), 1280)
-            e["shorts"].append({"file": out, "label": "Trailer Short" if "trailer" in out else "Extra Short"})
+            e["shorts"].append({"file": out, "label": "The Short" if "trailer" in out else "Extra Short"})
     if os.path.exists(os.path.join(tmp, "description.txt")):
         e["description"] = open(os.path.join(tmp, "description.txt"), encoding="utf-8").read()
     if v.get("thumbs_tag"):

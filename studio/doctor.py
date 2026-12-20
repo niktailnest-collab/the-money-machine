@@ -6,6 +6,7 @@ python studio/doctor.py <run_id> [<slug> <step>]
 Called by doctor.yml: from the conductor when a video's step fails twice, and for scheduled jobs that failed.
 Writes data/doctor_log.json. A fix that doesn't help (the same step fails again) is reverted by the next visit.
 """
+import collections
 import datetime
 import hashlib
 import json
@@ -26,7 +27,8 @@ ALLOWED = re.compile(r"^(studio|engine|kaggle)/[\w/.-]+\.py$")
 # (18 Dec 2026: the conductor may be fixed too - its whole lifecycle is simulated by tests/sandbox, so a wrong edit
 # can't pass - but only in small steps; nobody else will be there to fix it once the owner's Claude plan ends)
 FORBIDDEN = re.compile(r"^(data|episodes|archive|tests)/|DOCTOR_RULES|(doctor|upload|zapier|notify|"
-                       r"shorts_queue|ai)\.py$")
+                       r"shorts_queue|ai|abtest|playlists|builder)\.py$")  # (abtest/playlists change what is on
+# YouTube; builder holds the safety checks for code the studio writes itself)
 SMALL_ONLY = {"studio/conductor.py": 30}  # at most this many changed lines in these files
 # an edit may not add network access, secrets or running other programs (logs can carry text from the web)
 RISKY = re.compile(r"os\.environ|getenv|urllib|requests\b|http[s]?://|socket|subprocess|os\.system|popen|"
@@ -115,9 +117,10 @@ def apply(edits):
         if p in SMALL_ONLY and len((e.get("search") or "").splitlines()) + len((e.get("replace") or "").splitlines()) \
                 > SMALL_ONLY[p]:
             raise ValueError(f"{p}: only small changes are allowed there")
-        if not ALLOWED.match(p) or FORBIDDEN.search(p):
-            raise ValueError(f"not allowed to change {p}")
-        if RISKY.search(r) and not RISKY.search(s):
+        if not ALLOWED.match(p) or FORBIDDEN.search(p) or os.path.normpath(p) != p or ".." in p.split("/"):
+            raise ValueError(f"not allowed to change {p}")  # ("studio/../tests/x.py" would reach the tests)
+        risky = lambda t: collections.Counter(m.lower() for m in RISKY.findall(t or ""))  # noqa: E731
+        if risky(r) - risky(s):  # (a search that already names a token must not let the edit add a network call)
             raise ValueError(f"edit for {p} adds network, secret or system access")
         full = os.path.join(ROOT, p)
         src = open(full, encoding="utf-8").read()

@@ -44,12 +44,18 @@ jobs:
         run: |
           git config user.name "money-machines-builder"; git config user.email "bot@users.noreply.github.com"
           IDEA=""
-          if [ "${{ github.event_name }}" = "push" ]; then IDEA="$(sed -n 1p ops/BUILD)"; fi
+          # the owner's /build: the conductor writes ops/BUILD and starts this run (a push made with the workflow
+          # token starts no workflow by itself). Taken once: the file is removed after the try.
+          if [ "${{ github.event_name }}" != "schedule" ] && [ -f ops/BUILD ]; then
+            IDEA="$(grep -v '^#' ops/BUILD | sed -n 1p)"
+            git rm -q ops/BUILD
+          fi
           python studio/builder.py "$IDEA"
       - name: Save
         if: always()
         run: |
           git add data/playbook.json engine/extras 2>/dev/null || true
+          git add -u ops 2>/dev/null || true
           git diff --cached --quiet || git commit -qm "Builder: $(date -u +%F)"
           for i in 1 2 3 4 5; do git pull --rebase --autostash -q -X theirs && git push -q && exit 0; git rebase --abort 2>/dev/null; sleep $((i*7)); done
           exit 1

@@ -1,4 +1,6 @@
-"""Trailer Short (1080x1920) cut from a finished film, driven by the storyboard's "trailer" section.
+"""The film's Short (1080x1920). Drawn films: its own little film from its own script (storyboard "short",
+build_story); a trailer cut from the finished film (storyboard "trailer", build) is only the fallback, and drawn
+films get no extra clips. Older films: the cut trailer plus any extra Shorts in the "shorts" list.
 
 python studio/trailer.py <slug> <film_dir> <out_dir> [all]     (all: also every Short in the "shorts" list)
 
@@ -221,10 +223,22 @@ def cartoon_director(sb, tl, mix, sr, want=None):
 
 def story_voices(sb, kdir):
     """The Short's own voiced lines {id: samples at SR}, or None if any is missing."""
+    import difflib
+    import re
     out = {}
-    for l in sb.get("short", {}).get("lines", []):
+    try:  # what the speech check heard in each recording (kaggle/film/run.py): an OLD recording of a line whose
+        qc = json.load(open(os.path.join(kdir, "voice", "qc.json")))  # words changed must never be used
+    except (OSError, ValueError):
+        qc = {}
+    words = lambda t: " ".join(re.findall(r"[a-z0-9]+", str(t or "").lower()))  # noqa: E731
+    for l in (sb.get("short") or {}).get("lines", []):
         p = os.path.join(kdir, "voice", f"{l['id']}.wav")
         if not os.path.exists(p):
+            return None
+        heard = (qc.get(l["id"]) or {}).get("heard") if isinstance(qc.get(l["id"]), dict) else None
+        if heard and max(difflib.SequenceMatcher(None, words(heard), words(l.get(k))).ratio()
+                         for k in ("text", "sub")) < 0.5:  # (spoken words or the caption: "$22,000" either way)
+            print(f"[trailer] {l['id']}: its recording says other words (an older version of the line)", flush=True)
             return None
         a, sr = sf.read(p, dtype="float32")
         a = a.mean(axis=1) if a.ndim > 1 else a
@@ -359,9 +373,13 @@ def build_all(slug, film_dir, out_dir):
         print(f"[trailer] its own Short failed: {type(e).__name__} {e}", flush=True)
     if own:
         outs.append(own)
-    elif "trailer" in sb:
+    elif isinstance(sb.get("trailer"), dict):
         outs.append(build(slug, film_dir, out_dir))
-    for i, spec in enumerate(sb.get("shorts", []), 1):
+    if outs:  # which Short this is (its own script, or the fallback cut from the film): the upload titles it by it
+        open(os.path.join(out_dir, "short_source.txt"), "w").write("own\n" if own else "cut\n")
+    if sb.get("style") == "cartoon":  # (owner, 19 Dec 2026: no extra clips cut from a drawn film)
+        return outs
+    for i, spec in enumerate(sb.get("shorts") or [], 1):
         try:
             outs.append(build(slug, film_dir, out_dir, spec, f"short_{i}"))
         except Exception as e:  # one broken Short must not stop the others

@@ -5,8 +5,9 @@ python studio/shorts_queue.py next                -> prints the next due item as
 python studio/shorts_queue.py upload <id> <file>  -> uploads it (private until Google's audit) and records it
 
 Queue: data/shorts_queue.json. Items come from:
-  - each film's extra cut-down Short (at most one) (storyboard "shorts", built as <film>_short_N.mp4 in the film release),
-    added when the film is uploaded (the trailer goes up with the film itself);
+  - older (non-drawn) films' extra cut-down Short (storyboard "shorts", built as <film>_short_N.mp4 in the film
+    release), added when the film is uploaded. Drawn films have none: their one Short has its own script and goes
+    up with the film (owner, 19 Dec 2026);
   - AI-tool Shorts (studio/tool_shorts.py), added when they are approved.
 Per week: data/settings.json "shorts_per_week" (set to 3; owner decision D2 allows 3-5), on fixed spread-out days.
 Never two cut-downs of the same film in a row when something else is waiting, so the feed doesn't feel repetitive.
@@ -40,8 +41,12 @@ def enqueue_film(slug, film_tag):
     """Add a film's extra Shorts (not the trailer, which is uploaded with the film)."""
     sb = json.load(open(os.path.join(ROOT, "episodes", slug, "storyboard.json"), encoding="utf-8"))
     q = load()
+    if sb.get("style") == "cartoon":  # (owner, 19 Dec 2026: clips cut from a drawn film are off - its one Short
+        return q                      #  has its own script and goes up with the film)
     have = {i["id"] for i in q["items"]}
-    for n, spec in enumerate(sb.get("shorts", []), 1):
+    for n, spec in enumerate(sb.get("shorts") or [], 1):
+        if not isinstance(spec, dict) or not (spec.get("title") or spec.get("hook")):
+            continue
         iid = f"{slug}-short-{n}"
         if iid not in have:
             q["items"].append({"id": iid, "kind": "cutdown", "film": slug, "tag": film_tag,
@@ -87,6 +92,11 @@ def upload(iid, path):
         item.get("disclaimer", "")
     title = item["title"][:85] + " #shorts"
     body = f"{item.get('hook', '')}{link}\n{disc}\n\n#shorts #ai #startup"
+    if not item.get("youtube_id") and item.get("attempt") and not tok:  # an earlier try ended without an id:
+        found = zapier.find_upload(title)                                # look on the channel first (never twice)
+        if found:
+            item.update(status="uploading", youtube_id=found)
+            save(q)
     if item.get("youtube_id"):  # already went up on an earlier try: never post it twice, just finish it
         from studio import zapier
         zapier.finish(item["youtube_id"], title, body, ["AI", "startup", "Shorts"], "public")
@@ -102,6 +112,8 @@ def upload(iid, path):
     def got(v):
         item.update(status="uploading", youtube_id=v)
         save(q)
+    item["attempt"] = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+    save(q)
 
     vid = U.upload_video(tok, path, title, body, ["AI", "startup", "Shorts"], short=True, video_tag=item.get("tag"),
                          on_id=got)

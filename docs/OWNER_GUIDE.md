@@ -14,7 +14,7 @@ whoever is talking.
 2. Open the link, watch the film, and if you like, pick one of the thumbnails.
 3. Press one button:
    - **Approve** - it goes up on YouTube **right away**. Only if another film went public in the last 2 days does
-     it wait (YouTube publishes it by itself at 7:30 pm India time on its day). Its trailer Short goes public
+     it wait (YouTube publishes it by itself at 7:30 pm India time on its day). Its Short goes public
      **a day after** the film, never at the same time. Telegram tells you both dates.
    - **Make it again** - tick what you don't like: 🎬 the long film, 📱 the Short, 🖼 the thumbnail, 🔤 the title,
      📝 the description (any mix), or ♻️ everything fresh - and optionally say why. Only those parts are redone

@@ -245,10 +245,14 @@ def start_inspect(st, slug):
     start_kaggle(st, slug, "inspect", lines=v["film_tag"], shots=v.get("thumbs_tag") or "")
 
 
-def start_remake(st, slug, parts, note):
-    """Make it again - only the parts the owner chose (studio/remake.py)."""
+def start_remake(st, slug, parts, note, quiet=False):
+    """Make it again - only the parts the owner chose (studio/remake.py). quiet: a retry (the owner was told)."""
     from studio import remake
     v = st["videos"][slug]
+    parts = [p for p in parts if p in remake.PARTS]
+    if not parts:  # (an odd button or command: never a crash, never a guess)
+        say("Which part should be made again? The film, the Short, the thumbnail, the title or the description.")
+        return
     names = ", ".join(remake.PARTS[p] for p in parts)
     if "all" in parts:  # everything fresh: new staging, sets, voices, cut and thumbnails (the script stays)
         say(f"♻️ Making {v.get('title', slug)} again from the start (new scenes, pictures and cut). "
@@ -257,8 +261,10 @@ def start_remake(st, slug, parts, note):
         _adopt_one(st, {"restart": slug, "step": "draft", "fresh": True})
         return
     v["remake"] = {"parts": parts, "note": note}
-    say(f"✏️ Redoing {names}" + (f" for your note: \"{note[:200]}\"" if note else "") + ". The link comes again "
-        "when it's ready.")
+    v.pop("redo_missing", None)
+    if not quiet:
+        say(f"✏️ Redoing {names}" + (f" for your note: \"{note[:200]}\"" if note else "") + ". The link comes again "
+            "when it's ready.")
     if {"title", "desc", "short", "thumb"} & set(parts):
         step_cmd("remake.py", slug, ",".join(parts), note or "make it better")
         commit_push(f"Conductor: redo {names} of {slug}")
@@ -273,8 +279,8 @@ def remake_next(st, slug):
     rm = v.pop("remake", None) or {}
     parts, note = rm.get("parts", []), rm.get("note", "")
     v["inspect_round"] = 1  # (one final check of the new version)
-    if "thumb" in parts:
-        v.pop("thumbs_tag", None)  # (the next cut is followed by new thumbnails; or they're made right now)
+    if "thumb" in parts:  # (the next cut is followed by new thumbnails; or they're made right now)
+        v["prev_thumbs_tag"] = v.pop("thumbs_tag", None) or v.get("prev_thumbs_tag")
     if "film" in parts:
         from studio import writer
         got = writer.revise(slug, note or "Make the weakest scenes clearer and livelier; keep every fact.")
@@ -317,7 +323,7 @@ def send_review(v, slug, note=""):
             + "\n".join(f"{o['n']}. {o['layout']}: {o.get('words') or '(no text)'}" for o in ch["options"]))
     except Exception as e:
         print(f"[conductor] thumbnail summary: {e}", flush=True)
-    say(f"🎬 {v.get('title', slug)} is ready to watch: the film, its Shorts, thumbnails and description.\n"
+    say(f"🎬 {v.get('title', slug)} is ready to watch: the film, its Short, thumbnails and description.\n"
         f"👉 Watch and approve it here (ready in a few minutes): {SITE}\n"
         f"(originals: https://github.com/{REPO}/releases/tag/{tag})"
         + (f"\n\n🔎 The final check noticed (it couldn't fix these by itself):\n{note}\nYou decide: Approve, "
@@ -385,7 +391,7 @@ def retry(st, slug):
      "thumb_plan": lambda: start_thumb_plan(st, slug), "thumb_paint": lambda: start_kaggle(st, slug, "thumb"),
      "thumb_make": lambda: start_thumb_make(st, slug), "inspect": lambda: start_inspect(st, slug),
      "remake": lambda: start_remake(st, slug, (v.get("remake") or {}).get("parts", ["thumb"]),
-                                    (v.get("remake") or {}).get("note", "")),
+                                    (v.get("remake") or {}).get("note", ""), quiet=True),
      "upload": lambda: (write_file("episodes/UPLOAD", f"{slug}\n{v['film_tag']}\n{v.get('thumbs_tag', '')}\n# {NOW}\n"),
                         commit_push(f"Conductor: upload {slug}"),
                         set_step(v, "upload", dispatch("film_upload.yml")))}
@@ -507,6 +513,19 @@ def count_failure(v, slug):
         # no developer is watching: wait a day and try again (outages and upstream changes often clear by
         # themselves); after 3 such days, give up on this video so the channel keeps moving
         v["stuck_days"] = v.get("stuck_days", 0) + 1
+        if v["stuck_days"] > 3 and v["step"] != "upload" and v.get("film_tag") and \
+                (v.get("thumbs_tag") or v.get("prev_thumbs_tag")) and \
+                any(h.endswith(" film_review") for h in v.get("history", [])):
+            # redoing a part of a film the owner already had (Make it again, /change) kept failing: the film comes
+            # back as it was, never dropped
+            parts = (v.pop("remake", None) or {}).get("parts", [])
+            v["thumbs_tag"] = v.get("thumbs_tag") or v.pop("prev_thumbs_tag", None)
+            v.pop("stuck_days", None)
+            v["fails"] = 0
+            say(f"⚠️ {v.get('title', slug)}: redoing {', '.join(parts) or 'the changes'} kept failing for 3 days, so "
+                f"the film is back as it was. Approve it, or try Make it again later: {SITE}")
+            set_step(v, "film_review", waiting="your OK on the film")
+            return
         if v["stuck_days"] > 3 and v["step"] != "upload":  # (an approved film is never dropped: keep trying)
             say(f"❌ {v.get('title', slug)}: the {v['step']} step kept failing for 3 days, so this video is "
                 f"dropped and the studio moves on to the next story. (Details for a developer: "
@@ -563,7 +582,8 @@ def advance(st, slug):
     if concl != "success":
         ex_p = os.path.join(ROOT, "data", "ai_exhausted.json")
         ex = json.load(open(ex_p)) if os.path.exists(ex_p) else {}
-        quota = v["step"] in AI_STEPS + ("draft", "cast", "thumb_make") and ex.get("at", "") >= v.get("since", "9")
+        quota = v["step"] in AI_STEPS + ("draft", "cast", "thumb_make", "remake") and \
+            ex.get("at", "") >= v.get("since", "9")  # (a remake needs the free AI too: its quota is a wait)
         kq_p = os.path.join(ROOT, "data", "kaggle_quota.json")
         kq = json.load(open(kq_p)) if os.path.exists(kq_p) else {}
         if v["step"] in ("draft", "cast", "paint", "thumb_paint") and kq.get("at", "") >= v.get("since", "9"):
@@ -755,6 +775,14 @@ def advance(st, slug):
                     v["redo_lines"] = ",".join(got[:200])
             if "Music: missing" in rep:  # the film's own music failed: made on its own before the cut
                 v["need_music"] = True
+        else:  # a partial job (e.g. the Short's new lines after "Make it again"): the lines it was asked for and
+            asked = set(str((v.get("kaggle_args") or ["", "", ""])[1]).split(",")) - {"", "none", "music"}
+            m = re.search(r"Missing voices: (.*)", rep)  # didn't make are recorded once more - else the cut would
+            got = {x.strip() for x in m.group(1).split(",")} if m else set()  # use the OLD recording of that line
+            miss = sorted(asked & got)
+            if miss and not v.get("redo_missing") and not v.get("redo_lines"):
+                v["redo_missing"] = True
+                v["redo_lines"] = ",".join(miss)
         revoice = re.search(r"Revoice: (.*)", rep)
         revoice = [] if not revoice or revoice.group(1).strip() == "none" else \
             [x.strip() for x in revoice.group(1).split(",")][:25]
@@ -782,10 +810,13 @@ def advance(st, slug):
         start_cut(st, slug)
     elif v["step"] == "upload":
         up = json.load(open(os.path.join(d, "upload.json")))
-        try:
-            from studio import shorts_queue
-            n = len(shorts_queue.enqueue_film(slug, v["film_tag"])["items"])
-            say(f"📱 {slug}'s extra Shorts are in the Shorts calendar ({n} in the queue).")
+        try:  # extra Shorts cut from the film: only older (non-cartoon) films that planned any (a drawn film's
+            from studio import shorts_queue  # one Short has its own script and went up with the film)
+            q = shorts_queue.load()
+            before = {i["id"] for i in q["items"]}
+            added = [i for i in shorts_queue.enqueue_film(slug, v["film_tag"])["items"] if i["id"] not in before]
+            if added:
+                say(f"📱 {len(added)} extra Short(s) from {v.get('title', slug)} are in the Shorts calendar.")
         except Exception as e:
             print(f"[conductor] shorts queue: {e}", flush=True)
         def when(iso):  # "Sat 26 Dec, 7:30 pm" in India time
@@ -794,7 +825,7 @@ def advance(st, slug):
             t = datetime.datetime.fromisoformat(iso.replace("Z", "")) + datetime.timedelta(hours=5, minutes=30)
             return t.strftime("%a %d %b, %I:%M %p").replace(" 0", " ")
         say(f"📺 On YouTube (goes public {when(up.get('film_publish_at'))}):\nFilm: https://youtu.be/{up['film_id']}\n"
-            + (f"Trailer Short (public {when(up.get('short_publish_at'))}, a day after the film): "
+            + (f"Its Short (public {when(up.get('short_publish_at'))}, a day after the film): "
                f"https://youtu.be/{up['short_id']}\n" if up.get("short_id") else "")
             + "(marked as altered/synthetic content, as YouTube asks for AI voices and dramatised scenes)")
         set_step(v, "done")
@@ -995,6 +1026,7 @@ def _cmd(st, text):
         else:
             write_file("ops/BUILD", arg.strip()[:300] + f"\n# {NOW}\n")
             commit_push("Conductor: build request")
+            dispatch("builder.yml")  # (a push made with the workflow token starts no workflow by itself)
             say(f"🛠 Building it: {arg.strip()[:200]}\nI'll message you when it's ready (or if it can't be done "
                 "safely).")
     elif c == "/site":
@@ -1020,7 +1052,10 @@ def _cmd(st, text):
     elif c == "/pick" or c == "/make":
         if c == "/pick":
             try:
-                t = st["topics"][int(arg) - 1]
+                k = int(arg)
+                if k < 1:  # (/pick 0 must not quietly take the last idea)
+                    raise IndexError
+                t = st.get("topics", [])[k - 1]
             except (ValueError, IndexError):
                 say("Send /pick with a number from the list, e.g. /pick 2")
                 return
@@ -1083,12 +1118,16 @@ def _cmd(st, text):
                                       "subject": v["name"], "made": NOW[:10], "youtube_id": None,
                                       "recipe": sb["recipe"], "features": variety.features(sb), "results": {}})
             ch_p = os.path.join(ROOT, "episodes", slug, "thumb_choice.json")
-            if os.path.exists(ch_p):  # remember which thumbnail recipe went out, so its clicks teach the planner
-                ch = json.load(open(ch_p))
-                o = ch["options"][(sb.get("thumbnail_pick") or ch["chosen"]) - 1]
+            try:  # remember which thumbnail recipe went out, so its clicks teach the planner (never blocks the OK:
+                ch = json.load(open(ch_p))  # e.g. /thumb 3 when only 2 thumbnails could be made)
+                opts = ch.get("options") or []
+                n = int(sb.get("thumbnail_pick") or ch.get("chosen") or 1)
+                o = next((x for x in opts if x.get("n") == n), None) or (opts[n - 1] if 0 < n <= len(opts) else {})
                 for x in led["videos"]:
-                    if x["slug"] == slug:
-                        x["thumb"] = {k: o[k] for k in ("layout", "emotion", "text", "light", "accent")}
+                    if x["slug"] == slug and o:
+                        x["thumb"] = {k: o.get(k) for k in ("layout", "emotion", "text", "light", "accent")}
+            except (OSError, ValueError, TypeError, AttributeError) as e:
+                print(f"[conductor] thumbnail recipe: {type(e).__name__} {e}", flush=True)
             variety.save_ledger(led)
             try:  # which playbook rules this film used, so its results can keep or drop them
                 from studio import strategist
@@ -1106,7 +1145,7 @@ def _cmd(st, text):
                 cfg["films_autopilot"] = True  # the first approved film proves the pipeline: from now on, films
                 json.dump(cfg, open(sp, "w"), indent=1)  # start by themselves (FILMS_PER_MONTH)
             if os.environ.get("YT_READY"):
-                say("✅ Film approved. Uploading the film and its trailer Short to YouTube...")
+                say("✅ Film approved. Uploading the film and its Short to YouTube...")
                 write_file("episodes/UPLOAD", f"{slug}\n{v['film_tag']}\n{v.get('thumbs_tag', '')}\n# {NOW}\n")
                 commit_push(f"Conductor: upload {slug}")
                 set_step(v, "upload", dispatch("film_upload.yml"))
@@ -1217,7 +1256,14 @@ def _cmd(st, text):
             apply_cast(st, slug)
             start_kaggle(st, slug, "film")
     elif c == "/stop":
-        if v and v.get("step") == "clip_review":  # "No" to the extra Short: the film itself stays as it is
+        if not v:
+            say("Nothing to stop right now. /status to see where things are.")
+        elif v.get("step") in ("done", "upload") or (v.get("step") == "waiting_retry"
+                                                     and v.get("retry_step") == "upload"):
+            # (an approved film is never cut off halfway on YouTube; a finished one stays as it is)
+            say(f"{v.get('title', slug)} is already approved and {'on YouTube' if v.get('step') == 'done' else 'being uploaded'}"
+                "; it can't be stopped from here. Pause the studio with /pause if you need to.")
+        elif v.get("step") == "clip_review":  # "No" to the extra Short: the film itself stays as it is
             set_step(v, "done")
             say(f"👍 Skipped the extra Short from {v.get('title', slug)}.")
         elif v:
@@ -1372,8 +1418,11 @@ def keep_films_coming(st):
         return
     # a film that only waits for the owner's OK doesn't hold up the next one (18 Dec 2026: publishing is spaced a
     # week apart by studio/upload.py, so making the next film early only means it is ready on time)
+    # (an approved film whose upload is waiting to retry - e.g. Zapier's monthly allowance ran out - isn't being
+    # made: it must not stop the next films for weeks)
     active = [v for v in st["videos"].values() if v.get("kind", "long") == "long"
-              and v.get("step") not in ("done", "stopped", "film_review", "upload")]
+              and v.get("step") not in ("done", "stopped", "film_review", "upload")
+              and not (v.get("step") == "waiting_retry" and v.get("retry_step") == "upload")]
     if active or st.get("queue") or st.get("topics_run"):
         return
     month = NOW[:7]

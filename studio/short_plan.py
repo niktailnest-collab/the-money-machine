@@ -38,6 +38,11 @@ def secs(line):
     return len(str(line.get("sub") or line.get("text", "")).split()) / WORDS_PER_S + 0.3
 
 
+def _list(x):
+    """A list from the AI's answer, whatever came instead (a dict, a number, a string)."""
+    return x if isinstance(x, list) else []
+
+
 def ask(prompt, **kw):
     from studio import ai
     r = ai.generate(prompt, want_json=True, **kw)
@@ -53,10 +58,10 @@ def clean(sb, r):
     by = {l["id"]: l for l in lines}
     ok = said(sb)
     segs, t = [], 0.0
-    for part in (r.get("parts") or [])[:3]:
+    for part in _list(r.get("parts"))[:3]:
         if not isinstance(part, dict):
             continue
-        got = [x for x in (part.get("lines") if isinstance(part.get("lines"), list) else []) if x in by]
+        got = [x for x in _list(part.get("lines")) if isinstance(x, str) and x in by]
         if not got:
             continue
         i = ids.index(got[0])
@@ -107,7 +112,7 @@ def check(sb, tr):
         score = min(float(r.get("clarity", 0)), float(r.get("pull", 0)) + 2)
     except (TypeError, ValueError):
         score = 0.0
-    notes = "; ".join(str(x) for x in (r.get("confusing") or [])[:5] if x)
+    notes = "; ".join(str(x) for x in _list(r.get("confusing"))[:5] if x)
     return score, notes
 
 
@@ -189,17 +194,17 @@ def clean_story(sb, r):
     from studio import screenwriter as S
     ok, sets, chars = said(sb), sets_of(sb), sb["chars"]
     lines, beats, n = [], [], 0
-    for sc in (r.get("scenes") or [])[:5]:
-        if not isinstance(sc, dict) or sc.get("set") not in sets:
+    for sc in _list(r.get("scenes"))[:5]:
+        if not isinstance(sc, dict) or not isinstance(sc.get("set"), str) or sc.get("set") not in sets:
             continue
         who = {a: str(p) for a, p in (sc.get("who") or {}).items() if a in chars and a != "narr"} \
             if isinstance(sc.get("who"), dict) else {}
         who = {a: p if any(w in SPOTS for w in p.lower().replace("-", "_").split()) else "centre" for a, p in who.items()}
         bl, raw_shows, acts, moods = [], {}, {}, {}
-        for ln in (sc.get("lines") or [])[:6]:
+        for ln in _list(sc.get("lines"))[:6]:
             if not isinstance(ln, dict) or not isinstance(ln.get("line"), str) or not ln["line"].strip():
                 continue
-            spk = ln.get("spk") if ln.get("spk") in chars else "narr"
+            spk = ln.get("spk") if isinstance(ln.get("spk"), str) and ln.get("spk") in chars else "narr"
             text = ln["line"].strip()
             if not digits(text) <= ok or S.BANNED.search(text) or S.VIEWER.search(text):
                 return None  # a Short never says a number the film doesn't, nor talks to the viewer
@@ -213,9 +218,9 @@ def clean_story(sb, r):
                 raw_shows[lid] = ln["show"]
             a = ln.get("act")
             a = [a] if isinstance(a, str) else a if isinstance(a, list) else []
-            if [p for p in a if p in POSE_NAMES]:
-                acts[lid] = [p for p in a if p in POSE_NAMES][:2]
-            if ln.get("mood") in MOOD_NAMES:
+            if [p for p in a if isinstance(p, str) and p in POSE_NAMES]:
+                acts[lid] = [p for p in a if isinstance(p, str) and p in POSE_NAMES][:2]
+            if isinstance(ln.get("mood"), str) and ln.get("mood") in MOOD_NAMES:
                 moods[lid] = ln["mood"]
         if not bl:
             continue
@@ -301,7 +306,7 @@ def write_story(sb, note=None, tries=3):
             score = min(float(c.get("clarity", 0)), float(c.get("pull", 0)) + 2)
         except (TypeError, ValueError):
             score = 0.0
-        notes = "; ".join(str(x) for x in (c.get("confusing") or [])[:5] if x)
+        notes = "; ".join(str(x) for x in _list(c.get("confusing"))[:5] if x)
         print(f"[short_plan] story try {attempt + 1}: clarity {score:.1f} {notes[:160]}", flush=True)
         if score > best_score:
             best, best_score = short, score

@@ -68,6 +68,9 @@ def title_desc(slug, sb, parts, note):
         f"Title tests on our own films: {open(os.path.join(ROOT, 'data', 'title_lessons.json')).read()[-800:] if os.path.exists(os.path.join(ROOT, 'data', 'title_lessons.json')) else 'none yet'}\n"
         "Return JSON {\"title\": \"new title, at most 70 characters\", \"description\": \"2-4 sentences\"}.",
         want_json=True, max_tokens=800)
+    if isinstance(r, list):  # (some free AIs wrap the object in a list)
+        r = next((x for x in r if isinstance(x, dict)), {})
+    r = r if isinstance(r, dict) else {}
     ok = said(sb)
     if "title" in want and isinstance(r.get("title"), str) and r["title"].strip() and digits(r["title"]) <= ok:
         s["TITLE"] = r["title"].strip()[:100]
@@ -83,14 +86,22 @@ def title_desc(slug, sb, parts, note):
 def trailer(slug, sb, note):
     """A new trailer Short plan that tells a small story a stranger can follow (studio/short_plan.py)."""
     from studio import short_plan
+    if sb.get("style") == "cartoon":  # its own little film: new lines, voiced on Kaggle (conductor remake_next)
+        own = short_plan.write_story(sb, note or "make it better")
+        if not own:  # (never the same Short again, nor a clip from the film, while saying it was redone: the step
+            raise RuntimeError("no usable new script for the Short in the answers")  # fails and is tried again)
+        sb["short"] = own
+        tr = None
+        try:  # (the fallback cut, only used if the new Short can't be drawn)
+            tr = short_plan.plan(sb, note or "make it better")
+        except Exception as e:
+            print(f"[remake] fallback trailer plan: {type(e).__name__} {e}", flush=True)
+        if tr:
+            sb["trailer"] = tr
+        return dict(tr or {}, own_lines=[l["id"] for l in own["lines"]])
     tr = short_plan.plan(sb, note or "make it better")
     if tr:
         sb["trailer"] = tr
-    if sb.get("style") == "cartoon":  # its own little film: new lines, voiced on Kaggle (conductor remake_next)
-        own = short_plan.write_story(sb, note or "make it better")
-        if own:
-            sb["short"] = own
-            return dict(tr or {}, own_lines=[l["id"] for l in own["lines"]])
     if not tr:
         raise RuntimeError("no usable trailer plan in the answers")
     return tr

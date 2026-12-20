@@ -819,6 +819,16 @@ def place_of(prompt):
     return re.sub(r"[^a-z0-9 ]", "", prompt.split(".")[0].lower()).strip()
 
 
+def usable_trailer(tr, ids):
+    """A trailer section the cutter can use: a hook and segments of known line ids in a known layout."""
+    if not isinstance(tr, dict) or not isinstance(tr.get("hook"), str) or not tr["hook"].strip():
+        return False
+    segs = tr.get("segments")
+    return isinstance(segs, list) and bool(segs) and all(
+        isinstance(g, list) and len(g) >= 2 and isinstance(g[0], list) and g[0] and g[1] in ("call", "crop", "full")
+        and all(isinstance(i, str) and i in ids for i in g[0]) for g in segs)
+
+
 def merge_same_places(sb):
     """Sets that describe the same place (same first sentence) become one set, so a room looks the same every time
     we return to it (lit as it was painted)."""
@@ -833,8 +843,9 @@ def merge_same_places(sb):
             remap[sid] = first[key]
         else:
             first[key] = sid
-    for b in sb["beats"]:
-        if b.get("shots") and b["shots"][0] in remap:
+    short = sb.get("short") if isinstance(sb.get("short"), dict) else {}
+    for b in sb["beats"] + [x for x in short.get("beats") or [] if isinstance(x, dict)]:  # (the Short's own scenes
+        if b.get("shots") and b["shots"][0] in remap:                                  #  use the same sets)
             b["shots"] = [remap[b["shots"][0]]] + b["shots"][1:]
     for sid in remap:
         sb["shots"].pop(sid, None)
@@ -1280,19 +1291,25 @@ def write(slug, notes="", judge_mode="inline"):
     if isinstance(extra, list):
         extra = next((x for x in extra if isinstance(x, dict)), {})
     sb["recap"] = [str(x) for x in extra.get("recap", [])][:6] or [f"Built {research['product']}"]
-    if isinstance(extra.get("trailer"), dict):  # (a fallback: the Short planner below replaces it)
+    if usable_trailer(extra.get("trailer"), {l["id"] for l in lines}):  # (a fallback: the planner below replaces it)
         sb["trailer"] = extra["trailer"]
-    try:  # a Short a stranger can follow, checked by a cold read (studio/short_plan.py)
-        from studio import short_plan
-        tr = short_plan.plan(sb)  # (the fallback Short, cut from the film)
-        if tr:
-            sb["trailer"] = tr
-        if sb.get("style") == "cartoon":  # the Short as its own little film, for people who never saw the film
+    from studio import short_plan
+    if sb.get("style") == "cartoon":  # the Short as its own little film, for people who never saw the film - first,
+        try:                          # so a problem with the old cut-from-the-film plan can never stop it
             own = short_plan.write_story(sb)
             if own:
                 sb["short"] = own
+        except ai.AIUnavailable:
+            raise
+        except Exception as e:
+            print(f"[screenwriter] the Short's own script: {type(e).__name__} {e}", flush=True)
+    try:  # a Short a stranger can follow, checked by a cold read (studio/short_plan.py)
+        tr = short_plan.plan(sb)  # (the fallback Short, cut from the film)
+        if tr:
+            sb["trailer"] = tr
     except ai.AIUnavailable:
-        raise
+        if not sb.get("short"):  # (the fallback only matters when there is no Short of its own)
+            raise
     except Exception as e:
         print(f"[screenwriter] short plan: {type(e).__name__} {e}", flush=True)
     sb = fix_cast(sb)

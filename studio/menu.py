@@ -95,9 +95,8 @@ def results(st):
         bits = [f"{r['views']} views" if r.get("views") is not None else "no numbers yet"]
         if r.get("avg_view_pct") is not None:
             bits.append(f"watched {r['avg_view_pct']:.0f}% on average")
-        if r.get("ctr"):
-            c = r["ctr"] * 100 if r["ctr"] < 1 else r["ctr"]  # (YouTube gives a fraction or a percent)
-            bits.append(f"{c:.1f}% clicked the thumbnail")
+        if r.get("ctr"):  # (already a percent: studio/reach.py window - a 0.8% week must not show as 80%)
+            bits.append(f"{float(r['ctr']):.1f}% clicked the thumbnail")
         out.append(f"• {('🎬 ' if v.get('kind', 'long') == 'long' else '📱 ')}{(v.get('title') or v['slug'])[:60]}: "
                    + ", ".join(bits))
     return "\n".join(out)
@@ -148,8 +147,8 @@ def next_film(st, now_lines):
             from studio.upload import FILM_GAP_DAYS
             nxt = max(datetime.date.fromisoformat(last) + datetime.timedelta(days=FILM_GAP_DAYS), datetime.date.today())
             out.append(f"• It goes public as soon as you approve it (earliest {nxt:%a %d %b}: two films are kept "
-                       f"{FILM_GAP_DAYS} days apart so a film and a Short never go up the same day). Its trailer "
-                       "Short follows a day later.")
+                       f"{FILM_GAP_DAYS} days apart so a film and a Short never go up the same day). Its Short "
+                       "follows a day later.")
         except Exception:
             pass
     return "\n".join(out)
@@ -165,7 +164,9 @@ def shorts(st):
     posted = [i for i in items if i.get("status") == "uploaded" and str(i.get("uploaded", "")).startswith(month)]
     # (19 Dec 2026: trailer Shorts are uploaded with their film, not through the queue, and were never counted)
     led = _load("videos.json", {"videos": []})
+    queued = {i.get("id") for i in items}  # (Shorts from the calendar are in the ledger too: never counted twice)
     trailers = [v for v in led.get("videos", []) if v.get("kind") == "short" and v.get("youtube_id")
+                and v.get("slug") not in queued
                 and str(v.get("publish_at") or v.get("published", "")).startswith(month)]
     posted = posted + trailers
     waiting = [i for i in items if i.get("status") in ("queued", "uploading")]
@@ -175,6 +176,6 @@ def shorts(st):
     if waiting:
         out.append(f"• Next: {waiting[0].get('title', '')[:80]} ({len(waiting)} waiting)")
     else:
-        out.append("• None waiting. Each film brings its trailer Short; a second one only if viewers show a moment "
-                   "is truly the best (checked a week after release).")
+        out.append("• None waiting. Each film brings one Short with its own script, made for people who never saw "
+                   "the film; it goes public a day after the film.")
     return "\n".join(out)

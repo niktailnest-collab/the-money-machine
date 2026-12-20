@@ -7,12 +7,15 @@ on:
 permissions:
   contents: write
 
+concurrency: { group: shorts-upload, cancel-in-progress: false }  # never two at once (each sees the other's ids)
+
 jobs:
   upload:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }  # (the newest Shorts calendar, with any id an earlier run saved)
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Upload the next Short

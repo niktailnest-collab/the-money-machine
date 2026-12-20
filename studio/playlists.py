@@ -51,12 +51,20 @@ def ensure(api, pl, name):
 
 def add(video_id, sb, api=None):
     """Files the film into "All stories" and its theme. Returns the playlist names it was added to."""
+    pl, before = None, ""
     try:
         if api is None:
             from studio.zapier import youtube_api as api
         pl = load()
-        done = pl["added"].setdefault(video_id, [])
-        names = [ALL] + [n for n in [theme_for(sb, {k: v for k, v in pl["themes"].items() if k != ALL})] if n]
+        before = json.dumps(pl, sort_keys=True)
+        pl.setdefault("themes", {})
+        done = pl.setdefault("added", {}).setdefault(video_id, [])
+        try:
+            theme = theme_for(sb, {k: v for k, v in pl["themes"].items() if k != ALL})
+        except Exception as e:  # (no free AI today: at least "All stories"; the theme on a later run)
+            print(f"[playlists] theme: {type(e).__name__}", flush=True)
+            theme = None
+        names = [ALL] + [n for n in [theme] if n]
         for name in names:
             if name in done:
                 continue
@@ -66,8 +74,13 @@ def add(video_id, sb, api=None):
             api("POST", "https://www.googleapis.com/youtube/v3/playlistItems", {"part": "snippet"},
                 {"snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": video_id}}})
             done.append(name)
-        json.dump(pl, open(FILE, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
         return done
     except Exception as e:
         print(f"[playlists] skipped: {type(e).__name__} {str(e)[:200]}", flush=True)
         return []
+    finally:  # what was made is kept even when a later call fails: a retry never makes the same playlist (or
+        if pl is not None and json.dumps(pl, sort_keys=True) != before:  # files the same film into one) twice
+            try:
+                json.dump(pl, open(FILE, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+            except OSError:
+                pass
