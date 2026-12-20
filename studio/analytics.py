@@ -236,7 +236,8 @@ def main():
                          f"CTR {r.get('ctr', 0):.1f}%, score {r.get('score', '-')}")
     if len(lines) == 1:
         lines.append("No YouTube results yet (channel not connected or nothing published). Formats used so far:")
-        lines += [f"- {v['title']}: {', '.join(v['recipe'].values())}" for v in led["videos"]]
+        lines += [f"- {v['title']}: {', '.join(str(x) for x in (v.get('recipe') or {}).values() if x)}"
+                  for v in led["videos"]]
     sc = thumb_plan.thumb_scores(led)
     lines += ["", "Thumbnails - best so far: " + ", ".join(
         f"{d} '{max(o, key=lambda k: o[k][0] / sum(o[k]))}'" for d, o in sc.items())]
