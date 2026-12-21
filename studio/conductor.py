@@ -31,6 +31,8 @@ Owner commands (Telegram):
   /build <idea>               have the studio build itself a new feature (a graphic, gesture, effect, sound, prop or
                               scene transition)
   /stop                       stop the current video
+  /takedown Name | reason     a real person asked to be removed (or a fact is wrong): their videos go private on
+                              YouTube, waiting Shorts are cancelled, and they are never covered again
   /pause  /resume             pause or resume the whole studio
   /site                       the link to the studio website (every message also has an "Open the studio" button)
 """
@@ -82,7 +84,8 @@ IMPORTANT = ("🎬", "📺", "📱", "❌", "⚠️", "🛑", "🗓️")  # fini
 def say(text):
     """Owner, 15 Dec 2026: only updates when something is done or needs them. Progress chatter goes to the log only
     (unless the owner asked something, or chose to review everything)."""
-    print("[telegram]", text[:200].replace("\n", " "), flush=True)
+    from studio.secrets_scan import redact
+    print("[telegram]", redact(text[:200]).replace("\n", " "), flush=True)
     if not ANSWERING["on"] and not owner_reviews_all() and not text.lstrip().startswith(IMPORTANT):
         return
     notify.telegram(text, button=("Open the studio", SITE))
@@ -1074,6 +1077,15 @@ def _cmd(st, text):
             dispatch("builder.yml")  # (a push made with the workflow token starts no workflow by itself)
             say(f"🛠 Building it: {arg.strip()[:200]}\nI'll message you when it's ready (or if it can't be done "
                 "safely).")
+    elif c == "/takedown":  # a real person asks to be removed / a fact must be corrected (studio/takedown.py)
+        from studio import takedown, variety, shorts_queue
+        led = variety.load_ledger()
+        q = shorts_queue.load()
+        msg = takedown.run(st, led, arg, queue=q, people_path=os.path.join(ROOT, "data", "people.json"))
+        variety.save_ledger(led)
+        json.dump(q, open(shorts_queue.Q, "w"), indent=1, ensure_ascii=False)
+        commit_push("Conductor: takedown")
+        say(msg)
     elif c == "/site":
         SITE_DIRTY["on"] = True  # also refresh the review files
         say(f"🔗 The studio website: {SITE}")
@@ -1821,7 +1833,7 @@ def shorts_day(st):
     today = datetime.date.today().isoformat()
     if st["paused"] or not os.environ.get("YT_READY") or st.get("shorts_tried") == today:
         return
-    if datetime.datetime.utcnow().hour < 4 or not shorts_queue.next_due():
+    if datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).hour < 4 or not shorts_queue.next_due():
         return
     st["shorts_tried"] = today
     dispatch("shorts_upload.yml")
@@ -2001,6 +2013,18 @@ def main():
                         v["error_told"] = True
                         say(f"⚠️ {v.get('title', slug)}: something keeps failing at {v.get('step')} "
                             f"({type(e).__name__}). Nothing for you to do; it keeps trying.")
+    if st.get("takedown_try", "")[:13] != NOW[:13]:  # a takedown YouTube refused earlier: tried every hour
+        try:
+            from studio import variety, takedown
+            led = variety.load_ledger()
+            if any(v.get("takedown_pending") and not v.get("taken_down") for v in led.get("videos", [])):
+                st["takedown_try"] = NOW
+                done = takedown.retry_pending(led)
+                variety.save_ledger(led)
+                if done:
+                    say("🛡 Now private on YouTube: " + ", ".join(done))
+        except Exception as e:
+            print(f"[conductor] takedown retry: {type(e).__name__} {e}", flush=True)
     people_sync(st)
     if st.get("archive_day") != NOW[:10]:  # once a day: finished videos older than a month go to data/archive/
         try:

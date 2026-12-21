@@ -133,7 +133,7 @@ def publish_plan(led, now=None, slug=None):
     """When the film and its trailer Short go public (owner, 18 Dec 2026: posting two videos at once is a problem).
     Films are at least FILM_GAP_DAYS apart even if several are approved together; each goes up at PUBLISH_HOUR_UTC.
     Returns (film_at, short_at) as ISO times; film_at is None when it can go public right away."""
-    now = now or datetime.datetime.utcnow()
+    now = now or datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
     last = None
     for v in led.get("videos", []):
         if v.get("kind") == "short" or v.get("slug") == slug or not (v.get("publish_at") or v.get("published")):
@@ -264,7 +264,7 @@ def main(slug, film_dir):
         if out.get(key) or not out.get(key + "_attempt") or tok:
             return
         at = datetime.datetime.strptime(out[key + "_attempt"], "%Y-%m-%dT%H:%M:%SZ")
-        if datetime.datetime.utcnow() - at < datetime.timedelta(minutes=ATTEMPT_WAIT_MIN):
+        if datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) - at < datetime.timedelta(minutes=ATTEMPT_WAIT_MIN):
             raise RuntimeError("an earlier upload try may still be finishing on YouTube: checking again later")
         vid = zapier.find_upload(t)  # (if this can't be read, the run fails and is retried: never a blind re-upload)
         if vid:
@@ -273,7 +273,7 @@ def main(slug, film_dir):
             save()
 
     def trying(key):
-        out[key + "_attempt"] = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+        out[key + "_attempt"] = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).strftime("%Y-%m-%dT%H:%M:%SZ")
         save()
 
     ftags = [t for t in tags if t]

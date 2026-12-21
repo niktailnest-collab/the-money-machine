@@ -103,7 +103,7 @@ def check(slug, film, timeline):
         except Exception as e:
             print(f"[film_qa] check unavailable for frames {k * 12}+: {type(e).__name__}", flush=True)
     import datetime
-    out = {"made": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), "frames": len(notes),
+    out = {"made": datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).strftime("%Y-%m-%dT%H:%M:%SZ"), "frames": len(notes),
            "problems": problems, "repaint": repaint_list(problems, cartoon)}
     json.dump(out, open(os.path.join(ROOT, "episodes", slug, "film_qa.json"), "w"), indent=1, ensure_ascii=False)
     print(json.dumps(out, indent=1)[:2000], flush=True)

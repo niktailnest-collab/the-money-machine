@@ -260,7 +260,7 @@ def check():
     """Can we read the numbers the tests need? Writes ops/ABTEST_RESULT (numbers only)."""
     from studio import variety
     from studio.analytics import token
-    tok, out = token(), [datetime.datetime.utcnow().isoformat(timespec="seconds")]
+    tok, out = token(), [datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).isoformat(timespec="seconds")]
     try:
         from studio import reach as R
         n = R.update(tok)

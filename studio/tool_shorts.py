@@ -248,7 +248,7 @@ def write(slug, notes=""):
               "Return ONLY JSON with keys: title (under 60 chars, true), hook (top text for the first seconds, max 8 "
               "words), seed (4000-9000), shots, lines, beats, sources (URLs used).")
     sb = ai.generate(prompt, want_json=True, max_tokens=12000)
-    log = {"made": datetime.datetime.utcnow().isoformat(), "recipe": recipe, "rounds": []}
+    log = {"made": datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).isoformat(), "recipe": recipe, "rounds": []}
     edits = 0
     for rnd in range(7):
         sb = finish(sb, slug)

@@ -11,6 +11,12 @@ def telegram(text, button=None, keyboard=None):
     """button: (label, url) shown under the message (the last part, if the text is split); keyboard: a full
     Telegram inline keyboard (the owner's menu) instead."""
     tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    try:  # (20 Dec 2026) an error text can carry a key or the Zapier URL: never into a chat or a public log
+        sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        from studio.secrets_scan import redact
+        text = redact(text)
+    except Exception:
+        pass
     if not tok or not chat:
         print("[notify] no Telegram secrets; message was:\n" + text)
         return False

@@ -508,3 +508,103 @@ def test_model_preferences_have_a_pattern_for_future_gemini_names():
     import re
     pats = json.load(open(os.path.join(ROOT, "studio", "models.json")))["gemini"]
     assert any(re.search(p, "gemini-4-flash") for p in pats) and any(re.search(p, "gemini-5.5-flash") for p in pats)
+
+
+# ------------------------------------------------------------------ 5. time moves on
+def test_judge_prompt_takes_the_date_from_today_not_a_fixed_year():
+    from studio import screenwriter as S
+    assert "late-2025/2026" not in S.RUBRIC
+    assert "March 2031" in S.rubric(D(2031, 3, 2))
+
+
+def test_story_sources_still_score_years_after_2029():
+    from studio import research
+    assert research.KEYWORDS.search("my 2031 year in numbers") and research.KEYWORDS.search("/2031/05/post")
+
+
+def test_no_hard_coded_years_in_prompts():
+    import re
+    for f in ("screenwriter.py", "research.py", "trends.py", "short_plan.py", "thumb_plan.py", "strategist.py"):
+        text = open(os.path.join(ROOT, "studio", f), encoding="utf-8").read()
+        for m in re.finditer(r"(late|early|mid)-?20\d\d|\b20[2-3]\d (products|models|tools)", text):
+            raise AssertionError(f"{f}: fixed year in a prompt: {m.group(0)}")
+
+
+def test_no_deprecated_utcnow_left():
+    for d in ("studio", "engine"):
+        for f in os.listdir(os.path.join(ROOT, d)):
+            if f.endswith(".py"):
+                assert "utcnow()" not in open(os.path.join(ROOT, d, f), encoding="utf-8").read(), f
+
+
+# ------------------------------------------------------------------ 6. safety and privacy
+def test_no_secret_looking_strings_are_committed():
+    """Fails the tests (tests.yml, on every push) if a key, token or the Zapier URL is in any tracked file."""
+    from studio import secrets_scan as S
+    hits = S.scan(S.tracked(ROOT), root=ROOT)
+    assert not hits, f"secret-looking strings committed: {[(p, i, k) for p, i, k in hits]}"
+
+
+def test_secret_scan_and_redaction_catch_real_looking_keys(tmp_path, monkeypatch):
+    from studio import secrets_scan as S
+    fake = "AIza" + "B" * 35
+    open(tmp_path / "x.py", "w").write(f'KEY = "{fake}"\n')
+    assert S.scan(["x.py"], root=str(tmp_path))[0][2] == "Google API key"
+    monkeypatch.setenv("ZAPIER_MCP_URL", "https://example.invalid/secret-path-123456")
+    out = S.redact(f"failed: {fake} at https://example.invalid/secret-path-123456 bot123456789:AA{'c' * 33}")
+    assert fake not in out and "secret-path" not in out and "[hidden]" in out
+
+
+def test_telegram_messages_are_redacted(monkeypatch, capsys):
+    from studio import notify
+    monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
+    monkeypatch.setenv("GROQ_API_KEY", "gsk_" + "Z" * 44)
+    notify.telegram("error with key gsk_" + "Z" * 44)
+    assert "Z" * 44 not in capsys.readouterr().out
+
+
+def test_takedown_makes_videos_private_cancels_shorts_and_blocks_the_person(tmp_path):
+    from studio import takedown, people
+    st = {"videos": {"polsia": {"name": "Ben Cera", "product": "Polsia", "kind": "long", "step": "paint"},
+                     "typingmind": {"name": "Tony Dinh", "product": "TypingMind", "kind": "long", "step": "done"}}}
+    led = {"videos": [{"slug": "typingmind", "subject": "Tony Dinh", "title": "Tony Dinh: The 36-Hour Interface",
+                       "youtube_id": "YNr", "kind": "long"},
+                      {"slug": "typingmind-trailer", "subject": "Tony Dinh", "title": "Short", "youtube_id": "S1",
+                       "kind": "short"},
+                      {"slug": "other", "subject": "Ann Lee", "youtube_id": "Z9", "kind": "long"}]}
+    q = {"items": [{"id": "c1", "film": "typingmind", "status": "queued"}]}
+    calls = []
+    api = lambda m, url, query, body: calls.append(body["id"])  # noqa: E731
+    path = str(tmp_path / "people.json")
+    msg = takedown.run(st, led, "tony dinh (TypingMind) | asked by email to be removed", api=api, queue=q,
+                       people_path=path)
+    assert sorted(calls) == ["S1", "YNr"]
+    assert led["videos"][0]["taken_down"] and led["videos"][1]["taken_down"] and "taken_down" not in led["videos"][2]
+    assert q["items"][0]["status"] == "cancelled"
+    assert not people.check("Tony Dinh", "", path=path, owner=True)[0]
+    assert "made private" in msg and "never again" in msg
+    # in production: stopped; YouTube down: told, kept pending, retried later
+    calls.clear()
+
+    def down(*a):
+        raise RuntimeError("Zapier: 500")
+    led["videos"].append({"slug": "polsia", "subject": "Ben Cera", "title": "Ben Cera", "youtube_id": "P1"})
+    msg = takedown.run(st, led, "Ben Cera", api=down, queue=q, people_path=path)
+    assert st["videos"]["polsia"]["step"] == "stopped" and "keep trying" in msg
+    assert takedown.retry_pending(led, api=api) == ["Ben Cera"] and calls == ["P1"]
+
+
+def test_takedown_command_in_the_conductor(monkeypatch, tmp_path):
+    from studio import conductor as C, variety, shorts_queue, takedown
+    monkeypatch.setattr(C, "ROOT", str(tmp_path))
+    os.makedirs(tmp_path / "data")
+    monkeypatch.setattr(variety, "LEDGER", str(tmp_path / "data" / "videos.json"))
+    monkeypatch.setattr(shorts_queue, "Q", str(tmp_path / "data" / "shorts_queue.json"))
+    monkeypatch.setattr(shorts_queue, "load", lambda: {"items": []})
+    monkeypatch.setattr(C, "commit_push", lambda m: None)
+    said = []
+    monkeypatch.setattr(C, "say", said.append)
+    monkeypatch.setattr(takedown, "make_private", lambda api, vid: None)
+    C._cmd({"videos": {}, "paused": False}, "/takedown Jane Roe | asked to be removed")
+    assert "never again" in said[-1]
+    assert "/takedown" in C.__doc__

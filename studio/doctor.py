@@ -150,7 +150,7 @@ def verify():
 
 def revert_previous(log, slug, step):
     """The same step failed again after a doctor fix: that fix didn't help - undo it."""
-    day = (datetime.datetime.utcnow() - datetime.timedelta(days=2)).isoformat()
+    day = (datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) - datetime.timedelta(days=2)).isoformat()
     for v in reversed(log["visits"]):
         if v.get("commit") and not v.get("reverted") and v.get("slug") == slug and v.get("step") == step \
                 and slug and v["at"] >= day:
@@ -160,7 +160,7 @@ def revert_previous(log, slug, step):
                 continue
             r = run("git", "revert", "--no-edit", sha)
             if r.returncode == 0:
-                v["reverted"] = datetime.datetime.utcnow().isoformat()
+                v["reverted"] = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).isoformat()
                 return v["commit"]
             run("git", "revert", "--abort")
     return None
@@ -168,7 +168,7 @@ def revert_previous(log, slug, step):
 
 def main(run_id, slug="", step=""):
     log = load_log()
-    now = datetime.datetime.utcnow()
+    now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
     text = failed_log(run_id)
     sig = signature(text)
     visit = {"at": now.isoformat(timespec="seconds"), "run": str(run_id), "slug": slug, "step": step, "sig": sig,
