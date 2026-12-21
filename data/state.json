@@ -356,7 +356,8 @@
    "qa_repainted": true,
    "waiting": null,
    "prev_thumbs_tag": "thumbs-polsia-8",
-   "thumbs_tag": "thumbs-polsia-9"
+   "thumbs_tag": "thumbs-polsia-9",
+   "peak": "off: every Short has its own script now"
   },
   "clairvo": {
    "name": "Nick Saraev",
