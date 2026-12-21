@@ -1,5 +1,5 @@
 {
- "made": "2026-12-21T04:00:35Z",
+ "made": "2026-12-21T04:51:29Z",
  "problems": [
   {
    "where": "set",
@@ -8,6 +8,13 @@
    "severity": 3,
    "file": "kaggle-film-polsia-92_d02_0.png",
    "what": "the d02 background: The monitor screen displays lines of code, which counts as readable text."
+  },
+  {
+   "where": "thumb",
+   "thumb": 2,
+   "kind": "words",
+   "severity": 2,
+   "what": "thumbnail 2: Text is cut off at the end of the phrase."
   }
  ],
  "actions": {
@@ -15,15 +22,13 @@
    "d02"
   ],
   "recut": false,
-  "rethumb": false
+  "rethumb": true
  },
  "checked": {
   "sets": 13,
   "film": 72,
   "short": 8,
-  "thumbs": 1
+  "thumbs": 2
  },
- "missed": [
-  "thumbnail 2"
- ]
+ "missed": []
 }
