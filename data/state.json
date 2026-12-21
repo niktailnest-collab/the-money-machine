@@ -307,11 +307,12 @@
     "2026-12-21T02:34:01Z film_review",
     "2026-12-21T02:46:18Z cut",
     "2026-12-21T03:14:56Z film_review",
-    "2026-12-21T03:25:11Z remake"
+    "2026-12-21T03:25:11Z remake",
+    "2026-12-21T03:27:31Z thumb_plan"
    ],
-   "step": "remake",
-   "since": "2026-12-21T03:25:11Z",
-   "run": 50721035283,
+   "step": "thumb_plan",
+   "since": "2026-12-21T03:27:31Z",
+   "run": 50721298438,
    "notes": "",
    "kaggle_args": [
     "inspect",
@@ -343,14 +344,8 @@
    "thumb_kaggle_tag": "kaggle-film-polsia-88 kaggle-film-polsia-89 kaggle-film-polsia-90 kaggle-film-polsia-92",
    "inspect_round": 1,
    "qa_repainted": true,
-   "thumbs_tag": "thumbs-polsia-7",
    "waiting": null,
-   "remake": {
-    "parts": [
-     "thumb"
-    ],
-    "note": "'Built an' what ? the thumbnail is incomplete"
-   }
+   "prev_thumbs_tag": "thumbs-polsia-7"
   },
   "clairvo": {
    "name": "Nick Saraev",
