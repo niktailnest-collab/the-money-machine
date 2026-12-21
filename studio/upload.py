@@ -279,7 +279,8 @@ def main(slug, film_dir):
         save()
     finish_pending("film_id", title or sb["title"], body, ftags)
     print(f"[upload] film: https://youtu.be/{out['film_id']}", flush=True)
-    if not out.get("playlists"):  # (owner, 20 Dec 2026: themed playlists keep viewers watching one after another)
+    if len(out.get("playlists") or []) < 2:  # (owner, 20 Dec 2026: themed playlists keep viewers watching one after
+        # another; "All stories" + its theme - a retry adds the theme if the free AI was out the first time)
         from studio import playlists
         out["playlists"] = playlists.add(out["film_id"], sb)
         save()

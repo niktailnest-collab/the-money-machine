@@ -47,6 +47,20 @@ MAX_LINES = 260
 # reaching the system through a module the feature may import (e.g. SH.os.unlink) or through Python's own internals
 SNEAKY = re.compile(r"\bos\.|\bsys\.|\bpathlib\b|importlib|__builtins__|__subclasses__|__globals__|__code__|"
                     r"\bcompile\(|\bglobals\(|\bvars\(|\bsetattr\(|\bdelattr\(|\bopen\(")
+# what a feature may import, checked on the parsed code (a line-by-line look missed `x = 1; import os` and
+# `from engine.cartoon import os as q`): these outside modules, and from the engine only these modules (they never
+# touch files) and names that are not themselves modules
+STD_OK = {"math", "random", "colorsys", "re", "numpy", "cairocffi"}
+ENGINE_OK = {"engine", "engine.extras", "engine.extras.kit", "engine.shows", "engine.puppet", "engine.stage",
+             "engine.cartoon_spec"}
+SUBMODULES_OK = {"numpy.random", "numpy.linalg", "numpy.fft"}
+# names that read or write files or load native code wherever they appear (numpy, cairo, cffi)
+NO_ATTR = {"tofile", "fromfile", "dump", "write_to_png", "write_to_png_stream", "create_from_png", "ffi", "dlopen",
+           "ctypes", "ctypeslib", "memmap", "open_memmap", "DataSource", "SVGSurface", "PDFSurface", "PSSurface",
+           "ScriptDevice", "system", "popen", "environ"}
+# ...and on an imported outside module (numpy's file functions; ctx.save() is fine)
+NO_MODULE_ATTR = {"save", "savez", "savez_compressed", "savetxt", "load", "loadtxt", "genfromtxt", "fromregex",
+                  "lib", "f2py", "distutils", "testing", "cairo"}
 MAX_PER_DAY = 3  # ideas a day from the queue (each has two tries; the owner's own /build is always done now)
 TYPES = ("graphic", "gesture", "effect", "sound", "prop", "transition")
 
@@ -179,10 +193,47 @@ def safe(path, code):
         tree = ast.parse(code)
     except SyntaxError as e:
         return f"syntax error line {e.lineno}: {e.msg}"
-    mods = set()
+    mods, outside, engine_mods = set(), {}, {}
     for n in ast.walk(tree):
         if isinstance(n, (ast.Import, ast.ImportFrom)):
             mods |= {a.asname or a.name.split(".")[0] for a in n.names}
+        if isinstance(n, ast.Import):
+            for a in n.names:
+                if a.name not in STD_OK:
+                    return f"import not allowed: {a.name}"
+                outside[a.asname or a.name] = importlib.import_module(a.name)
+        elif isinstance(n, ast.ImportFrom):
+            m = n.module or ""
+            if n.level or (m not in STD_OK and m not in ENGINE_OK):
+                return f"import not allowed: from {m}"
+            for a in n.names:
+                obj = getattr(importlib.import_module(m), a.name, None)
+                if obj is None and m in ENGINE_OK:
+                    try:
+                        obj = importlib.import_module(f"{m}.{a.name}")
+                    except ImportError:
+                        return f"import not allowed: from {m} import {a.name}"
+                if type(obj).__name__ == "module" and obj.__name__ not in ENGINE_OK:
+                    return f"import not allowed: {a.name} from {m} is a module ({obj.__name__})"
+                if m in STD_OK:
+                    outside[a.asname or a.name] = obj
+                elif type(obj).__name__ == "module":
+                    engine_mods[a.asname or a.name] = obj
+    for n in ast.walk(tree):
+        if not isinstance(n, ast.Attribute):
+            continue
+        if n.attr in NO_ATTR:
+            return f"uses {n.attr} (files or native code are not allowed in a feature)"
+        if isinstance(n.value, ast.Name) and n.value.id in outside:
+            if n.attr.startswith("_") or n.attr in NO_MODULE_ATTR:
+                return f"uses {n.value.id}.{n.attr} (not allowed in a feature)"
+            sub = getattr(outside[n.value.id], n.attr, None)
+            if type(sub).__name__ == "module" and sub.__name__ not in SUBMODULES_OK:
+                return f"uses the module {n.value.id}.{n.attr} (not allowed in a feature)"
+        if isinstance(n.value, ast.Name) and n.value.id in engine_mods:  # (e.g. X.pkgutil from engine.extras)
+            sub = getattr(engine_mods[n.value.id], n.attr, None)
+            if type(sub).__name__ == "module" and sub.__name__ not in ENGINE_OK:
+                return f"uses the module {n.value.id}.{n.attr} (not allowed in a feature)"
     for n in ast.walk(tree):
         if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id in BAD_CALLS:
             return f"calls {n.func.id}() (not allowed in a feature)"

@@ -409,3 +409,39 @@ def test_new_title_survives_a_list_answer(monkeypatch, tmp_path):
     monkeypatch.setattr(ai, "generate", lambda *a, **k: [{"title": "A new honest title", "description": "New."}])
     sb = {"title": "Old title", "lines": [{"text": "hi"}], "recap": []}
     assert remake.title_desc("x", sb, ["title"], "punchier")[0] == "A new honest title"
+
+
+def test_the_upload_step_can_reach_the_free_ai_for_its_themed_playlist():
+    """playlists.add (called by studio/upload.py) asks the free AI which themed playlist a film belongs in. The
+    upload step had no AI keys, so every film went only into "All stories" and never into a themed playlist."""
+    import yaml
+    up = yaml.safe_load(open(os.path.join(ROOT, ".github", "workflows", "film_upload.yml")))
+    step = next(s for s in up["jobs"]["upload"]["steps"] if "studio/upload.py" in (s.get("run") or ""))
+    env = set(step.get("env") or {})
+    assert {"GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY"} <= env, env
+
+
+def test_the_builders_save_step_never_commits_a_feature_that_was_not_kept():
+    """A try writes its file into engine/extras before it is checked; if the run is killed (time limit, crash) the
+    file stays. The Save step ran `git add engine/extras`, so an unchecked feature was committed and every film loaded
+    it. Kept features are staged by studio/builder.py itself (git add <its path>)."""
+    import yaml
+    wf = yaml.safe_load(open(os.path.join(ROOT, ".github", "workflows", "builder.yml")))
+    save = next(s for s in wf["jobs"]["build"]["steps"] if s.get("name") == "Save")["run"]
+    assert "engine/extras" not in save.replace("git add -u engine/extras", "")
+    src = open(os.path.join(ROOT, "studio", "builder.py")).read()
+    assert 'subprocess.run(["git", "add", feat["path"]]' in src
+
+
+def test_thumbnail_test_starts_from_the_thumbnail_really_on_youtube(monkeypatch, tmp_path):
+    """With no owner pick, the upload used thumbnail.png = the AI's choice (thumb_choice.json "chosen"). The test
+    assumed option 1 was on YouTube: with the AI's choice 2 it "tested" option 2 against itself, wrote a wrong
+    lesson, and on a loss swapped in option 1, which never went out."""
+    from studio import abtest, zapier
+    os.makedirs(tmp_path / "episodes" / "f1")
+    json.dump({"chosen": 2, "options": [{"n": 1}, {"n": 2}]}, open(tmp_path / "episodes" / "f1" / "thumb_choice.json", "w"))
+    monkeypatch.setattr(abtest, "ROOT", str(tmp_path))
+    monkeypatch.setattr(zapier, "public_url", lambda name, tag=None: f"https://x/{name}")
+    url, alt = abtest.other_thumb({"slug": "f1"}, {}, {})
+    assert alt == "1" and url.endswith("thumbnail_1.jpg")
+    assert abtest.current_thumb({"slug": "f1"}, {"thumbnail_pick": 3}) == "3"  # the owner's pick wins

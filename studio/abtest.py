@@ -47,11 +47,21 @@ def reach(tok, vid, start, end):
     return imp, ctr, watch
 
 
+def current_thumb(v, sb):
+    """The thumbnail option on YouTube now: a test's winner, else the owner's pick, else the one the AI chose
+    (upload.py sends thumbnail.png = thumb_choice.json "chosen" when the owner picked none)."""
+    try:
+        chosen = json.load(open(os.path.join(ROOT, "episodes", v["slug"], "thumb_choice.json"))).get("chosen")
+    except (OSError, ValueError, AttributeError):
+        chosen = None
+    return str(v.get("thumb_option") or sb.get("thumbnail_pick") or chosen or "1")
+
+
 def other_thumb(v, sb, st):
     """The public link of the film's other thumbnail option, or None."""
     from studio import zapier
     tag = (st.get("videos", {}).get(v["slug"]) or {}).get("thumbs_tag")
-    used = str(sb.get("thumbnail_pick") or v.get("thumb_option") or "1")
+    used = current_thumb(v, sb)
     alt = "2" if used == "1" else "1"
     for ext in ("jpg", "png"):
         try:
@@ -139,7 +149,7 @@ def step(v, tok, st, today, act=True):
                 t.update(stage="title", phase="A", since=today.isoformat(), thumbnail="no second thumbnail")
                 return None
             t["b"] = {"thumb_url": url, "option": alt,
-                      "orig": str(sb.get("thumbnail_pick") or v.get("thumb_option") or "1")}
+                      "orig": current_thumb(v, sb)}
             if act:
                 set_thumb(v, url)
         else:
@@ -174,7 +184,7 @@ def step(v, tok, st, today, act=True):
     if verdict != "B" and act:  # back to the original
         if stage == "thumbnail":
             url, _ = other_thumb(v, sb, st)  # (the original is the other one of the pair)
-            cur = str(sb.get("thumbnail_pick") or v.get("thumb_option") or "1")
+            cur = current_thumb(v, sb)
             try:
                 from studio import zapier
                 orig = None
@@ -204,7 +214,7 @@ def step(v, tok, st, today, act=True):
             lesson(TITLE_LESSONS, f"Title test ({v['slug']}): new \"{t['b']['title']}\" {cb:.1f}% clicks vs original "
                                   f"\"{t.get('a_title', '')}\" {ca:.1f}% (watch {wb:.0f}% vs {wa:.0f}%): {win} won.")
         else:
-            a_opt = t["b"].get("orig") or str(sb.get("thumbnail_pick") or v.get("thumb_option") or "1")
+            a_opt = t["b"].get("orig") or current_thumb(v, sb)
             lesson(THUMB_LESSONS, f"Thumbnail test ({v['slug']}): new ({looks(v['slug'], t['b']['option'])}) "
                                   f"{cb:.1f}% clicks vs original ({looks(v['slug'], a_opt)}) {ca:.1f}% "
                                   f"(watch {wb:.0f}% vs {wa:.0f}%): {win} won.")
