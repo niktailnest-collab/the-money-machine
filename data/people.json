@@ -64,6 +64,21 @@
      "day": "2026-12-20"
     }
    }
+  },
+  {
+   "key": "nick-saraev",
+   "name": "Nick Saraev",
+   "aliases": [],
+   "products": [
+    "Clairvo"
+   ],
+   "attempts": {
+    "clairvo": {
+     "status": "stopped",
+     "day": "2026-12-21",
+     "reason": "stopped"
+    }
+   }
   }
  ]
 }
