@@ -54,6 +54,14 @@ def call(method, url, tok, body=None, headers=None, raw=None):
     if body is not None:
         h["Content-Type"] = "application/json"
     req = urllib.request.Request(url, data=data, headers=h, method=method)
+    try:  # (counted in data/usage.json; an upload is urgent, so it is never refused for the budget)
+        from studio import budget
+        if "googleapis.com/upload/youtube" in url or "/youtube/v3/" in url:
+            budget.charge("yt", budget.YT_COST["videos.insert"] if "/upload/youtube/v3/videos" in url and
+                          method == "POST" and "uploadType" in url else budget.yt_cost(url.split("?")[0], method),
+                          "upload")
+    except Exception:
+        pass
     with urllib.request.urlopen(req, timeout=600) as r:
         return r.headers, r.read()
 

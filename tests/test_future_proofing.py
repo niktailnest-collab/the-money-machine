@@ -379,3 +379,132 @@ def test_old_dropped_rules_are_compacted_but_still_block_repeats():
     assert RB.compact(pb, D(2027, 6, 1))
     assert "why" not in pb["rules"][2]
     assert not RB.admit(pb, {"area": "title", "rule": "Put the exact revenue number at the start of the title."})[0]
+
+
+# ------------------------------------------------------------------ 4. outside changes: allowances, keys, models
+def test_budget_counts_and_keeps_a_reserve_for_uploads(tmp_path, monkeypatch):
+    from studio import budget as B
+    p = str(tmp_path / "usage.json")
+    now = datetime.datetime(2026, 12, 21, 10, tzinfo=datetime.timezone.utc)
+    monkeypatch.setattr(B, "limits", lambda: {"zapier_tasks_month": 100, "yt_units_day": 10000})
+    assert B.allow("zapier", 4, now=now, path=p)
+    B.charge("zapier", 58, "abtest", now=now, path=p)
+    assert not B.allow("zapier", 4, now=now, path=p)          # 42 left: only the upload reserve
+    assert B.allow("zapier", 4, urgent=True, now=now, path=p)  # an upload still goes
+    nxt = datetime.datetime(2027, 1, 1, tzinfo=datetime.timezone.utc)
+    assert B.allow("zapier", 4, now=nxt, path=p)               # a new month starts fresh
+    B.charge("yt", 8000, "trends", now=now, path=p)
+    assert not B.allow("yt", B.yt_cost("search"), now=now, path=p)
+    assert B.yt_cost("videos") == 1 and B.yt_cost("search") == 100
+
+
+def test_trends_reads_stop_at_the_reserve_and_on_quota_exceeded(tmp_path, monkeypatch):
+    import io
+    import urllib.error
+    from studio import budget as B, trends
+    monkeypatch.setattr(B, "FILE", str(tmp_path / "usage.json"))
+    monkeypatch.setattr(B, "limits", lambda: {"zapier_tasks_month": 100, "yt_units_day": 10000})
+
+    def quota(req, timeout=0):
+        raise urllib.error.HTTPError(req.full_url, 403, "x", {}, io.BytesIO(b'{"error": {"errors": [{"reason": '
+                                                                            b'"quotaExceeded"}]}}'))
+    monkeypatch.setattr(trends.urllib.request, "urlopen", quota)
+    with pytest.raises(trends.QuotaLeft):
+        trends.get("tok", "search", q="x")
+    assert B.left("yt") <= 0
+    with pytest.raises(trends.QuotaLeft):  # the rest of the day: refused before even asking YouTube
+        trends.get("tok", "videos", id="a")
+
+
+def test_a_new_ab_test_waits_when_zapier_is_nearly_used_up(monkeypatch):
+    from studio import abtest, budget
+    monkeypatch.setattr(budget, "allow", lambda *a, **k: False)
+    monkeypatch.setattr(abtest.json, "load", lambda f: {"title": "T"})
+    monkeypatch.setattr(abtest, "set_thumb", lambda *a: (_ for _ in ()).throw(AssertionError("no Zapier call")))
+    v = {"slug": "typingmind", "title": "T", "youtube_id": "Y", "published": "2026-12-01"}
+    assert abtest.step(v, "tok", {}, D(2026, 12, 21)) is None
+    assert abtest.step({**v, "taken_down": "2026-12-20"}, "tok", {}, D(2026, 12, 21)) is None
+
+
+def test_zapier_calls_are_counted(monkeypatch, tmp_path):
+    from studio import zapier, budget
+    monkeypatch.setattr(budget, "FILE", str(tmp_path / "usage.json"))
+    replies = iter([("s", None), ("s", None), ("s", {"result": {"content": [{"type": "text", "text": '{"ok": 1}'}]}})])
+    monkeypatch.setattr(zapier, "_post", lambda payload, sid=None: next(replies))
+    zapier.tool("execute_zapier_read_action", {})
+    assert budget.used("zapier") == budget.ZAPIER_TASKS_PER_CALL
+
+
+def test_a_cancelled_youtube_key_makes_jobs_skip_quietly(monkeypatch):
+    import io
+    import urllib.error
+    from studio import analytics
+    for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"):
+        monkeypatch.setenv(k, "x")
+
+    def refuse(*a, **k):
+        raise urllib.error.HTTPError("u", 400, "x", {}, io.BytesIO(b'{"error": "invalid_grant"}'))
+    monkeypatch.setattr(analytics.urllib.request, "urlopen", refuse)
+    assert analytics.token() is None
+
+
+def _wd(tmp_path, **kw):
+    from studio import watchdog as W
+    sent = []
+    base = dict(now=datetime.datetime(2026, 12, 21, 12), st={"videos": {}, "paused": False}, ledger={"videos": []},
+                success=lambda wf: "2026-12-21T11:30:00Z", state=lambda wf: "active", key=lambda: None,
+                money=lambda: [], send=sent.append, path=str(tmp_path / "watchdog.json"))
+    base.update(kw)
+    return W.run(**base), sent
+
+
+def test_watchdog_is_quiet_when_everything_works(tmp_path):
+    out, sent = _wd(tmp_path)
+    assert out["problems"] == [] and sent == []
+
+
+def test_watchdog_tells_once_what_is_stale_and_reminds_weekly(tmp_path):
+    from studio import watchdog as W
+    succ = lambda wf: "2026-12-01T00:00:00Z" if wf == "trends.yml" else "2026-12-29T11:30:00Z"  # noqa: E731
+    st = {"paused": False, "videos": {"polsia": {"kind": "long", "title": "Ben Cera", "step": "paint",
+                                                 "since": "2026-12-20T00:00:00Z", "history": ["2026-12-19T00:00Z x"]}}}
+    out, sent = _wd(tmp_path, success=succ, st=st, key=lambda: "invalid_grant")
+    assert len(sent) == 1
+    msg = sent[0]
+    assert "trend check" in msg and "Ben Cera" in msg and "paint" in msg and "oauthplayground" in msg
+    _, sent2 = _wd(tmp_path, success=succ, st=st, key=lambda: "invalid_grant",
+                   now=datetime.datetime(2026, 12, 22, 12))
+    assert sent2 == []  # the same problems the next day: not repeated
+    _, sent3 = _wd(tmp_path, success=succ, st=st, key=lambda: "invalid_grant",
+                   now=datetime.datetime(2026, 12, 29, 12))
+    assert len(sent3) == 1  # a week later, still there: one reminder
+    assert W.REMIND_DAYS == 7
+
+
+def test_watchdog_sees_disabled_workflows_and_stuck_uploads(tmp_path):
+    st = {"paused": False, "videos": {"a": {"kind": "long", "title": "Film A", "step": "waiting_retry",
+                                            "retry_step": "upload", "since": "2026-12-10T00:00:00Z"}}}
+    out, sent = _wd(tmp_path, st=st, state=lambda wf: "disabled_inactivity" if wf == "builder.yml" else "active")
+    assert "disabled:builder.yml" in out["problems"] and "upload:a" in out["problems"]
+    assert "Enable workflow" in sent[0] and "Zapier" in sent[0]
+
+
+def test_ask_ai_uses_the_live_model_list(monkeypatch):
+    from studio import notify, ai
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.setattr(ai, "models", lambda kind: ["gemini-9-flash"] if kind == "gemini" else [])
+    asked = []
+
+    def fake(req, timeout=0):
+        asked.append(req.full_url)
+        raise OSError("down")
+    monkeypatch.setattr(notify.urllib.request, "urlopen", fake)
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    assert notify.ask_ai("hi") is None
+    assert "gemini-9-flash" in asked[0]
+
+
+def test_model_preferences_have_a_pattern_for_future_gemini_names():
+    import re
+    pats = json.load(open(os.path.join(ROOT, "studio", "models.json")))["gemini"]
+    assert any(re.search(p, "gemini-4-flash") for p in pats) and any(re.search(p, "gemini-5.5-flash") for p in pats)

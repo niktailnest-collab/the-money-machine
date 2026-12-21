@@ -1379,7 +1379,16 @@ def daily_report(st):
     if st.get("daily_sent") == today or now.astimezone(IST).hour < 9:
         return
     st["daily_sent"] = today
-    say("\n".join(["🗓️ Daily update"] + progress_lines(st)))
+    lines = progress_lines(st)
+    try:  # who watches the watchdog: the conductor does (housekeeping.yml runs it daily)
+        wd = json.load(open(os.path.join(ROOT, "data", "watchdog.json")))
+        age = (now.replace(tzinfo=None) - datetime.datetime.fromisoformat(wd["checked"].rstrip("Z"))).days
+        if age >= 3:
+            lines.append(f"• The daily watchdog last ran {age} days ago (GitHub > Actions > 'Housekeeping and "
+                         "watchdog' > Enable workflow, if it shows as disabled).")
+    except (OSError, ValueError, KeyError):
+        pass
+    say("\n".join(["🗓️ Daily update"] + lines))
 
 
 def progress_lines(st, doctor_days=1):

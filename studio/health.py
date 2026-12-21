@@ -54,7 +54,7 @@ def keys():
         data = urllib.parse.urlencode({"client_id": e.get("YT_CLIENT_ID", ""), "client_secret": e.get(
             "YT_CLIENT_SECRET", ""), "refresh_token": e["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}).encode()
         if not ok("https://oauth2.googleapis.com/token", data=data):
-            bad.append("YouTube stats key (YT_REFRESH_TOKEN) is refused - renew it (docs/YOUTUBE_SETUP.md)")
+            pass  # (told by the daily watchdog, once, with the exact steps: studio/watchdog.py)
     if e.get("ZAPIER_MCP_URL"):
         try:
             from studio import zapier

@@ -39,7 +39,13 @@ def ask_ai(prompt, max_tokens=800):
     """Short plain-language answer from the free AI services: Gemini first, then Groq. None if both fail."""
     g = os.environ.get("GEMINI_API_KEY")
     if g:
-        for model in ("gemini-flash-latest", "gemini-2.5-flash", "gemini-2.0-flash"):
+        try:  # (20 Dec 2026) the live list of models (renamed / retired ones skipped), then the known aliases
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from studio import ai
+            live = list(ai.models("gemini"))[:2]
+        except Exception:
+            live = []
+        for model in list(dict.fromkeys(live + ["gemini-flash-latest", "gemini-2.5-flash"])):
             try:
                 body = json.dumps({"contents": [{"parts": [{"text": prompt}]}],
                                    "generationConfig": {"maxOutputTokens": max_tokens}}).encode()
@@ -53,7 +59,12 @@ def ask_ai(prompt, max_tokens=800):
     q = os.environ.get("GROQ_API_KEY")
     if q:
         try:
-            body = json.dumps({"model": "llama-3.3-70b-versatile", "max_tokens": max_tokens,
+            try:
+                from studio import ai
+                gm = (list(ai.models("groq")) or ["llama-3.3-70b-versatile"])[0]
+            except Exception:
+                gm = "llama-3.3-70b-versatile"
+            body = json.dumps({"model": gm, "max_tokens": max_tokens,
                                "messages": [{"role": "user", "content": prompt}]}).encode()
             req = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions", data=body,
                                          headers={"Authorization": f"Bearer {q}", "Content-Type": "application/json",

@@ -41,4 +41,5 @@ jobs:
       - name: Save
         run: |
           git add data/trends.json 2>/dev/null || true
+          [ -f data/usage.json ] && git add data/usage.json || true
           bash .github/push.sh "Weekly trend check $(date -u +%F)"

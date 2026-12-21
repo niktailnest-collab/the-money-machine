@@ -47,7 +47,7 @@ jobs:
       - name: Scout (what to study this week)
         run: |
           python studio/strategist.py scout
-          git add data/study_queue.json && bash .github/push.sh "Strategist: study queue $(date -u +%F)"
+          git add data/study_queue.json; [ -f data/usage.json ] && git add data/usage.json; bash .github/push.sh "Strategist: study queue $(date -u +%F)"
       - name: Read the openings on Kaggle (CPU, no GPU time used)
         run: |
           mkdir -p push && cp kaggle/study/run.py push/
@@ -76,4 +76,5 @@ jobs:
         run: |
           rm -f data/study/transcripts.json  # (other creators' words are never published - only our breakdowns)
           git add data/playbook.json data/study data/study_queue.json 2>/dev/null || true
+          [ -f data/usage.json ] && git add data/usage.json || true
           bash .github/push.sh "Strategist: playbook $(date -u +%F)"

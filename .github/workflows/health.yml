@@ -48,4 +48,5 @@ jobs:
         if: always()
         run: |
           git add data/health.json data/zapier_channel.json 2>/dev/null || git add data/health.json || true
+          [ -f data/usage.json ] && git add data/usage.json || true
           bash .github/push.sh "Weekly health check $(date -u +%F)"
