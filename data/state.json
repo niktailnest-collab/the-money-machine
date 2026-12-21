@@ -315,11 +315,12 @@
     "2026-12-21T04:37:43Z remake",
     "2026-12-21T04:40:02Z thumb_plan",
     "2026-12-21T04:42:23Z thumb_make",
-    "2026-12-21T04:44:43Z inspect"
+    "2026-12-21T04:44:43Z inspect",
+    "2026-12-21T04:53:07Z film_review"
    ],
-   "step": "inspect",
-   "since": "2026-12-21T04:44:43Z",
-   "run": 50730225164,
+   "step": "film_review",
+   "since": "2026-12-21T04:53:07Z",
+   "run": null,
    "notes": "",
    "kaggle_args": [
     "inspect",
@@ -351,7 +352,7 @@
    "thumb_kaggle_tag": "kaggle-film-polsia-88 kaggle-film-polsia-89 kaggle-film-polsia-90 kaggle-film-polsia-92",
    "inspect_round": 2,
    "qa_repainted": true,
-   "waiting": null,
+   "waiting": "your OK on the film",
    "prev_thumbs_tag": "thumbs-polsia-8",
    "thumbs_tag": "thumbs-polsia-9"
   },
