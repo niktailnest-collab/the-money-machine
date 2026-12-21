@@ -53,12 +53,6 @@ def tool(name, args):
     _post({"jsonrpc": "2.0", "method": "notifications/initialized"}, sid)
     sid, r = _post({"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": name, "arguments": args}},
                    sid)
-    if name.startswith("execute_"):  # (20 Dec 2026) counted: the plan's monthly tasks are shared with uploads
-        try:
-            from studio import budget
-            budget.charge("zapier", budget.ZAPIER_TASKS_PER_CALL, os.environ.get("GITHUB_WORKFLOW") or "studio")
-        except Exception:
-            pass
     if not r or "error" in r:
         raise RuntimeError(f"Zapier: {(r or {}).get('error')}")
     res = r.get("result") if isinstance(r.get("result"), dict) else {}
@@ -74,6 +68,14 @@ def tool(name, args):
             raise RuntimeError("Zapier's monthly task allowance is used up (uploads continue when it resets, "
                                "or with a bigger Zapier plan): " + text[:200])
         raise RuntimeError(f"Zapier: {text[:500]}")
+    if name.startswith("execute_"):  # counted with the tasks Zapier itself says the call used (21 Dec 2026: the
+        try:                         # raw YouTube API calls report 0); a guess only when it says nothing
+            from studio import budget
+            m = re.search(r'"billingTasksUsed"\s*:\s*(\d+)', text)
+            budget.charge("zapier", int(m.group(1)) if m else budget.ZAPIER_TASKS_PER_CALL,
+                          os.environ.get("GITHUB_WORKFLOW") or "studio")
+        except Exception:
+            pass
     return _first_json(text)
 
 

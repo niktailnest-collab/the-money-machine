@@ -18,7 +18,7 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILE = os.path.join(ROOT, "data", "usage.json")
-DEFAULTS = {"zapier_tasks_month": 100, "yt_units_day": 10000}
+DEFAULTS = {"zapier_tasks_month": 750, "yt_units_day": 10000}  # (Zapier: a real "out of tasks" reply also stops reads)
 ZAPIER_TASKS_PER_CALL = 2   # an MCP action call uses about 2 tasks
 ZAPIER_RESERVE = 40         # kept back each month for uploads (a film + its Short ≈ 4 calls ≈ 8 tasks)
 YT_RESERVE = 2000           # kept back each day for an upload through our own project
