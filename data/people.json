@@ -1,0 +1,69 @@
+{
+ "_about": "Everyone the channel told, is telling or gave up on (studio/people.py). Never edit by hand: /takedown and the studio keep it.",
+ "people": [
+  {
+   "key": "tony-dinh",
+   "name": "Tony Dinh",
+   "aliases": [],
+   "products": [
+    "TypingMind"
+   ],
+   "attempts": {
+    "the-weekend-app": {
+     "status": "published",
+     "day": "2026-12-12",
+     "reason": "replaced by the full remake (owner, 13 Dec 2026)"
+    },
+    "typingmind": {
+     "status": "published",
+     "day": "2026-12-18",
+     "reason": "on YouTube"
+    }
+   }
+  },
+  {
+   "key": "pieter-levels",
+   "name": "Pieter Levels",
+   "aliases": [],
+   "products": [
+    "Photo AI"
+   ],
+   "attempts": {
+    "photo-ai": {
+     "status": "stopped",
+     "day": "2026-12-15",
+     "reason": "rebuilding the research and script writer first (audit 15 Dec)"
+    }
+   }
+  },
+  {
+   "key": "jake-van-clief",
+   "name": "Jake Van Clief",
+   "aliases": [],
+   "products": [
+    "ICM Architect Folder / Ace Surfaces Brand Agent"
+   ],
+   "attempts": {
+    "icm-architect-folder-ace-surfaces-brand-": {
+     "status": "stopped",
+     "day": "2026-12-19",
+     "reason": "stopped"
+    }
+   }
+  },
+  {
+   "key": "ben-cera",
+   "name": "Ben Cera",
+   "aliases": [],
+   "products": [
+    "Polsia"
+   ],
+   "attempts": {
+    "polsia": {
+     "status": "in_progress",
+     "day": "2026-12-20"
+    }
+   }
+  }
+ ]
+}

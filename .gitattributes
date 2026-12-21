@@ -1,0 +1,4 @@
+# Two workflows changing the same JSON file are merged key by key (studio/jsonmerge.py), never one side's lines
+# winning whole. The driver is registered by .github/push.sh and the conductor (studio/conductor.py merge_driver).
+data/*.json merge=mmjson
+data/**/*.json merge=mmjson
