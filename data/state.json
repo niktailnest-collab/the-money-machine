@@ -302,12 +302,12 @@
     "2026-12-20T20:13:44Z thumb_plan",
     "2026-12-20T20:16:02Z thumb_make",
     "2026-12-20T20:20:21Z inspect",
-    "2026-12-20T20:28:42Z film_review"
+    "2026-12-20T20:28:42Z film_review",
+    "2026-12-21T02:07:20Z cut"
    ],
-   "step": "film_review",
-   "since": "2026-12-20T20:28:42Z",
-   "run": null,
-   "waiting": "your OK on the film",
+   "step": "cut",
+   "since": "2026-12-21T02:07:20Z",
+   "run": 50712025386,
    "notes": "",
    "kaggle_args": [
     "inspect",
@@ -337,9 +337,10 @@
    "redone": true,
    "film_tag": "film-polsia-16",
    "thumb_kaggle_tag": "kaggle-film-polsia-88 kaggle-film-polsia-89 kaggle-film-polsia-90 kaggle-film-polsia-92",
-   "inspect_round": 2,
+   "inspect_round": 1,
    "qa_repainted": true,
-   "thumbs_tag": "thumbs-polsia-7"
+   "thumbs_tag": "thumbs-polsia-7",
+   "waiting": null
   },
   "clairvo": {
    "name": "Nick Saraev",
