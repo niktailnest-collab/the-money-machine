@@ -7,35 +7,24 @@
  "options": [
   {
    "n": 1,
-   "layout": "two_characters",
-   "emotion": "focused",
-   "text": "hook",
+   "layout": "face_only",
+   "emotion": "quiet_shock",
+   "text": "none",
    "light": "golden",
    "accent": "cyan",
-   "words": "HOW BEN CERA BUILT AN",
-   "why": "Shows the founder confronting the AI tool, sparking curiosity about building a startup without a human partner.",
+   "words": null,
+   "why": "A single shocked expression hints at a hidden problem with AI\u2011built startups, prompting clicks",
    "problems": []
   },
   {
    "n": 2,
-   "layout": "face_text_split",
-   "emotion": "doubtful",
-   "text": "hook",
+   "layout": "two_characters",
+   "emotion": "proud_grin",
+   "text": "short",
    "light": "golden",
-   "accent": "cyan",
+   "accent": "lime",
    "words": "HOW BEN CERA BUILT AN",
-   "why": "The stark price contrast hints at a cheap alternative to traditional startup costs, prompting clicks.",
-   "problems": []
-  },
-  {
-   "n": 3,
-   "layout": "face_only",
-   "emotion": "worried",
-   "text": "none",
-   "light": "neon",
-   "accent": "cyan",
-   "words": null,
-   "why": "A worried expression against a chaotic tech backdrop signals a hidden problem many founders face, driving intrigue.",
+   "why": "The duo\u2019s confident grin and bold claim of an AI co\u2011founder instantly makes viewers want to learn the secret behind it",
    "problems": []
   }
  ]
