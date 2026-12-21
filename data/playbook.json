@@ -13,7 +13,8 @@
    "status": "trial",
    "added": "2026-12-16",
    "tried_in": [
-    "typingmind"
+    "typingmind",
+    "polsia"
    ],
    "note": "back on trial 20 Dec 2026: it was marked kept before any video using it had views to judge by"
   },
@@ -30,7 +31,8 @@
    "status": "trial",
    "added": "2026-12-16",
    "tried_in": [
-    "typingmind"
+    "typingmind",
+    "polsia"
    ],
    "note": "back on trial 20 Dec 2026: it was marked kept before any video using it had views to judge by"
   },
@@ -47,7 +49,8 @@
    "status": "trial",
    "added": "2026-12-16",
    "tried_in": [
-    "typingmind"
+    "typingmind",
+    "polsia"
    ],
    "note": "back on trial 20 Dec 2026: it was marked kept before any video using it had views to judge by"
   },
@@ -63,7 +66,9 @@
    ],
    "status": "trial",
    "added": "2026-12-19",
-   "tried_in": [],
+   "tried_in": [
+    "polsia"
+   ],
    "fit": "fits",
    "uses": []
   },
@@ -79,7 +84,9 @@
    ],
    "status": "trial",
    "added": "2026-12-19",
-   "tried_in": [],
+   "tried_in": [
+    "polsia"
+   ],
    "fit": "fits",
    "uses": [
     "text",
@@ -100,7 +107,9 @@
    ],
    "status": "trial",
    "added": "2026-12-19",
-   "tried_in": [],
+   "tried_in": [
+    "polsia"
+   ],
    "fit": "fits",
    "uses": []
   },
@@ -115,7 +124,9 @@
    ],
    "status": "trial",
    "added": "2026-12-20",
-   "tried_in": [],
+   "tried_in": [
+    "polsia"
+   ],
    "was": "Open the animation with a live‑action crisis: show the protagonist’s AI system flashing an error or a countdown timer as something blows up, then cut back to the origin story.",
    "fit": "fits",
    "uses": [
@@ -136,7 +147,9 @@
    ],
    "status": "trial",
    "added": "2026-12-20",
-   "tried_in": [],
+   "tried_in": [
+    "polsia"
+   ],
    "was": "When a monetary figure is spoken, overlay a quick animated receipt that breaks the amount into everyday equivalents (e.g., “$150 k ≈ 300 coffees”) to make the cost instantly relatable.",
    "fit": "fits",
    "uses": [
@@ -154,7 +167,9 @@
    ],
    "status": "trial",
    "added": "2026-12-20",
-   "tried_in": [],
+   "tried_in": [
+    "polsia"
+   ],
    "fit": "built",
    "uses": [
     "toolbox_reveal"
