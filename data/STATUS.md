@@ -7,5 +7,5 @@ Paused: no
 - **Tony Dinh: The 36-Hour Interface** (typingmind): done since 2026-12-18T15:07:42Z
 - **Pieter Levels (Photo AI)** (photo-ai): stopped since 2026-12-15T13:04:29Z
 - **Jake Van Clief (ICM Architect Folder / Ace Surfaces Brand Agent)** (icm-architect-folder-ace-surfaces-brand-): stopped since 2026-12-19T17:45:50Z
-- **How Ben Cera Built an AI Co-Founder in 3 Years** (polsia): upload since 2026-12-21T05:07:26Z
+- **How Ben Cera Built an AI Co-Founder in 3 Years** (polsia): done since 2026-12-21T05:15:51Z
 - **Nick Saraev (Clairvo)** (clairvo): stopped since 2026-12-21T01:45:00Z
