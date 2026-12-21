@@ -309,16 +309,17 @@
     "2026-12-21T03:14:56Z film_review",
     "2026-12-21T03:25:11Z remake",
     "2026-12-21T03:27:31Z thumb_plan",
-    "2026-12-21T03:29:50Z thumb_make"
+    "2026-12-21T03:29:50Z thumb_make",
+    "2026-12-21T03:54:25Z inspect"
    ],
-   "step": "thumb_make",
-   "since": "2026-12-21T03:29:50Z",
-   "run": 50721553307,
+   "step": "inspect",
+   "since": "2026-12-21T03:54:25Z",
+   "run": 50724341192,
    "notes": "",
    "kaggle_args": [
     "inspect",
-    "film-polsia-16",
-    "thumbs-polsia-7"
+    "film-polsia-18",
+    "thumbs-polsia-8"
    ],
    "fails": 0,
    "cast_tag": "kaggle-cast-polsia-87",
@@ -343,10 +344,11 @@
    "redone": true,
    "film_tag": "film-polsia-18",
    "thumb_kaggle_tag": "kaggle-film-polsia-88 kaggle-film-polsia-89 kaggle-film-polsia-90 kaggle-film-polsia-92",
-   "inspect_round": 1,
+   "inspect_round": 2,
    "qa_repainted": true,
    "waiting": null,
-   "prev_thumbs_tag": "thumbs-polsia-7"
+   "prev_thumbs_tag": "thumbs-polsia-7",
+   "thumbs_tag": "thumbs-polsia-8"
   },
   "clairvo": {
    "name": "Nick Saraev",
