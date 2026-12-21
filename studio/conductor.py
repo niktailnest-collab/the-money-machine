@@ -896,6 +896,12 @@ def advance(st, slug):
         if not v.get("thumbs_tag"):
             start_thumb_plan(st, slug)  # thumbnails are painted fresh for every video, after the film is cut
             return
+        again = v.pop("recut_after", None)
+        if again:  # a drawing fix arrived while this cut was running: draw it again before the owner sees it
+            if isinstance(again, str):
+                say(again)
+            start_cut(st, slug)
+            return
         say(f"🎬 {v.get('title', slug)} was cut again with your changes:\n"
             f"👉 Watch and approve it here (ready in a few minutes): {SITE}\n"
             "(or reply /approve, or /change <what to change>)")
@@ -1888,6 +1894,7 @@ def _adopt_one(st, x):
         if v and v.get("step") in ("film_review", "waiting_retry", "inspect", "stopped") and v.get("kaggle_tag"):
             v["inspect_round"] = 1
             v.pop("waiting", None)
+            v.pop("recut_after", None)  # (this cut is the redraw: never a second one after it)
             if x.get("say"):
                 say(x["say"])
             start_cut(st, x["recut"])

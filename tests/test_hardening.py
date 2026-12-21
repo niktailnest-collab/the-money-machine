@@ -503,3 +503,14 @@ def test_a_drawing_fix_during_a_cut_redraws_before_review(monkeypatch):
     assert st["videos"]["f"]["recut_after"] and not calls
     C.send_review(st["videos"]["f"], "f")
     assert calls == ["f"] and "recut_after" not in st["videos"]["f"]
+
+
+def test_a_redraw_queued_during_a_recut_is_not_skipped(monkeypatch, tmp_path):
+    """21 Dec 2026: a recut that already had thumbnails went straight to review and skipped the queued redraw."""
+    from studio import conductor as C
+    calls = []
+    monkeypatch.setattr(C, "start_cut", lambda st, slug: calls.append(slug))
+    monkeypatch.setattr(C, "say", lambda *a, **k: None)
+    st = {"videos": {"f": {"step": "film_review", "kaggle_tag": "k", "recut_after": True}}}
+    C._adopt_one(st, {"recut": "f"})
+    assert calls == ["f"] and "recut_after" not in st["videos"]["f"]  # (one redraw, never two)
