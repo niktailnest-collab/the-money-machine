@@ -1,28 +1,6 @@
 {
- "made": "2026-12-20T20:10:57Z",
+ "made": "2026-12-21T02:31:05Z",
  "frames": 72,
- "problems": [
-  {
-   "tile": 40,
-   "shot": "a01",
-   "kind": "anatomy",
-   "what": "Floating hand appearing from the right edge of the frame",
-   "severity": 3
-  },
-  {
-   "tile": 51,
-   "shot": "c07",
-   "kind": "anatomy",
-   "what": "Character in the background is melted/merged into the main character's back",
-   "severity": 3
-  },
-  {
-   "tile": 64,
-   "shot": "d02",
-   "kind": "anatomy",
-   "what": "Character in the background is melted/merged into the main character's back",
-   "severity": 3
-  }
- ],
+ "problems": [],
  "repaint": []
 }
