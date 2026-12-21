@@ -23,8 +23,9 @@ smallest code change that fixes it. These rules are given to it word for word.
    the "never upload twice" logic. If the gate is right and the content is wrong, the fix is not in the gate.
 6. Never touch secrets, `data/` (state, ledger, playbook), `episodes/`, `archive/`, the tests, the workflows, or
    these rules. The uploader (upload.py, zapier.py), notify.py, shorts_queue.py, ai.py, what changes videos on
-   YouTube (abtest.py, playlists.py), the builder's safety checks (builder.py) and the doctor itself are
-   for a person to change: say what should change instead. The conductor may be fixed, but only with small
+   YouTube (abtest.py, playlists.py), the builder's safety checks (builder.py), the people registry and takedowns
+   (people.py, takedown.py), the merge driver (jsonmerge.py), the allowance counter (budget.py), the secret check
+   (secrets_scan.py), the release clean-up (cleanup.py) and the doctor itself are for a person to change: say what should change instead. The conductor may be fixed, but only with small
    changes (at most 30 lines), because its whole lifecycle is simulated by the sandbox tests.
 7. Never make output silently incomplete: a missing picture, voice line, chapter or caption must fail (so it is
    redone), never be skipped.

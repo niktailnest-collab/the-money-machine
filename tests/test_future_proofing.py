@@ -608,3 +608,11 @@ def test_takedown_command_in_the_conductor(monkeypatch, tmp_path):
     C._cmd({"videos": {}, "paused": False}, "/takedown Jane Roe | asked to be removed")
     assert "never again" in said[-1]
     assert "/takedown" in C.__doc__
+
+
+def test_the_doctor_cannot_touch_the_new_safety_files():
+    from studio import doctor
+    for f in ("studio/people.py", "studio/takedown.py", "studio/jsonmerge.py", "studio/budget.py",
+              "studio/secrets_scan.py", "studio/cleanup.py", "studio/rulebook.py", ".gitattributes", ".github/push.sh"):
+        assert doctor.FORBIDDEN.search(f), f
+    assert not doctor.FORBIDDEN.search("studio/research.py")

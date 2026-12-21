@@ -1,6 +1,6 @@
 # System map: what every part does, in order
 
-The whole studio on one page (updated 16 Dec 2026). Everything runs on free services (GitHub Actions, Kaggle,
+The whole studio on one page (updated 21 Dec 2026). Everything runs on free services (GitHub Actions, Kaggle,
 free AI APIs, Zapier, Telegram) with nobody watching. The owner only approves finished films.
 
 ## What the channel posts (owner, 15 Dec 2026)
@@ -23,7 +23,7 @@ Original characters only (no famous look-alikes), no real logos, dramatisation l
 
 | Step | What happens | Code | Runs on |
 |---|---|---|---|
-| Story | Daily, when a film is due: finds well-documented people (+ trending subjects) and picks the first untried | `research.py topics` | GitHub |
+| Story | Daily, when a film is due: finds well-documented people (+ trending subjects) and picks the first one the people registry allows (never published / in progress / refused; stopped ones after a cool-down) | `research.py topics`, `people.py` | GitHub |
 | Research | The person's own words first; a fact is kept only if its quote is on the page and its figures are in the quote; coverage gaps are filled once, or the story is skipped | `research.py dossier` | GitHub |
 | Script | Spine → chapters on Kaggle's GPU (our own Gemma 4 31B), then judged online (8-dimension rubric, pass ≥7.5, fact-aware); failing chapters rewritten up to 3 times | `screenwriter.py`, `kaggle/write` | Kaggle + GitHub |
 | Cast | New characters get a voice chosen automatically; their cartoon look is designed in code so no two look alike (real people keep theirs in `design_bank.json`) | `kaggle/cast`, `designer.py`, conductor `auto_cast` | Kaggle + GitHub |
@@ -57,6 +57,25 @@ for on the channel (`zapier.find_upload`) before anything is uploaded again | `u
   (`engine/extras/`: graphics, gestures, effects, sounds, props, transitions; toolbox `kit.py`), kept only when
   safe, checked in code (stays in its box, no flashing over 3 a second, transitions cover the cut), tested and
   approved by a vision check. Up to 3 a day. The writers see everything in the workshop (`extras.describe()`).
+
+## How it stays healthy for years (21 Dec 2026, `docs/FUTURE_PROOFING.md`)
+- **People registry** (`people.py`, `data/people.json`): everyone told, being made, refused or stopped; forgiving
+  name/product matching; kept by the conductor every round; read by the story search, the pick and `/make`.
+- **Not the same words twice** (`variety.recent_films`): recent titles, Short hooks, thumbnail words and places go to
+  the plan writer and the thumbnail planner; a title too close to a recent one is sent back.
+- **Housekeeping, daily** (`cleanup.py`, `housekeeping.yml`): old releases nobody needs deleted (logged), growing
+  files trimmed; the conductor archives month-old finished videos to `data/archive/`.
+- **Rulebook** (`rulebook.py`, called by the strategist): ≤4 active rules per area, no repeats / contradictions /
+  dropped rules back, kept rules re-tested after 120 days, old ones compacted.
+- **Shared files merge by key** (`jsonmerge.py`, `.gitattributes`): two workflows changing `data/*.json` both keep
+  their changes.
+- **Allowances** (`budget.py`, `data/usage.json`): Zapier tasks and YouTube API units counted; non-urgent calls wait
+  for the upload reserve.
+- **Watchdog, daily** (`watchdog.py`): every loop's last success, stuck films/uploads, disabled workflows, the
+  YouTube key (one message with exact steps), the $0 rule; one Telegram message when something changes, weekly
+  reminder at most.
+- **Secrets** (`secrets_scan.py`): tests fail on a committed key; messages and logs are redacted.
+- **/takedown** (`takedown.py`): a person's videos made private via Zapier, waiting Shorts cancelled, never again.
 
 ## How it repairs itself
 - Retries (0/30/90 min, then daily); stuck runs cancelled; a video failing for 3 days is dropped (uploads never).

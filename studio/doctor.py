@@ -27,7 +27,8 @@ ALLOWED = re.compile(r"^(studio|engine|kaggle)/[\w/.-]+\.py$")
 # (18 Dec 2026: the conductor may be fixed too - its whole lifecycle is simulated by tests/sandbox, so a wrong edit
 # can't pass - but only in small steps; nobody else will be there to fix it once the owner's Claude plan ends)
 FORBIDDEN = re.compile(r"^(data|episodes|archive|tests)/|DOCTOR_RULES|(doctor|upload|zapier|notify|"
-                       r"shorts_queue|ai|abtest|playlists|builder)\.py$")  # (abtest/playlists change what is on
+                       r"shorts_queue|ai|abtest|playlists|builder|people|takedown|jsonmerge|budget|secrets_scan|"
+                       r"cleanup|rulebook)\.py$|\.gitattributes$|\.github/push\.sh$")  # (abtest/playlists change what is on
 # YouTube; builder holds the safety checks for code the studio writes itself)
 SMALL_ONLY = {"studio/conductor.py": 30}  # at most this many changed lines in these files
 # an edit may not add network access, secrets or running other programs (logs can carry text from the web)

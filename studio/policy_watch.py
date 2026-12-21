@@ -58,7 +58,8 @@ def main():
         elif hashlib.sha256(old.encode()).hexdigest() != hashlib.sha256(new.encode()).hexdigest():
             added = [ln for ln in new.split("\n") if ln not in set(old.split("\n"))]
             removed = [ln for ln in old.split("\n") if ln not in set(new.split("\n"))]
-            if len(added) + len(removed) > 0:
+            if len([x for x in added + removed if len(x.strip()) > 25]) > 2:  # (a date or a menu line changing
+                # every week isn't a rule change: the owner isn't told about it)
                 changed.append((name, url, added[:60], removed[:60]))
         open(path, "w", encoding="utf-8").write(new)
     if not changed:
