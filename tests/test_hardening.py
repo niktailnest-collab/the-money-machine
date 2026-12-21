@@ -431,3 +431,17 @@ def test_the_builders_save_step_never_commits_a_feature_that_was_not_kept():
     assert "engine/extras" not in save.replace("git add -u engine/extras", "")
     src = open(os.path.join(ROOT, "studio", "builder.py")).read()
     assert 'subprocess.run(["git", "add", feat["path"]]' in src
+
+
+def test_thumbnail_test_starts_from_the_thumbnail_really_on_youtube(monkeypatch, tmp_path):
+    """With no owner pick, the upload used thumbnail.png = the AI's choice (thumb_choice.json "chosen"). The test
+    assumed option 1 was on YouTube: with the AI's choice 2 it "tested" option 2 against itself, wrote a wrong
+    lesson, and on a loss swapped in option 1, which never went out."""
+    from studio import abtest, zapier
+    os.makedirs(tmp_path / "episodes" / "f1")
+    json.dump({"chosen": 2, "options": [{"n": 1}, {"n": 2}]}, open(tmp_path / "episodes" / "f1" / "thumb_choice.json", "w"))
+    monkeypatch.setattr(abtest, "ROOT", str(tmp_path))
+    monkeypatch.setattr(zapier, "public_url", lambda name, tag=None: f"https://x/{name}")
+    url, alt = abtest.other_thumb({"slug": "f1"}, {}, {})
+    assert alt == "1" and url.endswith("thumbnail_1.jpg")
+    assert abtest.current_thumb({"slug": "f1"}, {"thumbnail_pick": 3}) == "3"  # the owner's pick wins
