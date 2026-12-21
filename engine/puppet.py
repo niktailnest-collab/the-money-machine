@@ -173,6 +173,27 @@ def _ik(sx, sy, tx, ty, a, b, side):
     return ex, ey, hx, hy
 
 
+def _tube_light(ctx, a, b, w, col):
+    """A limb or sleeve as a rounded tube, not a flat band (21 Dec 2026): a soft shadow along its far side from the
+    room's light and a thin highlight along the near side, both well inside its outline."""
+    ux, uy = b[0] - a[0], b[1] - a[1]
+    n = math.hypot(ux, uy)
+    if n < 2:
+        return
+    nx, ny = -uy / n, ux / n
+    if nx * LIGHT["side"] - ny * 0.6 < 0:  # the normal pointing at the light (from the side, a little from above)
+        nx, ny = -nx, -ny
+    ctx.save()
+    ctx.set_line_cap(0)
+    for off, ww, c, al in ((-0.25, 0.40, shade(col, 0.76), 0.6), (0.22, 0.20, shade(col, 1.18), 0.5)):
+        ctx.set_source_rgba(*c, al)
+        ctx.set_line_width(w * ww)
+        ctx.move_to(a[0] + nx * w * off, a[1] + ny * w * off)
+        ctx.line_to(b[0] + nx * w * off, b[1] + ny * w * off)
+        ctx.stroke()
+    ctx.restore()
+
+
 def _limb(ctx, pts, col, w):
     ctx.set_line_cap(1)
     ctx.set_line_join(1)
@@ -183,6 +204,8 @@ def _limb(ctx, pts, col, w):
         for p in pts[1:]:
             ctx.line_to(*p)
         ctx.stroke()
+    for a, b in zip(pts, pts[1:]):
+        _tube_light(ctx, a, b, w, col)
 
 
 def _hand(ctx, d, hx, hy, ang, thumb_up=False):
@@ -199,6 +222,8 @@ def _hand(ctx, d, hx, hy, ang, thumb_up=False):
     ctx.set_line_width(2.2)
     ctx.move_to(12, 3)
     ctx.line_to(19, 3)
+    ctx.move_to(11, -3.5)
+    ctx.line_to(17, -3.5)
     ctx.stroke()
     ctx.restore()
 
@@ -228,6 +253,8 @@ def _arm(ctx, d, side, sx, sy, tx, ty, sleeve, prop="", thumb=False):
         ctx.move_to(*a)
         ctx.line_to(*b)
         ctx.stroke()
+    for a, b, w, c in pieces[::-1]:
+        _tube_light(ctx, a, b, w, c)
     if d.top == "tshirt":
         ux, uy = ex - sx, ey - sy
         n = math.hypot(ux, uy) or 1.0
@@ -245,6 +272,7 @@ def _arm(ctx, d, side, sx, sy, tx, ty, sleeve, prop="", thumb=False):
             ctx.move_to(sx, sy)
             ctx.line_to(mx + ux * 20, my + uy * 20)
             ctx.stroke()
+        _tube_light(ctx, (sx, sy), (mx + ux * 20, my + uy * 20), wu + 2, sleeve)
         ctx.restore()
         hw = (wu + 2) / 2 + LW
         ctx.set_source_rgb(*OUTLINE)
@@ -389,6 +417,13 @@ def _torso(ctx, d, k):
     ctx.rectangle(-w * 1.2, top - 12, w * 2.4, 26)  # under the chin
     ctx.set_source_rgba(*shade(d.top_color, 0.7), 0.35)
     ctx.fill()
+    ctx.set_source_rgba(*shade(d.top_color, 0.66), 0.45)  # two soft folds from the armpits (21 Dec 2026)
+    ctx.set_line_width(3.0)
+    ctx.set_line_cap(1)
+    for sx in (-1, 1):
+        ctx.move_to(sx * w * 0.80, top + 58)
+        ctx.curve_to(sx * w * 0.62, top + 82, sx * w * 0.52, top + 104, sx * w * 0.50, top + 128)
+        ctx.stroke()
     ctx.restore()
     ctx.set_source_rgb(*OUTLINE)
     ctx.set_line_width(LW * 0.7)

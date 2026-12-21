@@ -138,3 +138,10 @@ In `data/settings.json`: `zapier_tasks_month` (your Zapier plan's tasks a month,
 Every film has the same made-up friend, **Leo**: glasses, light-blue shirt, the same voice and personality (a curious,
 fair sceptic who asks "how exactly?" and "what did it cost?"). His whole profile is in `data/companion.json`; changing
 it there changes Leo in every new film. Real people are always designed to look different from him.
+
+## The look (upgraded 21 Dec 2026, owner approved)
+People are sized to the painted rooms and shaded by each room's own light (brighter towards the window, lamp or
+screen, darker away from it); faces, hair, clothes, arms and legs are shaded so they read as round, with soft
+clothing folds and warm, thin outlines. Every frame gets the same finish: a soft glow around bright things and gently
+darker corners, so the room and the people look like one picture. The camera slowly pushes in during each shot, the
+speaker leans into what they say and the listener nods. Shorts frame the speaker a little closer.

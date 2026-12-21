@@ -395,7 +395,8 @@ class Scene:
             if who:
                 fx, fy = self.face(who)
                 fx = self._x(self.actors[who], t - self.t0)[0]  # (someone walking in is followed)
-                cx, cy, z = fx + self.actors[who]["facing"] * 0.02, fy + 0.27, max(1.0, min(1.2, z))
+                # (21 Dec 2026: people are smaller now, so the upright frame comes ~17% closer to keep them filling it)
+                cx, cy, z = fx + self.actors[who]["facing"] * 0.02, fy + 0.23, max(1.17, min(1.4, z * 1.17))
             else:
                 cx, cy, z = 0.5, 0.5, 1.0
         hw, hh = 0.5 * vis / z, 0.5 / z
