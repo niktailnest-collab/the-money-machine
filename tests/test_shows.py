@@ -152,6 +152,8 @@ def test_story_search_follows_the_weekly_brief(monkeypatch, tmp_path):
                                                     "topics": ""}.get(k, ""))
     asked, prompts = [], []
     monkeypatch.setattr(search, "search", lambda q, n: asked.append(q) or [])
+    for name in ("hn", "hn_authors", "hn_by", "links", "read", "sitemap", "wiki", "yt_transcript"):
+        monkeypatch.setattr(search, name, lambda *a, **k: [])  # (no real network in tests)
     monkeypatch.setattr(research.time, "sleep", lambda s: None)
     monkeypatch.setattr(ai, "generate", lambda p, **k: prompts.append(p) or {"topics": []})
     try:
