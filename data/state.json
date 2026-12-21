@@ -340,90 +340,99 @@
    "inspect_round": 2,
    "qa_repainted": true,
    "thumbs_tag": "thumbs-polsia-7"
+  },
+  "clairvo": {
+   "name": "Nick Saraev",
+   "product": "Clairvo",
+   "kind": "long",
+   "title": "Nick Saraev (Clairvo)",
+   "history": [
+    "2026-12-21T00:12:52Z research"
+   ],
+   "step": "research",
+   "since": "2026-12-21T00:12:52Z",
+   "run": 50699347607,
+   "waiting": null
   }
  },
  "offset": 49724892,
  "paused": false,
- "current": "polsia",
+ "current": "clairvo",
  "topics": [
   {
-   "name": "Jake Van Clief",
-   "product": "ICM Architect Brand Agent System",
-   "hook": "How a simple folder setup without complex frameworks generated $753K in just three months.",
-   "why": "He shared his exact methodology and numbers in detailed videos and posts explaining how file structures beat complicated AI agent stacks.",
+   "name": "Nick Saraev",
+   "product": "Clairvo",
+   "hook": "Built a $1M ARR SaaS with Claude Code in just a few months",
+   "why": "Detailed case study on using Claude Code for SaaS development and achieving $1M ARR",
    "urls": [
-    "https://www.youtube.com/watch?v=KLRIjQHptxo",
-    "https://moderncreator.app/2026-10-10-jake-van-clief-do-you-actually-need-ai-agents-why-i-use-folders-instead",
-    "https://www.linkedin.com/posts/jake-van-clief_stop-building-ai-agents-one-folder-helped-activity-7536593754561003520-frYH"
+    "https://www.linkedin.com/posts/nick-saraev_we-just-hit-1m-in-arr-with-clairvo-a-saas-activity-7468670469173526528-N8QO",
+    "https://podcasts.apple.com/ca/podcast/i-built-claude-code-here-are-my-ten-hacks-masterclass/id6813881534?i=1000802906459&l=fr-CA",
+    "https://www.yedapo.com/episode/5618bef7-b4e8-415f-a9e7-72b66931c524/nick-saraev-i-built-a-1m-y-saas-with-claude-code-here-s-how/insights"
    ]
   },
   {
-   "name": "Ben Cera",
-   "product": "Polsia",
-   "hook": "Meet the solo founder who built an AI operating system to $10M+ ARR with zero employees and raised $30M at a $250M valuation.",
-   "why": "He detailed in podcast interviews and public posts how he uses nine autonomous AI agents to run coding, sales, and even fundraising.",
+   "name": "Greg Isenberg",
+   "product": "AI Agent Business",
+   "hook": "Building a one-person AI agent business framework",
+   "why": "Sharing insights on leveraging AI agents for solo entrepreneurship",
    "urls": [
-    "https://howtomakemoney.io/cases/polsia-ben-cera-ai-company-builder-solo-founder",
-    "https://www.youtube.com/watch?v=bQBXxF_S5_g",
-    "https://podcasts.apple.com/in/podcast/how-he-built-a-$250m-company-with-zero-employees/id1369291464?i=1000770233739&amp%3Bl=kn"
+    "https://genaipm.com/wiki/people/greg-isenberg",
+    "https://moderncreator.app/2026-05-18-greg-isenberg-9-ai-startup-idea-niches-to-make-50k-mo-data-backed",
+    "https://github.com/dimthink/awesome-ai-podcast-notes/blob/main/channels/greg-isenberg/2026-05-12-the-$1m+-solo-ai-agent-business-(full-course)-BI-MNjm1tTQ.structured.md"
    ]
   },
   {
-   "name": "Riley Brown",
-   "product": "AI Content & Agent Native Workflows",
-   "hook": "How an AI educator built a massive following and business predicting tactical 2027 AI use cases without letting AI write his content.",
-   "why": "He published his detailed framework in articles, interviews, and newsletters outlining specific practical workflows for the upcoming agent economy.",
+   "name": "Sarah Adanon",
+   "product": "Low-visibility French-language SaaS",
+   "hook": "Earning steady CFA revenue with a solo AI SaaS",
+   "why": "Authentic narrative of a solo founder achieving success with AI SaaS",
    "urls": [
-    "https://learn.agentnative.inc/p/9-ways-smart-people-will-use-ai-in",
-    "https://podimo.com/dk/shows/creator-science/episode/4bfaa380-57c9-5e5d-b300-beae2c404a88",
-    "https://www.youtube.com/watch?v=OV_mDp1s9mY"
+    "https://linkedin.com/in/sarah-adanon-368aa6145"
    ]
   },
   {
-   "name": "Danny Postma",
-   "product": "HeadshotPro",
-   "hook": "How an indie maker leveraged Stable Diffusion to scale an automated AI headshot generator to $300K per month as a solo team.",
-   "why": "Postma openly breaks down his revenue numbers, MVP development speed, and transition from early experiments to a multi-million-dollar ARR business.",
+   "name": "Ankur Jain",
+   "product": "Krypton Forge Labs",
+   "hook": "Building software for real-world business problems with AI",
+   "why": "Founder insights on leveraging AI for SaaS development",
    "urls": [
-    "https://www.starterstory.com/stories/headshotpro-breakdown",
-    "https://www.onepersonunicorn.co/blog/solo-founder-revenue"
+    "https://indianleaders.in/2026/09/10/ankur-jain-founder-engineer-krypton-forge-labs"
    ]
   },
   {
-   "name": "Ivan Nedelkovski",
-   "product": "Lancer",
-   "hook": "How a solo freelancer automated his entire client acquisition pipeline to reach $10,000 a month on Upwork using a custom AI agent.",
-   "why": "His story demonstrates a relatable, practical turning point where an autonomous agent transformed manual Upwork prospecting into a predictable revenue stream.",
+   "name": "Vaivox",
+   "product": "AI SaaS as a solo founder",
+   "hook": "Building an AI SaaS as a solo founder",
+   "why": "Blog post detailing the journey of building an AI SaaS",
    "urls": [
-    "https://neuex.ai/ai-agent-upwork-sales-10000-month-lancer"
+    "https://vaivox.com/blog/building-ai-saas-solo-founder"
    ]
   },
   {
-   "name": "Cedric Roberge",
-   "product": "PepAI",
-   "hook": "A college student with no iOS coding experience turned a trending biohacking niche into a $50,000 app in just seven weeks using AI.",
-   "why": "Provides a clean student-turned-founder arc showing rapid MVP development and monetization using no-code and AI builder tools.",
+   "name": "BoredHumans",
+   "product": "AI SaaS for generating content",
+   "hook": "Turning AI experiments into an $8.8M AI SaaS revenue story",
+   "why": "Case study on scaling AI SaaS to $8.8M ARR",
    "urls": [
-    "https://www.stork.ai/blog/viral-app-blueprint-50k-in-49-days",
-    "https://www.stork.ai/blog/ai-built-this-app-it-made-50k-in-7-weeks"
+    "https://crazyburst.com/ai-saas-solo-founder-success-stories-2026"
    ]
   },
   {
-   "name": "Erik Cupsa",
-   "product": "Resumax AI",
-   "hook": "How a student built his first AI SaaS in 23 days, attracted 16,500 users, and made $12,000 while documenting the entire build on YouTube.",
-   "why": "He shared his exact stats, timeline, and journey publicly on social platforms and video logs, capturing the classic transparent indie hacker arc.",
+   "name": "Gil Hildebrand",
+   "product": "Subscribr",
+   "hook": "From $20K pre-sale to $30K/month AI SaaS",
+   "why": "Success story of building and scaling an AI SaaS",
    "urls": [
-    "https://x.com/swerikcodes/status/2053584465675366844"
+    "https://www.thestartupstorys.com/2026/03/gil-hildebrands-subscribr-story.html"
    ]
   },
   {
-   "name": "Seva Ustinov",
-   "product": "Plurio",
-   "hook": "A former performance marketing agency owner leveraged AI agents to build a scalable B2B automation platform reaching $150K per month.",
-   "why": "He publicly detailed his background, product evolution, and revenue breakdown on Starter Story showing how agency knowledge translates to high-MRR AI tools.",
+   "name": "Unknown",
+   "product": "Promptwise",
+   "hook": "Bootstrapped AI startup with $68,800/mo revenue",
+   "why": "Verified revenue numbers for a bootstrapped AI startup",
    "urls": [
-    "https://www.starterstory.com/stories/plurio-ai"
+    "https://theaireceipts.com/bootstrapped-ai-startups"
    ]
   }
  ],
@@ -463,8 +472,7 @@
  "doctored": [],
  "menu_set": true,
  "films_auto_day": "2026-12-21",
- "topics_run": 50697987951,
- "search_tries": 1,
- "search_next": "2026-12-21T03:00:27Z",
- "topics_auto": true
+ "topics_run": null,
+ "search_tries": 99,
+ "search_next": "2026-12-21T03:00:27Z"
 }
