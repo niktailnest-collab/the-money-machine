@@ -387,6 +387,7 @@ class Scene:
             z0, cx0, cy0 = self._setup(i - 1, cur[0])
             k = (t - cur[0]) / g
             z, cx, cy = P.ease(z0, z, k), P.ease(cx0, cx, k), P.ease(cy0, cy, k)
+        z *= 1.0 + min(0.045, 0.011 * max(0.0, t - cur[0]))  # a slow push-in inside every set-up (never static)
         vis = 1.0
         if vertical:  # Shorts: a narrow window that follows whoever speaks (or the main actor)
             vis = (1080 / (1920 / H)) / W
@@ -491,12 +492,16 @@ class Scene:
             st.sway = (0.5 if a["seated"] else 1.3) * math.sin(t * 2 * math.pi / 6.3 + seed)
             st.head_tilt = 1.8 * math.sin(t * 2 * math.pi / 4.7 + seed * 0.37)
             if speaking and spk == aid:
+                pose = dict(pose, lean=pose.get("lean", 0) + 3.0 * min(1.0, tl / 0.5))  # leans into what they say
+                st.pose = pose
                 st.mouth = S.mouth_at(self.cues.get(lid, []), tl)
                 st.head_tilt += 2.2 * math.sin(t * 2.1 + seed)
                 if st.mouth not in ("X", "A"):
                     st.nod = 2.5 * math.sin(t * 7.0)
             if spk in self.actors and spk != aid:
                 st.look = 0.8
+                if speaking and int(tl / 1.7) % 2 and (tl % 1.7) < 0.5:  # the listener nods now and then
+                    st.nod = 3.0 * math.sin((tl % 1.7) / 0.5 * math.pi)
             fy = a["y"] * H - (FACE_TO_DESK if a["seated"] else FACE_TO_FEET) * s
             # each actor (with their chair, desk and laptop) on a layer clipped to them: the set light tints only
             # that layer, and a rim of the set's key light traces the character's edge
@@ -510,11 +515,13 @@ class Scene:
                 S.chair(ctx, x * W - a["facing"] * 6 * s, a["y"] * H, 200 * s * a["design"].width,
                         P.shade(info["tone"], 0.45))
             ctx.push_group()
+            P.LIGHT["room"] = info["side"]
             P.draw(ctx, a["design"], x * W, fy, s, t, st)
             body = ctx.pop_group()
             ctx.set_source(body)
             ctx.paint()
             _rim(ctx, body, info, s)
+            _room_light(ctx, body, info, x * W, fy, s, a["seated"])
             if a["seated"]:
                 S.desk(ctx, x * W, a["y"] * H, desk_w, info["desk"])
                 scr = self.sc.get("screen") or "blank"
@@ -768,6 +775,31 @@ class _LazySet:
         return self._info
 
 
+def _room_light(ctx, body, info, x, fy, s, seated):
+    """The room's light across a person (21 Dec 2026: flat-lit characters looked pasted onto the painted rooms):
+    brighter on the side the set's light comes from, darker away from it and towards the floor, and a touch of the
+    room's own colour over all of it. Only on the person (their own layer), never outside them."""
+    side, rim, tone = info["side"], info["rim"], info["tone"]
+    dark = tuple(max(0.0, v * 0.35) for v in tone)
+    ctx.save()
+    ctx.set_operator(cairo.OPERATOR_ATOP)
+    g = cairo.LinearGradient(x + side * 170 * s, 0, x - side * 170 * s, 0)  # across: light side -> shadow side
+    g.add_color_stop_rgba(0, *rim, 0.14)
+    g.add_color_stop_rgba(0.55, *rim, 0.0)
+    g.add_color_stop_rgba(1, *dark, 0.24)
+    ctx.set_source(g)
+    ctx.mask(body)
+    if not seated:  # down: the legs sit in the room's shade, the face stays clear
+        v = cairo.LinearGradient(0, fy + 150 * s, 0, fy + 480 * s)
+        v.add_color_stop_rgba(0, *dark, 0.0)
+        v.add_color_stop_rgba(1, *dark, 0.32)
+        ctx.set_source(v)
+        ctx.mask(body)
+    ctx.set_source_rgba(*tone, 0.06)  # the room's colour, lightly
+    ctx.mask(body)
+    ctx.restore()
+
+
 def _rim(ctx, body, info, s):
     """A thin rim of the set's key light just inside the character's outline on the lit side: the silhouette
     pulled back from the light by the outline's width, minus the same pulled back a little further (two small
@@ -816,7 +848,30 @@ def plain_set():
 def _rgb(surf, fw, fh):
     surf.flush()
     a = np.frombuffer(surf.get_data(), np.uint8).reshape(fh, fw, 4)
-    return a[:, :, 2::-1].copy()
+    return grade(a[:, :, 2::-1].copy())
+
+
+_VIGNETTE = {}
+
+
+def grade(img):
+    """One finish over every frame, so the painted room and the drawn people read as one picture (21 Dec 2026):
+    a soft glow around bright things (windows, screens, lamps) and a gentle darkening towards the corners."""
+    try:
+        import cv2
+    except Exception:
+        return img
+    h, w = img.shape[:2]
+    small = cv2.resize(img, (w // 4, h // 4), interpolation=cv2.INTER_AREA)
+    bright = cv2.subtract(small, (175, 175, 175, 0))  # (only what is already bright glows)
+    glow = cv2.GaussianBlur(bright, (0, 0), 9)
+    img = cv2.add(img, cv2.resize(cv2.multiply(glow, (1.6, 1.6, 1.6, 0)), (w, h), interpolation=cv2.INTER_LINEAR))
+    if (w, h) not in _VIGNETTE:
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        r = np.sqrt(((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2) / np.sqrt(2)
+        m = (1.0 - 0.32 * np.clip((r - 0.45) / 0.55, 0, 1) ** 1.6) * 255
+        _VIGNETTE[(w, h)] = cv2.merge([m.astype(np.uint8)] * 3)
+    return cv2.multiply(img, _VIGNETTE[(w, h)], scale=1 / 255)
 
 
 def set_picture(kdir, sid, take=0):

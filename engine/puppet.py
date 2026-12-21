@@ -14,8 +14,14 @@ Units: a head is about 100 units tall; scale = pixels per unit.
 import math
 from dataclasses import dataclass, field
 
-OUTLINE = (0.13, 0.10, 0.13)
-LW = 5.0  # outline width in units
+try:
+    import cairocffi as _cairo
+except Exception:  # (some tests draw without cairo installed under that name)
+    import cairo as _cairo
+cairo_linear = _cairo.LinearGradient
+
+OUTLINE = (0.17, 0.11, 0.10)  # (21 Dec 2026: a warm dark brown, thinner - blends with the painted sets)
+LW = 4.0  # outline width in units
 
 SKIN = [(0.98, 0.86, 0.74), (0.95, 0.78, 0.64), (0.87, 0.67, 0.50), (0.72, 0.52, 0.37), (0.52, 0.36, 0.25)]
 
@@ -43,8 +49,25 @@ def shade(c, k):
     return tuple(max(0.0, min(1.0, v * k)) for v in c)
 
 
+LIGHT = {"side": 1}  # where the room's light comes from, in the character's own (possibly mirrored) drawing space
+
+
 def _fill_stroke(ctx, fill, lw=LW):
-    ctx.set_source_rgb(*fill)
+    """A shape filled with soft light and shade, not one flat colour (21 Dec 2026: flat-coloured people looked
+    pasted onto the painted rooms): lighter towards the light and the top, darker on the far side and underneath,
+    so every face, sleeve and lock of hair reads as round. Then the outline."""
+    x0, y0, x1, y1 = ctx.fill_extents()
+    if x1 - x0 > 6 and y1 - y0 > 6:
+        sd = LIGHT["side"]
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        dx, dy = (x1 - x0) * 0.55 * sd, (y1 - y0) * 0.55
+        g = cairo_linear(cx + dx, cy - dy, cx - dx, cy + dy)
+        g.add_color_stop_rgb(0.0, *shade(fill, 1.15))
+        g.add_color_stop_rgb(0.42, *fill)
+        g.add_color_stop_rgb(1.0, *shade(fill, 0.82))
+        ctx.set_source(g)
+    else:
+        ctx.set_source_rgb(*fill)
     ctx.fill_preserve()
     ctx.set_source_rgb(*OUTLINE)
     ctx.set_line_width(lw)
@@ -696,6 +719,7 @@ HEAD = 1.22  # head scale: big, readable faces
 def draw(ctx, d, x, y, scale, t, st):
     """The character with its face centre at (x, y); its feet are about 470 * scale lower."""
     p = st.pose
+    LIGHT["side"] = LIGHT.get("room", 1) * (1 if st.facing >= 0 else -1)
     ctx.save()
     ctx.translate(x, y)
     ctx.scale(scale * st.facing, scale)

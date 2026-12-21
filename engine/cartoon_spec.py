@@ -3,9 +3,10 @@ from engine.puppet import EMOTIONS, POSES
 
 # where actors are (world fractions): x, feet (or desk top) y, height as a fraction of the frame, seated?
 SPOTS = {
-    "left": (0.27, 0.93, 0.68, False), "right": (0.73, 0.93, 0.68, False), "centre": (0.5, 0.93, 0.70, False),
-    "back_left": (0.36, 0.80, 0.52, False), "back_right": (0.64, 0.80, 0.52, False),
-    "desk": (0.5, 0.74, 0.64, True), "desk_left": (0.30, 0.74, 0.62, True), "desk_right": (0.70, 0.74, 0.62, True),
+    # (21 Dec 2026: people about 15% smaller - they were taller than the painted rooms' doors and windows allowed)
+    "left": (0.27, 0.94, 0.58, False), "right": (0.73, 0.94, 0.58, False), "centre": (0.5, 0.94, 0.60, False),
+    "back_left": (0.36, 0.82, 0.45, False), "back_right": (0.64, 0.82, 0.45, False),
+    "desk": (0.5, 0.78, 0.55, True), "desk_left": (0.30, 0.78, 0.54, True), "desk_right": (0.70, 0.78, 0.54, True),
 }
 DESKS = ("desk", "desk_left", "desk_right")
 LIGHTS = {"night": (0.10, 0.12, 0.32, 0.26), "evening": (0.45, 0.25, 0.15, 0.14), "dim": (0.10, 0.10, 0.18, 0.22),
