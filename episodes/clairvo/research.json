@@ -1,0 +1,3821 @@
+{
+ "version": 2,
+ "subject": "Nick Saraev",
+ "product": "Clairvo",
+ "made": "2026-12-21",
+ "ai": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+ "pages": {
+  "https://nicksaraev.com/about": "primary",
+  "https://nicksaraev.com/nick-saraev-faq": "primary",
+  "https://nicksaraev.com/nick-saraev-press-kit": "primary",
+  "https://nicksaraev.com/author/nickolas": "primary",
+  "https://nicksaraev.com/projects": "primary",
+  "https://nicksaraev.com": "primary",
+  "https://nicksaraev.com/tag/cusp": "primary",
+  "https://nicksaraev.com/rss": "primary",
+  "https://nicksaraev.com/page/2": "primary",
+  "https://nicksaraev.com/tag/building-in-public": "primary",
+  "https://clairvo.ai/about": "primary",
+  "https://nicksaraev.com/2027-roadmap": "primary",
+  "https://nicksaraev.com/insurance-agency-marketing-how-to-run-google-ads-for-your-agency-if-youve-never-run-them-before": "primary",
+  "https://clairvo.ai/product": "primary",
+  "https://podcasthero.de/podcast/nick-saraev-claude-codex-ai-agents-6813881534": "other",
+  "https://www.iheart.com/podcast/341596565": "other",
+  "https://castro.fm/podcast/eb5e65dc-9f44-4d79-a5c3-957960eb147e": "other"
+ },
+ "claims": [
+  {
+   "claim": "Nick Saraev's lifestyle audit",
+   "quote": "A comprehensive audit of my lifestyle",
+   "date": "2024-11-04",
+   "kind": "event",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/author/nickolas",
+   "source": "primary",
+   "strong": true,
+   "id": "C001"
+  },
+  {
+   "claim": "Nick Saraev's approach to productization",
+   "quote": "My approach to productization",
+   "date": "2024-03-15",
+   "kind": "quote",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/author/nickolas",
+   "source": "primary",
+   "strong": true,
+   "id": "C002"
+  },
+  {
+   "claim": "Nick Saraev co-founded LeftClick",
+   "quote": "I co-founded this writing business in 2020.",
+   "date": "2020",
+   "kind": "event",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/projects",
+   "source": "primary",
+   "strong": true,
+   "id": "C003"
+  },
+  {
+   "claim": "LeftClick paired AI models with human editors",
+   "quote": "It paired AI models with human editors and reached about $90,000 in its best month.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/projects",
+   "source": "primary",
+   "strong": true,
+   "id": "C004"
+  },
+  {
+   "claim": "LeftClick reached $90,000 in its best month",
+   "quote": "It paired AI models with human editors and reached about $90,000 in its best month.",
+   "date": "",
+   "kind": "number",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/projects",
+   "source": "primary",
+   "strong": true,
+   "id": "C005"
+  },
+  {
+   "claim": "Nick Saraev worked with Anthropic on a campaign",
+   "quote": "I worked with Anthropic on a campaign promoting Claude Artifacts.",
+   "date": "",
+   "kind": "event",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/projects",
+   "source": "primary",
+   "strong": true,
+   "id": "C006"
+  },
+  {
+   "claim": "Nick Saraev worked with Wix on a promotional campaign",
+   "quote": "I also worked with Wix on a promotional campaign.",
+   "date": "",
+   "kind": "event",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/projects",
+   "source": "primary",
+   "strong": true,
+   "id": "C007"
+  },
+  {
+   "claim": "Nick Saraev taught a seminar for MrBeast’s team",
+   "quote": "I taught a seminar for MrBeast’s team.",
+   "date": "",
+   "kind": "event",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/projects",
+   "source": "primary",
+   "strong": true,
+   "id": "C008"
+  },
+  {
+   "claim": "Nick Saraev earned $38.41 on his first monetized day on YouTube.",
+   "quote": "$38.41 in my first monetized day on YouTube",
+   "date": "",
+   "kind": "event",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "YouTube",
+   "purpose": "monetization",
+   "result": "earned $38.41",
+   "page_date": "2024-02-29",
+   "url": "https://nicksaraev.com/page/2",
+   "source": "primary",
+   "also": [
+    "https://nicksaraev.com/tag/building-in-public"
+   ],
+   "strong": true,
+   "id": "C009"
+  },
+  {
+   "claim": "Nick Saraev shared his next few months of career plans",
+   "quote": "The next few months of my career",
+   "date": "2024-09-03",
+   "kind": "event",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/tag/building-in-public",
+   "source": "primary",
+   "strong": true,
+   "id": "C010"
+  },
+  {
+   "claim": "Nick Saraev learned photography in 16 hours",
+   "quote": "How I Learned Photography in 16 Hours",
+   "date": "2021-02-15",
+   "kind": "event",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/tag/building-in-public",
+   "source": "primary",
+   "strong": true,
+   "id": "C011"
+  },
+  {
+   "claim": "Nick Saraev has a media production company focused on educating people about AI",
+   "quote": "This is what our new media production company will do.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2027",
+   "url": "https://nicksaraev.com/2027-roadmap",
+   "source": "primary",
+   "strong": true,
+   "id": "C012"
+  },
+  {
+   "claim": "Nick Saraev has 5M monthly viewers across social media platforms",
+   "quote": "Right now, across YouTube, Instagram, TikTok, X, LinkedIn, and other platforms, I have ~5M (est) monthly viewers.",
+   "date": "",
+   "kind": "number",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2027",
+   "url": "https://nicksaraev.com/2027-roadmap",
+   "source": "primary",
+   "also": [
+    "https://www.iheart.com/podcast/341596565"
+   ],
+   "strong": true,
+   "id": "C013"
+  },
+  {
+   "claim": "Nick Saraev's content gets 25-30M views per month",
+   "quote": "our content gets far more views, around 25-30M/month",
+   "date": "",
+   "kind": "number",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2027",
+   "url": "https://nicksaraev.com/2027-roadmap",
+   "source": "primary",
+   "strong": true,
+   "id": "C014"
+  },
+  {
+   "claim": "Nick Saraev's audience is primarily male and aged 25-44",
+   "quote": "Primarily male, with ~60% being 25-44.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2027",
+   "url": "https://nicksaraev.com/2027-roadmap",
+   "source": "primary",
+   "strong": true,
+   "id": "C015"
+  },
+  {
+   "claim": "Nick Saraev's audience is primarily from the USA and British Commonwealth",
+   "quote": "Primarily USA and British Commonwealth, with most being English speakers.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2027",
+   "url": "https://nicksaraev.com/2027-roadmap",
+   "source": "primary",
+   "strong": true,
+   "id": "C016"
+  },
+  {
+   "claim": "Nick Saraev's goal is to reach 100M views per month across his brand",
+   "quote": "to reach 100,000,000 views per month across the brand",
+   "date": "",
+   "kind": "goal",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2027",
+   "url": "https://nicksaraev.com/2027-roadmap",
+   "source": "primary",
+   "strong": true,
+   "id": "C017"
+  },
+  {
+   "claim": "Nick Saraev currently generates 34.9M views per month across his channels",
+   "quote": "So adding everything up: 7.5 million + 0.3 million + 0.2 million + 13 million + 6 million + 6 million + 1 million + 0.4 million + 0.5 million = 34.9 million views in the last 30 days.",
+   "date": "",
+   "kind": "number",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2027",
+   "url": "https://nicksaraev.com/2027-roadmap",
+   "source": "primary",
+   "strong": true,
+   "id": "C018"
+  },
+  {
+   "claim": "Scaling 35 accounts to 105 accounts in the near-term",
+   "quote": "As discussed, we are planning on scaling this from 35 -> 105 accounts in the near-term, approximately double our current volume.",
+   "date": "",
+   "kind": "step",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2027",
+   "url": "https://nicksaraev.com/2027-roadmap",
+   "source": "primary",
+   "strong": true,
+   "id": "C019"
+  },
+  {
+   "claim": "Cost of paid advertising for 50M views",
+   "quote": "50 million views is 50,000,000/1,000 -> 50,000 x $10 -> $500,000.",
+   "date": "",
+   "kind": "cost",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "advertising",
+   "purpose": "",
+   "result": "",
+   "page_date": "2027",
+   "url": "https://nicksaraev.com/2027-roadmap",
+   "source": "primary",
+   "strong": true,
+   "id": "C020"
+  },
+  {
+   "claim": "Potential loss per month from paid advertising",
+   "quote": "I will be extremely conservative here and say, despite their help, we still lose ~$250,000/month running traffic to an offer.",
+   "date": "",
+   "kind": "setback",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "advertising",
+   "purpose": "",
+   "result": "",
+   "page_date": "2027",
+   "url": "https://nicksaraev.com/2027-roadmap",
+   "source": "primary",
+   "strong": true,
+   "id": "C021"
+  },
+  {
+   "claim": "CPMs for clipping campaigns",
+   "quote": "CPMs of around $1.50.",
+   "date": "",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "clipping campaigns",
+   "purpose": "",
+   "result": "",
+   "page_date": "2027",
+   "url": "https://nicksaraev.com/2027-roadmap",
+   "source": "primary",
+   "strong": true,
+   "id": "C022"
+  },
+  {
+   "claim": "Views from non-podcast collaborations",
+   "quote": "I can likely drum up at least a few million views from this, let's say 5 mil.",
+   "date": "",
+   "kind": "event",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "non-podcast collaborations",
+   "purpose": "",
+   "result": "",
+   "page_date": "2027",
+   "url": "https://nicksaraev.com/2027-roadmap",
+   "source": "primary",
+   "strong": true,
+   "id": "C023"
+  },
+  {
+   "claim": "Nick Saraev plans to post six trial reels per day",
+   "quote": "Post six trial reels per day; two new stories in two styles each.",
+   "date": "",
+   "kind": "step",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2027",
+   "url": "https://nicksaraev.com/2027-roadmap",
+   "source": "primary",
+   "strong": true,
+   "id": "C024"
+  },
+  {
+   "claim": "Nick Saraev aims to increase his Instagram views to 34M",
+   "quote": "Assuming 17M x 2 → 34M.",
+   "date": "",
+   "kind": "quote",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2027",
+   "url": "https://nicksaraev.com/2027-roadmap",
+   "source": "primary",
+   "strong": true,
+   "id": "C025"
+  },
+  {
+   "claim": "Nick Saraev's current content creation cost is one minute per video",
+   "quote": "right now, the content “costs” me perhaps one minute per video",
+   "date": "",
+   "kind": "quote",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2027",
+   "url": "https://nicksaraev.com/2027-roadmap",
+   "source": "primary",
+   "strong": true,
+   "id": "C026"
+  },
+  {
+   "claim": "Nick Saraev plans to scale up Network account volume to 105 accounts",
+   "quote": "We should be able to get to 105 accounts—around 3x our current—before the end of the year.",
+   "date": "",
+   "kind": "step",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2027",
+   "url": "https://nicksaraev.com/2027-roadmap",
+   "source": "primary",
+   "strong": true,
+   "id": "C027"
+  },
+  {
+   "claim": "Nick Saraev plans to increase posting frequency across platforms",
+   "quote": "increase posting frequency across the board, to achieve 1x/day on my main YouTube, 2x/day on Keystone Instagram, and 10x/day on X.",
+   "date": "",
+   "kind": "step",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2027",
+   "url": "https://nicksaraev.com/2027-roadmap",
+   "source": "primary",
+   "strong": true,
+   "id": "C028"
+  },
+  {
+   "claim": "Nick Saraev plans to crosspost X to YouTube",
+   "quote": "Ensure X gets crossposted to every single time I post on the main YouTube, regardless of what I am posting",
+   "date": "",
+   "kind": "step",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2027",
+   "url": "https://nicksaraev.com/2027-roadmap",
+   "source": "primary",
+   "strong": true,
+   "id": "C029"
+  },
+  {
+   "claim": "Nick Saraev previously gained ~1M views by cross-posting YouTube videos as native X videos",
+   "quote": "This yielded me ~1M additional views in the last 45d or so and takes virtually no additional time.",
+   "date": "",
+   "kind": "quote",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2027",
+   "url": "https://nicksaraev.com/2027-roadmap",
+   "source": "primary",
+   "strong": true,
+   "id": "C030"
+  },
+  {
+   "claim": "Nick Saraev is exploring posting content on Snapchat Spotlight",
+   "quote": "All Instagram Reels to Snapchat Spotlight. Post without other platforms' watermarks. 0.2M to 3M.",
+   "date": "",
+   "kind": "step",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Snapchat Spotlight",
+   "purpose": "posting content",
+   "result": "",
+   "page_date": "2027",
+   "url": "https://nicksaraev.com/2027-roadmap",
+   "source": "primary",
+   "also": [
+    "https://nicksaraev.com/2027-roadmap"
+   ],
+   "strong": true,
+   "id": "C031"
+  },
+  {
+   "claim": "Nick Saraev plans to post video podcasts on Spotify",
+   "quote": "All three shows to Spotify as video podcasts. 75K to 0.5M.",
+   "date": "",
+   "kind": "step",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Spotify",
+   "purpose": "posting video podcasts",
+   "result": "",
+   "page_date": "2027",
+   "url": "https://nicksaraev.com/2027-roadmap",
+   "source": "primary",
+   "strong": true,
+   "id": "C032"
+  },
+  {
+   "claim": "Insurance marketing isn't straightforward due to regulations and conventions",
+   "quote": "insurance marketing isn’t as straightforward as most people think. There are regulations. Conventions. Ways of doing business that make most insurance agents think Google Ads is a waste of time and money.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2019-11-12",
+   "url": "https://nicksaraev.com/insurance-agency-marketing-how-to-run-google-ads-for-your-agency-if-youve-never-run-them-before",
+   "source": "primary",
+   "strong": true,
+   "id": "C033"
+  },
+  {
+   "claim": "Google Ads can generate a 3-5x return on ad spend (ROAS) for insurance clients",
+   "quote": "I more or less set up the following exact campaign for every insurance agency I work with, and it has a 90% success rate of generating a 3–5x return on ad spend (ROAS).",
+   "date": "",
+   "kind": "result",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Google Ads",
+   "purpose": "generate leads for insurance clients",
+   "result": "3-5x ROAS",
+   "page_date": "2019-11-12",
+   "url": "https://nicksaraev.com/insurance-agency-marketing-how-to-run-google-ads-for-your-agency-if-youve-never-run-them-before",
+   "source": "primary",
+   "strong": true,
+   "id": "C034"
+  },
+  {
+   "claim": "A conversion-rate-optimized website is required for Google Ads campaign",
+   "quote": "a somewhat [conversion-rate-optimized website](https://blog.hubspot.com/marketing/conversion-rate-optimization-guide?ref=nicksaraev.com) (doesn’t have to be perfect)",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "website",
+   "purpose": "optimize conversion rate",
+   "result": "",
+   "page_date": "2019-11-12",
+   "url": "https://nicksaraev.com/insurance-agency-marketing-how-to-run-google-ads-for-your-agency-if-youve-never-run-them-before",
+   "source": "primary",
+   "strong": true,
+   "id": "C035"
+  },
+  {
+   "claim": "Digital marketing budget of $500-$1000 per month is recommended",
+   "quote": "a digital marketing budget of between $500-$1000 per month",
+   "date": "",
+   "kind": "cost",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2019-11-12",
+   "url": "https://nicksaraev.com/insurance-agency-marketing-how-to-run-google-ads-for-your-agency-if-youve-never-run-them-before",
+   "source": "primary",
+   "strong": true,
+   "id": "C036"
+  },
+  {
+   "claim": "Create an Ads account and link payment methods",
+   "quote": "1. Create an Ads account. See here for a step-by-step guide by Google. Link payment methods.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Google Ads",
+   "purpose": "create Ads account",
+   "result": "",
+   "page_date": "2019-11-12",
+   "url": "https://nicksaraev.com/insurance-agency-marketing-how-to-run-google-ads-for-your-agency-if-youve-never-run-them-before",
+   "source": "primary",
+   "strong": true,
+   "id": "C037"
+  },
+  {
+   "claim": "Calculate lifetime value (LTV) of an average customer",
+   "quote": "Calculate the lifetime value (LTV) of an average customer for the service you named in Step 4.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "calculate LTV",
+   "result": "",
+   "page_date": "2019-11-12",
+   "url": "https://nicksaraev.com/insurance-agency-marketing-how-to-run-google-ads-for-your-agency-if-youve-never-run-them-before",
+   "source": "primary",
+   "strong": true,
+   "id": "C038"
+  },
+  {
+   "claim": "Use formula to set daily budget",
+   "quote": "Set a daily budget using the following formula: **0.0231** x **(LTV).**",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "set daily budget",
+   "result": "",
+   "page_date": "2019-11-12",
+   "url": "https://nicksaraev.com/insurance-agency-marketing-how-to-run-google-ads-for-your-agency-if-youve-never-run-them-before",
+   "source": "primary",
+   "strong": true,
+   "id": "C039"
+  },
+  {
+   "claim": "Optimize ads every 5-7 days",
+   "quote": "Once every five to seven days, check back on ad results and optimize.",
+   "date": "",
+   "kind": "step",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Google Ads",
+   "purpose": "optimize ads",
+   "result": "",
+   "page_date": "2019-11-12",
+   "url": "https://nicksaraev.com/insurance-agency-marketing-how-to-run-google-ads-for-your-agency-if-youve-never-run-them-before",
+   "source": "primary",
+   "strong": true,
+   "id": "C040"
+  },
+  {
+   "claim": "Nick Saraev is an entrepreneur and educator based in British Columbia, Canada",
+   "quote": "Nick Saraev is an entrepreneur and educator based in British Columbia, Canada",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/about",
+   "source": "primary",
+   "strong": true,
+   "id": "C041"
+  },
+  {
+   "claim": "Nick Saraev graduated from Simon Fraser University with a degree in behavioral neuroscience",
+   "quote": "He graduated from Simon Fraser University with a degree in behavioral neuroscience.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/about",
+   "source": "primary",
+   "strong": true,
+   "id": "C042"
+  },
+  {
+   "claim": "Nick Saraev co-founded the writing agency 1SecondCopy",
+   "quote": "Nick co-founded the writing agency 1SecondCopy",
+   "date": "",
+   "kind": "event",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/about",
+   "source": "primary",
+   "strong": true,
+   "id": "C043"
+  },
+  {
+   "claim": "1SecondCopy had a month with around $90,000",
+   "quote": "1SecondCopy had a month around $90,000.",
+   "date": "",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/about",
+   "source": "primary",
+   "strong": true,
+   "id": "C044"
+  },
+  {
+   "claim": "LeftClick reached about $72,000 in a different month",
+   "quote": "LeftClick reached about $72,000 in a different month.",
+   "date": "",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/about",
+   "source": "primary",
+   "strong": true,
+   "id": "C045"
+  },
+  {
+   "claim": "About 12,000 people have joined the Maker School community since it opened",
+   "quote": "About 12,000 people have joined the community since it opened.",
+   "date": "",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Maker School",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/about",
+   "source": "primary",
+   "also": [
+    "https://nicksaraev.com/nick-saraev-faq",
+    "https://nicksaraev.com/nick-saraev-press-kit",
+    "https://nicksaraev.com"
+   ],
+   "strong": true,
+   "id": "C046"
+  },
+  {
+   "claim": "Nick Saraev is a Bulgarian-Canadian entrepreneur and AI educator.",
+   "quote": "Nick Saraev is a Bulgarian-Canadian entrepreneur and AI educator.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/nick-saraev-faq",
+   "source": "primary",
+   "also": [
+    "https://nicksaraev.com/nick-saraev-press-kit"
+   ],
+   "strong": true,
+   "id": "C047"
+  },
+  {
+   "claim": "He is the founder of LeftClick, an AI automation and growth consultancy, and Maker School, an AI community on Skool.",
+   "quote": "He is the founder of LeftClick, an AI automation and growth consultancy, and Maker School, an AI community on Skool.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Skool",
+   "purpose": "host the Maker School AI community",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/nick-saraev-faq",
+   "source": "primary",
+   "strong": true,
+   "id": "C048"
+  },
+  {
+   "claim": "He teaches people how to build and sell AI automation systems.",
+   "quote": "He teaches people how to build and sell AI automation systems.",
+   "date": "",
+   "kind": "step",
+   "phase": "audience",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/nick-saraev-faq",
+   "source": "primary",
+   "also": [
+    "https://nicksaraev.com/nick-saraev-press-kit"
+   ],
+   "strong": true,
+   "id": "C049"
+  },
+  {
+   "claim": "Around five million people watch his content each month across his channels.",
+   "quote": "Around five million people watch his content each month across his channels.",
+   "date": "",
+   "kind": "result",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "high monthly audience",
+   "page_date": "",
+   "url": "https://nicksaraev.com/nick-saraev-faq",
+   "source": "primary",
+   "also": [
+    "https://nicksaraev.com/nick-saraev-press-kit",
+    "https://nicksaraev.com"
+   ],
+   "strong": true,
+   "id": "C050"
+  },
+  {
+   "claim": "His videos have more than 200 million views across his channels.",
+   "quote": "His videos have more than 200 million views across his channels.",
+   "date": "",
+   "kind": "result",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "large cumulative view count",
+   "page_date": "",
+   "url": "https://nicksaraev.com/nick-saraev-faq",
+   "source": "primary",
+   "strong": true,
+   "id": "C051"
+  },
+  {
+   "claim": "Nick Saraev was born in February 1996, making him 30 years old.",
+   "quote": "Nick Saraev was born in February 1996, making him 30 years old.",
+   "date": "1996-02",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/nick-saraev-faq",
+   "source": "primary",
+   "strong": true,
+   "id": "C052"
+  },
+  {
+   "claim": "He is Bulgarian-Canadian and based in British Columbia, Canada.",
+   "quote": "He is Bulgarian-Canadian and based in British Columbia, Canada.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/nick-saraev-faq",
+   "source": "primary",
+   "strong": true,
+   "id": "C053"
+  },
+  {
+   "claim": "Nick founded Maker School to teach people how to build and sell AI systems.",
+   "quote": "Nick founded Maker School to teach people how to build and sell AI systems.",
+   "date": "",
+   "kind": "step",
+   "phase": "first_product",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/nick-saraev-faq",
+   "source": "primary",
+   "also": [
+    "https://nicksaraev.com"
+   ],
+   "strong": true,
+   "id": "C054"
+  },
+  {
+   "claim": "LeftClick (LeftClick AI) is an AI automation and growth consultancy for B2B companies, founded by Nick Saraev in 2022.",
+   "quote": "LeftClick (LeftClick AI) is an AI automation and growth consultancy for B2B companies, founded by Nick Saraev in 2022.",
+   "date": "2022",
+   "kind": "step",
+   "phase": "first_product",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/nick-saraev-faq",
+   "source": "primary",
+   "strong": true,
+   "id": "C055"
+  },
+  {
+   "claim": "It builds custom AI systems that generate leads, close deals, and scale operations.",
+   "quote": "It builds custom AI systems that generate leads, close deals, and scale operations.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "custom AI systems",
+   "purpose": "generate leads, close deals, scale operations",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/nick-saraev-faq",
+   "source": "primary",
+   "strong": true,
+   "id": "C056"
+  },
+  {
+   "claim": "Nick publishes free tutorials on YouTube and teaches in Maker School.",
+   "quote": "Yes. Nick publishes free tutorials on YouTube and teaches in Maker School.",
+   "date": "",
+   "kind": "step",
+   "phase": "audience",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "YouTube",
+   "purpose": "publish free tutorials",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/nick-saraev-faq",
+   "source": "primary",
+   "strong": true,
+   "id": "C057"
+  },
+  {
+   "claim": "LeftClick publishes case studies of its work with clients.",
+   "quote": "LeftClick publishes case studies of its work with clients.",
+   "date": "",
+   "kind": "step",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "share client results",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/nick-saraev-faq",
+   "source": "primary",
+   "strong": true,
+   "id": "C058"
+  },
+  {
+   "claim": "Nick Saraev's personal net worth is not publicly disclosed.",
+   "quote": "Nick Saraev's personal net worth is not publicly disclosed.",
+   "date": "",
+   "kind": "quote",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/nick-saraev-faq",
+   "source": "primary",
+   "strong": true,
+   "id": "C059"
+  },
+  {
+   "claim": "His companies (LeftClick, Maker School, and 1SecondCopy) have collectively generated millions of dollars in revenue.",
+   "quote": "What is public is that his companies (LeftClick, Maker School, and 1SecondCopy) have collectively generated millions of dollars in revenue.",
+   "date": "",
+   "kind": "number",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "millions of dollars revenue",
+   "page_date": "",
+   "url": "https://nicksaraev.com/nick-saraev-faq",
+   "source": "primary",
+   "strong": true,
+   "id": "C060"
+  },
+  {
+   "claim": "He can be followed on YouTube, Instagram, X/Twitter, LinkedIn, and Skool (Maker School).",
+   "quote": "On YouTube (@nicksaraev), Instagram (@nick_saraev), X/Twitter (@nicksaraev), LinkedIn, and Skool (Maker School).",
+   "date": "",
+   "kind": "channel",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "YouTube, Instagram, X/Twitter, LinkedIn, Skool",
+   "purpose": "social media presence",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/nick-saraev-faq",
+   "source": "primary",
+   "strong": true,
+   "id": "C061"
+  },
+  {
+   "claim": "Nick Saraev graduated from Simon Fraser University",
+   "quote": "Nick Saraev graduated from Simon Fraser University with a degree in behavioral neuroscience.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/nick-saraev-press-kit",
+   "source": "primary",
+   "strong": true,
+   "id": "C062"
+  },
+  {
+   "claim": "Founder of LeftClick and Maker School",
+   "quote": "founder of LeftClick and Maker School",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/nick-saraev-press-kit",
+   "source": "primary",
+   "strong": true,
+   "id": "C063"
+  },
+  {
+   "claim": "Nearly 700,000 YouTube subscribers",
+   "quote": "Nearly 700,000 YouTube subscribers and over 200 million views across his channels",
+   "date": "",
+   "kind": "number",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "YouTube",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/nick-saraev-press-kit",
+   "source": "primary",
+   "strong": true,
+   "id": "C064"
+  },
+  {
+   "claim": "Over 200 million views across his channels",
+   "quote": "Nearly 700,000 YouTube subscribers and over 200 million views across his channels",
+   "date": "",
+   "kind": "number",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/nick-saraev-press-kit",
+   "source": "primary",
+   "strong": true,
+   "id": "C065"
+  },
+  {
+   "claim": "Based in British Columbia, Canada",
+   "quote": "Bulgarian-Canadian, based in British Columbia",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/nick-saraev-press-kit",
+   "source": "primary",
+   "strong": true,
+   "id": "C066"
+  },
+  {
+   "claim": "Co-founded 1SecondCopy and LeftClick",
+   "quote": "He co-founded 1SecondCopy and LeftClick, then started Maker School.",
+   "date": "",
+   "kind": "event",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/nick-saraev-press-kit",
+   "source": "primary",
+   "strong": true,
+   "id": "C067"
+  },
+  {
+   "claim": "Started Maker School",
+   "quote": "He co-founded 1SecondCopy and LeftClick, then started Maker School.",
+   "date": "",
+   "kind": "event",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/nick-saraev-press-kit",
+   "source": "primary",
+   "strong": true,
+   "id": "C068"
+  },
+  {
+   "claim": "Nick Saraev's author page",
+   "quote": "Everything Nick has written here, newest first.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/author/nickolas",
+   "source": "primary",
+   "strong": true,
+   "id": "C069"
+  },
+  {
+   "claim": "Nick Saraev's roadmap for 2027",
+   "quote": "2027 roadmap",
+   "date": "2026",
+   "kind": "event",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/author/nickolas",
+   "source": "primary",
+   "strong": true,
+   "id": "C070"
+  },
+  {
+   "claim": "The next leg of Nick Saraev's journey",
+   "quote": "The next leg",
+   "date": "2026-03-29",
+   "kind": "event",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/author/nickolas",
+   "source": "primary",
+   "strong": true,
+   "id": "C071"
+  },
+  {
+   "claim": "Nick Saraev's plans for the next few months",
+   "quote": "Next few months",
+   "date": "2025-11-19",
+   "kind": "event",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/author/nickolas",
+   "source": "primary",
+   "strong": true,
+   "id": "C072"
+  },
+  {
+   "claim": "Nick Saraev's goals and thoughts for 2025",
+   "quote": "Thoughts, goals, and actionables for 2025",
+   "date": "2024-12-26",
+   "kind": "event",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/author/nickolas",
+   "source": "primary",
+   "also": [
+    "https://nicksaraev.com/tag/building-in-public"
+   ],
+   "strong": true,
+   "id": "C073"
+  },
+  {
+   "claim": "Maker School has about 12,000 members",
+   "quote": "Maker School teaches people how to build, sell, and deliver AI automation services. About 12,000 people have joined since it opened.",
+   "date": "",
+   "kind": "number",
+   "phase": "background",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/projects",
+   "source": "primary",
+   "strong": true,
+   "id": "C074"
+  },
+  {
+   "claim": "Nick Saraev teaches people how to build and sell systems with AI",
+   "quote": "Nick Saraev teaches people how to build and sell systems with AI",
+   "date": "",
+   "kind": "background",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com",
+   "source": "primary",
+   "strong": true,
+   "id": "C075"
+  },
+  {
+   "claim": "He shares free tutorials on YouTube and Instagram",
+   "quote": "He shares free tutorials on YouTube and Instagram",
+   "date": "",
+   "kind": "channel",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com",
+   "source": "primary",
+   "strong": true,
+   "id": "C076"
+  },
+  {
+   "claim": "He also co-founded LeftClick, an AI automation consultancy",
+   "quote": "He also co-founded LeftClick, an AI automation consultancy",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com",
+   "source": "primary",
+   "strong": true,
+   "id": "C077"
+  },
+  {
+   "claim": "He has written here since 2018 about AI, business and self-improvement",
+   "quote": "He has written here since 2018 about AI, business and self-improvement",
+   "date": "2018",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com",
+   "source": "primary",
+   "strong": true,
+   "id": "C078"
+  },
+  {
+   "claim": "He lives in British Columbia, Canada",
+   "quote": "He lives in British Columbia, Canada",
+   "date": "",
+   "kind": "background",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com",
+   "source": "primary",
+   "strong": true,
+   "id": "C079"
+  },
+  {
+   "claim": "The Cusp Newsletter",
+   "quote": "The Cusp Newsletter",
+   "date": "",
+   "kind": "background",
+   "phase": "background",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/tag/cusp",
+   "source": "primary",
+   "strong": true,
+   "id": "C080"
+  },
+  {
+   "claim": "Nick Saraev writes about AI and its impact on various industries",
+   "quote": "ChatGPT scores 70% on a sample United States Medical Licensing Exam",
+   "date": "2022-12-15",
+   "kind": "event",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/tag/cusp",
+   "source": "primary",
+   "also": [
+    "https://nicksaraev.com/tag/cusp",
+    "https://nicksaraev.com/tag/cusp",
+    "https://nicksaraev.com/tag/cusp",
+    "https://nicksaraev.com/tag/cusp",
+    "https://nicksaraev.com/tag/cusp"
+   ],
+   "strong": true,
+   "id": "C081"
+  },
+  {
+   "claim": "Nick Saraev's personal blog posts",
+   "quote": "Sat, 05 Dec 2026 02:55:00 GMT",
+   "date": "",
+   "kind": "event",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/rss",
+   "source": "primary",
+   "strong": true,
+   "id": "C082"
+  },
+  {
+   "claim": "List of blog posts by Nick Saraev",
+   "quote": "https://nicksaraev.com/rss",
+   "date": "",
+   "kind": "tool",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "RSS feed",
+   "purpose": "List of blog posts",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/rss",
+   "source": "primary",
+   "also": [
+    "https://nicksaraev.com/rss"
+   ],
+   "strong": true,
+   "id": "C083"
+  },
+  {
+   "claim": "Roadmap for 2027",
+   "quote": "https://nicksaraev.com/2027-roadmap/",
+   "date": "2026-12-05",
+   "kind": "step",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/rss",
+   "source": "primary",
+   "strong": true,
+   "id": "C084"
+  },
+  {
+   "claim": "The next leg of the journey",
+   "quote": "https://nicksaraev.com/the-next-leg/",
+   "date": "2026-03-29",
+   "kind": "step",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/rss",
+   "source": "primary",
+   "strong": true,
+   "id": "C085"
+  },
+  {
+   "claim": "Plans for the next few months",
+   "quote": "https://nicksaraev.com/next-few-months/",
+   "date": "2025-11-19",
+   "kind": "step",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/rss",
+   "source": "primary",
+   "strong": true,
+   "id": "C086"
+  },
+  {
+   "claim": "How-to guides and articles",
+   "quote": "how-to-actually-use-netlify-forms-with-nuxtjs/",
+   "date": "2021-02-05",
+   "kind": "tool",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Netlify forms",
+   "purpose": "use with NuxtJS",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/rss",
+   "source": "primary",
+   "strong": true,
+   "id": "C087"
+  },
+  {
+   "claim": "Learning photography",
+   "quote": "how-i-learned-photography-in-16-hours/",
+   "date": "2021-02-16",
+   "kind": "step",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/rss",
+   "source": "primary",
+   "strong": true,
+   "id": "C088"
+  },
+  {
+   "claim": "Negotiation guides",
+   "quote": "how-to-negotiate-on-craigslist-get-what-you-want-every-time/",
+   "date": "2021-01-11",
+   "kind": "tool",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Craigslist",
+   "purpose": "negotiation",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/rss",
+   "source": "primary",
+   "strong": true,
+   "id": "C089"
+  },
+  {
+   "claim": "Skillshare review",
+   "quote": "skillshare-worth-it-in-2020/",
+   "date": "2020-10-23",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Skillshare",
+   "purpose": "review",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/rss",
+   "source": "primary",
+   "strong": true,
+   "id": "C090"
+  },
+  {
+   "claim": "AI and technology articles",
+   "quote": "stylegan2-gpt3-duplex-replika-theres-no-going-back/",
+   "date": "2020-10-21",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/rss",
+   "source": "primary",
+   "strong": true,
+   "id": "C091"
+  },
+  {
+   "claim": "Brain hacking",
+   "quote": "brain-hacking-is-now-a-hobby/",
+   "date": "2020-04-15",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/rss",
+   "source": "primary",
+   "strong": true,
+   "id": "C092"
+  },
+  {
+   "claim": "Neurotechnology devices",
+   "quote": "the-top-neurotechnology-devices-of-2020/",
+   "date": "2020-03-25",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/rss",
+   "source": "primary",
+   "strong": true,
+   "id": "C093"
+  },
+  {
+   "claim": "Longevity and immortality",
+   "quote": "when-will-immortality-be-possible/",
+   "date": "2019-11-22",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/rss",
+   "source": "primary",
+   "strong": true,
+   "id": "C094"
+  },
+  {
+   "claim": "Personal development",
+   "quote": "how-to-become-smarter/",
+   "date": "2019-11-13",
+   "kind": "step",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/rss",
+   "source": "primary",
+   "strong": true,
+   "id": "C095"
+  },
+  {
+   "claim": "Nick Saraev wrote about various topics including long-termism, expected value, and AI automation.",
+   "quote": "Building internet statues",
+   "date": "",
+   "kind": "event",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2024-02-29",
+   "url": "https://nicksaraev.com/page/2",
+   "source": "primary",
+   "strong": true,
+   "id": "C096"
+  },
+  {
+   "claim": "Nick Saraev discussed expected value and choosing the right things to work on.",
+   "quote": "Expected value & how to choose the right things to work on",
+   "date": "",
+   "kind": "event",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2024-02-29",
+   "url": "https://nicksaraev.com/page/2",
+   "source": "primary",
+   "strong": true,
+   "id": "C097"
+  },
+  {
+   "claim": "Nick Saraev discussed cold leads and their financial potential.",
+   "quote": "Cold leads suck—but they make you a lot of money",
+   "date": "",
+   "kind": "event",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2024-02-29",
+   "url": "https://nicksaraev.com/page/2",
+   "source": "primary",
+   "strong": true,
+   "id": "C098"
+  },
+  {
+   "claim": "Nick Saraev emphasized minimizing friction.",
+   "quote": "Focus on minimizing friction",
+   "date": "2024-02-29",
+   "kind": "event",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2024-02-29",
+   "url": "https://nicksaraev.com/page/2",
+   "source": "primary",
+   "strong": true,
+   "id": "C099"
+  },
+  {
+   "claim": "Nick Saraev shared his goals, motivations, and history.",
+   "quote": "Goals, motivations, and history",
+   "date": "2023-11-27",
+   "kind": "event",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2024-02-29",
+   "url": "https://nicksaraev.com/page/2",
+   "source": "primary",
+   "also": [
+    "https://nicksaraev.com/tag/building-in-public"
+   ],
+   "strong": true,
+   "id": "C100"
+  },
+  {
+   "claim": "ChatGPT scored 70% on a sample United States Medical Licensing Exam.",
+   "quote": "ChatGPT scores 70% on a sample United States Medical Licensing Exam",
+   "date": "2022-12-15",
+   "kind": "event",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "ChatGPT",
+   "purpose": "testing",
+   "result": "scored 70%",
+   "page_date": "2024-02-29",
+   "url": "https://nicksaraev.com/page/2",
+   "source": "primary",
+   "strong": true,
+   "id": "C101"
+  },
+  {
+   "claim": "Nick Saraev discussed the end of the knowledge economy.",
+   "quote": "Our knowledge economy is swiftly coming to an end",
+   "date": "2022-12-08",
+   "kind": "event",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2024-02-29",
+   "url": "https://nicksaraev.com/page/2",
+   "source": "primary",
+   "strong": true,
+   "id": "C102"
+  },
+  {
+   "claim": "GPT-3.5 was released and impacted content companies.",
+   "quote": "GPT-3.5 released, content companies reeling",
+   "date": "2022-12-01",
+   "kind": "event",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "GPT-3.5",
+   "purpose": "content generation",
+   "result": "impacted content companies",
+   "page_date": "2024-02-29",
+   "url": "https://nicksaraev.com/page/2",
+   "source": "primary",
+   "strong": true,
+   "id": "C103"
+  },
+  {
+   "claim": "AI-generated stock photos may replace Shutterstock and Getty.",
+   "quote": "AI-generated stock photos set to dethrone Shutterstock & Getty",
+   "date": "2022-11-24",
+   "kind": "event",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "AI-generated stock photos",
+   "purpose": "replacing traditional stock photos",
+   "result": "",
+   "page_date": "2024-02-29",
+   "url": "https://nicksaraev.com/page/2",
+   "source": "primary",
+   "strong": true,
+   "id": "C104"
+  },
+  {
+   "claim": "Nick Saraev discussed generating personal metaverse environments.",
+   "quote": "Generate your own personal metaverse in seconds",
+   "date": "2022-11-17",
+   "kind": "event",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2024-02-29",
+   "url": "https://nicksaraev.com/page/2",
+   "source": "primary",
+   "strong": true,
+   "id": "C105"
+  },
+  {
+   "claim": "AI may impact the music industry.",
+   "quote": "AI killed the piano star",
+   "date": "2022-11-09",
+   "kind": "event",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "AI",
+   "purpose": "music generation",
+   "result": "",
+   "page_date": "2024-02-29",
+   "url": "https://nicksaraev.com/page/2",
+   "source": "primary",
+   "strong": true,
+   "id": "C106"
+  },
+  {
+   "claim": "Nick Saraev discussed building long-term projects",
+   "quote": "Building internet statues",
+   "date": "2024-03-08",
+   "kind": "event",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://nicksaraev.com/tag/building-in-public",
+   "source": "primary",
+   "strong": true,
+   "id": "C107"
+  },
+  {
+   "claim": "Founded by veterans in semiconductor metrology and machine learning",
+   "quote": "Founded by veterans in semiconductor metrology and machine learning",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://clairvo.ai/about",
+   "source": "primary",
+   "strong": true,
+   "id": "C108"
+  },
+  {
+   "claim": "One conviction: AI should augment operator expertise, not replace it",
+   "quote": "One conviction: AI should augment operator expertise, not replace it",
+   "date": "",
+   "kind": "quote",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://clairvo.ai/about",
+   "source": "primary",
+   "strong": true,
+   "id": "C109"
+  },
+  {
+   "claim": "Spun out from a TEM metrology research project",
+   "quote": "Spun out from a TEM metrology research project",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://clairvo.ai/about",
+   "source": "primary",
+   "strong": true,
+   "id": "C110"
+  },
+  {
+   "claim": "First commit to the SEMI AI Platform",
+   "quote": "First commit to the SEMI AI Platform",
+   "date": "",
+   "kind": "event",
+   "phase": "first_product",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://clairvo.ai/about",
+   "source": "primary",
+   "strong": true,
+   "id": "C111"
+  },
+  {
+   "claim": "Pilot deployed at a Tier-1 Asian foundry",
+   "quote": "Pilot deployed at a Tier-1 Asian foundry",
+   "date": "",
+   "kind": "event",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://clairvo.ai/about",
+   "source": "primary",
+   "strong": true,
+   "id": "C112"
+  },
+  {
+   "claim": "Recipe-based measurement cuts per-case cycle time by ~50%",
+   "quote": "Recipe-based measurement cuts per-case cycle time by ~50%",
+   "date": "",
+   "kind": "result",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "cycle time reduction",
+   "page_date": "",
+   "url": "https://clairvo.ai/about",
+   "source": "primary",
+   "strong": true,
+   "id": "C113"
+  },
+  {
+   "claim": "TEM Auto-Measurement reaches general availability with four named AI capabilities and on-prem license manager",
+   "quote": "TEM Auto-Measurement reaches general availability with four named AI capabilities and on-prem license manager",
+   "date": "",
+   "kind": "event",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://clairvo.ai/about",
+   "source": "primary",
+   "strong": true,
+   "id": "C114"
+  },
+  {
+   "claim": "Roadmap expands to SEM, FIB, and X-ray metrology under the same platform shell",
+   "quote": "Roadmap expands to SEM, FIB, and X-ray metrology under the same platform shell",
+   "date": "",
+   "kind": "event",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://clairvo.ai/about",
+   "source": "primary",
+   "strong": true,
+   "id": "C115"
+  },
+  {
+   "claim": "If a measurement is off by a nanometer, it's wrong",
+   "quote": "If a measurement is off by a nanometer, it's wrong",
+   "date": "",
+   "kind": "quote",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://clairvo.ai/about",
+   "source": "primary",
+   "strong": true,
+   "id": "C116"
+  },
+  {
+   "claim": "Numbers come first",
+   "quote": "Numbers come first",
+   "date": "",
+   "kind": "quote",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://clairvo.ai/about",
+   "source": "primary",
+   "strong": true,
+   "id": "C117"
+  },
+  {
+   "claim": "Your samples never leave your network",
+   "quote": "Your samples never leave your network",
+   "date": "",
+   "kind": "quote",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://clairvo.ai/about",
+   "source": "primary",
+   "strong": true,
+   "id": "C118"
+  },
+  {
+   "claim": "We will never ask you to upload them",
+   "quote": "We will never ask you to upload them",
+   "date": "",
+   "kind": "quote",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://clairvo.ai/about",
+   "source": "primary",
+   "strong": true,
+   "id": "C119"
+  },
+  {
+   "claim": "We're metrologists who happen to write software",
+   "quote": "We're metrologists who happen to write software",
+   "date": "",
+   "kind": "quote",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://clairvo.ai/about",
+   "source": "primary",
+   "strong": true,
+   "id": "C120"
+  },
+  {
+   "claim": "We earn trust one recipe at a time",
+   "quote": "We earn trust one recipe at a time",
+   "date": "",
+   "kind": "quote",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://clairvo.ai/about",
+   "source": "primary",
+   "strong": true,
+   "id": "C121"
+  },
+  {
+   "claim": "The platform runs entirely in the customer’s network with client‑side ONNX and on‑prem Keycloak SSO, keeping samples in the lab.",
+   "quote": "Runs entirely in your network. Client-side ONNX, on-prem license, Keycloak SSO. Samples stay in the lab.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "ONNX Runtime, Keycloak",
+   "purpose": "client‑side inference and single sign‑on authentication",
+   "result": "Samples stay in the lab",
+   "page_date": "",
+   "url": "https://clairvo.ai/product",
+   "source": "primary",
+   "strong": true,
+   "id": "C122"
+  },
+  {
+   "claim": "Users can choose between Deep Template Match, ORB, SIFT, or Deep Learning algorithms, or let the AI automatically route the best one.",
+   "quote": "Deep Template Match, ORB, SIFT, or Deep Learning — pick the algorithm or let AI route",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Deep Template Match, ORB Feature, SIFT Feature, Deep Learning",
+   "purpose": "pattern matching in TEM images",
+   "result": "",
+   "page_date": "",
+   "url": "https://clairvo.ai/product",
+   "source": "primary",
+   "strong": true,
+   "id": "C123"
+  },
+  {
+   "claim": "Operators define a single reference pattern and ClairvoAI scans the whole image with one of four matching algorithms, surfacing every matched candidate with confidence scores.",
+   "quote": "Operators define a single reference pattern. ClairvoAI scans the entire image with one of four matching algorithms and surfaces every matched candidate with confidence scores.",
+   "date": "",
+   "kind": "step",
+   "phase": "first_product",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "Surfaces every matched candidate with confidence scores",
+   "page_date": "",
+   "url": "https://clairvo.ai/product",
+   "source": "primary",
+   "strong": true,
+   "id": "C124"
+  },
+  {
+   "claim": "ClairvoAI auto‑adjusts measurement geometry to each new pattern, handling etch depth variation, fin tilt, and contrast shifts that break recorded macros in legacy tools.",
+   "quote": "ClairvoAI auto-adjusts measurement geometry to each new pattern — handling etch depth variation, fin tilt, and contrast shifts that break recorded macros in legacy tools.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "automatic recipe adaptation",
+   "result": "Handles variations that break legacy macros",
+   "page_date": "",
+   "url": "https://clairvo.ai/product",
+   "source": "primary",
+   "strong": true,
+   "id": "C125"
+  },
+  {
+   "claim": "Every TEM image’s scale bar is read automatically during batch upload, removing the need for manual nm/px entry or spreadsheet look‑ups.",
+   "quote": "Every TEM image carries a scale bar. ClairvoAI reads it automatically during batch upload — no more manual nm/px entry, no more spreadsheet lookups, no more 'wait, what magnification was this?'",
+   "date": "",
+   "kind": "feature",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "auto scale‑bar detection",
+   "result": "Eliminates manual entry and lookup steps",
+   "page_date": "",
+   "url": "https://clairvo.ai/product",
+   "source": "primary",
+   "strong": true,
+   "id": "C126"
+  },
+  {
+   "claim": "Applying a recipe across an entire image set generates measurement reports in RD‑format, CSV, or publication‑grade figures, eliminating the error‑prone manual Excel consolidation step.",
+   "quote": "Apply a recipe across entire image sets. ClairvoAI generates measurement reports in your RD format, in CSV, or in publication-grade figures — eliminating the error-prone manual Excel consolidation step.",
+   "date": "",
+   "kind": "feature",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "batch reporting",
+   "result": "Eliminates manual Excel consolidation",
+   "page_date": "",
+   "url": "https://clairvo.ai/product",
+   "source": "primary",
+   "strong": true,
+   "id": "C127"
+  },
+  {
+   "claim": "Inference runs in the browser using ONNX Runtime, so heavy lifting stays out of central servers.",
+   "quote": "Browser + ONNX Runtime Inference happens client-side. Heavy lifting stays out of central servers.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "ONNX Runtime",
+   "purpose": "client‑side model inference",
+   "result": "Heavy lifting stays out of central servers",
+   "page_date": "",
+   "url": "https://clairvo.ai/product",
+   "source": "primary",
+   "strong": true,
+   "id": "C128"
+  },
+  {
+   "claim": "Authentication is handled via Keycloak, queuing via RabbitMQ, and audit logging via ClickHouse.",
+   "quote": "Auth via Keycloak, queue via RabbitMQ, audit via ClickHouse.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Keycloak, RabbitMQ, ClickHouse",
+   "purpose": "authentication, task queue, audit logging",
+   "result": "",
+   "page_date": "",
+   "url": "https://clairvo.ai/product",
+   "source": "primary",
+   "strong": true,
+   "id": "C129"
+  },
+  {
+   "claim": "The platform can use an existing Postgres database and an Ozone/MinIO S3‑compatible store, or run a bundled deployment on a single VM.",
+   "quote": "Use your existing Postgres and Ozone/MinIO, or run our bundle on a single VM.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Postgres, Ozone/MinIO (S3‑compatible store)",
+   "purpose": "persistent data storage",
+   "result": "Flexible deployment options",
+   "page_date": "",
+   "url": "https://clairvo.ai/product",
+   "source": "primary",
+   "strong": true,
+   "id": "C130"
+  },
+  {
+   "claim": "Nick Saraev's background",
+   "quote": "I've helped millions of people learn cutting-edge technology like Claude Code, Codex, N8N, and Antigravity.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2023-11-03",
+   "url": "https://podcasthero.de/podcast/nick-saraev-claude-codex-ai-agents-6813881534",
+   "source": "other",
+   "also": [
+    "https://castro.fm/podcast/eb5e65dc-9f44-4d79-a5c3-957960eb147e"
+   ],
+   "strong": false,
+   "id": "C131"
+  },
+  {
+   "claim": "Nick Saraev's agency revenue",
+   "quote": "founding two service businesses that scaled to a combined $160,000/m in revenue",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2023-11-03",
+   "url": "https://podcasthero.de/podcast/nick-saraev-claude-codex-ai-agents-6813881534",
+   "source": "other",
+   "also": [
+    "https://castro.fm/podcast/eb5e65dc-9f44-4d79-a5c3-957960eb147e"
+   ],
+   "strong": false,
+   "id": "C132"
+  },
+  {
+   "claim": "Nick Saraev's business growth",
+   "quote": "Watch me build my $300K/mo business live with daily videos + strategy",
+   "date": "",
+   "kind": "status",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2023-11-03",
+   "url": "https://podcasthero.de/podcast/nick-saraev-claude-codex-ai-agents-6813881534",
+   "source": "other",
+   "strong": true,
+   "id": "C133"
+  },
+  {
+   "claim": "Clairvo's benefit",
+   "quote": "we 2x your pickup rate",
+   "date": "",
+   "kind": "quote",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Clairvo",
+   "purpose": "",
+   "result": "",
+   "page_date": "2023-11-03",
+   "url": "https://podcasthero.de/podcast/nick-saraev-claude-codex-ai-agents-6813881534",
+   "source": "other",
+   "strong": false,
+   "id": "C134"
+  },
+  {
+   "claim": "Nick Saraev started his first business at 19 in college",
+   "quote": "I started my first business at 19 in college.",
+   "date": "",
+   "kind": "event",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.iheart.com/podcast/341596565",
+   "source": "other",
+   "strong": false,
+   "id": "C135"
+  },
+  {
+   "claim": "Nick Saraev's first business threw events at campus bars",
+   "quote": "We threw events (mostly parties) at campus bars, and charged people for entry.",
+   "date": "",
+   "kind": "event",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.iheart.com/podcast/341596565",
+   "source": "other",
+   "strong": false,
+   "id": "C136"
+  },
+  {
+   "claim": "Nick Saraev started over 10 companies before LeftClick",
+   "quote": "I would start several companies, over 10 in total.",
+   "date": "",
+   "kind": "event",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.iheart.com/podcast/341596565",
+   "source": "other",
+   "strong": false,
+   "id": "C137"
+  },
+  {
+   "claim": "Nick Saraev's family immigrated from the People's Republic of Bulgaria",
+   "quote": "My family immigrated from a Soviet bloc country (People's Republic of Bulgaria) in the 90s.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.iheart.com/podcast/341596565",
+   "source": "other",
+   "strong": false,
+   "id": "C138"
+  },
+  {
+   "claim": "Nick Saraev learned IT and workflows himself from YouTube videos",
+   "quote": "I learned it all myself from YouTube videos like you're watching now.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.iheart.com/podcast/341596565",
+   "source": "other",
+   "strong": false,
+   "id": "C139"
+  },
+  {
+   "claim": "Nick Saraev's businesses generate over $10 million per year",
+   "quote": "Collectively, the businesses that I own outright or are a part of generate over $10 million per year.",
+   "date": "",
+   "kind": "number",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.iheart.com/podcast/341596565",
+   "source": "other",
+   "strong": false,
+   "id": "C140"
+  },
+  {
+   "claim": "Nick Saraev runs LeftClick, an AI growth consultancy",
+   "quote": "I run LeftClick, an AI growth consultancy.",
+   "date": "",
+   "kind": "status",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.iheart.com/podcast/341596565",
+   "source": "other",
+   "strong": false,
+   "id": "C141"
+  },
+  {
+   "claim": "Nick Saraev says a free website is not enough to win cold email replies.",
+   "quote": "Today's Q&A covers why a free website is not enough to win cold email replies, and the revenue guarantee I would offer a business owner instead.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.iheart.com/podcast/341596565",
+   "source": "other",
+   "strong": false,
+   "id": "C142"
+  },
+  {
+   "claim": "He recommends using the Meta developer API to automate Instagram posting.",
+   "quote": "why you should sell cold email first and AI training later, how to automate Instagram with the Meta developer API, how I make videos without a script",
+   "date": "",
+   "kind": "tool",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Meta developer API",
+   "purpose": "automate Instagram posting",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.iheart.com/podcast/341596565",
+   "source": "other",
+   "strong": false,
+   "id": "C143"
+  },
+  {
+   "claim": "He spent $2,000 on Claude credits in a single day.",
+   "quote": "what I learned from spending $2,000 on Claude credits in a day.",
+   "date": "",
+   "kind": "cost",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Claude",
+   "purpose": "AI service credits",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.iheart.com/podcast/341596565",
+   "source": "other",
+   "strong": false,
+   "id": "C144"
+  },
+  {
+   "claim": "He recorded 40 to 50 videos a day from bullet‑point outlines.",
+   "quote": "how he records 40 to 50 videos a day from bullet‑point outlines",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "content production",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.iheart.com/podcast/341596565",
+   "source": "other",
+   "strong": true,
+   "id": "C145"
+  },
+  {
+   "claim": "He offers a $5,000 monthly retainer after a fixed‑price project.",
+   "quote": "expanding clients with a guaranteed fixed-price project followed by a $5,000 monthly retainer with no minimum term",
+   "date": "",
+   "kind": "step",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "client revenue model",
+   "result": "$5,000 monthly retainer",
+   "page_date": "",
+   "url": "https://www.iheart.com/podcast/341596565",
+   "source": "other",
+   "strong": false,
+   "id": "C146"
+  },
+  {
+   "claim": "Nick Saraev's current projects",
+   "quote": "Clairvo, my SaaS: clairvo.io?s=nick",
+   "date": "",
+   "kind": "tool",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Clairvo",
+   "purpose": "SaaS",
+   "result": "",
+   "page_date": "",
+   "url": "https://castro.fm/podcast/eb5e65dc-9f44-4d79-a5c3-957960eb147e",
+   "source": "other",
+   "strong": false,
+   "id": "C147"
+  },
+  {
+   "claim": "Nick Saraev's YouTube channel",
+   "quote": "Stacked, my podcast: https://www.youtube.com/@stackedpod",
+   "date": "",
+   "kind": "channel",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "YouTube",
+   "purpose": "podcast",
+   "result": "",
+   "page_date": "",
+   "url": "https://castro.fm/podcast/eb5e65dc-9f44-4d79-a5c3-957960eb147e",
+   "source": "other",
+   "strong": false,
+   "id": "C148"
+  },
+  {
+   "claim": "Nick Saraev's agency",
+   "quote": "LeftClick, my agency: https://leftclick.ai/",
+   "date": "",
+   "kind": "tool",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "LeftClick",
+   "purpose": "agency",
+   "result": "",
+   "page_date": "",
+   "url": "https://castro.fm/podcast/eb5e65dc-9f44-4d79-a5c3-957960eb147e",
+   "source": "other",
+   "strong": false,
+   "id": "C149"
+  },
+  {
+   "claim": "Nick Saraev created Maker School and Clairvo",
+   "quote": "Join Maker School: https://www.skool.com/makerschool Check out Clairvo: https://clairvo.io",
+   "date": "",
+   "kind": "tool",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Maker School, Clairvo",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.iheart.com/podcast/341596565",
+   "source": "other",
+   "strong": false,
+   "id": "C150"
+  }
+ ],
+ "sheets": {
+  "before": {
+   "phase": "before",
+   "summary": "Nick Saraev was born in February 1996 and grew up in British Columbia after his family emigrated from Bulgaria. He earned a behavioral neuroscience degree from Simon Fraser University and began publishing articles on AI, business, and self‑improvement in 2018. In 2020 he co‑founded the writing agency LeftClick, pairing AI models with human editors and achieving a peak month of about $90,000 revenue. Throughout 2020‑2022 he expanded his content portfolio, covering neuro‑tech, brain‑hacking, AI breakthroughs, and the emerging metaverse, while experimenting with photography and negotiation guides.",
+   "timeline": [
+    {
+     "date": "1996-02",
+     "what": "Nick Saraev was born.",
+     "ids": [
+      "C052"
+     ]
+    },
+    {
+     "date": "2018",
+     "what": "Started writing regularly about AI, business, and self‑improvement.",
+     "ids": [
+      "C078"
+     ]
+    },
+    {
+     "date": "2019-11-12",
+     "what": "Noted challenges in insurance marketing due to regulations.",
+     "ids": [
+      "C033"
+     ]
+    },
+    {
+     "date": "2020",
+     "what": "Co‑founded LeftClick, a writing business.",
+     "ids": [
+      "C003"
+     ]
+    },
+    {
+     "date": "2020-03-25",
+     "what": "Published article on top neurotechnology devices.",
+     "ids": [
+      "C093"
+     ]
+    },
+    {
+     "date": "2020-04-15",
+     "what": "Published article on brain‑hacking as a hobby.",
+     "ids": [
+      "C092"
+     ]
+    },
+    {
+     "date": "2020-10-21",
+     "what": "Wrote about AI and technology (StyleGAN2, GPT‑3, etc.).",
+     "ids": [
+      "C091"
+     ]
+    },
+    {
+     "date": "2020-10-23",
+     "what": "Reviewed Skillshare platform.",
+     "ids": [
+      "C090"
+     ]
+    },
+    {
+     "date": "2021-01-11",
+     "what": "Published negotiation guide for Craigslist.",
+     "ids": [
+      "C089"
+     ]
+    },
+    {
+     "date": "2021-02-05",
+     "what": "Released how‑to guide for Netlify forms with NuxtJS.",
+     "ids": [
+      "C087"
+     ]
+    },
+    {
+     "date": "2021-02-15",
+     "what": "Learned photography in 16 hours and documented the process.",
+     "ids": [
+      "C011"
+     ]
+    },
+    {
+     "date": "2021-02-16",
+     "what": "Published the photography learning article.",
+     "ids": [
+      "C088"
+     ]
+    },
+    {
+     "date": "2022-11-09",
+     "what": "Discussed AI’s impact on the music industry.",
+     "ids": [
+      "C106"
+     ]
+    },
+    {
+     "date": "2022-11-17",
+     "what": "Explored personal metaverse generation.",
+     "ids": [
+      "C105"
+     ]
+    },
+    {
+     "date": "2022-11-24",
+     "what": "Predicted AI‑generated stock photos dethroning Shutterstock & Getty.",
+     "ids": [
+      "C104"
+     ]
+    },
+    {
+     "date": "2022-12-01",
+     "what": "Noted release of GPT‑3.5 and its effect on content firms.",
+     "ids": [
+      "C103"
+     ]
+    },
+    {
+     "date": "2022-12-08",
+     "what": "Declared the knowledge economy was ending.",
+     "ids": [
+      "C102"
+     ]
+    },
+    {
+     "date": "2022-12-15",
+     "what": "Reported ChatGPT scoring 70% on a US medical licensing exam sample.",
+     "ids": [
+      "C101"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Completed a degree in behavioral neuroscience at Simon Fraser University.",
+     "tool": "University coursework",
+     "purpose": "Gain scientific foundation and credibility.",
+     "time": "~2014‑2018",
+     "cost": "Tuition and living expenses (unspecified)",
+     "result": "Graduated with a neuroscience degree.",
+     "ids": [
+      "C042",
+      "C062"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Started publishing articles on AI, business, and self‑improvement.",
+     "tool": "Personal blog/website",
+     "purpose": "Build personal brand and share insights.",
+     "time": "2018 onward",
+     "cost": "Time spent researching and writing",
+     "result": "Established a content platform with regular readership.",
+     "ids": [
+      "C078"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Co‑founded LeftClick, an AI‑augmented writing agency.",
+     "tool": "AI language models + human editors",
+     "purpose": "Scale content production for clients.",
+     "time": "2020",
+     "cost": "Initial development and staffing (unspecified)",
+     "result": "Reached a peak month of about $90,000 revenue.",
+     "ids": [
+      "C003",
+      "C004",
+      "C005"
+     ]
+    },
+    {
+     "order": 4,
+     "what": "Produced niche tech articles (neuro‑tech, brain‑hacking, AI breakthroughs).",
+     "tool": "Research, writing, AI assistance",
+     "purpose": "Demonstrate expertise and attract traffic.",
+     "time": "2020‑2022",
+     "cost": "Research and writing time",
+     "result": "Series of high‑engagement posts covering emerging tech.",
+     "ids": [
+      "C093",
+      "C092",
+      "C091",
+      "C090",
+      "C089",
+      "C087",
+      "C011",
+      "C088"
+     ]
+    },
+    {
+     "order": 5,
+     "what": "Explored future‑oriented topics: AI in music, personal metaverse, AI‑generated stock photos, GPT‑3.5 impact, knowledge‑economy shift, and medical AI performance.",
+     "tool": "AI research, content creation",
+     "purpose": "Position as forward‑looking thought leader.",
+     "time": "Nov‑Dec 2022",
+     "cost": "Research and writing effort",
+     "result": "Published a wave of timely articles that garnered attention.",
+     "ids": [
+      "C106",
+      "C105",
+      "C104",
+      "C103",
+      "C102",
+      "C101"
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "metric": "Peak monthly revenue (LeftClick)",
+     "value": "$90,000",
+     "date": "undated (reported in 2020‑2021 timeframe)",
+     "ids": [
+      "C004",
+      "C005"
+     ]
+    },
+    {
+     "metric": "Combined agency revenue claim (later statement)",
+     "value": "$160,000 per month",
+     "date": "2023-11-03",
+     "ids": [
+      "C132"
+     ]
+    }
+   ],
+   "setbacks": [],
+   "quotes": [
+    {
+     "text": "Insurance marketing isn’t as straightforward as most people think. There are regulations. Conventions. Ways of doing business that make most insurance agents think Google Ads is a waste of time and money.",
+     "date": "2019-11-12",
+     "ids": [
+      "C033"
+     ]
+    },
+    {
+     "text": "I co‑founded this writing business in 2020.",
+     "date": "2020",
+     "ids": [
+      "C003"
+     ]
+    },
+    {
+     "text": "How I Learned Photography in 16 Hours",
+     "date": "2021-02-15",
+     "ids": [
+      "C011"
+     ]
+    },
+    {
+     "text": "AI‑generated stock photos set to dethrone Shutterstock & Getty",
+     "date": "2022-11-24",
+     "ids": [
+      "C104"
+     ]
+    },
+    {
+     "text": "ChatGPT scores 70% on a sample United States Medical Licensing Exam",
+     "date": "2022-12-15",
+     "ids": [
+      "C101"
+     ]
+    }
+   ],
+   "conflicts": [
+    {
+     "about": "Monthly revenue figure for LeftClick",
+     "chosen": "$90,000 (primary source)",
+     "rejected": "$160,000 per month (other source)",
+     "why": "Primary source (C004/C005) is directly from Saraev’s own words and labeled primary; the $160k claim (C132) is from an 'other' source and lacks direct verification."
+    }
+   ],
+   "gaps": [
+    "Exact launch date and early client acquisition strategy for LeftClick.",
+    "Funding sources or capital invested to build the AI‑human workflow.",
+    "Specific metrics on audience growth before 2022 (e.g., monthly visitors, subscriber counts).",
+    "Details on the transition from LeftClick to later ventures (Clairvo, Maker School).",
+    "Information on any failures or pivots during the early years (no setbacks recorded)."
+   ]
+  },
+  "first_product": {
+   "phase": "first_product",
+   "summary": "Nick Saraev founded LeftClick, an AI automation and growth consultancy for B2B companies, and worked on the SEMI AI Platform and ClairvoAI.",
+   "timeline": [
+    {
+     "date": "2022",
+     "what": "Nick Saraev founded LeftClick",
+     "ids": [
+      "C055"
+     ]
+    },
+    {
+     "date": "",
+     "what": "First commit to the SEMI AI Platform",
+     "ids": [
+      "C111"
+     ]
+    },
+    {
+     "date": "",
+     "what": "Developed ClairvoAI's image scanning technology",
+     "ids": [
+      "C124"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Founded LeftClick",
+     "tool": "",
+     "purpose": "AI automation and growth consultancy for B2B companies",
+     "time": "",
+     "cost": "",
+     "result": "",
+     "ids": [
+      "C055"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Made first commit to SEMI AI Platform",
+     "tool": "",
+     "purpose": "",
+     "time": "",
+     "cost": "",
+     "result": "",
+     "ids": [
+      "C111"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Developed ClairvoAI's image scanning technology",
+     "tool": "",
+     "purpose": "",
+     "time": "",
+     "cost": "",
+     "result": "",
+     "ids": [
+      "C124"
+     ]
+    }
+   ],
+   "numbers": [],
+   "setbacks": [],
+   "quotes": [
+    {
+     "text": "LeftClick (LeftClick AI) is an AI automation and growth consultancy for B2B companies, founded by Nick Saraev in 2022.",
+     "date": "2022",
+     "ids": [
+      "C055"
+     ]
+    },
+    {
+     "text": "First commit to the SEMI AI Platform",
+     "date": "",
+     "ids": [
+      "C111"
+     ]
+    },
+    {
+     "text": "Operators define a single reference pattern. ClairvoAI scans the entire image with one of four matching algorithms and surfaces every matched candidate with confidence scores.",
+     "date": "",
+     "ids": [
+      "C124"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "gaps": [
+    "What was the exact date of the first commit to the SEMI AI Platform?",
+    "What was the nature of Nick Saraev's work at Maker School during this phase?",
+    "How did ClairvoAI's image scanning technology get developed and what problem was it trying to solve?"
+   ]
+  },
+  "audience": {
+   "phase": "audience",
+   "summary": "Nick Saraev and Clairvo build an audience by sharing knowledge on AI automation systems through free tutorials and educational programs.",
+   "timeline": [
+    {
+     "date": "",
+     "what": "Publishes free tutorials on YouTube and teaches in Maker School",
+     "ids": [
+      "C057",
+      "C049"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Create and share educational content on AI automation systems",
+     "tool": "YouTube, Maker School",
+     "purpose": "Build an audience",
+     "time": "",
+     "cost": "",
+     "result": "Established a following",
+     "ids": [
+      "C057",
+      "C049"
+     ]
+    }
+   ],
+   "numbers": [],
+   "setbacks": [],
+   "quotes": [
+    {
+     "text": "He teaches people how to build and sell AI automation systems.",
+     "date": "",
+     "ids": [
+      "C049"
+     ]
+    },
+    {
+     "text": "Yes. Nick publishes free tutorials on YouTube and teaches in Maker School.",
+     "date": "",
+     "ids": [
+      "C057"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "gaps": [
+    "Specific dates of when the tutorials were published and when Nick started teaching in Maker School",
+    "The growth metrics of their audience during this phase",
+    "How their audience responded to the educational content"
+   ]
+  },
+  "build": {
+   "phase": "build",
+   "summary": "Nick Saraev and Clairvo built a custom AI system that generates leads, closes deals, and scales operations. They created a conversion-rate-optimized website, set up a digital marketing budget, and linked payment methods for Google Ads. The platform, ClairvoAI, uses AI algorithms for measurement geometry and image analysis.",
+   "timeline": [
+    {
+     "date": "2019-11-12",
+     "what": "Created a conversion-rate-optimized website, set up digital marketing budget, created Ads account, linked payment methods, calculated LTV, and set daily budget",
+     "ids": [
+      "C035",
+      "C036",
+      "C037",
+      "C038",
+      "C039"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Created a conversion-rate-optimized website",
+     "tool": "",
+     "purpose": "For Google Ads campaign",
+     "time": "",
+     "cost": "",
+     "result": "",
+     "ids": [
+      "C035"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Set up digital marketing budget",
+     "tool": "",
+     "purpose": "For Google Ads campaign",
+     "time": "",
+     "cost": "$500-$1000 per month",
+     "result": "",
+     "ids": [
+      "C036"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Created an Ads account and linked payment methods",
+     "tool": "",
+     "purpose": "For Google Ads campaign",
+     "time": "",
+     "cost": "",
+     "result": "",
+     "ids": [
+      "C037"
+     ]
+    },
+    {
+     "order": 4,
+     "what": "Calculated lifetime value (LTV) of an average customer",
+     "tool": "",
+     "purpose": "To set daily budget",
+     "time": "",
+     "cost": "",
+     "result": "",
+     "ids": [
+      "C038"
+     ]
+    },
+    {
+     "order": 5,
+     "what": "Set daily budget using LTV",
+     "tool": "",
+     "purpose": "For Google Ads campaign",
+     "time": "",
+     "cost": "",
+     "result": "",
+     "ids": [
+      "C039"
+     ]
+    }
+   ],
+   "numbers": [],
+   "setbacks": [],
+   "quotes": [
+    {
+     "text": "a somewhat conversion-rate-optimized website (doesn’t have to be perfect)",
+     "date": "2019-11-12",
+     "ids": [
+      "C035"
+     ]
+    },
+    {
+     "text": "a digital marketing budget of between $500-$1000 per month",
+     "date": "2019-11-12",
+     "ids": [
+      "C036"
+     ]
+    },
+    {
+     "text": "1. Create an Ads account. See here for a step-by-step guide by Google. Link payment methods.",
+     "date": "2019-11-12",
+     "ids": [
+      "C037"
+     ]
+    },
+    {
+     "text": "Calculate the lifetime value (LTV) of an average customer for the service you named in Step 4.",
+     "date": "2019-11-12",
+     "ids": [
+      "C038"
+     ]
+    },
+    {
+     "text": "Set a daily budget using the following formula: **0.0231** x **(LTV).**",
+     "date": "2019-11-12",
+     "ids": [
+      "C039"
+     ]
+    },
+    {
+     "text": "It builds custom AI systems that generate leads, close deals, and scale operations.",
+     "date": "",
+     "ids": [
+      "C056"
+     ]
+    },
+    {
+     "text": "Runs entirely in your network. Client-side ONNX, on-prem license, Keycloak SSO. Samples stay in the lab.",
+     "date": "",
+     "ids": [
+      "C122"
+     ]
+    },
+    {
+     "text": "Deep Template Match, ORB, SIFT, or Deep Learning — pick the algorithm or let AI route",
+     "date": "",
+     "ids": [
+      "C123"
+     ]
+    },
+    {
+     "text": "ClairvoAI auto-adjusts measurement geometry to each new pattern — handling etch depth variation, fin tilt, and contrast shifts that break recorded macros in legacy tools.",
+     "date": "",
+     "ids": [
+      "C125"
+     ]
+    },
+    {
+     "text": "Every TEM image carries a scale bar. ClairvoAI reads it automatically during batch upload — no more manual nm/px entry, no more spreadsheet lookups, no more 'wait, what magnification was this?'",
+     "date": "",
+     "ids": [
+      "C126"
+     ]
+    },
+    {
+     "text": "Browser + ONNX Runtime Inference happens client-side. Heavy lifting stays out of central servers.",
+     "date": "",
+     "ids": [
+      "C128"
+     ]
+    },
+    {
+     "text": "Auth via Keycloak, queue via RabbitMQ, audit via ClickHouse.",
+     "date": "",
+     "ids": [
+      "C129"
+     ]
+    },
+    {
+     "text": "Use your existing Postgres and Ozone/MinIO, or run our bundle on a single VM.",
+     "date": "",
+     "ids": [
+      "C130"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "gaps": [
+    "What specific AI algorithms were used for measurement geometry and image analysis?",
+    "How did Nick Saraev and Clairvo handle etch depth variation, fin tilt, and contrast shifts in legacy tools?",
+    "What was the exact process for creating the conversion-rate-optimized website?",
+    "How did they record 40 to 50 videos a day from bullet-point outlines?"
+   ]
+  },
+  "launch": {
+   "phase": "launch",
+   "summary": "Nick Saraev and Clairvo launched their pilot at a Tier-1 Asian foundry, achieving a significant reduction in per-case cycle time.",
+   "timeline": [
+    {
+     "date": "undated",
+     "what": "Pilot deployed at a Tier-1 Asian foundry",
+     "ids": [
+      "C112"
+     ]
+    },
+    {
+     "date": "undated",
+     "what": "Recipe-based measurement cuts per-case cycle time by ~50%",
+     "ids": [
+      "C113"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Deployed pilot at a Tier-1 Asian foundry",
+     "tool": "",
+     "purpose": "To test and validate their solution",
+     "time": "",
+     "cost": "",
+     "result": "Successful deployment",
+     "ids": [
+      "C112"
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "metric": "per-case cycle time reduction",
+     "value": "~50%",
+     "date": "",
+     "ids": [
+      "C113"
+     ]
+    }
+   ],
+   "setbacks": [],
+   "quotes": [
+    {
+     "text": "Pilot deployed at a Tier-1 Asian foundry",
+     "date": "",
+     "ids": [
+      "C112"
+     ]
+    },
+    {
+     "text": "Recipe-based measurement cuts per-case cycle time by ~50%",
+     "date": "",
+     "ids": [
+      "C113"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "gaps": [
+    "The exact date of the pilot deployment",
+    "The specific Tier-1 Asian foundry where the pilot was deployed",
+    "The details of the recipe-based measurement and how it achieved a ~50% reduction in per-case cycle time",
+    "The financial and resource investments required for the pilot deployment",
+    "The immediate impact and feedback from the foundry following the deployment"
+   ]
+  },
+  "growth": {
+   "phase": "growth",
+   "summary": "Nick Saraev and Clairvo focused on scaling their operations, optimizing ad campaigns, and expanding their content creation. They planned to increase their account volume, posting frequency, and explore new platforms. Their growth strategy involved leveraging AI tools and automation to streamline processes.",
+   "timeline": [
+    {
+     "date": "2019-11",
+     "what": "Established a successful Google Ads campaign strategy for insurance clients with a 3-5x return on ad spend (ROAS)",
+     "ids": [
+      "C034"
+     ]
+    },
+    {
+     "date": "2019-11",
+     "what": "Outlined ad optimization schedule, checking results every 5-7 days",
+     "ids": [
+      "C040"
+     ]
+    },
+    {
+     "date": "2027",
+     "what": "Planned to scale 35 accounts to 105 accounts in the near-term",
+     "ids": [
+      "C019"
+     ]
+    },
+    {
+     "date": "2027",
+     "what": "Outlined content creation and advertising plans, including increasing posting frequency and exploring new platforms",
+     "ids": [
+      "C024",
+      "C025",
+      "C027",
+      "C028",
+      "C029",
+      "C030",
+      "C031",
+      "C032"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Set up Google Ads campaigns for insurance clients",
+     "tool": "Google Ads",
+     "purpose": "To generate a 3-5x return on ad spend (ROAS)",
+     "time": "",
+     "cost": "",
+     "result": "90% success rate of generating a 3-5x ROAS",
+     "ids": [
+      "C034"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Optimize ads every 5-7 days",
+     "tool": "",
+     "purpose": "To maintain and improve ad performance",
+     "time": "",
+     "cost": "",
+     "result": "",
+     "ids": [
+      "C040"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Scale account volume from 35 to 105",
+     "tool": "",
+     "purpose": "To expand operations",
+     "time": "",
+     "cost": "",
+     "result": "",
+     "ids": [
+      "C019"
+     ]
+    },
+    {
+     "order": 4,
+     "what": "Increase posting frequency across platforms",
+     "tool": "",
+     "purpose": "To increase content reach",
+     "time": "",
+     "cost": "",
+     "result": "",
+     "ids": [
+      "C028"
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "metric": "MRR",
+     "value": "around $90,000",
+     "date": "",
+     "ids": [
+      "C044"
+     ]
+    },
+    {
+     "metric": "MRR",
+     "value": "around $72,000",
+     "date": "",
+     "ids": [
+      "C045"
+     ]
+    },
+    {
+     "metric": "views",
+     "value": "200 million",
+     "date": "",
+     "ids": [
+      "C051"
+     ]
+    },
+    {
+     "metric": "views per month",
+     "value": "5 million",
+     "date": "",
+     "ids": [
+      "C050"
+     ]
+    }
+   ],
+   "setbacks": [],
+   "quotes": [
+    {
+     "text": "I more or less set up the following exact campaign for every insurance agency I work with, and it has a 90% success rate of generating a 3–5x return on ad spend (ROAS).",
+     "date": "2019-11-12",
+     "ids": [
+      "C034"
+     ]
+    },
+    {
+     "text": "Once every five to seven days, check back on ad results and optimize.",
+     "date": "2019-11-12",
+     "ids": [
+      "C040"
+     ]
+    },
+    {
+     "text": "As discussed, we are planning on scaling this from 35 -> 105 accounts in the near-term, approximately double our current volume.",
+     "date": "2027",
+     "ids": [
+      "C019"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "gaps": [
+    "The exact timeline and sequence of events in 2027",
+    "The relationship between the different businesses and projects mentioned (e.g., 1SecondCopy, LeftClick, Maker School)",
+    "The specifics of how Nick Saraev and Clairvo leveraged AI tools and automation to streamline processes"
+   ]
+  },
+  "setback": {
+   "phase": "setback",
+   "summary": "Nick Saraev and Clairvo faced a significant financial setback due to losses from paid advertising.",
+   "timeline": [
+    {
+     "date": "2027",
+     "what": "Experienced significant losses from paid advertising",
+     "ids": [
+      "C021"
+     ]
+    }
+   ],
+   "steps": [],
+   "numbers": [
+    {
+     "metric": "Loss per month from paid advertising",
+     "value": "$250,000",
+     "date": "2027",
+     "ids": [
+      "C021"
+     ]
+    }
+   ],
+   "setbacks": [
+    {
+     "what": "Financial loss from paid advertising",
+     "cost": "$250,000/month",
+     "date": "2027",
+     "ids": [
+      "C021"
+     ]
+    }
+   ],
+   "quotes": [
+    {
+     "text": "I will be extremely conservative here and say, despite their help, we still lose ~$250,000/month running traffic to an offer.",
+     "date": "2027",
+     "ids": [
+      "C021"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "gaps": [
+    "The specific strategy they used for paid advertising",
+    "The duration they experienced these losses",
+    "The actions taken to mitigate these losses",
+    "The impact on their overall business operations and decisions"
+   ]
+  },
+  "now": {
+   "phase": "now",
+   "summary": "Nick Saraev is currently focused on building his brand, creating content, and growing his businesses, including LeftClick, Maker School, and Clairvo. He aims to reach 100 million views per month across his brand by 2027. His companies have generated millions of dollars in revenue, and he shares his knowledge through free tutorials and courses.",
+   "timeline": [
+    {
+     "date": "2024-02-29",
+     "what": "Nick Saraev emphasized minimizing friction and discussed various topics including long-termism, expected value, and AI automation.",
+     "ids": [
+      "C099",
+      "C096",
+      "C097",
+      "C098"
+     ]
+    },
+    {
+     "date": "2024-03-08",
+     "what": "Nick Saraev discussed building long-term projects.",
+     "ids": [
+      "C107"
+     ]
+    },
+    {
+     "date": "2024-03-15",
+     "what": "Nick Saraev shared his approach to productization.",
+     "ids": [
+      "C002"
+     ]
+    },
+    {
+     "date": "2024-09-03",
+     "what": "Nick Saraev shared his next few months of career plans.",
+     "ids": [
+      "C010"
+     ]
+    },
+    {
+     "date": "2024-11-04",
+     "what": "Nick Saraev conducted a lifestyle audit.",
+     "ids": [
+      "C001"
+     ]
+    },
+    {
+     "date": "2024-12-26",
+     "what": "Nick Saraev shared his goals and thoughts for 2025.",
+     "ids": [
+      "C073"
+     ]
+    },
+    {
+     "date": "2025-11-19",
+     "what": "Nick Saraev shared his plans for the next few months.",
+     "ids": [
+      "C072",
+      "C086"
+     ]
+    },
+    {
+     "date": "2026-03-29",
+     "what": "Nick Saraev discussed the next leg of his journey.",
+     "ids": [
+      "C071",
+      "C085"
+     ]
+    },
+    {
+     "date": "2026",
+     "what": "Nick Saraev shared his roadmap for 2027.",
+     "ids": [
+      "C070"
+     ]
+    },
+    {
+     "date": "2026-12-05",
+     "what": "Nick Saraev shared his roadmap for 2027.",
+     "ids": [
+      "C084"
+     ]
+    },
+    {
+     "date": "2027",
+     "what": "Nick Saraev's goal is to reach 100 million views per month across his brand.",
+     "ids": [
+      "C017"
+     ]
+    }
+   ],
+   "steps": [],
+   "numbers": [
+    {
+     "metric": "views per month",
+     "value": "34.9 million",
+     "date": "2027",
+     "ids": [
+      "C018"
+     ]
+    },
+    {
+     "metric": "YouTube subscribers",
+     "value": "nearly 700,000",
+     "date": "",
+     "ids": [
+      "C064"
+     ]
+    },
+    {
+     "metric": "revenue",
+     "value": "over $10 million per year",
+     "date": "",
+     "ids": [
+      "C140"
+     ]
+    }
+   ],
+   "setbacks": [],
+   "quotes": [
+    {
+     "text": "Focus on minimizing friction",
+     "date": "2024-02-29",
+     "ids": [
+      "C099"
+     ]
+    },
+    {
+     "text": "$38.41 in my first monetized day on YouTube",
+     "date": "2024-02-29",
+     "ids": [
+      "C009"
+     ]
+    },
+    {
+     "text": "to reach 100,000,000 views per month across the brand",
+     "date": "2027",
+     "ids": [
+      "C017"
+     ]
+    },
+    {
+     "text": "So adding everything up: 7.5 million + 0.3 million + 0.2 million + 13 million + 6 million + 6 million + 1 million + 0.4 million + 0.5 million = 34.9 million views in the last 30 days.",
+     "date": "2027",
+     "ids": [
+      "C018"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "gaps": [
+    "What specific strategies is Nick Saraev using to reach 100 million views per month across his brand?",
+    "How does Nick Saraev measure the success of his businesses and what are his key performance indicators (KPIs)?",
+    "What are the main challenges Nick Saraev faces in growing his brand and businesses?"
+   ]
+  }
+ },
+ "rejected_unverified": 12,
+ "gaps": [
+  "a dated money series (revenue / MRR / sales at several points in time)",
+  "where they are now (2025-2026), dated, from their own words or a reputable source"
+ ]
+}
