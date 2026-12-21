@@ -306,11 +306,12 @@
     "2026-12-21T02:07:20Z cut",
     "2026-12-21T02:34:01Z film_review",
     "2026-12-21T02:46:18Z cut",
-    "2026-12-21T03:14:56Z film_review"
+    "2026-12-21T03:14:56Z film_review",
+    "2026-12-21T03:25:11Z remake"
    ],
-   "step": "film_review",
-   "since": "2026-12-21T03:14:56Z",
-   "run": null,
+   "step": "remake",
+   "since": "2026-12-21T03:25:11Z",
+   "run": 50721035283,
    "notes": "",
    "kaggle_args": [
     "inspect",
@@ -343,7 +344,13 @@
    "inspect_round": 1,
    "qa_repainted": true,
    "thumbs_tag": "thumbs-polsia-7",
-   "waiting": "your OK on the film"
+   "waiting": null,
+   "remake": {
+    "parts": [
+     "thumb"
+    ],
+    "note": "'Built an' what ? the thumbnail is incomplete"
+   }
   },
   "clairvo": {
    "name": "Nick Saraev",
@@ -363,7 +370,7 @@
    "fails": 0
   }
  },
- "offset": 49724895,
+ "offset": 49724896,
  "paused": false,
  "current": "clairvo",
  "topics": [
