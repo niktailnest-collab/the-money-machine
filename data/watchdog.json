@@ -1,0 +1,10 @@
+{
+ "checked": "2026-12-21T17:16:23Z",
+ "problems": [
+  "stale:housekeeping.yml"
+ ],
+ "sent": "2026-12-21T17:16:23Z",
+ "details": [
+  "the daily clean-up hasn't finished successfully for a while (last: never)"
+ ]
+}

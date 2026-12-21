@@ -1,0 +1,404 @@
+{
+ "deleted": [
+  {
+   "day": "2026-12-21",
+   "tag": "cutparts-typingmind-58d3b10203",
+   "why": "old cutparts (3 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-film-typingmind-71",
+   "why": "old kaggle-film (3 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "thumbs-typingmind-3",
+   "why": "old thumbs (3 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "film-typingmind-12",
+   "why": "old film (3 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "cutparts-typingmind-db80987751",
+   "why": "old cutparts (3 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-film-typingmind-70",
+   "why": "old kaggle-film (3 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-film-typingmind-69",
+   "why": "old kaggle-film (3 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-film-typingmind-68",
+   "why": "old kaggle-film (3 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-write-typingmind-67",
+   "why": "old kaggle-write (3 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-write-typingmind-66",
+   "why": "old kaggle-write (3 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-write-typingmind-65",
+   "why": "old kaggle-write (3 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-write-typingmind-62",
+   "why": "old kaggle-write (3 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "thumbs-typingmind-2",
+   "why": "old thumbs (3 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "film-typingmind-11",
+   "why": "old film (3 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "cutparts-typingmind-ae392681ae",
+   "why": "old cutparts (3 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-film-typingmind-58",
+   "why": "old kaggle-film (3 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-film-typingmind-57",
+   "why": "old kaggle-film (3 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-film-typingmind-56",
+   "why": "old kaggle-film (3 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-study-54",
+   "why": "old kaggle (4 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-film-typingmind-53",
+   "why": "old kaggle-film (4 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-film-typingmind-52",
+   "why": "old kaggle-film (4 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-film-typingmind-51",
+   "why": "old kaggle-film (4 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-cast-typingmind-49",
+   "why": "old kaggle-cast (5 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-write-typingmind-48",
+   "why": "old kaggle-write (5 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-write-typingmind-47",
+   "why": "old kaggle-write (5 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-write-typingmind-46",
+   "why": "old kaggle-write (5 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-write-typingmind-45",
+   "why": "old kaggle-write (5 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-write-typingmind-44",
+   "why": "old kaggle-write (5 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-write-typingmind-43",
+   "why": "old kaggle-write (5 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-write-typingmind-41",
+   "why": "old kaggle-write (5 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-musicbench-42",
+   "why": "old kaggle (5 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-write-typingmind-40",
+   "why": "old kaggle-write (5 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-write-typingmind-38",
+   "why": "old kaggle-write (5 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-llmbench-37",
+   "why": "old kaggle (5 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-llmbench-35",
+   "why": "old kaggle (5 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-zbench-34",
+   "why": "old kaggle (8 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-zbench-33",
+   "why": "old kaggle (8 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-zbench-32",
+   "why": "old kaggle (8 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-styletest3-the-weekend-app-31",
+   "why": "old kaggle-styletest3 (8 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-styletest3-the-weekend-app-30",
+   "why": "old kaggle-styletest3 (8 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-styletest-the-weekend-app-28",
+   "why": "old kaggle-styletest (9 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-styletest-the-weekend-app-27",
+   "why": "old kaggle-styletest (9 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "thumbs-the-weekend-app-r2",
+   "why": "old thumbs (9 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "film-the-weekend-app-r2",
+   "why": "old film (9 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-vltest-the-weekend-app-26",
+   "why": "old kaggle-vltest (9 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-thumb-one-laptop-25",
+   "why": "old kaggle-thumb-one (9 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "film-the-weekend-app-2",
+   "why": "old film (10 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "film-the-weekend-app-1",
+   "why": "old film (10 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-ep2-22",
+   "why": "old kaggle (10 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-ep2c-21",
+   "why": "old kaggle (10 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "shorts-1",
+   "why": "old shorts (10 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-sh1-20",
+   "why": "old kaggle (10 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "ol3-cut-3",
+   "why": "old ol3 (10 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "ol3-cut-2",
+   "why": "old ol3 (10 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-ol3-19",
+   "why": "old kaggle (10 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "ol2-cut-4",
+   "why": "old ol2 (11 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "ol2-cut-3",
+   "why": "old ol2 (11 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-ol2v-18",
+   "why": "old kaggle (11 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "ol2-cut-2",
+   "why": "old ol2 (11 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-ol2v-17",
+   "why": "old kaggle (11 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-ol2-16",
+   "why": "old kaggle (11 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "ep1-cut-3",
+   "why": "old ep1 (11 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "ep1-cut-2",
+   "why": "old ep1 (11 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "ep1-cut-1",
+   "why": "old ep1 (11 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-ep1v-15",
+   "why": "old kaggle (11 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-ep1b-14",
+   "why": "old kaggle (11 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "fetch-gpu-check-16",
+   "why": "old fetch-gpu (11 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-voice-cb-11",
+   "why": "old kaggle-voice (11 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-voice-test-10",
+   "why": "old kaggle-voice (11 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "films-2",
+   "why": "old films (11 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "films-1",
+   "why": "old films (11 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-anime-paper-9",
+   "why": "old kaggle-anime (11 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "style-board-1",
+   "why": "old style (11 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-action-test-8",
+   "why": "old kaggle-action (11 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "fetch-action-test-8",
+   "why": "old fetch-action (12 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-action-test-7",
+   "why": "old kaggle-action (12 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "stage0-run-3",
+   "why": "old stage0 (12 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "talk-v2a-1",
+   "why": "old talk (12 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "talk-v2-4",
+   "why": "old talk (12 days)"
+  },
+  {
+   "day": "2026-12-21",
+   "tag": "kaggle-talk-p100-6",
+   "why": "old kaggle-talk (12 days)"
+  }
+ ]
+}
