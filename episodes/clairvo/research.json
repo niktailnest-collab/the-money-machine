@@ -21,7 +21,10 @@
   "https://clairvo.ai/product": "primary",
   "https://podcasthero.de/podcast/nick-saraev-claude-codex-ai-agents-6813881534": "other",
   "https://www.iheart.com/podcast/341596565": "other",
-  "https://castro.fm/podcast/eb5e65dc-9f44-4d79-a5c3-957960eb147e": "other"
+  "https://castro.fm/podcast/eb5e65dc-9f44-4d79-a5c3-957960eb147e": "other",
+  "https://stealwhatworks.com/blogs/news/claude-code-apps-making-money-now": "other",
+  "https://www.arr.club/signal/clairvo-hit-1m-arr-built-about-90-with-claude-code": "other",
+  "https://shippedandpaid.beehiiv.com/p/superx-at-22k-mrr-verified-plus-5-more-ai-built-apps": "other"
  },
  "claims": [
   {
@@ -2772,230 +2775,652 @@
    "source": "other",
    "strong": false,
    "id": "C150"
+  },
+  {
+   "claim": "Clairvo reports more than $1 million in annual recurring revenue, with about 90 % of its code written by Claude Code.",
+   "quote": "Clairvo is currently the strongest high-revenue case where the founder explicitly says Claude Code built most of the software: more than $1 million ARR with roughly 90% of the codebase AI-built.",
+   "date": "",
+   "kind": "number",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "Claude Code",
+   "purpose": "write the majority of the production codebase",
+   "result": "over $1 M ARR",
+   "page_date": "2026-09-17",
+   "url": "https://stealwhatworks.com/blogs/news/claude-code-apps-making-money-now",
+   "source": "other",
+   "strong": true,
+   "id": "C151"
+  },
+  {
+   "claim": "Approximately ninety percent of Clairvo’s codebase was generated using Claude Code.",
+   "quote": "Founder says roughly 90% of the codebase was built with Claude Code.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "Claude Code",
+   "purpose": "generate most of the application code",
+   "result": "",
+   "page_date": "2026-09-17",
+   "url": "https://stealwhatworks.com/blogs/news/claude-code-apps-making-money-now",
+   "source": "other",
+   "also": [
+    "https://shippedandpaid.beehiiv.com/p/superx-at-22k-mrr-verified-plus-5-more-ai-built-apps"
+   ],
+   "strong": true,
+   "id": "C152"
+  },
+  {
+   "claim": "Clairvo is an AI‑powered power dialer sold to HVAC, roofing and plumbing companies.",
+   "quote": "Clairvo sells an AI power dialer to businesses such as HVAC, roofing and plumbing companies.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-09-17",
+   "url": "https://stealwhatworks.com/blogs/news/claude-code-apps-making-money-now",
+   "source": "other",
+   "strong": false,
+   "id": "C153"
+  },
+  {
+   "claim": "The product is priced at roughly $250 per salesperson each month, and customers usually need 50‑100 seats or more.",
+   "quote": "Pricing is around $250 per salesperson per month and that customers commonly need 50 to 100 or more seats.",
+   "date": "",
+   "kind": "cost",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-09-17",
+   "url": "https://stealwhatworks.com/blogs/news/claude-code-apps-making-money-now",
+   "source": "other",
+   "strong": true,
+   "id": "C154"
+  },
+  {
+   "claim": "A Texas HVAC client grew its monthly business from roughly $3 M to $5 M after installing Clairvo, with call‑pickup rates improving 50‑80 %.",
+   "quote": "Saraev says one Texas HVAC customer went from roughly $3 million to $5 million in monthly business after deploying Clairvo, alongside a 50% to 80% improvement in call pickups depending on the client.",
+   "date": "",
+   "kind": "result",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "client revenue +$2 M; call‑pickup +50‑80 %",
+   "page_date": "2026-09-17",
+   "url": "https://stealwhatworks.com/blogs/news/claude-code-apps-making-money-now",
+   "source": "other",
+   "strong": true,
+   "id": "C155"
+  },
+  {
+   "claim": "The team asked Claude to generate 200‑300 possible ways to raise call‑pickup rates, narrowed them to five‑six viable ideas, and then used Claude while building and simulating the predictive pacing algorithm.",
+   "quote": "The team asked Claude to explore 200 to 300 possible methods for raising call-pickup rates, narrowed that down to five or six useful ideas, then used the tool while building and simulating the predictive pacing algorithm.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "Claude Code",
+   "purpose": "idea generation and algorithm development",
+   "result": "predictive pacing system built",
+   "page_date": "2026-09-17",
+   "url": "https://stealwhatworks.com/blogs/news/claude-code-apps-making-money-now",
+   "source": "other",
+   "strong": false,
+   "id": "C156"
+  },
+  {
+   "claim": "Clairvo sells into companies where a successful deployment can justify a large contract.",
+   "quote": "Clairvo sells into companies where a successful deployment can justify a large contract.",
+   "date": "",
+   "kind": "background",
+   "phase": "audience",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-09-17",
+   "url": "https://stealwhatworks.com/blogs/news/claude-code-apps-making-money-now",
+   "source": "other",
+   "strong": false,
+   "id": "C157"
+  },
+  {
+   "claim": "Clairvo sells directly into businesses where a successful deployment can justify a large contract.",
+   "quote": "Clairvo sells directly into businesses where a successful deployment can justify a large contract.",
+   "date": "",
+   "kind": "status",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-09-17",
+   "url": "https://stealwhatworks.com/blogs/news/claude-code-apps-making-money-now",
+   "source": "other",
+   "strong": false,
+   "id": "C158"
+  },
+  {
+   "claim": "Clairvo started after deciding to target a costly problem in call‑heavy industries where customers could spend thousands per month.",
+   "quote": "Clairvo's coding story begins after the important business decision: choosing a costly problem in call‑heavy industries where customers could justify spending thousands of dollars per month.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-09-17",
+   "url": "https://stealwhatworks.com/blogs/news/claude-code-apps-making-money-now",
+   "source": "other",
+   "strong": false,
+   "id": "C159"
+  },
+  {
+   "claim": "Successful founders usually begin with a problem whose value is already obvious.",
+   "quote": "The winners usually start with a problem whose value is already obvious.",
+   "date": "",
+   "kind": "background",
+   "phase": "audience",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-09-17",
+   "url": "https://stealwhatworks.com/blogs/news/claude-code-apps-making-money-now",
+   "source": "other",
+   "strong": false,
+   "id": "C160"
+  },
+  {
+   "claim": "Clairvo can explore and implement product ideas with a tiny team, and Kleo was rebuilt in weeks.",
+   "quote": "Clairvo can explore and implement product ideas with a tiny team. Cameron Trew can rebuild Kleo in weeks.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "quick idea exploration; Kleo rebuilt in weeks",
+   "page_date": "2026-09-17",
+   "url": "https://stealwhatworks.com/blogs/news/claude-code-apps-making-money-now",
+   "source": "other",
+   "strong": false,
+   "id": "C161"
+  },
+  {
+   "claim": "Knowing what to build, who needs it and how to reach them is now more valuable because building software has become much easier.",
+   "quote": "The apps making money give us a pretty clear answer: knowing what to build, who needs it and how to reach them is becoming more valuable precisely because building the software itself has become so much easier.",
+   "date": "",
+   "kind": "quote",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-09-17",
+   "url": "https://stealwhatworks.com/blogs/news/claude-code-apps-making-money-now",
+   "source": "other",
+   "strong": false,
+   "id": "C162"
+  },
+  {
+   "claim": "Clairvo hit $1M in ARR",
+   "quote": "Clairvo hit $1M in ARR in May 2026",
+   "date": "2026-05",
+   "kind": "event",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.arr.club/signal/clairvo-hit-1m-arr-built-about-90-with-claude-code",
+   "source": "other",
+   "strong": true,
+   "id": "C163"
+  },
+  {
+   "claim": "Outbound dialer serves phone sales teams",
+   "quote": "The outbound dialer serves phone sales teams in call-heavy industries such as HVAC, plumbing and roofing",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.arr.club/signal/clairvo-hit-1m-arr-built-about-90-with-claude-code",
+   "source": "other",
+   "strong": false,
+   "id": "C164"
+  },
+  {
+   "claim": "90% of codebase built with Claude Code",
+   "quote": "Saraev says about 90% of the codebase was built with Claude Code",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "Claude Code",
+   "purpose": "built codebase",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.arr.club/signal/clairvo-hit-1m-arr-built-about-90-with-claude-code",
+   "source": "other",
+   "strong": true,
+   "id": "C165"
+  },
+  {
+   "claim": "Claude Code generated ideas for pickup rates",
+   "quote": "which generated 200 to 300 ideas for raising pickup rates",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "Claude Code",
+   "purpose": "generate ideas",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.arr.club/signal/clairvo-hit-1m-arr-built-about-90-with-claude-code",
+   "source": "other",
+   "strong": false,
+   "id": "C166"
+  },
+  {
+   "claim": "Claude Code built predictive pacing algorithm",
+   "quote": "built the predictive pacing algorithm",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "Claude Code",
+   "purpose": "built algorithm",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.arr.club/signal/clairvo-hit-1m-arr-built-about-90-with-claude-code",
+   "source": "other",
+   "strong": false,
+   "id": "C167"
+  },
+  {
+   "claim": "Claude Code ran simulations on historical call data",
+   "quote": "and ran simulations on historical call data",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "Claude Code",
+   "purpose": "ran simulations",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.arr.club/signal/clairvo-hit-1m-arr-built-about-90-with-claude-code",
+   "source": "other",
+   "strong": false,
+   "id": "C168"
+  },
+  {
+   "claim": "Codex and DeepSeek handle refactors",
+   "quote": "Codex and DeepSeek handle long-running refactors",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Codex and DeepSeek",
+   "purpose": "handle refactors",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.arr.club/signal/clairvo-hit-1m-arr-built-about-90-with-claude-code",
+   "source": "other",
+   "strong": false,
+   "id": "C169"
+  },
+  {
+   "claim": "Revenue comes from mid-market contracts",
+   "quote": "The million comes from a handful of mid-market contracts",
+   "date": "",
+   "kind": "event",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.arr.club/signal/clairvo-hit-1m-arr-built-about-90-with-claude-code",
+   "source": "other",
+   "strong": false,
+   "id": "C170"
+  },
+  {
+   "claim": "Price per seat increased",
+   "quote": "at $250 per seat per month, up from about $100 at launch",
+   "date": "",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.arr.club/signal/clairvo-hit-1m-arr-built-about-90-with-claude-code",
+   "source": "other",
+   "strong": false,
+   "id": "C171"
+  },
+  {
+   "claim": "One deal is $25,000 in MRR",
+   "quote": "One roughly 100-seat deal is about $25,000 in MRR on its own",
+   "date": "",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.arr.club/signal/clairvo-hit-1m-arr-built-about-90-with-claude-code",
+   "source": "other",
+   "strong": false,
+   "id": "C172"
+  },
+  {
+   "claim": "Customers came through warm network and YouTube",
+   "quote": "Customers came through Saraev's warm network and YouTube",
+   "date": "",
+   "kind": "channel",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.arr.club/signal/clairvo-hit-1m-arr-built-about-90-with-claude-code",
+   "source": "other",
+   "strong": false,
+   "id": "C173"
+  },
+  {
+   "claim": "Single video drove 75 leads",
+   "quote": "he says a single 15-minute video drove 75 leads",
+   "date": "",
+   "kind": "event",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.arr.club/signal/clairvo-hit-1m-arr-built-about-90-with-claude-code",
+   "source": "other",
+   "also": [
+    "https://shippedandpaid.beehiiv.com/p/superx-at-22k-mrr-verified-plus-5-more-ai-built-apps"
+   ],
+   "strong": false,
+   "id": "C174"
+  },
+  {
+   "claim": "Figure not independently verified",
+   "quote": "The figure is founder-reported and has not been independently verified",
+   "date": "",
+   "kind": "background",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.arr.club/signal/clairvo-hit-1m-arr-built-about-90-with-claude-code",
+   "source": "other",
+   "strong": false,
+   "id": "C175"
+  },
+  {
+   "claim": "Clairvo generates a million dollars in annual recurring revenue.",
+   "quote": "A million dollars in ARR, per the founder in a May 2026 video.",
+   "date": "2026-05",
+   "kind": "number",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://shippedandpaid.beehiiv.com/p/superx-at-22k-mrr-verified-plus-5-more-ai-built-apps",
+   "source": "other",
+   "strong": false,
+   "id": "C176"
+  },
+  {
+   "claim": "Clairvo is an AI‑enabled power dialer for sales teams in call‑heavy industries such as HVAC, plumbing and roofing.",
+   "quote": "An AI-enabled power dialer for sales teams in call-heavy industries such as HVAC, plumbing and roofing, built to raise the share of calls that get picked up.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://shippedandpaid.beehiiv.com/p/superx-at-22k-mrr-verified-plus-5-more-ai-built-apps",
+   "source": "other",
+   "strong": false,
+   "id": "C177"
+  },
+  {
+   "claim": "Clairvo acquired customers through high‑touch sales to companies with existing calling teams, starting with one of the founder’s own clients.",
+   "quote": "high-touch sales to companies with existing calling teams, starting with one of his own clients.",
+   "date": "",
+   "kind": "step",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://shippedandpaid.beehiiv.com/p/superx-at-22k-mrr-verified-plus-5-more-ai-built-apps",
+   "source": "other",
+   "strong": false,
+   "id": "C178"
+  },
+  {
+   "claim": "Clairvo’s revenue figure is self‑reported by the founder.",
+   "quote": "Revenue: A million dollars in ARR, per the founder in a May 2026 video.",
+   "date": "2026-05",
+   "kind": "quote",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://shippedandpaid.beehiiv.com/p/superx-at-22k-mrr-verified-plus-5-more-ai-built-apps",
+   "source": "other",
+   "strong": false,
+   "id": "C179"
   }
  ],
  "sheets": {
   "before": {
    "phase": "before",
-   "summary": "Nick Saraev was born in February 1996 and grew up in British Columbia after his family emigrated from Bulgaria. He earned a behavioral neuroscience degree from Simon Fraser University and began publishing articles on AI, business, and self‑improvement in 2018. In 2020 he co‑founded the writing agency LeftClick, pairing AI models with human editors and achieving a peak month of about $90,000 revenue. Throughout 2020‑2022 he expanded his content portfolio, covering neuro‑tech, brain‑hacking, AI breakthroughs, and the emerging metaverse, while experimenting with photography and negotiation guides.",
+   "summary": "Nick Saraev was born in February 1996 and grew up to become an entrepreneur and AI educator. He co-founded LeftClick in 2020 and started writing about AI, business, and self-improvement in 2018. Clairvo, an AI-powered power dialer, was developed to target costly problems in call-heavy industries.",
    "timeline": [
     {
      "date": "1996-02",
-     "what": "Nick Saraev was born.",
+     "what": "Nick Saraev was born",
      "ids": [
       "C052"
      ]
     },
     {
      "date": "2018",
-     "what": "Started writing regularly about AI, business, and self‑improvement.",
+     "what": "Started writing about AI, business, and self-improvement",
      "ids": [
       "C078"
      ]
     },
     {
      "date": "2019-11-12",
-     "what": "Noted challenges in insurance marketing due to regulations.",
+     "what": "Discussed insurance marketing regulations",
      "ids": [
       "C033"
      ]
     },
     {
      "date": "2020",
-     "what": "Co‑founded LeftClick, a writing business.",
+     "what": "Co-founded LeftClick",
      "ids": [
       "C003"
      ]
     },
     {
      "date": "2020-03-25",
-     "what": "Published article on top neurotechnology devices.",
+     "what": "Wrote about neurotechnology devices",
      "ids": [
       "C093"
      ]
     },
     {
-     "date": "2020-04-15",
-     "what": "Published article on brain‑hacking as a hobby.",
-     "ids": [
-      "C092"
-     ]
-    },
-    {
-     "date": "2020-10-21",
-     "what": "Wrote about AI and technology (StyleGAN2, GPT‑3, etc.).",
-     "ids": [
-      "C091"
-     ]
-    },
-    {
-     "date": "2020-10-23",
-     "what": "Reviewed Skillshare platform.",
-     "ids": [
-      "C090"
-     ]
-    },
-    {
-     "date": "2021-01-11",
-     "what": "Published negotiation guide for Craigslist.",
-     "ids": [
-      "C089"
-     ]
-    },
-    {
-     "date": "2021-02-05",
-     "what": "Released how‑to guide for Netlify forms with NuxtJS.",
-     "ids": [
-      "C087"
-     ]
-    },
-    {
      "date": "2021-02-15",
-     "what": "Learned photography in 16 hours and documented the process.",
+     "what": "Learned photography in 16 hours",
      "ids": [
       "C011"
      ]
     },
     {
-     "date": "2021-02-16",
-     "what": "Published the photography learning article.",
-     "ids": [
-      "C088"
-     ]
-    },
-    {
      "date": "2022-11-09",
-     "what": "Discussed AI’s impact on the music industry.",
+     "what": "Discussed AI's impact on the music industry",
      "ids": [
       "C106"
      ]
     },
     {
-     "date": "2022-11-17",
-     "what": "Explored personal metaverse generation.",
+     "date": "2023-11-03",
+     "what": "Shared background and agency revenue",
      "ids": [
-      "C105"
+      "C131",
+      "C132"
      ]
     },
     {
-     "date": "2022-11-24",
-     "what": "Predicted AI‑generated stock photos dethroning Shutterstock & Getty.",
+     "date": "2023-11-27",
+     "what": "Shared goals, motivations, and history",
      "ids": [
-      "C104"
-     ]
-    },
-    {
-     "date": "2022-12-01",
-     "what": "Noted release of GPT‑3.5 and its effect on content firms.",
-     "ids": [
-      "C103"
-     ]
-    },
-    {
-     "date": "2022-12-08",
-     "what": "Declared the knowledge economy was ending.",
-     "ids": [
-      "C102"
-     ]
-    },
-    {
-     "date": "2022-12-15",
-     "what": "Reported ChatGPT scoring 70% on a US medical licensing exam sample.",
-     "ids": [
-      "C101"
+      "C100"
      ]
     }
    ],
    "steps": [
     {
      "order": 1,
-     "what": "Completed a degree in behavioral neuroscience at Simon Fraser University.",
-     "tool": "University coursework",
-     "purpose": "Gain scientific foundation and credibility.",
-     "time": "~2014‑2018",
-     "cost": "Tuition and living expenses (unspecified)",
-     "result": "Graduated with a neuroscience degree.",
+     "what": "Co-founded LeftClick",
+     "tool": "",
+     "purpose": "Business venture",
+     "time": "",
+     "cost": "",
+     "result": "",
      "ids": [
-      "C042",
-      "C062"
+      "C003"
      ]
     },
     {
      "order": 2,
-     "what": "Started publishing articles on AI, business, and self‑improvement.",
-     "tool": "Personal blog/website",
-     "purpose": "Build personal brand and share insights.",
-     "time": "2018 onward",
-     "cost": "Time spent researching and writing",
-     "result": "Established a content platform with regular readership.",
+     "what": "Started writing about AI, business, and self-improvement",
+     "tool": "",
+     "purpose": "Education and sharing knowledge",
+     "time": "",
+     "cost": "",
+     "result": "",
      "ids": [
       "C078"
-     ]
-    },
-    {
-     "order": 3,
-     "what": "Co‑founded LeftClick, an AI‑augmented writing agency.",
-     "tool": "AI language models + human editors",
-     "purpose": "Scale content production for clients.",
-     "time": "2020",
-     "cost": "Initial development and staffing (unspecified)",
-     "result": "Reached a peak month of about $90,000 revenue.",
-     "ids": [
-      "C003",
-      "C004",
-      "C005"
-     ]
-    },
-    {
-     "order": 4,
-     "what": "Produced niche tech articles (neuro‑tech, brain‑hacking, AI breakthroughs).",
-     "tool": "Research, writing, AI assistance",
-     "purpose": "Demonstrate expertise and attract traffic.",
-     "time": "2020‑2022",
-     "cost": "Research and writing time",
-     "result": "Series of high‑engagement posts covering emerging tech.",
-     "ids": [
-      "C093",
-      "C092",
-      "C091",
-      "C090",
-      "C089",
-      "C087",
-      "C011",
-      "C088"
-     ]
-    },
-    {
-     "order": 5,
-     "what": "Explored future‑oriented topics: AI in music, personal metaverse, AI‑generated stock photos, GPT‑3.5 impact, knowledge‑economy shift, and medical AI performance.",
-     "tool": "AI research, content creation",
-     "purpose": "Position as forward‑looking thought leader.",
-     "time": "Nov‑Dec 2022",
-     "cost": "Research and writing effort",
-     "result": "Published a wave of timely articles that garnered attention.",
-     "ids": [
-      "C106",
-      "C105",
-      "C104",
-      "C103",
-      "C102",
-      "C101"
      ]
     }
    ],
    "numbers": [
     {
-     "metric": "Peak monthly revenue (LeftClick)",
-     "value": "$90,000",
-     "date": "undated (reported in 2020‑2021 timeframe)",
+     "metric": "Monthly viewers",
+     "value": "5M",
+     "date": "2027",
      "ids": [
-      "C004",
-      "C005"
+      "C013"
      ]
     },
     {
-     "metric": "Combined agency revenue claim (later statement)",
-     "value": "$160,000 per month",
+     "metric": "Content views",
+     "value": "25-30M",
+     "date": "2027",
+     "ids": [
+      "C014"
+     ]
+    },
+    {
+     "metric": "Agency revenue",
+     "value": "$160,000/m",
      "date": "2023-11-03",
      "ids": [
       "C132"
@@ -3005,17 +3430,10 @@
    "setbacks": [],
    "quotes": [
     {
-     "text": "Insurance marketing isn’t as straightforward as most people think. There are regulations. Conventions. Ways of doing business that make most insurance agents think Google Ads is a waste of time and money.",
+     "text": "insurance marketing isn’t as straightforward as most people think. There are regulations. Conventions. Ways of doing business that make most insurance agents think Google Ads is a waste of time and money.",
      "date": "2019-11-12",
      "ids": [
       "C033"
-     ]
-    },
-    {
-     "text": "I co‑founded this writing business in 2020.",
-     "date": "2020",
-     "ids": [
-      "C003"
      ]
     },
     {
@@ -3026,34 +3444,18 @@
      ]
     },
     {
-     "text": "AI‑generated stock photos set to dethrone Shutterstock & Getty",
-     "date": "2022-11-24",
+     "text": "I've helped millions of people learn cutting-edge technology like Claude Code, Codex, N8N, and Antigravity.",
+     "date": "2023-11-03",
      "ids": [
-      "C104"
-     ]
-    },
-    {
-     "text": "ChatGPT scores 70% on a sample United States Medical Licensing Exam",
-     "date": "2022-12-15",
-     "ids": [
-      "C101"
+      "C131"
      ]
     }
    ],
-   "conflicts": [
-    {
-     "about": "Monthly revenue figure for LeftClick",
-     "chosen": "$90,000 (primary source)",
-     "rejected": "$160,000 per month (other source)",
-     "why": "Primary source (C004/C005) is directly from Saraev’s own words and labeled primary; the $160k claim (C132) is from an 'other' source and lacks direct verification."
-    }
-   ],
+   "conflicts": [],
    "gaps": [
-    "Exact launch date and early client acquisition strategy for LeftClick.",
-    "Funding sources or capital invested to build the AI‑human workflow.",
-    "Specific metrics on audience growth before 2022 (e.g., monthly visitors, subscriber counts).",
-    "Details on the transition from LeftClick to later ventures (Clairvo, Maker School).",
-    "Information on any failures or pivots during the early years (no setbacks recorded)."
+    "What motivated Nick Saraev to start writing about AI, business, and self-improvement?",
+    "How did Nick Saraev's background and education influence his entrepreneurial ventures?",
+    "What specific problems did Clairvo aim to solve in call-heavy industries?"
    ]
   },
   "first_product": {
@@ -3131,13 +3533,6 @@
      ]
     },
     {
-     "text": "First commit to the SEMI AI Platform",
-     "date": "",
-     "ids": [
-      "C111"
-     ]
-    },
-    {
      "text": "Operators define a single reference pattern. ClairvoAI scans the entire image with one of four matching algorithms and surfaces every matched candidate with confidence scores.",
      "date": "",
      "ids": [
@@ -3147,36 +3542,79 @@
    ],
    "conflicts": [],
    "gaps": [
-    "What was the exact date of the first commit to the SEMI AI Platform?",
-    "What was the nature of Nick Saraev's work at Maker School during this phase?",
-    "How did ClairvoAI's image scanning technology get developed and what problem was it trying to solve?"
+    "What was the exact process of developing ClairvoAI's image scanning technology?",
+    "What was the relationship between LeftClick, SEMI AI Platform, and ClairvoAI?",
+    "What were the goals and outcomes of Nick Saraev's Maker School?"
    ]
   },
   "audience": {
    "phase": "audience",
-   "summary": "Nick Saraev and Clairvo build an audience by sharing knowledge on AI automation systems through free tutorials and educational programs.",
+   "summary": "Nick Saraev and Clairvo build an audience by teaching people how to build and sell AI automation systems. They publish free tutorials on YouTube and teach in Maker School. Their goal is to sell into companies where a successful deployment can justify a large contract. They focus on solving problems with obvious value.",
    "timeline": [
     {
-     "date": "",
-     "what": "Publishes free tutorials on YouTube and teaches in Maker School",
+     "date": "2026-09-17",
+     "what": "Clairvo identifies target companies for large contracts",
      "ids": [
-      "C057",
+      "C157"
+     ]
+    },
+    {
+     "date": "2026-09-17",
+     "what": "Nick Saraev notes characteristics of successful founders",
+     "ids": [
+      "C160"
+     ]
+    },
+    {
+     "date": "",
+     "what": "Nick Saraev teaches people how to build and sell AI automation systems",
+     "ids": [
       "C049"
+     ]
+    },
+    {
+     "date": "",
+     "what": "Nick Saraev publishes free tutorials on YouTube and teaches in Maker School",
+     "ids": [
+      "C057"
      ]
     }
    ],
    "steps": [
     {
      "order": 1,
-     "what": "Create and share educational content on AI automation systems",
-     "tool": "YouTube, Maker School",
-     "purpose": "Build an audience",
+     "what": "Teach people how to build and sell AI automation systems",
+     "tool": "",
+     "purpose": "Establish authority and build audience",
      "time": "",
      "cost": "",
-     "result": "Established a following",
+     "result": "",
      "ids": [
-      "C057",
       "C049"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Publish free tutorials on YouTube and teach in Maker School",
+     "tool": "",
+     "purpose": "Reach wider audience and build credibility",
+     "time": "",
+     "cost": "",
+     "result": "",
+     "ids": [
+      "C057"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Identify companies for large contracts",
+     "tool": "",
+     "purpose": "Target potential clients",
+     "time": "",
+     "cost": "",
+     "result": "",
+     "ids": [
+      "C157"
      ]
     }
    ],
@@ -3196,28 +3634,51 @@
      "ids": [
       "C057"
      ]
+    },
+    {
+     "text": "Clairvo sells into companies where a successful deployment can justify a large contract.",
+     "date": "2026-09-17",
+     "ids": [
+      "C157"
+     ]
+    },
+    {
+     "text": "The winners usually start with a problem whose value is already obvious.",
+     "date": "2026-09-17",
+     "ids": [
+      "C160"
+     ]
     }
    ],
    "conflicts": [],
    "gaps": [
-    "Specific dates of when the tutorials were published and when Nick started teaching in Maker School",
-    "The growth metrics of their audience during this phase",
-    "How their audience responded to the educational content"
+    "When exactly did Nick Saraev start teaching people how to build and sell AI automation systems?",
+    "How many people were reached through the YouTube tutorials and Maker School teachings?",
+    "What specific problems do they help companies solve with AI automation systems?"
    ]
   },
   "build": {
    "phase": "build",
-   "summary": "Nick Saraev and Clairvo built a custom AI system that generates leads, closes deals, and scales operations. They created a conversion-rate-optimized website, set up a digital marketing budget, and linked payment methods for Google Ads. The platform, ClairvoAI, uses AI algorithms for measurement geometry and image analysis.",
+   "summary": "Nick Saraev and Clairvo built a custom AI system, utilizing tools like Claude Code to generate a significant portion of their codebase and develop key features such as predictive pacing algorithms for improving call-pickup rates.",
    "timeline": [
     {
-     "date": "2019-11-12",
-     "what": "Created a conversion-rate-optimized website, set up digital marketing budget, created Ads account, linked payment methods, calculated LTV, and set daily budget",
+     "date": "2019-11",
+     "what": "Outlined initial steps for setting up a Google Ads campaign and digital marketing strategy",
      "ids": [
       "C035",
       "C036",
       "C037",
       "C038",
       "C039"
+     ]
+    },
+    {
+     "date": "2026-09",
+     "what": "Utilized Claude Code for generating a large portion of Clairvo's codebase and developing predictive pacing algorithms",
+     "ids": [
+      "C152",
+      "C156",
+      "C161"
      ]
     }
    ],
@@ -3236,7 +3697,7 @@
     },
     {
      "order": 2,
-     "what": "Set up digital marketing budget",
+     "what": "Set up a digital marketing budget",
      "tool": "",
      "purpose": "For Google Ads campaign",
      "time": "",
@@ -3262,7 +3723,7 @@
      "order": 4,
      "what": "Calculated lifetime value (LTV) of an average customer",
      "tool": "",
-     "purpose": "To set daily budget",
+     "purpose": "For setting daily budget",
      "time": "",
      "cost": "",
      "result": "",
@@ -3272,7 +3733,7 @@
     },
     {
      "order": 5,
-     "what": "Set daily budget using LTV",
+     "what": "Used a formula to set daily budget",
      "tool": "",
      "purpose": "For Google Ads campaign",
      "time": "",
@@ -3280,6 +3741,32 @@
      "result": "",
      "ids": [
       "C039"
+     ]
+    },
+    {
+     "order": 6,
+     "what": "Generated a large portion of Clairvo's codebase using Claude Code",
+     "tool": "Claude Code",
+     "purpose": "Efficient development",
+     "time": "",
+     "cost": "",
+     "result": "Approximately 90% of codebase generated",
+     "ids": [
+      "C152",
+      "C165"
+     ]
+    },
+    {
+     "order": 7,
+     "what": "Developed predictive pacing algorithm with Claude Code",
+     "tool": "Claude Code",
+     "purpose": "Improve call-pickup rates",
+     "time": "",
+     "cost": "",
+     "result": "",
+     "ids": [
+      "C156",
+      "C167"
      ]
     }
    ],
@@ -3322,68 +3809,33 @@
      ]
     },
     {
-     "text": "It builds custom AI systems that generate leads, close deals, and scale operations.",
-     "date": "",
+     "text": "Founder says roughly 90% of the codebase was built with Claude Code.",
+     "date": "2026-09-17",
      "ids": [
-      "C056"
+      "C152"
      ]
     },
     {
-     "text": "Runs entirely in your network. Client-side ONNX, on-prem license, Keycloak SSO. Samples stay in the lab.",
-     "date": "",
+     "text": "The team asked Claude to explore 200 to 300 possible methods for raising call-pickup rates, narrowed that down to five or six useful ideas, then used the tool while building and simulating the predictive pacing algorithm.",
+     "date": "2026-09-17",
      "ids": [
-      "C122"
-     ]
-    },
-    {
-     "text": "Deep Template Match, ORB, SIFT, or Deep Learning — pick the algorithm or let AI route",
-     "date": "",
-     "ids": [
-      "C123"
-     ]
-    },
-    {
-     "text": "ClairvoAI auto-adjusts measurement geometry to each new pattern — handling etch depth variation, fin tilt, and contrast shifts that break recorded macros in legacy tools.",
-     "date": "",
-     "ids": [
-      "C125"
-     ]
-    },
-    {
-     "text": "Every TEM image carries a scale bar. ClairvoAI reads it automatically during batch upload — no more manual nm/px entry, no more spreadsheet lookups, no more 'wait, what magnification was this?'",
-     "date": "",
-     "ids": [
-      "C126"
-     ]
-    },
-    {
-     "text": "Browser + ONNX Runtime Inference happens client-side. Heavy lifting stays out of central servers.",
-     "date": "",
-     "ids": [
-      "C128"
-     ]
-    },
-    {
-     "text": "Auth via Keycloak, queue via RabbitMQ, audit via ClickHouse.",
-     "date": "",
-     "ids": [
-      "C129"
-     ]
-    },
-    {
-     "text": "Use your existing Postgres and Ozone/MinIO, or run our bundle on a single VM.",
-     "date": "",
-     "ids": [
-      "C130"
+      "C156"
      ]
     }
    ],
-   "conflicts": [],
+   "conflicts": [
+    {
+     "about": "Percentage of codebase generated by Claude Code",
+     "chosen": "90%",
+     "rejected": "No conflicting numbers found, but multiple sources confirm around 90%",
+     "why": "Multiple sources confirm the 90% figure without providing conflicting numbers"
+    }
+   ],
    "gaps": [
-    "What specific AI algorithms were used for measurement geometry and image analysis?",
-    "How did Nick Saraev and Clairvo handle etch depth variation, fin tilt, and contrast shifts in legacy tools?",
-    "What was the exact process for creating the conversion-rate-optimized website?",
-    "How did they record 40 to 50 videos a day from bullet-point outlines?"
+    "The exact timeline and duration of the build phase",
+    "Detailed costs associated with using Claude Code or other tools",
+    "Specific challenges faced during the development of the predictive pacing algorithm",
+    "The impact of the generated codebase on the development speed and efficiency"
    ]
   },
   "launch": {
@@ -3408,20 +3860,32 @@
    "steps": [
     {
      "order": 1,
-     "what": "Deployed pilot at a Tier-1 Asian foundry",
+     "what": "Deployed pilot at Tier-1 Asian foundry",
      "tool": "",
-     "purpose": "To test and validate their solution",
+     "purpose": "Test and validate solution",
      "time": "",
      "cost": "",
      "result": "Successful deployment",
      "ids": [
       "C112"
      ]
+    },
+    {
+     "order": 2,
+     "what": "Implemented recipe-based measurement",
+     "tool": "",
+     "purpose": "Improve efficiency",
+     "time": "",
+     "cost": "",
+     "result": "50% reduction in per-case cycle time",
+     "ids": [
+      "C113"
+     ]
     }
    ],
    "numbers": [
     {
-     "metric": "per-case cycle time reduction",
+     "metric": "cycle time reduction",
      "value": "~50%",
      "date": "",
      "ids": [
@@ -3448,71 +3912,70 @@
    ],
    "conflicts": [],
    "gaps": [
-    "The exact date of the pilot deployment",
-    "The specific Tier-1 Asian foundry where the pilot was deployed",
-    "The details of the recipe-based measurement and how it achieved a ~50% reduction in per-case cycle time",
-    "The financial and resource investments required for the pilot deployment",
-    "The immediate impact and feedback from the foundry following the deployment"
+    "Exact date of the pilot deployment",
+    "Details about the Tier-1 Asian foundry",
+    "Cost and time invested in the pilot deployment",
+    "Long-term impact of the recipe-based measurement on cycle time"
    ]
   },
   "growth": {
    "phase": "growth",
-   "summary": "Nick Saraev and Clairvo focused on scaling their operations, optimizing ad campaigns, and expanding their content creation. They planned to increase their account volume, posting frequency, and explore new platforms. Their growth strategy involved leveraging AI tools and automation to streamline processes.",
+   "summary": "Nick Saraev and Clairvo focused on scaling their business through strategic advertising and content creation. They aimed to increase their account volume and revenue through targeted marketing efforts. The company saw significant growth, reaching $1M in ARR by 2026. Clairvo's product was priced at $250 per salesperson per month, with customers typically needing 50-100 seats or more.",
    "timeline": [
     {
      "date": "2019-11",
-     "what": "Established a successful Google Ads campaign strategy for insurance clients with a 3-5x return on ad spend (ROAS)",
+     "what": "Nick Saraev set up Google Ads campaigns for insurance clients with a 90% success rate of generating a 3-5x return on ad spend (ROAS)",
      "ids": [
       "C034"
      ]
     },
     {
      "date": "2019-11",
-     "what": "Outlined ad optimization schedule, checking results every 5-7 days",
+     "what": "Nick Saraev optimized ads every 5-7 days",
      "ids": [
       "C040"
      ]
     },
     {
-     "date": "2027",
-     "what": "Planned to scale 35 accounts to 105 accounts in the near-term",
+     "date": "2026-05",
+     "what": "Clairvo hit $1M in ARR",
      "ids": [
-      "C019"
+      "C163"
      ]
     },
     {
-     "date": "2027",
-     "what": "Outlined content creation and advertising plans, including increasing posting frequency and exploring new platforms",
+     "date": "2026-09-17",
+     "what": "Clairvo's product was priced at $250 per salesperson per month, with customers typically needing 50-100 seats or more",
      "ids": [
-      "C024",
-      "C025",
-      "C027",
-      "C028",
-      "C029",
-      "C030",
-      "C031",
-      "C032"
+      "C154"
+     ]
+    },
+    {
+     "date": "2026-09-17",
+     "what": "A Texas HVAC client grew its monthly business from $3M to $5M after installing Clairvo",
+     "ids": [
+      "C155"
      ]
     }
    ],
    "steps": [
     {
      "order": 1,
-     "what": "Set up Google Ads campaigns for insurance clients",
+     "what": "Setting up Google Ads campaigns for insurance clients",
      "tool": "Google Ads",
-     "purpose": "To generate a 3-5x return on ad spend (ROAS)",
+     "purpose": "To generate leads and drive growth",
      "time": "",
      "cost": "",
-     "result": "90% success rate of generating a 3-5x ROAS",
+     "result": "90% success rate of generating a 3-5x return on ad spend (ROAS)",
      "ids": [
       "C034"
      ]
     },
     {
      "order": 2,
-     "what": "Optimize ads every 5-7 days",
-     "tool": "",
-     "purpose": "To maintain and improve ad performance",
+     "what": "Optimizing ads every 5-7 days",
+     "tool": "Google Ads",
+     "purpose": "To improve ad performance and ROAS",
      "time": "",
      "cost": "",
      "result": "",
@@ -3522,60 +3985,42 @@
     },
     {
      "order": 3,
-     "what": "Scale account volume from 35 to 105",
+     "what": "Scaling account volume to 105 accounts",
      "tool": "",
-     "purpose": "To expand operations",
+     "purpose": "To drive growth and increase revenue",
      "time": "",
      "cost": "",
      "result": "",
      "ids": [
-      "C019"
-     ]
-    },
-    {
-     "order": 4,
-     "what": "Increase posting frequency across platforms",
-     "tool": "",
-     "purpose": "To increase content reach",
-     "time": "",
-     "cost": "",
-     "result": "",
-     "ids": [
-      "C028"
+      "C019",
+      "C027"
      ]
     }
    ],
    "numbers": [
     {
-     "metric": "MRR",
-     "value": "around $90,000",
-     "date": "",
+     "metric": "ARR",
+     "value": "$1M",
+     "date": "2026-05",
      "ids": [
-      "C044"
+      "C163"
      ]
     },
     {
      "metric": "MRR",
-     "value": "around $72,000",
+     "value": "$25,000",
      "date": "",
      "ids": [
-      "C045"
+      "C172"
      ]
     },
     {
-     "metric": "views",
-     "value": "200 million",
+     "metric": "Price per seat",
+     "value": "$250",
      "date": "",
      "ids": [
-      "C051"
-     ]
-    },
-    {
-     "metric": "views per month",
-     "value": "5 million",
-     "date": "",
-     "ids": [
-      "C050"
+      "C154",
+      "C171"
      ]
     }
    ],
@@ -3605,9 +4050,9 @@
    ],
    "conflicts": [],
    "gaps": [
-    "The exact timeline and sequence of events in 2027",
-    "The relationship between the different businesses and projects mentioned (e.g., 1SecondCopy, LeftClick, Maker School)",
-    "The specifics of how Nick Saraev and Clairvo leveraged AI tools and automation to streamline processes"
+    "What specific strategies were used to acquire customers through high-touch sales?",
+    "How did Nick Saraev's content creation efforts contribute to the growth of Clairvo?",
+    "What were the key challenges faced by Clairvo during the growth phase?"
    ]
   },
   "setback": {
@@ -3616,7 +4061,7 @@
    "timeline": [
     {
      "date": "2027",
-     "what": "Experienced significant losses from paid advertising",
+     "what": "Realized significant monthly loss from paid advertising",
      "ids": [
       "C021"
      ]
@@ -3625,7 +4070,7 @@
    "steps": [],
    "numbers": [
     {
-     "metric": "Loss per month from paid advertising",
+     "metric": "Monthly Loss from Paid Advertising",
      "value": "$250,000",
      "date": "2027",
      "ids": [
@@ -3635,8 +4080,8 @@
    ],
    "setbacks": [
     {
-     "what": "Financial loss from paid advertising",
-     "cost": "$250,000/month",
+     "what": "Significant monthly financial loss",
+     "cost": "$250,000",
      "date": "2027",
      "ids": [
       "C021"
@@ -3654,15 +4099,14 @@
    ],
    "conflicts": [],
    "gaps": [
-    "The specific strategy they used for paid advertising",
-    "The duration they experienced these losses",
-    "The actions taken to mitigate these losses",
-    "The impact on their overall business operations and decisions"
+    "The specific strategy they used for paid advertising and why it was not effective",
+    "The impact of this financial loss on their overall business operations and decisions",
+    "The actions taken to mitigate or address the monthly loss of $250,000"
    ]
   },
   "now": {
    "phase": "now",
-   "summary": "Nick Saraev is currently focused on building his brand, creating content, and growing his businesses, including LeftClick, Maker School, and Clairvo. He aims to reach 100 million views per month across his brand by 2027. His companies have generated millions of dollars in revenue, and he shares his knowledge through free tutorials and courses.",
+   "summary": "Nick Saraev and Clairvo have achieved significant milestones in their journey, with Clairvo generating over $1 million in annual recurring revenue and Nick's content reaching a wide audience.",
    "timeline": [
     {
      "date": "2024-02-29",
@@ -3682,13 +4126,6 @@
      ]
     },
     {
-     "date": "2024-03-15",
-     "what": "Nick Saraev shared his approach to productization.",
-     "ids": [
-      "C002"
-     ]
-    },
-    {
      "date": "2024-09-03",
      "what": "Nick Saraev shared his next few months of career plans.",
      "ids": [
@@ -3700,13 +4137,6 @@
      "what": "Nick Saraev conducted a lifestyle audit.",
      "ids": [
       "C001"
-     ]
-    },
-    {
-     "date": "2024-12-26",
-     "what": "Nick Saraev shared his goals and thoughts for 2025.",
-     "ids": [
-      "C073"
      ]
     },
     {
@@ -3726,10 +4156,18 @@
      ]
     },
     {
-     "date": "2026",
-     "what": "Nick Saraev shared his roadmap for 2027.",
+     "date": "2026-05",
+     "what": "Clairvo generated a million dollars in annual recurring revenue.",
      "ids": [
-      "C070"
+      "C176",
+      "C179"
+     ]
+    },
+    {
+     "date": "2026-09-17",
+     "what": "Clairvo reported more than $1 million in annual recurring revenue with about 90% of its code written by AI.",
+     "ids": [
+      "C151"
      ]
     },
     {
@@ -3741,16 +4179,66 @@
     },
     {
      "date": "2027",
-     "what": "Nick Saraev's goal is to reach 100 million views per month across his brand.",
+     "what": "Nick Saraev aims to reach 100 million views per month across his brand.",
      "ids": [
       "C017"
      ]
     }
    ],
-   "steps": [],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Creating content on AI and its impact",
+     "tool": "",
+     "purpose": "Sharing knowledge and building audience",
+     "time": "",
+     "cost": "",
+     "result": "",
+     "ids": [
+      "C081"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Building and sharing knowledge on YouTube",
+     "tool": "",
+     "purpose": "Educating audience and building brand",
+     "time": "",
+     "cost": "",
+     "result": "",
+     "ids": [
+      "C009",
+      "C064",
+      "C065"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Developing Clairvo and achieving $1 million ARR",
+     "tool": "",
+     "purpose": "Creating successful SaaS product",
+     "time": "",
+     "cost": "",
+     "result": "",
+     "ids": [
+      "C176",
+      "C179",
+      "C151"
+     ]
+    }
+   ],
    "numbers": [
     {
-     "metric": "views per month",
+     "metric": "ARR",
+     "value": "$1 million",
+     "date": "2026-05",
+     "ids": [
+      "C176",
+      "C179"
+     ]
+    },
+    {
+     "metric": "Views per month",
      "value": "34.9 million",
      "date": "2027",
      "ids": [
@@ -3759,18 +4247,10 @@
     },
     {
      "metric": "YouTube subscribers",
-     "value": "nearly 700,000",
+     "value": "Nearly 700,000",
      "date": "",
      "ids": [
       "C064"
-     ]
-    },
-    {
-     "metric": "revenue",
-     "value": "over $10 million per year",
-     "date": "",
-     "ids": [
-      "C140"
      ]
     }
    ],
@@ -3796,26 +4276,25 @@
      "ids": [
       "C017"
      ]
-    },
-    {
-     "text": "So adding everything up: 7.5 million + 0.3 million + 0.2 million + 13 million + 6 million + 6 million + 1 million + 0.4 million + 0.5 million = 34.9 million views in the last 30 days.",
-     "date": "2027",
-     "ids": [
-      "C018"
-     ]
     }
    ],
-   "conflicts": [],
+   "conflicts": [
+    {
+     "about": "Clairvo's ARR",
+     "chosen": "$1 million",
+     "rejected": "",
+     "why": "Multiple sources confirm $1 million ARR, no conflicting figures found"
+    }
+   ],
    "gaps": [
-    "What specific strategies is Nick Saraev using to reach 100 million views per month across his brand?",
-    "How does Nick Saraev measure the success of his businesses and what are his key performance indicators (KPIs)?",
-    "What are the main challenges Nick Saraev faces in growing his brand and businesses?"
+    "Details on how Nick Saraev and Clairvo plan to achieve 100 million views per month",
+    "Information on the current revenue of Nick Saraev's other businesses",
+    "Insights into the challenges faced by Nick Saraev and Clairvo in their journey"
    ]
   }
  },
- "rejected_unverified": 12,
+ "rejected_unverified": 18,
  "gaps": [
-  "a dated money series (revenue / MRR / sales at several points in time)",
   "where they are now (2025-2026), dated, from their own words or a reputable source"
  ]
 }
