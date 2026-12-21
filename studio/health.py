@@ -4,7 +4,7 @@ them. Owner, 16 Dec 2026: "no future possibility of mostly an error".
 Checks (each with a plain fix):
 - every key still works (Gemini, Groq, OpenRouter, Telegram, Kaggle, YouTube stats key, Zapier connection);
 - the free AI still offers a strong model for writing/judging (model names change over time);
-- storage: GitHub releases older than 45 days that no video still needs are deleted (films leave GBs behind);
+- storage: GitHub releases no video still needs are deleted (studio/cleanup.py; also daily in housekeeping.yml);
 - the weekly learning jobs actually produced something recently (strategist, analytics), and stories exist.
 Writes data/health.json. Sends Telegram only for problems (one message).
 
@@ -78,36 +78,9 @@ def models():
 
 
 def cleanup():
-    """Delete prereleases older than KEEP_DAYS that no video still points to."""
-    st = json.load(open(os.path.join(ROOT, "data", "state.json")))
-    keep = set()
-    try:  # Shorts still waiting to be posted live in their film's release
-        from studio import shorts_queue
-        keep |= {i.get("tag") for i in shorts_queue.load()["items"] if i.get("status") in ("queued", "uploading")}
-    except Exception:
-        return 0  # can't tell what is still needed: delete nothing
-    for v in st.get("videos", {}).values():
-        if v.get("step") in ("done", "stopped"):
-            continue
-        for k, x in v.items():
-            if k.endswith("tag") and isinstance(x, str):
-                keep.add(x)
-            if k.endswith("tags") and isinstance(x, list):
-                keep |= set(x)
-    cutoff = (datetime.datetime.utcnow() - datetime.timedelta(days=KEEP_DAYS)).isoformat()
-    r = subprocess.run(["gh", "api", "--paginate", f"repos/{REPO}/releases?per_page=100", "--jq",
-                        '.[] | [.tag_name, .created_at, .prerelease] | @tsv'], capture_output=True, text=True)
-    gone = 0
-    for ln in r.stdout.splitlines():
-        try:
-            tag, made, pre = ln.split("\t")
-        except ValueError:
-            continue
-        if pre == "true" and made < cutoff and tag not in keep:
-            d = subprocess.run(["gh", "release", "delete", tag, "--repo", REPO, "--yes", "--cleanup-tag"],
-                               capture_output=True, text=True)
-            gone += d.returncode == 0
-    return gone
+    """Old releases nobody needs (studio/cleanup.py, which also runs daily in housekeeping.yml)."""
+    from studio import cleanup as CL
+    return len(CL.releases())
 
 
 def learning():

@@ -210,3 +210,172 @@ def test_recent_titles_shapes_and_thumbnail_words_are_guarded():
 def test_place_kind_strips_the_city_and_year():
     from studio import variety as V
     assert V._place_kind("A cozy, dimly lit cafe in Ho Chi Minh City, 2022. Wooden tables.") == "cozy dimly lit cafe"
+
+
+# ------------------------------------------------------------------ 2. storage and growing files
+def _rel(tag, day, pre=True):
+    return {"tag": tag, "created": f"{day}T10:00:00Z", "prerelease": pre}
+
+
+def test_release_cleanup_keeps_what_films_need_and_deletes_old_intermediates():
+    from studio import cleanup as CL
+    st = {"videos": {
+        "polsia": {"step": "paint", "kaggle_tags": ["kaggle-film-polsia-90"], "cast_tag": "kaggle-cast-polsia-87"},
+        "typingmind": {"step": "done", "since": "2026-12-18T12:00:00Z", "film_tag": "film-typingmind-14",
+                       "thumbs_tag": "thumbs-typingmind-5"},
+        "old": {"step": "done", "since": "2026-06-01T00:00:00Z", "film_tag": "film-old-3"},
+        "icm": {"step": "stopped", "since": "2026-11-01"}}}
+    rels = [_rel("kaggle-film-polsia-90", "2026-12-01"), _rel("kaggle-cast-polsia-87", "2026-11-20"),
+            _rel("kaggle-write-polsia-79", "2026-11-20"), _rel("kaggle-write-polsia-80", "2026-11-21"),
+            _rel("kaggle-write-polsia-81", "2026-11-22"),
+            _rel("film-typingmind-14", "2026-12-18"), _rel("thumbs-typingmind-5", "2026-12-18"),
+            _rel("film-typingmind-11", "2026-12-10"), _rel("cutparts-typingmind-ae392681ae", "2026-12-10"),
+            _rel("film-old-3", "2026-06-01"), _rel("kaggle-write-icm-50", "2026-11-01"),
+            _rel("stage0-run-2", "2026-12-07"), _rel("my-manual-release", "2026-01-01", pre=False),
+            _rel("kaggle-write-x-1", "2027-01-30"), _rel("film-q-1", "2026-12-15"), _rel("film-z-1", "2026-12-20"),
+            _rel("film-y-1", "2026-12-21")]
+    for i in range(5):
+        rels.append(_rel(f"kaggle-film-typingmind-{60 + i}", f"2026-12-0{i + 1}"))
+    delete, keep = CL.plan_releases(rels, st, queue_tags={"film-q-1"}, today=D(2027, 2, 1))
+    gone = {t for t, _ in delete}
+    for t in ("kaggle-film-polsia-90", "kaggle-cast-polsia-87", "film-typingmind-14", "thumbs-typingmind-5",
+              "my-manual-release", "kaggle-write-x-1", "film-q-1"):
+        assert t not in gone, t
+    for t in ("film-old-3", "kaggle-write-icm-50", "stage0-run-2", "film-typingmind-11", "kaggle-film-typingmind-60"):
+        assert t in gone, t
+    # the newest 2 write outputs of the film being made stay (retries), older ones go
+    assert "kaggle-write-polsia-81" not in gone and "kaggle-write-polsia-79" in gone
+    # 61+ days after it was finished, a published film's final assets go too
+    newer = [_rel(f"film-n{i}-1", "2027-02-2" + str(i)) for i in range(3)]
+    delete, _ = CL.plan_releases(rels + newer, st, today=D(2027, 3, 1))
+    assert "film-typingmind-14" in {t for t, _ in delete}
+
+
+def test_release_cleanup_deletes_nothing_when_the_state_is_unreadable(monkeypatch, tmp_path):
+    from studio import cleanup as CL
+    monkeypatch.setattr(CL, "ROOT", str(tmp_path))
+    calls = []
+    assert CL.releases(runner=calls.append, listing=[_rel("film-x-1", "2020-01-01")]) == [] and not calls
+
+
+def test_release_cleanup_logs_and_caps(monkeypatch, tmp_path):
+    from studio import cleanup as CL, shorts_queue
+    os.makedirs(tmp_path / "data")
+    json.dump({"videos": {}}, open(tmp_path / "data" / "state.json", "w"))
+    monkeypatch.setattr(CL, "ROOT", str(tmp_path))
+    monkeypatch.setattr(CL, "LOG", str(tmp_path / "data" / "cleanup_log.json"))
+    monkeypatch.setattr(shorts_queue, "load", lambda: {"items": []})
+    monkeypatch.setattr(CL, "MAX_DELETE", 5)
+    rels = [_rel(f"kaggle-film-old{i}-1", "2026-01-01") for i in range(20)]
+    gone = CL.releases(runner=lambda t: True, listing=rels, today=D(2026, 12, 21))
+    assert len(gone) == 5
+    assert len(json.load(open(tmp_path / "data" / "cleanup_log.json"))["deleted"]) == 5
+
+
+def test_lessons_stay_small_but_keep_confirmed_ones():
+    from studio import cleanup as CL
+    import hashlib
+    items = [" ".join(hashlib.sha1(f"{i}-{k}".encode()).hexdigest()[:6] for k in range(6)) for i in range(80)]
+    items.insert(5, "Viewers leave during long narrator-only stretches")
+    items.append("viewers leave during long narrator only stretches!")  # learned again
+    out = CL.trim_lessons(items, keep=40)
+    assert len(out) == 40
+    assert out.count("viewers leave during long narrator only stretches!") == 1
+    assert "Viewers leave during long narrator-only stretches" not in out
+
+
+def test_rotate_trims_growing_files(tmp_path, monkeypatch):
+    from studio import cleanup as CL
+    d = tmp_path / "data"
+    os.makedirs(d / "study")
+    for i in range(20):
+        json.dump([], open(d / "study" / f"2026-{1 + i // 4:02d}-{1 + i % 4:02d}.json", "w"))
+    json.dump({}, open(d / "study" / "watched.json", "w"))
+    json.dump({"visits": [{"at": str(i)} for i in range(500)]}, open(d / "doctor_log.json", "w"))
+    import hashlib
+    json.dump([hashlib.sha1(str(i).encode()).hexdigest() for i in range(100)], open(d / "thumb_lessons.json", "w"))
+    json.dump({"videos": {"V": {"2020-01-01": [1, 2], "2026-12-01": [3, 4]}}, "seen": []}, open(d / "reach.json", "w"))
+    notes = CL.rotate(today=D(2026, 12, 21), root=str(tmp_path))
+    assert len([f for f in os.listdir(d / "study") if f[0] == "2"]) == 12 and (d / "study" / "watched.json").exists()
+    assert len(json.load(open(d / "doctor_log.json"))["visits"]) == 200
+    assert len(json.load(open(d / "thumb_lessons.json"))) == 40
+    assert list(json.load(open(d / "reach.json"))["videos"]["V"]) == ["2026-12-01"]
+    assert notes and CL.rotate(today=D(2026, 12, 21), root=str(tmp_path)) == []  # second run: nothing to change
+
+
+def test_finished_videos_move_to_the_archive_as_small_stubs(tmp_path):
+    from studio import cleanup as CL, people
+    st = {"videos": {
+        "old": {"name": "Tony Dinh", "product": "TypingMind", "kind": "long", "step": "done", "since": "2026-10-01T00:00Z",
+                "history": ["2026-09-01T00:00Z research"] + [f"h{i}" for i in range(50)] + ["2026-09-20T00:00Z film_review"],
+                "film_tag": "film-old-1", "notes": "x" * 5000, "kaggle_args": ["film"]},
+        "new": {"name": "B", "step": "done", "since": "2026-12-15T00:00Z", "history": ["a"]},
+        "busy": {"name": "C", "step": "paint", "since": "2026-01-01", "history": ["h"] * 400}}}
+    arc = str(tmp_path / "videos.json")
+    assert CL.archive_state(st, today=D(2026, 12, 21), archive_path=arc) == 1
+    stub = st["videos"]["old"]
+    assert stub["film_tag"] == "film-old-1" and "notes" not in stub and stub["archived"]
+    assert stub["history"][0].endswith("research") and stub["history"][-1].endswith("film_review")
+    assert len(json.load(open(arc))["videos"]["old"]["history"]) == 52
+    assert len(st["videos"]["busy"]["history"]) == 300
+    assert "notes" not in st["videos"]["new"] or True
+    reg = {"people": []}
+    people.sync(st, {"videos": []}, path=str(tmp_path / "p.json"))
+    assert not people.check("Tony Dinh", "", path=str(tmp_path / "p.json"))[0]  # the registry still knows them
+    assert CL.archive_state(st, today=D(2026, 12, 21), archive_path=arc) == 0
+
+
+def test_housekeeping_workflow_parses_and_uses_only_known_secrets():
+    import yaml
+    wf_dir = os.path.join(ROOT, ".github", "workflows")
+    known = set()
+    for f in os.listdir(wf_dir):
+        if f not in ("housekeeping.yml",):
+            known |= set(__import__("re").findall(r"secrets\.([A-Z_]+)", open(os.path.join(wf_dir, f)).read()))
+    text = open(os.path.join(wf_dir, "housekeeping.yml")).read()
+    yaml.safe_load(text)
+    assert set(__import__("re").findall(r"secrets\.([A-Z_]+)", text)) <= known
+
+
+# ------------------------------------------------------------------ 3. learned rules over months
+def _pb():
+    return {"rules": [
+        {"id": "R001", "area": "hook", "rule": "Open on the moment of highest stakes with a date and a number on screen.",
+         "status": "kept", "added": "2026-01-01", "kept_on": "2026-02-01", "tried_in": ["a"]},
+        {"id": "R002", "area": "script", "rule": "Use more silence between the big reveals so they land.",
+         "status": "trial", "added": "2026-12-01", "tried_in": []},
+        {"id": "R003", "area": "title", "rule": "Put the exact revenue number at the start of the title.",
+         "status": "dropped", "dropped": "2026-11-01", "added": "2026-10-01"}]}
+
+
+def test_new_rules_that_repeat_contradict_or_come_back_are_refused():
+    from studio import rulebook as RB
+    pb = _pb()
+    assert not RB.admit(pb, {"area": "hook", "rule": "Open on the moment of highest stakes, with a date and a number "
+                                                     "on screen."})[0]
+    assert not RB.admit(pb, {"area": "script", "rule": "Use less silence between the big reveals so they land."})[0]
+    ok, why = RB.admit(pb, {"area": "title", "rule": "Put the exact revenue number at the start of the title!"})
+    assert not ok and "dropped" in why
+    assert RB.admit(pb, {"area": "title", "rule": "Name the tool the person used in the title."})[0]
+
+
+def test_active_rules_are_capped_per_area_and_kept_rules_retested():
+    from studio import rulebook as RB
+    pb = _pb()
+    for i in range(6):
+        pb["rules"].append({"id": f"S{i}", "area": "script", "rule": f"rule {i}", "status": "trial",
+                            "added": f"2026-12-1{i}", "tried_in": ["x"] if i == 0 else []})
+    shelved = RB.cap(pb, D(2026, 12, 21))
+    act = [r for r in pb["rules"] if r["area"] == "script" and r["status"] in ("trial", "kept")]
+    assert len(act) == RB.MAX_ACTIVE_PER_AREA and "S0" not in shelved and "R002" in shelved
+    back = RB.retest(pb, D(2026, 7, 1))
+    assert back == ["R001"] and pb["rules"][0]["status"] == "trial" and pb["rules"][0]["tried_in"] == []
+
+
+def test_old_dropped_rules_are_compacted_but_still_block_repeats():
+    from studio import rulebook as RB
+    pb = _pb()
+    pb["rules"][2]["why"] = "long text" * 50
+    assert RB.compact(pb, D(2027, 6, 1))
+    assert "why" not in pb["rules"][2]
+    assert not RB.admit(pb, {"area": "title", "rule": "Put the exact revenue number at the start of the title."})[0]

@@ -1993,6 +1993,17 @@ def main():
                         say(f"⚠️ {v.get('title', slug)}: something keeps failing at {v.get('step')} "
                             f"({type(e).__name__}). Nothing for you to do; it keeps trying.")
     people_sync(st)
+    if st.get("archive_day") != NOW[:10]:  # once a day: finished videos older than a month go to data/archive/
+        try:
+            from studio import cleanup
+            n = cleanup.archive_state(st, today=datetime.date.fromisoformat(NOW[:10]),
+                                      archive_path=None if ROOT == cleanup.ROOT else
+                                      os.path.join(ROOT, "data", "archive", "videos.json"))
+            if n:
+                print(f"[conductor] archived {n} finished video(s)", flush=True)
+        except Exception as e:
+            print(f"[conductor] archive: {type(e).__name__} {e}", flush=True)
+        st["archive_day"] = NOW[:10]
     save_state(st)
     commit_push(f"Conductor {NOW}")
     if SITE_DIRTY["on"]:  # a new review (or a finished one): rebuild the website with the files to watch

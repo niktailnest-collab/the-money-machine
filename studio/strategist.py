@@ -40,7 +40,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from studio import ai  # noqa: E402
+from studio import ai, rulebook  # noqa: E402
 
 PLAYBOOK = os.path.join(ROOT, "data", "playbook.json")
 QUEUE = os.path.join(ROOT, "data", "study_queue.json")
@@ -415,12 +415,18 @@ def decide(transcripts):
     for x in pb["rules"]:
         if x["id"] in (r.get("keep") or []) and x.get("status") == "trial" and x.get("tried_in") \
                 and judged(x, results):
-            x["status"] = "kept"  # (only after a video made with it was seen by enough people to tell)
+            x["status"], x["kept_on"] = "kept", week  # (only after a video made with it was seen by enough people)
         if x["id"] in (r.get("drop") or []) and x.get("status") in ("trial", "kept"):
             x["status"], x["dropped"] = "dropped", week
     n = len(pb["rules"])
     for i, nr in enumerate([x for x in (r.get("new_rules") or []) if isinstance(x, dict)][:MAX_TRIALS]):
         if nr.get("area") not in AREAS or not str(nr.get("rule", "")).strip() or guard(nr["rule"]):
+            continue
+        ok, why = rulebook.admit(pb, nr)  # (20 Dec 2026) no repeats, no contradictions, no dropped rule back
+        if not ok:
+            print(f"[strategist] new rule refused: it {why}: {str(nr['rule'])[:120]}", flush=True)
+            pb.setdefault("refused", []).append({"week": week, "rule": str(nr["rule"])[:200], "why": why})
+            pb["refused"] = pb["refused"][-30:]
             continue
         rid = f"R{n + i + 1:03d}"
         while rid in ids:
@@ -450,6 +456,14 @@ def decide(transcripts):
     except (TypeError, ValueError):
         pass
     pb["memos"] = (pb.get("memos", []) + [{"week": week, "memo": str(r.get("memo", ""))[:1200]}])[-12:]
+    try:  # months of rules: kept ones re-checked, at most a few active per area, old dropped ones compacted
+        today = datetime.date.fromisoformat(week)
+        back, shelved = rulebook.retest(pb, today), rulebook.cap(pb, today)
+        rulebook.compact(pb, today)
+        if back or shelved:
+            print(f"[strategist] re-trial: {back}; shelved: {shelved}", flush=True)
+    except Exception as e:
+        print(f"[strategist] rulebook: {type(e).__name__} {e}", flush=True)
     try:  # every new rule must be doable by the engine (rewritten to fit, or set aside as an idea to build)
         pb = fit(pb)
     except Exception as e:
