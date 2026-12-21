@@ -76,44 +76,46 @@
  "concepts": [
   {
    "layout": "number_hero",
-   "emotion": "doubtful",
-   "light": "clean_bright",
-   "text": "hook",
+   "emotion": "delighted",
+   "light": "neon",
    "accent": "cyan",
    "who": "ben",
    "side": "left",
-   "scene": "Ben sitting in a car on the highway, dashboard glowing with a Polsia cost screen",
+   "scene": "A sleek car interior at night, dashboard glowing with a Polsia subscription screen",
    "words": "HOW BEN CERA BUILT AN",
-   "label": "cost",
-   "why": "Shows the shocking cheap cost versus traditional startup spend, sparking curiosity about how it’s possible",
+   "label": "Polsia",
+   "why": "Shows the tiny cost that replaces a $150k MVP, sparking curiosity about the savings",
    "id": "a"
   },
   {
-   "layout": "face_only",
-   "emotion": "quiet_shock",
-   "light": "golden",
-   "text": "none",
-   "accent": "cyan",
-   "who": "leo",
+   "layout": "before_after",
+   "emotion": "delighted",
+   "light": "clean_bright",
+   "accent": "orange",
+   "who": "ben",
    "side": "right",
-   "scene": "Leo staring at a laptop screen displaying a tangled web of six integration icons",
-   "words": "",
-   "why": "A single shocked expression hints at a hidden problem with AI‑built startups, prompting clicks",
+   "scene": "Ben sitting in a cramped office surrounded by piles of paperwork",
+   "scene_after": "Ben relaxed in a minimalist home office, laptop displaying an automated dashboard",
+   "labels": [
+    "Before",
+    "After"
+   ],
+   "emotion_before": "worried",
+   "emotion_after": "relieved",
+   "words": "HOW BEN CERA BUILT AN",
+   "why": "Contrasts the messy startup start with a clean AI‑driven workflow, promising a transformation",
    "id": "b"
   },
   {
-   "layout": "two_characters",
-   "emotion": "proud_grin",
-   "light": "golden",
-   "text": "short",
+   "layout": "face_text_split",
+   "emotion": "focused",
+   "light": "neon",
    "accent": "lime",
    "who": "ben",
-   "who2": "leo",
    "side": "left",
-   "scene": "Ben and Leo standing beside a sleek Polsia interface projected on a glass wall in a modern coworking space",
+   "scene": "Ben looking intently at a holographic AI interface in a futuristic co‑working space",
    "words": "HOW BEN CERA BUILT AN",
-   "emotion2": "proud_grin",
-   "why": "The duo’s confident grin and bold claim of an AI co‑founder instantly makes viewers want to learn the secret behind it",
+   "why": "A focused founder eye‑contact with a glowing AI hint at a secret tool that can replace a human partner",
    "id": "c"
   }
  ],
@@ -122,7 +124,7 @@
   {
    "id": "a_bg",
    "kind": "bg",
-   "prompt": "Ben sitting in a car on the highway, dashboard glowing with a Polsia cost screen, bright even studio light, crisp clean shadows, soft focus, depth of field, empty, no people",
+   "prompt": "A sleek car interior at night, dashboard glowing with a Polsia subscription screen, dark room, vivid teal and magenta accent lights, glowing rim light, soft focus, depth of field, empty, no people",
    "w": 1344,
    "h": 768,
    "takes": 2
@@ -130,27 +132,41 @@
   {
    "id": "a_char",
    "kind": "char",
-   "prompt": "skeptical suspicious face, one eyebrow raised, unimpressed, waist up portrait of {ben}, skeptical suspicious face, one eyebrow raised, unimpressed, head turned three-quarter toward the right, bright even studio light, crisp clean shadows, plain dark simple background, whole head in frame",
+   "prompt": "overjoyed laughing face, huge happy smile, bright sparkling eyes, waist up portrait of {ben}, overjoyed laughing face, huge happy smile, bright sparkling eyes, head turned three-quarter toward the right, dark room, vivid teal and magenta accent lights, glowing rim light, plain dark simple background, whole head in frame",
    "who": "ben"
   },
   {
    "id": "b_bg",
    "kind": "bg",
-   "prompt": "Leo staring at a laptop screen displaying a tangled web of six integration icons, warm golden sunset rim light, rich orange highlights, deep soft shadows, soft focus, depth of field, empty, no people",
+   "prompt": "Ben sitting in a cramped office surrounded by piles of paperwork, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, cold blue grey, soft focus, depth of field, empty, no people",
    "w": 1344,
    "h": 768,
    "takes": 2
   },
   {
-   "id": "b_char",
+   "id": "b_before",
    "kind": "char",
-   "prompt": "shocked surprised face, wide open eyes, open mouth, stunned, head and shoulders close-up portrait, face large of {leo}, shocked surprised face, wide open eyes, open mouth, stunned, looking straight at the viewer, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
-   "who": "leo"
+   "prompt": "worried anxious face, furrowed brows, frowning, stressed, head and shoulders close-up portrait, face large of {ben}, worried anxious face, furrowed brows, frowning, stressed, head turned three-quarter toward the right, dark blue night mood, warm laptop screen glow on the face, cool blue rim light, plain dark simple background, whole head in frame, cold desaturated blue grey tones",
+   "who": "ben"
+  },
+  {
+   "id": "b_after",
+   "kind": "char",
+   "prompt": "overjoyed laughing face, huge happy smile, bright sparkling eyes, head and shoulders close-up portrait, face large of {ben}, overjoyed laughing face, huge happy smile, bright sparkling eyes, head turned three-quarter toward the left, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
+   "who": "ben"
+  },
+  {
+   "id": "b_bg2",
+   "kind": "bg",
+   "prompt": "Ben relaxed in a minimalist home office, laptop displaying an automated dashboard, warm golden sunset rim light, rich orange highlights, deep soft shadows, soft focus, empty, no people",
+   "w": 1344,
+   "h": 768,
+   "takes": 2
   },
   {
    "id": "c_bg",
    "kind": "bg",
-   "prompt": "Ben and Leo standing beside a sleek Polsia interface projected on a glass wall in a modern coworking space, warm golden sunset rim light, rich orange highlights, deep soft shadows, soft focus, depth of field, empty, no people",
+   "prompt": "Ben looking intently at a holographic AI interface in a futuristic co‑working space, dark room, vivid teal and magenta accent lights, glowing rim light, soft focus, depth of field, empty, no people",
    "w": 1344,
    "h": 768,
    "takes": 2
@@ -158,14 +174,8 @@
   {
    "id": "c_char",
    "kind": "char",
-   "prompt": "proud confident grin, smirk, chin raised, waist up portrait of {ben}, proud confident grin, smirk, chin raised, head turned three-quarter toward the right, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
+   "prompt": "intense determined focused face, narrowed eyes, head and shoulders close-up portrait, face large of {ben}, intense determined focused face, narrowed eyes, head turned three-quarter toward the right, dark room, vivid teal and magenta accent lights, glowing rim light, plain dark simple background, whole head in frame",
    "who": "ben"
-  },
-  {
-   "id": "c_char2",
-   "kind": "char",
-   "prompt": "proud confident grin, smirk, chin raised, waist up portrait of {leo}, proud confident grin, smirk, chin raised, head turned three-quarter toward the left, warm golden sunset rim light, rich orange highlights, deep soft shadows, plain dark simple background, whole head in frame",
-   "who": "leo"
   }
  ]
 }
