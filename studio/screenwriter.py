@@ -1201,7 +1201,8 @@ def write(slug, notes="", judge_mode="inline"):
         name_to_id[str(c.get("name", cid)).split()[0].upper()] = cid
     for f in os.listdir(os.path.join(ROOT, "char_bank")):  # people cast before keep their face and voice
         cid = os.path.splitext(f)[0]
-        if cid in chars and os.path.exists(os.path.join(ROOT, "voice_bank", cid + ".wav")):
+        if cid in chars and not chars[cid].get("fictional", True) \
+                and os.path.exists(os.path.join(ROOT, "voice_bank", cid + ".wav")):  # (real people only)
             chars[cid].update(face=f, voice=cid + ".wav")
             chars[cid].pop("cast", None)
     for cid in chars:  # this film's own people, cast on an earlier try (a remake keeps their voices)

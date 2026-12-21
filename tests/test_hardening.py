@@ -459,3 +459,19 @@ def test_nobody_is_drawn_on_top_of_somebody_else():
             assert len(xs) == len(who)
             if len(who) <= 3:
                 assert all(b - a >= 0.19 for a, b in zip(xs, xs[1:])), (who, work, xs)
+
+
+def test_a_saved_look_belongs_to_one_real_person(tmp_path, monkeypatch):
+    """21 Dec 2026: looks were saved under the short id ("ben") at a path no workflow committed."""
+    from studio import designer
+    monkeypatch.setattr(designer, "BANK", str(tmp_path / "bank.json"))
+    one = {"chars": {"ben": {"name": "Ben Cera", "fictional": False, "desc": "30s, messy brown hair, t-shirt"}}}
+    first = designer.design_cast(one)["chars"]["ben"]["design"]
+    again = designer.design_cast({"chars": {"ben": {"name": "Ben Cera", "fictional": False, "desc": "bald, blazer"}}})
+    assert again["chars"]["ben"]["design"] == first  # the same real person looks the same
+    other = designer.design_cast({"chars": {"ben": {"name": "Ben Ortiz", "fictional": False,
+                                                    "desc": "40s, bald, blazer, glasses"}}})
+    assert other["chars"]["ben"]["design"] != first  # another Ben never inherits it
+    fake = designer.design_cast({"chars": {"ben": {"name": "Ben Cera", "fictional": True, "desc": "bald, blazer"}}})
+    assert fake["chars"]["ben"]["design"] != first
+    assert os.path.exists(designer.BANK) and "ben cera" in json.load(open(designer.BANK))

@@ -2,7 +2,9 @@
 engine/puppet.py, and makes sure no two people in a film look alike (owner, 18 Dec 2026: "the friend looks exactly
 like the main character, I can't tell who is talking").
 
-Designs are kept in design_bank.json (repo root), so a real person who comes back in a later film looks the same.
+Real people's designs are kept in data/design_bank.json under their full name, so a real person who comes back in a
+later film looks the same (21 Dec 2026: it was kept at the repo root, which no workflow saved, and under the short id
+"ben", which a different Ben would have inherited). Fictional people never take a saved design.
     python studio/designer.py <slug>        # fills chars[id]["design"] in the storyboard
 """
 import json
@@ -12,7 +14,7 @@ import sys
 import zlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BANK = os.path.join(ROOT, "design_bank.json")
+BANK = os.path.join(ROOT, "data", "design_bank.json")
 
 SKINS = {"pale": [0.99, 0.89, 0.79], "fair": [0.98, 0.86, 0.74], "light": [0.95, 0.80, 0.66],
          "olive": [0.87, 0.69, 0.52], "tan": [0.80, 0.60, 0.43], "brown": [0.66, 0.46, 0.32],
@@ -109,6 +111,11 @@ def distinct(designs):
     return out
 
 
+def _key(c):
+    """A real person's saved-design key: the full name, lowercased ("ben cera"); none without a name."""
+    return " ".join(str(c.get("name") or "").lower().split())
+
+
 def design_cast(sb):
     """Fill chars[id]["design"] for every character (people in design_bank.json keep their design)."""
     bank = json.load(open(BANK)) if os.path.exists(BANK) else {}
@@ -117,7 +124,8 @@ def design_cast(sb):
         if cid == "narr":
             continue
         look = from_look(cid, c.get("desc") or (c.get("cast") or {}).get("face_prompt", ""))
-        own = c.get("design") if isinstance(c.get("design"), dict) and c.get("design") else bank.get(cid)
+        saved = bank.get(_key(c)) if not c.get("fictional", True) and _key(c) else None
+        own = c.get("design") if isinstance(c.get("design"), dict) and c.get("design") else saved
         if isinstance(own, dict) and own:  # (a hand-written design may give only some fields: the rest from the look)
             fixed[cid] = {**{k: v for k, v in look.items() if k != "_skin_free"}, **own}
         else:
@@ -126,8 +134,9 @@ def design_cast(sb):
     for cid, d in allx.items():
         sb["chars"][cid]["design"] = fixed.get(cid, d)
         if not sb["chars"][cid].get("fictional", True):  # real people keep their look in later films
-            bank[cid] = sb["chars"][cid]["design"]
-    json.dump(bank, open(BANK, "w"), indent=1)
+            if _key(sb["chars"][cid]):
+                bank[_key(sb["chars"][cid])] = sb["chars"][cid]["design"]
+    json.dump(bank, open(BANK, "w"), indent=1, ensure_ascii=False)
     return sb
 
 

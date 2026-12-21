@@ -43,6 +43,6 @@ back to the online AIs; if those are out too, the conductor retries after 30, 90
 - **A set has a person in it** (a poster, a photo): the picker should reject it; if one slips through, restart the
   paint step for that set only: `{"restart": slug, "step": "paint", "lines": "none", "shots": "<set id>"}`.
 - **Two characters look alike**: change one character's `design` in the storyboard (hair, top, top_color), or run
-  `python studio/designer.py <slug>` after removing both designs; real people keep theirs in `design_bank.json`.
+  `python studio/designer.py <slug>` after removing both designs; real people keep theirs in `data/design_bank.json`, saved under their full name.
 - **Start a film over in a new style**: `{"restart": slug, "step": "draft", "fresh": true}` (forgets the old
   pictures, voices and cuts; keeps the script).
