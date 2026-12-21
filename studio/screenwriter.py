@@ -216,6 +216,46 @@ Rules for the plan: {ch_min}-{ch_max} chapters; total lines {l_min}-{l_max}; the
 is "narr" (don't list it); one fictional companion at most, plus real people from the research only."""
 
 
+def companion():
+    """Leo, the channel's regular friend: the same name, look, voice and personality in every film (data/companion.json;
+    owner 21 Dec 2026). None if the file is missing or broken (then the writer invents a friend as before)."""
+    try:
+        c = json.load(open(os.path.join(ROOT, "data", "companion.json"), encoding="utf-8"))
+        return c if c.get("id") and c.get("name") and isinstance(c.get("design"), dict) else None
+    except Exception:
+        return None
+
+
+def use_companion(sp):
+    """The plan's fictional friend becomes Leo (whatever name the model chose); extra fictional people are dropped;
+    a real person who happens to have Leo's id gets another id."""
+    comp = companion()
+    if not comp or not isinstance(sp, dict):
+        return sp
+    out, have = [], False
+    for c in sp.get("characters") or []:
+        if not isinstance(c, dict):
+            continue
+        if c.get("real"):
+            if str(c.get("id", "")).lower() == comp["id"]:
+                c["id"] = comp["id"] + "_" + re.sub(r"[^a-z]", "", str(c.get("name", "x")).split()[-1].lower())[:6]
+            out.append(c)
+        elif not have:
+            have = True
+            c.update(id=comp["id"], name=comp["name"], role=comp["role"], speech=comp["speech"], look=comp["look"])
+            c["personality"] = comp["personality"]
+            out.append(c)
+    sp["characters"] = out
+    return sp
+
+
+def companion_rule():
+    """The line added to the plan prompt so the model writes Leo in from the start."""
+    c = companion()
+    return ("\nThe companion is always LEO (id \"leo\", real: false), the channel's regular friend whom viewers know "
+            f"from earlier films: {c['personality']}. Don't invent another friend.") if c else ""
+
+
 def clean_spine(sp):
     """Make the plan well-formed whatever shape the model returned."""
     if isinstance(sp, list):
@@ -293,7 +333,7 @@ def make_spine(research, recipe, lessons, notes):
     prompt = SPINE.format(mins=9, name=research["subject"], product=research["product"], craft=CRAFT, recipe=rtxt,
                           lessons=lessons, notes=(f"NOTES FROM THE LAST REVIEW: {notes}\n" if notes else "") + avoid,
                           sheets=sheets_text(research), ch_min=CHAPTERS[0], ch_max=CHAPTERS[1],
-                          l_min=TARGET_LINES[0], l_max=TARGET_LINES[1])
+                          l_min=TARGET_LINES[0], l_max=TARGET_LINES[1]) + companion_rule()
     best, errs = None, ["no answer"]
     for _ in range(4):
         try:
@@ -1184,6 +1224,8 @@ def write(slug, notes="", judge_mode="inline"):
         raise RuntimeError(f"the story plan doesn't hold together: {prog['spine_problems']}")
     for i, c in enumerate(sp["chapters"], 1):
         c["n"] = i
+    sp = use_companion(sp)  # (the friend is always Leo: same look, voice and personality)
+    comp = companion()
     # characters
     chars = {"narr": {"name": None, "color": [242, 232, 214], "voice": "narrator_young_male_energetic.wav"}}
     palette = [[255, 205, 140], [150, 210, 255], [200, 170, 255], [170, 235, 180], [255, 170, 190]]
@@ -1199,6 +1241,10 @@ def write(slug, notes="", judge_mode="inline"):
         if c.get("real"):
             REAL_NAMES[cid] = str(c.get("name", cid)).split()[0]
         name_to_id[str(c.get("name", cid)).split()[0].upper()] = cid
+    if comp and comp["id"] in chars and os.path.exists(os.path.join(ROOT, "voice_bank", comp["voice"])):
+        chars[comp["id"]].update(name=comp["name"], desc=comp["look"], voice=comp["voice"], color=comp["color"],
+                                 design=dict(comp["design"]), fictional=True, companion=True)
+        chars[comp["id"]].pop("cast", None)  # (never cast again: Leo has his one voice)
     for f in os.listdir(os.path.join(ROOT, "char_bank")):  # people cast before keep their face and voice
         cid = os.path.splitext(f)[0]
         if cid in chars and not chars[cid].get("fictional", True) \
@@ -1206,7 +1252,8 @@ def write(slug, notes="", judge_mode="inline"):
             chars[cid].update(face=f, voice=cid + ".wav")
             chars[cid].pop("cast", None)
     for cid in chars:  # this film's own people, cast on an earlier try (a remake keeps their voices)
-        if cid != "narr" and os.path.exists(os.path.join(ROOT, "voice_bank", f"{slug}_{cid}.wav")):
+        if cid != "narr" and not chars[cid].get("companion") \
+                and os.path.exists(os.path.join(ROOT, "voice_bank", f"{slug}_{cid}.wav")):
             face = f"{slug}_{cid}.png"
             chars[cid].update(voice=f"{slug}_{cid}.wav",
                               face=face if os.path.exists(os.path.join(ROOT, "char_bank", face)) else None)

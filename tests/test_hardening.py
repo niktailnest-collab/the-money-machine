@@ -475,3 +475,31 @@ def test_a_saved_look_belongs_to_one_real_person(tmp_path, monkeypatch):
     fake = designer.design_cast({"chars": {"ben": {"name": "Ben Cera", "fictional": True, "desc": "bald, blazer"}}})
     assert fake["chars"]["ben"]["design"] != first
     assert os.path.exists(designer.BANK) and "ben cera" in json.load(open(designer.BANK))
+
+
+def test_the_friend_is_always_leo():
+    """Owner 21 Dec 2026: the same friend in every film, with one look and one voice."""
+    from studio import screenwriter as W
+    comp = W.companion()
+    assert comp and comp["id"] == "leo" and os.path.exists(os.path.join(W.ROOT, "voice_bank", comp["voice"]))
+    sp = {"characters": [{"id": "sam", "name": "Sam", "real": False, "look": "hoodie"},
+                         {"id": "leo", "name": "Leo Park", "real": True},
+                         {"id": "zoe", "name": "Zoe", "real": False}]}
+    out = W.use_companion(sp)["characters"]
+    ids = [c["id"] for c in out]
+    assert ids.count("leo") == 1 and "zoe" not in ids and "sam" not in ids
+    leo = next(c for c in out if c["id"] == "leo")
+    assert leo["name"] == "Leo" and not leo["real"] and leo["look"] == comp["look"]
+    assert "LEO" in W.companion_rule()
+
+
+def test_a_drawing_fix_during_a_cut_redraws_before_review(monkeypatch):
+    from studio import conductor as C
+    calls = []
+    monkeypatch.setattr(C, "start_cut", lambda st, slug: calls.append(slug))
+    monkeypatch.setattr(C, "say", lambda *a, **k: None)
+    st = {"videos": {"f": {"step": "cut", "kaggle_tag": "k"}}}
+    C._adopt_one(st, {"recut": "f", "say": "redrawing"})
+    assert st["videos"]["f"]["recut_after"] and not calls
+    C.send_review(st["videos"]["f"], "f")
+    assert calls == ["f"] and "recut_after" not in st["videos"]["f"]

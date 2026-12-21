@@ -133,3 +133,8 @@ Studio.
 ### Two numbers you may change (only if your plan changes)
 In `data/settings.json`: `zapier_tasks_month` (your Zapier plan's tasks a month, 100 if not set) and
 `yt_units_day` (10000).
+
+## Leo, the channel's regular friend (21 Dec 2026)
+Every film has the same made-up friend, **Leo**: glasses, light-blue shirt, the same voice and personality (a curious,
+fair sceptic who asks "how exactly?" and "what did it cost?"). His whole profile is in `data/companion.json`; changing
+it there changes Leo in every new film. Real people are always designed to look different from him.

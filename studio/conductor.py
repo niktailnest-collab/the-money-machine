@@ -347,6 +347,13 @@ def remake_next(st, slug):
 
 def send_review(v, slug, note=""):
     """The film goes to the owner: the link, the thumbnails, and in plain words anything still not right."""
+    again = v.pop("recut_after", None)
+    if again:  # a drawing fix arrived while this version was being made: redraw before the owner sees it
+        v["inspect_round"] = 1
+        if isinstance(again, str):
+            say(again)
+        start_cut({"videos": {slug: v}}, slug)  # (start_cut only reads this one video)
+        return
     d = os.path.join(ROOT, "episodes", slug)
     tag = v["film_tag"]
     try:
@@ -1875,6 +1882,9 @@ def _adopt_one(st, x):
         return
     if x.get("recut"):  # {"recut": slug, "say": "..."} -> the film drawn and edited again from its existing pictures and
         v = st["videos"].get(x["recut"])  # voices (after a drawing fix); the film being made meanwhile is untouched
+        if v and v.get("step") in ("cut", "thumbs", "inspect") and v.get("kaggle_tag"):  # (busy: redrawn as soon
+            v["recut_after"] = x.get("say") or True                                        #  as this pass is done)
+            return
         if v and v.get("step") in ("film_review", "waiting_retry", "inspect", "stopped") and v.get("kaggle_tag"):
             v["inspect_round"] = 1
             v.pop("waiting", None)

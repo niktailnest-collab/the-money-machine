@@ -1,0 +1,14 @@
+{
+ "id": "leo",
+ "name": "Leo",
+ "why": "Owner, 21 Dec 2026: the same friend in every film, looking good and trustworthy (look 1 of 3 chosen). Changing anything here changes Leo in every new film.",
+ "role": "the channel's regular friend (fictional): asks what viewers would ask",
+ "personality": "early 30s, runs a small business of his own; curious, warm, a fair sceptic who asks how exactly, what it cost and why; never mocks, admits when he's impressed",
+ "speech": "plain short questions, a dry joke now and then, says 'wait, hold on' when a number surprises him",
+ "look": "early 30s, neat side-parted dark brown hair, glasses, light-blue collared shirt, khaki trousers",
+ "voice": "leo.wav",
+ "color": [150, 210, 255],
+ "design": {"hair": "side", "hair_color": [0.22, 0.13, 0.08], "top": "shirt", "top_color": [0.55, 0.72, 0.88],
+            "accent": [0.96, 0.96, 0.96], "glasses": true, "beard": false, "feminine": false,
+            "skin": [0.95, 0.80, 0.66], "pants": [0.55, 0.50, 0.42], "width": 1.0}
+}

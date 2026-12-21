@@ -71,38 +71,44 @@
     210,
     255
    ],
-   "desc": "30s, slightly disheveled, wearing a hoodie, leaning back in a chair",
+   "desc": "early 30s, neat side-parted dark brown hair, glasses, light-blue collared shirt, khaki trousers",
    "fictional": true,
    "face": null,
    "voice": "polsia_leo.wav",
    "design": {
+    "hair": "side",
+    "hair_color": [
+     0.22,
+     0.13,
+     0.08
+    ],
+    "top": "shirt",
+    "top_color": [
+     0.55,
+     0.72,
+     0.88
+    ],
+    "accent": [
+     0.96,
+     0.96,
+     0.96
+    ],
+    "glasses": true,
+    "beard": false,
     "feminine": false,
     "skin": [
      0.95,
      0.8,
      0.66
     ],
-    "hair_color": [
-     0.5,
-     0.2,
-     0.1
-    ],
-    "hair": "side",
-    "top": "hoodie",
-    "top_color": [
-     0.2,
-     0.45,
-     0.85
-    ],
     "pants": [
-     0.35,
-     0.28,
-     0.22
+     0.55,
+     0.5,
+     0.42
     ],
-    "glasses": false,
-    "beard": false,
     "width": 1.0
-   }
+   },
+   "companion": true
   }
  },
  "shots": {
