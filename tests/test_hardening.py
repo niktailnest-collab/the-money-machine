@@ -445,3 +445,17 @@ def test_thumbnail_test_starts_from_the_thumbnail_really_on_youtube(monkeypatch,
     url, alt = abtest.other_thumb({"slug": "f1"}, {}, {})
     assert alt == "1" and url.endswith("thumbnail_1.jpg")
     assert abtest.current_thumb({"slug": "f1"}, {"thumbnail_pick": 3}) == "3"  # the owner's pick wins
+
+
+def test_nobody_is_drawn_on_top_of_somebody_else():
+    """21 Dec 2026: at home only one person sits; Ben's desk became "right", the same place as Leo's right desk."""
+    from engine.cartoon import resolve_spots
+    from engine.cartoon_spec import SPOTS
+    for who in ({"leo": "desk_right", "ben": "desk"}, {"ben": "desk", "leo": "desk_right"},
+                {"leo": "desk_left", "ben": "desk_right"}, {"a": "right", "b": "right", "c": "desk_right"},
+                {"a": "left", "b": "desk_left", "c": "back_left", "d": "centre"}):
+        for work in (True, False):
+            xs = sorted(SPOTS[s][0] for s, _ in resolve_spots(who, work).values())
+            assert len(xs) == len(who)
+            if len(who) <= 3:
+                assert all(b - a >= 0.19 for a, b in zip(xs, xs[1:])), (who, work, xs)

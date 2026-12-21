@@ -153,7 +153,25 @@ def resolve_spots(who, workplace=True):
                     taken.discard(s)
                     out[a] = (free[0], y)
                     taken.add(free[0])
-    return out
+    return _apart(out)
+
+
+def _apart(out, gap=0.19):
+    """Nobody drawn on top of somebody else (21 Dec 2026: Polsia had Ben standing at "right" behind Leo at the right
+    desk, because the home rule turned Ben's desk into a plain "right"): anyone closer than `gap` to a person already
+    placed moves to the free spot farthest from the others (seated people keep their desks)."""
+    order = sorted(out, key=lambda a: not SPOTS[out[a][0]][3])  # seated first: they keep their place
+    placed = {}
+    for a in order:
+        spot, young = out[a]
+        xs = [SPOTS[s][0] for s, _ in placed.values()]
+        if any(abs(SPOTS[spot][0] - x) < gap for x in xs):
+            free = [f for f in ("left", "right", "back_left", "back_right", "centre")
+                    if f not in {s for s, _ in placed.values()} and all(abs(SPOTS[f][0] - x) >= gap for x in xs)]
+            if free:
+                spot = max(free, key=lambda f: min(abs(SPOTS[f][0] - x) for x in xs))
+        placed[a] = (spot, young)
+    return {a: placed[a] for a in out}
 
 
 class Scene:

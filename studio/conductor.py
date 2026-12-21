@@ -1873,6 +1873,15 @@ def _adopt_one(st, x):
         if v:
             revive(v)
         return
+    if x.get("recut"):  # {"recut": slug, "say": "..."} -> the film drawn and edited again from its existing pictures and
+        v = st["videos"].get(x["recut"])  # voices (after a drawing fix); the film being made meanwhile is untouched
+        if v and v.get("step") in ("film_review", "waiting_retry", "inspect", "stopped") and v.get("kaggle_tag"):
+            v["inspect_round"] = 1
+            v.pop("waiting", None)
+            if x.get("say"):
+                say(x["say"])
+            start_cut(st, x["recut"])
+        return
     if x.get("stop"):  # {"stop": slug, "why": "..."} -> retire a video (e.g. replaced by a remake)
         v = st["videos"].get(x["stop"])
         if v:
