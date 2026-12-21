@@ -1,0 +1,3284 @@
+[
+ {
+  "lines": [
+   [
+    "A01",
+    2.12,
+    12.593083333333333
+   ],
+   [
+    "A02",
+    12.753083333333333,
+    18.625125
+   ]
+  ],
+  "shots": [
+   "a01"
+  ],
+  "mood": "build",
+  "t0": 0.5,
+  "t1": 19.005125,
+  "scene": {
+   "who": {
+    "ben": "desk"
+   },
+   "acts": {
+    "A01": [
+     "type",
+     "think"
+    ],
+    "A02": [
+     "read"
+    ]
+   },
+   "moods": {
+    "A01": "focused",
+    "A02": "focused"
+   },
+   "screen": "chart"
+  }
+ },
+ {
+  "lines": [
+   [
+    "A03",
+    19.125125,
+    21.46375
+   ],
+   [
+    "A04",
+    21.62375,
+    24.814458333333334
+   ],
+   [
+    "A05",
+    24.974458333333335,
+    28.691583333333334
+   ],
+   [
+    "A06",
+    28.851583333333334,
+    32.291583333333335
+   ]
+  ],
+  "shots": [
+   "a02"
+  ],
+  "mood": "tension",
+  "t0": 19.005125,
+  "t1": 32.67158333333333,
+  "scene": {
+   "who": {
+    "leo": "desk_left",
+    "ben": "desk_right"
+   },
+   "acts": {
+    "A03": [
+     "point"
+    ],
+    "A04": [
+     "explain"
+    ],
+    "A05": [
+     "point"
+    ],
+    "A06": [
+     "shrug"
+    ]
+   },
+   "moods": {
+    "A03": "worried",
+    "A04": "focused",
+    "A05": "sceptical",
+    "A06": "proud"
+   },
+   "react": {
+    "A05": {
+     "ben": "sceptical"
+    }
+   },
+   "screen": "blank"
+  }
+ },
+ {
+  "lines": [
+   [
+    "A07",
+    32.79158333333333,
+    40.36854166666666
+   ],
+   [
+    "A08",
+    40.52854166666666,
+    47.12716666666666
+   ]
+  ],
+  "shots": [
+   "a03"
+  ],
+  "mood": "low",
+  "t0": 32.67158333333333,
+  "t1": 47.50716666666666,
+  "scene": {
+   "who": {
+    "ben": "desk"
+   },
+   "acts": {
+    "A07": [
+     "read",
+     "think"
+    ],
+    "A08": [
+     "read",
+     "think"
+    ]
+   },
+   "moods": {
+    "A07": "neutral",
+    "A08": "neutral"
+   },
+   "screen": "code",
+   "shows": {
+    "A07": {
+     "kind": "icon",
+     "value": "laptop",
+     "label": "Columbia Degree"
+    },
+    "A08": {
+     "kind": "icon",
+     "value": "trophy",
+     "label": "CloudKitchens #2"
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "A09",
+    47.62716666666666,
+    52.86237499999999
+   ],
+   [
+    "A10",
+    53.022375,
+    57.79783333333333
+   ]
+  ],
+  "shots": [
+   "a02"
+  ],
+  "mood": "tension",
+  "t0": 47.50716666666666,
+  "t1": 58.177833333333325,
+  "scene": {
+   "who": {
+    "leo": "desk_left",
+    "ben": "desk_right"
+   },
+   "acts": {
+    "A09": [
+     "point"
+    ],
+    "A10": [
+     "shrug"
+    ]
+   },
+   "moods": {
+    "A09": "surprised",
+    "A10": "neutral"
+   },
+   "react": {
+    "A09": {
+     "ben": "neutral"
+    }
+   },
+   "screen": "blank"
+  }
+ },
+ {
+  "lines": [
+   [
+    "A11",
+    58.29783333333332,
+    60.44279166666666
+   ],
+   [
+    "A12",
+    60.602791666666654,
+    61.83512499999999
+   ]
+  ],
+  "shots": [
+   "a01"
+  ],
+  "mood": "build",
+  "t0": 58.177833333333325,
+  "t1": 62.215124999999986,
+  "scene": {
+   "who": {
+    "leo": "desk_right",
+    "ben": "desk_left"
+   },
+   "acts": {
+    "A11": [
+     "point",
+     "think"
+    ],
+    "A12": [
+     "type",
+     "think"
+    ]
+   },
+   "moods": {
+    "A11": "sceptical",
+    "A12": "focused"
+   },
+   "screen": "chart"
+  }
+ },
+ {
+  "lines": [
+   [
+    "A13",
+    62.335124999999984,
+    68.63262499999999
+   ],
+   [
+    "A14",
+    68.79262499999999,
+    72.02658333333332
+   ]
+  ],
+  "shots": [
+   "a01"
+  ],
+  "mood": "tension",
+  "t0": 62.215124999999986,
+  "t1": 72.40658333333332,
+  "scene": {
+   "who": {
+    "ben": "desk_left"
+   },
+   "acts": {
+    "A13": [
+     "read",
+     "think"
+    ],
+    "A14": [
+     "slump",
+     "think"
+    ]
+   },
+   "moods": {
+    "A13": "worried",
+    "A14": "tired"
+   },
+   "screen": "chart",
+   "shows": {
+    "A13": {
+     "kind": "chart_down",
+     "value": "$200,000",
+     "label": "cost"
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "A15",
+    72.52658333333332,
+    76.12408333333332
+   ],
+   [
+    "A16",
+    76.28408333333331,
+    81.88091666666665
+   ]
+  ],
+  "shots": [
+   "a01"
+  ],
+  "mood": "tension",
+  "t0": 72.40658333333332,
+  "t1": 82.26091666666665,
+  "scene": {
+   "who": {
+    "leo": "desk_right",
+    "ben": "desk_left"
+   },
+   "acts": {
+    "A15": [
+     "shrug",
+     "explain"
+    ],
+    "A16": [
+     "cross",
+     "slump"
+    ]
+   },
+   "moods": {
+    "A15": "neutral",
+    "A16": "sceptical"
+   },
+   "react": {
+    "A15": {
+     "ben": "worried"
+    }
+   },
+   "screen": "chart",
+   "shows": {
+    "A16": {
+     "kind": "icon",
+     "value": "bug",
+     "label": "admin bloat"
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "A17",
+    82.38091666666665,
+    86.29187499999998
+   ],
+   [
+    "A18",
+    86.45187499999999,
+    90.12395833333332
+   ]
+  ],
+  "shots": [
+   "a01"
+  ],
+  "mood": "tension",
+  "t0": 82.26091666666665,
+  "t1": 90.50395833333332,
+  "scene": {
+   "who": {
+    "leo": "desk_right",
+    "ben": "desk_left"
+   },
+   "acts": {
+    "A17": [
+     "point",
+     "explain"
+    ],
+    "A18": [
+     "slump",
+     "worried"
+    ]
+   },
+   "moods": {
+    "A17": "proud",
+    "A18": "tired"
+   },
+   "react": {
+    "A17": {
+     "ben": "worried"
+    }
+   },
+   "screen": "chart",
+   "shows": {
+    "A18": {
+     "kind": "icon",
+     "value": "down",
+     "label": "product focus"
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "A19",
+    90.62395833333332,
+    95.19733333333332
+   ]
+  ],
+  "shots": [
+   "a01"
+  ],
+  "mood": "climb",
+  "t0": 90.50395833333332,
+  "t1": 95.57733333333331,
+  "scene": {
+   "who": {
+    "ben": "desk_left"
+   },
+   "acts": {
+    "A19": [
+     "think",
+     "point"
+    ]
+   },
+   "moods": {
+    "A19": "focused"
+   },
+   "screen": "chart"
+  }
+ },
+ {
+  "lines": [
+   [
+    "B01",
+    97.19733333333332,
+    103.80037499999999
+   ],
+   [
+    "B02",
+    103.96037499999998,
+    106.38387499999999
+   ]
+  ],
+  "shots": [
+   "b01"
+  ],
+  "mood": "build",
+  "t0": 95.57733333333331,
+  "t1": 106.76387499999998,
+  "scene": {
+   "who": {
+    "leo": "right"
+   },
+   "acts": {
+    "B01": [
+     "type",
+     "think"
+    ],
+    "B02": [
+     "point"
+    ]
+   },
+   "moods": {
+    "B01": "focused",
+    "B02": "sceptical"
+   },
+   "screen": "chart"
+  }
+ },
+ {
+  "lines": [
+   [
+    "B03",
+    106.88387499999999,
+    112.19770833333332
+   ],
+   [
+    "B04",
+    112.35770833333332,
+    115.00666666666666
+   ]
+  ],
+  "shots": [
+   "b01"
+  ],
+  "mood": "lift",
+  "t0": 106.76387499999998,
+  "t1": 115.38666666666666,
+  "scene": {
+   "who": {
+    "ben": "right",
+    "leo": "left"
+   },
+   "acts": {
+    "B03": [
+     "explain",
+     "type"
+    ],
+    "B04": [
+     "cross",
+     "worried"
+    ]
+   },
+   "moods": {
+    "B03": "proud",
+    "B04": "worried"
+   },
+   "react": {
+    "B03": {}
+   },
+   "screen": "phone",
+   "shows": {
+    "B03": {
+     "kind": "app",
+     "value": "AI tool",
+     "label": "AI tool",
+     "items": [
+      "user flows",
+      "functional code"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "B05",
+    115.50666666666666,
+    117.37433333333333
+   ],
+   [
+    "B06",
+    117.53433333333332,
+    125.86699999999999
+   ]
+  ],
+  "shots": [
+   "b01"
+  ],
+  "mood": "climb",
+  "t0": 115.38666666666666,
+  "t1": 126.24699999999999,
+  "scene": {
+   "who": {
+    "ben": "right"
+   },
+   "acts": {
+    "B05": [
+     "type",
+     "think"
+    ],
+    "B06": [
+     "point"
+    ]
+   },
+   "moods": {
+    "B05": "focused",
+    "B06": "excited"
+   },
+   "screen": "code"
+  }
+ },
+ {
+  "lines": [
+   [
+    "B07",
+    126.36699999999999,
+    131.02883333333332
+   ],
+   [
+    "B08",
+    131.18883333333332,
+    133.15012499999997
+   ]
+  ],
+  "shots": [
+   "a04"
+  ],
+  "mood": "tension",
+  "t0": 126.24699999999999,
+  "t1": 133.530125,
+  "scene": {
+   "who": {
+    "leo": "right"
+   },
+   "acts": {
+    "B07": [
+     "read"
+    ],
+    "B08": [
+     "shrug"
+    ]
+   },
+   "moods": {
+    "B07": "focused",
+    "B08": "sceptical"
+   },
+   "react": {
+    "B08": {}
+   },
+   "screen": "chart"
+  }
+ },
+ {
+  "lines": [
+   [
+    "B09",
+    133.650125,
+    134.35041666666666
+   ],
+   [
+    "B10",
+    134.51041666666666,
+    135.17220833333332
+   ]
+  ],
+  "shots": [
+   "a04"
+  ],
+  "mood": "tension",
+  "t0": 133.530125,
+  "t1": 135.5522083333333,
+  "scene": {
+   "who": {
+    "ben": "right",
+    "leo": "left"
+   },
+   "acts": {
+    "B09": [
+     "explain",
+     "think"
+    ],
+    "B10": [
+     "point"
+    ]
+   },
+   "moods": {
+    "B09": "worried",
+    "B10": "surprised"
+   },
+   "react": {
+    "B09": {}
+   },
+   "screen": "code",
+   "shows": {
+    "B09": {
+     "kind": "icon",
+     "value": "storm",
+     "label": "drift"
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "B11",
+    135.67220833333332,
+    144.31008333333332
+   ],
+   [
+    "B12",
+    144.47008333333332,
+    150.57533333333333
+   ]
+  ],
+  "shots": [
+   "a02"
+  ],
+  "mood": "build",
+  "t0": 135.5522083333333,
+  "t1": 150.95533333333333,
+  "scene": {
+   "who": {
+    "ben": "right"
+   },
+   "acts": {
+    "B11": [
+     "type",
+     "think"
+    ],
+    "B12": [
+     "idle"
+    ]
+   },
+   "moods": {
+    "B11": "focused",
+    "B12": "neutral"
+   },
+   "screen": "chart"
+  }
+ },
+ {
+  "lines": [
+   [
+    "B13",
+    151.07533333333333,
+    154.07354166666667
+   ],
+   [
+    "B14",
+    154.23354166666667,
+    160.500375
+   ]
+  ],
+  "shots": [
+   "a02"
+  ],
+  "mood": "tension",
+  "t0": 150.95533333333333,
+  "t1": 160.880375,
+  "scene": {
+   "who": {
+    "leo": "right",
+    "ben": "left"
+   },
+   "acts": {
+    "B13": [
+     "point"
+    ],
+    "B14": [
+     "shrug"
+    ]
+   },
+   "moods": {
+    "B13": "sceptical",
+    "B14": "focused"
+   },
+   "react": {
+    "B13": {}
+   },
+   "screen": "blank"
+  }
+ },
+ {
+  "lines": [
+   [
+    "B15",
+    161.000375,
+    164.7945
+   ],
+   [
+    "B16",
+    164.9545,
+    167.9945
+   ]
+  ],
+  "shots": [
+   "a02"
+  ],
+  "mood": "tension",
+  "t0": 160.880375,
+  "t1": 168.37449999999998,
+  "scene": {
+   "who": {
+    "leo": "right",
+    "ben": "left"
+   },
+   "acts": {
+    "B15": [
+     "point",
+     "worried"
+    ],
+    "B16": [
+     "shrug"
+    ]
+   },
+   "moods": {
+    "B15": "worried",
+    "B16": "neutral"
+   },
+   "react": {
+    "B15": {}
+   },
+   "screen": "blank"
+  }
+ },
+ {
+  "lines": [
+   [
+    "B17",
+    168.4945,
+    173.36329166666667
+   ],
+   [
+    "B18",
+    173.52329166666667,
+    176.30366666666666
+   ],
+   [
+    "B19",
+    176.46366666666665,
+    177.57516666666666
+   ],
+   [
+    "B20",
+    177.73516666666666,
+    180.333125
+   ]
+  ],
+  "shots": [
+   "b07"
+  ],
+  "mood": "grind",
+  "t0": 168.37449999999998,
+  "t1": 180.713125,
+  "scene": {
+   "who": {
+    "leo": "right",
+    "ben": "left"
+   },
+   "acts": {
+    "B17": [
+     "slump"
+    ],
+    "B18": [
+     "point"
+    ],
+    "B19": [
+     "cross",
+     "worried"
+    ],
+    "B20": [
+     "idle"
+    ]
+   },
+   "moods": {
+    "B17": "tired",
+    "B18": "excited",
+    "B19": "worried",
+    "B20": "neutral"
+   },
+   "react": {
+    "B18": {},
+    "B19": {}
+   },
+   "screen": "blank",
+   "shows": {
+    "B17": {
+     "kind": "icon",
+     "value": "down",
+     "label": "high"
+    },
+    "B20": {
+     "kind": "icon",
+     "value": "idea",
+     "label": "easy part"
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "B21",
+    180.833125,
+    183.153125
+   ],
+   [
+    "B22",
+    183.31312499999999,
+    192.58987499999998
+   ]
+  ],
+  "shots": [
+   "a01"
+  ],
+  "mood": "build",
+  "t0": 180.713125,
+  "t1": 192.96987499999997,
+  "scene": {
+   "who": {
+    "ben": "desk"
+   },
+   "acts": {
+    "B21": [
+     "type",
+     "think"
+    ]
+   },
+   "moods": {
+    "B21": "focused"
+   },
+   "screen": "chart"
+  }
+ },
+ {
+  "lines": [
+   [
+    "B23",
+    193.08987499999998,
+    195.7017083333333
+   ],
+   [
+    "B24",
+    195.8617083333333,
+    199.2617083333333
+   ]
+  ],
+  "shots": [
+   "b01"
+  ],
+  "mood": "tension",
+  "t0": 192.96987499999997,
+  "t1": 199.6417083333333,
+  "scene": {
+   "who": {
+    "leo": "desk_left",
+    "ben": "desk_right"
+   },
+   "acts": {
+    "B23": [
+     "point"
+    ],
+    "B24": [
+     "type",
+     "explain"
+    ]
+   },
+   "moods": {
+    "B23": "sceptical",
+    "B24": "focused"
+   },
+   "react": {
+    "B24": {
+     "leo": "worried"
+    }
+   },
+   "screen": "phone"
+  }
+ },
+ {
+  "lines": [
+   [
+    "B25",
+    199.7617083333333,
+    206.0555833333333
+   ]
+  ],
+  "shots": [
+   "b09"
+  ],
+  "mood": "tension",
+  "t0": 199.6417083333333,
+  "t1": 206.4355833333333,
+  "scene": {
+   "who": {
+    "ben": "desk"
+   },
+   "acts": {
+    "B25": [
+     "think",
+     "slump"
+    ]
+   },
+   "moods": {
+    "B25": "worried"
+   },
+   "screen": "code",
+   "shows": {
+    "B25": {
+     "kind": "icon",
+     "value": "storm",
+     "label": "fragmentation"
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "C01",
+    208.05558333333332,
+    210.61575
+   ],
+   [
+    "C02",
+    210.77575,
+    214.91545833333333
+   ]
+  ],
+  "shots": [
+   "a01"
+  ],
+  "mood": "build",
+  "t0": 206.4355833333333,
+  "t1": 215.29545833333333,
+  "scene": {
+   "who": {
+    "leo": "desk_right",
+    "ben": "desk"
+   },
+   "acts": {
+    "C01": [
+     "type",
+     "think"
+    ],
+    "C02": [
+     "point"
+    ]
+   },
+   "moods": {
+    "C01": "focused",
+    "C02": "sceptical"
+   },
+   "screen": "chart"
+  }
+ },
+ {
+  "lines": [
+   [
+    "C03",
+    215.41545833333333,
+    216.75929166666666
+   ],
+   [
+    "C04",
+    216.91929166666668,
+    219.96541666666667
+   ]
+  ],
+  "shots": [
+   "a01"
+  ],
+  "mood": "tension",
+  "t0": 215.29545833333333,
+  "t1": 220.3454166666667,
+  "scene": {
+   "who": {
+    "ben": "desk",
+    "leo": "desk_right"
+   },
+   "acts": {
+    "C03": [
+     "shrug"
+    ],
+    "C04": [
+     "cross"
+    ]
+   },
+   "moods": {
+    "C03": "neutral",
+    "C04": "sceptical"
+   },
+   "react": {
+    "C03": {
+     "leo": "worried"
+    }
+   },
+   "screen": "chart"
+  }
+ },
+ {
+  "lines": [
+   [
+    "C05",
+    220.4654166666667,
+    224.81720833333335
+   ],
+   [
+    "C06",
+    224.97720833333335,
+    228.59158333333335
+   ]
+  ],
+  "shots": [
+   "a01"
+  ],
+  "mood": "climb",
+  "t0": 220.3454166666667,
+  "t1": 228.97158333333334,
+  "scene": {
+   "who": {
+    "ben": "desk",
+    "leo": "desk_right"
+   },
+   "acts": {
+    "C05": [
+     "type"
+    ],
+    "C06": [
+     "idle",
+     "worried"
+    ]
+   },
+   "moods": {
+    "C05": "focused",
+    "C06": "worried"
+   },
+   "react": {
+    "C05": {
+     "leo": "sceptical"
+    }
+   },
+   "screen": "chart",
+   "shows": {
+    "C05": {
+     "kind": "timeline",
+     "items": [
+      "Generate feature",
+      "Connect to live env",
+      "Weeks"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "C07",
+    229.09158333333335,
+    231.24304166666667
+   ],
+   [
+    "C08",
+    231.40304166666667,
+    233.48304166666668
+   ]
+  ],
+  "shots": [
+   "a01"
+  ],
+  "mood": "low",
+  "t0": 228.97158333333334,
+  "t1": 233.86304166666667,
+  "scene": {
+   "who": {
+    "leo": "desk_right",
+    "ben": "desk"
+   },
+   "acts": {
+    "C07": [
+     "point"
+    ],
+    "C08": [
+     "shrug"
+    ]
+   },
+   "moods": {
+    "C07": "proud",
+    "C08": "neutral"
+   },
+   "react": {
+    "C07": {
+     "ben": "sceptical"
+    }
+   },
+   "screen": "chart"
+  }
+ },
+ {
+  "lines": [
+   [
+    "C09",
+    233.98304166666668,
+    236.84254166666668
+   ],
+   [
+    "C10",
+    237.00254166666667,
+    238.08345833333334
+   ]
+  ],
+  "shots": [
+   "c02"
+  ],
+  "mood": "hype",
+  "t0": 233.86304166666667,
+  "t1": 238.46345833333334,
+  "scene": {
+   "who": {
+    "ben": "desk",
+    "leo": "desk_right"
+   },
+   "acts": {
+    "C09": [
+     "point",
+     "worried"
+    ],
+    "C10": [
+     "think"
+    ]
+   },
+   "moods": {
+    "C09": "worried",
+    "C10": "proud"
+   },
+   "react": {
+    "C09": {
+     "leo": "sceptical"
+    }
+   },
+   "screen": "chart",
+   "shows": {
+    "C10": {
+     "kind": "icon",
+     "value": "trophy",
+     "label": "Market position"
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "C11",
+    238.58345833333334,
+    244.13279166666666
+   ],
+   [
+    "C12",
+    244.2927916666667,
+    246.85245833333335
+   ]
+  ],
+  "shots": [
+   "a02"
+  ],
+  "mood": "build",
+  "t0": 238.46345833333334,
+  "t1": 247.23245833333334,
+  "scene": {
+   "who": {
+    "leo": "right"
+   },
+   "acts": {
+    "C11": [
+     "type",
+     "think"
+    ],
+    "C12": [
+     "point"
+    ]
+   },
+   "moods": {
+    "C11": "worried",
+    "C12": "sceptical"
+   },
+   "screen": "chart"
+  }
+ },
+ {
+  "lines": [
+   [
+    "C13",
+    247.35245833333335,
+    252.59020833333335
+   ],
+   [
+    "C14",
+    252.75020833333335,
+    259.58141666666666
+   ]
+  ],
+  "shots": [
+   "a02"
+  ],
+  "mood": "tension",
+  "t0": 247.23245833333334,
+  "t1": 259.9614166666667,
+  "scene": {
+   "who": {
+    "ben": "right"
+   },
+   "acts": {
+    "C13": [
+     "type",
+     "shrug"
+    ],
+    "C14": [
+     "point",
+     "worried"
+    ]
+   },
+   "moods": {
+    "C13": "neutral",
+    "C14": "worried"
+   },
+   "screen": "code",
+   "shows": {
+    "C14": {
+     "kind": "chart_down",
+     "value": "45",
+     "label": "min lost"
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "C15",
+    260.0814166666667,
+    262.97900000000004
+   ],
+   [
+    "C16",
+    263.13900000000007,
+    263.8590000000001
+   ]
+  ],
+  "shots": [
+   "a02"
+  ],
+  "mood": "tension",
+  "t0": 259.9614166666667,
+  "t1": 264.2390000000001,
+  "scene": {
+   "who": {
+    "leo": "right",
+    "ben": "left"
+   },
+   "acts": {
+    "C15": [
+     "point"
+    ],
+    "C16": [
+     "shrug"
+    ]
+   },
+   "moods": {
+    "C15": "sceptical",
+    "C16": "neutral"
+   },
+   "react": {
+    "C15": {}
+   },
+   "screen": "blank"
+  }
+ },
+ {
+  "lines": [
+   [
+    "C17",
+    264.3590000000001,
+    266.2908333333334
+   ],
+   [
+    "C18",
+    266.45083333333343,
+    274.93945833333345
+   ]
+  ],
+  "shots": [
+   "a02"
+  ],
+  "mood": "tension",
+  "t0": 264.2390000000001,
+  "t1": 275.31945833333344,
+  "scene": {
+   "who": {
+    "leo": "right"
+   },
+   "acts": {
+    "C17": [
+     "point",
+     "worried"
+    ],
+    "C18": [
+     "think",
+     "worried"
+    ]
+   },
+   "moods": {
+    "C17": "worried",
+    "C18": "worried"
+   },
+   "react": {
+    "C17": {}
+   },
+   "screen": "chart",
+   "shows": {
+    "C18": {
+     "kind": "chart_up",
+     "value": "19",
+     "label": "time increase"
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "C19",
+    275.43945833333345,
+    278.3191250000001
+   ],
+   [
+    "C20",
+    278.4791250000001,
+    282.0776250000001
+   ]
+  ],
+  "shots": [
+   "a02"
+  ],
+  "mood": "tension",
+  "t0": 275.31945833333344,
+  "t1": 282.4576250000002,
+  "scene": {
+   "who": {
+    "leo": "right",
+    "ben": "left"
+   },
+   "acts": {
+    "C19": [
+     "cross"
+    ],
+    "C20": [
+     "point"
+    ]
+   },
+   "moods": {
+    "C19": "sceptical",
+    "C20": "focused"
+   },
+   "react": {
+    "C19": {}
+   },
+   "screen": "chart",
+   "shows": {
+    "C20": {
+     "kind": "icon",
+     "value": "fire",
+     "label": "integration nightmare"
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "C21",
+    282.5776250000002,
+    287.5776250000002
+   ],
+   [
+    "C22",
+    287.7376250000002,
+    288.8103333333335
+   ]
+  ],
+  "shots": [
+   "a02"
+  ],
+  "mood": "tension",
+  "t0": 282.4576250000002,
+  "t1": 289.19033333333357,
+  "scene": {
+   "who": {
+    "leo": "right",
+    "ben": "left"
+   },
+   "acts": {
+    "C21": [
+     "point"
+    ],
+    "C22": [
+     "shrug"
+    ]
+   },
+   "moods": {
+    "C21": "sceptical",
+    "C22": "neutral"
+   },
+   "screen": "chart"
+  }
+ },
+ {
+  "lines": [
+   [
+    "C23",
+    289.3103333333336,
+    299.5127083333336
+   ]
+  ],
+  "shots": [
+   "a02"
+  ],
+  "mood": "low",
+  "t0": 289.19033333333357,
+  "t1": 299.8927083333336,
+  "scene": {
+   "who": {
+    "ben": "centre"
+   },
+   "acts": {
+    "C23": [
+     "read"
+    ]
+   },
+   "moods": {
+    "C23": "focused"
+   },
+   "screen": "blank",
+   "shows": {
+    "C23": {
+     "kind": "timeline",
+     "items": [
+      "Working prototype",
+      "Running business"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "C24",
+    300.0127083333336,
+    303.0052500000003
+   ],
+   [
+    "C25",
+    303.16525000000024,
+    308.9260000000002
+   ]
+  ],
+  "shots": [
+   "c01"
+  ],
+  "mood": "grind",
+  "t0": 299.8927083333336,
+  "t1": 309.30600000000027,
+  "scene": {
+   "who": {
+    "ben": "right"
+   },
+   "acts": {
+    "C24": [
+     "type",
+     "worried"
+    ],
+    "C25": [
+     "slump",
+     "worried"
+    ]
+   },
+   "moods": {
+    "C24": "worried",
+    "C25": "worried"
+   },
+   "screen": "code"
+  }
+ },
+ {
+  "lines": [
+   [
+    "D01",
+    310.9260000000003,
+    316.80200000000025
+   ]
+  ],
+  "shots": [
+   "a01"
+  ],
+  "mood": "build",
+  "t0": 309.30600000000027,
+  "t1": 317.1820000000003,
+  "scene": {
+   "who": {
+    "ben": "desk"
+   },
+   "acts": {
+    "D01": [
+     "type",
+     "think"
+    ]
+   },
+   "moods": {
+    "D01": "focused"
+   },
+   "screen": "chart"
+  }
+ },
+ {
+  "lines": [
+   [
+    "D02",
+    317.3020000000003,
+    322.6620000000003
+   ],
+   [
+    "D03",
+    322.8220000000003,
+    330.7020000000003
+   ]
+  ],
+  "shots": [
+   "a01"
+  ],
+  "mood": "tension",
+  "t0": 317.1820000000003,
+  "t1": 331.08200000000033,
+  "scene": {
+   "who": {
+    "ben": "desk",
+    "leo": "desk_right"
+   },
+   "acts": {
+    "D02": [
+     "point"
+    ],
+    "D03": [
+     "explain"
+    ]
+   },
+   "moods": {
+    "D02": "sceptical",
+    "D03": "proud"
+   },
+   "react": {
+    "D02": {
+     "ben": "worried"
+    }
+   },
+   "screen": "code"
+  }
+ },
+ {
+  "lines": [
+   [
+    "D04",
+    331.20200000000034,
+    335.22558333333365
+   ],
+   [
+    "D05",
+    335.38558333333367,
+    346.054291666667
+   ]
+  ],
+  "shots": [
+   "a01"
+  ],
+  "mood": "climb",
+  "t0": 331.08200000000033,
+  "t1": 346.43429166666704,
+  "scene": {
+   "who": {
+    "leo": "desk_right",
+    "ben": "desk"
+   },
+   "acts": {
+    "D04": [
+     "point"
+    ],
+    "D05": [
+     "explain2"
+    ]
+   },
+   "moods": {
+    "D04": "sceptical",
+    "D05": "focused"
+   },
+   "react": {
+    "D04": {
+     "ben": "neutral"
+    }
+   },
+   "screen": "code",
+   "shows": {
+    "D05": {
+     "kind": "steps",
+     "label": "Polsia workflow",
+     "items": [
+      "Concept",
+      "Development mapping",
+      "Launch strategy"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "D06",
+    346.55429166666704,
+    350.25700000000035
+   ],
+   [
+    "D07",
+    350.41700000000037,
+    354.93700000000035
+   ]
+  ],
+  "shots": [
+   "a01"
+  ],
+  "mood": "build",
+  "t0": 346.43429166666704,
+  "t1": 355.3170000000004,
+  "scene": {
+   "who": {
+    "ben": "desk",
+    "leo": "desk_right"
+   },
+   "acts": {
+    "D06": [
+     "point"
+    ],
+    "D07": [
+     "explain"
+    ]
+   },
+   "moods": {
+    "D06": "sceptical",
+    "D07": "proud"
+   },
+   "react": {
+    "D06": {
+     "ben": "neutral"
+    }
+   },
+   "screen": "code",
+   "shows": {
+    "D07": {
+     "kind": "icon",
+     "value": "laptop",
+     "label": "Full stack"
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "D08",
+    355.4370000000004,
+    357.1177083333337
+   ],
+   [
+    "D09",
+    357.27770833333375,
+    361.04987500000044
+   ]
+  ],
+  "shots": [
+   "a01"
+  ],
+  "mood": "tension",
+  "t0": 355.3170000000004,
+  "t1": 361.42987500000044,
+  "scene": {
+   "who": {
+    "ben": "desk",
+    "leo": "desk_right"
+   },
+   "acts": {
+    "D08": [
+     "cross"
+    ],
+    "D09": [
+     "shrug"
+    ]
+   },
+   "moods": {
+    "D08": "sceptical",
+    "D09": "neutral"
+   },
+   "react": {
+    "D08": {
+     "ben": "worried"
+    }
+   },
+   "screen": "code"
+  }
+ },
+ {
+  "lines": [
+   [
+    "D10",
+    361.54987500000044,
+    370.4486666666671
+   ]
+  ],
+  "shots": [
+   "d02"
+  ],
+  "mood": "hype",
+  "t0": 361.42987500000044,
+  "t1": 370.8286666666671,
+  "scene": {
+   "who": {
+    "ben": "desk"
+   },
+   "acts": {
+    "D10": [
+     "celebrate"
+    ]
+   },
+   "moods": {
+    "D10": "excited"
+   },
+   "screen": "chart"
+  }
+ },
+ {
+  "lines": [
+   [
+    "D11",
+    370.9486666666671,
+    377.0891666666671
+   ],
+   [
+    "D12",
+    377.2491666666671,
+    383.0592083333338
+   ]
+  ],
+  "shots": [
+   "a01"
+  ],
+  "mood": "tension",
+  "t0": 370.8286666666671,
+  "t1": 383.4392083333338,
+  "scene": {
+   "who": {
+    "leo": "right",
+    "ben": "left"
+   },
+   "acts": {
+    "D11": [
+     "point"
+    ],
+    "D12": [
+     "type"
+    ]
+   },
+   "moods": {
+    "D11": "sceptical",
+    "D12": "focused"
+   },
+   "react": {
+    "D12": {}
+   },
+   "screen": "chart"
+  }
+ },
+ {
+  "lines": [
+   [
+    "D13",
+    383.5592083333338,
+    385.8289583333338
+   ],
+   [
+    "D14",
+    385.9889583333338,
+    391.46895833333383
+   ]
+  ],
+  "shots": [
+   "a01"
+  ],
+  "mood": "tension",
+  "t0": 383.4392083333338,
+  "t1": 391.8489583333338,
+  "scene": {
+   "who": {
+    "leo": "right",
+    "ben": "left"
+   },
+   "acts": {
+    "D13": [
+     "worried"
+    ],
+    "D14": [
+     "type"
+    ]
+   },
+   "moods": {
+    "D13": "worried",
+    "D14": "focused"
+   },
+   "react": {
+    "D14": {}
+   },
+   "screen": "code",
+   "shows": {
+    "D13": {
+     "kind": "icon",
+     "value": "clock",
+     "label": "3 AM"
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "D15",
+    391.96895833333383,
+    398.62670833333385
+   ]
+  ],
+  "shots": [
+   "a01"
+  ],
+  "mood": "climb",
+  "t0": 391.8489583333338,
+  "t1": 399.00670833333385,
+  "scene": {
+   "who": {
+    "ben": "centre"
+   },
+   "acts": {
+    "D15": [
+     "explain"
+    ]
+   },
+   "moods": {
+    "D15": "focused"
+   },
+   "screen": "blank",
+   "shows": {
+    "D15": {
+     "kind": "steps",
+     "value": "stop bottleneck",
+     "label": "goal",
+     "items": [
+      "build features",
+      "manage servers",
+      "refine product"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "D16",
+    399.12670833333385,
+    405.92670833333386
+   ],
+   [
+    "D17",
+    406.08670833333383,
+    410.26529166666717
+   ]
+  ],
+  "shots": [
+   "d02"
+  ],
+  "mood": "lift",
+  "t0": 399.00670833333385,
+  "t1": 410.6452916666672,
+  "scene": {
+   "who": {
+    "leo": "right",
+    "ben": "left"
+   },
+   "acts": {
+    "D16": [
+     "cross"
+    ],
+    "D17": [
+     "type"
+    ]
+   },
+   "moods": {
+    "D16": "sceptical",
+    "D17": "proud"
+   },
+   "react": {
+    "D17": {}
+   },
+   "screen": "chart",
+   "shows": {
+    "D16": {
+     "kind": "counter",
+     "value": "$150,000",
+     "label": "old MVP"
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "D18",
+    410.7652916666672,
+    414.3643333333339
+   ],
+   [
+    "D19",
+    414.5243333333339,
+    417.67054166666725
+   ]
+  ],
+  "shots": [
+   "d02"
+  ],
+  "mood": "tension",
+  "t0": 410.6452916666672,
+  "t1": 418.0505416666673,
+  "scene": {
+   "who": {
+    "leo": "right",
+    "ben": "left"
+   },
+   "acts": {
+    "D18": [
+     "point"
+    ],
+    "D19": [
+     "explain"
+    ]
+   },
+   "moods": {
+    "D18": "sceptical",
+    "D19": "focused"
+   },
+   "react": {
+    "D19": {}
+   },
+   "screen": "blank",
+   "shows": {
+    "D18": {
+     "kind": "icon",
+     "value": "bug",
+     "label": "ghost ship"
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "D20",
+    418.1705416666673,
+    426.33912500000065
+   ]
+  ],
+  "shots": [
+   "d02"
+  ],
+  "mood": "hype",
+  "t0": 418.0505416666673,
+  "t1": 426.71912500000064,
+  "scene": {
+   "who": {
+    "ben": "centre"
+   },
+   "acts": {
+    "D20": [
+     "explain"
+    ]
+   },
+   "moods": {
+    "D20": "proud"
+   },
+   "screen": "code",
+   "shows": {
+    "D20": {
+     "kind": "steps",
+     "value": "full cycle",
+     "label": "operations",
+     "items": [
+      "build features",
+      "manage servers",
+      "refine product"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "D21",
+    426.83912500000065,
+    432.288083333334
+   ],
+   [
+    "D22",
+    432.448083333334,
+    434.5543750000007
+   ]
+  ],
+  "shots": [
+   "b05"
+  ],
+  "mood": "build",
+  "t0": 426.71912500000064,
+  "t1": 434.9343750000007,
+  "scene": {
+   "who": {
+    "leo": "right",
+    "ben": "left"
+   },
+   "acts": {
+    "D21": [
+     "point",
+     "think"
+    ],
+    "D22": [
+     "type"
+    ]
+   },
+   "moods": {
+    "D21": "sceptical",
+    "D22": "focused"
+   },
+   "react": {
+    "D21": {}
+   },
+   "screen": "chart"
+  }
+ },
+ {
+  "lines": [
+   [
+    "D23",
+    435.05437500000073,
+    439.4190833333341
+   ]
+  ],
+  "shots": [
+   "b05"
+  ],
+  "mood": "tension",
+  "t0": 434.9343750000007,
+  "t1": 439.79908333333407,
+  "scene": {
+   "who": {
+    "ben": "centre"
+   },
+   "acts": {
+    "D23": [
+     "explain",
+     "think"
+    ]
+   },
+   "moods": {
+    "D23": "worried"
+   },
+   "screen": "blank"
+  }
+ },
+ {
+  "lines": [
+   [
+    "E01",
+    441.4190833333341,
+    443.93316666666743
+   ],
+   [
+    "E02",
+    444.0931666666674,
+    447.0477916666674
+   ]
+  ],
+  "shots": [
+   "c07"
+  ],
+  "mood": "build",
+  "t0": 439.79908333333407,
+  "t1": 447.4277916666674,
+  "scene": {
+   "who": {
+    "leo": "right",
+    "ben": "desk"
+   },
+   "acts": {
+    "E01": [
+     "type",
+     "think"
+    ],
+    "E02": [
+     "point"
+    ]
+   },
+   "moods": {
+    "E01": "focused",
+    "E02": "sceptical"
+   },
+   "react": {
+    "E02": {
+     "ben": "worried"
+    }
+   },
+   "screen": "chart"
+  }
+ },
+ {
+  "lines": [
+   [
+    "E03",
+    447.5477916666674,
+    452.5077916666674
+   ],
+   [
+    "E04",
+    452.6677916666674,
+    458.31900000000076
+   ]
+  ],
+  "shots": [
+   "c07"
+  ],
+  "mood": "lift",
+  "t0": 447.4277916666674,
+  "t1": 458.6990000000008,
+  "scene": {
+   "who": {
+    "ben": "desk",
+    "leo": "desk_right"
+   },
+   "acts": {
+    "E03": [
+     "explain"
+    ],
+    "E04": [
+     "cross"
+    ]
+   },
+   "moods": {
+    "E03": "focused",
+    "E04": "sceptical"
+   },
+   "react": {
+    "E04": {
+     "ben": "worried"
+    }
+   },
+   "screen": "code",
+   "shows": {
+    "E03": {
+     "kind": "steps",
+     "label": "MVP strategy",
+     "items": [
+      "Validate idea",
+      "Build MVP",
+      "Launch fast"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "E05",
+    458.8190000000008,
+    463.3976250000008
+   ],
+   [
+    "E06",
+    463.5576250000008,
+    466.2522083333342
+   ]
+  ],
+  "shots": [
+   "c07"
+  ],
+  "mood": "climb",
+  "t0": 458.6990000000008,
+  "t1": 466.6322083333342,
+  "scene": {
+   "who": {
+    "ben": "desk",
+    "leo": "desk_right"
+   },
+   "acts": {
+    "E05": [
+     "explain2"
+    ],
+    "E06": [
+     "shrug"
+    ]
+   },
+   "moods": {
+    "E05": "proud",
+    "E06": "neutral"
+   },
+   "react": {
+    "E06": {
+     "leo": "sceptical"
+    }
+   },
+   "screen": "code",
+   "shows": {
+    "E05": {
+     "kind": "app",
+     "value": "Polsia",
+     "label": "Operations"
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "E07",
+    466.7522083333342,
+    468.54762500000083
+   ],
+   [
+    "E08",
+    468.70762500000086,
+    473.7509583333342
+   ]
+  ],
+  "shots": [
+   "c07"
+  ],
+  "mood": "tension",
+  "t0": 466.6322083333342,
+  "t1": 474.1309583333342,
+  "scene": {
+   "who": {
+    "leo": "desk_right",
+    "ben": "desk"
+   },
+   "acts": {
+    "E07": [
+     "point"
+    ],
+    "E08": [
+     "explain"
+    ]
+   },
+   "moods": {
+    "E07": "sceptical",
+    "E08": "focused"
+   },
+   "react": {
+    "E08": {
+     "leo": "worried"
+    }
+   },
+   "screen": "code",
+   "shows": {
+    "E08": {
+     "kind": "icon",
+     "value": "idea",
+     "label": "Barrier broken"
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "E09",
+    474.2509583333342,
+    480.0612500000009
+   ],
+   [
+    "E10",
+    480.22125000000085,
+    481.8531666666675
+   ]
+  ],
+  "shots": [
+   "c07"
+  ],
+  "mood": "hype",
+  "t0": 474.1309583333342,
+  "t1": 482.23316666666756,
+  "scene": {
+   "who": {
+    "leo": "desk_right",
+    "ben": "desk"
+   },
+   "acts": {
+    "E09": [
+     "explain2"
+    ],
+    "E10": [
+     "shrug"
+    ]
+   },
+   "moods": {
+    "E09": "proud",
+    "E10": "sceptical"
+   },
+   "react": {
+    "E10": {
+     "ben": "worried"
+    }
+   },
+   "screen": "chart",
+   "shows": {
+    "E09": {
+     "kind": "versus",
+     "label": "Polsia's value",
+     "items": [
+      "Tool only",
+      "Business plan + marketing"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "E11",
+    482.35316666666756,
+    487.8331666666676
+   ],
+   [
+    "E12",
+    487.99316666666755,
+    491.7738750000009
+   ]
+  ],
+  "shots": [
+   "a01"
+  ],
+  "mood": "build",
+  "t0": 482.23316666666756,
+  "t1": 492.1538750000009,
+  "scene": {
+   "who": {
+    "ben": "desk",
+    "leo": "right"
+   },
+   "acts": {
+    "E11": [
+     "type",
+     "think"
+    ]
+   },
+   "moods": {
+    "E11": "focused"
+   },
+   "screen": "chart"
+  }
+ },
+ {
+  "lines": [
+   [
+    "E13",
+    492.2738750000009,
+    498.0038750000009
+   ],
+   [
+    "E14",
+    498.16387500000087,
+    500.31791666666754
+   ]
+  ],
+  "shots": [
+   "a01"
+  ],
+  "mood": "tension",
+  "t0": 492.1538750000009,
+  "t1": 500.69791666666754,
+  "scene": {
+   "who": {
+    "leo": "desk_right",
+    "ben": "desk"
+   },
+   "acts": {
+    "E13": [
+     "explain"
+    ],
+    "E14": [
+     "point"
+    ]
+   },
+   "moods": {
+    "E13": "neutral",
+    "E14": "sceptical"
+   },
+   "react": {
+    "E13": {
+     "leo": "sceptical"
+    }
+   },
+   "screen": "blank",
+   "shows": {
+    "E13": {
+     "kind": "icon",
+     "value": "clock",
+     "label": "11 seconds"
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "E15",
+    500.81791666666754,
+    506.36041666666756
+   ],
+   [
+    "E16",
+    506.52041666666753,
+    509.5390833333342
+   ]
+  ],
+  "shots": [
+   "a01"
+  ],
+  "mood": "tension",
+  "t0": 500.69791666666754,
+  "t1": 509.91908333333424,
+  "scene": {
+   "who": {
+    "ben": "desk",
+    "leo": "desk_right"
+   },
+   "acts": {
+    "E15": [
+     "explain2"
+    ],
+    "E16": [
+     "cross"
+    ]
+   },
+   "moods": {
+    "E15": "focused",
+    "E16": "sceptical"
+   },
+   "react": {
+    "E15": {
+     "leo": "sceptical"
+    }
+   },
+   "screen": "code",
+   "shows": {
+    "E15": {
+     "kind": "steps",
+     "label": "Automated process",
+     "items": [
+      "Database structure",
+      "API endpoints",
+      "No human handoff"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "E17",
+    510.03908333333425,
+    515.4362083333342
+   ],
+   [
+    "E18",
+    515.5962083333343,
+    523.4817916666676
+   ]
+  ],
+  "shots": [
+   "a01"
+  ],
+  "mood": "low",
+  "t0": 509.91908333333424,
+  "t1": 523.8617916666676,
+  "scene": {
+   "who": {
+    "ben": "desk",
+    "leo": "desk_right"
+   },
+   "acts": {
+    "E17": [
+     "explain"
+    ],
+    "E18": [
+     "think"
+    ]
+   },
+   "moods": {
+    "E17": "focused",
+    "E18": "neutral"
+   },
+   "react": {
+    "E17": {
+     "leo": "worried"
+    }
+   },
+   "screen": "blank"
+  }
+ },
+ {
+  "lines": [
+   [
+    "E19",
+    523.9817916666676,
+    528.024750000001
+   ],
+   [
+    "E20",
+    528.1847500000009,
+    532.0019166666676
+   ]
+  ],
+  "shots": [
+   "a01"
+  ],
+  "mood": "hype",
+  "t0": 523.8617916666676,
+  "t1": 532.3819166666676,
+  "scene": {
+   "who": {
+    "ben": "desk",
+    "leo": "desk_right"
+   },
+   "acts": {
+    "E19": [
+     "shrug"
+    ],
+    "E20": [
+     "thumbsup"
+    ]
+   },
+   "moods": {
+    "E19": "sceptical",
+    "E20": "proud"
+   },
+   "react": {
+    "E19": {
+     "leo": "worried"
+    }
+   },
+   "screen": "blank",
+   "shows": {
+    "E20": {
+     "kind": "icon",
+     "value": "rocket",
+     "label": "High-leverage decisions"
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "E21",
+    532.5019166666676,
+    535.3817500000009
+   ],
+   [
+    "E22",
+    535.541750000001,
+    539.5312083333343
+   ]
+  ],
+  "shots": [
+   "c07"
+  ],
+  "mood": "build",
+  "t0": 532.3819166666676,
+  "t1": 539.9112083333343,
+  "scene": {
+   "who": {
+    "leo": "desk"
+   },
+   "acts": {
+    "E21": [
+     "type",
+     "think"
+    ],
+    "E22": [
+     "idle"
+    ]
+   },
+   "moods": {
+    "E21": "focused",
+    "E22": "neutral"
+   },
+   "screen": "chart"
+  }
+ },
+ {
+  "lines": [
+   [
+    "E23",
+    540.0312083333343,
+    544.0884583333343
+   ]
+  ],
+  "shots": [
+   "c01"
+  ],
+  "mood": "tension",
+  "t0": 539.9112083333343,
+  "t1": 544.4684583333344,
+  "scene": {
+   "who": {
+    "ben": "desk"
+   },
+   "acts": {
+    "E23": [
+     "point",
+     "think"
+    ]
+   },
+   "moods": {
+    "E23": "worried"
+   },
+   "screen": "code"
+  }
+ },
+ {
+  "lines": [
+   [
+    "F01",
+    546.0884583333344,
+    551.5550833333344
+   ],
+   [
+    "F02",
+    551.7150833333344,
+    555.3804166666678
+   ]
+  ],
+  "shots": [
+   "d02"
+  ],
+  "mood": "build",
+  "t0": 544.4684583333344,
+  "t1": 555.7604166666678,
+  "scene": {
+   "who": {
+    "leo": "right",
+    "ben": "desk"
+   },
+   "acts": {
+    "F01": [
+     "type",
+     "think"
+    ],
+    "F02": [
+     "point"
+    ]
+   },
+   "moods": {
+    "F01": "focused",
+    "F02": "sceptical"
+   },
+   "react": {
+    "F02": {
+     "ben": "sceptical"
+    }
+   },
+   "screen": "chart",
+   "shows": {
+    "F01": {
+     "kind": "counter",
+     "value": "3,000",
+     "label": "active businesses"
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "F03",
+    555.8804166666678,
+    558.1650416666678
+   ],
+   [
+    "F04",
+    558.3250416666677,
+    562.5657500000011
+   ]
+  ],
+  "shots": [
+   "d02"
+  ],
+  "mood": "low",
+  "t0": 555.7604166666678,
+  "t1": 562.9457500000011,
+  "scene": {
+   "who": {
+    "ben": "desk",
+    "leo": "desk_right"
+   },
+   "acts": {
+    "F03": [
+     "explain"
+    ],
+    "F04": [
+     "point"
+    ]
+   },
+   "moods": {
+    "F03": "proud",
+    "F04": "worried"
+   },
+   "react": {
+    "F04": {
+     "ben": "neutral"
+    }
+   },
+   "screen": "chart"
+  }
+ },
+ {
+  "lines": [
+   [
+    "F05",
+    563.0657500000011,
+    570.1797500000011
+   ],
+   [
+    "F06",
+    570.3397500000011,
+    576.2768750000012
+   ]
+  ],
+  "shots": [
+   "d02"
+  ],
+  "mood": "lift",
+  "t0": 562.9457500000011,
+  "t1": 576.6568750000012,
+  "scene": {
+   "who": {
+    "ben": "desk",
+    "leo": "desk_right"
+   },
+   "acts": {
+    "F05": [
+     "explain"
+    ],
+    "F06": [
+     "explain2"
+    ]
+   },
+   "moods": {
+    "F05": "focused",
+    "F06": "proud"
+   },
+   "react": {
+    "F06": {
+     "leo": "surprised"
+    }
+   },
+   "screen": "chart",
+   "shows": {
+    "F05": {
+     "kind": "steps",
+     "label": "full stack",
+     "items": [
+      "strategy",
+      "product",
+      "marketing",
+      "customer ops"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "F07",
+    576.7768750000012,
+    579.9768750000012
+   ],
+   [
+    "F08",
+    580.1368750000012,
+    581.3347500000011
+   ]
+  ],
+  "shots": [
+   "d02"
+  ],
+  "mood": "tension",
+  "t0": 576.6568750000012,
+  "t1": 581.7147500000012,
+  "scene": {
+   "who": {
+    "leo": "desk_right",
+    "ben": "desk"
+   },
+   "acts": {
+    "F07": [
+     "point",
+     "worried"
+    ],
+    "F08": [
+     "type"
+    ]
+   },
+   "moods": {
+    "F07": "worried",
+    "F08": "neutral"
+   },
+   "react": {
+    "F08": {
+     "leo": "surprised"
+    }
+   },
+   "screen": "chart",
+   "shows": {
+    "F08": {
+     "kind": "icon",
+     "value": "coins",
+     "label": "$49/month"
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "F09",
+    581.8347500000012,
+    584.7924583333346
+   ],
+   [
+    "F10",
+    584.9524583333346,
+    588.6393333333345
+   ]
+  ],
+  "shots": [
+   "d02"
+  ],
+  "mood": "tension",
+  "t0": 581.7147500000012,
+  "t1": 589.0193333333345,
+  "scene": {
+   "who": {
+    "leo": "desk_right",
+    "ben": "desk"
+   },
+   "acts": {
+    "F09": [
+     "point"
+    ],
+    "F10": [
+     "explain"
+    ]
+   },
+   "moods": {
+    "F09": "sceptical",
+    "F10": "focused"
+   },
+   "react": {
+    "F10": {
+     "leo": "worried"
+    }
+   },
+   "screen": "chart",
+   "shows": {
+    "F10": {
+     "kind": "icon",
+     "value": "idea",
+     "label": "operational overhead"
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "F11",
+    589.1393333333345,
+    594.5894583333345
+   ],
+   [
+    "F12",
+    594.7494583333346,
+    597.3025833333346
+   ]
+  ],
+  "shots": [
+   "a01"
+  ],
+  "mood": "build",
+  "t0": 589.0193333333345,
+  "t1": 597.6825833333346,
+  "scene": {
+   "who": {
+    "leo": "right",
+    "ben": "desk"
+   },
+   "acts": {
+    "F11": [
+     "type",
+     "think"
+    ],
+    "F12": [
+     "point",
+     "explain"
+    ]
+   },
+   "moods": {
+    "F11": "focused",
+    "F12": "sceptical"
+   },
+   "react": {
+    "F11": {
+     "leo": "worried"
+    }
+   },
+   "screen": "chart"
+  }
+ },
+ {
+  "lines": [
+   [
+    "F13",
+    597.8025833333346,
+    603.3131666666679
+   ],
+   [
+    "F14",
+    603.4731666666679,
+    608.351166666668
+   ]
+  ],
+  "shots": [
+   "a01"
+  ],
+  "mood": "lift",
+  "t0": 597.6825833333346,
+  "t1": 608.731166666668,
+  "scene": {
+   "who": {
+    "ben": "desk",
+    "leo": "desk_right"
+   },
+   "acts": {
+    "F13": [
+     "explain",
+     "point"
+    ],
+    "F14": [
+     "cross",
+     "shrug"
+    ]
+   },
+   "moods": {
+    "F13": "proud",
+    "F14": "sceptical"
+   },
+   "react": {
+    "F13": {
+     "leo": "sceptical"
+    }
+   },
+   "screen": "chart",
+   "shows": {
+    "F13": {
+     "kind": "icon",
+     "value": "laptop",
+     "label": "autonomous workflow"
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "F15",
+    608.851166666668,
+    614.211166666668
+   ],
+   [
+    "F16",
+    614.3711666666679,
+    619.8085000000012
+   ]
+  ],
+  "shots": [
+   "a01"
+  ],
+  "mood": "hype",
+  "t0": 608.731166666668,
+  "t1": 620.1885000000013,
+  "scene": {
+   "who": {
+    "ben": "desk",
+    "leo": "desk_right"
+   },
+   "acts": {
+    "F15": [
+     "type",
+     "thumbsup"
+    ],
+    "F16": [
+     "think",
+     "worried"
+    ]
+   },
+   "moods": {
+    "F15": "proud",
+    "F16": "worried"
+   },
+   "react": {
+    "F15": {
+     "leo": "sceptical"
+    }
+   },
+   "screen": "chart",
+   "shows": {
+    "F15": {
+     "kind": "counter",
+     "value": "3,000",
+     "label": "businesses"
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "F17",
+    620.3085000000013,
+    625.387666666668
+   ],
+   [
+    "F18",
+    625.547666666668,
+    628.267666666668
+   ]
+  ],
+  "shots": [
+   "a01"
+  ],
+  "mood": "climb",
+  "t0": 620.1885000000013,
+  "t1": 628.647666666668,
+  "scene": {
+   "who": {
+    "ben": "desk",
+    "leo": "desk_right"
+   },
+   "acts": {
+    "F17": [
+     "explain",
+     "point"
+    ],
+    "F18": [
+     "shrug",
+     "worried"
+    ]
+   },
+   "moods": {
+    "F17": "focused",
+    "F18": "worried"
+   },
+   "react": {
+    "F17": {
+     "leo": "sceptical"
+    }
+   },
+   "screen": "chart",
+   "shows": {
+    "F17": {
+     "kind": "icon",
+     "value": "trophy",
+     "label": "business model"
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "F19",
+    628.767666666668,
+    630.2264583333347
+   ],
+   [
+    "F20",
+    630.3864583333346,
+    635.991791666668
+   ]
+  ],
+  "shots": [
+   "a01"
+  ],
+  "mood": "outro",
+  "t0": 628.647666666668,
+  "t1": 636.3717916666681,
+  "scene": {
+   "who": {
+    "ben": "desk"
+   },
+   "acts": {
+    "F19": [
+     "think"
+    ],
+    "F20": [
+     "explain",
+     "point"
+    ]
+   },
+   "moods": {
+    "F19": "happy",
+    "F20": "focused"
+   },
+   "screen": "chart",
+   "shows": {
+    "F20": {
+     "kind": "icon",
+     "value": "rocket",
+     "label": "self-running business"
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "F21",
+    636.4917916666681,
+    642.8557083333347
+   ],
+   [
+    "F22",
+    643.0157083333347,
+    650.2057083333348
+   ]
+  ],
+  "shots": [
+   "f01"
+  ],
+  "mood": "build",
+  "t0": 636.3717916666681,
+  "t1": 650.5857083333348,
+  "scene": {
+   "who": {
+    "ben": "desk"
+   },
+   "acts": {
+    "F21": [
+     "type",
+     "think"
+    ],
+    "F22": [
+     "point",
+     "explain"
+    ]
+   },
+   "moods": {
+    "F21": "focused",
+    "F22": "proud"
+   },
+   "screen": "chart",
+   "shows": {
+    "F22": {
+     "kind": "chart_up",
+     "value": "3,000",
+     "label": "businesses"
+    }
+   }
+  }
+ },
+ {
+  "lines": [
+   [
+    "F23",
+    650.7057083333348,
+    652.0796666666681
+   ]
+  ],
+  "shots": [
+   "a02"
+  ],
+  "mood": "tension",
+  "t0": 650.5857083333348,
+  "t1": 652.4596666666681,
+  "scene": {
+   "who": {
+    "ben": "desk_left",
+    "leo": "desk_right"
+   },
+   "acts": {
+    "F23": [
+     "point",
+     "shrug"
+    ]
+   },
+   "moods": {
+    "F23": "sceptical"
+   },
+   "screen": "blank"
+  }
+ }
+]
