@@ -54,6 +54,14 @@ def call(method, url, tok, body=None, headers=None, raw=None):
     if body is not None:
         h["Content-Type"] = "application/json"
     req = urllib.request.Request(url, data=data, headers=h, method=method)
+    try:  # (counted in data/usage.json; an upload is urgent, so it is never refused for the budget)
+        from studio import budget
+        if "googleapis.com/upload/youtube" in url or "/youtube/v3/" in url:
+            budget.charge("yt", budget.YT_COST["videos.insert"] if "/upload/youtube/v3/videos" in url and
+                          method == "POST" and "uploadType" in url else budget.yt_cost(url.split("?")[0], method),
+                          "upload")
+    except Exception:
+        pass
     with urllib.request.urlopen(req, timeout=600) as r:
         return r.headers, r.read()
 
@@ -125,7 +133,7 @@ def publish_plan(led, now=None, slug=None):
     """When the film and its trailer Short go public (owner, 18 Dec 2026: posting two videos at once is a problem).
     Films are at least FILM_GAP_DAYS apart even if several are approved together; each goes up at PUBLISH_HOUR_UTC.
     Returns (film_at, short_at) as ISO times; film_at is None when it can go public right away."""
-    now = now or datetime.datetime.utcnow()
+    now = now or datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
     last = None
     for v in led.get("videos", []):
         if v.get("kind") == "short" or v.get("slug") == slug or not (v.get("publish_at") or v.get("published")):
@@ -256,7 +264,7 @@ def main(slug, film_dir):
         if out.get(key) or not out.get(key + "_attempt") or tok:
             return
         at = datetime.datetime.strptime(out[key + "_attempt"], "%Y-%m-%dT%H:%M:%SZ")
-        if datetime.datetime.utcnow() - at < datetime.timedelta(minutes=ATTEMPT_WAIT_MIN):
+        if datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) - at < datetime.timedelta(minutes=ATTEMPT_WAIT_MIN):
             raise RuntimeError("an earlier upload try may still be finishing on YouTube: checking again later")
         vid = zapier.find_upload(t)  # (if this can't be read, the run fails and is retried: never a blind re-upload)
         if vid:
@@ -265,7 +273,7 @@ def main(slug, film_dir):
             save()
 
     def trying(key):
-        out[key + "_attempt"] = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+        out[key + "_attempt"] = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).strftime("%Y-%m-%dT%H:%M:%SZ")
         save()
 
     ftags = [t for t in tags if t]

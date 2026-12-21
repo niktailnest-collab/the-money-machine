@@ -34,7 +34,11 @@ FALLBACK_HN = ["AI revenue solo", "Show HN AI made", "my AI SaaS MRR"]
 
 
 def topics(n=8):
-    done = {v.get("subject", v["title"]).lower() for v in variety.load_ledger()["videos"]}
+    from studio import people
+    # (20 Dec 2026) everyone already told, being made, said no to, or stopped and still cooling down - matched
+    # forgivingly (studio/people.py), not just published films by their exact name
+    done = {v.get("subject", v["title"]) for v in variety.load_ledger()["videos"] if v.get("kind", "long") != "short"}
+    done |= set(people.names_to_skip())
     from studio import trends
     # Who we look for follows the weekly brief (studio/trends.py), never a fixed list: its own search terms in
     # this year's words, plus the people rising on similar channels. The general words below are only a fallback
@@ -76,11 +80,22 @@ def topics(n=8):
            else "", ", ".join(sorted(done)) or "none",
            "\n".join(f"- {i['title']} | {i['url']} | {i.get('snippet', '')[:200]}" for i in items[:80])))
     out = ai.generate(prompt, want_json=True, max_tokens=4000)
-    tl = [t for t in out.get("topics", []) if t.get("name") and t["name"].lower() not in done]
+    tl = [t for t in (out.get("topics", []) if isinstance(out, dict) else [])
+          if isinstance(t, dict) and t.get("name")]
     allowed = {i["url"] for i in items}
     for t in tl:
         t["urls"] = [u for u in t.get("urls", []) if u in allowed][:4]
     tl = [t for t in tl if t["urls"]]
+    reg = people.load()
+    keep = []
+    for t in tl:  # the AI may still suggest someone covered, or the same product through another founder
+        ok, why = people.check(t["name"], t.get("product", ""), urls=t["urls"], reg=reg)
+        if ok and not any(people.find({"people": [{"name": k["name"], "products": [k.get("product", "")]}]},
+                                      t["name"], t.get("product", "")) for k in keep):
+            keep.append(t)
+        elif not ok:
+            print(f"[research] skipped {t['name']}: {why}", flush=True)
+    tl = keep
     data = {"made": datetime.date.today().isoformat(), "ai": ai.last_model, "topics": tl}
     os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
     json.dump(data, open(os.path.join(ROOT, "data", "topics.json"), "w"), indent=1, ensure_ascii=False)
@@ -106,7 +121,7 @@ REPUTABLE = re.compile(
 SOCIAL = re.compile(r"twitter\.com|x\.com/|facebook|instagram|tiktok|linkedin|reddit\.com/user", re.I)
 KEYWORDS = re.compile(r"revenue|mrr|arr|launch|built|build|how i|how we|year in review|review|lessons|journey|"
                       r"story|numbers|income|\$|first|story|sold|acquir|growth|marketing|stack|tools|quit|"
-                      r"20(1\d|2\d)", re.I)
+                      r"20[1-9]\d", re.I)  # (any year from 2010 on, also after 2029)
 
 
 def squash(s):

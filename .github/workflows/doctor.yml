@@ -46,5 +46,6 @@ jobs:
         run: |
           git add data/doctor_log.json 2>/dev/null || true
           git diff --cached --quiet || git commit -qm "Doctor: log"
+          git config merge.mmjson.driver "python3 \"$(pwd)/studio/jsonmerge.py\" %O %A %B"
           for i in 1 2 3 4 5; do git pull --rebase --autostash -q -X theirs && git push -q && exit 0; git rebase --abort 2>/dev/null; sleep $((i*7)); done
           exit 1

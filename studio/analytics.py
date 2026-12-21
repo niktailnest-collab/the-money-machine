@@ -41,6 +41,12 @@ def token():
             why = json.loads(e.read())
         except Exception:
             why = {}
+        if why.get("error") in ("invalid_grant", "unauthorized_client", "invalid_client"):
+            # (20 Dec 2026) the key was cancelled (Google "Testing" apps: after 7 days) - the jobs that need it skip
+            # quietly instead of failing every day; the daily watchdog tells the owner once, with the exact steps
+            print(f"[youtube] the stats key is refused ({why.get('error')}): skipped; see studio/watchdog.py",
+                  flush=True)
+            return None
         raise RuntimeError(f"YouTube keys refused: {why.get('error')} - {why.get('error_description', '')}") from None
 
 

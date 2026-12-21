@@ -83,6 +83,105 @@ def too_similar(recipe, feats, ledger, slug=None):
     return errs
 
 
+# ------------------------------------------------------------------ not the same words twice (20 Dec 2026)
+# Over months, the writers drifted to the same title shapes ("X: The 36-Hour Y"), the same Short hooks, the same
+# thumbnail words and the same kinds of places (a dim home office at night, a cosy cafe). Each new film now sees
+# what the recent ones used, and a title too close to a recent one is sent back.
+STOP = {"the", "a", "an", "of", "to", "and", "in", "on", "for", "with", "how", "his", "her", "their", "from", "by",
+        "is", "was", "at", "it", "that", "this", "who", "what", "into", "one", "i", "my", "he", "she", "they"}
+RECENT_N = 8
+
+
+def _words(text):
+    import re
+    return [w for w in re.findall(r"[a-z0-9$]+", str(text or "").lower()) if w not in STOP]
+
+
+def _shape(title):
+    """The pattern of a title without its subject: 'Tony Dinh: The 36-Hour Interface' -> 'the #-hour interface'."""
+    import re
+    t = str(title or "").lower()
+    t = t.split(":", 1)[1] if ":" in t else t
+    return re.sub(r"\d[\d,.]*", "#", t).strip()
+
+
+def _place_kind(prompt):
+    """'A cozy, dimly lit cafe in Ho Chi Minh City, 2022. Wooden tables...' -> 'cozy dimly lit cafe'."""
+    import re
+    first = str(prompt or "").split(".")[0]
+    first = re.split(r"\b(?:in|at|near|on)\b\s+[A-Z]", first)[0]
+    first = re.sub(r",?\s*\b(19|20)\d\d\b", "", first)
+    first = re.sub(r"^(a|an|the)\s+", "", first.strip(), flags=re.I)
+    return " ".join(first.lower().replace(",", " ").split())[:60]
+
+
+def recent_films(ledger=None, n=RECENT_N, exclude=None, root=None):
+    """What the last few films used: title, the Short's hook, thumbnail words and kinds of places."""
+    root = root or ROOT
+    ledger = ledger if ledger is not None else load_ledger()
+    out = []
+    for v in [x for x in ledger.get("videos", []) if x.get("kind", "long") in ("long", "film")
+              and x.get("slug") != exclude][-n:]:
+        f = {"slug": v.get("slug"), "title": v.get("title", ""), "hook": "", "words": [], "places": []}
+        d = os.path.join(root, "episodes", str(v.get("slug")))
+        try:
+            sb = json.load(open(os.path.join(d, "storyboard.json"), encoding="utf-8"))
+            f["title"] = f["title"] or sb.get("title", "")
+            f["hook"] = ((sb.get("short") or {}).get("hook") if isinstance(sb.get("short"), dict) else "") or \
+                ((sb.get("trailer") or {}).get("hook") if isinstance(sb.get("trailer"), dict) else "") or ""
+            kinds = [_place_kind(x.get("prompt", "")) for x in (sb.get("shots") or {}).values() if isinstance(x, dict)]
+            f["places"] = list(dict.fromkeys(k for k in kinds if k))[:8]
+        except (OSError, ValueError):
+            pass
+        try:
+            tc = json.load(open(os.path.join(d, "thumb_choice.json"), encoding="utf-8"))
+            f["words"] = list(dict.fromkeys(str(o.get("words", "")).strip() for o in tc.get("options", [])
+                                            if str(o.get("words", "")).strip()))
+        except (OSError, ValueError):
+            pass
+        out.append(f)
+    return out
+
+
+def avoid_text(recent):
+    """A note for the writers: what the recent films already used (be different, stay true)."""
+    if not recent:
+        return ""
+    parts = ["RECENT FILMS ON OUR CHANNEL - make this one feel different (stay true to the facts; never reuse "
+             "their title wording or shape, Short hook, thumbnail words or the same kinds of places when the story "
+             "allows other real places):"]
+    for f in recent:
+        parts.append(f"- \"{f['title']}\"" + (f"; Short hook: \"{f['hook']}\"" if f.get("hook") else "")
+                     + (f"; thumbnail words: {', '.join(f['words'][:3])}" if f.get("words") else "")
+                     + (f"; places: {', '.join(f['places'][:5])}" if f.get("places") else ""))
+    return "\n".join(parts)
+
+
+def title_problems(title, recent):
+    """Plain problems if a title is too close to a recent film's (same words or the same shape)."""
+    import difflib
+    errs = []
+    mine = set(_words(title))
+    for f in recent:
+        other = set(_words(f.get("title")))
+        if mine and other and len(mine & other) / len(mine | other) >= 0.5:
+            errs.append(f"title too close to a recent film's \"{f['title']}\" (same words): find a new angle")
+        elif _shape(title) and (difflib.SequenceMatcher(None, _shape(title), _shape(f.get("title"))).ratio() >= 0.8
+                                or (len(_shape(title).split()) >= 3 and
+                                    _shape(title).split()[:-1] == _shape(f.get("title")).split()[:-1])):
+            errs.append(f"title has the same shape as a recent film's \"{f['title']}\": use a different pattern")
+    return errs
+
+
+def repeated_words(words, recent, allow=()):
+    """True if these thumbnail words were already used by a recent film (names of this film's people allowed)."""
+    import re
+    w = re.sub(r"[^a-z0-9$%]+", " ", str(words or "").lower()).strip()
+    if not w or w in {re.sub(r"[^a-z0-9$%]+", " ", str(a or "").lower()).strip() for a in allow}:
+        return False
+    return any(w == re.sub(r"[^a-z0-9$%]+", " ", x.lower()).strip() for f in recent for x in f.get("words", []))
+
+
 def option_scores(ledger):
     """Beta(success, failure) per option, learned from videos that have a result score (0..1)."""
     sc = {d: {o: [1.0, 1.0] for o in opts} for d, opts in FORMATS["dimensions"].items()}

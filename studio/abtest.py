@@ -136,12 +136,16 @@ def step(v, tok, st, today, act=True):
     # (a film scheduled to go public later is tested from the day it really went public, not the upload day)
     t = v.setdefault("test", {"stage": "thumbnail", "phase": "A", "since": max(
         str(v.get("published") or v.get("made"))[:10], str(v.get("publish_at") or "")[:10])})
-    if t.get("stage") == "done":
+    if t.get("stage") == "done" or v.get("taken_down"):
         return None
     sb = json.load(open(os.path.join(ROOT, "episodes", v["slug"], "storyboard.json"), encoding="utf-8"))
     since = day(t["since"])
     if t["phase"] == "A":
         if (today - since).days < MIN_DAYS_A:
+            return None
+        from studio import budget  # (20 Dec 2026) a new test waits while Zapier's month is nearly used up:
+        if act and not budget.allow("zapier", 2 * budget.ZAPIER_TASKS_PER_CALL):  # uploads come first
+            print(f"[abtest] {v['slug']}: Zapier allowance kept for uploads; the test starts later", flush=True)
             return None
         if t["stage"] == "thumbnail":
             url, alt = other_thumb(v, sb, st)
@@ -266,7 +270,7 @@ def check():
     """Can we read the numbers the tests need? Writes ops/ABTEST_RESULT (numbers only)."""
     from studio import variety
     from studio.analytics import token
-    tok, out = token(), [datetime.datetime.utcnow().isoformat(timespec="seconds")]
+    tok, out = token(), [datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).isoformat(timespec="seconds")]
     try:
         from studio import reach as R
         n = R.update(tok)

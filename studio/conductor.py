@@ -31,6 +31,8 @@ Owner commands (Telegram):
   /build <idea>               have the studio build itself a new feature (a graphic, gesture, effect, sound, prop or
                               scene transition)
   /stop                       stop the current video
+  /takedown Name | reason     a real person asked to be removed (or a fact is wrong): their videos go private on
+                              YouTube, waiting Shorts are cancelled, and they are never covered again
   /pause  /resume             pause or resume the whole studio
   /site                       the link to the studio website (every message also has an "Open the studio" button)
 """
@@ -82,7 +84,8 @@ IMPORTANT = ("🎬", "📺", "📱", "❌", "⚠️", "🛑", "🗓️")  # fini
 def say(text):
     """Owner, 15 Dec 2026: only updates when something is done or needs them. Progress chatter goes to the log only
     (unless the owner asked something, or chose to review everything)."""
-    print("[telegram]", text[:200].replace("\n", " "), flush=True)
+    from studio.secrets_scan import redact
+    print("[telegram]", redact(text[:200]).replace("\n", " "), flush=True)
     if not ANSWERING["on"] and not owner_reviews_all() and not text.lstrip().startswith(IMPORTANT):
         return
     notify.telegram(text, button=("Open the studio", SITE))
@@ -111,13 +114,31 @@ def _git(*a):
     return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True).returncode
 
 
+def merge_driver():
+    """Registers the JSON merge driver (studio/jsonmerge.py, used for data/**/*.json by .gitattributes): two
+    workflows' changes to the same file are merged key by key instead of one side's lines winning whole."""
+    script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "jsonmerge.py")
+    _git("config", "merge.mmjson.name", "JSON merge by key")
+    _git("config", "merge.mmjson.driver", f'"{sys.executable}" "{script}" %O %A %B')
+
+
+def _git_show(rev, f):
+    r = subprocess.run(["git", "show", f"{rev}:{f}"], cwd=ROOT, capture_output=True)
+    return r.stdout if r.returncode == 0 else None
+
+
 def commit_push(msg):
-    """Commit and push, surviving other workflows pushing at the same time. On a conflict our own change wins for
-    the lines both touched (the conductor's state is the source of truth); a rebase is never left half-done."""
+    """Commit and push, surviving other workflows pushing at the same time. JSON files both sides changed are
+    merged key by key (studio/jsonmerge.py); for anything else our own change wins for the lines both touched (the
+    conductor's state is the source of truth); a rebase is never left half-done."""
     _git("add", "-A", "data", "episodes", "kaggle/RUN", "ops")
     if not _git("diff", "--cached", "--quiet"):
         return
     _git("commit", "-qm", msg)
+    try:
+        merge_driver()
+    except Exception as e:
+        print(f"[conductor] merge driver: {type(e).__name__}", flush=True)
     for attempt in range(5):
         if _git("pull", "--rebase", "-q", "-X", "theirs") != 0:  # (in a rebase "theirs" = our local commit)
             _git("rebase", "--abort")
@@ -128,9 +149,20 @@ def commit_push(msg):
             gone = [ln.split("\t", 1)[1] for ln in ns if ln.startswith("D")]
             mine = [ln.split("\t", 1)[1] for ln in ns if ln and not ln.startswith("D")]
             saved = {f: open(os.path.join(ROOT, f), "rb").read() for f in mine if os.path.exists(os.path.join(ROOT, f))}
+            base_rev = subprocess.run(["git", "merge-base", "@{u}", "HEAD"], cwd=ROOT, capture_output=True,
+                                      text=True).stdout.strip()
             _git("fetch", "-q")
             _git("reset", "-q", "--hard", "origin/main")
+            from studio import jsonmerge
             for f, b in saved.items():
+                if f.endswith(".json") and f.startswith("data/"):  # both changed it: merge key by key
+                    theirs = _git_show("origin/main", f)
+                    if theirs is not None:
+                        base = _git_show(base_rev, f) if base_rev else None
+                        m = jsonmerge.merge_texts((base or b"").decode("utf-8", "replace"),
+                                                  theirs.decode("utf-8", "replace"), b.decode("utf-8", "replace"))
+                        if m is not None:
+                            b = m.encode("utf-8")
                 os.makedirs(os.path.dirname(os.path.join(ROOT, f)), exist_ok=True)
                 open(os.path.join(ROOT, f), "wb").write(b)
             for f in gone:
@@ -630,6 +662,7 @@ def advance(st, slug):
             if gaps:
                 say(f"ℹ️ {v['name']}'s story isn't documented well enough for a detailed film ({'; '.join(gaps)}). "
                     "Skipping it; the studio will pick another story.")
+                v["note"] = ("sources too weak: " + "; ".join(gaps))[:200]
                 set_step(v, "stopped")
                 return
             start_write(st, slug)
@@ -638,6 +671,7 @@ def advance(st, slug):
         if strong < (6 if v.get("kind") == "tool_short" else 35):
             say(f"⚠️ Only {strong} well-sourced facts found for {v['name']}. That's too thin for a detailed 8-10 minute story. "
                 "Send /topics for other ideas, or /make another person.")
+            v["note"] = f"sources too weak: only {strong} well-sourced facts"
             set_step(v, "stopped")
             return
         start_write(st, slug)
@@ -720,6 +754,7 @@ def advance(st, slug):
             if problems:
                 say(f"⚠️ {v.get('title', slug)}: after 3 rewrites the script still doesn't meet the quality bar, so "
                     "I've stopped it rather than make a weak film. I'll pick the next story.")
+                v["note"] = "script quality bar not met after 3 rewrites"
                 set_step(v, "stopped")
                 return
             after_script(st, slug)
@@ -926,7 +961,8 @@ def start_video(st, item):
     else:
         slug = item.get("slug") or slugify(item["product"]) or slugify(item["name"])
         st["videos"][slug] = {"name": item["name"], "product": item["product"], "kind": "long",
-                              "title": f"{item['name']} ({item['product']})", "history": []}
+                              "title": f"{item['name']} ({item['product']})", "history": [],
+                              **({"topic_urls": item["urls"][:8]} if item.get("urls") else {})}
         say(f"👍 Starting a video about {item['name']} ({item['product']}): research (1-2 hours), then the script.")
     st["current"] = slug
     start_research(st, slug)
@@ -969,6 +1005,17 @@ def busy(st):
                 and not x.get("waiting"):
             return s_
     return None
+
+
+def people_sync(st):
+    """data/people.json brought up to date with this state and the ledger (studio/people.py); returns it."""
+    from studio import people, variety
+    path = os.path.join(ROOT, "data", "people.json")
+    try:
+        people.sync(st, variety.load_ledger(), path=path)
+    except Exception as e:  # (never stops a round; the registry is rebuilt from the records next time)
+        print(f"[conductor] people registry: {type(e).__name__} {e}", flush=True)
+    return people.load(path)
 
 
 def current(st, arg=""):
@@ -1030,6 +1077,15 @@ def _cmd(st, text):
             dispatch("builder.yml")  # (a push made with the workflow token starts no workflow by itself)
             say(f"🛠 Building it: {arg.strip()[:200]}\nI'll message you when it's ready (or if it can't be done "
                 "safely).")
+    elif c == "/takedown":  # a real person asks to be removed / a fact must be corrected (studio/takedown.py)
+        from studio import takedown, variety, shorts_queue
+        led = variety.load_ledger()
+        q = shorts_queue.load()
+        msg = takedown.run(st, led, arg, queue=q, people_path=os.path.join(ROOT, "data", "people.json"))
+        variety.save_ledger(led)
+        json.dump(q, open(shorts_queue.Q, "w"), indent=1, ensure_ascii=False)
+        commit_push("Conductor: takedown")
+        say(msg)
     elif c == "/site":
         SITE_DIRTY["on"] = True  # also refresh the review files
         say(f"🔗 The studio website: {SITE}")
@@ -1066,6 +1122,11 @@ def _cmd(st, text):
                 say("Send it like this: /make Danny Postma | HeadshotPro")
                 return
             name, product = (x.strip() for x in arg.split("|", 1))
+        from studio import people
+        ok, why = people.check(name, product, reg=people_sync(st), owner=True)
+        if not ok:  # (published, being made, or asked to be removed: never twice)
+            say(f"🙅 Not starting {name}: {why}.")
+            return
         queue_or_start(st, {"kind": "long", "name": name, "product": product})
     elif c == "/retry":
         w = [(s_, x) for s_, x in st["videos"].items()
@@ -1270,6 +1331,7 @@ def _cmd(st, text):
         elif v:
             if v.get("run"):  # stop its running job too (a Kaggle film job would otherwise use GPU for hours)
                 gh("run", "cancel", str(v["run"]), "--repo", REPO, check=False)
+            v["note"] = v.get("note") or "stopped by the owner"
             set_step(v, "stopped")
             st["current"] = None
             say(f"🛑 Stopped {v.get('title', slug)}.")
@@ -1329,7 +1391,16 @@ def daily_report(st):
     if st.get("daily_sent") == today or now.astimezone(IST).hour < 9:
         return
     st["daily_sent"] = today
-    say("\n".join(["🗓️ Daily update"] + progress_lines(st)))
+    lines = progress_lines(st)
+    try:  # who watches the watchdog: the conductor does (housekeeping.yml runs it daily)
+        wd = json.load(open(os.path.join(ROOT, "data", "watchdog.json")))
+        age = (now.replace(tzinfo=None) - datetime.datetime.fromisoformat(wd["checked"].rstrip("Z"))).days
+        if age >= 3:
+            lines.append(f"• The daily watchdog last ran {age} days ago (GitHub > Actions > 'Housekeeping and "
+                         "watchdog' > Enable workflow, if it shows as disabled).")
+    except (OSError, ValueError, KeyError):
+        pass
+    say("\n".join(["🗓️ Daily update"] + lines))
 
 
 def progress_lines(st, doctor_days=1):
@@ -1471,9 +1542,13 @@ def topics_done(st):
     if st.pop("topics_auto", False):  # the studio looked by itself: start the first story not tried before
         key = lambda n: re.sub(r"[^a-z]", "", (n or "").lower())
         tried = {key(v.get("name")) for v in st["videos"].values()}
-        pick = next((x for x in t if key(x["name"]) not in tried), None)
+        from studio import people  # (20 Dec 2026: never the same person or product twice, however it's written)
+        reg = people_sync(st)
+        pick = next((x for x in t if key(x["name"]) not in tried
+                     and people.check(x["name"], x.get("product", ""), urls=x.get("urls") or (), reg=reg)[0]), None)
         if pick:
-            queue_or_start(st, {"kind": "long", "name": pick["name"], "product": pick["product"]})
+            queue_or_start(st, {"kind": "long", "name": pick["name"], "product": pick["product"],
+                                "urls": pick.get("urls") or []})
             st.pop("no_story_days", None)
             st.pop("search_failed", None)
             st["search_tries"] = 99  # (found: no more searches today)
@@ -1758,7 +1833,7 @@ def shorts_day(st):
     today = datetime.date.today().isoformat()
     if st["paused"] or not os.environ.get("YT_READY") or st.get("shorts_tried") == today:
         return
-    if datetime.datetime.utcnow().hour < 4 or not shorts_queue.next_due():
+    if datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).hour < 4 or not shorts_queue.next_due():
         return
     st["shorts_tried"] = today
     dispatch("shorts_upload.yml")
@@ -1927,6 +2002,7 @@ def main():
                     if v["retry_crashes"] > 24 and v.get("retry_step") != "upload":
                         say(f"❌ {v.get('title', slug)}: its {v.get('retry_step')} step couldn't be restarted for a "
                             "day, so this video is dropped and the studio moves on.")
+                        v["note"] = f"{v.get('retry_step')} step couldn't be restarted (technical failure)"
                         set_step(v, "stopped")
                 elif v["errors"] >= 3 and v.get("step") not in ("done", "stopped", "waiting_retry"):
                     # the same crash every round (e.g. a step's output can't be read): run the step again instead
@@ -1937,6 +2013,30 @@ def main():
                         v["error_told"] = True
                         say(f"⚠️ {v.get('title', slug)}: something keeps failing at {v.get('step')} "
                             f"({type(e).__name__}). Nothing for you to do; it keeps trying.")
+    if st.get("takedown_try", "")[:13] != NOW[:13]:  # a takedown YouTube refused earlier: tried every hour
+        try:
+            from studio import variety, takedown
+            led = variety.load_ledger()
+            if any(v.get("takedown_pending") and not v.get("taken_down") for v in led.get("videos", [])):
+                st["takedown_try"] = NOW
+                done = takedown.retry_pending(led)
+                variety.save_ledger(led)
+                if done:
+                    say("🛡 Now private on YouTube: " + ", ".join(done))
+        except Exception as e:
+            print(f"[conductor] takedown retry: {type(e).__name__} {e}", flush=True)
+    people_sync(st)
+    if st.get("archive_day") != NOW[:10]:  # once a day: finished videos older than a month go to data/archive/
+        try:
+            from studio import cleanup
+            n = cleanup.archive_state(st, today=datetime.date.fromisoformat(NOW[:10]),
+                                      archive_path=None if ROOT == cleanup.ROOT else
+                                      os.path.join(ROOT, "data", "archive", "videos.json"))
+            if n:
+                print(f"[conductor] archived {n} finished video(s)", flush=True)
+        except Exception as e:
+            print(f"[conductor] archive: {type(e).__name__} {e}", flush=True)
+        st["archive_day"] = NOW[:10]
     save_state(st)
     commit_push(f"Conductor {NOW}")
     if SITE_DIRTY["on"]:  # a new review (or a finished one): rebuild the website with the files to watch
@@ -1965,6 +2065,10 @@ def loop(minutes):
     stamp = code_stamp()
     while time.time() < end:
         NOW = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0, tzinfo=None).isoformat() + "Z"
+        try:
+            merge_driver()
+        except Exception:
+            pass
         if _git("pull", "-q", "--rebase", "-X", "theirs") != 0:  # never leave a half-done rebase behind
             _git("rebase", "--abort")
         if code_stamp() != stamp:  # new code arrived: restart on it (18 Dec 2026: a shift kept the old code for

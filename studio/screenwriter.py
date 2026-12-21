@@ -284,8 +284,14 @@ def spine_problems(sp, research):
 def make_spine(research, recipe, lessons, notes):
     fmt = json.load(open(os.path.join(ROOT, "studio", "formats.json")))["dimensions"]
     rtxt = "; ".join(f"{k} = {v}: {fmt.get(k, {}).get(v, '')}" for k, v in recipe.items())
+    from studio import variety
+    try:  # (20 Dec 2026) what the recent films already used: titles, Short hooks, thumbnail words, places
+        recent = variety.recent_films(exclude=research.get("slug"))
+    except Exception:
+        recent = []
+    avoid = variety.avoid_text(recent)
     prompt = SPINE.format(mins=9, name=research["subject"], product=research["product"], craft=CRAFT, recipe=rtxt,
-                          lessons=lessons, notes=f"NOTES FROM THE LAST REVIEW: {notes}" if notes else "",
+                          lessons=lessons, notes=(f"NOTES FROM THE LAST REVIEW: {notes}\n" if notes else "") + avoid,
                           sheets=sheets_text(research), ch_min=CHAPTERS[0], ch_max=CHAPTERS[1],
                           l_min=TARGET_LINES[0], l_max=TARGET_LINES[1])
     best, errs = None, ["no answer"]
@@ -299,7 +305,7 @@ def make_spine(research, recipe, lessons, notes):
             print(f"[screenwriter] spine: {type(e).__name__} {e}", flush=True)
             continue
         sp["_companion"] = "in_person" if recipe.get("companion") == "solo" else recipe.get("companion", "video_calls")
-        e = spine_problems(sp, research)
+        e = spine_problems(sp, research) + variety.title_problems(sp.get("title", ""), recent)
         if best is None or len(e) < len(errs):
             best, errs = sp, e
         if not e:
@@ -563,7 +569,7 @@ def write_chapter(sp, research, ch, so_far, used, voices, outline, name_to_id, l
 
 RUBRIC = """You are the executive producer of a premium documentary YouTube channel. Judge this film script hard.
 The facts were researched from real, dated sources (the person's own posts, changelogs, interviews) and verified;
-some are newer than your training data (late-2025/2026 products and model names are real). Each line shows the
+some are newer than your training data (products and model names from the last two years, up to {today}, are real). Each line shows the
 facts it cites. Judge grounding ONLY against those facts: flag a line if it says more than or differently from its
 cited facts, mixes in facts about a different product, or contradicts another line - never because a product or
 model name is unfamiliar to you.
@@ -584,6 +590,11 @@ may not add numbers), and name the weakest chapters with concrete notes.
 Return JSON {"scores": {"grounding": n, "hook": n, "causality": n, "process": n, "character": n, "voice": n,
 "present": n, "pull": n, "policy": n}, "patches": [{"id": "B07", "line": "new line", "why": "..."}],
 "weak_chapters": [{"n": 3, "notes": "..."}], "verdict": "one paragraph"}"""
+
+
+def rubric(today=None):
+    """The judge's brief with today's date (never a fixed year: the judge must accept products newer than itself)."""
+    return RUBRIC.replace("{today}", (today or datetime.date.today()).strftime("%B %Y"))
 
 
 def script_for_judge(chapters, chars, research=None):
@@ -612,7 +623,7 @@ def script_for_judge(chapters, chars, research=None):
 
 def judge(text):
     try:
-        r = ai.generate(RUBRIC + "\n\nSCRIPT:\n" + text[:60000], want_json=True, max_tokens=4000, job="judge")
+        r = ai.generate(rubric() + "\n\nSCRIPT:\n" + text[:60000], want_json=True, max_tokens=4000, job="judge")
     except ai.AIUnavailable:
         raise
     except Exception as e:

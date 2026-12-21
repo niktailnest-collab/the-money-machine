@@ -53,6 +53,12 @@ def tool(name, args):
     _post({"jsonrpc": "2.0", "method": "notifications/initialized"}, sid)
     sid, r = _post({"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": name, "arguments": args}},
                    sid)
+    if name.startswith("execute_"):  # (20 Dec 2026) counted: the plan's monthly tasks are shared with uploads
+        try:
+            from studio import budget
+            budget.charge("zapier", budget.ZAPIER_TASKS_PER_CALL, os.environ.get("GITHUB_WORKFLOW") or "studio")
+        except Exception:
+            pass
     if not r or "error" in r:
         raise RuntimeError(f"Zapier: {(r or {}).get('error')}")
     res = r.get("result") if isinstance(r.get("result"), dict) else {}
@@ -60,6 +66,11 @@ def tool(name, args):
                    if isinstance(c, dict) and c.get("type") == "text")
     if res.get("isError") or text.lstrip().startswith('{"error"'):
         if re.search(r"task (limit|quota)|plan limit|out of tasks|usage limit", text, re.I):
+            try:  # the month is used up: nothing non-urgent tries again until it resets
+                from studio import budget
+                budget.charge("zapier", max(0, budget.left("zapier")), "limit reached")
+            except Exception:
+                pass
             raise RuntimeError("Zapier's monthly task allowance is used up (uploads continue when it resets, "
                                "or with a bigger Zapier plan): " + text[:200])
         raise RuntimeError(f"Zapier: {text[:500]}")

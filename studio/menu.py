@@ -43,10 +43,10 @@ def health(st):
     if stuck:
         out.append(f"• Retrying by itself: {', '.join(stuck)[:200]}")
     q = _load("kaggle_quota.json", {})
-    if q.get("at", "") >= (datetime.datetime.utcnow() - datetime.timedelta(days=7)).isoformat():
+    if q.get("at", "") >= (datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) - datetime.timedelta(days=7)).isoformat():
         out.append("• Kaggle's free GPU hours ran out this week (films continue when they refill)")
     dl = _load("doctor_log.json", {"visits": []})["visits"]
-    week = (datetime.datetime.utcnow() - datetime.timedelta(days=7)).isoformat()
+    week = (datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) - datetime.timedelta(days=7)).isoformat()
     fixes = [x for x in dl if x["at"] >= week and x.get("commit")]
     out.append(f"• Self-repair this week: {len(fixes)} fix(es)" + (": " + "; ".join(x.get("diagnosis", "")[:80]
                                                                                    for x in fixes[-2:]) if fixes else ""))

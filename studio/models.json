@@ -2,6 +2,7 @@
  "_about": "Which free AI models to prefer, as name patterns in order. The live model lists are read at run time, so renamed or retired models are skipped automatically. Probe: push ops/AI_PROBE.",
  "gemini": [
   "^gemini-3(\\.\\d)?-flash(-preview)?$",
+  "^gemini-\\d+(\\.\\d+)?-flash(-preview)?$",
   "^gemini-flash-latest$",
   "^gemini-2\\.5-flash$",
   "^gemini-3(\\.\\d)?-flash-lite(-preview)?$",

@@ -58,5 +58,6 @@ jobs:
           git add -u engine/extras 2>/dev/null || true    #  halfway must never be committed unchecked)
           git add -u ops 2>/dev/null || true
           git diff --cached --quiet || git commit -qm "Builder: $(date -u +%F)"
+          git config merge.mmjson.driver "python3 \"$(pwd)/studio/jsonmerge.py\" %O %A %B"
           for i in 1 2 3 4 5; do git pull --rebase --autostash -q -X theirs && git push -q && exit 0; git rebase --abort 2>/dev/null; sleep $((i*7)); done
           exit 1

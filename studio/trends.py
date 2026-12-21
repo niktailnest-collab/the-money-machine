@@ -21,6 +21,7 @@ import json
 import re
 import os
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -76,10 +77,33 @@ SHORTS (vertical, under 3 minutes):
 {shorts}"""
 
 
+class QuotaLeft(Exception):
+    """Today's YouTube API units are (nearly) used up: the rest waits for tomorrow."""
+
+
 def get(tok, path, **params):
+    """A read from YouTube's Data API, counted in data/usage.json (studio/budget.py). Non-urgent: it is refused
+    when only the upload reserve is left, and a "quota exceeded" answer marks the day as used up."""
+    from studio import budget
+    cost = budget.yt_cost(path)
+    if not budget.allow("yt", cost):
+        raise QuotaLeft(f"YouTube API units for today are kept for uploads ({budget.summary()})")
     req = urllib.request.Request(f"{API}/{path}?" + urllib.parse.urlencode(params, doseq=True),
                                  headers={"Authorization": f"Bearer {tok}"})
-    return json.loads(urllib.request.urlopen(req, timeout=60).read())
+    try:
+        out = json.loads(urllib.request.urlopen(req, timeout=60).read())
+    except urllib.error.HTTPError as e:
+        if e.code == 403:
+            try:
+                body = e.read().decode("utf-8", "replace")
+            except Exception:
+                body = ""
+            if "quota" in body.lower():
+                budget.charge("yt", max(0, budget.left("yt")), "quota exceeded")
+                raise QuotaLeft("YouTube says today's API quota is used up") from None
+        raise
+    budget.charge("yt", cost, os.environ.get("GITHUB_WORKFLOW") or "trends")
+    return out
 
 
 def minutes(iso):
@@ -124,6 +148,9 @@ def collect(tok, shorts=False):
             r = get(tok, "search", part="id", q=q + (" #shorts" if shorts else ""), type="video", order="viewCount",
                     publishedAfter=since, relevanceLanguage="en", maxResults=15, **extra)
             ids += [i["id"]["videoId"] for i in r.get("items", []) if i.get("id", {}).get("videoId")]
+        except QuotaLeft as e:
+            print(f"[trends] {e}: stopping the searches here", flush=True)
+            break
         except Exception as e:
             print(f"[trends] search '{q}': {type(e).__name__}", flush=True)
     ids = list(dict.fromkeys(ids))

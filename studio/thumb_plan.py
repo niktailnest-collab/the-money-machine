@@ -148,6 +148,16 @@ def trend_note():
     return out + (pb + "\n" if pb else "")
 
 
+def recent_words_note(sb):
+    """(20 Dec 2026) Our recent films' thumbnail words, so the channel's thumbnails don't all say the same thing."""
+    try:
+        from studio import variety
+        used = [w for f in variety.recent_films(exclude=sb.get("slug")) for w in f.get("words", [])]
+    except Exception:
+        used = []
+    return (f"OUR LAST FILMS' THUMBNAIL WORDS (don't reuse them): {json.dumps(used[-12:])}\n") if used else ""
+
+
 def concepts_ai(sb, recipes):
     from studio import ai
     rules = open(os.path.join(ROOT, "docs", "THUMBNAILS.md"), encoding="utf-8").read()[:6000]
@@ -157,6 +167,7 @@ def concepts_ai(sb, recipes):
     chars = {k: c.get("desc", k) for k, c in sb["chars"].items() if c.get("face") or c.get("design")}
     ask = (f"You design YouTube thumbnails for the anime channel Money & Machines.\nRULES:\n{rules}\n"
            f"LESSONS FROM OUR OWN RESULTS: {json.dumps(lessons[-8:])}\n"
+           f"{recent_words_note(sb)}"
            f"{trend_note()}"
            f"VIDEO TITLE: {sb['title']}\nCHARACTERS (id: look): {json.dumps(chars)}\nSCRIPT: {lines}\n\n"
            + (f"THE OWNER DIDN'T LIKE THE LAST THUMBNAILS: \"{(sb.get('owner_notes') or {}).get('thumbnail')}\" - "
@@ -230,6 +241,15 @@ def plan(slug, seed=None):
     except Exception as e:  # can't check: no numbers or claims on the thumbnail (never risk a misleading one)
         print(f"[thumb_plan] fact check unavailable ({e}): plain thumbnails", flush=True)
         bad = {c["id"] for c in cs}
+    try:
+        from studio import variety
+        recent = variety.recent_films(exclude=slug)
+    except Exception:
+        recent = []
+    names = [x.get("name", "") for x in sb["chars"].values()]
+    for c in cs:
+        if variety.repeated_words(c.get("words"), recent, allow=names):  # same words as a recent film's thumbnail
+            bad.add(c["id"])
     for c in cs:
         if c["id"] in bad:
             c.pop("number", None)

@@ -112,7 +112,7 @@ def upload(iid, path):
     def got(v):
         item.update(status="uploading", youtube_id=v)
         save(q)
-    item["attempt"] = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+    item["attempt"] = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).strftime("%Y-%m-%dT%H:%M:%SZ")
     save(q)
 
     vid = U.upload_video(tok, path, title, body, ["AI", "startup", "Shorts"], short=True, video_tag=item.get("tag"),

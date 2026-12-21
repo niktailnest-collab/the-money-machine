@@ -1,0 +1,46 @@
+name: Housekeeping and watchdog
+
+# Daily (studio/cleanup.py, studio/watchdog.py): deletes old GitHub releases nobody needs (logged in
+# data/cleanup_log.json), trims files that only grow, and checks that every loop still produces output. Telegram
+# only when something is stale or broken, once (not every day).
+on:
+  schedule:
+    - cron: "47 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency: { group: housekeeping, cancel-in-progress: false }
+
+jobs:
+  housekeeping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Clean up releases and files
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python studio/cleanup.py
+      - name: Watchdog
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python studio/watchdog.py
+      - name: Save
+        if: always()
+        run: |
+          git add data 2>/dev/null || true
+          git reset -q -- data/state.json 2>/dev/null || true
+          bash .github/push.sh "Housekeeping $(date -u +%F)"

@@ -37,6 +37,8 @@ Approve, Make it again or No.
 | ⏳ / ⚠️ ... failed again / GPU hours used up | A step is retrying or waiting for free quota | Nothing (it continues by itself) |
 | 📊 Daily update, weekly report, strategy notes, trends | Information | Nothing (read if you like) |
 | Anything asking you to renew or reconnect (YouTube, Zapier) | A login expired | Follow its one-line instruction |
+| 🐕 Watchdog: something has stopped or is stale | A regular job hasn't worked for a while | Read "What you can do" under each line - usually nothing |
+| 🛡 Takedown for ... | Your /takedown was done | Nothing (fix and re-publish by hand only if you want) |
 
 ## What Telegram sends you
 - **Daily update** (after 9:00 your time): what is being made and when the next film should reach you.
@@ -100,3 +102,34 @@ it clicked, and whether they kept watching): first its second thumbnail for a we
 honest title for a week against the first. The winner stays, and the result becomes a lesson the next films'
 thumbnails and titles follow. Telegram tells you when a test starts and who won ("🧪 ..."). A test with too few
 viewers ends "not enough data" and the original stays. Clickbait can't win: more clicks with less watching loses.
+
+## Safe for the long run (21 Dec 2026)
+The studio now looks after the problems that only show up after months on its own (details for a helper:
+`docs/FUTURE_PROOFING.md`):
+- **Never the same person twice.** It remembers everyone it has made a film about, is making, or gave up on, however
+  their name is written, and the same product told through another founder. A story it gave up on (too few sources)
+  may be tried again after about 2 months. If you say No to a film, that person isn't picked again by itself.
+- **Each film feels different.** The writers see the last films' titles, Short openings, thumbnail words and places,
+  and a title too close to a recent one is rewritten.
+- **Storage stays small.** Every day old files nobody needs are deleted from GitHub (what a film still needs is
+  kept; a finished film's files for 2 months).
+- **Rules stay fresh.** The strategist keeps only a few rules per area, refuses rules that contradict others or
+  come back after failing, and re-checks rules that worked once they are 4 months old.
+- **Free limits are counted.** Zapier's monthly tasks and YouTube's daily allowance are counted; tests and
+  playlists wait when they run low, so uploads always come first. It never pays for anything.
+- **One watchdog message, not a flood.** Every day it checks that every part still works. You hear from it only if
+  something stopped, in plain words with what you can do (usually nothing), and at most a reminder a week.
+- **If the YouTube stats key stops working** (Google does this after 7 days if the Google app is still in
+  "Testing"), you get one message with the exact steps to renew it. Films and uploads keep going meanwhile.
+- **Keys stay secret.** A check fails if a key is ever saved in the project, and messages hide keys.
+
+### If someone asks to be removed (or a fact is wrong)
+Send `/takedown Name | why`, for example `/takedown Tony Dinh | asked by email to be removed`. Their videos (film
+and Short) become **private** on YouTube right away (nothing is deleted), Shorts waiting to be posted are cancelled,
+a film about them still being made is stopped, and the studio never makes a film about them again. Telegram tells
+you exactly what was done. To correct a fact instead, you can later fix and re-publish the video by hand in YouTube
+Studio.
+
+### Two numbers you may change (only if your plan changes)
+In `data/settings.json`: `zapier_tasks_month` (your Zapier plan's tasks a month, 100 if not set) and
+`yt_units_day` (10000).
