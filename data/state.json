@@ -375,86 +375,84 @@
    "waiting": null,
    "deepened": true,
    "fails": 0
+  },
+  "saas-scaling-playbook-exit": {
+   "name": "Henry (Henry SaaS)",
+   "product": "SaaS Scaling Playbook & Exit",
+   "kind": "long",
+   "title": "Henry (Henry SaaS) (SaaS Scaling Playbook & Exit)",
+   "history": [
+    "2026-12-22T00:08:06Z research"
+   ],
+   "topic_urls": [
+    "https://www.youtube.com/watch?v=3ycOKtI0tCk"
+   ],
+   "step": "research",
+   "since": "2026-12-22T00:08:06Z",
+   "run": 50931978856,
+   "waiting": null
   }
  },
  "offset": 49724903,
  "paused": false,
- "current": "clairvo",
+ "current": "saas-scaling-playbook-exit",
  "topics": [
   {
-   "name": "Nick Saraev",
-   "product": "Clairvo",
-   "hook": "Built a $1M ARR SaaS with Claude Code in just a few months",
-   "why": "Detailed case study on using Claude Code for SaaS development and achieving $1M ARR",
+   "name": "Henry (Henry SaaS)",
+   "product": "SaaS Scaling Playbook & Exit",
+   "hook": "Henry reveals the exact 8-step playbook he used to scale a bootstrapped SaaS to $100K per month before exiting for seven figures.",
+   "why": "He delivers a detailed, transparent roadmap breaking down real numbers, cost economics, and practical growth frameworks for bootstrapped software founders.",
    "urls": [
-    "https://www.linkedin.com/posts/nick-saraev_we-just-hit-1m-in-arr-with-clairvo-a-saas-activity-7468670469173526528-N8QO",
-    "https://podcasts.apple.com/ca/podcast/i-built-claude-code-here-are-my-ten-hacks-masterclass/id6813881534?i=1000802906459&l=fr-CA",
-    "https://www.yedapo.com/episode/5618bef7-b4e8-415f-a9e7-72b66931c524/nick-saraev-i-built-a-1m-y-saas-with-claude-code-here-s-how/insights"
+    "https://www.youtube.com/watch?v=3ycOKtI0tCk"
    ]
   },
   {
-   "name": "Greg Isenberg",
-   "product": "AI Agent Business",
-   "hook": "Building a one-person AI agent business framework",
-   "why": "Sharing insights on leveraging AI agents for solo entrepreneurship",
+   "name": "Marc Lou",
+   "product": "Habit & Micro-SaaS Apps (Lou's Ship-Fast Portfolio)",
+   "hook": "Solopreneur Marc Lou adopted a rapid-validation model to ship dozens of AI-assisted micro-tools and apps, generating over $65,000 monthly.",
+   "why": "He openly publishes his product timelines, validation tactics with buy buttons, and exact monthly revenues, perfectly exemplifying modern solo AI product iteration.",
    "urls": [
-    "https://genaipm.com/wiki/people/greg-isenberg",
-    "https://moderncreator.app/2026-05-18-greg-isenberg-9-ai-startup-idea-niches-to-make-50k-mo-data-backed",
-    "https://github.com/dimthink/awesome-ai-podcast-notes/blob/main/channels/greg-isenberg/2026-05-12-the-$1m+-solo-ai-agent-business-(full-course)-BI-MNjm1tTQ.structured.md"
+    "https://fortisnovummundum.substack.com/p/ai-solopreneurs-real-success-stories",
+    "https://unicorne.beehiiv.com/p/this-app-for-tesla-owners-makes-3k-month",
+    "https://finance.biggo.com/news/667d1a98b4a8511e"
    ]
   },
   {
-   "name": "Sarah Adanon",
-   "product": "Low-visibility French-language SaaS",
-   "hook": "Earning steady CFA revenue with a solo AI SaaS",
-   "why": "Authentic narrative of a solo founder achieving success with AI SaaS",
+   "name": "Kenshi Arasaki (featured by Greg Isenberg)",
+   "product": "Heyyyy (AI Agent Workforce SaaS)",
+   "hook": "With just a three-founder team, Kenshi Arasaki engineered nine Slack-coordinated AI agent departments to scale Heyyyy to an estimated $70M–$80M run rate.",
+   "why": "Detailed extensively in Greg Isenberg's podcast breakdown, the story provides an in-depth view of multi-agent architectures, token operating costs, and hyper-lean headcount scaling.",
    "urls": [
-    "https://linkedin.com/in/sarah-adanon-368aa6145"
+    "https://moderncreator.app/2026-08-12-greg-isenberg-my-top-secrets-to-running-an-ai-agent-workforce",
+    "https://www.ai.joaoqueiros.com/blog/kenshi-arasaki-heyyyy-ai-agent-departments",
+    "https://incomeidealab.com/research/one-person-ai-startup-spent-20k-on-tokens-in-a-month-four-times-its-own-5k-benchmark"
    ]
   },
   {
-   "name": "Ankur Jain",
-   "product": "Krypton Forge Labs",
-   "hook": "Building software for real-world business problems with AI",
-   "why": "Founder insights on leveraging AI for SaaS development",
+   "name": "Liam Dunne",
+   "product": "ListMint",
+   "hook": "Liam Dunne took his B2B SaaS ListMint from zero to hundreds of thousands of dollars in revenue in just six months.",
+   "why": "His podcast interview breaks down the journey from day zero, discussing real revenue milestones, bootstrapped customer acquisition, and rapid iteration.",
    "urls": [
-    "https://indianleaders.in/2026/09/10/ankur-jain-founder-engineer-krypton-forge-labs"
+    "https://smartlink.ausha.co/discovered-labs/0-to-100-000s-saas-revenue-in-6-months-interview-with-listmint-founder"
    ]
   },
   {
-   "name": "Vaivox",
-   "product": "AI SaaS as a solo founder",
-   "hook": "Building an AI SaaS as a solo founder",
-   "why": "Blog post detailing the journey of building an AI SaaS",
+   "name": "Maor Shlomo",
+   "product": "Base44",
+   "hook": "Developer Maor Shlomo launched Base44 to let creators vibe code full apps directly from simple text prompts, rapidly building a high-revenue AI tool.",
+   "why": "He illustrates the modern wave of prompt-driven coding software that enables solo developers to generate substantial monthly recurring revenue.",
    "urls": [
-    "https://vaivox.com/blog/building-ai-saas-solo-founder"
+    "https://afternoonkid.kr/solo-developer-ai-saas-success-stories"
    ]
   },
   {
-   "name": "BoredHumans",
-   "product": "AI SaaS for generating content",
-   "hook": "Turning AI experiments into an $8.8M AI SaaS revenue story",
-   "why": "Case study on scaling AI SaaS to $8.8M ARR",
+   "name": "Harish Mandadi",
+   "product": "AiFA Labs",
+   "hook": "After spotting massive enterprise integration bottlenecks, Harish Mandadi launched AiFA Labs and bootstrapped it into a $1.04M-per-year AI business.",
+   "why": "Documented in Starter Story, his journey reveals the precise workflow flaws he addressed, enterprise validation tactics, and verified seven-figure revenue figures.",
    "urls": [
-    "https://crazyburst.com/ai-saas-solo-founder-success-stories-2026"
-   ]
-  },
-  {
-   "name": "Gil Hildebrand",
-   "product": "Subscribr",
-   "hook": "From $20K pre-sale to $30K/month AI SaaS",
-   "why": "Success story of building and scaling an AI SaaS",
-   "urls": [
-    "https://www.thestartupstorys.com/2026/03/gil-hildebrands-subscribr-story.html"
-   ]
-  },
-  {
-   "name": "Unknown",
-   "product": "Promptwise",
-   "hook": "Bootstrapped AI startup with $68,800/mo revenue",
-   "why": "Verified revenue numbers for a bootstrapped AI startup",
-   "urls": [
-    "https://theaireceipts.com/bootstrapped-ai-startups"
+    "https://www.starterstory.com/ideas/ai-saas-business/success-stories"
    ]
   }
  ],
@@ -494,10 +492,9 @@
  "doctored": [],
  "menu_set": true,
  "films_auto_day": "2026-12-22",
- "topics_run": 50930930232,
- "search_tries": 1,
+ "topics_run": null,
+ "search_tries": 99,
  "search_next": "2026-12-22T03:01:47Z",
  "archive_day": "2026-12-22",
- "awaiting": "suggest",
- "topics_auto": true
+ "awaiting": "suggest"
 }

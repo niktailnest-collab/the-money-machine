@@ -9,3 +9,4 @@ Paused: no
 - **Jake Van Clief (ICM Architect Folder / Ace Surfaces Brand Agent)** (icm-architect-folder-ace-surfaces-brand-): stopped since 2026-12-19T17:45:50Z
 - **How Ben Cera Built an AI Co-Founder in 3 Years** (polsia): done since 2026-12-21T05:15:51Z
 - **Nick Saraev (Clairvo)** (clairvo): stopped since 2026-12-21T01:45:00Z
+- **Henry (Henry SaaS) (SaaS Scaling Playbook & Exit)** (saas-scaling-playbook-exit): research since 2026-12-22T00:08:06Z
