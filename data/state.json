@@ -383,17 +383,19 @@
    "title": "Henry (Henry SaaS) (SaaS Scaling Playbook & Exit)",
    "history": [
     "2026-12-22T00:08:06Z research",
-    "2026-12-22T00:14:28Z research"
+    "2026-12-22T00:14:28Z research",
+    "2026-12-22T00:22:43Z stopped"
    ],
    "topic_urls": [
     "https://www.youtube.com/watch?v=3ycOKtI0tCk"
    ],
-   "step": "research",
-   "since": "2026-12-22T00:14:28Z",
-   "run": 50933020771,
+   "step": "stopped",
+   "since": "2026-12-22T00:22:43Z",
+   "run": null,
    "waiting": null,
    "deepened": true,
-   "fails": 0
+   "fails": 0,
+   "note": "sources too weak: who they were before (job, situation, money) - at least 3 solid facts; a dated money series (revenue / MRR / sales at several points in time); the build: at least 4 concrete steps an"
   }
  },
  "offset": 49724903,

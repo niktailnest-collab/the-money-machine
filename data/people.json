@@ -92,11 +92,12 @@
    ],
    "attempts": {
     "saas-scaling-playbook-exit": {
-     "status": "in_progress",
+     "status": "stopped",
      "day": "2026-12-22",
      "urls": [
       "https://www.youtube.com/watch?v=3ycOKtI0tCk"
-     ]
+     ],
+     "reason": "sources too weak: who they were before (job, situation, money) - at least 3 solid facts; a dated money series (revenue / MRR / sales at several points in time); the build: at least 4 concrete steps an"
     }
    }
   }
