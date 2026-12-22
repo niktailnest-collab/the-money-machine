@@ -1,0 +1,20 @@
+{
+ "version": 2,
+ "subject": "Henry (Henry SaaS)",
+ "product": "SaaS Scaling Playbook & Exit",
+ "made": "2026-12-22",
+ "ai": null,
+ "pages": {},
+ "claims": [],
+ "sheets": {},
+ "rejected_unverified": 0,
+ "gaps": [
+  "who they were before (job, situation, money) - at least 3 solid facts",
+  "a dated money series (revenue / MRR / sales at several points in time)",
+  "the build: at least 4 concrete steps and 2 named tools with what they were used for",
+  "at least one real setback and what it cost",
+  "at least 5 quotes in their own words (their posts, comments or interviews)",
+  "where they are now (2025-2026), dated, from their own words or a reputable source",
+  "too few facts from their own words (fewer than 15 primary facts)"
+ ]
+}
