@@ -1,63 +1,79 @@
 {
- "made": "2026-12-22",
- "ai": "gemini:gemini-3.7-flash",
+ "made": "2026-12-23",
+ "ai": "gemini:gemini-3.6-flash",
  "topics": [
-  {
-   "name": "Henry (Henry SaaS)",
-   "product": "SaaS Scaling Playbook & Exit",
-   "hook": "Henry reveals the exact 8-step playbook he used to scale a bootstrapped SaaS to $100K per month before exiting for seven figures.",
-   "why": "He delivers a detailed, transparent roadmap breaking down real numbers, cost economics, and practical growth frameworks for bootstrapped software founders.",
-   "urls": [
-    "https://www.youtube.com/watch?v=3ycOKtI0tCk"
-   ]
-  },
-  {
-   "name": "Marc Lou",
-   "product": "Habit & Micro-SaaS Apps (Lou's Ship-Fast Portfolio)",
-   "hook": "Solopreneur Marc Lou adopted a rapid-validation model to ship dozens of AI-assisted micro-tools and apps, generating over $65,000 monthly.",
-   "why": "He openly publishes his product timelines, validation tactics with buy buttons, and exact monthly revenues, perfectly exemplifying modern solo AI product iteration.",
-   "urls": [
-    "https://fortisnovummundum.substack.com/p/ai-solopreneurs-real-success-stories",
-    "https://unicorne.beehiiv.com/p/this-app-for-tesla-owners-makes-3k-month",
-    "https://finance.biggo.com/news/667d1a98b4a8511e"
-   ]
-  },
-  {
-   "name": "Kenshi Arasaki (featured by Greg Isenberg)",
-   "product": "Heyyyy (AI Agent Workforce SaaS)",
-   "hook": "With just a three-founder team, Kenshi Arasaki engineered nine Slack-coordinated AI agent departments to scale Heyyyy to an estimated $70M–$80M run rate.",
-   "why": "Detailed extensively in Greg Isenberg's podcast breakdown, the story provides an in-depth view of multi-agent architectures, token operating costs, and hyper-lean headcount scaling.",
-   "urls": [
-    "https://moderncreator.app/2026-08-12-greg-isenberg-my-top-secrets-to-running-an-ai-agent-workforce",
-    "https://www.ai.joaoqueiros.com/blog/kenshi-arasaki-heyyyy-ai-agent-departments",
-    "https://incomeidealab.com/research/one-person-ai-startup-spent-20k-on-tokens-in-a-month-four-times-its-own-5k-benchmark"
-   ]
-  },
-  {
-   "name": "Liam Dunne",
-   "product": "ListMint",
-   "hook": "Liam Dunne took his B2B SaaS ListMint from zero to hundreds of thousands of dollars in revenue in just six months.",
-   "why": "His podcast interview breaks down the journey from day zero, discussing real revenue milestones, bootstrapped customer acquisition, and rapid iteration.",
-   "urls": [
-    "https://smartlink.ausha.co/discovered-labs/0-to-100-000s-saas-revenue-in-6-months-interview-with-listmint-founder"
-   ]
-  },
   {
    "name": "Maor Shlomo",
    "product": "Base44",
-   "hook": "Developer Maor Shlomo launched Base44 to let creators vibe code full apps directly from simple text prompts, rapidly building a high-revenue AI tool.",
-   "why": "He illustrates the modern wave of prompt-driven coding software that enables solo developers to generate substantial monthly recurring revenue.",
+   "hook": "Maor Shlomo built Base44, an AI vibe-coding platform that creates full web applications from plain text prompts.",
+   "why": "His story demonstrates how solo developers can leverage modern AI code-generation tools to build and launch revenue-generating SaaS platforms quickly.",
    "urls": [
     "https://afternoonkid.kr/solo-developer-ai-saas-success-stories"
    ]
   },
   {
+   "name": "Kenshi Arasaki",
+   "product": "AI Agent Workforce System",
+   "hook": "Kenshi Arasaki scaled a lean three-person business to a multi-million dollar run rate by running nine automated agent departments coordinated through Slack.",
+   "why": "He openly documented his org chart, memory architecture, and exact setup for operating an AI agent workforce in public interviews.",
+   "urls": [
+    "https://moderncreator.app/2026-08-12-greg-isenberg-my-top-secrets-to-running-an-ai-agent-workforce",
+    "https://genaipm.com/wiki/people/greg-isenberg"
+   ]
+  },
+  {
+   "name": "Marc Lou",
+   "product": "Tesla Dashcam AI App",
+   "hook": "Solopreneur Marc Lou launched an AI-powered iOS app helping Tesla owners organize and export dashcam clips, generating $3,000 per month.",
+   "why": "His journey offers a transparent look at how single-person creators can turn simple, AI-enhanced utility apps into consistent recurring revenue.",
+   "urls": [
+    "https://unicorne.beehiiv.com/p/this-app-for-tesla-owners-makes-3k-month",
+    "https://www.youtube.com/watch?v=wQ-Vdahoa0Q"
+   ]
+  },
+  {
    "name": "Harish Mandadi",
    "product": "AiFA Labs",
-   "hook": "After spotting massive enterprise integration bottlenecks, Harish Mandadi launched AiFA Labs and bootstrapped it into a $1.04M-per-year AI business.",
-   "why": "Documented in Starter Story, his journey reveals the precise workflow flaws he addressed, enterprise validation tactics, and verified seven-figure revenue figures.",
+   "hook": "Harish Mandadi turned his enterprise implementation experience into AiFA Labs, an AI-powered SaaS generating over $1 million annually.",
+   "why": "It shows a clear path of an industry insider identifying a high-intent enterprise problem and solving it with AI automation.",
    "urls": [
     "https://www.starterstory.com/ideas/ai-saas-business/success-stories"
+   ]
+  },
+  {
+   "name": "Kevin Rose",
+   "product": "Personal AI Tech Aggregator",
+   "hook": "Tech founder Kevin Rose built a custom news curator alone using an AI pipeline that processes RSS feeds into vector clusters and summaries.",
+   "why": "He shared a detailed screen-sharing walkthrough explaining his exact workflow, prompt pipeline, and technical architecture.",
+   "urls": [
+    "https://moderncreator.app/2026-06-15-greg-isenberg-how-a-tj-maxx-cashier-built-a-200k-app-with-ai"
+   ]
+  },
+  {
+   "name": "Lena Rodriguez and Mark Chen",
+   "product": "NeuroFlow AI",
+   "hook": "Lena Rodriguez and Mark Chen launched NeuroFlow AI to handle automated customer service, reaching $100M ARR in 18 months.",
+   "why": "Their rapid growth illustrates how focused AI SaaS tools can quickly disrupt saturated customer support markets.",
+   "urls": [
+    "https://www.saasfourm.com/case-studies-saas-success-stories-from-lessons-from-explosive-growth"
+   ]
+  },
+  {
+   "name": "Henry Valentino",
+   "product": "Casino Facial Recognition SaaS",
+   "hook": "Henry Valentino pivoted his business to focus on facial recognition AI for casinos, scaling annual revenues toward $10 million.",
+   "why": "His story highlights the strategic pivot necessary to align AI software capabilities with high-value enterprise market demands.",
+   "urls": [
+    "https://www.youtube.com/watch?v=_fpcoTJtz70"
+   ]
+  },
+  {
+   "name": "ListMint Founder",
+   "product": "ListMint",
+   "hook": "The founder of ListMint launched an early-stage B2B SaaS that scaled from zero to hundreds of thousands of dollars in revenue within six months.",
+   "why": "The interview outlines the exact timeline, go-to-market execution, and bootstrapping steps used to achieve fast validation.",
+   "urls": [
+    "https://smartlink.ausha.co/discovered-labs/0-to-100-000s-saas-revenue-in-6-months-interview-with-listmint-founder"
    ]
   }
  ]
