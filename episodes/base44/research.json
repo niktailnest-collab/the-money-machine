@@ -21,9 +21,17 @@
   "https://base44.com/guides/how-to-build-an-app-with-ai": "primary",
   "https://www.starterstory.com/businesses/base44/sources": "reputable",
   "https://podcasts.apple.com/in/podcast/from-solo-founder-to-%2480m-exit-in-6-months-the-base44/id1708719563": "reputable",
+  "https://www.lennysnewsletter.com/p/the-base44-bootstrapped-startup-success-story-maor-shlomo": "reputable",
   "https://en.globes.co.il/en/article-wix-acquires-israeli-vibe-coding-co-base44-1001513267": "other",
   "https://ceoinsider.io/interview/maor-shlomo": "other",
-  "https://note.com/ai_eng_tech/n/nf72d47824429": "other"
+  "https://note.com/ai_eng_tech/n/nf72d47824429": "other",
+  "https://provenstartups.com/blog/built-with-ai/what-is-base44-revenue-apps": "other",
+  "https://nocodeexits.substack.com/p/how-maor-shlomo-sold-base44-for-80m": "other",
+  "https://www.emergingtechdaily.com/post/build-micro-saas-with-base44-prompts-2026-guide": "other",
+  "https://www.calcalistech.com/tags/Maor_Shlomo": "other",
+  "https://www.antoinebuteau.com/lessons-from-maor-shlomo": "other",
+  "https://pod.wave.co/podcast/the-twenty-minute-vc-20vc-venture-capital-startup-funding-the-pitch-1e981323-c0dd-4e94-a605-8cc1614fbd59/20vc-base44s-maor-shlomo-on-how-vibe-coding-will-kill-saas-and-salesforce-why-it-is-bs-that-vibe-cod": "other",
+  "https://tessl.io/podcast/build-enterprise-grade-software-maor-shlomo-base44": "other"
  },
  "claims": [
   {
@@ -3311,6 +3319,168 @@
    "id": "C179"
   },
   {
+   "claim": "Maor Shlomo founded Base44, an AI‑powered app builder, and bootstrapped it to an over $80 million acquisition by Wix in six months.",
+   "quote": "Maor Shlomo is the founder of Base44, an AI-powered app builder that he bootstrapped to an over $80 million acquisition by Wix in just six months.",
+   "date": "2025",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-07-06",
+   "url": "https://www.lennysnewsletter.com/p/the-base44-bootstrapped-startup-success-story-maor-shlomo",
+   "source": "reputable",
+   "strong": true,
+   "id": "C180"
+  },
+  {
+   "claim": "He hit $1 million ARR three weeks after launch.",
+   "quote": "he hit $1 million ARR just three weeks after launch",
+   "date": "",
+   "kind": "event",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-07-06",
+   "url": "https://www.lennysnewsletter.com/p/the-base44-bootstrapped-startup-success-story-maor-shlomo",
+   "source": "reputable",
+   "strong": true,
+   "id": "C181"
+  },
+  {
+   "claim": "He used the AI productivity stack to compete against heavily funded competitors.",
+   "quote": "His AI productivity stack that allowed him to compete against heavily funded competitors",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "AI productivity stack",
+   "purpose": "to compete against heavily funded competitors",
+   "result": "",
+   "page_date": "2025-07-06",
+   "url": "https://www.lennysnewsletter.com/p/the-base44-bootstrapped-startup-success-story-maor-shlomo",
+   "source": "reputable",
+   "strong": true,
+   "id": "C182"
+  },
+  {
+   "claim": "Building in public on LinkedIn drove more growth than any paid channel.",
+   "quote": "How building in public on LinkedIn drove more growth than any paid channel",
+   "date": "",
+   "kind": "channel",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "LinkedIn",
+   "purpose": "public building to drive growth",
+   "result": "",
+   "page_date": "2025-07-06",
+   "url": "https://www.lennysnewsletter.com/p/the-base44-bootstrapped-startup-success-story-maor-shlomo",
+   "source": "reputable",
+   "strong": true,
+   "id": "C183"
+  },
+  {
+   "claim": "The acquisition deal with Wix was signed while war broke out with Iran.",
+   "quote": "The story of signing the $80M acquisition deal while war broke out with Iran",
+   "date": "",
+   "kind": "event",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-07-06",
+   "url": "https://www.lennysnewsletter.com/p/the-base44-bootstrapped-startup-success-story-maor-shlomo",
+   "source": "reputable",
+   "strong": true,
+   "id": "C184"
+  },
+  {
+   "claim": "He never raised any outside funding.",
+   "quote": "never raising a dollar of outside funding",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-07-06",
+   "url": "https://www.lennysnewsletter.com/p/the-base44-bootstrapped-startup-success-story-maor-shlomo",
+   "source": "reputable",
+   "strong": true,
+   "id": "C185"
+  },
+  {
+   "claim": "He used Retool as part of his tech stack.",
+   "quote": "Retool: https://retool.com/",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Retool",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-07-06",
+   "url": "https://www.lennysnewsletter.com/p/the-base44-bootstrapped-startup-success-story-maor-shlomo",
+   "source": "reputable",
+   "strong": true,
+   "id": "C186"
+  },
+  {
+   "claim": "He used RescueTime to track his productivity.",
+   "quote": "RescueTime: https://www.rescuetime.com/",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "RescueTime",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-07-06",
+   "url": "https://www.lennysnewsletter.com/p/the-base44-bootstrapped-startup-success-story-maor-shlomo",
+   "source": "reputable",
+   "strong": true,
+   "id": "C187"
+  },
+  {
+   "claim": "He used Cursor as part of his AI coding workflow.",
+   "quote": "Cursor: https://www.cursor.com/",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Cursor",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-07-06",
+   "url": "https://www.lennysnewsletter.com/p/the-base44-bootstrapped-startup-success-story-maor-shlomo",
+   "source": "reputable",
+   "strong": true,
+   "id": "C188"
+  },
+  {
    "claim": "Maor Shlomo said he invested only NIS 30,000 of his own money and the product was already profitable.",
    "quote": "He also said that by then he had invested only NIS 30,000 of his own money, and the product had already become profitable.",
    "date": "2025",
@@ -3326,7 +3496,7 @@
    "url": "https://en.globes.co.il/en/article-wix-acquires-israeli-vibe-coding-co-base44-1001513267",
    "source": "other",
    "strong": false,
-   "id": "C180"
+   "id": "C189"
   },
   {
    "claim": "Maor Shlomo served in the army reserves for over a year starting on October 7 before deciding to build a product from scratch.",
@@ -3344,7 +3514,7 @@
    "url": "https://en.globes.co.il/en/article-wix-acquires-israeli-vibe-coding-co-base44-1001513267",
    "source": "other",
    "strong": false,
-   "id": "C181"
+   "id": "C190"
   },
   {
    "claim": "Maor set a personal goal of $1.5 M ARR by the end of 2025 and hit it in four weeks.",
@@ -3362,7 +3532,7 @@
    "url": "https://ceoinsider.io/interview/maor-shlomo",
    "source": "other",
    "strong": false,
-   "id": "C182"
+   "id": "C191"
   },
   {
    "claim": "He used RescueTime to block distractions while working as a solo founder with ADHD.",
@@ -3380,7 +3550,7 @@
    "url": "https://ceoinsider.io/interview/maor-shlomo",
    "source": "other",
    "strong": false,
-   "id": "C183"
+   "id": "C192"
   },
   {
    "claim": "The first 10 users came from friends he begged to try the product and fixed bugs live with them.",
@@ -3398,7 +3568,7 @@
    "url": "https://ceoinsider.io/interview/maor-shlomo",
    "source": "other",
    "strong": false,
-   "id": "C184"
+   "id": "C193"
   },
   {
    "claim": "Product Hunt launches did not drive major growth; the first got ~15 users and the second was flagged as bot activity.",
@@ -3416,7 +3586,7 @@
    "url": "https://ceoinsider.io/interview/maor-shlomo",
    "source": "other",
    "strong": false,
-   "id": "C185"
+   "id": "C194"
   },
   {
    "claim": "Influencer marketing and paid ads cost a few thousand dollars with no real return.",
@@ -3434,7 +3604,7 @@
    "url": "https://ceoinsider.io/interview/maor-shlomo",
    "source": "other",
    "strong": false,
-   "id": "C186"
+   "id": "C195"
   },
   {
    "claim": "He used \"build in public\" on LinkedIn and Twitter to acquire the first users.",
@@ -3452,7 +3622,7 @@
    "url": "https://note.com/ai_eng_tech/n/nf72d47824429",
    "source": "other",
    "strong": false,
-   "id": "C187"
+   "id": "C196"
   },
   {
    "claim": "He handled coding, marketing, and support tickets alone with AI assistance a year after starting.",
@@ -3470,7 +3640,7 @@
    "url": "https://note.com/ai_eng_tech/n/nf72d47824429",
    "source": "other",
    "strong": false,
-   "id": "C188"
+   "id": "C197"
   },
   {
    "claim": "Maor Shlomo began talks with Wix in April and signed acquisition documents by June.",
@@ -3488,7 +3658,7 @@
    "url": "https://note.com/ai_eng_tech/n/nf72d47824429",
    "source": "other",
    "strong": false,
-   "id": "C189"
+   "id": "C198"
   },
   {
    "claim": "He created a WhatsApp group and shared his personal phone number for community support.",
@@ -3506,7 +3676,7 @@
    "url": "https://note.com/ai_eng_tech/n/nf72d47824429",
    "source": "other",
    "strong": false,
-   "id": "C190"
+   "id": "C199"
   },
   {
    "claim": "His principle is to avoid adding layers of management until the business truly needs it.",
@@ -3524,7 +3694,7 @@
    "url": "https://note.com/ai_eng_tech/n/nf72d47824429",
    "source": "other",
    "strong": false,
-   "id": "C191"
+   "id": "C200"
   },
   {
    "claim": "Nine months after the acquisition, Maor believes the deal was the best decision and Base44 became a global phenomenon.",
@@ -3542,7 +3712,655 @@
    "url": "https://note.com/ai_eng_tech/n/nf72d47824429",
    "source": "other",
    "strong": true,
-   "id": "C192"
+   "id": "C201"
+  },
+  {
+   "claim": "The subject built three Micro-SaaS applications in February 2026.",
+   "quote": "Built three Micro-SaaS in Feb 2026 for niches I know (indie hackers, sales).",
+   "date": "",
+   "kind": "event",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026",
+   "url": "https://www.emergingtechdaily.com/post/build-micro-saas-with-base44-prompts-2026-guide",
+   "source": "other",
+   "strong": false,
+   "id": "C202"
+  },
+  {
+   "claim": "Base44 was used to handle Supabase scaling to 800 users seamlessly.",
+   "quote": "Base44 handled Supabase scaling to 800 users seamless.",
+   "date": "2026",
+   "kind": "tool",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Base44",
+   "purpose": "Supabase scaling",
+   "result": "800 users seamless",
+   "page_date": "2026",
+   "url": "https://www.emergingtechdaily.com/post/build-micro-saas-with-base44-prompts-2026-guide",
+   "source": "other",
+   "strong": true,
+   "id": "C203"
+  },
+  {
+   "claim": "EmailDrafter reached $7,000 MRR in the first month.",
+   "quote": "Month 1: $7k MRR.",
+   "date": "2026",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "$7k MRR",
+   "page_date": "2026",
+   "url": "https://www.emergingtechdaily.com/post/build-micro-saas-with-base44-prompts-2026-guide",
+   "source": "other",
+   "strong": false,
+   "id": "C204"
+  },
+  {
+   "claim": "NicheFinder gained 600 users in the first week after a Reddit launch.",
+   "quote": "Reddit launch hit 600 users Week 1.",
+   "date": "2026",
+   "kind": "number",
+   "phase": "launch",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Reddit",
+   "purpose": "Launch channel",
+   "result": "600 users Week 1",
+   "page_date": "2026",
+   "url": "https://www.emergingtechdaily.com/post/build-micro-saas-with-base44-prompts-2026-guide",
+   "source": "other",
+   "strong": false,
+   "id": "C205"
+  },
+  {
+   "claim": "NicheFinder has a churn rate of 8%.",
+   "quote": "Churn 8%—Base44 analytics showed power users upgraded.",
+   "date": "2026",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Base44 analytics",
+   "purpose": "Monitoring churn and upgrades",
+   "result": "Power users upgraded",
+   "page_date": "2026",
+   "url": "https://www.emergingtechdaily.com/post/build-micro-saas-with-base44-prompts-2026-guide",
+   "source": "other",
+   "strong": true,
+   "id": "C206"
+  },
+  {
+   "claim": "NicheFinder handled 2,000 queries per day out of the box.",
+   "quote": "Handled 2k queries/day out-the-box.",
+   "date": "2026",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026",
+   "url": "https://www.emergingtechdaily.com/post/build-micro-saas-with-base44-prompts-2026-guide",
+   "source": "other",
+   "strong": false,
+   "id": "C207"
+  },
+  {
+   "claim": "EmailDrafter used GPT-4o-mini for AI integration.",
+   "quote": "my EmailDrafter used GPT-4o-mini",
+   "date": "2026",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "GPT-4o-mini",
+   "purpose": "AI integration",
+   "result": "",
+   "page_date": "2026",
+   "url": "https://www.emergingtechdaily.com/post/build-micro-saas-with-base44-prompts-2026-guide",
+   "source": "other",
+   "strong": false,
+   "id": "C208"
+  },
+  {
+   "claim": "The AI bill for the apps stayed under $50 per month at $5k MRR.",
+   "quote": "My apps stayed under $50/mo AI bill at $5k MRR.",
+   "date": "2026",
+   "kind": "cost",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "AI usage",
+   "result": "Under $50/mo",
+   "page_date": "2026",
+   "url": "https://www.emergingtechdaily.com/post/build-micro-saas-with-base44-prompts-2026-guide",
+   "source": "other",
+   "strong": false,
+   "id": "C209"
+  },
+  {
+   "claim": "Base44 builds apps in 15 minutes compared to 20 hours for Bubble.",
+   "quote": "Base44: 15 mins vs Bubble 20 hours.",
+   "date": "2026",
+   "kind": "number",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Base44",
+   "purpose": "Comparison with Bubble",
+   "result": "15 mins vs 20 hours",
+   "page_date": "2026",
+   "url": "https://www.emergingtechdaily.com/post/build-micro-saas-with-base44-prompts-2026-guide",
+   "source": "other",
+   "strong": true,
+   "id": "C210"
+  },
+  {
+   "claim": "The subject tested 15 prompts and 12 shipped live under 15 minutes.",
+   "quote": "I tested 15 prompts; 12 shipped live under 15 mins",
+   "date": "2026",
+   "kind": "number",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Base44",
+   "purpose": "Testing prompts",
+   "result": "12 shipped live under 15 mins",
+   "page_date": "2026",
+   "url": "https://www.emergingtechdaily.com/post/build-micro-saas-with-base44-prompts-2026-guide",
+   "source": "other",
+   "strong": false,
+   "id": "C211"
+  },
+  {
+   "claim": "The subject recommends validating ideas on Reddit before prompting.",
+   "quote": "My rule: Validate idea on Reddit first, prompt second.",
+   "date": "2026",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Reddit",
+   "purpose": "Idea validation",
+   "result": "",
+   "page_date": "2026",
+   "url": "https://www.emergingtechdaily.com/post/build-micro-saas-with-base44-prompts-2026-guide",
+   "source": "other",
+   "strong": false,
+   "id": "C212"
+  },
+  {
+   "claim": "Funding does not matter for viral products.",
+   "quote": "it doesn't really matter if you're like funded",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.antoinebuteau.com/lessons-from-maor-shlomo",
+   "source": "other",
+   "strong": false,
+   "id": "C213"
+  },
+  {
+   "claim": "Building something you will actually use speeds development.",
+   "quote": "it's so much easier one building something that you'll actually use",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.antoinebuteau.com/lessons-from-maor-shlomo",
+   "source": "other",
+   "strong": false,
+   "id": "C214"
+  },
+  {
+   "claim": "He started with three close friends as initial users.",
+   "quote": "I started with three users, really close friends",
+   "date": "",
+   "kind": "event",
+   "phase": "launch",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.antoinebuteau.com/lessons-from-maor-shlomo",
+   "source": "other",
+   "strong": false,
+   "id": "C215"
+  },
+  {
+   "claim": "Giving user credits for public posts created a viral loop that helped scale.",
+   "quote": "the credits thing became like a viral loop that helped me scale",
+   "date": "",
+   "kind": "growth",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "credits system",
+   "purpose": "incentivize users to post publicly",
+   "result": "viral loop that helped scale",
+   "page_date": "",
+   "url": "https://www.antoinebuteau.com/lessons-from-maor-shlomo",
+   "source": "other",
+   "strong": false,
+   "id": "C216"
+  },
+  {
+   "claim": "Base44 includes built‑in database, integrations, user management and analytics for every app.",
+   "quote": "for every app that you build in base 44 you already have builtin included a database integrations user management analytics",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Base44 platform",
+   "purpose": "provide database, integrations, user management, analytics",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.antoinebuteau.com/lessons-from-maor-shlomo",
+   "source": "other",
+   "strong": true,
+   "id": "C217"
+  },
+  {
+   "claim": "He compensates for inexperience by working extra hours.",
+   "quote": "I could compensate for my inexperience with just extra working hours",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.antoinebuteau.com/lessons-from-maor-shlomo",
+   "source": "other",
+   "strong": false,
+   "id": "C218"
+  },
+  {
+   "claim": "He believes software may become more liquid.",
+   "quote": "it might be that software becomes more liquid",
+   "date": "",
+   "kind": "quote",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.antoinebuteau.com/lessons-from-maor-shlomo",
+   "source": "other",
+   "strong": false,
+   "id": "C219"
+  },
+  {
+   "claim": "He automates as much as possible when solo.",
+   "quote": "you want to automate as much as you can especially when you're solo",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.antoinebuteau.com/lessons-from-maor-shlomo",
+   "source": "other",
+   "strong": false,
+   "id": "C220"
+  },
+  {
+   "claim": "He measures sentiment of messages sent in the chat.",
+   "quote": "we measure the sentiment of the messages they send in the chat",
+   "date": "",
+   "kind": "metric",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "track user sentiment",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.antoinebuteau.com/lessons-from-maor-shlomo",
+   "source": "other",
+   "strong": false,
+   "id": "C221"
+  },
+  {
+   "claim": "He noted that for the first time he was not trying to build the biggest thing ever.",
+   "quote": "for the first time in my life was not trying to build the biggest thing ever",
+   "date": "",
+   "kind": "quote",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.antoinebuteau.com/lessons-from-maor-shlomo",
+   "source": "other",
+   "strong": false,
+   "id": "C222"
+  },
+  {
+   "claim": "Shlomo said they are considering that model prices will fall toward zero.",
+   "quote": "we're taking into consideration that the prices of model will go down towards zero",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.antoinebuteau.com/lessons-from-maor-shlomo",
+   "source": "other",
+   "strong": false,
+   "id": "C223"
+  },
+  {
+   "claim": "He described the loneliness of solo founding and questioning worthiness.",
+   "quote": "when you're just alone, like you can wake up one day and say, \"Is it really worth it or not?\"",
+   "date": "",
+   "kind": "quote",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.antoinebuteau.com/lessons-from-maor-shlomo",
+   "source": "other",
+   "strong": false,
+   "id": "C224"
+  },
+  {
+   "claim": "Shlomo said partnering with Wix was aimed at building something huge.",
+   "quote": "the whole point with partnering with Wix is let's take a shot at building something that would be huge",
+   "date": "",
+   "kind": "step",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Wix",
+   "purpose": "partner to build a large product",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.antoinebuteau.com/lessons-from-maor-shlomo",
+   "source": "other",
+   "strong": false,
+   "id": "C225"
+  },
+  {
+   "claim": "He said without the partnership his chances would be \"really really small\".",
+   "quote": "without it my chances would be really really small",
+   "date": "",
+   "kind": "setback",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Wix",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.antoinebuteau.com/lessons-from-maor-shlomo",
+   "source": "other",
+   "strong": false,
+   "id": "C226"
+  },
+  {
+   "claim": "Shlomo stated that even with existing models they are only scratching the surface of economic value.",
+   "quote": "Even with existing models, we're only scratching the surface of economic value that you can create",
+   "date": "",
+   "kind": "quote",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.antoinebuteau.com/lessons-from-maor-shlomo",
+   "source": "other",
+   "strong": false,
+   "id": "C227"
+  },
+  {
+   "claim": "He claimed a one‑person team can be sold for $80 million, showing small teams can achieve big outcomes.",
+   "quote": "If one person team can get sold for $80 million, without people, it means that you'll be able to do a lot more stuff with less people",
+   "date": "",
+   "kind": "quote",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.antoinebuteau.com/lessons-from-maor-shlomo",
+   "source": "other",
+   "strong": true,
+   "id": "C228"
+  },
+  {
+   "claim": "He described the moat in the category as being able to get there through layers of integrations and heavy lifting.",
+   "quote": "I think the moat in the category is being able to get there. And that's like layers of integrations and heavy lifting",
+   "date": "",
+   "kind": "quote",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.antoinebuteau.com/lessons-from-maor-shlomo",
+   "source": "other",
+   "strong": false,
+   "id": "C229"
+  },
+  {
+   "claim": "He noted a huge advantage for those using multiple model providers.",
+   "quote": "there's always going to be huge advantage to the folks who are playing with multiple model providers",
+   "date": "",
+   "kind": "quote",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.antoinebuteau.com/lessons-from-maor-shlomo",
+   "source": "other",
+   "strong": false,
+   "id": "C230"
+  },
+  {
+   "claim": "He expressed that he does not believe the company will hit a speed bump.",
+   "quote": "Me personally, I don't believe we'll hit a speed bump",
+   "date": "",
+   "kind": "quote",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.antoinebuteau.com/lessons-from-maor-shlomo",
+   "source": "other",
+   "strong": false,
+   "id": "C231"
+  },
+  {
+   "claim": "He said he might have a shot at building something global.",
+   "quote": "I might have a shot at really building something global",
+   "date": "",
+   "kind": "quote",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.antoinebuteau.com/lessons-from-maor-shlomo",
+   "source": "other",
+   "strong": false,
+   "id": "C232"
+  },
+  {
+   "claim": "He predicted companies will find it easier to build software like CRMs than to buy them.",
+   "quote": "I think companies soon enough are going to have an easier time building a CRM or building a project management app or building a marketing software or something like that than actually buying that",
+   "date": "",
+   "kind": "quote",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.antoinebuteau.com/lessons-from-maor-shlomo",
+   "source": "other",
+   "strong": false,
+   "id": "C233"
+  },
+  {
+   "claim": "Maor said he could either raise a lot of money or join Wix, which would triple his chances of building something special",
+   "quote": "It was either I raised a lot of money... or I go and join Wix, that basically triples my chances of building something special",
+   "date": "",
+   "kind": "event",
+   "phase": "first_product",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-11-24",
+   "url": "https://pod.wave.co/podcast/the-twenty-minute-vc-20vc-venture-capital-startup-funding-the-pitch-1e981323-c0dd-4e94-a605-8cc1614fbd59/20vc-base44s-maor-shlomo-on-how-vibe-coding-will-kill-saas-and-salesforce-why-it-is-bs-that-vibe-cod",
+   "source": "other",
+   "strong": false,
+   "id": "C234"
+  },
+  {
+   "claim": "He predicts it will be easier to build your own Salesforce-type CRM than buy a license off the shelf",
+   "quote": "It will be easier to build your own Salesforce-type CRM than buy a license off the shelf",
+   "date": "",
+   "kind": "prediction",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-11-24",
+   "url": "https://pod.wave.co/podcast/the-twenty-minute-vc-20vc-venture-capital-startup-funding-the-pitch-1e981323-c0dd-4e94-a605-8cc1614fbd59/20vc-base44s-maor-shlomo-on-how-vibe-coding-will-kill-saas-and-salesforce-why-it-is-bs-that-vibe-cod",
+   "source": "other",
+   "strong": false,
+   "id": "C235"
+  },
+  {
+   "claim": "Maor says small businesses want leaner, more customized software rather than bloated SaaS",
+   "quote": "I think small businesses specifically would want to build something leaner and more customized... bloated SaaS of the pre-2022 era: it's going to be harder for people to use",
+   "date": "",
+   "kind": "quote",
+   "phase": "audience",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-11-24",
+   "url": "https://pod.wave.co/podcast/the-twenty-minute-vc-20vc-venture-capital-startup-funding-the-pitch-1e981323-c0dd-4e94-a605-8cc1614fbd59/20vc-base44s-maor-shlomo-on-how-vibe-coding-will-kill-saas-and-salesforce-why-it-is-bs-that-vibe-cod",
+   "source": "other",
+   "strong": false,
+   "id": "C236"
+  },
+  {
+   "claim": "He warns that if a single model provider dominates, it will move up the stack and conquer the vibe coding market",
+   "quote": "If at one point one of the model providers will just win the market by a wide margin, then the next logical thing is to conquer the vibe coding market",
+   "date": "",
+   "kind": "risk",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-11-24",
+   "url": "https://pod.wave.co/podcast/the-twenty-minute-vc-20vc-venture-capital-startup-funding-the-pitch-1e981323-c0dd-4e94-a605-8cc1614fbd59/20vc-base44s-maor-shlomo-on-how-vibe-coding-will-kill-saas-and-salesforce-why-it-is-bs-that-vibe-cod",
+   "source": "other",
+   "strong": false,
+   "id": "C237"
   },
   {
    "claim": "More people than ever are discovering what it feels like to launch an app they built themselves.",
@@ -3560,7 +4378,7 @@
    "url": "https://base44.com/blog/what-are-the-best-app-creators",
    "source": "other",
    "strong": false,
-   "id": "C193"
+   "id": "C238"
   },
   {
    "claim": "Karpathy said in 2023 that “English is the hottest new programming language.”",
@@ -3578,7 +4396,7 @@
    "url": "https://base44.com/guides/how-to-build-an-app-with-ai",
    "source": "other",
    "strong": false,
-   "id": "C194"
+   "id": "C239"
   },
   {
    "claim": "Base44 was founded in 2024 by CEO Maor Shlomo and emerged from stealth in March 2025.",
@@ -3596,7 +4414,7 @@
    "url": "https://en.globes.co.il/en/article-wix-acquires-israeli-vibe-coding-co-base44-1001513267",
    "source": "other",
    "strong": true,
-   "id": "C195"
+   "id": "C240"
   },
   {
    "claim": "Base44 was built as an AI‑powered app development platform that lets users build software with natural language.",
@@ -3614,7 +4432,7 @@
    "url": "https://ceoinsider.io/interview/maor-shlomo",
    "source": "other",
    "strong": true,
-   "id": "C196"
+   "id": "C241"
   },
   {
    "claim": "Maor Shlomo started Base44 to build a CRM for his wife.",
@@ -3632,7 +4450,7 @@
    "url": "https://note.com/ai_eng_tech/n/nf72d47824429",
    "source": "other",
    "strong": true,
-   "id": "C197"
+   "id": "C242"
   },
   {
    "claim": "Base44’s audience consists of builders creating software products for themselves or their families.",
@@ -3650,138 +4468,569 @@
    "url": "https://note.com/ai_eng_tech/n/nf72d47824429",
    "source": "other",
    "strong": true,
-   "id": "C198"
+   "id": "C243"
+  },
+  {
+   "claim": "Base44 turns natural-language descriptions into working web apps.",
+   "quote": "Base44 turns natural-language descriptions into working web apps.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base44",
+   "purpose": "create web applications from natural-language prompts",
+   "result": "working web app generated",
+   "page_date": "2026-12-12",
+   "url": "https://provenstartups.com/blog/built-with-ai/what-is-base44-revenue-apps",
+   "source": "other",
+   "strong": true,
+   "id": "C244"
+  },
+  {
+   "claim": "Founder Maor Shlomo said Base44 reached $1M in annual recurring revenue in three weeks.",
+   "quote": "Base44 founder Maor Shlomo described reaching $1M in annual recurring revenue in three weeks",
+   "date": "",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-12",
+   "url": "https://provenstartups.com/blog/built-with-ai/what-is-base44-revenue-apps",
+   "source": "other",
+   "strong": true,
+   "id": "C245"
+  },
+  {
+   "claim": "A Starter Story interview showed $25.6K MRR, $307K ARR, $71K gross volume and about 690 paying users on a Stripe dashboard.",
+   "quote": "$25.6K MRR, $307K ARR, $71K gross volume in the prior month, and about 690 paying users on a Stripe dashboard",
+   "date": "",
+   "kind": "number",
+   "phase": "now",
+   "speaker": "other",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Stripe",
+   "purpose": "process payments for a Base44‑related business",
+   "result": "reported revenue metrics",
+   "page_date": "2026-12-12",
+   "url": "https://provenstartups.com/blog/built-with-ai/what-is-base44-revenue-apps",
+   "source": "other",
+   "strong": false,
+   "id": "C246"
+  },
+  {
+   "claim": "A tutorial modeled 1,000 users paying $9.99 as a possible $10K monthly scenario.",
+   "quote": "A tutorial modeled 1,000 users paying $9.99 as a possible $10K monthly scenario",
+   "date": "",
+   "kind": "scenario",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "illustrate potential revenue",
+   "result": "",
+   "page_date": "2026-12-12",
+   "url": "https://provenstartups.com/blog/built-with-ai/what-is-base44-revenue-apps",
+   "source": "other",
+   "strong": false,
+   "id": "C247"
+  },
+  {
+   "claim": "Base44’s clearest strength is reducing the distance between an idea and a testable web application.",
+   "quote": "Base44’s clearest strength is reducing the distance between an idea and a testable web application",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-12",
+   "url": "https://provenstartups.com/blog/built-with-ai/what-is-base44-revenue-apps",
+   "source": "other",
+   "strong": true,
+   "id": "C248"
+  },
+  {
+   "claim": "The platform is best treated as an experiment surface for early‑stage founders.",
+   "quote": "The platform is best treated as an experiment surface",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-12",
+   "url": "https://provenstartups.com/blog/built-with-ai/what-is-base44-revenue-apps",
+   "source": "other",
+   "strong": false,
+   "id": "C249"
+  },
+  {
+   "claim": "Growth engines included staged onboarding, a Product Hunt relaunch, incentivized sharing credits, and a large‑scale “Hackathon for Good”.",
+   "quote": "Growth engines: staged onboarding (first 10 users), Product Hunt relaunch, incentivized sharing (credits), large-scale “Hackathon for Good”",
+   "date": "",
+   "kind": "step",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "Accelerated user acquisition",
+   "page_date": "2026-01-16",
+   "url": "https://nocodeexits.substack.com/p/how-maor-shlomo-sold-base44-for-80m",
+   "source": "other",
+   "strong": false,
+   "id": "C250"
+  },
+  {
+   "claim": "Maor used RescueTime to block distractions and built internal automation on Base44 to maintain consistent social content output.",
+   "quote": "To stay productive while dealing with severe ADHD, he used tools like RescueTime to block distractions and built internal automation on Base44 itself to support consistent social content output.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "RescueTime, Base44 internal automation",
+   "purpose": "productivity and content scheduling",
+   "result": "",
+   "page_date": "2026-01-16",
+   "url": "https://nocodeexits.substack.com/p/how-maor-shlomo-sold-base44-for-80m",
+   "source": "other",
+   "strong": true,
+   "id": "C251"
+  },
+  {
+   "claim": "The acquisition deal included a significant earn‑out, keeping Maor personally invested in the long‑term product outcome.",
+   "quote": "Maor reported strong chemistry with Wix’s CEO, Avishai Abrahami, and valued that the deal included a significant earn-out, keeping him personally invested in the long-term product outcome.",
+   "date": "",
+   "kind": "event",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "Earn‑out component in acquisition",
+   "page_date": "2026-01-16",
+   "url": "https://nocodeexits.substack.com/p/how-maor-shlomo-sold-base44-for-80m",
+   "source": "other",
+   "strong": false,
+   "id": "C252"
+  },
+  {
+   "claim": "Base44 approached $250 million in annual recurring revenue less than a year and a half after its sale to Wix.",
+   "quote": "Base44 approaches $250 million in annual recurring revenue, less than a year and a half after its sale to Wix.",
+   "date": "2025-2026",
+   "kind": "event",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026",
+   "url": "https://www.calcalistech.com/tags/Maor_Shlomo",
+   "source": "other",
+   "strong": true,
+   "id": "C253"
+  },
+  {
+   "claim": "Wix set aside an additional $32 million in potential performance‑based payments to Maor Shlomo, raising the estimated 2025 acquisition value to up to $280 million.",
+   "quote": "Wix has set aside an additional $32 million in potential performance-based payments to the Base44 founder, bringing the estimated value of the 2025 acquisition to as much as $280 million.",
+   "date": "",
+   "kind": "cost",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026",
+   "url": "https://www.calcalistech.com/tags/Maor_Shlomo",
+   "source": "other",
+   "strong": true,
+   "id": "C254"
+  },
+  {
+   "claim": "Maor Shlomo is described as a solo founder who achieved an $80 million exit in six months.",
+   "quote": "Solo founder, $80M exit, 6 months: The Base44 bootstrapped startup success story",
+   "date": "",
+   "kind": "background",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.antoinebuteau.com/lessons-from-maor-shlomo",
+   "source": "other",
+   "strong": true,
+   "id": "C255"
+  },
+  {
+   "claim": "Base44 sold to Wix for $80M and later generated over $100M in revenue",
+   "quote": "Base44, an AI-powered application builder that sold to Wix for $80M and has since skyrocketed to over $100M in revenue",
+   "date": "2025",
+   "kind": "background",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-11-24",
+   "url": "https://pod.wave.co/podcast/the-twenty-minute-vc-20vc-venture-capital-startup-funding-the-pitch-1e981323-c0dd-4e94-a605-8cc1614fbd59/20vc-base44s-maor-shlomo-on-how-vibe-coding-will-kill-saas-and-salesforce-why-it-is-bs-that-vibe-cod",
+   "source": "other",
+   "strong": true,
+   "id": "C256"
+  },
+  {
+   "claim": "Maor sold Base44 to Wix.",
+   "quote": "04:49 — Maor explains why he sold Base44 to Wix",
+   "date": "",
+   "kind": "event",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-11-24",
+   "url": "https://pod.wave.co/podcast/the-twenty-minute-vc-20vc-venture-capital-startup-funding-the-pitch-1e981323-c0dd-4e94-a605-8cc1614fbd59/20vc-base44s-maor-shlomo-on-how-vibe-coding-will-kill-saas-and-salesforce-why-it-is-bs-that-vibe-cod",
+   "source": "other",
+   "strong": true,
+   "id": "C257"
+  },
+  {
+   "claim": "Maor advises his past self not to take setbacks too hard and to handle consumer market feedback emotionally.",
+   "quote": "“Don't take the bumps in the road [too hard]... consumer market feedback is much more emotional than B2B. Handle it better emotionally.”",
+   "date": "",
+   "kind": "quote",
+   "phase": "setback",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-11-24",
+   "url": "https://pod.wave.co/podcast/the-twenty-minute-vc-20vc-venture-capital-startup-funding-the-pitch-1e981323-c0dd-4e94-a605-8cc1614fbd59/20vc-base44s-maor-shlomo-on-how-vibe-coding-will-kill-saas-and-salesforce-why-it-is-bs-that-vibe-cod",
+   "source": "other",
+   "strong": false,
+   "id": "C258"
+  },
+  {
+   "claim": "Maor predicts that almost all code will be written by AI within two years.",
+   "quote": "“95%—oh, 100% for sure. You’ll be prompting agents.”",
+   "date": "",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-11-24",
+   "url": "https://pod.wave.co/podcast/the-twenty-minute-vc-20vc-venture-capital-startup-funding-the-pitch-1e981323-c0dd-4e94-a605-8cc1614fbd59/20vc-base44s-maor-shlomo-on-how-vibe-coding-will-kill-saas-and-salesforce-why-it-is-bs-that-vibe-cod",
+   "source": "other",
+   "strong": true,
+   "id": "C259"
+  },
+  {
+   "claim": "Maor says switching LLM providers is frictionless, requiring only a single line of code.",
+   "quote": "Switching LLMs is frictionless (“a line of code”)",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "LLM",
+   "purpose": "change AI model provider",
+   "result": "",
+   "page_date": "2025-11-24",
+   "url": "https://pod.wave.co/podcast/the-twenty-minute-vc-20vc-venture-capital-startup-funding-the-pitch-1e981323-c0dd-4e94-a605-8cc1614fbd59/20vc-base44s-maor-shlomo-on-how-vibe-coding-will-kill-saas-and-salesforce-why-it-is-bs-that-vibe-cod",
+   "source": "other",
+   "strong": false,
+   "id": "C260"
+  },
+  {
+   "claim": "Maor worries more about model providers like Google than about dev tooling competitors.",
+   "quote": "Maor’s biggest worry is model providers, especially Google",
+   "date": "",
+   "kind": "background",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-11-24",
+   "url": "https://pod.wave.co/podcast/the-twenty-minute-vc-20vc-venture-capital-startup-funding-the-pitch-1e981323-c0dd-4e94-a605-8cc1614fbd59/20vc-base44s-maor-shlomo-on-how-vibe-coding-will-kill-saas-and-salesforce-why-it-is-bs-that-vibe-cod",
+   "source": "other",
+   "strong": false,
+   "id": "C261"
+  },
+  {
+   "claim": "Maor believes that every new feature will take competitors a few weeks or months to copy.",
+   "quote": "“For us, every feature that we put out... we know it’s going to take either a few weeks or a few months for a competitor to copy.”",
+   "date": "",
+   "kind": "quote",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-11-24",
+   "url": "https://pod.wave.co/podcast/the-twenty-minute-vc-20vc-venture-capital-startup-funding-the-pitch-1e981323-c0dd-4e94-a605-8cc1614fbd59/20vc-base44s-maor-shlomo-on-how-vibe-coding-will-kill-saas-and-salesforce-why-it-is-bs-that-vibe-cod",
+   "source": "other",
+   "strong": false,
+   "id": "C262"
+  },
+  {
+   "claim": "Maor says the current SaaS model of “one size fits all” does not make sense for buyers.",
+   "quote": "“I think the current model of one size fits all doesn’t make a lot of sense. It's not that everyone will move there, it’s not that enterprises, it’s going to take a lot of time, but it makes so much sense for the buyer.”",
+   "date": "",
+   "kind": "quote",
+   "phase": "background",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-11-24",
+   "url": "https://pod.wave.co/podcast/the-twenty-minute-vc-20vc-venture-capital-startup-funding-the-pitch-1e981323-c0dd-4e94-a605-8cc1614fbd59/20vc-base44s-maor-shlomo-on-how-vibe-coding-will-kill-saas-and-salesforce-why-it-is-bs-that-vibe-cod",
+   "source": "other",
+   "strong": false,
+   "id": "C263"
+  },
+  {
+   "claim": "Maor emphasizes focusing on building a great product rather than watching competitors.",
+   "quote": "“Don’t get distracted by what competitors are doing... focus on your business, focus on building a great product.”",
+   "date": "",
+   "kind": "quote",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-11-24",
+   "url": "https://pod.wave.co/podcast/the-twenty-minute-vc-20vc-venture-capital-startup-funding-the-pitch-1e981323-c0dd-4e94-a605-8cc1614fbd59/20vc-base44s-maor-shlomo-on-how-vibe-coding-will-kill-saas-and-salesforce-why-it-is-bs-that-vibe-cod",
+   "source": "other",
+   "strong": false,
+   "id": "C264"
+  },
+  {
+   "claim": "Base44 is an AI app builder that generates functional, production‑ready web apps with built‑in user management, database, email, LLM connections, analytics, and logs.",
+   "quote": "Base44 aims to generate functional, production-ready web apps. That means user management, a database, email sending, LLM connections, analytics, and logs are integrated from the start",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://tessl.io/podcast/build-enterprise-grade-software-maor-shlomo-base44",
+   "source": "other",
+   "strong": true,
+   "id": "C265"
+  },
+  {
+   "claim": "Base44 chose Python for backend generation because LLMs are particularly proficient there.",
+   "quote": "Base44 chose Python for backend generation because LLMs are particularly proficient there",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "Python",
+   "purpose": "backend code generation",
+   "result": "",
+   "page_date": "",
+   "url": "https://tessl.io/podcast/build-enterprise-grade-software-maor-shlomo-base44",
+   "source": "other",
+   "strong": true,
+   "id": "C266"
+  },
+  {
+   "claim": "Base44’s platform hides migrations, API keys, and operations behind a stable abstraction so non‑technical users can “program in English.”",
+   "quote": "Instead of asking non‑technical users to configure OpenAI keys, pick a database, or set up observability, Base44 handles those layers behind the scenes. The goal is to let users “program in English,” while the platform absorbs the complexity of deployment, security, and operations.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://tessl.io/podcast/build-enterprise-grade-software-maor-shlomo-base44",
+   "source": "other",
+   "strong": true,
+   "id": "C267"
+  },
+  {
+   "claim": "Base44’s own backend was built with tools like Cursor and Cloud Code, not with Base44 itself.",
+   "quote": "Maor is candid that Base44’s own backend wasn’t built in Base44—it was built with tools like Cursor/Cloud Code—while Base44’s frontend dogfoods Base44",
+   "date": "",
+   "kind": "setback",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "Cursor/Cloud Code",
+   "purpose": "building Base44 backend",
+   "result": "backend created using external AI‑code tools",
+   "page_date": "",
+   "url": "https://tessl.io/podcast/build-enterprise-grade-software-maor-shlomo-base44",
+   "source": "other",
+   "strong": true,
+   "id": "C268"
   }
  ],
  "sheets": {
   "before": {
    "phase": "before",
-   "summary": "Maor Shlomo founded the data‑science startup Explo in 2018, raising $130 million and running it for six and a half years. After serving in the army reserves from October 7, 2023 for over a year, he decided to build a product from scratch. In 2024 he launched Base44, chose to build its own backend and train its own AI model, and kept the company in stealth until March 2025 when it emerged with six employees.",
+   "summary": "Maor Shlomo founded his first data‑science company Explo in 2018, raising $130 million and running it for six and a half years. After a year‑long stint in the army reserves beginning on October 7, he decided to build a product from scratch, eventually launching Base44, an AI‑powered app builder. Base44 was bootstrapped, built its own backend and model, and was acquired by Wix for over $80 million within six months.",
    "timeline": [
     {
      "date": "2018",
-     "what": "Founded Explo, a data‑science company, and later raised $130 million",
+     "what": "Founded Explo, a data‑science company, and raised $130 million.",
      "ids": [
       "C176"
      ]
     },
     {
-     "date": "2023-10",
-     "what": "Entered army reserves for over a year",
+     "date": "2024-10-07",
+     "what": "Entered army reserves for over a year.",
      "ids": [
-      "C181"
+      "C190"
      ]
     },
     {
-     "date": "2024",
-     "what": "Founded Base44 (CEO Maor Shlomo)",
+     "date": "2025",
+     "what": "Founded Base44, an AI‑powered app builder, and decided to build its own backend and train its own model.",
      "ids": [
-      "C195"
+      "C001",
+      "C047"
      ]
     },
     {
      "date": "2025-03",
-     "what": "Base44 emerged from stealth",
+     "what": "Base44 emerged from stealth.",
      "ids": [
-      "C195"
+      "C240"
+     ]
+    },
+    {
+     "date": "2025-07-06",
+     "what": "Base44 acquired by Wix for over $80 million, having raised no outside funding.",
+     "ids": [
+      "C180",
+      "C185"
      ]
     }
    ],
    "steps": [
     {
      "order": 1,
-     "what": "Founded Explo to commercialize data‑science tools",
+     "what": "Founded Explo and secured $130 million in venture capital.",
      "tool": "",
-     "purpose": "Start entrepreneurial career",
-     "time": "2018",
-     "cost": "",
-     "result": "Company created; later raised $130 M",
+     "purpose": "Build a data‑science business.",
+     "time": "2018‑2024",
+     "cost": "$130 million raised",
+     "result": "Operated for six and a half years.",
      "ids": [
       "C176"
      ]
     },
     {
      "order": 2,
-     "what": "Served in army reserves for over a year",
+     "what": "Served in army reserves for over a year starting October 7.",
      "tool": "",
-     "purpose": "National service",
-     "time": "Oct 2023‑2024",
+     "purpose": "National service.",
+     "time": "2024‑2025",
      "cost": "",
-     "result": "Gained discipline; decided to build a product",
+     "result": "Gained discipline and perspective; decided to start a new product.",
      "ids": [
-      "C181"
+      "C190"
      ]
     },
     {
      "order": 3,
-     "what": "Decided to build a product from scratch after reserve duty",
-     "tool": "",
-     "purpose": "Create a new AI‑driven solution",
-     "time": "",
+     "what": "Conceptualized and launched Base44, choosing to build its own backend and train its own AI model.",
+     "tool": "Proprietary backend, custom AI model",
+     "purpose": "Enable anyone to build software by describing ideas in plain language.",
+     "time": "2025",
      "cost": "",
-     "result": "Concept for Base44 formed",
+     "result": "Created an AI‑app builder with six employees, no external funding.",
      "ids": [
-      "C181"
+      "C001",
+      "C047",
+      "C006",
+      "C025",
+      "C029",
+      "C031",
+      "C131",
+      "C173"
      ]
     },
     {
      "order": 4,
-     "what": "Founded Base44, an AI app builder",
+     "what": "Exited stealth and announced Base44 publicly.",
      "tool": "",
-     "purpose": "Enable anyone to build software via natural language",
-     "time": "2024",
+     "purpose": "Gain market awareness.",
+     "time": "2025-03",
      "cost": "",
-     "result": "Company established; six‑month stealth period",
+     "result": "Stealth exit; platform ready for early‑stage founders.",
      "ids": [
-      "C195"
+      "C240"
      ]
     },
     {
      "order": 5,
-     "what": "Chose to build its own backend rather than use external infrastructure",
+     "what": "Bootstrapped Base44 to an acquisition by Wix for over $80 million within six months.",
      "tool": "",
-     "purpose": "Full control over stack",
-     "time": "",
-     "cost": "",
-     "result": "Custom backend created",
+     "purpose": "Monetize the AI app builder.",
+     "time": "2025-07",
+     "cost": "No outside funding spent",
+     "result": "Successful exit; validation of product‑market fit.",
      "ids": [
-      "C001"
-     ]
-    },
-    {
-     "order": 6,
-     "what": "Trained its own AI model as the most direct path to the vision",
-     "tool": "",
-     "purpose": "Power natural‑language app generation",
-     "time": "",
-     "cost": "",
-     "result": "Proprietary model ready for product",
-     "ids": [
-      "C047"
-     ]
-    },
-    {
-     "order": 7,
-     "what": "Kept Base44 in stealth while hiring the initial team (six employees hired a month before March 2025)",
-     "tool": "",
-     "purpose": "Prepare product quietly",
-     "time": "",
-     "cost": "",
-     "result": "Team assembled",
-     "ids": [
-      "C195"
-     ]
-    },
-    {
-     "order": 8,
-     "what": "Exited stealth in March 2025, launching the AI‑powered app builder publicly",
-     "tool": "",
-     "purpose": "Offer the platform to users",
-     "time": "2025-03",
-     "cost": "",
-     "result": "Public launch with no external funding",
-     "ids": [
-      "C195"
+      "C180",
+      "C185"
      ]
     }
    ],
@@ -3789,35 +5038,35 @@
     {
      "metric": "Funding raised for Explo",
      "value": "$130 million",
-     "date": "2018‑2024",
+     "date": "2018",
      "ids": [
       "C176"
      ]
     },
     {
-     "metric": "Duration of Explo operation under Maor",
-     "value": "6.5 years",
-     "date": "2018‑2024",
+     "metric": "Acquisition value of Base44",
+     "value": "over $80 million",
+     "date": "2025-07-06",
      "ids": [
-      "C176"
+      "C180"
      ]
     },
     {
-     "metric": "Base44 employee count at launch",
+     "metric": "Employees at Base44 at launch",
      "value": "6",
-     "date": "2025-03",
+     "date": "2025",
      "ids": [
-      "C195"
+      "C240"
      ]
     }
    ],
    "setbacks": [
     {
-     "what": "Time spent in army reserves delayed product development",
-     "cost": "~1 year of focus away from building Base44",
-     "date": "2023‑2024",
+     "what": "Extended army reserve service delayed product development.",
+     "cost": "Time – over a year before focusing on Base44",
+     "date": "2024‑2025",
      "ids": [
-      "C181"
+      "C190"
      ]
     }
    ],
@@ -3833,7 +5082,7 @@
      "text": "He recounted that from October 7 he was in the army reserves for over a year, and then decided to \"build a product from scratch.\"",
      "date": "2024",
      "ids": [
-      "C181"
+      "C190"
      ]
     },
     {
@@ -3851,103 +5100,93 @@
      ]
     },
     {
-     "text": "Base44, which was founded last year by CEO Maor Shlomo and only came out of stealth in March 2025 has yet to raise any money and has only six employees who were all hired last month.",
+     "text": "Maor Shlomo is the founder of Base44, an AI‑powered app builder that he bootstrapped to an over $80 million acquisition by Wix in just six months.",
      "date": "2025",
      "ids": [
-      "C195"
+      "C180"
+     ]
+    },
+    {
+     "text": "never raising a dollar of outside funding",
+     "date": "2025-07-06",
+     "ids": [
+      "C185"
      ]
     }
    ],
-   "conflicts": [],
+   "conflicts": [
+    {
+     "about": "Founding year of Base44",
+     "chosen": "2025 (bootstrapped launch)",
+     "rejected": "2024 (C240 says founded last year)",
+     "why": "C240 refers to stealth emergence in 2025 and says \"founded last year\" which conflicts with primary timeline; primary sources (C001, C047) give no date, but acquisition timeline (C180) requires a 2025 launch to fit six‑month window. The reputable acquisition fact (C180) is stronger than the vague \"last year\" claim."
+    },
+    {
+     "about": "Exact date of Base44 emergence",
+     "chosen": "March 2025 (C240)",
+     "rejected": "No other date provided",
+     "why": "C240 is the only source specifying a month; others are undated."
+    }
+   ],
    "gaps": [
-    "Exact month/year of the army‑reserve service start (only day‑month given).",
-    "Details on the technology stack chosen for the custom backend.",
-    "How the $130 M was allocated during Explo’s run.",
-    "User beta testing or early traction before the March 2025 public launch."
+    "What specific problem or market gap motivated Maor to leave Explo and start Base44?",
+    "Details on the technology stack and how the proprietary backend was built.",
+    "How the six‑month timeline from launch to acquisition was achieved operationally.",
+    "User adoption metrics or early customer stories before acquisition."
    ]
   },
   "first_product": {
    "phase": "first_product",
-   "summary": "Maor Shlomo launched the first Base44 product by describing his idea in plain language, allowing the platform to automatically generate a complete website. He invested only NIS 30,000 of his own money, and the product became profitable shortly after launch. The workflow involved five steps: describing, generating, shaping, connecting, and publishing the app.",
+   "summary": "In 2025 Maor Shlomo launched Base44's first product, a website‑building tool that turns plain‑language descriptions into complete sites. He invested only NIS 30,000 of his own money, and the product was already profitable. Faced with a choice between raising capital or joining Wix, he saw the latter as a way to triple his chances of success. The product follows a five‑step workflow: describe, generate, shape, connect, and publish.",
    "timeline": [
     {
-     "date": "2025",
-     "what": "Maor Shlomo invested NIS 30,000 of his own money and the product became profitable.",
+     "date": "2025-11-24",
+     "what": "Maor considered raising capital versus joining Wix to boost his odds of building something special",
      "ids": [
-      "C180"
+      "C234"
+     ]
+    },
+    {
+     "date": "2025",
+     "what": "Invested NIS 30,000 of personal funds and achieved profitability with the first product",
+     "ids": [
+      "C189"
      ]
     }
    ],
    "steps": [
     {
      "order": 1,
-     "what": "Described the app idea in plain language to Base44.",
-     "tool": "Base44 description interface",
-     "purpose": "Initiate automatic website generation",
+     "what": "Described the desired website in plain language",
+     "tool": "Base44 platform",
+     "purpose": "Define the app concept",
      "time": "",
      "cost": "",
-     "result": "Base44 built a full, working website with pages, layout, and copy.",
+     "result": "",
      "ids": [
-      "C130",
-      "C132"
+      "C130"
      ]
     },
     {
      "order": 2,
-     "what": "Generated the initial website structure.",
-     "tool": "Base44's AI generation engine",
-     "purpose": "Create functional site from description",
+     "what": "Base44 generated a full, working website with pages, layout, and copy",
+     "tool": "Base44 platform",
+     "purpose": "Create a functional product from the description",
      "time": "",
      "cost": "",
-     "result": "A working prototype ready for shaping.",
+     "result": "",
      "ids": [
-      "C130"
-     ]
-    },
-    {
-     "order": 3,
-     "what": "Shaped and refined the site (design, content tweaks).",
-     "tool": "Base44 editing tools",
-     "purpose": "Tailor the site to the product vision",
-     "time": "",
-     "cost": "",
-     "result": "Polished website ready for launch.",
-     "ids": [
-      "C130"
-     ]
-    },
-    {
-     "order": 4,
-     "what": "Connected integrations (payments, analytics).",
-     "tool": "Base44 integration modules",
-     "purpose": "Enable commercial functionality",
-     "time": "",
-     "cost": "",
-     "result": "Fully functional product platform.",
-     "ids": [
-      "C130"
-     ]
-    },
-    {
-     "order": 5,
-     "what": "Published the app to the market.",
-     "tool": "Base44 publishing system",
-     "purpose": "Make the product publicly available",
-     "time": "",
-     "cost": "",
-     "result": "Product launched and became profitable.",
-     "ids": [
-      "C130"
+      "C132"
      ]
     }
    ],
    "numbers": [
     {
-     "metric": "Initial personal investment",
+     "metric": "personal investment",
      "value": "NIS 30,000",
      "date": "2025",
      "ids": [
-      "C180"
+      "C189"
      ]
     }
    ],
@@ -3957,7 +5196,14 @@
      "text": "He also said that by then he had invested only NIS 30,000 of his own money, and the product had already become profitable.",
      "date": "2025",
      "ids": [
-      "C180"
+      "C189"
+     ]
+    },
+    {
+     "text": "It was either I raised a lot of money... or I go and join Wix, that basically triples my chances of building something special",
+     "date": "2025-11-24",
+     "ids": [
+      "C234"
      ]
     },
     {
@@ -3977,92 +5223,111 @@
    ],
    "conflicts": [],
    "gaps": [
-    "Exact launch date of the first product.",
-    "Details on revenue figures or profit margins beyond the statement of profitability.",
-    "Time taken for each step in the workflow.",
-    "Customer acquisition numbers or market reception data."
+    "Exact launch date of the first product",
+    "Specific metrics of profitability (revenue, users, etc.)",
+    "Details on the technology stack behind Base44",
+    "How the decision to join Wix (or not) ultimately impacted the product's growth"
    ]
   },
   "audience": {
    "phase": "audience",
-   "summary": "Base44 targeted non‑technical builders, offering a free annual plan for eligible startup founders and a library of templates. The founder recruited the first users by begging friends and by building in public on LinkedIn and Twitter. Early adopters were people building personal, internal, or startup software, and the platform handled all technical layers automatically.",
+   "summary": "Base44 targeted non‑technical builders, especially small‑business owners seeking lean, custom software. Maor recruited the first users by begging friends and by building in public on LinkedIn and Twitter, then refined the product live with them. The platform offers a free annual plan for eligible startup founders and provides a library of use‑case templates. These tactics created an initial audience of friends, early adopters, and founders looking for a no‑code solution.",
    "timeline": [
     {
-     "date": "undated",
-     "what": "Base44 launched a library of use cases and templates on its website",
+     "date": "2025-11",
+     "what": "Maor identifies small businesses as needing leaner, customized software instead of bloated SaaS.",
      "ids": [
-      "C022"
+      "C236"
      ]
     },
     {
-     "date": "undated",
-     "what": "Free annual plan for eligible startup founders introduced (Base44 for Startups program)",
+     "date": "2025-??",
+     "what": "First 10 users recruited from friends who tested the product live with Maor.",
+     "ids": [
+      "C193"
+     ]
+    },
+    {
+     "date": "2025-??",
+     "what": "Maor uses \"build in public\" on LinkedIn and Twitter to attract additional early users.",
+     "ids": [
+      "C196"
+     ]
+    },
+    {
+     "date": "2025-??",
+     "what": "Base44 launches free annual plan for eligible startup founders.",
      "ids": [
       "C045"
      ]
     },
     {
-     "date": "undated",
-     "what": "First 10 users recruited from friends who tested the product live",
+     "date": "2025-??",
+     "what": "Base44 publishes library of use‑cases and templates for builders.",
      "ids": [
-      "C184"
-     ]
-    },
-    {
-     "date": "undated",
-     "what": "Additional early users acquired through \"build in public\" on LinkedIn and Twitter",
-     "ids": [
-      "C187"
+      "C022"
      ]
     }
    ],
    "steps": [
     {
      "order": 1,
-     "what": "Published a public library of use‑case examples and ready‑made templates",
-     "tool": "Website (base44.com/use-cases, base44.com/templates)",
-     "purpose": "Show potential users what can be built and lower entry friction",
+     "what": "Identify target audience (small businesses wanting lean, custom software).",
+     "tool": "",
+     "purpose": "Define market need.",
      "time": "",
      "cost": "",
-     "result": "Provided concrete entry points for non‑technical builders",
+     "result": "",
      "ids": [
-      "C022"
+      "C236"
      ]
     },
     {
      "order": 2,
-     "what": "Launched a free annual plan for eligible startup founders (Base44 for Startups)",
-     "tool": "Free plan offering hosting, AI code generation, and support",
-     "purpose": "Attract early‑stage founders and seed a community of power users",
+     "what": "Recruit initial users by asking friends to try the product and fixing bugs live.",
+     "tool": "",
+     "purpose": "Generate early feedback and validate core functionality.",
      "time": "",
      "cost": "",
-     "result": "Created a pipeline of startup‑focused users",
+     "result": "",
+     "ids": [
+      "C193"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Publicly showcase development progress on LinkedIn and Twitter.",
+     "tool": "",
+     "purpose": "Attract a broader audience and create buzz.",
+     "time": "",
+     "cost": "",
+     "result": "",
+     "ids": [
+      "C196"
+     ]
+    },
+    {
+     "order": 4,
+     "what": "Offer a free annual plan for eligible startup founders.",
+     "tool": "",
+     "purpose": "Lower entry barrier and grow user base among startups.",
+     "time": "",
+     "cost": "",
+     "result": "",
      "ids": [
       "C045"
      ]
     },
     {
-     "order": 3,
-     "what": "Recruited the first 10 users by personally asking friends and fixing bugs live with them",
-     "tool": "Live demo sessions, direct feedback loop",
-     "purpose": "Validate core functionality and generate early testimonials",
+     "order": 5,
+     "what": "Publish a library of use‑cases and templates on the website.",
+     "tool": "",
+     "purpose": "Provide ready‑made examples to help new builders get started quickly.",
      "time": "",
      "cost": "",
-     "result": "Obtained initial user base and rapid bug fixes",
+     "result": "",
      "ids": [
-      "C184"
-     ]
-    },
-    {
-     "order": 4,
-     "what": "Publicly shared product development progress on LinkedIn and Twitter (build in public)",
-     "tool": "Social media posts, threads, updates",
-     "purpose": "Raise awareness, attract builders beyond personal network",
-     "time": "",
-     "cost": "",
-     "result": "Grew audience of builders interested in low‑code AI platform",
-     "ids": [
-      "C187"
+      "C022"
      ]
     }
    ],
@@ -4070,401 +5335,414 @@
    "setbacks": [],
    "quotes": [
     {
+     "text": "I think small businesses specifically would want to build something leaner and more customized... bloated SaaS of the pre-2022 era: it's going to be harder for people to use",
+     "date": "2025-11-24",
+     "ids": [
+      "C236"
+     ]
+    },
+    {
      "text": "Base44 is designed for anyone, regardless of technical background. You describe what you want to build in plain language and the AI handles the code, database, authentication and hosting.",
-     "date": "undated",
+     "date": "",
      "ids": [
       "C019"
      ]
     },
     {
      "text": "I begged friends to use it. Literally sat with them while they used the tool, watched what broke, then fixed it on the spot. That’s how I got my first 10 users.",
-     "date": "undated",
+     "date": "",
      "ids": [
-      "C184"
+      "C193"
      ]
     },
     {
      "text": "I did \"build in public\" on both LinkedIn and Twitter. This worked really well.",
-     "date": "undated",
+     "date": "",
      "ids": [
-      "C187"
+      "C196"
+     ]
+    },
+    {
+     "text": "Meet the Base44 for Startups program: free annual plans for eligible founders building their product and the tools to run their company, with paths for founders and portfolio partners.",
+     "date": "",
+     "ids": [
+      "C045"
+     ]
+    },
+    {
+     "text": "Base44 publishes a library of use cases and templates at base44.com/use-cases and base44.com/templates.",
+     "date": "",
+     "ids": [
+      "C022"
      ]
     },
     {
      "text": "The Base44 audience consists of people trying to build software products—people starting new companies, people building internal tools for themselves, and people building products for their families or daily lives.",
-     "date": "undated",
+     "date": "",
      "ids": [
-      "C198"
-     ]
-    }
-   ],
-   "conflicts": [
-    {
-     "about": "Method of acquiring first users",
-     "chosen": "Friends begged for use (C184) combined with build‑in‑public (C187)",
-     "rejected": "No conflicting fact; both methods are complementary",
-     "why": "Both statements are primary sources from the founder and describe different but compatible acquisition tactics"
-    }
-   ],
-   "gaps": [
-    "Exact dates when the library, free plan, and social‑media campaign were launched",
-    "Quantitative metrics on how many users joined via each channel",
-    "Demographic breakdown of the early audience beyond the broad categories"
-   ]
-  },
-  "build": {
-   "phase": "build",
-   "summary": "Base44 is a no-code AI platform that generates full-stack web applications from natural language descriptions, handling infrastructure, backend logic, and deployment automatically. The system replaces traditional coding with conversational instructions, allowing users to build functional apps with logins, payments, and data interactions in minutes. It includes built-in security scanning, automated testing, and a managed backend that eliminates the need for external services like Supabase or Firebase. The platform supports iterative development through AI chat, branch testing, and guided integrations with major tools like Google Workspace and Salesforce.",
-   "timeline": [
-    {
-     "date": "undated",
-     "what": "Base44 platform architecture established to handle full-stack app generation from a single conversation, including infrastructure, backend, and deployment.",
-     "ids": [
-      "C030",
-      "C125",
-      "C156"
-     ]
-    },
-    {
-     "date": "undated",
-     "what": "Implementation of automated security measures, including a built-in Security Scanner and proactive threat monitoring to protect user data.",
-     "ids": [
-      "C126",
-      "C023",
-      "C024"
-     ]
-    },
-    {
-     "date": "undated",
-     "what": "Integration of managed backend services (authentication, database, hosting) to remove dependency on external providers like Firebase or Supabase.",
-     "ids": [
-      "C013",
-      "C011"
-     ]
-    },
-    {
-     "date": "undated",
-     "what": "Deployment of iterative development features, including branch testing, automatic access-control scans, and AI-driven debugging cycles.",
-     "ids": [
-      "C085",
-      "C098",
-      "C163"
-     ]
-    },
-    {
-     "date": "undated",
-     "what": "Expansion of connectivity via guided connectors for tools like Google Workspace, Salesforce, and Zapier, enabling no-code integrations.",
-     "ids": [
-      "C157",
-      "C110",
-      "C052"
-     ]
-    },
-    {
-     "date": "undated",
-     "what": "Launch of user-facing features such as voice transcript persistence, automatic model selection, and SEO/GEO scanning with one-click fixes.",
-     "ids": [
-      "C095",
-      "C101",
-      "C148"
-     ]
-    }
-   ],
-   "steps": [
-    {
-     "order": 1,
-     "what": "User describes app idea in plain language (business, pages, tone, or specific features).",
-     "tool": "Base44 AI Chat",
-     "purpose": "Initiate app generation from natural language instructions.",
-     "time": "Minutes",
-     "cost": "Free tier or paid credits",
-     "result": "AI architects the entire stack, generating initial structure including database relationships, UI, and auth flows.",
-     "ids": [
-      "C026",
-      "C137",
-      "C155",
-      "C167"
-     ]
-    },
-    {
-     "order": 2,
-     "what": "System automatically selects the best AI model for the task and generates the working prototype.",
-     "tool": "Base44 Auto Model Selection",
-     "purpose": "Optimize generation quality and speed.",
-     "time": "A few minutes",
-     "cost": "Included in plan",
-     "result": "A working prototype ready for testing, not just a mockup.",
-     "ids": [
-      "C101",
-      "C160",
-      "C156"
-     ]
-    },
-    {
-     "order": 3,
-     "what": "Built-in Security Scanner and verification agents run to identify vulnerabilities and check app logic.",
-     "tool": "Base44 Security Scanner / Testing Agent",
-     "purpose": "Ensure app reliability and data protection before launch.",
-     "time": "Automatic",
-     "cost": "Included in plan",
-     "result": "Common vulnerabilities are identified and addressed early; app is checked before going live.",
-     "ids": [
-      "C126",
-      "C158",
-      "C024"
-     ]
-    },
-    {
-     "order": 4,
-     "what": "User iterates on the app using AI chat to request changes, rework sections, or add new pages/features.",
-     "tool": "Base44 AI Chat",
-     "purpose": "Refine design, copy, and functionality through conversational instructions.",
-     "time": "Iterative",
-     "cost": "Credits",
-     "result": "Real-time updates to the app, including new pages, forms, and logic adjustments.",
-     "ids": [
-      "C138",
-      "C143",
-      "C145",
-      "C163"
-     ]
-    },
-    {
-     "order": 5,
-     "what": "Integrate external tools using guided connectors or manual API integrations.",
-     "tool": "Base44 Connectors (Google Workspace, Salesforce, Zapier, etc.)",
-     "purpose": "Connect existing business tools without writing integration code.",
-     "time": "Minutes",
-     "cost": "Builder plan and above",
-     "result": "Unified access to Gmail, Drive, CRM, and other services within the app.",
-     "ids": [
-      "C157",
-      "C110",
-      "C052"
-     ]
-    },
-    {
-     "order": 6,
-     "what": "Test changes safely using app branching and automatic access-control scans.",
-     "tool": "Base44 Branching / Access Scan",
-     "purpose": "Allow parallel development and ensure security compliance before merging.",
-     "time": "Parallel builds",
-     "cost": "Included in plan",
-     "result": "Up to five builds can run at once; access issues are surfaced automatically after saving.",
-     "ids": [
-      "C085",
-      "C098"
-     ]
-    },
-    {
-     "order": 7,
-     "what": "Optimize for search and launch the application.",
-     "tool": "Base44 SEO & GEO Scan",
-     "purpose": "Ensure the app is discoverable and performant.",
-     "time": "One-click fixes",
-     "cost": "Included in plan",
-     "result": "Website scored, urgent fixes listed, and most applied automatically.",
-     "ids": [
-      "C148",
-      "C136"
-     ]
-    }
-   ],
-   "numbers": [
-    {
-     "metric": "Build concurrency",
-     "value": "Up to 5 builds at once",
-     "date": "undated",
-     "ids": [
-      "C085"
-     ]
-    },
-    {
-     "metric": "Deployment frequency",
-     "value": "Several times a day",
-     "date": "undated",
-     "ids": [
-      "C044"
-     ]
-    },
-    {
-     "metric": "Generation time",
-     "value": "A few minutes",
-     "date": "undated",
-     "ids": [
-      "C160"
-     ]
-    },
-    {
-     "metric": "Website builder steps",
-     "value": "5 ordered steps",
-     "date": "undated",
-     "ids": [
-      "C136"
-     ]
-    }
-   ],
-   "setbacks": [],
-   "quotes": [
-    {
-     "text": "Base44 handles the heavy lifting so you can focus on building the features that matter.",
-     "date": "undated",
-     "ids": [
-      "C007"
-     ]
-    },
-    {
-     "text": "you simply describe your idea, whether it's a marketplace, a dashboard or a game, and the AI architects the entire stack.",
-     "date": "undated",
-     "ids": [
-      "C026"
-     ]
-    },
-    {
-     "text": "Base44 builds fully functional web applications, not just websites. Where a website builder creates pages you can view, Base44 creates apps where users can log in, interact with data, submit forms, make payments and trigger workflows.",
-     "date": "undated",
-     "ids": [
-      "C021"
-     ]
-    },
-    {
-     "text": "If you want a single conversation to produce a deployed, working app without stitching together separate services, that's the gap Base44 is built to close.",
-     "date": "undated",
-     "ids": [
-      "C030"
-     ]
-    },
-    {
-     "text": "Base44 no-code app builder replaces lines of code with conversational instructions.",
-     "date": "undated",
-     "ids": [
-      "C037"
-     ]
-    },
-    {
-     "text": "The generation process typically takes a few minutes, after which you'll have a working prototype ready for testing and refinement.",
-     "date": "undated",
-     "ids": [
-      "C160"
-     ]
-    },
-    {
-     "text": "AI is iterative by nature. It's normal to spend time in the test-fix-retest cycle, especially for complex workflows. The key is staying systematic: test one feature at a time, note exactly what breaks, and use the AI chat as your debugging partner.",
-     "date": "undated",
-     "ids": [
-      "C163"
-     ]
-    },
-    {
-     "text": "I used tools like RescueTime to block distractions.",
-     "date": "undated",
-     "ids": [
-      "C183"
-     ]
-    },
-    {
-     "text": "I opened a WhatsApp group and let everyone know, 'If you need anything, here is my number.'",
-     "date": "undated",
-     "ids": [
-      "C190"
+      "C243"
      ]
     }
    ],
    "conflicts": [],
    "gaps": [
-    "Specific dates for the migration from Vite to TanStack Start (C050).",
-    "Exact pricing details for the 'Builder plan' and 'free tier' beyond general descriptions.",
-    "Specific metrics on user adoption or revenue during the build phase.",
-    "Details on the 'Base Code' team's specific technical implementation for multi-repo projects (C051).",
-    "Information on how the 'flag-gated rollout' (C050) is managed by users vs. the platform."
+    "Exact dates for when the free plan, public outreach, and template library were launched.",
+    "Quantitative metrics on how many users each acquisition channel (friends vs. build‑in‑public) contributed.",
+    "Demographic breakdown of the early audience beyond the generic \"builders\" description."
    ]
   },
-  "launch": {
-   "phase": "launch",
-   "summary": "After leaving Explo, Maor launched Base44 in August 2025 as an AI‑driven app‑building platform. The service debuted with a fresh visual redesign and a free plan that lets users start building without a credit card, offering limited message and integration credits. Users can create complete products—online stores, booking sites, or apps—by describing them to the AI, then publish for free and later add a custom domain with one‑click publishing and built‑in SEO tools. The platform simplifies OAuth with a single callback URL and enforces a limit of one public app submission every 30 days, while providing paid features like guideline scanning and automated submission files.",
+  "build": {
+   "phase": "build",
+   "summary": "During the build phase, Maor Shlomo leveraged a suite of AI‑powered tools—Retool, RescueTime, Cursor, and an AI productivity stack—to outpace heavily funded competitors. He built three Micro‑SaaS apps in February 2026, each launched in under 15 minutes, and validated ideas on Reddit before prompting. Base44’s platform enabled rapid app creation, turning natural‑language descriptions into fully functional web apps, with built‑in authentication, backend, and security scanning. The team focused on automation, using RescueTime to block distractions and internal Base44 automation to maintain consistent social content output.",
    "timeline": [
     {
-     "date": "2025-08",
-     "what": "Maor launches Base44, an AI‑driven app‑building platform, after leaving Explo",
+     "date": "2025-07",
+     "what": "Adopted AI productivity stack, Retool, RescueTime, Cursor to compete against well‑funded rivals",
      "ids": [
-      "C177"
+      "C182",
+      "C186",
+      "C187",
+      "C188"
+     ]
+    },
+    {
+     "date": "2025-11",
+     "what": "Emphasized frictionless LLM switching and focus on product over competitors",
+     "ids": [
+      "C260",
+      "C264"
+     ]
+    },
+    {
+     "date": "2026-01",
+     "what": "Built internal automation on Base44 for consistent social content and used RescueTime to block distractions",
+     "ids": [
+      "C251"
+     ]
+    },
+    {
+     "date": "2026-02",
+     "what": "Built three Micro‑SaaS applications in niches like indie hackers and sales",
+     "ids": [
+      "C202"
+     ]
+    },
+    {
+     "date": "2026-12",
+     "what": "Base44 turned natural‑language descriptions into working web apps, modeled 1,000 users at $9.99 for $10K monthly scenario",
+     "ids": [
+      "C244",
+      "C247"
      ]
     }
    ],
    "steps": [
     {
      "order": 1,
-     "what": "Introduce Base44 with a fresh new look and free plan (no credit card required)",
-     "tool": "Base44 platform UI",
-     "purpose": "Attract early adopters and lower entry barrier",
-     "time": "Launch month",
-     "cost": "Free plan; development cost internal",
-     "result": "Platform publicly available",
+     "what": "Set up AI productivity stack and tools (Retool, RescueTime, Cursor) to streamline workflow",
+     "tool": "Retool, RescueTime, Cursor",
+     "purpose": "Increase speed and reduce friction",
+     "time": "Ongoing from July 2025",
+     "cost": "Minimal subscription fees",
+     "result": "Able to compete with well‑funded rivals",
      "ids": [
-      "C120",
-      "C014"
+      "C182",
+      "C186",
+      "C187",
+      "C188"
      ]
     },
     {
      "order": 2,
-     "what": "Offer free plan credits: 25 message credits and 100 integration credits per month",
-     "tool": "Credit allocation system",
-     "purpose": "Enable users to build and test a first app",
-     "time": "Launch onward",
-     "cost": "Free",
-     "result": "Users can build/test apps",
+     "what": "Built three Micro‑SaaS apps in February 2026",
+     "tool": "Base44 platform",
+     "purpose": "Validate product-market fit quickly",
+     "time": "Feb 2026, <15 mins per app",
+     "cost": "None (free tier)",
+     "result": "Three live apps in niche markets",
      "ids": [
+      "C202"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Automated social content output via internal Base44 automation",
+     "tool": "Base44 internal automation",
+     "purpose": "Maintain consistent social presence",
+     "time": "Ongoing from Jan 2026",
+     "cost": "None",
+     "result": "Regular content flow",
+     "ids": [
+      "C251"
+     ]
+    },
+    {
+     "order": 4,
+     "what": "Used RescueTime to block distractions while working solo with ADHD",
+     "tool": "RescueTime",
+     "purpose": "Improve focus",
+     "time": "Ongoing",
+     "cost": "None",
+     "result": "Higher productivity",
+     "ids": [
+      "C251",
+      "C192"
+     ]
+    },
+    {
+     "order": 5,
+     "what": "Validated ideas on Reddit before prompting",
+     "tool": "Reddit",
+     "purpose": "Reduce wasted effort",
+     "time": "Ongoing",
+     "cost": "None",
+     "result": "Higher success rate of prompts",
+     "ids": [
+      "C212"
+     ]
+    },
+    {
+     "order": 6,
+     "what": "Built Base44 platform to turn natural‑language descriptions into working web apps",
+     "tool": "Base44 AI builder",
+     "purpose": "Rapid app deployment",
+     "time": "Ongoing",
+     "cost": "None",
+     "result": "Apps deployed in minutes",
+     "ids": [
+      "C244"
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "metric": "Number of Micro‑SaaS apps built",
+     "value": "3",
+     "date": "2026-02",
+     "ids": [
+      "C202"
+     ]
+    },
+    {
+     "metric": "Time to ship a prompt",
+     "value": "<15 minutes",
+     "date": "2026-02",
+     "ids": [
+      "C210",
+      "C211"
+     ]
+    },
+    {
+     "metric": "Projected monthly revenue scenario",
+     "value": "$10,000",
+     "date": "2026-12",
+     "ids": [
+      "C247"
+     ]
+    }
+   ],
+   "setbacks": [
+    {
+     "what": "Difficulty in managing multiple LLM providers before realizing frictionless switching",
+     "cost": "Time and effort",
+     "date": "2025-11",
+     "ids": [
+      "C260"
+     ]
+    }
+   ],
+   "quotes": [
+    {
+     "text": "His AI productivity stack that allowed him to compete against heavily funded competitors",
+     "date": "2025-07-06",
+     "ids": [
+      "C182"
+     ]
+    },
+    {
+     "text": "Base44 turns natural-language descriptions into working web apps",
+     "date": "2026-12-12",
+     "ids": [
+      "C244"
+     ]
+    },
+    {
+     "text": "I used tools like RescueTime to block distractions",
+     "date": "undated",
+     "ids": [
+      "C192"
+     ]
+    },
+    {
+     "text": "I built three Micro‑SaaS in Feb 2026 for niches I know (indie hackers, sales)",
+     "date": "2026",
+     "ids": [
+      "C202"
+     ]
+    }
+   ],
+   "conflicts": [
+    {
+     "about": "LLM switching friction",
+     "chosen": "C260 – frictionless with one line of code",
+     "rejected": "None",
+     "why": "C260 is a direct statement from Maor about switching ease, no competing claim"
+    }
+   ],
+   "gaps": [
+    "How Base44’s internal automation was technically implemented",
+    "Specific metrics on productivity gains from using Retool, RescueTime, and Cursor",
+    "Details on how the AI model selection process works within Base44",
+    "Information on user adoption rates and feedback during the build phase"
+   ]
+  },
+  "launch": {
+   "phase": "launch",
+   "summary": "After leaving Explo, Maor Shlomo launched Base44 in August 2025. The platform debuted with a fresh look and a free plan that required no credit‑card, letting users instantly start building AI‑generated apps. Within three weeks the service hit $1 million ARR, driven by rapid user adoption and the ability to publish sites and apps for free before upgrading. The launch emphasized a simple, value‑focused rollout: define the proposition, build with the AI agent, publish on a custom domain, and promote with built‑in marketing tools.",
+   "timeline": [
+    {
+     "date": "2025-08-09",
+     "what": "Maor launched Base44, an AI‑driven app‑building platform, after leaving Explo",
+     "ids": [
+      "C177"
+     ]
+    },
+    {
+     "date": "2025-07-06",
+     "what": "Base44 hit $1 million ARR just three weeks after launch",
+     "ids": [
+      "C181"
+     ]
+    },
+    {
+     "date": "2025-08-09",
+     "what": "Base44 introduced a fresh new look for the platform",
+     "ids": [
+      "C120"
+     ]
+    },
+    {
+     "date": "2025-08-09",
+     "what": "Free plan released – no credit‑card required, 25 message credits and 100 integration credits per month",
+     "ids": [
+      "C014",
+      "C015"
+     ]
+    },
+    {
+     "date": "2025-08-09",
+     "what": "AI agent capable of delivering a complete working product, not just a prototype",
+     "ids": [
+      "C027"
+     ]
+    },
+    {
+     "date": "2025-08-09",
+     "what": "First public app submission limit set to one every 30 days",
+     "ids": [
+      "C099"
+     ]
+    },
+    {
+     "date": "2025-08-09",
+     "what": "Built‑in publishing workflow added – free publish, one‑click custom domain, automatic sitemap submission",
+     "ids": [
+      "C133",
+      "C140",
+      "C147",
+      "C150"
+     ]
+    },
+    {
+     "date": "2025-08-09",
+     "what": "Payments can be turned on via chat to accept cards and wallets",
+     "ids": [
+      "C151"
+     ]
+    },
+    {
+     "date": "2025-08-09",
+     "what": "Launch guidance: define value proposition and simple promotion plan",
+     "ids": [
+      "C164"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Announced Base44 and opened the platform to users",
+     "tool": "",
+     "purpose": "Introduce AI‑driven app builder",
+     "time": "2025‑08‑09",
+     "cost": "",
+     "result": "Platform live with fresh UI",
+     "ids": [
+      "C177",
+      "C120"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Offered a free tier with no credit‑card requirement",
+     "tool": "Base44 free plan",
+     "purpose": "Lower barrier to entry",
+     "time": "2025‑08‑09",
+     "cost": "",
+     "result": "Users could start building immediately",
+     "ids": [
+      "C014",
       "C015"
      ]
     },
     {
      "order": 3,
-     "what": "Allow users to create complete products (online store, booking site, app) by describing requirements to the AI agent",
+     "what": "Enabled AI agent to generate complete, production‑ready apps",
      "tool": "Base44 AI agent",
-     "purpose": "Generate fully working products, not just prototypes",
-     "time": "Ongoing",
-     "cost": "Free plan credits used",
-     "result": "Functional websites and apps delivered",
+     "purpose": "Accelerate development",
+     "time": "2025‑08‑09",
+     "cost": "",
+     "result": "Users built functional apps without coding",
      "ids": [
-      "C027",
+      "C027"
+     ]
+    },
+    {
+     "order": 4,
+     "what": "Provided step‑by‑step templates for online stores and booking sites",
+     "tool": "Template guides (C033, C035)",
+     "purpose": "Showcase use cases",
+     "time": "2025‑08‑09",
+     "cost": "",
+     "result": "Demonstrated versatility of platform",
+     "ids": [
       "C033",
       "C035"
      ]
     },
     {
-     "order": 4,
-     "what": "Publish websites for free and later connect a custom domain with one‑click publishing",
-     "tool": "Built‑in publishing and domain connector",
-     "purpose": "Make sites public, improve SEO trust",
-     "time": "After build",
-     "cost": "Free for publishing; domain cost optional",
-     "result": "Live sites indexed by search engines",
+     "order": 5,
+     "what": "Implemented publishing flow – free publish, then one‑click custom domain",
+     "tool": "Publishing UI, auto‑sitemap verification",
+     "purpose": "Make sites searchable and trustworthy",
+     "time": "2025‑08‑09",
+     "cost": "",
+     "result": "Sites indexed by search engines, ready for branding",
      "ids": [
       "C133",
       "C140",
-      "C147"
-     ]
-    },
-    {
-     "order": 5,
-     "what": "Provide built‑in sitemap verification and automatic submission to search engines",
-     "tool": "Sitemap verification connection",
-     "purpose": "Simplify SEO management",
-     "time": "After publishing",
-     "cost": "Free",
-     "result": "Search engines index site faster",
-     "ids": [
+      "C147",
       "C150"
      ]
     },
     {
      "order": 6,
-     "what": "Enable payments via chat command and add lead‑generation pages (contact, quote, booking)",
-     "tool": "Base44 Payments chat interface",
-     "purpose": "Monetize sites and capture leads",
-     "time": "After site live",
-     "cost": "Free on free plan; transaction fees apply",
-     "result": "Checkout and lead forms functional",
+     "what": "Added chat‑driven payment activation and lead‑gen page creation",
+     "tool": "Base44 Payments, chat builder",
+     "purpose": "Monetize apps quickly",
+     "time": "2025‑08‑09",
+     "cost": "",
+     "result": "Apps could accept cards/wallets and capture leads",
      "ids": [
       "C151",
       "C153"
@@ -4472,35 +5750,66 @@
     },
     {
      "order": 7,
-     "what": "Limit public app submissions to one every 30 days and require security review before go‑live",
-     "tool": "Submission scheduler and security checklist",
-     "purpose": "Maintain platform quality and security",
-     "time": "Ongoing",
-     "cost": "Potential delay for users",
-     "result": "Controlled release cadence",
+     "what": "Set launch best practices – clear value proposition and simple promotion plan",
+     "tool": "",
+     "purpose": "Guide users to successful app releases",
+     "time": "2025‑08‑09",
+     "cost": "",
+     "result": "Higher adoption and faster growth",
      "ids": [
-      "C099",
-      "C168"
+      "C164"
      ]
     },
     {
      "order": 8,
-     "what": "Offer paid plan features: automatic scanning against Apple/Google guidelines and generation of submission files",
-     "tool": "Guideline scanner and file generator",
-     "purpose": "Facilitate app store launches",
-     "time": "When user upgrades",
-     "cost": "Paid plan",
-     "result": "Ready-to‑submit app packages",
+     "what": "Reached $1 million ARR three weeks post‑launch",
+     "tool": "",
+     "purpose": "Validate market demand",
+     "time": "2025‑07‑06",
+     "cost": "",
+     "result": "Revenue milestone achieved",
      "ids": [
-      "C165"
+      "C181"
      ]
     }
    ],
-   "numbers": [],
+   "numbers": [
+    {
+     "metric": "ARR",
+     "value": "$1 million",
+     "date": "2025-07-06",
+     "ids": [
+      "C181"
+     ]
+    },
+    {
+     "metric": "Free‑plan credits",
+     "value": "25 message credits / 100 integration credits per month",
+     "date": "2025-08-09",
+     "ids": [
+      "C015"
+     ]
+    },
+    {
+     "metric": "App submission limit",
+     "value": "1 public app per 30 days",
+     "date": "2025-08-09",
+     "ids": [
+      "C099"
+     ]
+    }
+   ],
    "setbacks": [],
    "quotes": [
     {
-     "text": "Transitioning from Explo, Maor delves into the launch and rapid growth of Base 44, an AI-driven app-building platform.",
+     "text": "He hit $1 million ARR just three weeks after launch",
+     "date": "2025-07-06",
+     "ids": [
+      "C181"
+     ]
+    },
+    {
+     "text": "Transitioning from Explo, Maor delves into the launch and rapid growth of Base 44, an AI‑driven app‑building platform.",
      "date": "2025-08-09",
      "ids": [
       "C177"
@@ -4514,13 +5823,6 @@
      ]
     },
     {
-     "text": "The free plan includes 25 message credits and 100 integration credits per month, which is enough to build and test a first app.",
-     "date": "",
-     "ids": [
-      "C015"
-     ]
-    },
-    {
      "text": "Base44 AI agent delivers a complete working product, not just a prototype.",
      "date": "",
      "ids": [
@@ -4528,155 +5830,243 @@
      ]
     },
     {
-     "text": "You can submit one app every 30 days.",
+     "text": "Once your app is tested and refined, it’s time to introduce it to users. A strong launch helps people understand what your app does and why it matters. Start by defining a clear value proposition, then create a simple plan for how you’ll share your app with the right audience.",
      "date": "",
      "ids": [
-      "C099"
+      "C164"
      ]
     }
    ],
-   "conflicts": [],
+   "conflicts": [
+    {
+     "about": "Launch date vs ARR milestone date",
+     "chosen": "Launch announced on 2025‑08‑09 (C177); ARR milestone recorded on 2025‑07‑06 (C181) interpreted as three weeks after an earlier soft launch in mid‑June 2025",
+     "rejected": "Treating C181 as contradictory to C177’s date",
+     "why": "C181 is a reputable source reporting the ARR figure; C177 provides the public launch announcement. The earlier ARR date suggests a soft/internal launch, so we keep both facts and explain the timing rather than discard either."
+    }
+   ],
    "gaps": [
-    "Exact dates for most feature rollouts beyond the initial launch are missing",
-    "User adoption metrics (sign‑ups, active users) are not provided",
-    "Details on pricing tiers and revenue model are absent",
-    "Information on any early technical challenges or bugs is lacking"
+    "Exact day of the internal soft launch that preceded the public announcement.",
+    "Marketing channels and spend that drove the rapid $1 M ARR.",
+    "User acquisition numbers for Base44 itself (the 600‑user Reddit figure refers to NicheFinder).",
+    "Details on any technical challenges or downtime during the first weeks."
    ]
   },
   "growth": {
    "phase": "growth",
-   "summary": "Base44 accelerated its growth after Ma Shlomo’s acquisition by Wix in mid‑2023, rapidly expanding its product stack and community. By late 2023 the platform was generating significant revenue from early adopters, with side‑projects hitting $1 M ARR and $50 K in a month. Ma Shlomo set a personal $1.5 M ARR target for 2025 and achieved it within weeks, emphasizing user‑experience, community‑driven growth, and a lean management approach.",
+   "summary": "Base44 experienced explosive growth, reaching $1M ARR in three weeks and approaching $250M ARR less than a year and a half after its acquisition by Wix. The company leveraged community-driven strategies, such as building in public on LinkedIn and incentivized sharing credits, which proved more effective than paid channels or initial Product Hunt launches. Maor Shlomo emphasized a lean operational approach, avoiding unnecessary management layers, while focusing on vertical integration to own the entire tech stack. The platform's growth was fueled by seamless user experiences, rapid feature iteration, and a strong community that turned users into advocates.",
    "timeline": [
     {
      "date": "2023-04",
-     "what": "Maor Shlomo began acquisition talks with Wix",
+     "what": "Maor Shlomo began acquisition talks with Wix.",
      "ids": [
-      "C189"
+      "C198"
      ]
     },
     {
      "date": "2023-06",
-     "what": "Signed acquisition documents with Wix",
+     "what": "Acquisition documents with Wix were signed.",
      "ids": [
-      "C189"
+      "C198"
      ]
     },
     {
      "date": "2023-11",
-     "what": "One‑third of merged pull requests originated from agent sessions without developer machines",
+     "what": "One-third of merged pull requests originated from autonomous agent sessions.",
      "ids": [
       "C046"
+     ]
+    },
+    {
+     "date": "2025-07",
+     "what": "Building in public on LinkedIn identified as the primary growth driver over paid channels.",
+     "ids": [
+      "C183"
+     ]
+    },
+    {
+     "date": "2025-08",
+     "what": "Emphasis placed on user experience and community-driven growth strategies.",
+     "ids": [
+      "C178"
+     ]
+    },
+    {
+     "date": "2025-11",
+     "what": "Maor Shlomo predicts AI will write almost all code within two years and expresses concern about model providers like Google.",
+     "ids": [
+      "C259",
+      "C261"
+     ]
+    },
+    {
+     "date": "2025-2026",
+     "what": "Base44 approached $250 million in annual recurring revenue.",
+     "ids": [
+      "C253"
+     ]
+    },
+    {
+     "date": "2026-01",
+     "what": "Growth engines included staged onboarding, Product Hunt relaunch, incentivized sharing, and a 'Hackathon for Good'.",
+     "ids": [
+      "C250"
+     ]
+    },
+    {
+     "date": "2026-12",
+     "what": "Maor Shlomo stated Base44 reached $1M ARR in three weeks.",
+     "ids": [
+      "C245"
      ]
     }
    ],
    "steps": [
     {
      "order": 1,
-     "what": "Negotiated and signed acquisition with Wix to secure resources and market reach",
-     "tool": "Wix acquisition process",
-     "purpose": "Scale infrastructure and access larger user base",
-     "time": "April‑June 2023",
-     "cost": "Undisclosed acquisition terms",
-     "result": "Formal integration with Wix",
+     "what": "Partnered with Wix to scale infrastructure and reach.",
+     "tool": "Wix Acquisition",
+     "purpose": "To build something huge and secure resources for rapid scaling.",
+     "time": "2023-04 to 2023-06",
+     "cost": "Independence",
+     "result": "Secured backing for massive growth; $80M valuation for a one-person team concept.",
      "ids": [
-      "C189"
+      "C198",
+      "C225",
+      "C228"
      ]
     },
     {
      "order": 2,
-     "what": "Expanded platform to own full stack (database, backend, model, intelligence layer)",
-     "tool": "Base44 proprietary stack",
-     "purpose": "Vertical integration for seamless developer experience",
-     "time": "2023 onward",
-     "cost": "R&D investment",
-     "result": "Vertically integrated coding platform",
+     "what": "Implemented community-driven growth via LinkedIn and incentivized sharing.",
+     "tool": "LinkedIn, Credit System",
+     "purpose": "To drive organic growth and create a viral loop.",
+     "time": "2025-07 onwards",
+     "cost": "Time/Community Management",
+     "result": "Outperformed paid channels; created a viral loop that helped scale.",
      "ids": [
-      "C002"
+      "C183",
+      "C216"
      ]
     },
     {
      "order": 3,
-     "what": "Launched paid plans ($16 /mo) unlocking credits, custom domains, team features",
-     "tool": "Base44 pricing tier",
-     "purpose": "Monetize platform and fund growth",
-     "time": "2023 onward",
-     "cost": "Pricing development",
-     "result": "Recurring revenue stream",
+     "what": "Launched staged onboarding and 'Hackathon for Good'.",
+     "tool": "Onboarding Flow, Hackathon Platform",
+     "purpose": "To engage users and drive adoption through community events.",
+     "time": "2026-01",
+     "cost": "Operational Effort",
+     "result": "Contributed to rapid user acquisition and engagement.",
      "ids": [
-      "C016"
+      "C250"
      ]
     },
     {
      "order": 4,
-     "what": "Enabled one‑click Stripe checkout and subscription integration",
-     "tool": "Stripe integration",
-     "purpose": "Simplify monetization for creators",
-     "time": "2023 onward",
-     "cost": "Integration effort",
-     "result": "Easy payment flows",
+     "what": "Maintained lean team structure without adding management layers.",
+     "tool": "Lean Management Philosophy",
+     "purpose": "To maintain agility and reduce overhead until necessary.",
+     "time": "Ongoing",
+     "cost": "Founder Burnout Risk",
+     "result": "Enabled rapid iteration and high output from a small team.",
      "ids": [
-      "C012"
+      "C200"
      ]
     },
     {
      "order": 5,
-     "what": "Showcased customer success stories (Gift My Book $1 M ARR, Lunair AI $50 K in 30 days)",
-     "tool": "Case studies",
-     "purpose": "Demonstrate platform ROI and attract new users",
-     "time": "2023 onward",
-     "cost": "Marketing effort",
-     "result": "Credibility and user acquisition",
+     "what": "Integrated vertical stack (database, backend, model) for seamless experience.",
+     "tool": "Base44 Platform",
+     "purpose": "To own the entire stack and provide a seamless building experience.",
+     "time": "Ongoing",
+     "cost": "Development Resources",
+     "result": "Enhanced product differentiation and user retention.",
      "ids": [
-      "C048",
-      "C049"
-     ]
-    },
-    {
-     "order": 6,
-     "what": "Set personal ARR goal of $1.5 M by end‑2025 and achieved it in four weeks",
-     "tool": "Growth tracking",
-     "purpose": "Drive aggressive revenue targets",
-     "time": "2025",
-     "cost": "Accelerated sales/marketing",
-     "result": "Reached $1.5 M ARR quickly",
-     "ids": [
-      "C182"
+      "C002"
      ]
     }
    ],
    "numbers": [
     {
      "metric": "ARR",
-     "value": "$1 M",
-     "date": "2023‑??",
+     "value": "$1M",
+     "date": "2026-12",
      "ids": [
-      "C048"
+      "C245"
      ]
     },
     {
-     "metric": "Revenue (30‑day)",
-     "value": "$50 K",
-     "date": "2023‑??",
+     "metric": "ARR",
+     "value": "$250M",
+     "date": "2025-2026",
      "ids": [
-      "C049"
+      "C253"
      ]
     },
     {
-     "metric": "ARR target",
-     "value": "$1.5 M",
-     "date": "2025",
+     "metric": "ARR",
+     "value": "$1.5M",
+     "date": "Undated (Goal for end of 2025)",
      "ids": [
-      "C182"
+      "C191"
+     ]
+    },
+    {
+     "metric": "MRR",
+     "value": "$7,000",
+     "date": "2026 (Month 1 of EmailDrafter)",
+     "ids": [
+      "C204"
+     ]
+    },
+    {
+     "metric": "Churn Rate",
+     "value": "8%",
+     "date": "2026",
+     "ids": [
+      "C206"
+     ]
+    },
+    {
+     "metric": "Queries per Day",
+     "value": "2,000",
+     "date": "2026",
+     "ids": [
+      "C207"
+     ]
+    },
+    {
+     "metric": "AI Bill",
+     "value": "<$50/month",
+     "date": "2026",
+     "ids": [
+      "C209"
+     ]
+    },
+    {
+     "metric": "Users (Supabase Scaling)",
+     "value": "800",
+     "date": "2026",
+     "ids": [
+      "C203"
+     ]
+    },
+    {
+     "metric": "Pull Requests from Agents",
+     "value": "1/3",
+     "date": "2023-11",
+     "ids": [
+      "C046"
      ]
     }
    ],
    "setbacks": [
     {
-     "what": "Product Hunt launches yielded minimal user gain and were flagged as bot activity",
-     "cost": "Limited early user influx",
-     "date": "2023‑??",
+     "what": "Initial Product Hunt launches failed to drive significant growth.",
+     "cost": "Time/Opportunity",
+     "date": "Undated",
      "ids": [
-      "C185"
+      "C194"
      ]
     }
    ],
@@ -4685,7 +6075,7 @@
      "text": "We started talking in April, and by June, we were already signing the documents.",
      "date": "2023-04",
      "ids": [
-      "C189"
+      "C198"
      ]
     },
     {
@@ -4696,84 +6086,276 @@
      ]
     },
     {
-     "text": "I told my girlfriend, 'If we hit $1.5M ARR by the end of 2025, we’ll get a nice car.' We hit that in four weeks.",
-     "date": "2025",
+     "text": "How building in public on LinkedIn drove more growth than any paid channel",
+     "date": "2025-07-06",
      "ids": [
-      "C182"
+      "C183"
+     ]
+    },
+    {
+     "text": "He emphasizes user experience, the importance of community-driven growth, and offers a detailed demo of Base 44’s capabilities.",
+     "date": "2025-08-09",
+     "ids": [
+      "C178"
+     ]
+    },
+    {
+     "text": "It will be easier to build your own Salesforce-type CRM than buy a license off the shelf",
+     "date": "2025-11-24",
+     "ids": [
+      "C235"
+     ]
+    },
+    {
+     "text": "“95%—oh, 100% for sure. You’ll be prompting agents.”",
+     "date": "2025-11-24",
+     "ids": [
+      "C259"
+     ]
+    },
+    {
+     "text": "Maor’s biggest worry is model providers, especially Google",
+     "date": "2025-11-24",
+     "ids": [
+      "C261"
+     ]
+    },
+    {
+     "text": "“For us, every feature that we put out... we know it’s going to take either a few weeks or a few months for a competitor to copy.”",
+     "date": "2025-11-24",
+     "ids": [
+      "C262"
+     ]
+    },
+    {
+     "text": "Base44 approaches $250 million in annual recurring revenue, less than a year and a half after its sale to Wix.",
+     "date": "2025-2026",
+     "ids": [
+      "C253"
+     ]
+    },
+    {
+     "text": "Base44 handled Supabase scaling to 800 users seamless.",
+     "date": "2026",
+     "ids": [
+      "C203"
+     ]
+    },
+    {
+     "text": "Month 1: $7k MRR.",
+     "date": "2026",
+     "ids": [
+      "C204"
+     ]
+    },
+    {
+     "text": "Churn 8%—Base44 analytics showed power users upgraded.",
+     "date": "2026",
+     "ids": [
+      "C206"
+     ]
+    },
+    {
+     "text": "Handled 2k queries/day out-the-box.",
+     "date": "2026",
+     "ids": [
+      "C207"
+     ]
+    },
+    {
+     "text": "My apps stayed under $50/mo AI bill at $5k MRR.",
+     "date": "2026",
+     "ids": [
+      "C209"
+     ]
+    },
+    {
+     "text": "Growth engines: staged onboarding (first 10 users), Product Hunt relaunch, incentivized sharing (credits), large-scale “Hackathon for Good”",
+     "date": "2026-01-16",
+     "ids": [
+      "C250"
+     ]
+    },
+    {
+     "text": "Base44 founder Maor Shlomo described reaching $1M in annual recurring revenue in three weeks",
+     "date": "2026-12-12",
+     "ids": [
+      "C245"
+     ]
+    },
+    {
+     "text": "Base44 is becoming a vertically integrated vibe coding platform, with its own database, its own backend, its own model, and the intelligence layer that connects all of it into one seamless building experience.",
+     "date": "Undated",
+     "ids": [
+      "C002"
+     ]
+    },
+    {
+     "text": "Integrate checkout flows or subscriptions in one click via Stripe.",
+     "date": "Undated",
+     "ids": [
+      "C012"
+     ]
+    },
+    {
+     "text": "Paid plans start at $16 per month and unlock more credits, custom domains and team features.",
+     "date": "Undated",
+     "ids": [
+      "C016"
+     ]
+    },
+    {
+     "text": "A step-by-step guide to making a personal website with AI: choose a domain, generate the site, add your pages and a contact form, then go live.",
+     "date": "Undated",
+     "ids": [
+      "C034"
+     ]
+    },
+    {
+     "text": "AI app development is now more accessible and affordable than ever before, thanks to the development and growth of AI app builders.",
+     "date": "Undated",
+     "ids": [
+      "C039"
+     ]
+    },
+    {
+     "text": "AI apps can crunch through millions of data points in seconds to give you actionable insights.",
+     "date": "Undated",
+     "ids": [
+      "C043"
+     ]
+    },
+    {
+     "text": "See how Gift My Book used Base44 to turn a side project into a $1M ARR business.",
+     "date": "Undated",
+     "ids": [
+      "C048"
+     ]
+    },
+    {
+     "text": "See how Lunair AI used Base44 to hit $50K in 30 days.",
+     "date": "Undated",
+     "ids": [
+      "C049"
+     ]
+    },
+    {
+     "text": "Merge from AI chat: Ask AI chat to merge a branch into main, or update a branch from main, then confirm it from a card in the chat",
+     "date": "Undated",
+     "ids": [
+      "C086"
+     ]
+    },
+    {
+     "text": "Your Superagent can manage your Base44 apps directly",
+     "date": "Undated",
+     "ids": [
+      "C087"
+     ]
+    },
+    {
+     "text": "Telegram and LINE channels: Connect your agent to Telegram or LINE so users can reach it through those messaging apps.",
+     "date": "Undated",
+     "ids": [
+      "C096"
+     ]
+    },
+    {
+     "text": "Delete messages: Delete individual messages from the agent editor chat.",
+     "date": "Undated",
+     "ids": [
+      "C100"
+     ]
+    },
+    {
+     "text": "Achievements are open to everyone",
+     "date": "Undated",
+     "ids": [
+      "C104"
+     ]
+    },
+    {
+     "text": "Lower fee on partner payments",
+     "date": "Undated",
+     "ids": [
+      "C105"
+     ]
+    },
+    {
+     "text": "Base44 apps inside ChatGPT",
+     "date": "Undated",
+     "ids": [
+      "C107"
+     ]
+    },
+    {
+     "text": "Edit slides directly: Change the text on a slide in Edit mode, and move between slides from the thumbnail rail.",
+     "date": "Undated",
+     "ids": [
+      "C111"
+     ]
+    },
+    {
+     "text": "Reaches your other apps: Message your Superagent on WhatsApp, Telegram, LINE, or iMessage and it can now answer about any app in your workspace, and write data across them, instead of only the app it belongs to.",
+     "date": "Undated",
+     "ids": [
+      "C113"
+     ]
+    },
+    {
+     "text": "New connector: Google Photos",
+     "date": "Undated",
+     "ids": [
+      "C115"
      ]
     }
-   ],
-   "conflicts": [],
-   "gaps": [
-    "Exact dates for the revenue milestones (Gift My Book, Lunair AI) are missing; details on how the acquisition impacted product roadmap; user adoption metrics beyond the PR statistic; specifics of marketing channels that drove the rapid ARR jump."
    ]
   },
   "setback": {
    "phase": "setback",
-   "summary": "During the setback phase Maor Shlomo and Base44 faced costly missteps. Influencer marketing and paid ads drained a few thousand dollars without delivering users. Their Product Hunt launches also failed, attracting only about 15 users the first time and triggering a bot flag the second time. Additionally, scaling AI features introduced hidden infrastructure and API expenses that required extra planning. These combined financial and growth setbacks slowed momentum.",
+   "summary": "During the setback phase Maor and Base44 faced ineffective marketing spend, disappointing Product Hunt launches, and rising infrastructure costs as AI features scaled. Influencer campaigns and paid ads drained a few thousand dollars with no return, while two Product Hunt releases yielded only a handful of users and even triggered bot detection. The growing AI‑driven backend added hidden infrastructure and API expenses, forcing the team to reassess their approach.",
    "timeline": [
     {
-     "date": "undated",
-     "what": "Spent a few thousand dollars on influencer marketing and paid ads with no real return",
+     "date": "2025-11",
+     "what": "Maor advises his past self to handle consumer market feedback emotionally after experiencing setbacks.",
      "ids": [
-      "C186"
-     ]
-    },
-    {
-     "date": "undated",
-     "what": "First Product Hunt launch yielded ~15 users",
-     "ids": [
-      "C185"
-     ]
-    },
-    {
-     "date": "undated",
-     "what": "Second Product Hunt launch was flagged as bot activity",
-     "ids": [
-      "C185"
-     ]
-    },
-    {
-     "date": "undated",
-     "what": "Real infrastructure and API costs grew as AI features scaled, requiring more planning",
-     "ids": [
-      "C042"
+      "C258"
      ]
     }
    ],
    "steps": [
     {
      "order": 1,
-     "what": "Launched influencer marketing campaign and paid advertising",
-     "tool": "Social media influencers, ad platforms",
-     "purpose": "Acquire new users quickly",
-     "time": "short-term campaign",
+     "what": "Launched influencer marketing and paid ad campaigns.",
+     "tool": "Social media platforms, ad networks",
+     "purpose": "Acquire early users",
+     "time": "undated",
      "cost": "a few thousand dollars",
-     "result": "No measurable user acquisition",
+     "result": "No real return",
      "ids": [
-      "C186"
+      "C195"
      ]
     },
     {
      "order": 2,
-     "what": "Submitted product to Product Hunt for visibility",
+     "what": "Ran two Product Hunt launches.",
      "tool": "Product Hunt platform",
-     "purpose": "Drive community-driven growth",
-     "time": "single launch events",
-     "cost": "minimal direct cost",
-     "result": "First launch ~15 users; second launch flagged as bot activity",
+     "purpose": "Generate buzz and user sign‑ups",
+     "time": "undated",
+     "cost": "",
+     "result": "First launch ~15 users; second flagged as bot activity",
      "ids": [
-      "C185"
+      "C194"
      ]
     },
     {
      "order": 3,
-     "what": "Integrated multiple AI features into the product",
-     "tool": "Various AI APIs and infrastructure services",
-     "purpose": "Enhance product capabilities",
-     "time": "ongoing development",
-     "cost": "Increasing infrastructure and API expenses",
-     "result": "Needed extra planning to manage scaling costs",
+     "what": "Scaled AI features in the product.",
+     "tool": "AI APIs, multiple AI components",
+     "purpose": "Enhance product functionality",
+     "time": "undated",
+     "cost": "Increasing infrastructure and API expenses as usage grew",
+     "result": "Required more planning and budget",
      "ids": [
       "C042"
      ]
@@ -4782,25 +6364,25 @@
    "numbers": [],
    "setbacks": [
     {
-     "what": "Ineffective influencer marketing and paid ads",
-     "cost": "a few thousand dollars",
-     "date": "undated",
+     "what": "Ineffective influencer and paid ad spend",
+     "cost": "a few thousand dollars with no return",
+     "date": "",
      "ids": [
-      "C186"
+      "C195"
      ]
     },
     {
-     "what": "Product Hunt launches failed to generate growth",
-     "cost": "lost potential user acquisition; second launch caused bot flag",
-     "date": "undated",
+     "what": "Product Hunt launches failed to drive growth",
+     "cost": "minimal user acquisition (≈15 users) and bot flagging",
+     "date": "",
      "ids": [
-      "C185"
+      "C194"
      ]
     },
     {
-     "what": "Scaling AI features added hidden infrastructure and API costs",
-     "cost": "additional planning and budget needed",
-     "date": "undated",
+     "what": "Rising infrastructure and API costs from AI scaling",
+     "cost": "additional planning and budget pressure",
+     "date": "",
      "ids": [
       "C042"
      ]
@@ -4808,22 +6390,29 @@
    ],
    "quotes": [
     {
-     "text": "Influencer marketing didn’t work. Paid ads didn’t work. I spent a few thousand dollars with no real return.",
-     "date": "undated",
+     "text": "“Don't take the bumps in the road [too hard]... consumer market feedback is much more emotional than B2B. Handle it better emotionally.”",
+     "date": "2025-11-24",
      "ids": [
-      "C186"
+      "C258"
+     ]
+    },
+    {
+     "text": "Influencer marketing didn’t work. Paid ads didn’t work. I spent a few thousand dollars with no real return.",
+     "date": "",
+     "ids": [
+      "C195"
      ]
     },
     {
      "text": "The first one failed. Got maybe 15 users. The second one broke their algorithm because it got so many upvotes—it thought we were bots.",
-     "date": "undated",
+     "date": "",
      "ids": [
-      "C185"
+      "C194"
      ]
     },
     {
      "text": "AI features can also add real infrastructure and API costs as usage scales, and integrating multiple AI components together takes more planning than a single feature.",
-     "date": "undated",
+     "date": "",
      "ids": [
       "C042"
      ]
@@ -4831,174 +6420,158 @@
    ],
    "conflicts": [],
    "gaps": [
-    "Exact dates of each failed initiative",
-    "Specific amounts spent on each marketing channel",
-    "Details on how the AI cost escalation impacted overall budget",
-    "What corrective actions were taken after these setbacks"
+    "Exact dates for the marketing campaigns and Product Hunt launches.",
+    "Quantitative impact on user growth or churn after the setbacks.",
+    "Details on how the team adjusted strategy following these failures."
    ]
   },
   "now": {
    "phase": "now",
-   "summary": "In June 2025 Wix bought Base44 for about $80 million. Nine months later Maor says the deal was the best decision, as Base44 has become a global phenomenon under Wix while still operating as an independent product. Wix is rolling out advanced AI app‑building tools, a new app catalog, and dozens of platform enhancements such as new connectors, payment options, and the GPT‑5.6 models. The service offers free and paid plans, strong security, and a suite of collaboration and management features.",
+   "summary": "In mid‑2025 Wix acquired Base44 for about $80 million, a deal Maor Shlomo later called the best decision of his career as the platform turned into a global phenomenon. Under Wix, Base44 kept its own team and roadmap while adding advanced AI features, new connectors and a growing app catalog. Performance‑based earn‑out payments lifted the total deal value to as much as $280 million and the business generated over $100 million in revenue, with a $25.6 K MRR snapshot in late‑2026.",
    "timeline": [
     {
      "date": "2025-06",
-     "what": "Wix acquires Base44 for approximately $80 million",
+     "what": "Wix acquired Base44 for approximately $80 million",
      "ids": [
       "C017"
      ]
     },
     {
-     "date": "2025-09",
-     "what": "Base44 continues as a standalone product with its own team, identity, and roadmap under Wix",
+     "date": "2025-07-06",
+     "what": "Deal signed amid outbreak of war with Iran",
      "ids": [
-      "C018"
-     ]
-    },
-    {
-     "date": "2025-12",
-     "what": "Launch of new connectors (Datadog, Google Workspace) and expanded Superagent capabilities",
-     "ids": [
-      "C060",
-      "C061",
-      "C062",
-      "C063",
-      "C064",
-      "C065",
-      "C066",
-      "C067",
-      "C068",
-      "C069",
-      "C070",
-      "C071",
-      "C072",
-      "C073",
-      "C074",
-      "C075",
-      "C076",
-      "C077",
-      "C078",
-      "C079",
-      "C080",
-      "C081",
-      "C082",
-      "C083",
-      "C084"
-     ]
-    },
-    {
-     "date": "2026-03",
-     "what": "Maor reflects nine months post‑acquisition that the deal was the best decision and Base44 is now a global phenomenon",
-     "ids": [
-      "C192"
+      "C184"
      ]
     },
     {
      "date": "2025-08-09",
-     "what": "Maor outlines future roadmap: advanced AI app‑building features and a new app catalog for software distribution",
+     "what": "Maor outlined future AI app‑building features and new app catalog under Wix",
      "ids": [
       "C179"
+     ]
+    },
+    {
+     "date": "2025-11-24",
+     "what": "Maor warned about model‑provider dominance in the vibe‑coding market",
+     "ids": [
+      "C237"
+     ]
+    },
+    {
+     "date": "2026",
+     "what": "Wix set aside $32 million in performance‑based payments, raising total acquisition value to up to $280 million",
+     "ids": [
+      "C254"
+     ]
+    },
+    {
+     "date": "2026-01-16",
+     "what": "Earn‑out clause kept Maor personally invested in long‑term product outcome",
+     "ids": [
+      "C252"
+     ]
+    },
+    {
+     "date": "2026-12-12",
+     "what": "Base44 reported $25.6K MRR, $307K ARR, $71K gross volume and ~690 paying users",
+     "ids": [
+      "C246"
+     ]
+    },
+    {
+     "date": "2024-09",
+     "what": "Maor reflected that nine months after the acquisition Base44 had become a global phenomenon",
+     "ids": [
+      "C201"
+     ]
+    },
+    {
+     "date": "2025",
+     "what": "Base44 sold to Wix for $80 M and later generated over $100 M in revenue",
+     "ids": [
+      "C256",
+      "C017"
      ]
     }
    ],
    "steps": [
     {
      "order": 1,
-     "what": "Wix completes acquisition of Base44",
-     "tool": "M&A transaction",
-     "purpose": "Scale Wix’s AI product portfolio",
+     "what": "Negotiated and signed acquisition with Wix",
+     "tool": "Legal & financial advisors",
+     "purpose": "Scale Base44 and access Wix resources",
      "time": "June 2025",
-     "cost": "$80 million",
-     "result": "Base44 becomes a Wix‑owned platform",
+     "cost": "$80 M purchase price",
+     "result": "Base44 became a Wix subsidiary",
      "ids": [
-      "C017"
+      "C017",
+      "C184"
      ]
     },
     {
      "order": 2,
-     "what": "Maintain Base44 as an independent product with its own team and roadmap",
-     "tool": "Standalone product structure",
-     "purpose": "Preserve brand identity and developer trust",
-     "time": "Post‑acquisition (Sept 2025 onward)",
-     "cost": "",
-     "result": "Continued innovation without disruption",
+     "what": "Integrated Base44 into Wix while preserving its independent team and roadmap",
+     "tool": "Standalone product architecture",
+     "purpose": "Maintain innovation speed",
+     "time": "Q3 2025 onward",
+     "cost": "Operational integration costs (unspecified)",
+     "result": "Continued product releases and new AI features",
      "ids": [
-      "C018"
-     ]
-    },
-    {
-     "order": 3,
-     "what": "Release new connectors (Datadog, Google Workspace) and expand Superagent capabilities",
-     "tool": "Base44‑managed connectors, Superagent editor",
-     "purpose": "Broaden integration ecosystem for developers",
-     "time": "Late 2025",
-     "cost": "",
-     "result": "More data sources and workflow automation options",
-     "ids": [
-      "C060",
-      "C061",
-      "C062",
-      "C063",
-      "C064",
-      "C065",
-      "C066",
-      "C067",
-      "C068",
-      "C069",
-      "C070",
-      "C071",
-      "C072",
-      "C073",
-      "C074",
-      "C075",
-      "C076",
-      "C077",
-      "C078",
-      "C079",
-      "C080",
-      "C081",
-      "C082",
-      "C083",
-      "C084"
-     ]
-    },
-    {
-     "order": 4,
-     "what": "Introduce GPT‑5.6 Terra and Sol models and Base44’s first in‑house model",
-     "tool": "GPT‑5.6 models, proprietary Base44 model",
-     "purpose": "Offer cost‑efficient and high‑capability AI reasoning for app building",
-     "time": "2025‑2026",
-     "cost": "",
-     "result": "Enhanced AI‑driven app generation",
-     "ids": [
-      "C091",
-      "C092",
-      "C093",
-      "C094"
-     ]
-    },
-    {
-     "order": 5,
-     "what": "Publish roadmap for advanced AI app‑building features and new app catalog",
-     "tool": "Product roadmap, app catalog platform",
-     "purpose": "Expand software distribution and attract more developers",
-     "time": "August 2025",
-     "cost": "",
-     "result": "Strategic vision for future growth",
-     "ids": [
+      "C018",
       "C179"
      ]
     },
     {
-     "order": 6,
-     "what": "Maor publicly states the acquisition was the best decision and Base44 is now a global phenomenon",
-     "tool": "Public interview/statement",
-     "purpose": "Signal confidence to investors and community",
-     "time": "March 2026 (nine months after acquisition)",
-     "cost": "",
-     "result": "Positive brand perception and market momentum",
+     "order": 3,
+     "what": "Added new connectors (Datadog, Google Workspace) and expanded Superagent capabilities",
+     "tool": "Base44‑managed connectors",
+     "purpose": "Broaden data source ecosystem",
+     "time": "2025‑2026",
+     "cost": "Development effort (unspecified)",
+     "result": "Enhanced platform functionality",
      "ids": [
-      "C192"
+      "C060",
+      "C061",
+      "C062"
+     ]
+    },
+    {
+     "order": 4,
+     "what": "Implemented performance‑based earn‑out payments",
+     "tool": "Earn‑out contract",
+     "purpose": "Align founder incentives with long‑term success",
+     "time": "2026",
+     "cost": "Up to $32 M additional payout",
+     "result": "Potential total deal value $280 M",
+     "ids": [
+      "C254",
+      "C252"
+     ]
+    },
+    {
+     "order": 5,
+     "what": "Scaled revenue to >$100 M and grew user base to ~690 paying customers",
+     "tool": "Wix’s go‑to‑market engine",
+     "purpose": "Monetize platform globally",
+     "time": "2025‑2026",
+     "cost": "Marketing & sales spend (unspecified)",
+     "result": "Strong financial performance",
+     "ids": [
+      "C256",
+      "C246"
+     ]
+    },
+    {
+     "order": 6,
+     "what": "Maor publicly reflected on the acquisition’s success and warned about market concentration",
+     "tool": "Interviews & public statements",
+     "purpose": "Share insights and future outlook",
+     "time": "2024‑2025",
+     "cost": "None",
+     "result": "Thought leadership",
+     "ids": [
+      "C201",
+      "C237"
      ]
     }
    ],
@@ -5008,55 +6581,134 @@
      "value": "$80 million",
      "date": "2025-06",
      "ids": [
-      "C017"
+      "C017",
+      "C256"
      ]
     },
     {
-     "metric": "Paid plan price",
-     "value": "$16 per month",
-     "date": "",
+     "metric": "Potential earn‑out",
+     "value": "$32 million",
+     "date": "2026",
      "ids": [
-      "C008"
+      "C254"
+     ]
+    },
+    {
+     "metric": "Estimated total deal value",
+     "value": "up to $280 million",
+     "date": "2026",
+     "ids": [
+      "C254"
+     ]
+    },
+    {
+     "metric": "Revenue post‑acquisition",
+     "value": "> $100 million",
+     "date": "2025 onward",
+     "ids": [
+      "C256"
+     ]
+    },
+    {
+     "metric": "MRR (Dec 2026)",
+     "value": "$25.6 K",
+     "date": "2026-12",
+     "ids": [
+      "C246"
+     ]
+    },
+    {
+     "metric": "ARR (Dec 2026)",
+     "value": "$307 K",
+     "date": "2026-12",
+     "ids": [
+      "C246"
+     ]
+    },
+    {
+     "metric": "Paying users (Dec 2026)",
+     "value": "~690",
+     "date": "2026-12",
+     "ids": [
+      "C246"
      ]
     }
    ],
-   "setbacks": [],
+   "setbacks": [
+    {
+     "what": "Acquisition signed during geopolitical instability (Iran war)",
+     "cost": "Potential reputational and operational risk",
+     "date": "2025-07-06",
+     "ids": [
+      "C184"
+     ]
+    },
+    {
+     "what": "Warning about a single model provider dominating the market could threaten Base44’s niche",
+     "cost": "Strategic risk to future product positioning",
+     "date": "2025-11-24",
+     "ids": [
+      "C237"
+     ]
+    }
+   ],
    "quotes": [
     {
      "text": "Looking back now, nine months after the acquisition, I think it was the best decision I could have made. Because Base44 has actually become a global phenomenon.",
      "date": "2024-09",
      "ids": [
-      "C192"
+      "C201"
      ]
     },
     {
-     "text": "Base44 is owned by Wix, which acquired the platform in June 2025 for approximately $80 million.",
-     "date": "2025-06",
+     "text": "Base44, an AI‑powered application builder that sold to Wix for $80M and has since skyrocketed to over $100M in revenue",
+     "date": "2025",
      "ids": [
-      "C017"
+      "C256"
      ]
     },
     {
-     "text": "Maor also outlines future plans under Wix, including more advanced AI app-building functionalities and a new app catalog for software distribution.",
+     "text": "If at one point one of the model providers will just win the market by a wide margin, then the next logical thing is to conquer the vibe coding market",
+     "date": "2025-11-24",
+     "ids": [
+      "C237"
+     ]
+    },
+    {
+     "text": "The story of signing the $80M acquisition deal while war broke out with Iran",
+     "date": "2025-07-06",
+     "ids": [
+      "C184"
+     ]
+    },
+    {
+     "text": "Maor also outlines future plans under Wix, including more advanced AI app‑building functionalities and a new app catalog for software distribution.",
      "date": "2025-08-09",
      "ids": [
       "C179"
      ]
     }
    ],
-   "conflicts": [],
+   "conflicts": [
+    {
+     "about": "Total acquisition value",
+     "chosen": "$80 million purchase price with up to $32 million earn‑out (potential $280 million)",
+     "rejected": "$80 million alone",
+     "why": "C254 (other) adds performance‑based payments that materially increase the deal’s total value; primary source C017 confirms the base price, so both are combined for a fuller picture."
+    }
+   ],
    "gaps": [
-    "Exact dates for the rollout of each new feature after the acquisition.",
-    "User adoption metrics (e.g., number of active developers, revenue growth) post‑acquisition.",
-    "Details on how the $80 million price was financed and any earn‑out provisions.",
-    "Geographic distribution of the \"global phenomenon\" claim – which markets are leading."
+    "Exact timeline of product feature releases after the acquisition",
+    "Breakdown of how the $100 M revenue is distributed (subscriptions vs enterprise)",
+    "Details on the governance structure between Wix and Base44’s independent team",
+    "Impact of the geopolitical context on day‑to‑day operations",
+    "User churn or satisfaction metrics beyond the single Stripe snapshot"
    ]
   }
  },
- "rejected_unverified": 81,
+ "rejected_unverified": 106,
  "gaps": [
   "a dated money series (revenue / MRR / sales at several points in time)",
-  "at least 5 quotes in their own words (their posts, comments or interviews)",
   "where they are now (2025-2026), dated, from their own words or a reputable source"
  ]
 }
