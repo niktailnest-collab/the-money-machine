@@ -10,3 +10,4 @@ Paused: no
 - **How Ben Cera Built an AI Co-Founder in 3 Years** (polsia): done since 2026-12-21T05:15:51Z
 - **Nick Saraev (Clairvo)** (clairvo): stopped since 2026-12-21T01:45:00Z
 - **Henry (Henry SaaS) (SaaS Scaling Playbook & Exit)** (saas-scaling-playbook-exit): stopped since 2026-12-22T00:22:43Z
+- **Maor Shlomo (Base44)** (base44): research since 2026-12-23T00:07:46Z

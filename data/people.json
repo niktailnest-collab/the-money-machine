@@ -100,6 +100,23 @@
      "reason": "sources too weak: who they were before (job, situation, money) - at least 3 solid facts; a dated money series (revenue / MRR / sales at several points in time); the build: at least 4 concrete steps an"
     }
    }
+  },
+  {
+   "key": "maor-shlomo",
+   "name": "Maor Shlomo",
+   "aliases": [],
+   "products": [
+    "Base44"
+   ],
+   "attempts": {
+    "base44": {
+     "status": "in_progress",
+     "day": "2026-12-23",
+     "urls": [
+      "https://afternoonkid.kr/solo-developer-ai-saas-success-stories"
+     ]
+    }
+   }
   }
  ]
 }
