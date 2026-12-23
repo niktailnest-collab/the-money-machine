@@ -403,15 +403,18 @@
    "kind": "long",
    "title": "Maor Shlomo (Base44)",
    "history": [
-    "2026-12-23T00:07:46Z research"
+    "2026-12-23T00:07:46Z research",
+    "2026-12-23T01:43:28Z research"
    ],
    "topic_urls": [
     "https://afternoonkid.kr/solo-developer-ai-saas-success-stories"
    ],
    "step": "research",
-   "since": "2026-12-23T00:07:46Z",
-   "run": 51204831474,
-   "waiting": null
+   "since": "2026-12-23T01:43:28Z",
+   "run": 51221117621,
+   "waiting": null,
+   "deepened": true,
+   "fails": 0
   }
  },
  "offset": 49724903,
