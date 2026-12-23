@@ -1,0 +1,5062 @@
+{
+ "version": 2,
+ "subject": "Maor Shlomo",
+ "product": "Base44",
+ "made": "2026-12-23",
+ "ai": "groq:openai/gpt-oss-120b",
+ "pages": {
+  "https://base44.com/blog/maor-shlomo-building-the-model-behind-base": "primary",
+  "https://base44.com/website-builder/blog": "primary",
+  "https://base44.com/blog/search": "primary",
+  "https://base44.com/blog/what-is-base44": "primary",
+  "https://base44.com/blog/what-are-the-best-app-creators": "primary",
+  "https://base44.com/blog/author/base44-team": "primary",
+  "https://base44.com/blog/what-is-artificial-intelligence-app-development": "primary",
+  "https://base44.com/blog/editorial": "primary",
+  "https://base44.com/changelog/feature/no-charge-policy-on-app-bugs": "primary",
+  "https://base44.com/changelog/feature/claude-sonnet-4.5": "primary",
+  "https://base44.com/changelog": "primary",
+  "https://base44.com/ai-app-builder": "primary",
+  "https://base44.com/website-builder": "primary",
+  "https://base44.com/guides/how-to-build-an-app-with-ai": "primary",
+  "https://www.starterstory.com/businesses/base44/sources": "reputable",
+  "https://podcasts.apple.com/in/podcast/from-solo-founder-to-%2480m-exit-in-6-months-the-base44/id1708719563": "reputable",
+  "https://en.globes.co.il/en/article-wix-acquires-israeli-vibe-coding-co-base44-1001513267": "other",
+  "https://ceoinsider.io/interview/maor-shlomo": "other",
+  "https://note.com/ai_eng_tech/n/nf72d47824429": "other"
+ },
+ "claims": [
+  {
+   "claim": "Base44 decided early on to build its own backend instead of using external infrastructure.",
+   "quote": "When Base44 was just getting started, one of the early choices was to build our own backend.",
+   "date": "",
+   "kind": "step",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "backend",
+   "purpose": "to own the critical core of the product",
+   "result": "became one of our biggest advantages",
+   "page_date": "",
+   "url": "https://base44.com/blog/maor-shlomo-building-the-model-behind-base",
+   "source": "primary",
+   "strong": true,
+   "id": "C001"
+  },
+  {
+   "claim": "The company aims to own the entire stack, including database, backend, model, and intelligence layer.",
+   "quote": "Base44 is becoming a vertically integrated vibe coding platform, with its own database, its own backend, its own model, and the intelligence layer that connects all of it into one seamless building experience.",
+   "date": "",
+   "kind": "background",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/blog/maor-shlomo-building-the-model-behind-base",
+   "source": "primary",
+   "strong": true,
+   "id": "C002"
+  },
+  {
+   "claim": "Base44 is an AI platform for building fully functioning apps in minutes",
+   "quote": "Base44 is an AI platform for building fully functioning apps in minutes",
+   "date": "",
+   "kind": "quote",
+   "phase": "",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/blog/search",
+   "source": "primary",
+   "strong": true,
+   "id": "C003"
+  },
+  {
+   "claim": "Describe what you need — a productivity tool, a back-office system, a customer portal, or a complete enterprise product — and Base44 builds it",
+   "quote": "Describe what you need — a productivity tool, a back-office system, a customer portal, or a complete enterprise product — and Base44 builds it",
+   "date": "",
+   "kind": "quote",
+   "phase": "",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/blog/search",
+   "source": "primary",
+   "strong": true,
+   "id": "C004"
+  },
+  {
+   "claim": "No code, no integrations, ready to ship on day one and built to grow with you",
+   "quote": "No code, no integrations, ready to ship on day one and built to grow with you",
+   "date": "",
+   "kind": "quote",
+   "phase": "",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/blog/search",
+   "source": "primary",
+   "strong": true,
+   "id": "C005"
+  },
+  {
+   "claim": "Base44 is an AI app builder that helps you turn any idea into a fully functional web app fast and easily.",
+   "quote": "Base44 is an AI app builder that helps you turn any idea into a fully functional web app fast and easily.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-is-base44",
+   "source": "primary",
+   "strong": true,
+   "id": "C006"
+  },
+  {
+   "claim": "Base44 handles the heavy lifting so you can focus on building the features that matter.",
+   "quote": "Base44 handles the heavy lifting so you can focus on building the features that matter.",
+   "date": "",
+   "kind": "benefit",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-is-base44",
+   "source": "primary",
+   "strong": true,
+   "id": "C007"
+  },
+  {
+   "claim": "Paid plans start at $16 a month.",
+   "quote": "Paid plans start at $16 a month.",
+   "date": "",
+   "kind": "cost",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-is-base44",
+   "source": "primary",
+   "also": [
+    "https://base44.com/website-builder"
+   ],
+   "strong": true,
+   "id": "C008"
+  },
+  {
+   "claim": "The free plan lets you begin building right away without a credit card, and it includes a monthly allowance of credits to generate and test your first apps.",
+   "quote": "The free plan lets you begin building right away without a credit card, and it includes a monthly allowance of credits to generate and test your first apps.",
+   "date": "",
+   "kind": "cost",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-is-base44",
+   "source": "primary",
+   "strong": true,
+   "id": "C009"
+  },
+  {
+   "claim": "All data transmitted between your app and Base44 is encrypted using TLS.",
+   "quote": "All data transmitted between your app and Base44 is encrypted using TLS.",
+   "date": "",
+   "kind": "security",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-is-base44",
+   "source": "primary",
+   "strong": true,
+   "id": "C010"
+  },
+  {
+   "claim": "User authentication & management Secure login, sign‑up flows and user management are built in.",
+   "quote": "User authentication & management Secure login, sign‑up flows and user management are built in.",
+   "date": "",
+   "kind": "feature",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-is-base44",
+   "source": "primary",
+   "strong": true,
+   "id": "C011"
+  },
+  {
+   "claim": "Integrate checkout flows or subscriptions in one click via Stripe.",
+   "quote": "Integrate checkout flows or subscriptions in one click via Stripe.",
+   "date": "",
+   "kind": "feature",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Stripe",
+   "purpose": "add payment processing to apps",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-is-base44",
+   "source": "primary",
+   "strong": true,
+   "id": "C012"
+  },
+  {
+   "claim": "Base44 includes its own managed backend out of the box: authentication, database, hosting, file storage, email and payments, without requiring you to connect external services like Supabase or Firebase.",
+   "quote": "Base44 includes its own managed backend out of the box: authentication, database, hosting, file storage, email and payments, without requiring you to connect external services like Supabase or Firebase.",
+   "date": "",
+   "kind": "feature",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-is-base44",
+   "source": "primary",
+   "strong": true,
+   "id": "C013"
+  },
+  {
+   "claim": "Base44 offers a free plan that lets users start building without providing a credit card.",
+   "quote": "Base44 has a free plan that lets you start building without a credit card.",
+   "date": "",
+   "kind": "tool",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base44 free plan",
+   "purpose": "allow users to start building without a credit card",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-is-base44",
+   "source": "primary",
+   "strong": true,
+   "id": "C014"
+  },
+  {
+   "claim": "The free plan provides 25 message credits and 100 integration credits each month, sufficient for building and testing a first app.",
+   "quote": "The free plan includes 25 message credits and 100 integration credits per month, which is enough to build and test a first app.",
+   "date": "",
+   "kind": "number",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base44 free plan",
+   "purpose": "provide credits for building and testing",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-is-base44",
+   "source": "primary",
+   "strong": true,
+   "id": "C015"
+  },
+  {
+   "claim": "Paid plans begin at $16 per month and unlock additional credits, custom domains, and team features.",
+   "quote": "Paid plans start at $16 per month and unlock more credits, custom domains and team features.",
+   "date": "",
+   "kind": "cost",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base44 paid plans",
+   "purpose": "provide more credits, custom domains, and team features",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-is-base44",
+   "source": "primary",
+   "strong": true,
+   "id": "C016"
+  },
+  {
+   "claim": "Wix acquired Base44 in June 2025 for about $80 million.",
+   "quote": "Base44 is owned by Wix, which acquired the platform in June 2025 for approximately $80 million.",
+   "date": "2025-06",
+   "kind": "background",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-is-base44",
+   "source": "primary",
+   "also": [
+    "https://podcasts.apple.com/in/podcast/from-solo-founder-to-%2480m-exit-in-6-months-the-base44/id1708719563"
+   ],
+   "strong": true,
+   "id": "C017"
+  },
+  {
+   "claim": "Base44 continues to operate as a standalone product with its own team, identity, and roadmap.",
+   "quote": "Base44 continues to operate as a standalone product with its own team, identity and roadmap.",
+   "date": "",
+   "kind": "status",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-is-base44",
+   "source": "primary",
+   "strong": true,
+   "id": "C018"
+  },
+  {
+   "claim": "Base44 is designed for anyone regardless of technical background; users describe what they want in plain language and the AI handles code, database, authentication, and hosting.",
+   "quote": "Base44 is designed for anyone, regardless of technical background. You describe what you want to build in plain language and the AI handles the code, database, authentication and hosting.",
+   "date": "",
+   "kind": "tool",
+   "phase": "audience",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base44 AI builder",
+   "purpose": "let non‑technical users create apps without writing code",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-is-base44",
+   "source": "primary",
+   "strong": true,
+   "id": "C019"
+  },
+  {
+   "claim": "Developers who want code access can use the built‑in editor or sync with GitHub on the Builder plan and above.",
+   "quote": "Developers who do want code access can use the built-in editor or sync with GitHub on the Builder plan and above.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "built‑in editor, GitHub sync",
+   "purpose": "provide code access for developers",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-is-base44",
+   "source": "primary",
+   "strong": true,
+   "id": "C020"
+  },
+  {
+   "claim": "Base44 builds fully functional web applications, not just static websites; apps can include log‑ins, data interaction, forms, payments, and workflows.",
+   "quote": "Base44 builds fully functional web applications, not just websites. Where a website builder creates pages you can view, Base44 creates apps where users can log in, interact with data, submit forms, make payments and trigger workflows.",
+   "date": "",
+   "kind": "difference",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base44 platform",
+   "purpose": "create interactive web applications",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-is-base44",
+   "source": "primary",
+   "strong": true,
+   "id": "C021"
+  },
+  {
+   "claim": "Base44 publishes a library of use cases and templates at its website.",
+   "quote": "Base44 publishes a library of use cases and templates at base44.com/use-cases and base44.com/templates.",
+   "date": "",
+   "kind": "resource",
+   "phase": "audience",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "use‑case library, templates",
+   "purpose": "provide examples for builders",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-is-base44",
+   "source": "primary",
+   "strong": true,
+   "id": "C022"
+  },
+  {
+   "claim": "The Base44 system undergoes continuous proactive monitoring for threats to detect and address issues before they affect applications.",
+   "quote": "Proactive monitoring: The Base44 system undergoes continuous monitoring for threats. This proactive approach ensures that potential issues are detected and addressed before they can impact your application.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "continuous monitoring",
+   "purpose": "detect and address security threats early",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-is-base44",
+   "source": "primary",
+   "strong": true,
+   "id": "C023"
+  },
+  {
+   "claim": "Addressing vulnerabilities early helps keep apps reliable and protects users' data.",
+   "quote": "App security is foundational to the success of any application. Addressing vulnerabilities early ensures your app remains reliable and your users' data stays protected.",
+   "date": "",
+   "kind": "principle",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-is-base44",
+   "source": "primary",
+   "strong": true,
+   "id": "C024"
+  },
+  {
+   "claim": "Base44 aims to make building software feel as natural as explaining what you need.",
+   "quote": "Base44 exists to make building software feel as natural as explaining what you need.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "Base44",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-are-the-best-app-creators",
+   "source": "primary",
+   "also": [
+    "https://base44.com/blog/what-is-artificial-intelligence-app-development"
+   ],
+   "strong": true,
+   "id": "C025"
+  },
+  {
+   "claim": "Users simply describe their idea and the AI architects the entire stack.",
+   "quote": "you simply describe your idea, whether it's a marketplace, a dashboard or a game, and the AI architects the entire stack.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "Base44",
+   "purpose": "AI architects the entire stack based on natural‑language description",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-are-the-best-app-creators",
+   "source": "primary",
+   "strong": true,
+   "id": "C026"
+  },
+  {
+   "claim": "Base44 AI agent delivers a complete working product, not just a prototype.",
+   "quote": "Base44 AI agent delivers a complete working product, not just a prototype.",
+   "date": "",
+   "kind": "result",
+   "phase": "launch",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "Base44",
+   "purpose": "",
+   "result": "delivers a complete working product",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-are-the-best-app-creators",
+   "source": "primary",
+   "strong": true,
+   "id": "C027"
+  },
+  {
+   "claim": "Base44 offers a free tier, with paid plans unlocking more credits and features.",
+   "quote": "Base44 has a free tier to start building, with paid plans unlocking more credits and features.",
+   "date": "",
+   "kind": "cost",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base44",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-are-the-best-app-creators",
+   "source": "primary",
+   "also": [
+    "https://base44.com/guides/how-to-build-an-app-with-ai"
+   ],
+   "strong": true,
+   "id": "C028"
+  },
+  {
+   "claim": "Base44, Lovable, Bolt, and Replit are prompt‑led builders that generate a working app from natural language instead of a drag‑and‑drop canvas.",
+   "quote": "Base44, Lovable, Bolt, and Replit are all prompt-led builders that generate a working app from natural language rather than a drag-and-drop canvas.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-are-the-best-app-creators",
+   "source": "primary",
+   "strong": true,
+   "id": "C029"
+  },
+  {
+   "claim": "Base44 is built to close the gap for a single conversation that produces a deployed, working app without stitching together separate services.",
+   "quote": "If you want a single conversation to produce a deployed, working app without stitching together separate services, that's the gap Base44 is built to close.",
+   "date": "",
+   "kind": "background",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base44",
+   "purpose": "provide end‑to‑end app generation from one conversation",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-are-the-best-app-creators",
+   "source": "primary",
+   "strong": true,
+   "id": "C030"
+  },
+  {
+   "claim": "The Base44 team writes about building apps with AI — product updates, guides, and lessons from the people making the platform.",
+   "quote": "The Base44 team writes about building apps with AI — product updates, guides, and lessons from the people making the platform.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/blog/author/base44-team",
+   "source": "primary",
+   "strong": true,
+   "id": "C031"
+  },
+  {
+   "claim": "A photography website is created by defining a goal, choosing a domain and builder, generating the site with AI, adding booking and sales, optimizing for search and launching.",
+   "quote": "Define your goal, choose a domain and a website builder, generate your site with AI, add booking and sales, optimize for search and launch.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "AI",
+   "purpose": "generate the site",
+   "result": "site ready for launch",
+   "page_date": "",
+   "url": "https://base44.com/blog/author/base44-team",
+   "source": "primary",
+   "strong": true,
+   "id": "C032"
+  },
+  {
+   "claim": "An online store is built by describing the site to Base44, after which products are added, payments are set up, SEO is optimized and the store goes live.",
+   "quote": "Learn how to make an online store in 9 steps: choose a domain and builder, describe it to Base44, add products, set up payments, optimize for SEO and go live.",
+   "date": "",
+   "kind": "step",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base44",
+   "purpose": "receive a description of the site for generation",
+   "result": "online store launched",
+   "page_date": "",
+   "url": "https://base44.com/blog/author/base44-team",
+   "source": "primary",
+   "strong": true,
+   "id": "C033"
+  },
+  {
+   "claim": "A personal website is made by choosing a domain, generating the site with AI, adding pages and a contact form, then going live.",
+   "quote": "A step-by-step guide to making a personal website with AI: choose a domain, generate the site, add your pages and a contact form, then go live.",
+   "date": "",
+   "kind": "step",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "AI",
+   "purpose": "generate the site",
+   "result": "personal website live",
+   "page_date": "",
+   "url": "https://base44.com/blog/author/base44-team",
+   "source": "primary",
+   "strong": true,
+   "id": "C034"
+  },
+  {
+   "claim": "A booking website is created by defining services, describing the site to Base44, adding booking and payments, optimizing for local search and launching.",
+   "quote": "Learn how to make a booking website in nine steps: define your services, describe the site to Base44, add booking and payments, optimize for local search and launch.",
+   "date": "",
+   "kind": "step",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base44",
+   "purpose": "process the site description for AI generation",
+   "result": "booking website launched",
+   "page_date": "",
+   "url": "https://base44.com/blog/author/base44-team",
+   "source": "primary",
+   "strong": true,
+   "id": "C035"
+  },
+  {
+   "claim": "Base44’s no‑code app builder makes app development accessible to any business or creator.",
+   "quote": "Base44 no-code app builder makes app development accessible to any business or creator.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base44 no-code app builder",
+   "purpose": "allows building apps without writing code",
+   "result": "makes app development accessible to any business or creator",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-is-artificial-intelligence-app-development",
+   "source": "primary",
+   "strong": true,
+   "id": "C036"
+  },
+  {
+   "claim": "Base44 replaces lines of code with conversational instructions.",
+   "quote": "Base44 no-code app builder replaces lines of code with conversational instructions.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base44 no-code app builder",
+   "purpose": "replaces code with natural‑language commands",
+   "result": "simplifies development for non‑programmers",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-is-artificial-intelligence-app-development",
+   "source": "primary",
+   "strong": true,
+   "id": "C037"
+  },
+  {
+   "claim": "Development teams can use APIs from major tech companies instead of inventing new AI.",
+   "quote": "If you have a development team, they don't need to invent new AI. They can use APIs (Application Programming Interfaces) from major tech companies.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "APIs (Application Programming Interfaces)",
+   "purpose": "provide pre‑built AI capabilities",
+   "result": "allows teams to integrate AI quickly without building models from scratch",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-is-artificial-intelligence-app-development",
+   "source": "primary",
+   "strong": true,
+   "id": "C038"
+  },
+  {
+   "claim": "AI app development has become more accessible and affordable thanks to AI app builders.",
+   "quote": "AI app development is now more accessible and affordable than ever before, thanks to the development and growth of AI app builders.",
+   "date": "",
+   "kind": "background",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "more businesses can adopt AI",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-is-artificial-intelligence-app-development",
+   "source": "primary",
+   "strong": true,
+   "id": "C039"
+  },
+  {
+   "claim": "You can build an app for free by choosing one of the best free AI app builders.",
+   "quote": "You can even build an app for free, if you choose from one of these best free AI app builders.",
+   "date": "",
+   "kind": "cost",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "allows creators to start without any budget",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-is-artificial-intelligence-app-development",
+   "source": "primary",
+   "strong": true,
+   "id": "C040"
+  },
+  {
+   "claim": "Base44 lets you integrate AI features without writing code.",
+   "quote": "AI app builders like Base44 now allow you to integrate AI features without writing code.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base44",
+   "purpose": "integrate AI features without code",
+   "result": "enables no‑code AI integration",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-is-artificial-intelligence-app-development",
+   "source": "primary",
+   "strong": true,
+   "id": "C041"
+  },
+  {
+   "claim": "AI features can add real infrastructure and API costs as usage scales, requiring more planning.",
+   "quote": "AI features can also add real infrastructure and API costs as usage scales, and integrating multiple AI components together takes more planning than a single feature.",
+   "date": "",
+   "kind": "cost",
+   "phase": "setback",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "increases operational expenses and planning effort",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-is-artificial-intelligence-app-development",
+   "source": "primary",
+   "strong": true,
+   "id": "C042"
+  },
+  {
+   "claim": "AI apps can process millions of data points in seconds to deliver actionable insights.",
+   "quote": "AI apps can crunch through millions of data points in seconds to give you actionable insights.",
+   "date": "",
+   "kind": "benefit",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "provides fast, actionable insights",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-is-artificial-intelligence-app-development",
+   "source": "primary",
+   "strong": true,
+   "id": "C043"
+  },
+  {
+   "claim": "Base44 runs multiple deployments each day.",
+   "quote": "Base44 deploys several times a day.",
+   "date": "",
+   "kind": "event",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/blog/editorial",
+   "source": "primary",
+   "strong": true,
+   "id": "C044"
+  },
+  {
+   "claim": "Base44 offers a free annual plan for eligible startup founders.",
+   "quote": "Meet the Base44 for Startups program: free annual plans for eligible founders building their product and the tools to run their company, with paths for founders and portfolio partners.",
+   "date": "",
+   "kind": "program",
+   "phase": "audience",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/blog/editorial",
+   "source": "primary",
+   "strong": true,
+   "id": "C045"
+  },
+  {
+   "claim": "About one‑third of Base44’s merged pull requests in early November originated from agent sessions that never touched a developer’s machine.",
+   "quote": "A third of the pull requests merged into Base44's monorepo in early November came from agent sessions that never touched a developer's machine.",
+   "date": "2023-11",
+   "kind": "result",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "agent sessions",
+   "purpose": "merge code without using a developer’s machine",
+   "result": "a third of pull requests merged came from those sessions",
+   "page_date": "",
+   "url": "https://base44.com/blog/editorial",
+   "source": "primary",
+   "strong": true,
+   "id": "C046"
+  },
+  {
+   "claim": "Base44 was started to let anyone build, and the team decided to train its own model as the most direct way to achieve that.",
+   "quote": "We started Base44 so that anyone could build. Training our own model is the most direct path to that.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/blog/editorial",
+   "source": "primary",
+   "strong": true,
+   "id": "C047"
+  },
+  {
+   "claim": "Gift My Book turned a side project into a $1 M ARR business within three months using Base44.",
+   "quote": "See how Gift My Book used Base44 to turn a side project into a $1M ARR business.",
+   "date": "",
+   "kind": "result",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "$1 M ARR in three months",
+   "page_date": "",
+   "url": "https://base44.com/blog/editorial",
+   "source": "primary",
+   "strong": true,
+   "id": "C048"
+  },
+  {
+   "claim": "Lunair AI reached $50 K in revenue in 30 days by building an AI video platform on Base44.",
+   "quote": "See how Lunair AI used Base44 to hit $50K in 30 days.",
+   "date": "",
+   "kind": "result",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "$50 K in 30 days",
+   "page_date": "",
+   "url": "https://base44.com/blog/editorial",
+   "source": "primary",
+   "strong": true,
+   "id": "C049"
+  },
+  {
+   "claim": "Base44 migrated new apps from Vite single‑page applications to full‑stack TanStack Start and from dev sandbox servers to a flag‑gated rollout.",
+   "quote": "How Base44 moved new apps from Vite single-page apps to full-stack TanStack Start, from dev sandbox servers to a flag-gated rollout.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Vite, TanStack Start",
+   "purpose": "move apps from SPA to full‑stack architecture and change deployment strategy",
+   "result": "apps now run on full‑stack TanStack Start with flag‑gated rollout",
+   "page_date": "",
+   "url": "https://base44.com/blog/editorial",
+   "source": "primary",
+   "strong": true,
+   "id": "C050"
+  },
+  {
+   "claim": "Base Code’s shipped work reduced setup friction, improved context and verification, and added sessions and multi‑repo projects that match real team workflows.",
+   "quote": "A look inside the Base Code team's work: less setup friction, better context and verification, plus sessions and multi-repo projects that follow how teams actually work.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base Code",
+   "purpose": "reduce setup friction and improve verification",
+   "result": "added sessions and multi‑repo projects aligned with team workflows",
+   "page_date": "",
+   "url": "https://base44.com/blog/editorial",
+   "source": "primary",
+   "strong": true,
+   "id": "C051"
+  },
+  {
+   "claim": "New connectors: Google Tag Manager, monday.com, Reddit Ads, Vimeo, Coralogix and vcita",
+   "quote": "New connectors: Google Tag Manager, monday.com, Reddit Ads, Vimeo, Coralogix and vcita",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Google Tag Manager, monday.com, Reddit Ads, Vimeo, Coralogix, vcita",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/no-charge-policy-on-app-bugs",
+   "source": "primary",
+   "also": [
+    "https://base44.com/changelog/feature/claude-sonnet-4.5",
+    "https://base44.com/changelog"
+   ],
+   "strong": true,
+   "id": "C052"
+  },
+  {
+   "claim": "Google Tag Manager: Manage the tags in your Tag Manager containers.",
+   "quote": "Google Tag Manager: Manage the tags in your Tag Manager containers.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Google Tag Manager",
+   "purpose": "Manage the tags in your Tag Manager containers",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/no-charge-policy-on-app-bugs",
+   "source": "primary",
+   "also": [
+    "https://base44.com/changelog/feature/claude-sonnet-4.5",
+    "https://base44.com/changelog"
+   ],
+   "strong": true,
+   "id": "C053"
+  },
+  {
+   "claim": "monday.com: Read and update your boards and items.",
+   "quote": "monday.com: Read and update your boards and items.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "monday.com",
+   "purpose": "Read and update your boards and items",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/no-charge-policy-on-app-bugs",
+   "source": "primary",
+   "also": [
+    "https://base44.com/changelog/feature/claude-sonnet-4.5"
+   ],
+   "strong": true,
+   "id": "C054"
+  },
+  {
+   "claim": "Reddit Ads: See how your ad campaigns perform, and pause or change them.",
+   "quote": "Reddit Ads: See how your ad campaigns perform, and pause or change them.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Reddit Ads",
+   "purpose": "See how your ad campaigns perform, and pause or change them",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/no-charge-policy-on-app-bugs",
+   "source": "primary",
+   "also": [
+    "https://base44.com/changelog/feature/claude-sonnet-4.5"
+   ],
+   "strong": true,
+   "id": "C055"
+  },
+  {
+   "claim": "Vimeo: Organize your videos, folders and showcases, and reply to comments.",
+   "quote": "Vimeo: Organize your videos, folders and showcases, and reply to comments.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Vimeo",
+   "purpose": "Organize your videos, folders and showcases, and reply to comments",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/no-charge-policy-on-app-bugs",
+   "source": "primary",
+   "also": [
+    "https://base44.com/changelog/feature/claude-sonnet-4.5"
+   ],
+   "strong": true,
+   "id": "C056"
+  },
+  {
+   "claim": "Coralogix: Query logs and metrics, and read alerts and dashboards.",
+   "quote": "Coralogix: Query logs and metrics, and read alerts and dashboards.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Coralogix",
+   "purpose": "Query logs and metrics, and read alerts and dashboards",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/no-charge-policy-on-app-bugs",
+   "source": "primary",
+   "also": [
+    "https://base44.com/changelog/feature/claude-sonnet-4.5"
+   ],
+   "strong": true,
+   "id": "C057"
+  },
+  {
+   "claim": "vcita: Keep track of clients, appointments and invoices.",
+   "quote": "vcita: Keep track of clients, appointments and invoices.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "vcita",
+   "purpose": "Keep track of clients, appointments and invoices",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/no-charge-policy-on-app-bugs",
+   "source": "primary",
+   "also": [
+    "https://base44.com/changelog/feature/claude-sonnet-4.5"
+   ],
+   "strong": true,
+   "id": "C058"
+  },
+  {
+   "claim": "Your Superagent can use Base44-managed connectors",
+   "quote": "Your Superagent can use Base44-managed connectors",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/no-charge-policy-on-app-bugs",
+   "source": "primary",
+   "also": [
+    "https://base44.com/changelog/feature/claude-sonnet-4.5"
+   ],
+   "strong": true,
+   "id": "C059"
+  },
+  {
+   "claim": "New connectors: Datadog and Google Workspace",
+   "quote": "New connectors: Datadog and Google Workspace",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Datadog, Google Workspace",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/no-charge-policy-on-app-bugs",
+   "source": "primary",
+   "also": [
+    "https://base44.com/changelog/feature/claude-sonnet-4.5"
+   ],
+   "strong": true,
+   "id": "C060"
+  },
+  {
+   "claim": "Datadog: Check monitors and metrics, and review hosts, events and incidents.",
+   "quote": "Datadog: Check monitors and metrics, and review hosts, events and incidents.",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Datadog",
+   "purpose": "Check monitors and metrics, review hosts, events and incidents",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/no-charge-policy-on-app-bugs",
+   "source": "primary",
+   "also": [
+    "https://base44.com/changelog/feature/claude-sonnet-4.5"
+   ],
+   "strong": true,
+   "id": "C061"
+  },
+  {
+   "claim": "Google Workspace: Work across Gmail, Calendar, Drive, Docs, Sheets and Contacts through one connection.",
+   "quote": "Google Workspace: Work across Gmail, Calendar, Drive, Docs, Sheets and Contacts through one connection.",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Google Workspace",
+   "purpose": "Work across Gmail, Calendar, Drive, Docs, Sheets and Contacts",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/no-charge-policy-on-app-bugs",
+   "source": "primary",
+   "also": [
+    "https://base44.com/changelog/feature/claude-sonnet-4.5"
+   ],
+   "strong": true,
+   "id": "C062"
+  },
+  {
+   "claim": "Your Superagent turns run for up to 20 minutes",
+   "quote": "Superagent turns run for up to 20 minutes",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/no-charge-policy-on-app-bugs",
+   "source": "primary",
+   "strong": true,
+   "id": "C063"
+  },
+  {
+   "claim": "A shared chat queue for collaborators",
+   "quote": "A shared chat queue for collaborators",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/no-charge-policy-on-app-bugs",
+   "source": "primary",
+   "strong": true,
+   "id": "C064"
+  },
+  {
+   "claim": "Refund payments straight from your app",
+   "quote": "Refund payments straight from your app",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/no-charge-policy-on-app-bugs",
+   "source": "primary",
+   "strong": true,
+   "id": "C065"
+  },
+  {
+   "claim": "Voice transcripts saving",
+   "quote": "Voice transcripts are saved as messages in your chat history and persist across page refreshes, alongside your text messages.",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/no-charge-policy-on-app-bugs",
+   "source": "primary",
+   "strong": true,
+   "id": "C066"
+  },
+  {
+   "claim": "App deletion notification",
+   "quote": "The app owner receives an in-app notification and email when their app is deleted, including the name of the admin who deleted it.",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/no-charge-policy-on-app-bugs",
+   "source": "primary",
+   "strong": true,
+   "id": "C067"
+  },
+  {
+   "claim": "Custom social image",
+   "quote": "Set a custom image for og:image and twitter:image tags.",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/no-charge-policy-on-app-bugs",
+   "source": "primary",
+   "strong": true,
+   "id": "C068"
+  },
+  {
+   "claim": "App submission and voting",
+   "quote": "Submit any public, published app with a tagline, description, and screenshots or a short demo video.",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/no-charge-policy-on-app-bugs",
+   "source": "primary",
+   "strong": true,
+   "id": "C069"
+  },
+  {
+   "claim": "Improved app and Superagent management",
+   "quote": "Improved app and Superagent management",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/no-charge-policy-on-app-bugs",
+   "source": "primary",
+   "strong": true,
+   "id": "C070"
+  },
+  {
+   "claim": "Base44 Payments UK",
+   "quote": "Base44 Payments available in the UK",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/no-charge-policy-on-app-bugs",
+   "source": "primary",
+   "also": [
+    "https://base44.com/changelog/feature/claude-sonnet-4.5"
+   ],
+   "strong": true,
+   "id": "C071"
+  },
+  {
+   "claim": "SEO breadcrumbs and meta opt-out",
+   "quote": "SEO breadcrumbs and meta opt-out",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/no-charge-policy-on-app-bugs",
+   "source": "primary",
+   "strong": true,
+   "id": "C072"
+  },
+  {
+   "claim": "Video upload and library",
+   "quote": "Videos uploaded in the AI chat are automatically added to the file library.",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/no-charge-policy-on-app-bugs",
+   "source": "primary",
+   "strong": true,
+   "id": "C073"
+  },
+  {
+   "claim": "Microsoft SSO",
+   "quote": "Microsoft SSO supports work and school accounts",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/no-charge-policy-on-app-bugs",
+   "source": "primary",
+   "strong": true,
+   "id": "C074"
+  },
+  {
+   "claim": "Skills catalog for Superagents",
+   "quote": "Skills catalog for Superagents",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/no-charge-policy-on-app-bugs",
+   "source": "primary",
+   "strong": true,
+   "id": "C075"
+  },
+  {
+   "claim": "Superagent WhatsApp re-engagement",
+   "quote": "Superagent: WhatsApp re-engagement",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/no-charge-policy-on-app-bugs",
+   "source": "primary",
+   "strong": true,
+   "id": "C076"
+  },
+  {
+   "claim": "Superagent editor files tab",
+   "quote": "Superagent editor files tab",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/no-charge-policy-on-app-bugs",
+   "source": "primary",
+   "strong": true,
+   "id": "C077"
+  },
+  {
+   "claim": "Your first Base Code turn is free",
+   "quote": "Your first Base Code turn is free",
+   "date": "",
+   "kind": "cost",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/claude-sonnet-4.5",
+   "source": "primary",
+   "strong": true,
+   "id": "C078"
+  },
+  {
+   "claim": "Base Code checks upstream changes before they reach main",
+   "quote": "Base Code checks upstream changes before they reach main",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base Code",
+   "purpose": "checks upstream changes",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/claude-sonnet-4.5",
+   "source": "primary",
+   "strong": true,
+   "id": "C079"
+  },
+  {
+   "claim": "GitHub connections moved to the workspace level",
+   "quote": "GitHub connections moved to the workspace level",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "GitHub",
+   "purpose": "moved to the workspace level",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/claude-sonnet-4.5",
+   "source": "primary",
+   "strong": true,
+   "id": "C080"
+  },
+  {
+   "claim": "One connection for the team: Anyone in the workspace can edit and publish synced apps without connecting GitHub themselves, and commits show Base44 as the author.",
+   "quote": "One connection for the team: Anyone in the workspace can edit and publish synced apps without connecting GitHub themselves, and commits show Base44 as the author.",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "GitHub",
+   "purpose": "One connection for the team",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/claude-sonnet-4.5",
+   "source": "primary",
+   "also": [
+    "https://base44.com/changelog"
+   ],
+   "strong": true,
+   "id": "C081"
+  },
+  {
+   "claim": "Decide who can connect: Open adding organizations to everyone, or limit it to admins and owners.",
+   "quote": "Decide who can connect: Open adding organizations to everyone, or limit it to admins and owners.",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/claude-sonnet-4.5",
+   "source": "primary",
+   "strong": true,
+   "id": "C082"
+  },
+  {
+   "claim": "Control which organizations are allowed: Each connected organization has its own toggle, and members only see the allowed ones when they create or import a repository.",
+   "quote": "Control which organizations are allowed: Each connected organization has its own toggle, and members only see the allowed ones when they create or import a repository.",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/claude-sonnet-4.5",
+   "source": "primary",
+   "strong": true,
+   "id": "C083"
+  },
+  {
+   "claim": "See everything in one place: Every connection is listed with its status, and disconnecting one tells you how many apps stop syncing before you confirm.",
+   "quote": "See everything in one place: Every connection is listed with its status, and disconnecting one tells you how many apps stop syncing before you confirm.",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/claude-sonnet-4.5",
+   "source": "primary",
+   "strong": true,
+   "id": "C084"
+  },
+  {
+   "claim": "Users can create a branch of their app to test changes safely before merging.",
+   "quote": "Branch your app to try changes safely Build in parallel: Main and each branch run their own build queue, so up to five builds can run at once",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Branching",
+   "purpose": "allow safe experimentation with app changes",
+   "result": "changes can be previewed on a separate branch without affecting the main app",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/claude-sonnet-4.5",
+   "source": "primary",
+   "strong": true,
+   "id": "C085"
+  },
+  {
+   "claim": "AI chat can merge a branch into the main app after user confirmation.",
+   "quote": "Merge from AI chat: Ask AI chat to merge a branch into main, or update a branch from main, then confirm it from a card in the chat",
+   "date": "",
+   "kind": "step",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "AI chat",
+   "purpose": "perform branch merges via conversational commands",
+   "result": "the selected branch is merged into the main version after confirmation",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/claude-sonnet-4.5",
+   "source": "primary",
+   "strong": true,
+   "id": "C086"
+  },
+  {
+   "claim": "The Superagent can directly manage Base44 apps on behalf of the user.",
+   "quote": "Your Superagent can manage your Base44 apps directly",
+   "date": "",
+   "kind": "tool",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Superagent",
+   "purpose": "automate app management tasks such as publishing, editing, and monitoring",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/claude-sonnet-4.5",
+   "source": "primary",
+   "strong": true,
+   "id": "C087"
+  },
+  {
+   "claim": "Base44 uses a single callback URL for all apps in a workspace to simplify OAuth setup.",
+   "quote": "One callback URL for every app in your workspace Register it once: Add https://connectors.base44.com/api/oauth/callback to your OAuth provider, and it keeps working as you build more apps and connect custom domains",
+   "date": "",
+   "kind": "feature",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Unified OAuth callback URL",
+   "purpose": "reduce the need to register separate callback URLs for each app",
+   "result": "OAuth connections remain functional as new apps are added",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/claude-sonnet-4.5",
+   "source": "primary",
+   "strong": true,
+   "id": "C088"
+  },
+  {
+   "claim": "Public profiles are indexable by search engines",
+   "quote": "Public profiles are indexable by search engines",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/claude-sonnet-4.5",
+   "source": "primary",
+   "strong": true,
+   "id": "C089"
+  },
+  {
+   "claim": "Generate a full design system from a brand description",
+   "quote": "Generate a full design system from a brand description",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/claude-sonnet-4.5",
+   "source": "primary",
+   "strong": true,
+   "id": "C090"
+  },
+  {
+   "claim": "GPT-5.6 Terra and GPT-5.6 Sol",
+   "quote": "GPT-5.6 Terra and GPT-5.6 Sol",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/claude-sonnet-4.5",
+   "source": "primary",
+   "strong": true,
+   "id": "C091"
+  },
+  {
+   "claim": "GPT-5.6 Terra: A cost-efficient option for complex reasoning and multi-step planning",
+   "quote": "GPT-5.6 Terra: A cost-efficient option for complex reasoning and multi-step planning",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/claude-sonnet-4.5",
+   "source": "primary",
+   "strong": true,
+   "id": "C092"
+  },
+  {
+   "claim": "GPT-5.6 Sol: The most capable option, for the hardest reasoning and large, evolving projects",
+   "quote": "GPT-5.6 Sol: The most capable option, for the hardest reasoning and large, evolving projects",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/claude-sonnet-4.5",
+   "source": "primary",
+   "strong": true,
+   "id": "C093"
+  },
+  {
+   "claim": "Base44’s first in-house model, trained on real building patterns from across the platform",
+   "quote": "Base44’s first in-house model, trained on real building patterns from across the platform",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/claude-sonnet-4.5",
+   "source": "primary",
+   "strong": true,
+   "id": "C094"
+  },
+  {
+   "claim": "Voice transcripts are stored as chat messages and remain available after a page refresh.",
+   "quote": "Voice transcripts are saved as messages in your chat history and persist across page refreshes, alongside your text messages.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Voice transcripts",
+   "purpose": "to keep spoken conversation in the chat history",
+   "result": "the transcripts persist across page refreshes",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/claude-sonnet-4.5",
+   "source": "primary",
+   "strong": true,
+   "id": "C095"
+  },
+  {
+   "claim": "Agents can be linked to Telegram or LINE so users can interact with them via those messaging apps.",
+   "quote": "Telegram and LINE channels: Connect your agent to Telegram or LINE so users can reach it through those messaging apps.",
+   "date": "",
+   "kind": "channel",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Telegram and LINE channels",
+   "purpose": "to let users reach the agent through Telegram or LINE",
+   "result": "users can interact with the agent via those messaging apps",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/claude-sonnet-4.5",
+   "source": "primary",
+   "strong": true,
+   "id": "C096"
+  },
+  {
+   "claim": "New agents have memory enabled by default, allowing them to retain conversation context across sessions.",
+   "quote": "Memory on by default: New agents remember context across conversations.",
+   "date": "",
+   "kind": "feature",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Memory (default)",
+   "purpose": "to retain context across conversations",
+   "result": "agents remember previous dialogue",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/claude-sonnet-4.5",
+   "source": "primary",
+   "strong": true,
+   "id": "C097"
+  },
+  {
+   "claim": "After saving changes, an automatic scan runs to surface any access‑control issues.",
+   "quote": "A scan runs automatically after saving to surface any access issues.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Automatic security scan",
+   "purpose": "to detect access‑control problems",
+   "result": "access issues are surfaced immediately after saving",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/claude-sonnet-4.5",
+   "source": "primary",
+   "strong": true,
+   "id": "C098"
+  },
+  {
+   "claim": "Users are limited to submitting one public app every thirty days.",
+   "quote": "You can submit one app every 30 days.",
+   "date": "",
+   "kind": "rule",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "submission frequency is capped at one app per month",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/claude-sonnet-4.5",
+   "source": "primary",
+   "strong": true,
+   "id": "C099"
+  },
+  {
+   "claim": "Agents can now delete individual messages directly from the editor chat.",
+   "quote": "Delete messages: Delete individual messages from the agent editor chat.",
+   "date": "",
+   "kind": "feature",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Delete messages feature",
+   "purpose": "to remove specific chat entries",
+   "result": "individual messages can be deleted",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/claude-sonnet-4.5",
+   "source": "primary",
+   "strong": true,
+   "id": "C100"
+  },
+  {
+   "claim": "The platform automatically selects the best AI model for each task.",
+   "quote": "Auto model selection: The system now automatically picks the best AI model for each task.",
+   "date": "",
+   "kind": "feature",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Auto model selection",
+   "purpose": "to choose the optimal AI model per task",
+   "result": "tasks are processed by the most suitable model",
+   "page_date": "",
+   "url": "https://base44.com/changelog/feature/claude-sonnet-4.5",
+   "source": "primary",
+   "strong": true,
+   "id": "C101"
+  },
+  {
+   "claim": "Progress updates during Base Code requests",
+   "quote": "Progress updates during Base Code requests",
+   "date": "",
+   "kind": "feature",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog",
+   "source": "primary",
+   "strong": true,
+   "id": "C102"
+  },
+  {
+   "claim": "Form a US LLC for your app",
+   "quote": "Form a US LLC for your app",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog",
+   "source": "primary",
+   "strong": true,
+   "id": "C103"
+  },
+  {
+   "claim": "Achievements are open to everyone",
+   "quote": "Achievements are open to everyone",
+   "date": "",
+   "kind": "feature",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog",
+   "source": "primary",
+   "strong": true,
+   "id": "C104"
+  },
+  {
+   "claim": "Lower fee on partner payments",
+   "quote": "Lower fee on partner payments",
+   "date": "",
+   "kind": "cost",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog",
+   "source": "primary",
+   "strong": true,
+   "id": "C105"
+  },
+  {
+   "claim": "Verify your business in Base44",
+   "quote": "Verify your business in Base44",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog",
+   "source": "primary",
+   "strong": true,
+   "id": "C106"
+  },
+  {
+   "claim": "Base44 apps inside ChatGPT",
+   "quote": "Base44 apps inside ChatGPT",
+   "date": "",
+   "kind": "feature",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog",
+   "source": "primary",
+   "strong": true,
+   "id": "C107"
+  },
+  {
+   "claim": "New connectors: Google Maps and YouTube",
+   "quote": "New connectors: Google Maps and YouTube",
+   "date": "",
+   "kind": "feature",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog",
+   "source": "primary",
+   "strong": true,
+   "id": "C108"
+  },
+  {
+   "claim": "Google Maps: Find places, plan routes and show maps in your app.",
+   "quote": "Google Maps: Find places, plan routes and show maps in your app.",
+   "date": "",
+   "kind": "feature",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Google Maps",
+   "purpose": "Find places, plan routes and show maps",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog",
+   "source": "primary",
+   "strong": true,
+   "id": "C109"
+  },
+  {
+   "claim": "Google Workspace connector enables unified access to Gmail, Calendar, Drive, Docs, Sheets and Contacts through a single connection.",
+   "quote": "Google Workspace: Work across Gmail, Calendar, Drive, Docs, Sheets and Contacts through one connection.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Google Workspace",
+   "purpose": "integrate multiple Google apps via one connector",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog",
+   "source": "primary",
+   "strong": true,
+   "id": "C110"
+  },
+  {
+   "claim": "The slide editor lets users directly change slide text in Edit mode and navigate slides via a thumbnail rail.",
+   "quote": "Edit slides directly: Change the text on a slide in Edit mode, and move between slides from the thumbnail rail.",
+   "date": "",
+   "kind": "feature",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base44 presentation editor",
+   "purpose": "edit slide content and navigate slides within the editor",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog",
+   "source": "primary",
+   "strong": true,
+   "id": "C111"
+  },
+  {
+   "claim": "Automatic DNS setup for a domain you already own",
+   "quote": "Automatic DNS setup for a domain you already own",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base44",
+   "purpose": "DNS setup",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog",
+   "source": "primary",
+   "strong": true,
+   "id": "C112"
+  },
+  {
+   "claim": "Your Superagent does more with your messages",
+   "quote": "Reaches your other apps: Message your Superagent on WhatsApp, Telegram, LINE, or iMessage and it can now answer about any app in your workspace, and write data across them, instead of only the app it belongs to.",
+   "date": "",
+   "kind": "feature",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Superagent",
+   "purpose": "multi-app messaging",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog",
+   "source": "primary",
+   "strong": true,
+   "id": "C113"
+  },
+  {
+   "claim": "Git commits get real descriptions",
+   "quote": "Git commits get real descriptions",
+   "date": "",
+   "kind": "feature",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base44",
+   "purpose": "Git integration",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog",
+   "source": "primary",
+   "strong": true,
+   "id": "C114"
+  },
+  {
+   "claim": "New connector: Google Photos",
+   "quote": "New connector: Google Photos",
+   "date": "",
+   "kind": "tool",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Google Photos connector",
+   "purpose": "integration",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog",
+   "source": "primary",
+   "strong": true,
+   "id": "C115"
+  },
+  {
+   "claim": "One callback URL for every app in your workspace",
+   "quote": "One callback URL for every app in your workspace",
+   "date": "",
+   "kind": "feature",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base44",
+   "purpose": "callback URL management",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog",
+   "source": "primary",
+   "strong": true,
+   "id": "C116"
+  },
+  {
+   "claim": "Claude Opus 5 is now available",
+   "quote": "Claude Opus 5 is now available",
+   "date": "",
+   "kind": "feature",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Claude Opus 5",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog",
+   "source": "primary",
+   "strong": true,
+   "id": "C117"
+  },
+  {
+   "claim": "More schools qualify for the student discount",
+   "quote": "More schools qualify for the student discount",
+   "date": "",
+   "kind": "event",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog",
+   "source": "primary",
+   "strong": true,
+   "id": "C118"
+  },
+  {
+   "claim": "AI chat adapts to your preview width",
+   "quote": "AI chat adapts to your preview width",
+   "date": "",
+   "kind": "feature",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "AI chat",
+   "purpose": "adaptation",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog",
+   "source": "primary",
+   "strong": true,
+   "id": "C119"
+  },
+  {
+   "claim": "Base44 launched a fresh new look for the platform.",
+   "quote": "A fresh new look for Base44",
+   "date": "",
+   "kind": "event",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/changelog",
+   "source": "primary",
+   "strong": true,
+   "id": "C120"
+  },
+  {
+   "claim": "Voice transcripts are saved as messages in chat history and persist across page refreshes, alongside text messages.",
+   "quote": "Voice transcripts are saved as messages in your chat history and persist across page refreshes, alongside your text messages.",
+   "date": "",
+   "kind": "event",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "Transcripts persist across page refreshes",
+   "page_date": "",
+   "url": "https://base44.com/changelog",
+   "source": "primary",
+   "strong": true,
+   "id": "C121"
+  },
+  {
+   "claim": "A warning appears in the delete dialog showing the app owner’s email address and confirming they will be notified.",
+   "quote": "A warning appears in the delete dialog showing the app owner’s email address and confirming they will be notified.",
+   "date": "",
+   "kind": "event",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "App owner receives an in‑app notification and email",
+   "page_date": "",
+   "url": "https://base44.com/changelog",
+   "source": "primary",
+   "strong": true,
+   "id": "C122"
+  },
+  {
+   "claim": "People can browse and vote for favorite apps, helping them climb the leaderboard; top apps win credits and get featured on Launchpad.",
+   "quote": "People can browse and vote for their favorite apps, helping them climb the leaderboard. Top apps win credits and get featured on Launchpad.",
+   "date": "",
+   "kind": "event",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "Top apps receive credits and Launchpad placement",
+   "page_date": "",
+   "url": "https://base44.com/changelog",
+   "source": "primary",
+   "strong": true,
+   "id": "C123"
+  },
+  {
+   "claim": "Telegram and LINE channels let agents be reached through those messaging apps, expanding user access.",
+   "quote": "Telegram and LINE channels: Connect your agent to Telegram or LINE so users can reach it through those messaging apps.",
+   "date": "",
+   "kind": "channel",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "Telegram, LINE",
+   "purpose": "Allow users to reach the agent via messaging apps",
+   "result": "Expanded reach to Telegram and LINE users",
+   "page_date": "",
+   "url": "https://base44.com/changelog",
+   "source": "primary",
+   "strong": true,
+   "id": "C124"
+  },
+  {
+   "claim": "Base44 provides a full‑stack solution that generates screens, data, backend logic, authentication, permissions, integrations, and deployment from one platform.",
+   "quote": "Base44 helps you create apps with screens, data, backend logic, authentication, permissions, integrations, and deployment — all from one platform.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base44 platform",
+   "purpose": "to generate UI, database, logic, auth, permissions, integrations and deployment",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/ai-app-builder",
+   "source": "primary",
+   "strong": true,
+   "id": "C125"
+  },
+  {
+   "claim": "Base44’s built‑in Security Scanner identifies common vulnerabilities early in the build process to keep apps protected from the start.",
+   "quote": "Base44’s built-in Security Scanner acts as a first line of defense, identifying common vulnerabilities early in the build process so your app stays protected from the start.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Security Scanner",
+   "purpose": "identifying common vulnerabilities early in the build process",
+   "result": "app stays protected from the start",
+   "page_date": "",
+   "url": "https://base44.com/ai-app-builder",
+   "source": "primary",
+   "strong": true,
+   "id": "C126"
+  },
+  {
+   "claim": "Users can start from a ready‑made app design template and then customize screens, data, workflows, and logic with Base44.",
+   "quote": "Choose a ready-made app design template, then customize the screens, data, workflows, and logic with Base44.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "App design templates",
+   "purpose": "to provide a proven structure that can be customized",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/ai-app-builder",
+   "source": "primary",
+   "strong": true,
+   "id": "C127"
+  },
+  {
+   "claim": "Base44 can be linked to over 6,000 external services via Zapier for automatic data movement without development.",
+   "quote": "ZapierLink Base44 with 6,000+ external services to move information automatically across your tools—no development required.",
+   "date": "",
+   "kind": "integration",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Zapier",
+   "purpose": "move information automatically across tools",
+   "result": "no development required",
+   "page_date": "",
+   "url": "https://base44.com/ai-app-builder",
+   "source": "primary",
+   "strong": true,
+   "id": "C128"
+  },
+  {
+   "claim": "Secure team access is provided through SSO by connecting an identity provider for fast, secure authentication.",
+   "quote": "Secure team access with SSO Connect your identity provider to give your team fast, secure access.",
+   "date": "",
+   "kind": "feature",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "SSO",
+   "purpose": "to give team fast, secure access",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/ai-app-builder",
+   "source": "primary",
+   "strong": true,
+   "id": "C129"
+  },
+  {
+   "claim": "The five‑step workflow to create an app starts with describing the idea, then generating, shaping, connecting, and publishing the app.",
+   "quote": "Step 01Describe the app you want to buildTell Base44 what you have in mind: a simple concept or idea. From there, you’re ready to create something great.",
+   "date": "",
+   "kind": "step",
+   "phase": "first_product",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/ai-app-builder",
+   "source": "primary",
+   "strong": true,
+   "id": "C130"
+  },
+  {
+   "claim": "Base44 lets you create a website by describing what you want in plain language, handling design, hosting and security without coding.",
+   "quote": "Create a website by describing what you want in plain language. Base44 handles the design, hosting and security, with no coding required.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/website-builder",
+   "source": "primary",
+   "strong": true,
+   "id": "C131"
+  },
+  {
+   "claim": "Base44 builds a full, working website – pages, layout and copy already in place – from a plain‑language description.",
+   "quote": "Describe what you need in your own words and Base44 builds a full, working website – pages, layout and copy already in place.",
+   "date": "",
+   "kind": "step",
+   "phase": "first_product",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/website-builder",
+   "source": "primary",
+   "also": [
+    "https://base44.com/website-builder"
+   ],
+   "strong": true,
+   "id": "C132"
+  },
+  {
+   "claim": "You can publish the website for free and later connect a custom domain when ready.",
+   "quote": "Publish your website for free, then connect your own custom domain when you're ready.",
+   "date": "",
+   "kind": "cost",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/website-builder",
+   "source": "primary",
+   "strong": true,
+   "id": "C133"
+  },
+  {
+   "claim": "Built‑in SEO helps the right people find the site on Google and AI search.",
+   "quote": "Built-in SEO helps the right people find you on Google and AI search.",
+   "date": "",
+   "kind": "tool",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "SEO",
+   "purpose": "improve discoverability on search engines",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/website-builder",
+   "source": "primary",
+   "strong": true,
+   "id": "C134"
+  },
+  {
+   "claim": "Visitors can be turned into leads and customers with forms, sign‑ups and landing pages that grow into dashboards, roles and workflows.",
+   "quote": "Turn visitors into leads and customers with forms, signups and landing pages – then add data, dashboards, roles and workflows to the same site as your business grows.",
+   "date": "",
+   "kind": "feature",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/website-builder",
+   "source": "primary",
+   "strong": true,
+   "id": "C135"
+  },
+  {
+   "claim": "Base44’s free website builder guides you through five ordered steps from idea to live site.",
+   "quote": "Base44's free website builder takes you from an idea to a live website in 5 steps. Follow them in order.",
+   "date": "",
+   "kind": "process",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/website-builder",
+   "source": "primary",
+   "strong": true,
+   "id": "C136"
+  },
+  {
+   "claim": "Step 01: Describe your website in plain language, specifying business, pages and tone.",
+   "quote": "Step 01Describe your websiteTell Base44 what you need in plain language: the business, the pages, the tone.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/website-builder",
+   "source": "primary",
+   "strong": true,
+   "id": "C137"
+  },
+  {
+   "claim": "Step 03: Iterate with AI chat to request changes, rework sections, sharpen copy or adjust design.",
+   "quote": "Step 03Iterate with AI chatAsk for changes and watch them happen – rework a section, sharpen the copy, adjust the design.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "AI chat",
+   "purpose": "make revisions to the site",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/website-builder",
+   "source": "primary",
+   "strong": true,
+   "id": "C138"
+  },
+  {
+   "claim": "Step 04: Add growth essentials such as contact forms, signup flows and lead‑gen pages.",
+   "quote": "Step 04Add growth essentialsLayer in forms, signup flows and lead-gen pages so visitors can contact you, sign up and turn into customers.",
+   "date": "",
+   "kind": "step",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/website-builder",
+   "source": "primary",
+   "strong": true,
+   "id": "C139"
+  },
+  {
+   "claim": "Step 05: Publish on a custom domain with one click and promote using built‑in marketing tools.",
+   "quote": "Step 05Publish and shareGo live on a custom domain in one click and share it with the world – then use the built-in marketing solutions to promote your website to the relevant audience.",
+   "date": "",
+   "kind": "step",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/website-builder",
+   "source": "primary",
+   "strong": true,
+   "id": "C140"
+  },
+  {
+   "claim": "Base44 can turn site content into Google Ads campaigns and social posts for Instagram, LinkedIn, X and more.",
+   "quote": "Base44 turns your site's content into Google Ads campaigns and social posts for Instagram, LinkedIn, X and more, ready to review and share from your dashboard.",
+   "date": "",
+   "kind": "feature",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/website-builder",
+   "source": "primary",
+   "strong": true,
+   "id": "C141"
+  },
+  {
+   "claim": "After launch, the site remains editable via the same chat interface, allowing changes and republishing with one click.",
+   "quote": "Your site stays editable after launch. Reopen the same chat, ask for a change and republish in one click.",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/website-builder",
+   "source": "primary",
+   "strong": true,
+   "id": "C142"
+  },
+  {
+   "claim": "You can create a new page by describing it in chat, and Base44 will add it to your website.",
+   "quote": "Describe a new page in the chat and Base44 adds it to your website.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base44",
+   "purpose": "add a new page to the website",
+   "result": "the page appears on the site",
+   "page_date": "",
+   "url": "https://base44.com/website-builder",
+   "source": "primary",
+   "strong": true,
+   "id": "C143"
+  },
+  {
+   "claim": "Base44 can draft a week of social media posts and schedule them to LinkedIn, Instagram, Facebook and X.",
+   "quote": "Base44 can draft a week of posts and publish them on a schedule to LinkedIn, Instagram, Facebook and X.",
+   "date": "",
+   "kind": "tool",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base44",
+   "purpose": "create and schedule social media content",
+   "result": "posts are published on the selected platforms according to the schedule",
+   "page_date": "",
+   "url": "https://base44.com/website-builder",
+   "source": "primary",
+   "strong": true,
+   "id": "C144"
+  },
+  {
+   "claim": "You can design a signup form in chat and have connectors add each new signup to a Mailchimp or Klaviyo list.",
+   "quote": "Describe the signup form you want in the chat, and connectors can add each new signup to your Mailchimp or Klaviyo list.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Mailchimp / Klaviyo (via connectors)",
+   "purpose": "collect email addresses and grow an email list",
+   "result": "new sign‑ups are automatically added to the chosen email‑marketing list",
+   "page_date": "",
+   "url": "https://base44.com/website-builder",
+   "source": "primary",
+   "strong": true,
+   "id": "C145"
+  },
+  {
+   "claim": "You can request a dedicated landing page for each ad campaign and monitor its performance in the analytics dashboard.",
+   "quote": "Ask Base44 for a dedicated landing page for each campaign, then check the analytics dashboard to see which ad brings visitors who act.",
+   "date": "",
+   "kind": "step",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base44 analytics dashboard",
+   "purpose": "track which ads generate converting visitors",
+   "result": "you see which ad brings visitors who act",
+   "page_date": "",
+   "url": "https://base44.com/website-builder",
+   "source": "primary",
+   "strong": true,
+   "id": "C146"
+  },
+  {
+   "claim": "Publishing and connecting a custom domain makes the site easier for search engines to trust and index.",
+   "quote": "Publish and connect a custom domain: Search engines only index published, public pages, and a domain of your own makes your website easier to trust.",
+   "date": "",
+   "kind": "step",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "custom domain",
+   "purpose": "improve SEO trust and indexing",
+   "result": "search engines are more likely to index and rank the site",
+   "page_date": "",
+   "url": "https://base44.com/website-builder",
+   "source": "primary",
+   "strong": true,
+   "id": "C147"
+  },
+  {
+   "claim": "Base44's SEO & GEO scan scores the website, lists urgent fixes, and AI can apply most fixes with one click.",
+   "quote": "Base44's SEO & GEO scan scores your website and lists fixes with urgent ones first, and AI can apply most of them in one click.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base44 SEO & GEO scan",
+   "purpose": "identify and fix SEO issues",
+   "result": "urgent SEO fixes are applied automatically",
+   "page_date": "",
+   "url": "https://base44.com/website-builder",
+   "source": "primary",
+   "strong": true,
+   "id": "C148"
+  },
+  {
+   "claim": "Enabling llms.txt on a custom domain helps AI tools like ChatGPT, Gemini and Perplexity find your pages.",
+   "quote": "On a custom domain, turn on llms.txt to help tools like ChatGPT, Gemini and Perplexity find your pages.",
+   "date": "",
+   "kind": "step",
+   "phase": "seo",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "llms.txt",
+   "purpose": "make pages discoverable by AI search tools",
+   "result": "AI tools can locate and quote your pages",
+   "page_date": "",
+   "url": "https://base44.com/website-builder",
+   "source": "primary",
+   "strong": true,
+   "id": "C149"
+  },
+  {
+   "claim": "Base44 has a built‑in connection that verifies the website and submits its sitemap automatically.",
+   "quote": "Base44 has a built‑in connection that verifies your website and submits your sitemap for you.",
+   "date": "",
+   "kind": "tool",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base44 built‑in connection",
+   "purpose": "verify site ownership and submit sitemap",
+   "result": "the sitemap is submitted to search engines",
+   "page_date": "",
+   "url": "https://base44.com/website-builder",
+   "source": "primary",
+   "strong": true,
+   "id": "C150"
+  },
+  {
+   "claim": "Base44 Payments can be turned on via chat to accept card and wallet payments at checkout.",
+   "quote": "Ask the chat to turn on Base44 Payments to take cards and wallets at checkout.",
+   "date": "",
+   "kind": "step",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base44 Payments",
+   "purpose": "accept card and wallet payments",
+   "result": "customers can pay with cards or digital wallets",
+   "page_date": "",
+   "url": "https://base44.com/website-builder",
+   "source": "primary",
+   "strong": true,
+   "id": "C151"
+  },
+  {
+   "claim": "Recurring subscriptions can be enabled in Base44 Payments, and member accounts keep members‑only pages behind a login.",
+   "quote": "Turn on recurring subscriptions in Base44 Payments, and member accounts keep members‑only pages behind a login.",
+   "date": "",
+   "kind": "step",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base44 Payments",
+   "purpose": "manage recurring subscription revenue and restrict content",
+   "result": "members‑only pages are accessible only after login",
+   "page_date": "",
+   "url": "https://base44.com/website-builder",
+   "source": "primary",
+   "strong": true,
+   "id": "C152"
+  },
+  {
+   "claim": "You can request a contact, quote‑request or booking page in chat and Base44 will build it for lead generation.",
+   "quote": "Describe the contact form, quote request or booking page you need in the chat, and Base44 builds it.",
+   "date": "",
+   "kind": "step",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base44",
+   "purpose": "create lead‑capture pages",
+   "result": "the requested form or booking page appears on the site",
+   "page_date": "",
+   "url": "https://base44.com/website-builder",
+   "source": "primary",
+   "strong": true,
+   "id": "C153"
+  },
+  {
+   "claim": "A free Google Business Profile puts a local business on Google Search and Maps, links to the website and gathers reviews.",
+   "quote": "If you serve local customers, a free profile puts your business on Google Search and Maps, links to your website and collects reviews.",
+   "date": "",
+   "kind": "step",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Google Business Profile",
+   "purpose": "increase local visibility and collect reviews",
+   "result": "the business appears on Google Search and Maps with a link to the site",
+   "page_date": "",
+   "url": "https://base44.com/website-builder",
+   "source": "primary",
+   "strong": true,
+   "id": "C154"
+  },
+  {
+   "claim": "Base44's AI app builder interprets natural-language instructions to generate real app logic.",
+   "quote": "Base44's AI app builder interprets your natural-language instructions as real app logic, generating features and flows from what you describe, not what you click.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base44 AI app builder",
+   "purpose": "interprets natural-language instructions as real app logic",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/guides/how-to-build-an-app-with-ai",
+   "source": "primary",
+   "strong": true,
+   "id": "C155"
+  },
+  {
+   "claim": "The builder handles infrastructure, backend logic and data management, delivering a working app from a single conversation.",
+   "quote": "It handles the complex infrastructure, backend logic and data management for you, so what comes out of a single conversation is a working app, not just a mockup.",
+   "date": "",
+   "kind": "result",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base44 AI app builder",
+   "purpose": "",
+   "result": "produces a working app instead of a mockup",
+   "page_date": "",
+   "url": "https://base44.com/guides/how-to-build-an-app-with-ai",
+   "source": "primary",
+   "strong": true,
+   "id": "C156"
+  },
+  {
+   "claim": "Guided connectors let users plug in tools like Google Drive, Salesforce and Zapier without writing integration code.",
+   "quote": "Base44's guided connectors (available on the Builder plan and above) let you plug in tools you already use, like Google Drive and Salesforce, with no integration code, plus manual API integrations for tools like Zapier using your own credentials.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Guided connectors",
+   "purpose": "plug in external tools without integration code",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/guides/how-to-build-an-app-with-ai",
+   "source": "primary",
+   "strong": true,
+   "id": "C157"
+  },
+  {
+   "claim": "Base44 includes built‑in verification, security review and a testing agent that checks the app before it goes live.",
+   "quote": "Base44 ships with built-in verification, security review and a testing agent so your app is checked before it ever goes live, and Builder-plan workspaces can connect Wiz for deeper dependency and code scanning.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Built‑in verification, security review, testing agent",
+   "purpose": "check the app before launch",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/guides/how-to-build-an-app-with-ai",
+   "source": "primary",
+   "strong": true,
+   "id": "C158"
+  },
+  {
+   "claim": "Builder‑plan workspaces can connect Wiz for deeper dependency analysis and code scanning.",
+   "quote": "Base44 ships with built-in verification, security review and a testing agent so your app is checked before it ever goes live, and Builder-plan workspaces can connect Wiz for deeper dependency and code scanning.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Wiz integration",
+   "purpose": "deeper dependency and code scanning",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/guides/how-to-build-an-app-with-ai",
+   "source": "primary",
+   "strong": true,
+   "id": "C159"
+  },
+  {
+   "claim": "The generation process usually finishes in a few minutes, delivering a working prototype ready for testing.",
+   "quote": "The generation process typically takes a few minutes, after which you'll have a working prototype ready for testing and refinement.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "working prototype ready for testing",
+   "page_date": "",
+   "url": "https://base44.com/guides/how-to-build-an-app-with-ai",
+   "source": "primary",
+   "strong": true,
+   "id": "C160"
+  },
+  {
+   "claim": "Base44 provides a mobile preview mode that lets users interact with the app as an end‑user to identify needed refinements.",
+   "quote": "Base44 provides a comprehensive mobile preview mode where you can interact with your app as an end user would, giving you a clear picture of what needs refinement.",
+   "date": "",
+   "kind": "tool",
+   "phase": "preview",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Mobile preview mode",
+   "purpose": "interact with the app as an end user to spot refinements",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/guides/how-to-build-an-app-with-ai",
+   "source": "primary",
+   "strong": true,
+   "id": "C161"
+  },
+  {
+   "claim": "Version history lets users restore a previous working version at any time.",
+   "quote": "Base44's version history lets you restore a previous working version at any time.",
+   "date": "",
+   "kind": "tool",
+   "phase": "maintenance",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Version history",
+   "purpose": "restore a previous working version",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/guides/how-to-build-an-app-with-ai",
+   "source": "primary",
+   "strong": true,
+   "id": "C162"
+  },
+  {
+   "claim": "AI development follows a test‑fix‑retest cycle, testing one feature at a time.",
+   "quote": "AI is iterative by nature. It's normal to spend time in the test-fix-retest cycle, especially for complex workflows. The key is staying systematic: test one feature at a time, note exactly what breaks, and use the AI chat as your debugging partner.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/guides/how-to-build-an-app-with-ai",
+   "source": "primary",
+   "strong": true,
+   "id": "C163"
+  },
+  {
+   "claim": "Launching an app requires defining a clear value proposition and a simple promotion plan.",
+   "quote": "Once your app is tested and refined, it’s time to introduce it to users. A strong launch helps people understand what your app does and why it matters. Start by defining a clear value proposition, then create a simple plan for how you’ll share your app with the right audience.",
+   "date": "",
+   "kind": "step",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/guides/how-to-build-an-app-with-ai",
+   "source": "primary",
+   "strong": true,
+   "id": "C164"
+  },
+  {
+   "claim": "Base44 can automatically scan an app against Apple and Google guidelines for free and generate submission files on a paid plan.",
+   "quote": "Some AI app builders, like Base44, can scan your app against Apple and Google guidelines for free and generate the files you need to submit it to the Apple App Store and Google Play on a paid plan, so you don't have to rebuild it natively.",
+   "date": "",
+   "kind": "tool",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base44",
+   "purpose": "scan app for store guidelines and generate submission files",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/guides/how-to-build-an-app-with-ai",
+   "source": "primary",
+   "strong": true,
+   "id": "C165"
+  },
+  {
+   "claim": "The term “vibe coding” was coined by Andrej Karpathy in early 2025.",
+   "quote": "The concept of \"vibe coding\" took off in early 2025, when Andrej Karpathy coined the term to describe working with AI coding tools in a more natural, conversational way.",
+   "date": "2025",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/guides/how-to-build-an-app-with-ai",
+   "source": "primary",
+   "strong": true,
+   "id": "C166"
+  },
+  {
+   "claim": "AI generates the initial app structure such as database relationships, UI, authentication flows and core workflows quickly.",
+   "quote": "The AI excels at generating initial structure: database relationships, user interfaces, authentication flows, and core workflows. That part is genuinely fast.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "AI app builder",
+   "purpose": "create initial app architecture",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/guides/how-to-build-an-app-with-ai",
+   "source": "primary",
+   "strong": true,
+   "id": "C167"
+  },
+  {
+   "claim": "Developers must still review security settings and data access rules before going live.",
+   "quote": "Security settings and data access rules need your review before you go live. You'll want to verify that only the right users can see the right data.",
+   "date": "",
+   "kind": "step",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "ensure proper security",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/guides/how-to-build-an-app-with-ai",
+   "source": "primary",
+   "strong": true,
+   "id": "C168"
+  },
+  {
+   "claim": "Launching is an ongoing process of improving the product, understanding users and promoting across channels.",
+   "quote": "Launching is not a one-time action. It’s an ongoing process of improving your product, understanding your users and promoting your app across the channels that matter most to your audience.",
+   "date": "",
+   "kind": "step",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/guides/how-to-build-an-app-with-ai",
+   "source": "primary",
+   "strong": true,
+   "id": "C169"
+  },
+  {
+   "claim": "ownership and copyright rules around AI-assisted work can vary",
+   "quote": "ownership and copyright rules around AI-assisted work can vary a bit depending on jurisdiction and how much human direction went into the result",
+   "date": "",
+   "kind": "background",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/guides/how-to-build-an-app-with-ai",
+   "source": "primary",
+   "strong": true,
+   "id": "C170"
+  },
+  {
+   "claim": "a general AI chatbot isn't a full app-building platform",
+   "quote": "A general AI chatbot can help you write code snippets or talk through logic, but it isn't a full app-building platform on its own",
+   "date": "",
+   "kind": "quote",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/guides/how-to-build-an-app-with-ai",
+   "source": "primary",
+   "strong": true,
+   "id": "C171"
+  },
+  {
+   "claim": "Base44 handles hosting, database and deployment",
+   "quote": "A dedicated AI app builder like Base44 handles all of that in one place",
+   "date": "",
+   "kind": "quote",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base44",
+   "purpose": "handles hosting, database and deployment",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/guides/how-to-build-an-app-with-ai",
+   "source": "primary",
+   "strong": true,
+   "id": "C172"
+  },
+  {
+   "claim": "Base44 is an AI-powered app builder that enables users to create fully functional software by describing their ideas in plain language without writing code",
+   "quote": "Base44 is an AI-powered app builder that enables users to create fully functional software by describing their ideas in plain language without writing code",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.starterstory.com/businesses/base44/sources",
+   "source": "reputable",
+   "also": [
+    "https://en.globes.co.il/en/article-wix-acquires-israeli-vibe-coding-co-base44-1001513267"
+   ],
+   "strong": true,
+   "id": "C173"
+  },
+  {
+   "claim": "Researched profile",
+   "quote": "Researched profile",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.starterstory.com/businesses/base44/sources",
+   "source": "reputable",
+   "strong": true,
+   "id": "C174"
+  },
+  {
+   "claim": "Automated research can misread or misattribute a source, so treat figures as best-effort",
+   "quote": "Automated research can misread or misattribute a source, so treat figures as best-effort",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.starterstory.com/businesses/base44/sources",
+   "source": "reputable",
+   "strong": true,
+   "id": "C175"
+  },
+  {
+   "claim": "Maor founded his first data‑science company Explo in 2018, raised $130 million and ran it for six and a half years.",
+   "quote": "Maor shares his entrepreneurial journey, from founding his first data science company Explo in 2018 to raising $130 million and managing it for six and a half years.",
+   "date": "2018",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "raised $130 million and operated for 6.5 years",
+   "page_date": "2025-08-09",
+   "url": "https://podcasts.apple.com/in/podcast/from-solo-founder-to-%2480m-exit-in-6-months-the-base44/id1708719563",
+   "source": "reputable",
+   "strong": true,
+   "id": "C176"
+  },
+  {
+   "claim": "After leaving Explo, Maor launched Base44, an AI‑driven app‑building platform.",
+   "quote": "Transitioning from Explo, Maor delves into the launch and rapid growth of Base 44, an AI-driven app-building platform.",
+   "date": "",
+   "kind": "step",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base 44",
+   "purpose": "AI‑driven app‑building platform",
+   "result": "launch of Base44",
+   "page_date": "2025-08-09",
+   "url": "https://podcasts.apple.com/in/podcast/from-solo-founder-to-%2480m-exit-in-6-months-the-base44/id1708719563",
+   "source": "reputable",
+   "also": [
+    "https://ceoinsider.io/interview/maor-shlomo"
+   ],
+   "strong": true,
+   "id": "C177"
+  },
+  {
+   "claim": "He stresses the importance of user experience and community‑driven growth for Base44.",
+   "quote": "He emphasizes user experience, the importance of community-driven growth, and offers a detailed demo of Base 44’s capabilities.",
+   "date": "",
+   "kind": "strategy",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Base 44",
+   "purpose": "improve user experience and drive community growth",
+   "result": "enhanced growth through user‑centric and community‑focused approach",
+   "page_date": "2025-08-09",
+   "url": "https://podcasts.apple.com/in/podcast/from-solo-founder-to-%2480m-exit-in-6-months-the-base44/id1708719563",
+   "source": "reputable",
+   "strong": true,
+   "id": "C178"
+  },
+  {
+   "claim": "Under Wix, Maor plans more advanced AI app‑building features and a new app catalog for software distribution.",
+   "quote": "Maor also outlines future plans under Wix, including more advanced AI app-building functionalities and a new app catalog for software distribution.",
+   "date": "",
+   "kind": "future",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "planned advanced AI features and app catalog",
+   "page_date": "2025-08-09",
+   "url": "https://podcasts.apple.com/in/podcast/from-solo-founder-to-%2480m-exit-in-6-months-the-base44/id1708719563",
+   "source": "reputable",
+   "strong": true,
+   "id": "C179"
+  },
+  {
+   "claim": "Maor Shlomo said he invested only NIS 30,000 of his own money and the product was already profitable.",
+   "quote": "He also said that by then he had invested only NIS 30,000 of his own money, and the product had already become profitable.",
+   "date": "2025",
+   "kind": "quote",
+   "phase": "first_product",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-06-18",
+   "url": "https://en.globes.co.il/en/article-wix-acquires-israeli-vibe-coding-co-base44-1001513267",
+   "source": "other",
+   "strong": false,
+   "id": "C180"
+  },
+  {
+   "claim": "Maor Shlomo served in the army reserves for over a year starting on October 7 before deciding to build a product from scratch.",
+   "quote": "He recounted that from October 7 he was in the army reserves for over a year, and then decided to \"build a product from scratch.\"",
+   "date": "2024",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-06-18",
+   "url": "https://en.globes.co.il/en/article-wix-acquires-israeli-vibe-coding-co-base44-1001513267",
+   "source": "other",
+   "strong": false,
+   "id": "C181"
+  },
+  {
+   "claim": "Maor set a personal goal of $1.5 M ARR by the end of 2025 and hit it in four weeks.",
+   "quote": "I told my girlfriend, 'If we hit $1.5M ARR by the end of 2025, we’ll get a nice car.' We hit that in four weeks.",
+   "date": "",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "reached $1.5 M ARR in four weeks",
+   "page_date": "",
+   "url": "https://ceoinsider.io/interview/maor-shlomo",
+   "source": "other",
+   "strong": false,
+   "id": "C182"
+  },
+  {
+   "claim": "He used RescueTime to block distractions while working as a solo founder with ADHD.",
+   "quote": "I used tools like RescueTime to block distractions.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "RescueTime",
+   "purpose": "block distractions",
+   "result": "",
+   "page_date": "",
+   "url": "https://ceoinsider.io/interview/maor-shlomo",
+   "source": "other",
+   "strong": false,
+   "id": "C183"
+  },
+  {
+   "claim": "The first 10 users came from friends he begged to try the product and fixed bugs live with them.",
+   "quote": "I begged friends to use it. Literally sat with them while they used the tool, watched what broke, then fixed it on the spot. That’s how I got my first 10 users.",
+   "date": "",
+   "kind": "step",
+   "phase": "audience",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "acquired first 10 users",
+   "page_date": "",
+   "url": "https://ceoinsider.io/interview/maor-shlomo",
+   "source": "other",
+   "strong": false,
+   "id": "C184"
+  },
+  {
+   "claim": "Product Hunt launches did not drive major growth; the first got ~15 users and the second was flagged as bot activity.",
+   "quote": "The first one failed. Got maybe 15 users. The second one broke their algorithm because it got so many upvotes—it thought we were bots.",
+   "date": "",
+   "kind": "setback",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Product Hunt",
+   "purpose": "user acquisition",
+   "result": "minimal users; second launch flagged as bot",
+   "page_date": "",
+   "url": "https://ceoinsider.io/interview/maor-shlomo",
+   "source": "other",
+   "strong": false,
+   "id": "C185"
+  },
+  {
+   "claim": "Influencer marketing and paid ads cost a few thousand dollars with no real return.",
+   "quote": "Influencer marketing didn’t work. Paid ads didn’t work. I spent a few thousand dollars with no real return.",
+   "date": "",
+   "kind": "cost",
+   "phase": "setback",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "spent a few thousand dollars without return",
+   "page_date": "",
+   "url": "https://ceoinsider.io/interview/maor-shlomo",
+   "source": "other",
+   "strong": false,
+   "id": "C186"
+  },
+  {
+   "claim": "He used \"build in public\" on LinkedIn and Twitter to acquire the first users.",
+   "quote": "I did \"build in public\" on both LinkedIn and Twitter. This worked really well.",
+   "date": "",
+   "kind": "channel",
+   "phase": "audience",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "LinkedIn, Twitter",
+   "purpose": "share journey, attract early users",
+   "result": "viral growth and first few million dollars in ARR",
+   "page_date": "",
+   "url": "https://note.com/ai_eng_tech/n/nf72d47824429",
+   "source": "other",
+   "strong": false,
+   "id": "C187"
+  },
+  {
+   "claim": "He handled coding, marketing, and support tickets alone with AI assistance a year after starting.",
+   "quote": "Even when I started—it was a year ago—with the help of AI, I was able to do the coding, marketing, and support ticket handling all by myself.",
+   "date": "",
+   "kind": "step",
+   "phase": "launch",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "AI assistants",
+   "purpose": "perform coding, marketing, support",
+   "result": "",
+   "page_date": "",
+   "url": "https://note.com/ai_eng_tech/n/nf72d47824429",
+   "source": "other",
+   "strong": false,
+   "id": "C188"
+  },
+  {
+   "claim": "Maor Shlomo began talks with Wix in April and signed acquisition documents by June.",
+   "quote": "We started talking in April, and by June, we were already signing the documents.",
+   "date": "2023-04",
+   "kind": "event",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://note.com/ai_eng_tech/n/nf72d47824429",
+   "source": "other",
+   "strong": false,
+   "id": "C189"
+  },
+  {
+   "claim": "He created a WhatsApp group and shared his personal phone number for community support.",
+   "quote": "I opened a WhatsApp group and let everyone know, 'If you need anything, here is my number.'",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "WhatsApp",
+   "purpose": "to let the community know they could contact him directly",
+   "result": "",
+   "page_date": "",
+   "url": "https://note.com/ai_eng_tech/n/nf72d47824429",
+   "source": "other",
+   "strong": false,
+   "id": "C190"
+  },
+  {
+   "claim": "His principle is to avoid adding layers of management until the business truly needs it.",
+   "quote": "Don't introduce layers of management until it really hurts. Don't add people until it really hurts.",
+   "date": "",
+   "kind": "quote",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://note.com/ai_eng_tech/n/nf72d47824429",
+   "source": "other",
+   "strong": false,
+   "id": "C191"
+  },
+  {
+   "claim": "Nine months after the acquisition, Maor believes the deal was the best decision and Base44 became a global phenomenon.",
+   "quote": "Looking back now, nine months after the acquisition, I think it was the best decision I could have made. Because Base44 has actually become a global phenomenon.",
+   "date": "2024-09",
+   "kind": "result",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "Base44 became a global phenomenon",
+   "page_date": "",
+   "url": "https://note.com/ai_eng_tech/n/nf72d47824429",
+   "source": "other",
+   "strong": true,
+   "id": "C192"
+  },
+  {
+   "claim": "More people than ever are discovering what it feels like to launch an app they built themselves.",
+   "quote": "More people than ever are discovering what it feels like to launch an app they built themselves.",
+   "date": "",
+   "kind": "result",
+   "phase": "growth",
+   "speaker": "other",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "increased number of self‑built app launches",
+   "page_date": "",
+   "url": "https://base44.com/blog/what-are-the-best-app-creators",
+   "source": "other",
+   "strong": false,
+   "id": "C193"
+  },
+  {
+   "claim": "Karpathy said in 2023 that “English is the hottest new programming language.”",
+   "quote": "the seeds were planted earlier, though, with Karpathy noting back in 2023 that \"English is the hottest new programming language.\"",
+   "date": "2023",
+   "kind": "quote",
+   "phase": "before",
+   "speaker": "other",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://base44.com/guides/how-to-build-an-app-with-ai",
+   "source": "other",
+   "strong": false,
+   "id": "C194"
+  },
+  {
+   "claim": "Base44 was founded in 2024 by CEO Maor Shlomo and emerged from stealth in March 2025.",
+   "quote": "Base44, which was founded last year by CEO Maor Shlomo and only came out of stealth in March 2025 has yet to raise any money and has only six employees who were all hired last month.",
+   "date": "2025",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "Base44 became a public company",
+   "page_date": "2025-06-18",
+   "url": "https://en.globes.co.il/en/article-wix-acquires-israeli-vibe-coding-co-base44-1001513267",
+   "source": "other",
+   "strong": true,
+   "id": "C195"
+  },
+  {
+   "claim": "Base44 was built as an AI‑powered app development platform that lets users build software with natural language.",
+   "quote": "Base44, an AI-powered application development platform that enables users to build software using natural language.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://ceoinsider.io/interview/maor-shlomo",
+   "source": "other",
+   "strong": true,
+   "id": "C196"
+  },
+  {
+   "claim": "Maor Shlomo started Base44 to build a CRM for his wife.",
+   "quote": "Base44, which he started alone to build a CRM for his wife, differentiated itself …",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://note.com/ai_eng_tech/n/nf72d47824429",
+   "source": "other",
+   "strong": true,
+   "id": "C197"
+  },
+  {
+   "claim": "Base44’s audience consists of builders creating software products for themselves or their families.",
+   "quote": "The Base44 audience consists of people trying to build software products—people starting new companies, people building internal tools for themselves, and people building products for their families or daily lives.",
+   "date": "",
+   "kind": "background",
+   "phase": "audience",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://note.com/ai_eng_tech/n/nf72d47824429",
+   "source": "other",
+   "strong": true,
+   "id": "C198"
+  }
+ ],
+ "sheets": {
+  "before": {
+   "phase": "before",
+   "summary": "Maor Shlomo founded the data‑science startup Explo in 2018, raising $130 million and running it for six and a half years. After serving in the army reserves from October 7, 2023 for over a year, he decided to build a product from scratch. In 2024 he launched Base44, chose to build its own backend and train its own AI model, and kept the company in stealth until March 2025 when it emerged with six employees.",
+   "timeline": [
+    {
+     "date": "2018",
+     "what": "Founded Explo, a data‑science company, and later raised $130 million",
+     "ids": [
+      "C176"
+     ]
+    },
+    {
+     "date": "2023-10",
+     "what": "Entered army reserves for over a year",
+     "ids": [
+      "C181"
+     ]
+    },
+    {
+     "date": "2024",
+     "what": "Founded Base44 (CEO Maor Shlomo)",
+     "ids": [
+      "C195"
+     ]
+    },
+    {
+     "date": "2025-03",
+     "what": "Base44 emerged from stealth",
+     "ids": [
+      "C195"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Founded Explo to commercialize data‑science tools",
+     "tool": "",
+     "purpose": "Start entrepreneurial career",
+     "time": "2018",
+     "cost": "",
+     "result": "Company created; later raised $130 M",
+     "ids": [
+      "C176"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Served in army reserves for over a year",
+     "tool": "",
+     "purpose": "National service",
+     "time": "Oct 2023‑2024",
+     "cost": "",
+     "result": "Gained discipline; decided to build a product",
+     "ids": [
+      "C181"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Decided to build a product from scratch after reserve duty",
+     "tool": "",
+     "purpose": "Create a new AI‑driven solution",
+     "time": "",
+     "cost": "",
+     "result": "Concept for Base44 formed",
+     "ids": [
+      "C181"
+     ]
+    },
+    {
+     "order": 4,
+     "what": "Founded Base44, an AI app builder",
+     "tool": "",
+     "purpose": "Enable anyone to build software via natural language",
+     "time": "2024",
+     "cost": "",
+     "result": "Company established; six‑month stealth period",
+     "ids": [
+      "C195"
+     ]
+    },
+    {
+     "order": 5,
+     "what": "Chose to build its own backend rather than use external infrastructure",
+     "tool": "",
+     "purpose": "Full control over stack",
+     "time": "",
+     "cost": "",
+     "result": "Custom backend created",
+     "ids": [
+      "C001"
+     ]
+    },
+    {
+     "order": 6,
+     "what": "Trained its own AI model as the most direct path to the vision",
+     "tool": "",
+     "purpose": "Power natural‑language app generation",
+     "time": "",
+     "cost": "",
+     "result": "Proprietary model ready for product",
+     "ids": [
+      "C047"
+     ]
+    },
+    {
+     "order": 7,
+     "what": "Kept Base44 in stealth while hiring the initial team (six employees hired a month before March 2025)",
+     "tool": "",
+     "purpose": "Prepare product quietly",
+     "time": "",
+     "cost": "",
+     "result": "Team assembled",
+     "ids": [
+      "C195"
+     ]
+    },
+    {
+     "order": 8,
+     "what": "Exited stealth in March 2025, launching the AI‑powered app builder publicly",
+     "tool": "",
+     "purpose": "Offer the platform to users",
+     "time": "2025-03",
+     "cost": "",
+     "result": "Public launch with no external funding",
+     "ids": [
+      "C195"
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "metric": "Funding raised for Explo",
+     "value": "$130 million",
+     "date": "2018‑2024",
+     "ids": [
+      "C176"
+     ]
+    },
+    {
+     "metric": "Duration of Explo operation under Maor",
+     "value": "6.5 years",
+     "date": "2018‑2024",
+     "ids": [
+      "C176"
+     ]
+    },
+    {
+     "metric": "Base44 employee count at launch",
+     "value": "6",
+     "date": "2025-03",
+     "ids": [
+      "C195"
+     ]
+    }
+   ],
+   "setbacks": [
+    {
+     "what": "Time spent in army reserves delayed product development",
+     "cost": "~1 year of focus away from building Base44",
+     "date": "2023‑2024",
+     "ids": [
+      "C181"
+     ]
+    }
+   ],
+   "quotes": [
+    {
+     "text": "Maor shares his entrepreneurial journey, from founding his first data science company Explo in 2018 to raising $130 million and managing it for six and a half years.",
+     "date": "2018",
+     "ids": [
+      "C176"
+     ]
+    },
+    {
+     "text": "He recounted that from October 7 he was in the army reserves for over a year, and then decided to \"build a product from scratch.\"",
+     "date": "2024",
+     "ids": [
+      "C181"
+     ]
+    },
+    {
+     "text": "When Base44 was just getting started, one of the early choices was to build our own backend.",
+     "date": "",
+     "ids": [
+      "C001"
+     ]
+    },
+    {
+     "text": "We started Base44 so that anyone could build. Training our own model is the most direct path to that.",
+     "date": "",
+     "ids": [
+      "C047"
+     ]
+    },
+    {
+     "text": "Base44, which was founded last year by CEO Maor Shlomo and only came out of stealth in March 2025 has yet to raise any money and has only six employees who were all hired last month.",
+     "date": "2025",
+     "ids": [
+      "C195"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "gaps": [
+    "Exact month/year of the army‑reserve service start (only day‑month given).",
+    "Details on the technology stack chosen for the custom backend.",
+    "How the $130 M was allocated during Explo’s run.",
+    "User beta testing or early traction before the March 2025 public launch."
+   ]
+  },
+  "first_product": {
+   "phase": "first_product",
+   "summary": "Maor Shlomo launched the first Base44 product by describing his idea in plain language, allowing the platform to automatically generate a complete website. He invested only NIS 30,000 of his own money, and the product became profitable shortly after launch. The workflow involved five steps: describing, generating, shaping, connecting, and publishing the app.",
+   "timeline": [
+    {
+     "date": "2025",
+     "what": "Maor Shlomo invested NIS 30,000 of his own money and the product became profitable.",
+     "ids": [
+      "C180"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Described the app idea in plain language to Base44.",
+     "tool": "Base44 description interface",
+     "purpose": "Initiate automatic website generation",
+     "time": "",
+     "cost": "",
+     "result": "Base44 built a full, working website with pages, layout, and copy.",
+     "ids": [
+      "C130",
+      "C132"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Generated the initial website structure.",
+     "tool": "Base44's AI generation engine",
+     "purpose": "Create functional site from description",
+     "time": "",
+     "cost": "",
+     "result": "A working prototype ready for shaping.",
+     "ids": [
+      "C130"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Shaped and refined the site (design, content tweaks).",
+     "tool": "Base44 editing tools",
+     "purpose": "Tailor the site to the product vision",
+     "time": "",
+     "cost": "",
+     "result": "Polished website ready for launch.",
+     "ids": [
+      "C130"
+     ]
+    },
+    {
+     "order": 4,
+     "what": "Connected integrations (payments, analytics).",
+     "tool": "Base44 integration modules",
+     "purpose": "Enable commercial functionality",
+     "time": "",
+     "cost": "",
+     "result": "Fully functional product platform.",
+     "ids": [
+      "C130"
+     ]
+    },
+    {
+     "order": 5,
+     "what": "Published the app to the market.",
+     "tool": "Base44 publishing system",
+     "purpose": "Make the product publicly available",
+     "time": "",
+     "cost": "",
+     "result": "Product launched and became profitable.",
+     "ids": [
+      "C130"
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "metric": "Initial personal investment",
+     "value": "NIS 30,000",
+     "date": "2025",
+     "ids": [
+      "C180"
+     ]
+    }
+   ],
+   "setbacks": [],
+   "quotes": [
+    {
+     "text": "He also said that by then he had invested only NIS 30,000 of his own money, and the product had already become profitable.",
+     "date": "2025",
+     "ids": [
+      "C180"
+     ]
+    },
+    {
+     "text": "Step 01Describe the app you want to buildTell Base44 what you have in mind: a simple concept or idea. From there, you’re ready to create something great.",
+     "date": "",
+     "ids": [
+      "C130"
+     ]
+    },
+    {
+     "text": "Describe what you need in your own words and Base44 builds a full, working website – pages, layout and copy already in place.",
+     "date": "",
+     "ids": [
+      "C132"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "gaps": [
+    "Exact launch date of the first product.",
+    "Details on revenue figures or profit margins beyond the statement of profitability.",
+    "Time taken for each step in the workflow.",
+    "Customer acquisition numbers or market reception data."
+   ]
+  },
+  "audience": {
+   "phase": "audience",
+   "summary": "Base44 targeted non‑technical builders, offering a free annual plan for eligible startup founders and a library of templates. The founder recruited the first users by begging friends and by building in public on LinkedIn and Twitter. Early adopters were people building personal, internal, or startup software, and the platform handled all technical layers automatically.",
+   "timeline": [
+    {
+     "date": "undated",
+     "what": "Base44 launched a library of use cases and templates on its website",
+     "ids": [
+      "C022"
+     ]
+    },
+    {
+     "date": "undated",
+     "what": "Free annual plan for eligible startup founders introduced (Base44 for Startups program)",
+     "ids": [
+      "C045"
+     ]
+    },
+    {
+     "date": "undated",
+     "what": "First 10 users recruited from friends who tested the product live",
+     "ids": [
+      "C184"
+     ]
+    },
+    {
+     "date": "undated",
+     "what": "Additional early users acquired through \"build in public\" on LinkedIn and Twitter",
+     "ids": [
+      "C187"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Published a public library of use‑case examples and ready‑made templates",
+     "tool": "Website (base44.com/use-cases, base44.com/templates)",
+     "purpose": "Show potential users what can be built and lower entry friction",
+     "time": "",
+     "cost": "",
+     "result": "Provided concrete entry points for non‑technical builders",
+     "ids": [
+      "C022"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Launched a free annual plan for eligible startup founders (Base44 for Startups)",
+     "tool": "Free plan offering hosting, AI code generation, and support",
+     "purpose": "Attract early‑stage founders and seed a community of power users",
+     "time": "",
+     "cost": "",
+     "result": "Created a pipeline of startup‑focused users",
+     "ids": [
+      "C045"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Recruited the first 10 users by personally asking friends and fixing bugs live with them",
+     "tool": "Live demo sessions, direct feedback loop",
+     "purpose": "Validate core functionality and generate early testimonials",
+     "time": "",
+     "cost": "",
+     "result": "Obtained initial user base and rapid bug fixes",
+     "ids": [
+      "C184"
+     ]
+    },
+    {
+     "order": 4,
+     "what": "Publicly shared product development progress on LinkedIn and Twitter (build in public)",
+     "tool": "Social media posts, threads, updates",
+     "purpose": "Raise awareness, attract builders beyond personal network",
+     "time": "",
+     "cost": "",
+     "result": "Grew audience of builders interested in low‑code AI platform",
+     "ids": [
+      "C187"
+     ]
+    }
+   ],
+   "numbers": [],
+   "setbacks": [],
+   "quotes": [
+    {
+     "text": "Base44 is designed for anyone, regardless of technical background. You describe what you want to build in plain language and the AI handles the code, database, authentication and hosting.",
+     "date": "undated",
+     "ids": [
+      "C019"
+     ]
+    },
+    {
+     "text": "I begged friends to use it. Literally sat with them while they used the tool, watched what broke, then fixed it on the spot. That’s how I got my first 10 users.",
+     "date": "undated",
+     "ids": [
+      "C184"
+     ]
+    },
+    {
+     "text": "I did \"build in public\" on both LinkedIn and Twitter. This worked really well.",
+     "date": "undated",
+     "ids": [
+      "C187"
+     ]
+    },
+    {
+     "text": "The Base44 audience consists of people trying to build software products—people starting new companies, people building internal tools for themselves, and people building products for their families or daily lives.",
+     "date": "undated",
+     "ids": [
+      "C198"
+     ]
+    }
+   ],
+   "conflicts": [
+    {
+     "about": "Method of acquiring first users",
+     "chosen": "Friends begged for use (C184) combined with build‑in‑public (C187)",
+     "rejected": "No conflicting fact; both methods are complementary",
+     "why": "Both statements are primary sources from the founder and describe different but compatible acquisition tactics"
+    }
+   ],
+   "gaps": [
+    "Exact dates when the library, free plan, and social‑media campaign were launched",
+    "Quantitative metrics on how many users joined via each channel",
+    "Demographic breakdown of the early audience beyond the broad categories"
+   ]
+  },
+  "build": {
+   "phase": "build",
+   "summary": "Base44 is a no-code AI platform that generates full-stack web applications from natural language descriptions, handling infrastructure, backend logic, and deployment automatically. The system replaces traditional coding with conversational instructions, allowing users to build functional apps with logins, payments, and data interactions in minutes. It includes built-in security scanning, automated testing, and a managed backend that eliminates the need for external services like Supabase or Firebase. The platform supports iterative development through AI chat, branch testing, and guided integrations with major tools like Google Workspace and Salesforce.",
+   "timeline": [
+    {
+     "date": "undated",
+     "what": "Base44 platform architecture established to handle full-stack app generation from a single conversation, including infrastructure, backend, and deployment.",
+     "ids": [
+      "C030",
+      "C125",
+      "C156"
+     ]
+    },
+    {
+     "date": "undated",
+     "what": "Implementation of automated security measures, including a built-in Security Scanner and proactive threat monitoring to protect user data.",
+     "ids": [
+      "C126",
+      "C023",
+      "C024"
+     ]
+    },
+    {
+     "date": "undated",
+     "what": "Integration of managed backend services (authentication, database, hosting) to remove dependency on external providers like Firebase or Supabase.",
+     "ids": [
+      "C013",
+      "C011"
+     ]
+    },
+    {
+     "date": "undated",
+     "what": "Deployment of iterative development features, including branch testing, automatic access-control scans, and AI-driven debugging cycles.",
+     "ids": [
+      "C085",
+      "C098",
+      "C163"
+     ]
+    },
+    {
+     "date": "undated",
+     "what": "Expansion of connectivity via guided connectors for tools like Google Workspace, Salesforce, and Zapier, enabling no-code integrations.",
+     "ids": [
+      "C157",
+      "C110",
+      "C052"
+     ]
+    },
+    {
+     "date": "undated",
+     "what": "Launch of user-facing features such as voice transcript persistence, automatic model selection, and SEO/GEO scanning with one-click fixes.",
+     "ids": [
+      "C095",
+      "C101",
+      "C148"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "User describes app idea in plain language (business, pages, tone, or specific features).",
+     "tool": "Base44 AI Chat",
+     "purpose": "Initiate app generation from natural language instructions.",
+     "time": "Minutes",
+     "cost": "Free tier or paid credits",
+     "result": "AI architects the entire stack, generating initial structure including database relationships, UI, and auth flows.",
+     "ids": [
+      "C026",
+      "C137",
+      "C155",
+      "C167"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "System automatically selects the best AI model for the task and generates the working prototype.",
+     "tool": "Base44 Auto Model Selection",
+     "purpose": "Optimize generation quality and speed.",
+     "time": "A few minutes",
+     "cost": "Included in plan",
+     "result": "A working prototype ready for testing, not just a mockup.",
+     "ids": [
+      "C101",
+      "C160",
+      "C156"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Built-in Security Scanner and verification agents run to identify vulnerabilities and check app logic.",
+     "tool": "Base44 Security Scanner / Testing Agent",
+     "purpose": "Ensure app reliability and data protection before launch.",
+     "time": "Automatic",
+     "cost": "Included in plan",
+     "result": "Common vulnerabilities are identified and addressed early; app is checked before going live.",
+     "ids": [
+      "C126",
+      "C158",
+      "C024"
+     ]
+    },
+    {
+     "order": 4,
+     "what": "User iterates on the app using AI chat to request changes, rework sections, or add new pages/features.",
+     "tool": "Base44 AI Chat",
+     "purpose": "Refine design, copy, and functionality through conversational instructions.",
+     "time": "Iterative",
+     "cost": "Credits",
+     "result": "Real-time updates to the app, including new pages, forms, and logic adjustments.",
+     "ids": [
+      "C138",
+      "C143",
+      "C145",
+      "C163"
+     ]
+    },
+    {
+     "order": 5,
+     "what": "Integrate external tools using guided connectors or manual API integrations.",
+     "tool": "Base44 Connectors (Google Workspace, Salesforce, Zapier, etc.)",
+     "purpose": "Connect existing business tools without writing integration code.",
+     "time": "Minutes",
+     "cost": "Builder plan and above",
+     "result": "Unified access to Gmail, Drive, CRM, and other services within the app.",
+     "ids": [
+      "C157",
+      "C110",
+      "C052"
+     ]
+    },
+    {
+     "order": 6,
+     "what": "Test changes safely using app branching and automatic access-control scans.",
+     "tool": "Base44 Branching / Access Scan",
+     "purpose": "Allow parallel development and ensure security compliance before merging.",
+     "time": "Parallel builds",
+     "cost": "Included in plan",
+     "result": "Up to five builds can run at once; access issues are surfaced automatically after saving.",
+     "ids": [
+      "C085",
+      "C098"
+     ]
+    },
+    {
+     "order": 7,
+     "what": "Optimize for search and launch the application.",
+     "tool": "Base44 SEO & GEO Scan",
+     "purpose": "Ensure the app is discoverable and performant.",
+     "time": "One-click fixes",
+     "cost": "Included in plan",
+     "result": "Website scored, urgent fixes listed, and most applied automatically.",
+     "ids": [
+      "C148",
+      "C136"
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "metric": "Build concurrency",
+     "value": "Up to 5 builds at once",
+     "date": "undated",
+     "ids": [
+      "C085"
+     ]
+    },
+    {
+     "metric": "Deployment frequency",
+     "value": "Several times a day",
+     "date": "undated",
+     "ids": [
+      "C044"
+     ]
+    },
+    {
+     "metric": "Generation time",
+     "value": "A few minutes",
+     "date": "undated",
+     "ids": [
+      "C160"
+     ]
+    },
+    {
+     "metric": "Website builder steps",
+     "value": "5 ordered steps",
+     "date": "undated",
+     "ids": [
+      "C136"
+     ]
+    }
+   ],
+   "setbacks": [],
+   "quotes": [
+    {
+     "text": "Base44 handles the heavy lifting so you can focus on building the features that matter.",
+     "date": "undated",
+     "ids": [
+      "C007"
+     ]
+    },
+    {
+     "text": "you simply describe your idea, whether it's a marketplace, a dashboard or a game, and the AI architects the entire stack.",
+     "date": "undated",
+     "ids": [
+      "C026"
+     ]
+    },
+    {
+     "text": "Base44 builds fully functional web applications, not just websites. Where a website builder creates pages you can view, Base44 creates apps where users can log in, interact with data, submit forms, make payments and trigger workflows.",
+     "date": "undated",
+     "ids": [
+      "C021"
+     ]
+    },
+    {
+     "text": "If you want a single conversation to produce a deployed, working app without stitching together separate services, that's the gap Base44 is built to close.",
+     "date": "undated",
+     "ids": [
+      "C030"
+     ]
+    },
+    {
+     "text": "Base44 no-code app builder replaces lines of code with conversational instructions.",
+     "date": "undated",
+     "ids": [
+      "C037"
+     ]
+    },
+    {
+     "text": "The generation process typically takes a few minutes, after which you'll have a working prototype ready for testing and refinement.",
+     "date": "undated",
+     "ids": [
+      "C160"
+     ]
+    },
+    {
+     "text": "AI is iterative by nature. It's normal to spend time in the test-fix-retest cycle, especially for complex workflows. The key is staying systematic: test one feature at a time, note exactly what breaks, and use the AI chat as your debugging partner.",
+     "date": "undated",
+     "ids": [
+      "C163"
+     ]
+    },
+    {
+     "text": "I used tools like RescueTime to block distractions.",
+     "date": "undated",
+     "ids": [
+      "C183"
+     ]
+    },
+    {
+     "text": "I opened a WhatsApp group and let everyone know, 'If you need anything, here is my number.'",
+     "date": "undated",
+     "ids": [
+      "C190"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "gaps": [
+    "Specific dates for the migration from Vite to TanStack Start (C050).",
+    "Exact pricing details for the 'Builder plan' and 'free tier' beyond general descriptions.",
+    "Specific metrics on user adoption or revenue during the build phase.",
+    "Details on the 'Base Code' team's specific technical implementation for multi-repo projects (C051).",
+    "Information on how the 'flag-gated rollout' (C050) is managed by users vs. the platform."
+   ]
+  },
+  "launch": {
+   "phase": "launch",
+   "summary": "After leaving Explo, Maor launched Base44 in August 2025 as an AI‑driven app‑building platform. The service debuted with a fresh visual redesign and a free plan that lets users start building without a credit card, offering limited message and integration credits. Users can create complete products—online stores, booking sites, or apps—by describing them to the AI, then publish for free and later add a custom domain with one‑click publishing and built‑in SEO tools. The platform simplifies OAuth with a single callback URL and enforces a limit of one public app submission every 30 days, while providing paid features like guideline scanning and automated submission files.",
+   "timeline": [
+    {
+     "date": "2025-08",
+     "what": "Maor launches Base44, an AI‑driven app‑building platform, after leaving Explo",
+     "ids": [
+      "C177"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Introduce Base44 with a fresh new look and free plan (no credit card required)",
+     "tool": "Base44 platform UI",
+     "purpose": "Attract early adopters and lower entry barrier",
+     "time": "Launch month",
+     "cost": "Free plan; development cost internal",
+     "result": "Platform publicly available",
+     "ids": [
+      "C120",
+      "C014"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Offer free plan credits: 25 message credits and 100 integration credits per month",
+     "tool": "Credit allocation system",
+     "purpose": "Enable users to build and test a first app",
+     "time": "Launch onward",
+     "cost": "Free",
+     "result": "Users can build/test apps",
+     "ids": [
+      "C015"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Allow users to create complete products (online store, booking site, app) by describing requirements to the AI agent",
+     "tool": "Base44 AI agent",
+     "purpose": "Generate fully working products, not just prototypes",
+     "time": "Ongoing",
+     "cost": "Free plan credits used",
+     "result": "Functional websites and apps delivered",
+     "ids": [
+      "C027",
+      "C033",
+      "C035"
+     ]
+    },
+    {
+     "order": 4,
+     "what": "Publish websites for free and later connect a custom domain with one‑click publishing",
+     "tool": "Built‑in publishing and domain connector",
+     "purpose": "Make sites public, improve SEO trust",
+     "time": "After build",
+     "cost": "Free for publishing; domain cost optional",
+     "result": "Live sites indexed by search engines",
+     "ids": [
+      "C133",
+      "C140",
+      "C147"
+     ]
+    },
+    {
+     "order": 5,
+     "what": "Provide built‑in sitemap verification and automatic submission to search engines",
+     "tool": "Sitemap verification connection",
+     "purpose": "Simplify SEO management",
+     "time": "After publishing",
+     "cost": "Free",
+     "result": "Search engines index site faster",
+     "ids": [
+      "C150"
+     ]
+    },
+    {
+     "order": 6,
+     "what": "Enable payments via chat command and add lead‑generation pages (contact, quote, booking)",
+     "tool": "Base44 Payments chat interface",
+     "purpose": "Monetize sites and capture leads",
+     "time": "After site live",
+     "cost": "Free on free plan; transaction fees apply",
+     "result": "Checkout and lead forms functional",
+     "ids": [
+      "C151",
+      "C153"
+     ]
+    },
+    {
+     "order": 7,
+     "what": "Limit public app submissions to one every 30 days and require security review before go‑live",
+     "tool": "Submission scheduler and security checklist",
+     "purpose": "Maintain platform quality and security",
+     "time": "Ongoing",
+     "cost": "Potential delay for users",
+     "result": "Controlled release cadence",
+     "ids": [
+      "C099",
+      "C168"
+     ]
+    },
+    {
+     "order": 8,
+     "what": "Offer paid plan features: automatic scanning against Apple/Google guidelines and generation of submission files",
+     "tool": "Guideline scanner and file generator",
+     "purpose": "Facilitate app store launches",
+     "time": "When user upgrades",
+     "cost": "Paid plan",
+     "result": "Ready-to‑submit app packages",
+     "ids": [
+      "C165"
+     ]
+    }
+   ],
+   "numbers": [],
+   "setbacks": [],
+   "quotes": [
+    {
+     "text": "Transitioning from Explo, Maor delves into the launch and rapid growth of Base 44, an AI-driven app-building platform.",
+     "date": "2025-08-09",
+     "ids": [
+      "C177"
+     ]
+    },
+    {
+     "text": "Base44 has a free plan that lets you start building without a credit card.",
+     "date": "",
+     "ids": [
+      "C014"
+     ]
+    },
+    {
+     "text": "The free plan includes 25 message credits and 100 integration credits per month, which is enough to build and test a first app.",
+     "date": "",
+     "ids": [
+      "C015"
+     ]
+    },
+    {
+     "text": "Base44 AI agent delivers a complete working product, not just a prototype.",
+     "date": "",
+     "ids": [
+      "C027"
+     ]
+    },
+    {
+     "text": "You can submit one app every 30 days.",
+     "date": "",
+     "ids": [
+      "C099"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "gaps": [
+    "Exact dates for most feature rollouts beyond the initial launch are missing",
+    "User adoption metrics (sign‑ups, active users) are not provided",
+    "Details on pricing tiers and revenue model are absent",
+    "Information on any early technical challenges or bugs is lacking"
+   ]
+  },
+  "growth": {
+   "phase": "growth",
+   "summary": "Base44 accelerated its growth after Ma Shlomo’s acquisition by Wix in mid‑2023, rapidly expanding its product stack and community. By late 2023 the platform was generating significant revenue from early adopters, with side‑projects hitting $1 M ARR and $50 K in a month. Ma Shlomo set a personal $1.5 M ARR target for 2025 and achieved it within weeks, emphasizing user‑experience, community‑driven growth, and a lean management approach.",
+   "timeline": [
+    {
+     "date": "2023-04",
+     "what": "Maor Shlomo began acquisition talks with Wix",
+     "ids": [
+      "C189"
+     ]
+    },
+    {
+     "date": "2023-06",
+     "what": "Signed acquisition documents with Wix",
+     "ids": [
+      "C189"
+     ]
+    },
+    {
+     "date": "2023-11",
+     "what": "One‑third of merged pull requests originated from agent sessions without developer machines",
+     "ids": [
+      "C046"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Negotiated and signed acquisition with Wix to secure resources and market reach",
+     "tool": "Wix acquisition process",
+     "purpose": "Scale infrastructure and access larger user base",
+     "time": "April‑June 2023",
+     "cost": "Undisclosed acquisition terms",
+     "result": "Formal integration with Wix",
+     "ids": [
+      "C189"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Expanded platform to own full stack (database, backend, model, intelligence layer)",
+     "tool": "Base44 proprietary stack",
+     "purpose": "Vertical integration for seamless developer experience",
+     "time": "2023 onward",
+     "cost": "R&D investment",
+     "result": "Vertically integrated coding platform",
+     "ids": [
+      "C002"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Launched paid plans ($16 /mo) unlocking credits, custom domains, team features",
+     "tool": "Base44 pricing tier",
+     "purpose": "Monetize platform and fund growth",
+     "time": "2023 onward",
+     "cost": "Pricing development",
+     "result": "Recurring revenue stream",
+     "ids": [
+      "C016"
+     ]
+    },
+    {
+     "order": 4,
+     "what": "Enabled one‑click Stripe checkout and subscription integration",
+     "tool": "Stripe integration",
+     "purpose": "Simplify monetization for creators",
+     "time": "2023 onward",
+     "cost": "Integration effort",
+     "result": "Easy payment flows",
+     "ids": [
+      "C012"
+     ]
+    },
+    {
+     "order": 5,
+     "what": "Showcased customer success stories (Gift My Book $1 M ARR, Lunair AI $50 K in 30 days)",
+     "tool": "Case studies",
+     "purpose": "Demonstrate platform ROI and attract new users",
+     "time": "2023 onward",
+     "cost": "Marketing effort",
+     "result": "Credibility and user acquisition",
+     "ids": [
+      "C048",
+      "C049"
+     ]
+    },
+    {
+     "order": 6,
+     "what": "Set personal ARR goal of $1.5 M by end‑2025 and achieved it in four weeks",
+     "tool": "Growth tracking",
+     "purpose": "Drive aggressive revenue targets",
+     "time": "2025",
+     "cost": "Accelerated sales/marketing",
+     "result": "Reached $1.5 M ARR quickly",
+     "ids": [
+      "C182"
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "metric": "ARR",
+     "value": "$1 M",
+     "date": "2023‑??",
+     "ids": [
+      "C048"
+     ]
+    },
+    {
+     "metric": "Revenue (30‑day)",
+     "value": "$50 K",
+     "date": "2023‑??",
+     "ids": [
+      "C049"
+     ]
+    },
+    {
+     "metric": "ARR target",
+     "value": "$1.5 M",
+     "date": "2025",
+     "ids": [
+      "C182"
+     ]
+    }
+   ],
+   "setbacks": [
+    {
+     "what": "Product Hunt launches yielded minimal user gain and were flagged as bot activity",
+     "cost": "Limited early user influx",
+     "date": "2023‑??",
+     "ids": [
+      "C185"
+     ]
+    }
+   ],
+   "quotes": [
+    {
+     "text": "We started talking in April, and by June, we were already signing the documents.",
+     "date": "2023-04",
+     "ids": [
+      "C189"
+     ]
+    },
+    {
+     "text": "A third of the pull requests merged into Base44's monorepo in early November came from agent sessions that never touched a developer's machine.",
+     "date": "2023-11",
+     "ids": [
+      "C046"
+     ]
+    },
+    {
+     "text": "I told my girlfriend, 'If we hit $1.5M ARR by the end of 2025, we’ll get a nice car.' We hit that in four weeks.",
+     "date": "2025",
+     "ids": [
+      "C182"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "gaps": [
+    "Exact dates for the revenue milestones (Gift My Book, Lunair AI) are missing; details on how the acquisition impacted product roadmap; user adoption metrics beyond the PR statistic; specifics of marketing channels that drove the rapid ARR jump."
+   ]
+  },
+  "setback": {
+   "phase": "setback",
+   "summary": "During the setback phase Maor Shlomo and Base44 faced costly missteps. Influencer marketing and paid ads drained a few thousand dollars without delivering users. Their Product Hunt launches also failed, attracting only about 15 users the first time and triggering a bot flag the second time. Additionally, scaling AI features introduced hidden infrastructure and API expenses that required extra planning. These combined financial and growth setbacks slowed momentum.",
+   "timeline": [
+    {
+     "date": "undated",
+     "what": "Spent a few thousand dollars on influencer marketing and paid ads with no real return",
+     "ids": [
+      "C186"
+     ]
+    },
+    {
+     "date": "undated",
+     "what": "First Product Hunt launch yielded ~15 users",
+     "ids": [
+      "C185"
+     ]
+    },
+    {
+     "date": "undated",
+     "what": "Second Product Hunt launch was flagged as bot activity",
+     "ids": [
+      "C185"
+     ]
+    },
+    {
+     "date": "undated",
+     "what": "Real infrastructure and API costs grew as AI features scaled, requiring more planning",
+     "ids": [
+      "C042"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Launched influencer marketing campaign and paid advertising",
+     "tool": "Social media influencers, ad platforms",
+     "purpose": "Acquire new users quickly",
+     "time": "short-term campaign",
+     "cost": "a few thousand dollars",
+     "result": "No measurable user acquisition",
+     "ids": [
+      "C186"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Submitted product to Product Hunt for visibility",
+     "tool": "Product Hunt platform",
+     "purpose": "Drive community-driven growth",
+     "time": "single launch events",
+     "cost": "minimal direct cost",
+     "result": "First launch ~15 users; second launch flagged as bot activity",
+     "ids": [
+      "C185"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Integrated multiple AI features into the product",
+     "tool": "Various AI APIs and infrastructure services",
+     "purpose": "Enhance product capabilities",
+     "time": "ongoing development",
+     "cost": "Increasing infrastructure and API expenses",
+     "result": "Needed extra planning to manage scaling costs",
+     "ids": [
+      "C042"
+     ]
+    }
+   ],
+   "numbers": [],
+   "setbacks": [
+    {
+     "what": "Ineffective influencer marketing and paid ads",
+     "cost": "a few thousand dollars",
+     "date": "undated",
+     "ids": [
+      "C186"
+     ]
+    },
+    {
+     "what": "Product Hunt launches failed to generate growth",
+     "cost": "lost potential user acquisition; second launch caused bot flag",
+     "date": "undated",
+     "ids": [
+      "C185"
+     ]
+    },
+    {
+     "what": "Scaling AI features added hidden infrastructure and API costs",
+     "cost": "additional planning and budget needed",
+     "date": "undated",
+     "ids": [
+      "C042"
+     ]
+    }
+   ],
+   "quotes": [
+    {
+     "text": "Influencer marketing didn’t work. Paid ads didn’t work. I spent a few thousand dollars with no real return.",
+     "date": "undated",
+     "ids": [
+      "C186"
+     ]
+    },
+    {
+     "text": "The first one failed. Got maybe 15 users. The second one broke their algorithm because it got so many upvotes—it thought we were bots.",
+     "date": "undated",
+     "ids": [
+      "C185"
+     ]
+    },
+    {
+     "text": "AI features can also add real infrastructure and API costs as usage scales, and integrating multiple AI components together takes more planning than a single feature.",
+     "date": "undated",
+     "ids": [
+      "C042"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "gaps": [
+    "Exact dates of each failed initiative",
+    "Specific amounts spent on each marketing channel",
+    "Details on how the AI cost escalation impacted overall budget",
+    "What corrective actions were taken after these setbacks"
+   ]
+  },
+  "now": {
+   "phase": "now",
+   "summary": "In June 2025 Wix bought Base44 for about $80 million. Nine months later Maor says the deal was the best decision, as Base44 has become a global phenomenon under Wix while still operating as an independent product. Wix is rolling out advanced AI app‑building tools, a new app catalog, and dozens of platform enhancements such as new connectors, payment options, and the GPT‑5.6 models. The service offers free and paid plans, strong security, and a suite of collaboration and management features.",
+   "timeline": [
+    {
+     "date": "2025-06",
+     "what": "Wix acquires Base44 for approximately $80 million",
+     "ids": [
+      "C017"
+     ]
+    },
+    {
+     "date": "2025-09",
+     "what": "Base44 continues as a standalone product with its own team, identity, and roadmap under Wix",
+     "ids": [
+      "C018"
+     ]
+    },
+    {
+     "date": "2025-12",
+     "what": "Launch of new connectors (Datadog, Google Workspace) and expanded Superagent capabilities",
+     "ids": [
+      "C060",
+      "C061",
+      "C062",
+      "C063",
+      "C064",
+      "C065",
+      "C066",
+      "C067",
+      "C068",
+      "C069",
+      "C070",
+      "C071",
+      "C072",
+      "C073",
+      "C074",
+      "C075",
+      "C076",
+      "C077",
+      "C078",
+      "C079",
+      "C080",
+      "C081",
+      "C082",
+      "C083",
+      "C084"
+     ]
+    },
+    {
+     "date": "2026-03",
+     "what": "Maor reflects nine months post‑acquisition that the deal was the best decision and Base44 is now a global phenomenon",
+     "ids": [
+      "C192"
+     ]
+    },
+    {
+     "date": "2025-08-09",
+     "what": "Maor outlines future roadmap: advanced AI app‑building features and a new app catalog for software distribution",
+     "ids": [
+      "C179"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Wix completes acquisition of Base44",
+     "tool": "M&A transaction",
+     "purpose": "Scale Wix’s AI product portfolio",
+     "time": "June 2025",
+     "cost": "$80 million",
+     "result": "Base44 becomes a Wix‑owned platform",
+     "ids": [
+      "C017"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Maintain Base44 as an independent product with its own team and roadmap",
+     "tool": "Standalone product structure",
+     "purpose": "Preserve brand identity and developer trust",
+     "time": "Post‑acquisition (Sept 2025 onward)",
+     "cost": "",
+     "result": "Continued innovation without disruption",
+     "ids": [
+      "C018"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Release new connectors (Datadog, Google Workspace) and expand Superagent capabilities",
+     "tool": "Base44‑managed connectors, Superagent editor",
+     "purpose": "Broaden integration ecosystem for developers",
+     "time": "Late 2025",
+     "cost": "",
+     "result": "More data sources and workflow automation options",
+     "ids": [
+      "C060",
+      "C061",
+      "C062",
+      "C063",
+      "C064",
+      "C065",
+      "C066",
+      "C067",
+      "C068",
+      "C069",
+      "C070",
+      "C071",
+      "C072",
+      "C073",
+      "C074",
+      "C075",
+      "C076",
+      "C077",
+      "C078",
+      "C079",
+      "C080",
+      "C081",
+      "C082",
+      "C083",
+      "C084"
+     ]
+    },
+    {
+     "order": 4,
+     "what": "Introduce GPT‑5.6 Terra and Sol models and Base44’s first in‑house model",
+     "tool": "GPT‑5.6 models, proprietary Base44 model",
+     "purpose": "Offer cost‑efficient and high‑capability AI reasoning for app building",
+     "time": "2025‑2026",
+     "cost": "",
+     "result": "Enhanced AI‑driven app generation",
+     "ids": [
+      "C091",
+      "C092",
+      "C093",
+      "C094"
+     ]
+    },
+    {
+     "order": 5,
+     "what": "Publish roadmap for advanced AI app‑building features and new app catalog",
+     "tool": "Product roadmap, app catalog platform",
+     "purpose": "Expand software distribution and attract more developers",
+     "time": "August 2025",
+     "cost": "",
+     "result": "Strategic vision for future growth",
+     "ids": [
+      "C179"
+     ]
+    },
+    {
+     "order": 6,
+     "what": "Maor publicly states the acquisition was the best decision and Base44 is now a global phenomenon",
+     "tool": "Public interview/statement",
+     "purpose": "Signal confidence to investors and community",
+     "time": "March 2026 (nine months after acquisition)",
+     "cost": "",
+     "result": "Positive brand perception and market momentum",
+     "ids": [
+      "C192"
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "metric": "Acquisition price",
+     "value": "$80 million",
+     "date": "2025-06",
+     "ids": [
+      "C017"
+     ]
+    },
+    {
+     "metric": "Paid plan price",
+     "value": "$16 per month",
+     "date": "",
+     "ids": [
+      "C008"
+     ]
+    }
+   ],
+   "setbacks": [],
+   "quotes": [
+    {
+     "text": "Looking back now, nine months after the acquisition, I think it was the best decision I could have made. Because Base44 has actually become a global phenomenon.",
+     "date": "2024-09",
+     "ids": [
+      "C192"
+     ]
+    },
+    {
+     "text": "Base44 is owned by Wix, which acquired the platform in June 2025 for approximately $80 million.",
+     "date": "2025-06",
+     "ids": [
+      "C017"
+     ]
+    },
+    {
+     "text": "Maor also outlines future plans under Wix, including more advanced AI app-building functionalities and a new app catalog for software distribution.",
+     "date": "2025-08-09",
+     "ids": [
+      "C179"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "gaps": [
+    "Exact dates for the rollout of each new feature after the acquisition.",
+    "User adoption metrics (e.g., number of active developers, revenue growth) post‑acquisition.",
+    "Details on how the $80 million price was financed and any earn‑out provisions.",
+    "Geographic distribution of the \"global phenomenon\" claim – which markets are leading."
+   ]
+  }
+ },
+ "rejected_unverified": 81,
+ "gaps": [
+  "a dated money series (revenue / MRR / sales at several points in time)",
+  "at least 5 quotes in their own words (their posts, comments or interviews)",
+  "where they are now (2025-2026), dated, from their own words or a reputable source"
+ ]
+}
