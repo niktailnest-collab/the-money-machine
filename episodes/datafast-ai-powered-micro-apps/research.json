@@ -3,7 +3,7 @@
  "subject": "Marc Lou",
  "product": "DataFast & AI-Powered Micro-Apps",
  "made": "2026-12-24",
- "ai": "groq:openai/gpt-oss-120b",
+ "ai": null,
  "pages": {
   "https://marclou.com/tweets/i-m-making-datafast-ai-first-with-open-apis-and-docs": "primary",
   "https://marclou.com/tweets/a-cyprus-creator-with-100k-instagram-followers-does-50k-to-100k-a-month-on-ai-to": "primary",
