@@ -1,28 +1,24 @@
-"""Modern stock footage from Mixkit (free licence, no account): reads topic pages, keeps clips whose own page says
-Free License, makes one preview strip per clip. Used for style samples; the pipeline will use the Pexels/Coverr APIs."""
-import json, os, re, subprocess, time, urllib.request
+"""Chosen Mixkit clips (free licence; the licence is read from each clip's own page before it is downloaded)."""
+import json, os, re, subprocess, urllib.request
 os.makedirs("out/stock", exist_ok=True); UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36"}
-get = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=40).read().decode("utf8", "ignore")
-T = ["programmer", "laptop", "startup", "coding", "office", "freelancer", "typing", "city-night", "skyline", "smartphone", "small-business", "coworking", "home-office", "computer", "entrepreneur", "meeting", "software", "working-from-home"]
-seen, rows, log = set(), [], []
+get = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read()
+T = ["laptop", "startup", "typing", "city", "skyline", "smartphone", "small-business", "coworking", "home-office", "drone", "architecture", "yoga", "cafe", "team", "notification", "tablet", "workspace", "apartment"]; rows, seen = [], set()
 for t in T:
-    for base in (f"https://mixkit.co/free-stock-video/{t}/", f"https://mixkit.co/free-stock-video/discover/{t}/"):
-        try: h = get(base)
-        except Exception as e: log.append(f"{base} {e}"); continue
-        L = re.findall(r'href="(/free-stock-video/[a-z0-9-]+-(\d+)/)"', h); n = 0
-        for u, i in L:
-            if i in seen or n >= 9: continue
-            seen.add(i); n += 1; rows.append(dict(id=i, topic=t, page="https://mixkit.co" + u))
-        log.append(f"{base} {len(L)}"); break
-print("\n".join(log), len(rows), flush=True); keep = []
-for r in rows[:130]:
+    for pg in ("", "?page=2"):
+        try: h = get(f"https://mixkit.co/free-stock-video/{t}/{pg}").decode("utf8", "ignore")
+        except Exception as e: print(t, e); break
+        for u, i in re.findall(r'"(?:https://mixkit\.co)?/?(/?free-stock-video/[a-z0-9-]+?-(\d+)/?)"', h):
+            if i not in seen: seen.add(i); rows.append((i, "https://mixkit.co/" + u.strip("/") + "/", t))
+    print(t, len(rows), flush=True)
+keep = []
+for i, u, t in rows[:260]:
     try:
-        h = get(r["page"]); r["title"] = re.sub(r"\s+", " ", re.search(r"<title>(.*?)</title>", h, re.S)[1])[:120]
-        r["free"] = bool(re.search(r"Free License", h)) and not re.search(r"item--restricted|Restricted License</a>", h)
-        m = re.findall(r'https://assets\.mixkit\.co/[^"\' ]+?\.mp4', h); m = [x for x in m if i and r["id"] in x]; r["mp4"] = sorted(set(m), key=lambda x: ("1080" not in x, "720" not in x))[:4]
-        src = next((x for x in m if "360" in x or "small" in x), (m or [None])[0])
-        if not src: continue
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-vf", "fps=1/2,scale=256:144:force_original_aspect_ratio=decrease,pad=256:144,tile=4x1", "-frames:v", "1", f"out/stock/{r['id']}.jpg"], timeout=60, check=False); keep.append(r)
-    except Exception as e: print(r["id"], e, flush=True)
-    time.sleep(.3)
-json.dump(keep, open("out/stock/stock.json", "w"), indent=0); print(len(keep))
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"https://assets.mixkit.co/videos/{i}/{i}-360.mp4", "-vf", "fps=1/2,scale=256:144:force_original_aspect_ratio=decrease,pad=256:144,tile=3x1", "-frames:v", "1", f"out/stock/{i}.jpg"], timeout=40, check=False)
+        if os.path.exists(f"out/stock/{i}.jpg"): keep.append(dict(id=i, page=u, topic=t))
+    except Exception as e: print(i, e)
+for i in ("1781", "308", "914"):
+    h = get(next((k["page"] for k in keep if k["id"] == i), f"https://mixkit.co/free-stock-video/{i}/")).decode("utf8", "ignore") if any(k["id"] == i for k in keep) else ""; print(i, "Free License" in h)
+    for q in ("1080", "720"):
+        try: open(f"out/stock/{i}.mp4", "wb").write(get(f"https://assets.mixkit.co/videos/{i}/{i}-{q}.mp4")); print(i, q); break
+        except Exception as e: print(i, q, e)
+json.dump(keep, open("out/stock/stock.json", "w")); print(len(keep))

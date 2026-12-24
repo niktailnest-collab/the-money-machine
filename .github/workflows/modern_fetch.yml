@@ -2,7 +2,7 @@ name: Modern look - sample assets
 on:
   push:
     branches: [documentary-engine]
-    paths: ["modern/fetch/**"]
+    paths: ["modern/fetch/stock.py"]
 permissions: { contents: write }
 jobs:
   stock:
@@ -13,12 +13,3 @@ jobs:
       - run: sudo apt-get install -y -q ffmpeg >/dev/null 2>&1; python3 modern/fetch/stock.py; cd out && zip -qr ../a.zip stock
       - env: { GH_TOKEN: "${{ github.token }}" }
         run: gh release create modern-stock-${{ github.run_number }} a.zip --prerelease --target documentary-engine -t "Modern look - footage previews" -n "Working files"
-  web:
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    env: { HAS_PEXELS: "${{ secrets.PEXELS_API_KEY != '' }}" }
-    steps:
-      - uses: actions/checkout@v4
-      - run: echo "pexels key present - $HAS_PEXELS"; mkdir -p out/web; echo "$HAS_PEXELS" > out/web/pexels.txt; npm i playwright@1.49 >/dev/null 2>&1; npx playwright install --with-deps chromium >/dev/null 2>&1; node modern/fetch/capture.js; zip -qr a.zip out
-      - env: { GH_TOKEN: "${{ github.token }}" }
-        run: gh release create modern-web-${{ github.run_number }} a.zip --prerelease --target documentary-engine -t "Modern look - screen captures" -n "Working files"
