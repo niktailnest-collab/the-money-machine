@@ -1,0 +1,29 @@
+/* Money & Machines documentary look: the story is printed by a machine onto green-bar accounting paper. */
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2);font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Mono;src:url(fonts/mono400.woff2);font-weight:400}
+@font-face{font-family:Mono;src:url(fonts/mono700.woff2);font-weight:700}
+:root{--paper:#EDF1E3;--bar:#CCE0C6;--ink:#17261F;--green:#0C4B36;--red:#C2321C;--mark:#F4E04D;--night:#0A1410}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--night)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;color:var(--ink);font-family:Archivo,sans-serif}
+.scene{position:absolute;inset:0;overflow:hidden}
+.world{position:absolute;inset:0;perspective:2200px;perspective-origin:50% 40%}
+.cam{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.paper{position:absolute;left:-340px;top:-900px;width:2600px;height:2880px;background-color:var(--paper);
+ background-image:repeating-linear-gradient(180deg,transparent 0 96px,var(--bar) 96px 192px);box-shadow:0 60px 160px rgba(0,0,0,.6)}
+.paper:before,.paper:after{content:"";position:absolute;top:0;bottom:0;width:120px;background-color:var(--paper);
+ background-image:radial-gradient(circle at 50% 50%,#22332b 0 17px,rgba(20,40,30,.25) 18px 21px,transparent 22px);background-size:120px 96px}
+.paper:before{left:0;border-right:3px dashed rgba(23,38,31,.35)}.paper:after{right:0;border-left:3px dashed rgba(23,38,31,.35)}
+.light{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 95% at 34% 22%,rgba(255,250,225,.30),transparent 42%),
+ radial-gradient(115% 105% at 45% 42%,transparent 45%,rgba(6,20,14,.62) 100%)}
+.big{font-weight:850;font-stretch:122%;letter-spacing:-.035em;line-height:.88}
+.mono{font-family:Mono,monospace}
+.src{position:absolute;left:84px;bottom:54px;font:400 25px/1.3 Mono;color:var(--paper);background:var(--ink);padding:12px 18px 11px;z-index:30}
+.abs{position:absolute}
+.stamp{position:absolute;border:12px solid var(--red);color:var(--red);font-weight:900;font-stretch:112%;padding:8px 34px 6px;
+ line-height:1;mix-blend-mode:multiply;border-radius:10px;
+ -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.5' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -9 5.9'/%3E%3C/filter%3E%3Crect width='500' height='260' filter='url(%23n)'/%3E%3C/svg%3E")}
+.typed{display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:bottom}
+.film{position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover}
+.filmtag{position:absolute;right:84px;bottom:54px;font:400 23px/1.3 Mono;color:var(--paper);opacity:.85;z-index:30;text-align:right;text-shadow:0 1px 6px #000}
+svg text{font-family:Mono}
