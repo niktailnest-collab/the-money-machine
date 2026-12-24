@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Mona;src:url(fonts/mona.woff2);font-weight:200 900;font-stretch:75% 125%}
+*{margin:0}body{width:1920px;height:1080px;overflow:hidden;font-family:Mona}canvas{position:absolute;inset:0;width:1920px;height:1080px}
+.t{position:absolute;left:78px;top:70px;color:#141516;font-weight:780;font-stretch:108%;letter-spacing:-.045em;line-height:.9;font-size:330px}.t b{font-weight:780;display:block;font-size:178px;margin-bottom:26px}
+</style><script type="importmap">{"imports":{"three":"./three.module.js"}}</script></head><body><div class="t"><b>1 owner.</b>$80M.</div><script type="module">
+import * as T from "three"; const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(1920, 1080, false); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.05; document.body.prepend(r.domElement);
+const s = new T.Scene(); s.background = new T.Color("#e6e6e2"); s.fog = new T.Fog("#e6e6e2", 15, 30); const cam = new T.PerspectiveCamera(30, 16 / 9, .1, 100); s.add(new T.HemisphereLight("#fff", "#cfcac2", 1.5)); const sun = new T.DirectionalLight("#fff1df", 3.3); sun.position.set(-8, 12, 9); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 14, bottom: -8 }); sun.shadow.radius = 7; sun.shadow.bias = -.0004; s.add(sun);
+const M = (c, o = .55) => new T.MeshStandardMaterial({ color: c, roughness: o }), add = (g, m, x, y, z) => { const e = new T.Mesh(g, m); e.position.set(x, y, z); e.castShadow = e.receiveShadow = true; s.add(e); return e; };
+add(new T.PlaneGeometry(200, 200), M("#e6e6e2", .95), 0, 0, 0).rotation.x = -Math.PI / 2; const coin = new T.CylinderGeometry(.92, .92, .25, 72), acc = M("#ff6a13", .48);
+[[5.6, -2.6, 23], [3.7, -1.5, 15], [6.6, -.4, 18], [4.6, .5, 7]].forEach(([x, z, n], k) => { for (let i = 0; i < n; i++) add(coin, acc, x + Math.sin(i * 2.3 + k) * .05, .125 + i * .262, z + Math.cos(i * 1.7 + k) * .05); });
+const w = M("#1b1d1f", .5); add(new T.CapsuleGeometry(.27, .56, 8, 24), w, .9, .56, 2.2); add(new T.SphereGeometry(.22, 32, 24), w, .9, 1.28, 2.2);
+window.draw = () => { cam.position.set(1.2, 1.9, 13.4); cam.lookAt(1.6, 2.55, 0); r.render(s, cam); }; document.fonts.load("700 40px Mona").then(() => { draw(); window.ready = 1; });
+</script></body></html>
