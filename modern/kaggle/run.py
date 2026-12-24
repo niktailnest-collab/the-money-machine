@@ -1,7 +1,7 @@
 """Modern cinematic scenes: Z-Image Turbo paints a photoreal still, Wan 2.2 5B (Apache-2.0) makes it move.
 GPU 0 runs the full model, GPU 1 the 4-step distilled one, on the same stills, so quality and speed can be compared."""
 import json, os, subprocess, sys, time
-T0 = time.time(); W = "/kaggle/working"; OUT = W + "/out"; os.makedirs(OUT, exist_ok=True); BUDGET = 70 * 60
+T0 = time.time(); W = "/kaggle/working"; OUT = W + "/out"; os.makedirs(OUT, exist_ok=True); BUDGET = 45 * 60
 LOOK = (" Candid editorial photograph, 35mm look, natural daylight, real skin and fabric texture, unposed, true-to-life colour, "
         "gentle contrast, shallow depth of field. Screens show no readable text. No logos, no captions.")  # never name a camera: it gets painted into the room
 S = {
@@ -45,8 +45,9 @@ from diffusers import WanImageToVideoPipeline, AutoencoderKLWan, WanTransformer3
 from diffusers.utils import export_to_video
 import torch.nn.functional as F
 _sdpa=F.scaled_dot_product_attention
-def sliced(q,k,v,attn_mask=None,dropout_p=0.0,is_causal=False,scale=None,**kw):
+def sliced(query,key,value,attn_mask=None,dropout_p=0.0,is_causal=False,scale=None,**kw):
     """The T4 has no memory-saving attention for this model: do long sequences a slice of queries at a time."""
+    q,k,v=query,key,value
     if q.shape[-2]*k.shape[-2]<4e7 or attn_mask is not None: return _sdpa(q,k,v,attn_mask=attn_mask,dropout_p=dropout_p,is_causal=is_causal,scale=scale)
     sc=scale or q.shape[-1]**-0.5; kt=k.transpose(-2,-1); out=torch.empty_like(q)
     for i in range(0,q.shape[-2],640): out[:,:,i:i+640]=torch.matmul(torch.matmul(q[:,:,i:i+640]*sc,kt).float().softmax(-1).to(v.dtype),v)
