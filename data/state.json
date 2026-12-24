@@ -530,13 +530,14 @@
   }
  ],
  "daily_sent": "2026-12-23",
- "watch_day": "2026-12-23",
+ "watch_day": "2026-12-24",
  "doctored": [],
  "menu_set": true,
- "films_auto_day": "2026-12-23",
- "topics_run": null,
- "search_tries": 99,
- "search_next": "2026-12-23T03:01:25Z",
- "archive_day": "2026-12-23",
- "awaiting": "suggest"
+ "films_auto_day": "2026-12-24",
+ "topics_run": 51468748724,
+ "search_tries": 1,
+ "search_next": "2026-12-24T03:00:06Z",
+ "archive_day": "2026-12-24",
+ "awaiting": "suggest",
+ "topics_auto": true
 }
