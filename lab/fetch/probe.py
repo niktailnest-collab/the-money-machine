@@ -4,11 +4,13 @@ UA = {"User-Agent": "MoneyAndMachinesStudio/1.0 (documentary research; github.co
 def get(u, raw=False):
     d = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read(); return d if raw else json.loads(d)
 key = ""; 
-for n in sorted(k for k in os.environ if k.startswith("PIXABAY")):
-    print(n, "is set" if os.environ[n].strip() else "empty")
-    key = key or os.environ[n].strip()
+for n in sorted(k for k in os.environ if k.startswith("S_")):
+    v = os.environ[n].strip()
+    if v: print(n[2:], "is set")
+    if v and "PEX" not in n and "COV" not in n and "UNS" not in n: key = key or v
 os.makedirs("out/t", exist_ok=True); rows = []
 Q = json.load(open("lab/fetch/queries.json"))
+print("pixabay key found" if key else "no pixabay key under any tried name")
 if key:
     for kind, qs in Q["pixabay"].items():
         for q in qs:
