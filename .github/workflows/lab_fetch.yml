@@ -1,0 +1,22 @@
+name: Style lab - find licensed footage
+on:
+  push:
+    branches: [documentary-engine]
+    paths: ["lab/fetch/**"]
+permissions: { contents: write }
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"
+          PIXABAY_KEY: "${{ secrets.PIXABAY_KEY }}"
+          PIXABAY_API: "${{ secrets.PIXABAY_API }}"
+          PIXABAY: "${{ secrets.PIXABAY }}"
+          PIXABAY_APIKEY: "${{ secrets.PIXABAY_APIKEY }}"
+          PIXABAY_API_TOKEN: "${{ secrets.PIXABAY_API_TOKEN }}"
+        run: python3 lab/fetch/$(cat lab/fetch/step) 2>&1 | tee out.log; mkdir -p out; mv out.log out/; zip -qr a.zip out
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release create lab-fetch-${{ github.run_number }} a.zip --prerelease --target documentary-engine -t "Style lab - footage" -n "Working files"
