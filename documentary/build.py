@@ -31,7 +31,7 @@ def schedule(board, work):
 def resolver(L):
     def at(x):
         if not isinstance(x, str): return x
-        m = re.fullmatch(r"(N\d+)(\$|:[a-z0-9|]+(?:#\d)?)?([+-][\d.]+)?", x)
+        m = re.fullmatch(r"([A-Z]\d+)(\$|:[a-z0-9|]+(?:#\d)?)?([+-][\d.]+)?", x)
         if not m: return x
         ln = L[m[1]]; v = ln["t"]
         if m[2] == "$": v = ln["end"]
@@ -41,7 +41,7 @@ def resolver(L):
             v = hits[int(k or 1) - 1]
         return round(v + float(m[3] or 0), 3)
     def walk(o):
-        if isinstance(o, dict): return {k: (walk(v) if k not in ("s", "k", "v", "prompt") else v) for k, v in o.items()}
+        if isinstance(o, dict): return {k: (v if isinstance(v, str) and k in ("s", "k", "v", "prompt", "note", "head", "title") else walk(v)) for k, v in o.items()}
         if isinstance(o, list): return [walk(v) for v in o]
         return at(o)
     return walk
@@ -81,15 +81,15 @@ def srt(L, texts, out):
 
 
 def main():
-    bp, work = sys.argv[1:3]; board = json.load(open(bp)); L, dur = schedule(board, work); board = resolver(L)(board)
+    bp, work = sys.argv[1:3]; board = json.load(open(bp)); KIT = os.path.join(ROOT, board.get("kit", "documentary")); L, dur = schedule(board, work); board = resolver(L)(board)
     dur = round(dur * FPS) / FPS; sc = board["scenes"]
-    FEEDS = ("number", "ledger", "machine", "split", "plot", "question")  # the sheet slides in over the shot before it
+    FEEDS = () if board.get("kit") else ("number", "ledger", "machine", "split", "plot", "question")  # the sheet slides in over the shot before it
     for a, b in zip(sc, sc[1:]): a.setdefault("t1", round(b["t0"] + (.64 if b["type"] in FEEDS else 0), 3))
     sc[-1]["t1"] = dur
     for m in board["music"]: m["t1"] = min(m.get("t1") or dur, dur)
     p = f"{work}/film"; shutil.rmtree(p, ignore_errors=True); os.makedirs(p)
-    for f in ("kit.css", "kit.js", "gsap.min.js"): shutil.copy(f"{HERE}/{f}", p)
-    shutil.copytree(f"{HERE}/fonts", f"{p}/fonts"); shutil.copytree(f"{work}/clips", f"{p}/clips")
+    for f in ("kit.css", "kit.js", "gsap.min.js"): shutil.copy(f"{KIT}/{f}" if os.path.exists(f"{KIT}/{f}") else f"{HERE}/{f}", p)
+    shutil.copytree(f"{KIT}/fonts", f"{p}/fonts"); [shutil.copytree(f"{work}/{x}", f"{p}/{x}") for x in ("img",) if os.path.isdir(f"{work}/{x}")]; shutil.copytree(f"{work}/clips", f"{p}/clips")
     for d in sc:
         for c in d.get("clips", []): c["file"] = "clips/" + c["file"]
         if d.get("clips"):  # clips share the scene; the last one fills whatever is left
@@ -101,7 +101,7 @@ def main():
     open(f"{p}/index.html", "w").write(f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1920, height=1080">
 <title>film</title><link rel="stylesheet" href="kit.css"><script src="gsap.min.js"></script></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{dur}" data-fps="{FPS}" data-width="1920" data-height="1080"></div>
-<script>window.BOARD={json.dumps(dict(scenes=sc, duration=dur))}</script><script src="kit.js"></script></body></html>""")
+<script>window.BOARD={json.dumps(dict(scenes=sc, duration=dur, score=board.get("score", []), theme=board.get("theme", {})))}</script><script src="kit.js"></script></body></html>""")
     json.dump(dict(id="film", name="film"), open(f"{p}/meta.json", "w")); json.dump({}, open(f"{p}/hyperframes.json", "w"))
     print("duration", dur, {k: round(v["t"], 2) for k, v in L.items()})
     if "--audio" in sys.argv or "--render" in sys.argv: mix(board, L, dur, work, f"{work}/mix.wav"); srt(L, board["texts"], f"{work}/film.srt")
