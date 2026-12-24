@@ -20,3 +20,4 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--fog)}
 #score .k{position:absolute;top:12px;font-size:20px;font-weight:520;color:var(--soft);letter-spacing:0}
 #score .v{position:absolute;top:36px;font-weight:660;white-space:nowrap;font-variant-numeric:tabular-nums}
 #score .s .v{font-weight:480;font-size:25px;top:42px;color:var(--ink)}
+.ai{background:rgba(20,21,22,.78)!important;color:#fff!important;text-shadow:none!important;padding:9px 16px!important;border-radius:6px!important;opacity:1}

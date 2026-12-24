@@ -1,5 +1,7 @@
 # Documentary engine (branch `documentary-engine`, not live)
 
+> **Turned down by the owner on 24 Dec 2026.** The current proposal is in `modern/README.md`. Only `build.py` here is still used.
+
 The story is printed by a machine onto green-bar accounting paper, intercut with labelled public-domain film.
 
 - `kit.js` / `kit.css`: the scene library (footage, number, ledger, scale, machine, crowd, tape, split, plot, question, title). Data in, seekable motion out.
