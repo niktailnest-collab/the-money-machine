@@ -98,9 +98,16 @@ def main():
         for c in d.get("clips", []):
             have = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f"{p}/{c['file']}"])) - c.get("from", 0)
             if have + .05 < c["dur"]: raise SystemExit(f"{c['file']} has {have:.2f}s left but its slot needs {c['dur']}s")
+    vids = ""  # the renderer prepares exact frames only for videos written in the page, not for ones a script adds
+    if board.get("kit"):
+        n = 0
+        for d in sc:
+            t = d["t0"]
+            for c in d.get("clips", []):
+                vids += f'<video id="vid{n}" class="film clip" src="{c["file"]}" data-start="{t:.3f}" data-duration="{c["dur"]}" data-media-start="{c.get("from", 0)}" muted playsinline preload="auto"></video>'; n += 1; t += c["dur"]
     open(f"{p}/index.html", "w").write(f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1920, height=1080">
 <title>film</title><link rel="stylesheet" href="kit.css"><script src="gsap.min.js"></script></head><body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="{dur}" data-fps="{FPS}" data-width="1920" data-height="1080"></div>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{dur}" data-fps="{FPS}" data-width="1920" data-height="1080">{vids}</div>
 <script>window.BOARD={json.dumps(dict(scenes=sc, duration=dur, score=board.get("score", []), theme=board.get("theme", {})))}</script><script src="kit.js"></script></body></html>""")
     json.dump(dict(id="film", name="film"), open(f"{p}/meta.json", "w")); json.dump({}, open(f"{p}/hyperframes.json", "w"))
     print("duration", dur, {k: round(v["t"], 2) for k, v in L.items()})
