@@ -424,7 +424,8 @@
    "kind": "long",
    "title": "Marc Lou (DataFast & AI-Powered Micro-Apps)",
    "history": [
-    "2026-12-24T00:08:28Z research"
+    "2026-12-24T00:08:28Z research",
+    "2026-12-24T01:25:28Z research"
    ],
    "topic_urls": [
     "https://www.indiehackers.com/post/numbers/marc-lous-analytics-app-tracked-1-billion-in-sales-this-year-it-made-284k-1C4HMBsn3wQLNpAHfYxh",
@@ -432,9 +433,11 @@
     "https://www.youtube.com/watch?v=wQ-Vdahoa0Q"
    ],
    "step": "research",
-   "since": "2026-12-24T00:08:28Z",
-   "run": 51470121651,
-   "waiting": null
+   "since": "2026-12-24T01:25:28Z",
+   "run": 51482245815,
+   "waiting": null,
+   "deepened": true,
+   "fails": 0
   }
  },
  "offset": 49724903,
