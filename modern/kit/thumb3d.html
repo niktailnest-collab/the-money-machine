@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:Mona;src:url(fonts/mona.woff2);font-weight:200 900;font-stretch:75% 125%}
 *{margin:0}body{width:1920px;height:1080px;overflow:hidden;font-family:Mona}canvas{position:absolute;inset:0;width:1920px;height:1080px}
-.t{position:absolute;left:78px;top:70px;color:#141516;font-weight:780;font-stretch:108%;letter-spacing:-.045em;line-height:.9;font-size:330px}.t b{font-weight:780;display:block;font-size:178px;margin-bottom:26px}
+.t{position:absolute;left:78px;top:70px;color:#141516;font-weight:780;font-stretch:108%;letter-spacing:-.045em;line-height:.9;font-size:330px}.t b{font-weight:780;display:block;font-size:178px;margin-bottom:26px;word-spacing:.14em}
 </style><script type="importmap">{"imports":{"three":"./three.module.js"}}</script></head><body><div class="t"><b>1 owner.</b>$80M.</div><script type="module">
 import * as T from "three"; const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(1920, 1080, false); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.05; document.body.prepend(r.domElement);
 const s = new T.Scene(); s.background = new T.Color("#e6e6e2"); s.fog = new T.Fog("#e6e6e2", 15, 30); const cam = new T.PerspectiveCamera(30, 16 / 9, .1, 100); s.add(new T.HemisphereLight("#fff", "#cfcac2", 1.5)); const sun = new T.DirectionalLight("#fff1df", 3.3); sun.position.set(-8, 12, 9); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 14, bottom: -8 }); sun.shadow.radius = 7; sun.shadow.bias = -.0004; s.add(sun);

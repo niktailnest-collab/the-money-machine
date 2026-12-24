@@ -1,16 +1,15 @@
 """Modern cinematic scenes: Z-Image Turbo paints a photoreal still, Wan 2.2 5B (Apache-2.0) makes it move.
 GPU 0 runs the full model, GPU 1 the 4-step distilled one, on the same stills, so quality and speed can be compared."""
 import json, os, subprocess, sys, time
-T0 = time.time(); W = "/kaggle/working"; OUT = W + "/out"; os.makedirs(OUT, exist_ok=True); BUDGET = 105 * 60
-LOOK = (" Contemporary documentary film still, shot on a large-format digital cinema camera with a 35mm lens, natural window daylight, "
-        "real skin and fabric texture, unposed, true-to-life colour, gentle contrast, shallow depth of field. Screens show no readable text. No logos, no captions.")
+T0 = time.time(); W = "/kaggle/working"; OUT = W + "/out"; os.makedirs(OUT, exist_ok=True); BUDGET = 75 * 60
+LOOK = (" Candid editorial photograph, 35mm look, natural daylight, real skin and fabric texture, unposed, true-to-life colour, "
+        "gentle contrast, shallow depth of field. Screens show no readable text. No logos, no captions.")  # never name a camera: it gets painted into the room
 S = {
- "desk": ("Over-the-shoulder view from behind of a young man in a plain grey sweatshirt working alone on a laptop at a wooden desk by a big window, small modern apartment, early morning, plants, a second monitor, a mug.", "He types steadily, his shoulders move slightly, steam rises from the mug, leaves move outside the window. Slow camera push in."),
- "hands": ("Extreme close-up of hands typing on a slim silver laptop keyboard on a light oak desk, morning sun raking across the keys, iced coffee out of focus behind.", "Fingers type quickly on the keys, sunlight flickers softly. Camera slides slowly to the right."),
- "owner": ("A woman in her thirties who owns a small yoga studio stands at a bright reception counter looking down at a tablet, rolled mats on shelves, plants, large windows, morning light.", "She taps the tablet and smiles a little, people walk past out of focus behind her. Handheld camera, very slight movement."),
- "city": ("Aerial view of a modern Mediterranean coastal city at sunrise, white apartment blocks, glass towers, beach promenade and calm sea.", "The drone flies slowly forward, traffic moves along the coast road, waves roll in."),
- "balcony": ("Seen from behind, a young man in a grey sweatshirt leans on an apartment balcony rail at blue hour looking over a modern city with lit windows, laptop still open on a small table beside him.", "He breathes and shifts his weight, city lights twinkle, a light breeze moves his clothes. Camera drifts slowly to the left."),
- "office": ("Modern glass-walled office in daylight, four colleagues in casual clothes around a white table with laptops, one stands and talks, photographed through the glass with soft reflections.", "People talk and gesture naturally, reflections slide across the glass. Camera tracks slowly sideways."),
+ "owner": ("A woman in her thirties who owns a small yoga studio stands at a bright white reception counter looking down at a tablet, rolled mats on wooden shelves, plants, large windows, morning light.", "She taps the tablet, looks up and smiles a little, soft morning light. Handheld, very slight movement."),
+ "tablet": ("Close-up over the shoulder of a woman holding a tablet with a simple blurred booking calendar on it, bright yoga studio with people unrolling mats softly out of focus behind.", "Her finger scrolls and taps the screen, people move softly in the background. Slow push in."),
+ "desk": ("Over-the-shoulder view from behind of a young man in a plain grey sweatshirt working alone on a laptop at a wooden desk by a big window, small modern apartment, early morning, plants, a mug.", "He types steadily, his shoulders move slightly, leaves sway gently by the window. Slow push in."),
+ "balcony": ("Seen from behind, a young man in a grey sweatshirt leans on an apartment balcony rail at blue hour looking over a modern city with lit windows, his laptop still open on a small table beside him.", "He breathes and shifts his weight, a light breeze moves his hair and clothes, city lights twinkle. Slow drift to the left."),
+ "night": ("Side view of a young man in a grey sweatshirt alone at a desk late in the evening, warm desk lamp, laptop light on his face turned mostly away, dark apartment window with city lights behind.", "He rubs his forehead, then goes back to typing. Very slow push in."),
 }
 open(W + "/jobs.json", "w").write(json.dumps({k: [a + LOOK, b] for k, (a, b) in S.items()}))
 sh = lambda c: subprocess.run(c, shell=True, check=True)
@@ -24,7 +23,7 @@ q=PipelineQuantizationConfig(quant_backend="bitsandbytes_4bit",quant_kwargs={"lo
 p=DiffusionPipeline.from_pretrained("Tongyi-MAI/Z-Image-Turbo",torch_dtype=torch.float32,quantization_config=q).to("cuda"); p.set_progress_bar_config(disable=True)
 for i,(k,(a,b)) in enumerate(J.items()):
     if i%2!=g: continue
-    for s in (11,12):
+    for s in (21,):
         p(prompt=a,width=1280,height=704,num_inference_steps=9,guidance_scale=0.0,generator=torch.Generator("cuda").manual_seed(s)).images[0].save(f"/kaggle/working/out/{k}_{s}.png"); print("still",k,s,flush=True)
 '''
 EMB = r'''
@@ -44,22 +43,31 @@ import torch, json, sys, time, os
 from PIL import Image
 from diffusers import WanImageToVideoPipeline, AutoencoderKLWan, WanTransformer3DModel, UniPCMultistepScheduler
 from diffusers.utils import export_to_video
+import torch.nn.functional as F
+_sdpa=F.scaled_dot_product_attention
+def sliced(q,k,v,attn_mask=None,dropout_p=0.0,is_causal=False,scale=None,**kw):
+    """The T4 has no memory-saving attention for this model: do long sequences a slice of queries at a time."""
+    if q.shape[-2]*k.shape[-2]<4e7 or attn_mask is not None: return _sdpa(q,k,v,attn_mask=attn_mask,dropout_p=dropout_p,is_causal=is_causal,scale=scale)
+    sc=scale or q.shape[-1]**-0.5; kt=k.transpose(-2,-1); out=torch.empty_like(q)
+    for i in range(0,q.shape[-2],640): out[:,:,i:i+640]=torch.matmul(torch.matmul(q[:,:,i:i+640]*sc,kt).float().softmax(-1).to(v.dtype),v)
+    return out
+F.scaled_dot_product_attention=sliced; torch.nn.functional.scaled_dot_product_attention=sliced
 mode=sys.argv[1]; end=float(sys.argv[2]); R="Wan-AI/Wan2.2-TI2V-5B-Diffusers"; E=torch.load("/kaggle/working/emb.pt"); J=json.load(open("/kaggle/working/jobs.json")); O="/kaggle/working/out/"
 src=("FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers" if mode=="fast" else R)
 tr=WanTransformer3DModel.from_pretrained(src,subfolder="transformer",torch_dtype=torch.float16); vae=AutoencoderKLWan.from_pretrained(R,subfolder="vae",torch_dtype=torch.float32)
 p=WanImageToVideoPipeline.from_pretrained(R,transformer=tr,vae=vae,text_encoder=None,tokenizer=None,image_encoder=None,image_processor=None,torch_dtype=torch.float16)
 p.scheduler=UniPCMultistepScheduler.from_config(p.scheduler.config,flow_shift=5.0 if mode=="full" else 8.0); p.vae.enable_tiling(); p.enable_model_cpu_offload(); log=[]
-kw=dict(num_inference_steps=22,guidance_scale=5.0) if mode=="full" else dict(num_inference_steps=4,guidance_scale=1.0)
-todo=[(k,s) for s in ((11,) if mode=="full" else (11,12)) for k in J]
+kw=dict(num_inference_steps=16,guidance_scale=5.0) if mode=="full" else dict(num_inference_steps=4,guidance_scale=1.0)
+todo=[(k,s) for s in (21,) for k in J]+([(k,22) for k in J] if mode=="fast" else [])
 for k,s in todo:
     t=time.time()
     if log and time.time()+max(l["sec"] for l in log)>end: print("out of time"); break
     try:
-        im=Image.open(f"{O}{k}_{s}.png").convert("RGB")
+        im=Image.open(f"{O}{k}_21.png").convert("RGB")
         a=dict(image=im,prompt_embeds=E[k].to("cuda",torch.float16),height=704,width=1280,num_frames=81,generator=torch.Generator("cpu").manual_seed(s),**kw)
         if mode=="full": a["negative_prompt_embeds"]=E["neg"].to("cuda",torch.float16)
         fr=p(**a).frames[0]; export_to_video(fr,f"{O}{k}_{s}_{mode}.mp4",fps=24,quality=9); log.append(dict(clip=k,seed=s,mode=mode,sec=round(time.time()-t))); print(log[-1],flush=True)
-    except Exception as e: print("FAIL",k,s,type(e).__name__,str(e)[:400],flush=True); torch.cuda.empty_cache(); log.append(dict(clip=k,err=str(e)[:300],sec=60))
+    except Exception as e: print("FAIL",k,s,type(e).__name__,str(e)[:400],flush=True); import traceback; traceback.print_exc(); torch.cuda.empty_cache(); log.append(dict(clip=k,err=str(e)[:300],sec=60))
     json.dump(log,open(f"{O}log_{mode}.json","w"))
     if len([l for l in log if "err" in l])>=3: break
 '''
