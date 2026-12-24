@@ -1,7 +1,7 @@
 """Pulls the chosen stretches of public-domain film (item must carry a public-domain licence link)."""
 import json, os, subprocess, urllib.parse, urllib.request
 os.makedirs("out/cuts", exist_ok=True); lic = {}
-for name, item, a, d in json.load(open("doc/fetch/cuts.json")):
+for name, item, a, d in json.load(open("documentary/fetch/cuts.json")):
     m = json.load(urllib.request.urlopen(f"https://archive.org/metadata/{item}", timeout=60)); L = m["metadata"].get("licenseurl", "")
     assert "publicdomain" in L, (item, L)
     if not os.path.exists(item + ".mp4"):

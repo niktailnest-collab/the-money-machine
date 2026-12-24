@@ -3,7 +3,7 @@ import json, re, sys, difflib, os
 import soundfile as sf, torch, numpy as np
 from chatterbox.tts import ChatterboxTTS
 import whisper
-cfg = json.load(open("doc/fetch/lines.json")); out = "out/voice"; os.makedirs(out, exist_ok=True)
+cfg = json.load(open("documentary/fetch/lines.json")); out = "out/voice"; os.makedirs(out, exist_ok=True)
 torch.set_num_threads(os.cpu_count())
 m = ChatterboxTTS.from_pretrained(device="cpu"); w = whisper.load_model("small.en")
 norm = lambda s: re.sub(r"[^a-z0-9 ]", " ", s.lower()).split()

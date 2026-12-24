@@ -1,7 +1,7 @@
 {
  "title": "Base44 - opening sample",
  "lead": 0.7,
- "tail": 2.6,
+ "tail": 3.3,
  "texts": {
   "N01": "June eighteenth, twenty twenty-five. Israel and Iran are at war. And a thirty-one-year-old programmer is selling his side project.",
   "N02": "The price? Eighty million dollars. In cash.",
@@ -34,31 +34,31 @@
   ],
   [
    "N05",
-   0.45
+   1.0
   ],
   [
    "N06",
-   0.35
+   0.75
   ],
   [
    "N07",
-   0.4
+   1.15
   ],
   [
    "N08",
-   0.35
-  ],
-  [
-   "N09",
-   0.45
-  ],
-  [
-   "N10",
    0.4
   ],
   [
-   "N11",
+   "N09",
+   0.95
+  ],
+  [
+   "N10",
    0.5
+  ],
+  [
+   "N11",
+   0.8
   ]
  ],
  "scenes": [
@@ -67,44 +67,48 @@
    "t0": 0,
    "clips": [
     {
-     "file": "a1.mp4",
-     "dur": 3.2
+     "file": "press.mp4",
+     "dur": 3.32,
+     "tag": "Archive film: Spot News, 1937",
+     "from": 1.1
     },
     {
-     "file": "a2.mp4",
-     "dur": 3.4,
-     "z0": 1.1,
-     "z1": 1.0
+     "file": "newsroom.mp4",
+     "dur": 2.18,
+     "z0": 1.12,
+     "z1": 1.03,
+     "tag": "Archive film: Spot News, 1937"
     },
     {
-     "file": "a3.mp4",
-     "dur": 9
+     "file": "lamp.mp4",
+     "dur": 9,
+     "z0": 1.02,
+     "z1": 1.1,
+     "tag": "Archive film: Using the Bank, 1947"
     }
    ],
    "src": "Source: Calcalist (CTech), 18 Jun 2025",
-   "srcAt": 5.2,
-   "tag": "Archive film",
+   "srcAt": 6.4,
    "text": [
     {
      "s": "18 June 2025",
      "at": "N01:june",
      "size": 190,
      "dur": 0.9,
-     "out": "N01:israel-0.1"
+     "out": "N01:israel-0.12"
     },
     {
-     "s": "Israel, at war",
+     "s": "Israel and Iran, at war",
      "at": "N01:israel",
-     "size": 190,
-     "dur": 0.7,
+     "size": 128,
+     "dur": 0.8,
      "out": "N01:and#2-0.05"
     },
     {
-     "s": "Maor Shlomo, 31",
+     "s": "31 years old",
      "at": "N01:31",
-     "size": 150,
-     "y": 150,
-     "dur": 0.6
+     "size": 170,
+     "dur": 0.5
     }
    ]
   },
@@ -137,8 +141,9 @@
      "vAt": "N03:no"
     },
     {
-     "k": "OWNERS",
-     "v": "1",
+     "k": "OWNER",
+     "v": "Maor Shlomo",
+     "size": 112,
      "at": "N03:and",
      "vAt": "N03:owns",
      "c": "var(--green)"
@@ -146,9 +151,21 @@
    ]
   },
   {
-   "type": "scale",
+   "type": "footage",
    "t0": "N04-0.25",
-   "pull": "N04:roughly-0.2",
+   "clips": [
+    {
+     "file": "cash.mp4",
+     "dur": 9,
+     "tag": "Archive film: Using the Bank, 1947",
+     "from": 1.75
+    }
+   ]
+  },
+  {
+   "type": "scale",
+   "t0": "N04:about-0.1",
+   "pull": "N04:money+0.05",
    "small": {
     "n": 8500,
     "v": "NIS 30,000",
@@ -171,7 +188,7 @@
    "typeAt": "N05:you",
    "typeDur": 1.5,
    "feedAt": "N05:in#1",
-   "outAt": "N05:built-0.1",
+   "outAt": "N05:built-0.45",
    "app": "yoga class",
    "appRows": [
     [
@@ -195,7 +212,7 @@
    "n": 10000,
    "first": 3,
    "firstLabel": "close friends",
-   "pull": "N06:three|3#2",
+   "pull": "N06:friends+0.25",
    "numAt": "N06:ten|10-0.05",
    "label": "users, three weeks<br>after launch",
    "src": "Source: Shlomo interview; TechCrunch, 18 Jun 2025"
@@ -240,11 +257,11 @@
    "t0": "N08-0.2",
    "clips": [
     {
-     "file": "b1.mp4",
-     "dur": 9
+     "file": "drum.mp4",
+     "dur": 9,
+     "tag": "Archive film: Spot News, 1937"
     }
    ],
-   "tag": "Archive film",
    "text": [
     {
      "s": "He kept posting",
@@ -276,8 +293,33 @@
    "src": "Source: Shlomo on LinkedIn, via TechCrunch"
   },
   {
-   "type": "split",
+   "type": "footage",
    "t0": "N09-0.25",
+   "clips": [
+    {
+     "file": "readers.mp4",
+     "dur": 1.75,
+     "tag": "Archive film: Spot News, 1937",
+     "from": 2.0
+    },
+    {
+     "file": "paper.mp4",
+     "dur": 9,
+     "tag": "Archive film: Spot News, 1937"
+    }
+   ],
+   "text": [
+    {
+     "s": "Alone? Not quite.",
+     "at": "N09:not",
+     "size": 170,
+     "dur": 0.4
+    }
+   ]
+  },
+  {
+   "type": "split",
+   "t0": "N09:25-0.62",
    "title": "WHERE THE $80 MILLION WENT",
    "total": {
     "n": 80,
@@ -287,14 +329,25 @@
     "n": 25,
     "v": "$25M"
    },
-   "at": "N09:25|twenty",
+   "at": "N09:25+0.25",
    "noteAt": "N09:small",
    "note": "Set aside to keep the team.<br>Six people, says Calcalist.<br>Eight, says TechCrunch.",
    "src": "Source: TechCrunch, 18 Jun 2025"
   },
   {
-   "type": "plot",
+   "type": "footage",
    "t0": "N10-0.25",
+   "clips": [
+    {
+     "file": "board.mp4",
+     "dur": 9,
+     "tag": "Archive film: Machine: Master or Slave?, 1941"
+    }
+   ]
+  },
+  {
+   "type": "plot",
+   "t0": "N10:wix-0.3",
    "title": "BASE44, YEARLY RECURRING REVENUE, 2026",
    "max": 265,
    "pts": [
@@ -326,7 +379,7 @@
    "ref": {
     "y": 80,
     "k": "What Wix paid up front: $80M",
-    "at": "N10:wix"
+    "at": "N10:wix+0.35"
    },
    "drawAt": "N10:side",
    "drawDur": 2.6,
@@ -338,11 +391,11 @@
    "t0": "N11-0.25",
    "clips": [
     {
-     "file": "c1.mp4",
-     "dur": 9
+     "file": "vault.mp4",
+     "dur": 9,
+     "tag": "Archive film: Using the Bank, 1947"
     }
-   ],
-   "tag": "Archive film"
+   ]
   },
   {
    "type": "question",
@@ -360,7 +413,13 @@
   },
   {
    "type": "title",
-   "t0": "N11$+0.75"
+   "t0": "N11$+0.75",
+   "clips": [
+    {
+     "file": "wheel.mp4",
+     "dur": 9
+    }
+   ]
   }
  ],
  "music": [
@@ -368,19 +427,19 @@
    "file": "tension",
    "t0": 0,
    "t1": "N04-0.2",
-   "db": -17
+   "db": -23
   },
   {
    "file": "build",
    "t0": "N04-0.4",
    "t1": "N09",
-   "db": -16
+   "db": -22
   },
   {
    "file": "climb",
    "t0": "N09-0.5",
    "t1": null,
-   "db": -15,
+   "db": -21,
    "fade": 1.6
   }
  ],
@@ -444,7 +503,7 @@
   },
   {
    "f": "whoosh/bf5f3ccf",
-   "at": "N04:roughly+0.3",
+   "at": "N04:money+0.55",
    "db": -13
   },
   {
@@ -472,7 +531,7 @@
   },
   {
    "f": "whoosh/bf5f3ccf",
-   "at": "N06:three#2+0.7",
+   "at": "N06:friends+0.95",
    "db": -13
   },
   {
@@ -523,24 +582,24 @@
   },
   {
    "f": "paper/85f55895",
-   "at": "N09-0.25",
+   "at": "N09:25-0.62",
    "db": -18,
    "len": 0.7
   },
   {
    "f": "click/69f154e0",
-   "at": "N09:25",
+   "at": "N09:25+0.25",
    "db": -11
   },
   {
    "f": "whoosh/bf5f3ccf",
-   "at": "N09:25+0.1",
+   "at": "N09:25+0.35",
    "db": -17,
    "len": 0.8
   },
   {
    "f": "paper/910aa4c0",
-   "at": "N10-0.25",
+   "at": "N10:wix-0.3",
    "db": -18,
    "len": 0.7
   },

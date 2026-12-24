@@ -2,7 +2,7 @@ name: Documentary sample assets
 on:
   push:
     branches: [documentary-engine]
-    paths: ["doc/fetch/**", ".github/workflows/doc_fetch.yml"]
+    paths: ["documentary/fetch/FETCH"]
 permissions: { contents: write }
 jobs:
   cuts:
@@ -10,6 +10,6 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get install -y -q ffmpeg >/dev/null 2>&1; python3 doc/fetch/cuts.py; cd out && zip -qr ../cuts.zip cuts
+      - run: sudo apt-get install -y -q ffmpeg >/dev/null 2>&1; python3 documentary/fetch/cuts.py; cd out && zip -qr ../cuts.zip cuts
       - env: { GH_TOKEN: "${{ github.token }}" }
         run: gh release create docsample-cuts-${{ github.run_number }} cuts.zip --prerelease --target documentary-engine -t "Documentary sample - archive shots" -n "Public-domain film, see licences.json inside"

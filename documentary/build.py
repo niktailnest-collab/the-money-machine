@@ -92,8 +92,12 @@ def main():
     shutil.copytree(f"{HERE}/fonts", f"{p}/fonts"); shutil.copytree(f"{work}/clips", f"{p}/clips")
     for d in sc:
         for c in d.get("clips", []): c["file"] = "clips/" + c["file"]
-        if d["type"] == "footage":  # clips share the scene; the last one fills whatever is left
+        if d.get("clips"):  # clips share the scene; the last one fills whatever is left
             d["clips"][-1]["dur"] = round(d["t1"] - d["t0"] - sum(c["dur"] for c in d["clips"][:-1]), 3)
+    for d in sc:  # a clip shorter than its slot would freeze or go black: stop here, not on YouTube
+        for c in d.get("clips", []):
+            have = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f"{p}/{c['file']}"])) - c.get("from", 0)
+            if have + .05 < c["dur"]: raise SystemExit(f"{c['file']} has {have:.2f}s left but its slot needs {c['dur']}s")
     open(f"{p}/index.html", "w").write(f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1920, height=1080">
 <title>film</title><link rel="stylesheet" href="kit.css"><script src="gsap.min.js"></script></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{dur}" data-fps="{FPS}" data-width="1920" data-height="1080"></div>

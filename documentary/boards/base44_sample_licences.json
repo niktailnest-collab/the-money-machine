@@ -1,0 +1,98 @@
+{
+ "news_room": {
+  "item": "SpotNews1937",
+  "title": "Spot News",
+  "year": "1937",
+  "licence": "http://creativecommons.org/licenses/publicdomain/",
+  "start": 10,
+  "url": "https://archive.org/details/SpotNews1937"
+ },
+ "press": {
+  "item": "SpotNews1937",
+  "title": "Spot News",
+  "year": "1937",
+  "licence": "http://creativecommons.org/licenses/publicdomain/",
+  "start": 486,
+  "url": "https://archive.org/details/SpotNews1937"
+ },
+ "drum": {
+  "item": "SpotNews1937",
+  "title": "Spot News",
+  "year": "1937",
+  "licence": "http://creativecommons.org/licenses/publicdomain/",
+  "start": 196,
+  "url": "https://archive.org/details/SpotNews1937"
+ },
+ "readers": {
+  "item": "SpotNews1937",
+  "title": "Spot News",
+  "year": "1937",
+  "licence": "http://creativecommons.org/licenses/publicdomain/",
+  "start": 510,
+  "url": "https://archive.org/details/SpotNews1937"
+ },
+ "lamp": {
+  "item": "Usingthe1947",
+  "title": "Using the Bank",
+  "year": "1947",
+  "licence": "http://creativecommons.org/licenses/publicdomain/",
+  "start": 356,
+  "url": "https://archive.org/details/Usingthe1947"
+ },
+ "lamp2": {
+  "item": "Usingthe1947",
+  "title": "Using the Bank",
+  "year": "1947",
+  "licence": "http://creativecommons.org/licenses/publicdomain/",
+  "start": 420,
+  "url": "https://archive.org/details/Usingthe1947"
+ },
+ "vault": {
+  "item": "Usingthe1947",
+  "title": "Using the Bank",
+  "year": "1947",
+  "licence": "http://creativecommons.org/licenses/publicdomain/",
+  "start": 138,
+  "url": "https://archive.org/details/Usingthe1947"
+ },
+ "cash": {
+  "item": "Usingthe1947",
+  "title": "Using the Bank",
+  "year": "1947",
+  "licence": "http://creativecommons.org/licenses/publicdomain/",
+  "start": 590,
+  "url": "https://archive.org/details/Usingthe1947"
+ },
+ "cheque": {
+  "item": "Usingthe1947",
+  "title": "Using the Bank",
+  "year": "1947",
+  "licence": "http://creativecommons.org/licenses/publicdomain/",
+  "start": 384,
+  "url": "https://archive.org/details/Usingthe1947"
+ },
+ "board": {
+  "item": "machine-master_or_slave",
+  "title": "Machine : Master or Slave?",
+  "year": "1941",
+  "licence": "http://creativecommons.org/licenses/publicdomain/",
+  "start": 690,
+  "url": "https://archive.org/details/machine-master_or_slave"
+ },
+ "machines": {
+  "item": "machine-master_or_slave",
+  "title": "Machine : Master or Slave?",
+  "year": "1941",
+  "licence": "http://creativecommons.org/licenses/publicdomain/",
+  "start": 250,
+  "url": "https://archive.org/details/machine-master_or_slave"
+ },
+ "switch": {
+  "item": "Nationat1951",
+  "title": "Nation at Your Fingertips, The",
+  "year": "1951",
+  "licence": "http://creativecommons.org/licenses/publicdomain/",
+  "start": 420,
+  "url": "https://archive.org/details/Nationat1951"
+ }
+}
