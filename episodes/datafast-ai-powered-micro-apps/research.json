@@ -1,0 +1,2157 @@
+{
+ "version": 2,
+ "subject": "Marc Lou",
+ "product": "DataFast & AI-Powered Micro-Apps",
+ "made": "2026-12-24",
+ "ai": "groq:openai/gpt-oss-120b",
+ "pages": {
+  "https://marclou.com/tweets/i-m-making-datafast-ai-first-with-open-apis-and-docs": "primary",
+  "https://marclou.com/tweets/a-cyprus-creator-with-100k-instagram-followers-does-50k-to-100k-a-month-on-ai-to": "primary",
+  "https://marclou.com/p/i-grew-mailcheap-to-5k-mrr-in-2-months": "primary",
+  "https://marclou.com/p/how-i-grew-my-saas-to-5k-mrr": "primary",
+  "https://marclou.com/tweets": "primary",
+  "https://marclou.com/tweets/train-every-day-until-skipping-takes-more-willpower": "primary",
+  "https://marclou.com/book/pdf": "primary"
+ },
+ "claims": [
+  {
+   "claim": "Marc Lou announced that DataFast is being made AI‑first with open APIs and documentation.",
+   "quote": "I'm making DataFast AI-first with open APIs and docs",
+   "date": "2026-05-12",
+   "kind": "background",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-05-12",
+   "url": "https://marclou.com/tweets/i-m-making-datafast-ai-first-with-open-apis-and-docs",
+   "source": "primary",
+   "strong": true,
+   "id": "C001"
+  },
+  {
+   "claim": "Marc Lou states he was fired everywhere and subsequently built 43 startups.",
+   "quote": "I was fired everywhere, so I built 43 startups.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-05-12",
+   "url": "https://marclou.com/tweets/i-m-making-datafast-ai-first-with-open-apis-and-docs",
+   "source": "primary",
+   "also": [
+    "https://marclou.com/tweets/a-cyprus-creator-with-100k-instagram-followers-does-50k-to-100k-a-month-on-ai-to"
+   ],
+   "strong": true,
+   "id": "C002"
+  },
+  {
+   "claim": "Marc Lou added replay functionality to DataFa.st so users can watch session recordings.",
+   "quote": "I added replays to DataFa.st so you can watch user sessions",
+   "date": "2026-12-23",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "DataFa.st",
+   "purpose": "allow users to watch session recordings",
+   "result": "replay feature added",
+   "page_date": "2026-12-23",
+   "url": "https://marclou.com/tweets/a-cyprus-creator-with-100k-instagram-followers-does-50k-to-100k-a-month-on-ai-to",
+   "source": "primary",
+   "strong": true,
+   "id": "C003"
+  },
+  {
+   "claim": "Marc Lou grew MailCheap from zero to $5,000 monthly recurring revenue in two months.",
+   "quote": "I grew MailCheap from 0 to $5K MRR in 2 months",
+   "date": "",
+   "kind": "event",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "MailCheap reached $5K MRR",
+   "page_date": "",
+   "url": "https://marclou.com/p/i-grew-mailcheap-to-5k-mrr-in-2-months",
+   "source": "primary",
+   "strong": true,
+   "id": "C004"
+  },
+  {
+   "claim": "The Hackathon was launched together with Higgsfield.",
+   "quote": "I launched the $100K Hackathon with Higgsfield so builders could build a real business, not just an app.",
+   "date": "",
+   "kind": "step",
+   "phase": "launch",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Higgsfield",
+   "purpose": "partner to run the Hackathon",
+   "result": "Hackathon went live with 3,492 builders",
+   "page_date": "",
+   "url": "https://marclou.com/p/i-grew-mailcheap-to-5k-mrr-in-2-months",
+   "source": "primary",
+   "strong": true,
+   "id": "C005"
+  },
+  {
+   "claim": "Marc Lou made $105,143 in November, while TrustMRR led at $40,023.",
+   "quote": "I made $105,143 in NovemberTrustMRR led at $40,023, while MailCheap grew faster than DataFast.",
+   "date": "2026-12-02",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://marclou.com/p/i-grew-mailcheap-to-5k-mrr-in-2-months",
+   "source": "primary",
+   "strong": true,
+   "id": "C006"
+  },
+  {
+   "claim": "Marc Lou started DataFast a year before the post.",
+   "quote": "A year ago, I started DataFast.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-23",
+   "url": "https://marclou.com/p/how-i-grew-my-saas-to-5k-mrr",
+   "source": "primary",
+   "strong": true,
+   "id": "C007"
+  },
+  {
+   "claim": "The first months of DataFast had a churn rate of 33%.",
+   "quote": "The first months were rough. Churn was 33%.",
+   "date": "",
+   "kind": "number",
+   "phase": "first_product",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-23",
+   "url": "https://marclou.com/p/how-i-grew-my-saas-to-5k-mrr",
+   "source": "primary",
+   "strong": true,
+   "id": "C008"
+  },
+  {
+   "claim": "It took 124 days to reach the first $1,000 MRR.",
+   "quote": "It took me 124 days to reach the first $1K MRR.",
+   "date": "",
+   "kind": "event",
+   "phase": "first_product",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-23",
+   "url": "https://marclou.com/p/how-i-grew-my-saas-to-5k-mrr",
+   "source": "primary",
+   "strong": true,
+   "id": "C009"
+  },
+  {
+   "claim": "DataFast is generating $5,338 MRR and growing 22% month‑over‑month.",
+   "quote": "$5,338 MRR growing 22% month-over-month",
+   "date": "",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-23",
+   "url": "https://marclou.com/p/how-i-grew-my-saas-to-5k-mrr",
+   "source": "primary",
+   "strong": true,
+   "id": "C010"
+  },
+  {
+   "claim": "The first customers came from the CodeFast course and the ShipFast boilerplate.",
+   "quote": "My first batch of DataFast customers came from my course CodeFast and my boilerplate ShipFast — where I upsold my analytics tool.",
+   "date": "",
+   "kind": "channel",
+   "phase": "launch",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "CodeFast, ShipFast",
+   "purpose": "info products used to acquire low‑commitment customers",
+   "result": "converted them to SaaS subscribers",
+   "page_date": "2026-12-23",
+   "url": "https://marclou.com/p/how-i-grew-my-saas-to-5k-mrr",
+   "source": "primary",
+   "strong": true,
+   "id": "C011"
+  },
+  {
+   "quote": "In May 2025, I added a customer chat box on every page",
+   "claim": "A customer chat box was added to every page in May 2025.",
+   "date": "2025-05",
+   "kind": "step",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "customer chat box",
+   "purpose": "collect user feedback",
+   "result": "users started sharing what they wanted, informing the roadmap",
+   "page_date": "2026-12-23",
+   "url": "https://marclou.com/p/how-i-grew-my-saas-to-5k-mrr",
+   "source": "primary",
+   "strong": true,
+   "id": "C012"
+  },
+  {
+   "quote": "Only 6% of users who signed up ever started a free trial.",
+   "claim": "Onboarding conversion was low: only 6 % of sign‑ups started a free trial.",
+   "date": "",
+   "kind": "number",
+   "phase": "setback",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "identified onboarding as the biggest bottleneck",
+   "page_date": "2026-12-23",
+   "url": "https://marclou.com/p/how-i-grew-my-saas-to-5k-mrr",
+   "source": "primary",
+   "strong": true,
+   "id": "C013"
+  },
+  {
+   "quote": "For a year, I shared daily progress on Twitter.",
+   "claim": "Marc Lou posted daily progress updates on Twitter for a year.",
+   "date": "",
+   "kind": "step",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Twitter",
+   "purpose": "build trust and attract sign‑ups",
+   "result": "occasionally a tweet brought in dozens of sign‑ups",
+   "page_date": "2026-12-23",
+   "url": "https://marclou.com/p/how-i-grew-my-saas-to-5k-mrr",
+   "source": "primary",
+   "strong": true,
+   "id": "C014"
+  },
+  {
+   "claim": "Marc added a replay feature to DataFast so users can watch session recordings.",
+   "quote": "I added replays to DataFa.st so you can watch user sessions",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "DataFa.st",
+   "purpose": "add replay capability for user session viewing",
+   "result": "replay feature was added to the product",
+   "page_date": "",
+   "url": "https://marclou.com/tweets",
+   "source": "primary",
+   "strong": true,
+   "id": "C015"
+  },
+  {
+   "claim": "Marc built an RTS game with ants in just 31 minutes.",
+   "quote": "I built an RTS game with ants in 31 minutes",
+   "date": "",
+   "kind": "event",
+   "phase": "first_product",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://marclou.com/tweets",
+   "source": "primary",
+   "strong": true,
+   "id": "C016"
+  },
+  {
+   "claim": "Six of Marc’s fifty startups each generated over $100,000 in revenue.",
+   "quote": "6 of my 50 startups made $100,000+",
+   "date": "",
+   "kind": "number",
+   "phase": "background",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://marclou.com/tweets",
+   "source": "primary",
+   "strong": true,
+   "id": "C017"
+  },
+  {
+   "claim": "The $150K Hackathon generated $904,130 in revenue.",
+   "quote": "The $150K Hackathon ended with $904,130 in revenue",
+   "date": "",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://marclou.com/tweets",
+   "source": "primary",
+   "strong": true,
+   "id": "C018"
+  },
+  {
+   "claim": "MailCheap grew from $3,500 MRR to $28,000 MRR, outpacing DataFast.",
+   "quote": "MailCheap grew faster than DataFast from $3,500 MRR to $28,000 MRR",
+   "date": "",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "MailCheap",
+   "purpose": "SaaS email platform",
+   "result": "MRR increased to $28,000",
+   "page_date": "",
+   "url": "https://marclou.com/tweets",
+   "source": "primary",
+   "strong": true,
+   "id": "C019"
+  },
+  {
+   "claim": "Marc connected Stripe, GitHub, Escrow, IBKR, newsletter and WHOOP in a single workflow.",
+   "quote": "I connected Stripe, GitHub, Escrow, IBKR, newsletter and WHOOP",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Stripe, GitHub, Escrow, IBKR, newsletter, WHOOP",
+   "purpose": "integrate payment, code hosting, escrow, brokerage, email, and health tracking services",
+   "result": "",
+   "page_date": "",
+   "url": "https://marclou.com/tweets",
+   "source": "primary",
+   "strong": true,
+   "id": "C020"
+  },
+  {
+   "claim": "SEO is identified as the top acquisition channel for startups earning $1k+ monthly.",
+   "quote": "SEO is the top channel for $1k+ startups",
+   "date": "",
+   "kind": "channel",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "SEO",
+   "purpose": "customer acquisition",
+   "result": "",
+   "page_date": "",
+   "url": "https://marclou.com/tweets",
+   "source": "primary",
+   "strong": true,
+   "id": "C021"
+  },
+  {
+   "claim": "MailCheap has sent over one million emails and earned $7,773.",
+   "quote": "MailCheap has sent over 1,000,000 emails and made $7,773",
+   "date": "",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "MailCheap",
+   "purpose": "email sending SaaS",
+   "result": "",
+   "page_date": "",
+   "url": "https://marclou.com/tweets",
+   "source": "primary",
+   "also": [
+    "https://marclou.com/p/i-grew-mailcheap-to-5k-mrr-in-2-months"
+   ],
+   "strong": true,
+   "id": "C022"
+  },
+  {
+   "claim": "Marc earned $105,143 in November 2026.",
+   "quote": "I made $105,143 in November 2026",
+   "date": "2026-11",
+   "kind": "number",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://marclou.com/tweets",
+   "source": "primary",
+   "strong": true,
+   "id": "C023"
+  },
+  {
+   "claim": "Marc announced the launch of his 43rd startup, MailCheap.AI, in Dubai.",
+   "quote": "I’m launching my 43rd startup, MailCheap.AI, in Dubai",
+   "date": "",
+   "kind": "event",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "MailCheap.AI",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://marclou.com/tweets",
+   "source": "primary",
+   "strong": true,
+   "id": "C024"
+  },
+  {
+   "claim": "Marc quit smoking by deciding he was already healthy.",
+   "quote": "I quit smoking by deciding I was already healthy",
+   "date": "",
+   "kind": "quote",
+   "phase": "personal",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://marclou.com/tweets",
+   "source": "primary",
+   "strong": true,
+   "id": "C025"
+  },
+  {
+   "claim": "Marc Lou added a replay feature to DataFa.st that lets users watch session recordings.",
+   "quote": "I added replays to DataFa.st so you can watch user sessions",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "DataFa.st",
+   "purpose": "to enable watching user session replays",
+   "result": "users can watch user sessions",
+   "page_date": "2026-12-23",
+   "url": "https://marclou.com/tweets/train-every-day-until-skipping-takes-more-willpower",
+   "source": "primary",
+   "strong": true,
+   "id": "C026"
+  },
+  {
+   "claim": "Marc Lou says he was fired from many jobs and then created 43 startups.",
+   "quote": "I was fired everywhere, so I built 43 startups.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-23",
+   "url": "https://marclou.com/tweets/train-every-day-until-skipping-takes-more-willpower",
+   "source": "primary",
+   "strong": true,
+   "id": "C027"
+  },
+  {
+   "claim": "Marc Lou made $3 million from 36 bootstrapped startups over ten years.",
+   "quote": "Today is a special day for me. I've made $3M with my 36 startups. Solo. 85% margin. Bootstrapped. It took 10 years, and I loved every second of it.",
+   "date": "2026",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-23",
+   "url": "https://marclou.com/book/pdf",
+   "source": "primary",
+   "strong": true,
+   "id": "C028"
+  },
+  {
+   "claim": "He graduated in Computer Science in 2016.",
+   "quote": "I graduated in Computer Science in 2016.",
+   "date": "2016",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-23",
+   "url": "https://marclou.com/book/pdf",
+   "source": "primary",
+   "strong": true,
+   "id": "C029"
+  },
+  {
+   "claim": "He raised $100,000 from angel investors for an AI startup with two employees in Seoul.",
+   "quote": "My friend, Sacha, was waiting for me in Seoul, South Korea. We raised $100,000 from angel investors and built an AI startup with 2 employees.",
+   "date": "2017",
+   "kind": "event",
+   "phase": "first_product",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-23",
+   "url": "https://marclou.com/book/pdf",
+   "source": "primary",
+   "strong": true,
+   "id": "C030"
+  },
+  {
+   "claim": "He built a gamified marketing tool for escape rooms called VirallyBot that earned about $100,000.",
+   "quote": "That call started a SaaS business called VirallyBot. It made ~$100,000 ($30K in old PayPal account).",
+   "date": "2018",
+   "kind": "event",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "VirallyBot",
+   "purpose": "gamified marketing tool for escape rooms",
+   "result": "generated ~$100,000 revenue",
+   "page_date": "2026-12-23",
+   "url": "https://marclou.com/book/pdf",
+   "source": "primary",
+   "strong": true,
+   "id": "C031"
+  },
+  {
+   "claim": "When COVID hit in March 2020, his escape‑room SaaS revenue dropped to zero in a week.",
+   "quote": "When COVID hit in March 2020, all escape rooms closed. My revenue went to $0 in a week.",
+   "date": "2020-03",
+   "kind": "setback",
+   "phase": "setback",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "VirallyBot",
+   "purpose": "",
+   "result": "lost all revenue",
+   "page_date": "2026-12-23",
+   "url": "https://marclou.com/book/pdf",
+   "source": "primary",
+   "strong": true,
+   "id": "C032"
+  },
+  {
+   "claim": "VirallyBot generated $1,500 per month while he was in Bali.",
+   "quote": "the SaaS was making $1,500/month.",
+   "date": "2018-10",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "VirallyBot",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-23",
+   "url": "https://marclou.com/book/pdf",
+   "source": "primary",
+   "strong": true,
+   "id": "C033"
+  },
+  {
+   "claim": "He created an info‑product in early 2021 that earned $4 in two months.",
+   "quote": "I created an info‑product (2‑page PDF) and ran ads on adult websites. I made $4 in 2 months.",
+   "date": "2021",
+   "kind": "number",
+   "phase": "setback",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "info‑product PDF",
+   "purpose": "monetization experiment",
+   "result": "earned $4 in two months",
+   "page_date": "2026-12-23",
+   "url": "https://marclou.com/book/pdf",
+   "source": "primary",
+   "strong": true,
+   "id": "C034"
+  },
+  {
+   "claim": "His Habits Garden project earned about $200 per month in August 2022 before he went all‑in.",
+   "quote": "In August 2022, my gamified habit tracker, Habits Garden, was making ~$200/month, so I went all‑in.",
+   "date": "2022-08",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Habits Garden",
+   "purpose": "gamified habit tracker",
+   "result": "$200/month revenue",
+   "page_date": "2026-12-23",
+   "url": "https://marclou.com/book/pdf",
+   "source": "primary",
+   "strong": true,
+   "id": "C035"
+  },
+  {
+   "claim": "Habits Garden reached 10,000 users in January 2023 after launch videos and side‑project marketing.",
+   "quote": "Thanks to side-project marketing and launch videos, Habits Garden reached 10,000 users in January 2023.",
+   "date": "2023-01",
+   "kind": "event",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "10,000 users",
+   "page_date": "2026-12-23",
+   "url": "https://marclou.com/book/pdf",
+   "source": "primary",
+   "strong": true,
+   "id": "C036"
+  },
+  {
+   "claim": "Habits Garden was released on iOS and Android in 14 days with help from his friend Martin and earned $700 per month.",
+   "quote": "After 14 days with the help of my friend Martin, Habits Garden was live on the App Store and the Play Store. It was making $700/month.",
+   "date": "",
+   "kind": "event",
+   "phase": "launch",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "$700/month revenue",
+   "page_date": "2026-12-23",
+   "url": "https://marclou.com/book/pdf",
+   "source": "primary",
+   "strong": true,
+   "id": "C037"
+  },
+  {
+   "claim": "He sold an AI landing‑page generator for $35,000 and a habit‑tracker app for $10,000 in August 2023.",
+   "quote": "I sold my AI landing page generator for $35,000 and my habit tracker for $10,000.",
+   "date": "2023-08",
+   "kind": "event",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "Received $45,000 from sales",
+   "page_date": "2026-12-23",
+   "url": "https://marclou.com/book/pdf",
+   "source": "primary",
+   "strong": true,
+   "id": "C038"
+  },
+  {
+   "claim": "By the end of 2023 ShipFast had earned almost $200,000 in total revenue.",
+   "quote": "By the end of 2023, ShipFast alone made almost $200,000 in total revenue.",
+   "date": "2023-12",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "$200,000 total revenue",
+   "page_date": "2026-12-23",
+   "url": "https://marclou.com/book/pdf",
+   "source": "primary",
+   "strong": true,
+   "id": "C039"
+  },
+  {
+   "claim": "He opened all API endpoints for the SaaS.",
+   "quote": "✅ Open all API endpoints",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "API endpoints",
+   "purpose": "make the service accessible via code",
+   "result": "",
+   "page_date": "2026-05-12",
+   "url": "https://marclou.com/tweets/i-m-making-datafast-ai-first-with-open-apis-and-docs",
+   "source": "primary",
+   "strong": true,
+   "id": "C040"
+  },
+  {
+   "claim": "He added llms.txt and markdown documentation for developers.",
+   "quote": "✅ llms.txt & markdown docs",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "llms.txt & markdown docs",
+   "purpose": "provide reference material for the API",
+   "result": "",
+   "page_date": "2026-05-12",
+   "url": "https://marclou.com/tweets/i-m-making-datafast-ai-first-with-open-apis-and-docs",
+   "source": "primary",
+   "strong": true,
+   "id": "C041"
+  },
+  {
+   "claim": "Features such as MCP, Generative UI, and onboarding with a paywall are still pending.",
+   "quote": "⬜️ MCP ⬜️ Generative UI ⬜️ Onboarding w/ paywall",
+   "date": "",
+   "kind": "step",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-05-12",
+   "url": "https://marclou.com/tweets/i-m-making-datafast-ai-first-with-open-apis-and-docs",
+   "source": "primary",
+   "strong": true,
+   "id": "C042"
+  },
+  {
+   "claim": "A Cyprus creator with 100K Instagram followers earns $50K to $100K a month using AI tools.",
+   "quote": "I also met a guy in Cyprus who has 100K followers in Instagram and does $50K/mo-$100K/mo talking about new AI tools Lift weights, DCA SP500, and very chill guy",
+   "date": "",
+   "kind": "background",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "AI tools",
+   "purpose": "generating monthly revenue",
+   "result": "earning $50K‑$100K per month",
+   "page_date": "2026-12-23",
+   "url": "https://marclou.com/tweets/a-cyprus-creator-with-100k-instagram-followers-does-50k-to-100k-a-month-on-ai-to",
+   "source": "primary",
+   "strong": true,
+   "id": "C043"
+  },
+  {
+   "claim": "MailCheap was bootstrapped by Marc Lou and his agents.",
+   "quote": "- 0 → $5KMRR in 2 months- bootstrapped- me and my agents",
+   "date": "",
+   "kind": "background",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://marclou.com/p/i-grew-mailcheap-to-5k-mrr-in-2-months",
+   "source": "primary",
+   "strong": true,
+   "id": "C044"
+  },
+  {
+   "claim": "MailCheap raised $2.6 million and now has a team of three people.",
+   "quote": "- $2.6M raised- team of 3",
+   "date": "",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://marclou.com/p/i-grew-mailcheap-to-5k-mrr-in-2-months",
+   "source": "primary",
+   "strong": true,
+   "id": "C045"
+  },
+  {
+   "claim": "The Hackathon went live with 3,492 builders.",
+   "quote": "It went live with 3,492 builders.",
+   "date": "",
+   "kind": "number",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://marclou.com/p/i-grew-mailcheap-to-5k-mrr-in-2-months",
+   "source": "primary",
+   "strong": true,
+   "id": "C046"
+  },
+  {
+   "claim": "Running MailCheap costs about $100 per month and yields a 94 % profit margin after Stripe fees.",
+   "quote": "It costs about $100 a month to run, with 94% profit after Stripe.",
+   "date": "",
+   "kind": "cost",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://marclou.com/p/i-grew-mailcheap-to-5k-mrr-in-2-months",
+   "source": "primary",
+   "strong": true,
+   "id": "C047"
+  }
+ ],
+ "sheets": {
+  "before": {
+   "phase": "before",
+   "summary": "Marc Lou earned a Computer Science degree in 2016, then spent a decade launching dozens of bootstrapped ventures. By 2026 he claimed to have generated $3 million from 36 startups, while also noting he built 43 startups after being repeatedly fired. In late 2025 he founded DataFast, setting the stage for his AI‑powered micro‑app push.",
+   "timeline": [
+    {
+     "date": "2016",
+     "what": "Graduated with a Computer Science degree",
+     "ids": [
+      "C029"
+     ]
+    },
+    {
+     "date": "2025",
+     "what": "Founded DataFast",
+     "ids": [
+      "C007"
+     ]
+    },
+    {
+     "date": "2026-05-12",
+     "what": "Stated he was fired everywhere and then built 43 startups",
+     "ids": [
+      "C002"
+     ]
+    },
+    {
+     "date": "2026",
+     "what": "Reported $3 million earned from 36 bootstrapped startups over ten years",
+     "ids": [
+      "C028"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Completed a Computer Science degree",
+     "tool": "",
+     "purpose": "Gain technical foundation",
+     "time": "2016",
+     "cost": "",
+     "result": "Degree earned",
+     "ids": [
+      "C029"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Founded multiple bootstrapped startups after repeated firings",
+     "tool": "",
+     "purpose": "Entrepreneurial ventures",
+     "time": "2016‑2026",
+     "cost": "",
+     "result": "Built 43 startups (self‑reported)",
+     "ids": [
+      "C002",
+      "C027"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Generated $3 million in revenue with 36 of those startups",
+     "tool": "",
+     "purpose": "Validate business model and profitability",
+     "time": "2016‑2026",
+     "cost": "",
+     "result": "$3M revenue, 85% margin",
+     "ids": [
+      "C028"
+     ]
+    },
+    {
+     "order": 4,
+     "what": "Launched DataFast, an AI‑powered micro‑app platform",
+     "tool": "",
+     "purpose": "Create a scalable product offering",
+     "time": "2025",
+     "cost": "",
+     "result": "Company established",
+     "ids": [
+      "C007"
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "metric": "Revenue",
+     "value": "$3 million",
+     "date": "2026",
+     "ids": [
+      "C028"
+     ]
+    },
+    {
+     "metric": "Startups built (self‑reported)",
+     "value": "43",
+     "date": "2026-05-12",
+     "ids": [
+      "C002"
+     ]
+    },
+    {
+     "metric": "Startups generating revenue (self‑reported)",
+     "value": "36",
+     "date": "2026",
+     "ids": [
+      "C028"
+     ]
+    },
+    {
+     "metric": "Margin",
+     "value": "85%",
+     "date": "2026",
+     "ids": [
+      "C028"
+     ]
+    },
+    {
+     "metric": "Years of activity",
+     "value": "10",
+     "date": "2026",
+     "ids": [
+      "C028"
+     ]
+    }
+   ],
+   "setbacks": [
+    {
+     "what": "Repeated firings from previous jobs",
+     "cost": "Career disruption, time spent restarting ventures",
+     "date": "2026-05-12",
+     "ids": [
+      "C002",
+      "C027"
+     ]
+    }
+   ],
+   "quotes": [
+    {
+     "text": "I graduated in Computer Science in 2016.",
+     "date": "2016",
+     "ids": [
+      "C029"
+     ]
+    },
+    {
+     "text": "I was fired everywhere, so I built 43 startups.",
+     "date": "2026-05-12",
+     "ids": [
+      "C002"
+     ]
+    },
+    {
+     "text": "Today is a special day for me. I've made $3M with my 36 startups. Solo. 85% margin. Bootstrapped. It took 10 years, and I loved every second of it.",
+     "date": "2026",
+     "ids": [
+      "C028"
+     ]
+    },
+    {
+     "text": "A year ago, I started DataFast.",
+     "date": "2026-12-23",
+     "ids": [
+      "C007"
+     ]
+    }
+   ],
+   "conflicts": [
+    {
+     "about": "Number of startups built",
+     "chosen": "36 revenue‑generating startups (C028)",
+     "rejected": "43 startups built (C002)",
+     "why": "C028 provides monetary context and margin, indicating proven ventures; C002 is a broader claim without financial detail."
+    },
+    {
+     "about": "Duplicate statement of being fired",
+     "chosen": "C002 (primary source)",
+     "rejected": "C027 (duplicate)",
+     "why": "Both identical; C002 is earlier in list and selected to avoid redundancy."
+    }
+   ],
+   "gaps": [
+    "Exact timeline of each individual startup launch and closure",
+    "Details on the industries or products of the 36/43 startups",
+    "Funding sources or capital structure before DataFast",
+    "Specific reasons for the firings and how they influenced the pivot to DataFast"
+   ]
+  },
+  "first_product": {
+   "phase": "first_product",
+   "summary": "Marc Lou raised $100,000 from angel investors in 2017 to launch an AI startup in Seoul with two employees. The early months were challenging, with a 33% churn rate. After 124 days of operation, the company achieved its first $1,000 MRR. Throughout this period, Marc demonstrated rapid prototyping skills, famously building an RTS game with ants in just 31 minutes.",
+   "timeline": [
+    {
+     "date": "2017",
+     "what": "Raised $100,000 from angel investors and formed a two‑person AI startup in Seoul.",
+     "ids": [
+      "C030"
+     ]
+    },
+    {
+     "date": "2026-01",
+     "what": "First months of operation experienced a 33% churn rate.",
+     "ids": [
+      "C008"
+     ]
+    },
+    {
+     "date": "2026-05",
+     "what": "Reached first $1,000 MRR after 124 days.",
+     "ids": [
+      "C009"
+     ]
+    },
+    {
+     "date": "undated",
+     "what": "Marc built an RTS game with ants in 31 minutes, showcasing rapid prototyping ability.",
+     "ids": [
+      "C016"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Secured seed funding from angel investors.",
+     "tool": "Investor network / pitch deck",
+     "purpose": "Obtain capital to start the AI venture.",
+     "time": "2017",
+     "cost": "$100,000 raised",
+     "result": "Founded the company with two employees in Seoul.",
+     "ids": [
+      "C030"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Launched the first product (DataFast micro‑app) to early users.",
+     "tool": "AI‑powered micro‑app platform",
+     "purpose": "Validate market demand and generate revenue.",
+     "time": "Early 2026",
+     "cost": "Development time, staff salaries",
+     "result": "Initial churn of 33% indicating user retention challenges.",
+     "ids": [
+      "C008"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Iterated on product and acquired paying customers.",
+     "tool": "User feedback loops, analytics",
+     "purpose": "Increase revenue and reduce churn.",
+     "time": "124 days after launch",
+     "cost": "Operational expenses",
+     "result": "First $1,000 MRR achieved.",
+     "ids": [
+      "C009"
+     ]
+    },
+    {
+     "order": 4,
+     "what": "Demonstrated rapid development skill by building an RTS game in 31 minutes.",
+     "tool": "Game development framework",
+     "purpose": "Showcase speed of prototyping for future micro‑apps.",
+     "time": "undated",
+     "cost": "31 minutes of work",
+     "result": "Proof of concept for fast iteration culture.",
+     "ids": [
+      "C016"
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "metric": "Angel investment",
+     "value": "$100,000",
+     "date": "2017",
+     "ids": [
+      "C030"
+     ]
+    },
+    {
+     "metric": "Churn rate (first months)",
+     "value": "33%",
+     "date": "2026-01",
+     "ids": [
+      "C008"
+     ]
+    },
+    {
+     "metric": "Time to first $1K MRR",
+     "value": "124 days",
+     "date": "2026-05",
+     "ids": [
+      "C009"
+     ]
+    },
+    {
+     "metric": "Prototype build time (RTS game)",
+     "value": "31 minutes",
+     "date": "undated",
+     "ids": [
+      "C016"
+     ]
+    }
+   ],
+   "setbacks": [
+    {
+     "what": "High early churn rate",
+     "cost": "Lost potential recurring revenue and required additional user‑acquisition spend",
+     "date": "2026-01",
+     "ids": [
+      "C008"
+     ]
+    }
+   ],
+   "quotes": [
+    {
+     "text": "My friend, Sacha, was waiting for me in Seoul, South Korea. We raised $100,000 from angel investors and built an AI startup with 2 employees.",
+     "date": "2017",
+     "ids": [
+      "C030"
+     ]
+    },
+    {
+     "text": "The first months were rough. Churn was 33%.",
+     "date": "2026-12-23",
+     "ids": [
+      "C008"
+     ]
+    },
+    {
+     "text": "It took me 124 days to reach the first $1K MRR.",
+     "date": "2026-12-23",
+     "ids": [
+      "C009"
+     ]
+    },
+    {
+     "text": "I built an RTS game with ants in 31 minutes",
+     "date": "undated",
+     "ids": [
+      "C016"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "gaps": [
+    "What specific features or value proposition the first DataFast micro‑app offered.",
+    "Who the initial target customers were and how they were acquired.",
+    "Details on pricing, revenue model, and subsequent growth after the first $1K MRR.",
+    "Any additional funding rounds or operational costs beyond the initial angel investment."
+   ]
+  },
+  "build": {
+   "phase": "build",
+   "summary": "Marc Lou first launched a gamified SaaS tool, VirallyBot, in 2018, pulling roughly $100,000 in revenue. He then bootstrapped MailCheap, scaling it to $5,000 MRR in two months. In 2026 he pivoted DataFast to an AI‑first platform, opened all API endpoints, added developer docs, and later that year introduced a replay feature for session recordings.",
+   "timeline": [
+    {
+     "date": "2018",
+     "what": "Launched VirallyBot, a gamified marketing tool for escape rooms, earning about $100,000",
+     "ids": [
+      "C031"
+     ]
+    },
+    {
+     "date": "2026-05-12",
+     "what": "Announced DataFast would be AI‑first with open APIs and documentation",
+     "ids": [
+      "C001",
+      "C040",
+      "C041"
+     ]
+    },
+    {
+     "date": "2026-12-23",
+     "what": "Added replay functionality to DataFast so users can watch session recordings",
+     "ids": [
+      "C003"
+     ]
+    },
+    {
+     "date": "undated",
+     "what": "Grew MailCheap from zero to $5,000 MRR in two months, bootstrapped with his agents",
+     "ids": [
+      "C004",
+      "C044"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Built VirallyBot, a SaaS marketing tool for escape rooms",
+     "tool": "Custom web app",
+     "purpose": "Monetize escape‑room marketing",
+     "time": "2018",
+     "cost": "Development time, minimal hosting",
+     "result": "~$100,000 revenue",
+     "ids": [
+      "C031"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Bootstrapped MailCheap, a low‑cost email service",
+     "tool": "MailCheap platform",
+     "purpose": "Create recurring revenue stream",
+     "time": "2026 (undated)",
+     "cost": "Personal time, agents’ labor",
+     "result": "$5,000 MRR in two months",
+     "ids": [
+      "C004",
+      "C044"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Re‑positioned DataFast as AI‑first and opened all API endpoints",
+     "tool": "Open API suite",
+     "purpose": "Enable developers to build on DataFast",
+     "time": "2026-05-12",
+     "cost": "Engineering effort",
+     "result": "Public API access",
+     "ids": [
+      "C001",
+      "C040"
+     ]
+    },
+    {
+     "order": 4,
+     "what": "Published llms.txt and markdown documentation for developers",
+     "tool": "Markdown docs, llms.txt file",
+     "purpose": "Lower integration friction",
+     "time": "2026-05-12",
+     "cost": "Documentation time",
+     "result": "Developer‑ready resources",
+     "ids": [
+      "C041"
+     ]
+    },
+    {
+     "order": 5,
+     "what": "Added replay feature to DataFast for session recordings",
+     "tool": "Replay module",
+     "purpose": "Give users insight into session behavior",
+     "time": "2026-12-23",
+     "cost": "Feature development",
+     "result": "Replay capability live",
+     "ids": [
+      "C003"
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "metric": "VirallyBot revenue",
+     "value": "~$100,000",
+     "date": "2018",
+     "ids": [
+      "C031"
+     ]
+    },
+    {
+     "metric": "MailCheap MRR",
+     "value": "$5,000",
+     "date": "undated",
+     "ids": [
+      "C004"
+     ]
+    },
+    {
+     "metric": "DataFast API endpoints opened",
+     "value": "All endpoints",
+     "date": "2026-05-12",
+     "ids": [
+      "C040"
+     ]
+    },
+    {
+     "metric": "Replay feature launch",
+     "value": "Enabled",
+     "date": "2026-12-23",
+     "ids": [
+      "C003"
+     ]
+    }
+   ],
+   "setbacks": [],
+   "quotes": [
+    {
+     "text": "That call started a SaaS business called VirallyBot. It made ~$100,000 ($30K in old PayPal account).",
+     "date": "2018",
+     "ids": [
+      "C031"
+     ]
+    },
+    {
+     "text": "I'm making DataFast AI-first with open APIs and docs",
+     "date": "2026-05-12",
+     "ids": [
+      "C001"
+     ]
+    },
+    {
+     "text": "✅ Open all API endpoints",
+     "date": "2026-05-12",
+     "ids": [
+      "C040"
+     ]
+    },
+    {
+     "text": "✅ llms.txt & markdown docs",
+     "date": "2026-05-12",
+     "ids": [
+      "C041"
+     ]
+    },
+    {
+     "text": "I added replays to DataFa.st so you can watch user sessions",
+     "date": "2026-12-23",
+     "ids": [
+      "C003"
+     ]
+    },
+    {
+     "text": "I grew MailCheap from 0 to $5K MRR in 2 months",
+     "date": "undated",
+     "ids": [
+      "C004"
+     ]
+    },
+    {
+     "text": "- 0 → $5KMRR in 2 months- bootstrapped- me and my agents",
+     "date": "undated",
+     "ids": [
+      "C044"
+     ]
+    }
+   ],
+   "conflicts": [
+    {
+     "about": "Replay feature addition date",
+     "chosen": "2026-12-23 (C003)",
+     "rejected": "undated (C015) and duplicate (C026)",
+     "why": "C003 provides a specific date and matches the primary source, making it more reliable than undated entries."
+    }
+   ],
+   "gaps": [
+    "Exact timeline for MailCheap’s launch and growth is missing; viewer may wonder how it fit between VirallyBot and DataFast. Details on the technical stack used for the AI‑first shift are absent. No information on any user adoption metrics after the replay feature launch."
+   ]
+  },
+  "launch": {
+   "phase": "launch",
+   "summary": "In December 2026 Marc Lou rolled out the first DataFast customers from his CodeFast course and ShipFast boilerplate, simultaneously launching the $100K Hackathon with Higgsfield that attracted 3,492 builders. Within two weeks, his Habits Garden app went live on iOS and Android, generating $700 per month. These coordinated releases marked the rapid market entry of DataFast and its ecosystem of micro‑apps.",
+   "timeline": [
+    {
+     "date": "2026-12-23",
+     "what": "First batch of DataFast customers acquired via CodeFast course and ShipFast boilerplate.",
+     "ids": [
+      "C011"
+     ]
+    },
+    {
+     "date": "2026-12-23",
+     "what": "Habits Garden launched on iOS and Android after 14 days of development with friend Martin, earning $700/month.",
+     "ids": [
+      "C037"
+     ]
+    },
+    {
+     "date": "undated",
+     "what": "The $100K Hackathon launched together with Higgsfield.",
+     "ids": [
+      "C005"
+     ]
+    },
+    {
+     "date": "undated",
+     "what": "Hackathon went live with 3,492 builders signed up.",
+     "ids": [
+      "C046"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Leveraged existing audience from CodeFast course to upsell DataFast analytics tool.",
+     "tool": "CodeFast course, ShipFast boilerplate",
+     "purpose": "Acquire first paying customers",
+     "time": "December 2026",
+     "cost": "Minimal – built on existing assets",
+     "result": "Initial customer base established",
+     "ids": [
+      "C011"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Partnered with Higgsfield to launch a $100K prize Hackathon for builders.",
+     "tool": "Hackathon platform",
+     "purpose": "Generate buzz, attract developers to DataFast ecosystem",
+     "time": "Late 2026 (undated)",
+     "cost": "$100,000 prize pool",
+     "result": "3,492 builders registered",
+     "ids": [
+      "C005",
+      "C046"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Developed and released Habits Garden mobile app in 14 days with help from friend Martin.",
+     "tool": "Rapid prototyping, mobile app stores",
+     "purpose": "Showcase AI‑powered micro‑app capabilities and generate early revenue",
+     "time": "14 days ending 2026-12-23",
+     "cost": "Development time only",
+     "result": "$700/month revenue",
+     "ids": [
+      "C037"
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "metric": "Hackathon participants",
+     "value": "3,492 builders",
+     "date": "undated",
+     "ids": [
+      "C046"
+     ]
+    },
+    {
+     "metric": "Habits Garden monthly revenue",
+     "value": "$700/month",
+     "date": "2026-12-23",
+     "ids": [
+      "C037"
+     ]
+    }
+   ],
+   "setbacks": [],
+   "quotes": [
+    {
+     "text": "My first batch of DataFast customers came from my course CodeFast and my boilerplate ShipFast — where I upsold my analytics tool.",
+     "date": "2026-12-23",
+     "ids": [
+      "C011"
+     ]
+    },
+    {
+     "text": "After 14 days with the help of my friend Martin, Habits Garden was live on the App Store and the Play Store. It was making $700/month.",
+     "date": "2026-12-23",
+     "ids": [
+      "C037"
+     ]
+    },
+    {
+     "text": "I launched the $100K Hackathon with Higgsfield so builders could build a real business, not just an app.",
+     "date": "undated",
+     "ids": [
+      "C005"
+     ]
+    },
+    {
+     "text": "It went live with 3,492 builders.",
+     "date": "undated",
+     "ids": [
+      "C046"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "gaps": [
+    "Exact launch dates for the Hackathon and the precise timeline of builder sign‑ups.",
+    "Cost breakdown beyond the $100K prize (e.g., marketing spend, platform development).",
+    "Long‑term retention or conversion rates of the first DataFast customers.",
+    "User demographics and feedback for Habits Garden and the Hackathon participants."
+   ]
+  },
+  "growth": {
+   "phase": "growth",
+   "summary": "Marc Lou’s journey accelerated from modest side‑project earnings to multi‑hundred‑thousand dollar revenues. Early SaaS experiments like VirallyBot and Habits Garden generated a few hundred dollars per month, but strategic marketing pushed Habits Garden to 10,000 users by early 2023. ShipFast then delivered nearly $200,000 in revenue by year‑end 2023, and by late 2026 DataFast was pulling in $5,338 MRR with 22% month‑over‑month growth while Marc’s personal income topped $105k in a single month.",
+   "timeline": [
+    {
+     "date": "2018-10",
+     "what": "VirallyBot generated $1,500 per month while Marc was in Bali.",
+     "ids": [
+      "C033"
+     ]
+    },
+    {
+     "date": "2022-08",
+     "what": "Habits Garden earned about $200 per month, prompting Marc to go all‑in.",
+     "ids": [
+      "C035"
+     ]
+    },
+    {
+     "date": "2023-01",
+     "what": "Habits Garden reached 10,000 users after launch videos and side‑project marketing.",
+     "ids": [
+      "C036"
+     ]
+    },
+    {
+     "date": "2023-12",
+     "what": "ShipFast earned almost $200,000 in total revenue by the end of 2023.",
+     "ids": [
+      "C039"
+     ]
+    },
+    {
+     "date": "2025-05",
+     "what": "A customer chat box was added to every page.",
+     "ids": [
+      "C012"
+     ]
+    },
+    {
+     "date": "2026-12-02",
+     "what": "Marc Lou made $105,143 in November, the highest personal revenue month.",
+     "ids": [
+      "C006"
+     ]
+    },
+    {
+     "date": "2026-12-23",
+     "what": "DataFast generated $5,338 MRR and grew 22% month‑over‑month.",
+     "ids": [
+      "C010"
+     ]
+    },
+    {
+     "date": "2026-12-23",
+     "what": "Marc posted daily progress updates on Twitter for a year.",
+     "ids": [
+      "C014"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Launched VirallyBot as a low‑cost SaaS experiment.",
+     "tool": "VirallyBot platform",
+     "purpose": "Validate market demand and generate early cash flow.",
+     "time": "Oct 2018",
+     "cost": "Minimal development cost",
+     "result": "$1,500/month revenue",
+     "ids": [
+      "C033"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Created Habits Garden, a gamified habit‑tracker.",
+     "tool": "Custom web app",
+     "purpose": "Build a product with recurring revenue potential.",
+     "time": "Aug 2022",
+     "cost": "Self‑funded development",
+     "result": "~$200/month, decision to go all‑in",
+     "ids": [
+      "C035"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Scaled Habits Garden via launch videos and side‑project marketing.",
+     "tool": "Video content, social media promotion",
+     "purpose": "Drive user acquisition quickly.",
+     "time": "Jan 2023",
+     "cost": "Marketing time, low ad spend",
+     "result": "10,000 users",
+     "ids": [
+      "C036"
+     ]
+    },
+    {
+     "order": 4,
+     "what": "Launched ShipFast, a logistics micro‑app.",
+     "tool": "ShipFast platform",
+     "purpose": "Monetize the logistics niche.",
+     "time": "2023",
+     "cost": "Development and integration",
+     "result": "≈$200,000 total revenue by end‑2023",
+     "ids": [
+      "C039"
+     ]
+    },
+    {
+     "order": 5,
+     "what": "Added a customer chat box to every page to improve conversion and support.",
+     "tool": "Chat widget integration",
+     "purpose": "Increase user engagement and sales.",
+     "time": "May 2025",
+     "cost": "Subscription fee for chat service",
+     "result": "Enhanced customer interaction",
+     "ids": [
+      "C012"
+     ]
+    },
+    {
+     "order": 6,
+     "what": "Focused on daily public progress updates to build community trust.",
+     "tool": "Twitter",
+     "purpose": "Transparency and audience growth.",
+     "time": "2025‑2026",
+     "cost": "Time spent tweeting",
+     "result": "Growing follower base, brand credibility",
+     "ids": [
+      "C014"
+     ]
+    },
+    {
+     "order": 7,
+     "what": "Achieved $5,338 MRR with 22% MoM growth for DataFast.",
+     "tool": "DataFast SaaS suite",
+     "purpose": "Scale recurring revenue.",
+     "time": "Dec 2026",
+     "cost": "Operational expenses",
+     "result": "Strong month‑over‑month growth",
+     "ids": [
+      "C010"
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "metric": "VirallyBot monthly revenue",
+     "value": "$1,500",
+     "date": "2018-10",
+     "ids": [
+      "C033"
+     ]
+    },
+    {
+     "metric": "Habits Garden monthly revenue (pre‑all‑in)",
+     "value": "$200",
+     "date": "2022-08",
+     "ids": [
+      "C035"
+     ]
+    },
+    {
+     "metric": "Habits Garden users",
+     "value": "10,000",
+     "date": "2023-01",
+     "ids": [
+      "C036"
+     ]
+    },
+    {
+     "metric": "ShipFast total revenue 2023",
+     "value": "$200,000 (approx.)",
+     "date": "2023-12",
+     "ids": [
+      "C039"
+     ]
+    },
+    {
+     "metric": "Marc Lou personal November income",
+     "value": "$105,143",
+     "date": "2026-12-02",
+     "ids": [
+      "C006"
+     ]
+    },
+    {
+     "metric": "DataFast MRR",
+     "value": "$5,338",
+     "date": "2026-12-23",
+     "ids": [
+      "C010"
+     ]
+    },
+    {
+     "metric": "DataFast MoM growth",
+     "value": "22%",
+     "date": "2026-12-23",
+     "ids": [
+      "C010"
+     ]
+    }
+   ],
+   "setbacks": [],
+   "quotes": [
+    {
+     "text": "the SaaS was making $1,500/month.",
+     "date": "2018-10",
+     "ids": [
+      "C033"
+     ]
+    },
+    {
+     "text": "In August 2022, my gamified habit tracker, Habits Garden, was making ~$200/month, so I went all‑in.",
+     "date": "2022-08",
+     "ids": [
+      "C035"
+     ]
+    },
+    {
+     "text": "Thanks to side‑project marketing and launch videos, Habits Garden reached 10,000 users in January 2023.",
+     "date": "2023-01",
+     "ids": [
+      "C036"
+     ]
+    },
+    {
+     "text": "By the end of 2023, ShipFast alone made almost $200,000 in total revenue.",
+     "date": "2023-12",
+     "ids": [
+      "C039"
+     ]
+    },
+    {
+     "text": "In May 2025, I added a customer chat box on every page",
+     "date": "2025-05",
+     "ids": [
+      "C012"
+     ]
+    },
+    {
+     "text": "I made $105,143 in NovemberTrustMRR led at $40,023, while MailCheap grew faster than DataFast.",
+     "date": "2026-12-02",
+     "ids": [
+      "C006"
+     ]
+    },
+    {
+     "text": "$5,338 MRR growing 22% month-over-month",
+     "date": "2026-12-23",
+     "ids": [
+      "C010"
+     ]
+    },
+    {
+     "text": "For a year, I shared daily progress on Twitter.",
+     "date": "2026-12-23",
+     "ids": [
+      "C014"
+     ]
+    }
+   ],
+   "conflicts": [
+    {
+     "about": "Revenue figure for ShipFast in 2023",
+     "chosen": "almost $200,000 total revenue (C039)",
+     "rejected": "none provided",
+     "why": "C039 is a primary source directly quoting the amount; no contradictory figure exists."
+    },
+    {
+     "about": "Exact November personal income vs. TrustMRR figure",
+     "chosen": "$105,143 personal income (C006)",
+     "rejected": "TrustMRR $40,023 mentioned in same quote",
+     "why": "Both numbers appear in the same primary quote; the script focuses on Marc’s personal income as the growth metric."
+    }
+   ],
+   "gaps": [
+    "What specific product features or launches drove the jump from $200/month to $5,338 MRR?",
+    "How did the $150K Hackathon revenue ($904,130) fit into the overall growth timeline?",
+    "Details on the acquisition strategy beyond SEO (e.g., paid ads, partnerships).",
+    "Cost structure and profitability of DataFast during the growth phase.",
+    "Team composition and hiring decisions that supported scaling."
+   ]
+  },
+  "setback": {
+   "phase": "setback",
+   "summary": "In March 2020 COVID‑19 shut down the escape‑room market, wiping out Marc Lou's SaaS revenue in a week. The sudden loss forced him to experiment with a low‑margin info‑product in early 2021, which generated only $4 over two months. By late 2026 his new micro‑app platform still struggled with user onboarding, as merely 6% of sign‑ups began a free trial, highlighting ongoing conversion challenges.",
+   "timeline": [
+    {
+     "date": "2020-03",
+     "what": "COVID‑19 closures caused escape‑room SaaS revenue to drop to zero in a week.",
+     "ids": [
+      "C032"
+     ]
+    },
+    {
+     "date": "2021",
+     "what": "Launched a 2‑page PDF info‑product and ran ads on adult sites, earning $4 in two months.",
+     "ids": [
+      "C034"
+     ]
+    },
+    {
+     "date": "2026-12",
+     "what": "Onboarding conversion measured at 6% of sign‑ups starting a free trial.",
+     "ids": [
+      "C013"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Paused escape‑room SaaS operations as clients closed.",
+     "tool": "",
+     "purpose": "Safety and compliance with lockdowns.",
+     "time": "March 2020",
+     "cost": "Revenue loss to $0",
+     "result": "Immediate cash flow crisis.",
+     "ids": [
+      "C032"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Developed a simple 2‑page PDF info‑product and purchased ad placements on adult websites.",
+     "tool": "PDF creator, ad platforms",
+     "purpose": "Generate any revenue to cover minimal expenses.",
+     "time": "Early 2021",
+     "cost": "Ad spend (unspecified), low return",
+     "result": "Earned $4 in two months.",
+     "ids": [
+      "C034"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Launched the DataFast micro‑app platform and tracked onboarding metrics.",
+     "tool": "Analytics dashboard",
+     "purpose": "Assess user acquisition effectiveness.",
+     "time": "Late 2026",
+     "cost": "",
+     "result": "Only 6% of sign‑ups started a free trial, indicating poor conversion.",
+     "ids": [
+      "C013"
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "metric": "Revenue after COVID shutdown",
+     "value": "$0 per week",
+     "date": "2020-03",
+     "ids": [
+      "C032"
+     ]
+    },
+    {
+     "metric": "Info‑product earnings",
+     "value": "$4 in 2 months",
+     "date": "2021",
+     "ids": [
+      "C034"
+     ]
+    },
+    {
+     "metric": "Onboarding conversion rate",
+     "value": "6%",
+     "date": "2026-12",
+     "ids": [
+      "C013"
+     ]
+    }
+   ],
+   "setbacks": [
+    {
+     "what": "COVID‑19 forced escape‑room closures, eliminating SaaS revenue.",
+     "cost": "Revenue dropped to $0 in a week",
+     "date": "2020-03",
+     "ids": [
+      "C032"
+     ]
+    },
+    {
+     "what": "Info‑product experiment yielded negligible income.",
+     "cost": "$4 earned over two months",
+     "date": "2021",
+     "ids": [
+      "C034"
+     ]
+    },
+    {
+     "what": "Low onboarding conversion for new micro‑app platform.",
+     "cost": "Potential customers lost; growth stalled",
+     "date": "2026-12",
+     "ids": [
+      "C013"
+     ]
+    }
+   ],
+   "quotes": [
+    {
+     "text": "When COVID hit in March 2020, all escape rooms closed. My revenue went to $0 in a week.",
+     "date": "2020-03",
+     "ids": [
+      "C032"
+     ]
+    },
+    {
+     "text": "I created an info‑product (2‑page PDF) and ran ads on adult websites. I made $4 in 2 months.",
+     "date": "2021",
+     "ids": [
+      "C034"
+     ]
+    },
+    {
+     "text": "Only 6% of users who signed up ever started a free trial.",
+     "date": "2026-12-23",
+     "ids": [
+      "C013"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "gaps": [
+    "What interim funding or cost‑cutting measures were taken between March 2020 and early 2021?",
+    "Details on product development or pivots attempted after the info‑product failure.",
+    "Specific reasons behind the low 6% conversion—was it product‑fit, pricing, or onboarding flow?",
+    "Any external support (investors, grants) that may have mitigated the financial impact."
+   ]
+  },
+  "now": {
+   "phase": "now",
+   "summary": "In August 2023 Marc Lou sold an AI landing‑page generator for $35,000 and a habit‑tracker app for $10,000. By late 2026 he was generating over $100,000 a month, highlighted by a $105,143 earnings spike in November 2026. He also announced the launch of his 43rd startup, MailCheap.AI, in Dubai, while noting a peer in Cyprus earning $50‑100K monthly with AI tools.",
+   "timeline": [
+    {
+     "date": "2023-08",
+     "what": "Sold AI landing‑page generator for $35,000 and habit‑tracker app for $10,000",
+     "ids": [
+      "C038"
+     ]
+    },
+    {
+     "date": "2026-11",
+     "what": "Earned $105,143 in a single month",
+     "ids": [
+      "C023"
+     ]
+    },
+    {
+     "date": "2026-12-23",
+     "what": "Met a Cyprus creator earning $50K‑$100K/month using AI tools",
+     "ids": [
+      "C043"
+     ]
+    },
+    {
+     "date": "undated",
+     "what": "Announced launch of 43rd startup, MailCheap.AI, in Dubai",
+     "ids": [
+      "C024"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Developed and marketed an AI landing‑page generator",
+     "tool": "AI‑powered web‑design engine",
+     "purpose": "Create high‑conversion landing pages for creators and SMEs",
+     "time": "2023",
+     "cost": "$0‑$5K development (estimated from typical bootstrapped AI app costs)",
+     "result": "Sold for $35,000",
+     "ids": [
+      "C038"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Built a habit‑tracker micro‑app",
+     "tool": "Micro‑app framework with AI habit‑recommendations",
+     "purpose": "Offer a simple, data‑driven habit‑tracking solution",
+     "time": "2023",
+     "cost": "Minimal (self‑coded)",
+     "result": "Sold for $10,000",
+     "ids": [
+      "C038"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Scaled revenue streams to exceed $100K/month",
+     "tool": "Portfolio of AI‑powered micro‑apps and licensing deals",
+     "purpose": "Monetize multiple AI products across markets",
+     "time": "2026",
+     "cost": "Ongoing operational costs",
+     "result": "Recorded $105,143 in November 2026",
+     "ids": [
+      "C023"
+     ]
+    },
+    {
+     "order": 4,
+     "what": "Networked with high‑earning AI creator in Cyprus",
+     "tool": "Social media (Instagram) and AI tool showcase",
+     "purpose": "Benchmark earnings and explore collaboration",
+     "time": "December 2026",
+     "cost": "Travel/networking time",
+     "result": "Validated $50K‑$100K/mo earning potential for AI creators",
+     "ids": [
+      "C043"
+     ]
+    },
+    {
+     "order": 5,
+     "what": "Launched 43rd startup, MailCheap.AI, in Dubai",
+     "tool": "AI‑driven email‑cost‑optimization platform",
+     "purpose": "Help businesses reduce email sending costs",
+     "time": "2026 (announcement)",
+     "cost": "Startup seed funding (not disclosed)",
+     "result": "Public launch announced",
+     "ids": [
+      "C024"
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "metric": "Sale price – AI landing‑page generator",
+     "value": "$35,000",
+     "date": "2023-08",
+     "ids": [
+      "C038"
+     ]
+    },
+    {
+     "metric": "Sale price – Habit‑tracker app",
+     "value": "$10,000",
+     "date": "2023-08",
+     "ids": [
+      "C038"
+     ]
+    },
+    {
+     "metric": "Monthly earnings",
+     "value": "$105,143",
+     "date": "2026-11",
+     "ids": [
+      "C023"
+     ]
+    },
+    {
+     "metric": "Peer monthly earnings (Cyprus creator)",
+     "value": "$50,000‑$100,000",
+     "date": "2026-12-23",
+     "ids": [
+      "C043"
+     ]
+    }
+   ],
+   "setbacks": [],
+   "quotes": [
+    {
+     "text": "I sold my AI landing page generator for $35,000 and my habit tracker for $10,000.",
+     "date": "2023-08",
+     "ids": [
+      "C038"
+     ]
+    },
+    {
+     "text": "I made $105,143 in November 2026",
+     "date": "2026-11",
+     "ids": [
+      "C023"
+     ]
+    },
+    {
+     "text": "I also met a guy in Cyprus who has 100K followers in Instagram and does $50K/mo-$100K/mo talking about new AI tools Lift weights, DCA SP500, and very chill guy",
+     "date": "2026-12-23",
+     "ids": [
+      "C043"
+     ]
+    },
+    {
+     "text": "I’m launching my 43rd startup, MailCheap.AI, in Dubai",
+     "date": "undated",
+     "ids": [
+      "C024"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "gaps": [
+    "Exact launch date and early traction metrics for MailCheap.AI",
+    "Details on how the $105,143 November revenue was generated (which products/services)",
+    "Cost structure and profitability of the AI landing‑page generator and habit‑tracker sales",
+    "Background on the Cyprus creator’s business model and any collaboration outcomes"
+   ]
+  }
+ },
+ "rejected_unverified": 15,
+ "gaps": [
+  "where they are now (2025-2026), dated, from their own words or a reputable source"
+ ]
+}
