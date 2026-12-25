@@ -383,6 +383,10 @@ def main(slug, assets, pics, out, use_critic=True):
     flawed = json.load(open(rp)).get("flawed", {}) if os.path.exists(rp) else {}
     used = {s["job"] for s in cut["film"]["shots"] + cut["short"]["shots"]}
     redo |= {i for i, b in flawed.items() if i in used and {"body", "face", "writing", "a person"} & set(b)}  # (still wrong after 3 tries)
+    planned = [i for i in used if (J.get(i) or {}).get("animate")]
+    moving = [i for i in planned if os.path.exists(os.path.join(pics, "moves", i + ".mp4"))]
+    if planned and len(moving) < min(3, len(planned)):
+        notes.append(f"Only {len(moving)} of the {len(planned)} scenes meant to move really move; the rest are still pictures with a camera move.")
     thumbnails(slug, doc, cut["thumbs"], pics, out)
     json.dump(timeline(cut["film"], V), open(os.path.join(out, "timeline.json"), "w"), indent=1)
     json.dump(timeline(cut["short"], VS), open(os.path.join(out, "short_timeline.json"), "w"), indent=1)
@@ -392,7 +396,7 @@ def main(slug, assets, pics, out, use_critic=True):
     dur = lambda f: float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout or 0)  # noqa: E731
     rep = dict(slug=slug, seconds=round(dur(film_mp4)), short_seconds=round(dur(short_mp4)), shots=len(cut["film"]["shots"]), gate=bad, short_gate=sbad, voice=V.get("notes") or [],
                critic=[dict(model=r["model"], **{k: r["review"].get(k) for k in ("voice_emotion_0_10", "one_production_0_10", "polish_0_10", "three_most_important_fixes", "dull_moments", "works_best")},
-                            not_heard=r.get("words_not_heard")) for r in reviews], notes=notes + snotes + told, redo=sorted(redo))
+                            not_heard=r.get("words_not_heard")) for r in reviews], notes=notes + snotes + told, redo=sorted(redo), moving=len(moving), meant_to_move=len(planned))
     D.save(slug, "doc_report.json", rep)
     print(json.dumps(rep, indent=1, ensure_ascii=False), flush=True)
     if not 240 <= rep["seconds"] <= 1500:

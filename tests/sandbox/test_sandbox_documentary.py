@@ -65,6 +65,15 @@ def test_scenes_the_reviewer_rejects_are_painted_again_once(docs):
     assert any("odd hand" in m for m in docs.owner_messages())  # what is left is told honestly
 
 
+def test_a_film_where_nothing_moves_gets_one_more_try_before_the_owner_sees_it(docs):
+    """25 Dec 2026: the picture job's disk was full, no scene moved, and nothing said so."""
+    still = {"gate": [], "notes": ["Only 0 of the 8 scenes meant to move really move"], "redo": [], "moving": 0, "meant_to_move": 8}
+    docs.reports = [still, dict(still)]
+    finished(docs)
+    assert len(docs.runs_of("doc_paint", SLUG)) == 2 and len(docs.runs_of("doc_cut", SLUG)) == 2  # once, never forever
+    assert any("really move" in m for m in docs.owner_messages())
+
+
 def test_a_weak_script_is_rewritten_then_dropped_and_the_next_story_starts(docs):
     docs.script_problems = [["weak"]] * 3
     docs.file("data/settings.json", {**docs.settings(), "films_autopilot": True})

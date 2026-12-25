@@ -43,6 +43,16 @@ def env(g, **k):
     return dict(os.environ, CUDA_VISIBLE_DEVICES=str(g), HF_HUB_DISABLE_PROGRESS_BARS="1", PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True", **k)
 
 
+def lighten(keep=""):
+    """Models that are done are deleted: four big ones in a row overflowed the disk, the machine locked it, and no scene
+    of the Base44 film moved (25 Dec 2026)."""
+    hub = os.path.expanduser("~/.cache/huggingface/hub")
+    for d in os.listdir(hub) if os.path.isdir(hub) else []:
+        if d.startswith("models--") and not (keep and keep in d):
+            shutil.rmtree(f"{hub}/{d}", ignore_errors=True)
+    sh("rm -rf /tmp/ace /tmp/music /root/.cache/uv /tmp/f /tmp/e.zip /tmp/a.zip; df -h / /tmp | cat")
+
+
 def both(script, *args, log):
     """The same worker on both GPUs, each taking every other item."""
     ps = [subprocess.Popen([sys.executable, "-u", f"{TMP}/{script}.py", str(g), *map(str, args)], env=env(g, LOCAL_VL="1"),
@@ -215,6 +225,7 @@ def scenes(J):
             REPORT["flawed"][i] = b["bad"] + [b["what"]]
     subprocess.run([sys.executable, f"{TMP}/depth.py"], env=env(0))
     mark("depth")
+    lighten()
 
 
 def desk(J, home):
@@ -284,6 +295,7 @@ def moves(J):
     todo = [j for j in todo if os.path.exists(f"{OUT}/scenes/{j['id']}.png") and "body" not in REPORT["flawed"].get(j["id"], [])]
     if not todo or time.time() - T0 > STOP_MOVES - 3000:
         return
+    lighten(keep="Wan-AI")
     json.dump(todo, open(f"{TMP}/moves.json", "w"))
     subprocess.run([sys.executable, f"{TMP}/emb.py"], env=env(0))
     ps = []
@@ -295,6 +307,9 @@ def moves(J):
             time.sleep(10)
     [p.wait() for p in ps]
     sh(f"tail -n 4 {OUT}/log_move_*.txt")
+    n = sum(os.path.exists(f"{OUT}/moves/{j['id']}.mp4") for j in todo)
+    if not n:
+        REPORT["missing"].append(f"moves: none of {len(todo)} could be made")
     mark("moves")
 
 

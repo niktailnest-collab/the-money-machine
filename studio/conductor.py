@@ -341,11 +341,15 @@ def doc_done(st, slug):
             return
         v["film_tag"], v["thumbs_tag"] = tag, thumbs
         rep = json.load(open(os.path.join(d, "doc_report.json")))
-        if rep.get("redo") and not v.get("doc_repaired"):  # once: the scenes the reviewer objected to are painted again
-            from studio import doc
+        still = rep.get("moving", 0) < min(3, rep.get("meant_to_move", sum(bool(j.get("animate")) for j in json.load(
+            open(os.path.join(d, "jobs.json")))["jobs"])))  # (hardly any scene moves: that part of the picture job failed)
+        if (rep.get("redo") or still) and not v.get("doc_repaired"):  # once: what the reviewer objected to is painted
+            from studio import doc                                    # again and what didn't move is tried again
             v["doc_repaired"] = True
-            if doc.reseed(slug, rep["redo"], ROOT):
-                print(f"[conductor] {slug}: {len(rep['redo'])} scene(s) painted again after the review", flush=True)
+            again = doc.reseed(slug, rep["redo"], ROOT) if rep.get("redo") else 0
+            if again or still:
+                print(f"[conductor] {slug}: repair round ({len(rep.get('redo') or [])} scene(s) again"
+                      f"{', moving scenes missing' if still else ''})", flush=True)
                 start_doc(st, slug, "doc_paint")
                 return
         left = [f"• {x}" for x in (rep.get("gate") or []) + (rep.get("notes") or [])][:8]
