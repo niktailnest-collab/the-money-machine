@@ -1,20 +1,19 @@
 # Connecting YouTube (owner, one time)
 
-## Now: uploads through Zapier (owner's choice, 14 Dec 2026)
-Zapier's YouTube app is connected to the Money & Machines channel (connection "YouTube #2") and uploads through it
-are not locked (tested: an unlisted test upload stayed unlisted, then was deleted). The studio reaches Zapier through
-the owner's Zapier MCP server:
-1. Open the Zapier MCP server settings (mcp.zapier.com -> your server) and find its connection / server URL for
-   "other" MCP clients. It contains a secret key: treat it like a password.
-2. Add it as GitHub secret `ZAPIER_MCP_URL` (if Zapier gives a separate token, also `ZAPIER_MCP_TOKEN`).
-3. Run the workflow "Check the Zapier connection" (or push `ops/ZAPIER_CHECK`).
-Each upload uses 2 Zapier calls (upload, then category/language/"altered or synthetic content" + going public).
-Long films are big: Zapier can time out on large files; if a film fails, the studio says so and the film can be
-uploaded by hand from the website (the Shorts are small and fine).
-The channel must be phone-verified on YouTube: unverified channels can't upload videos over 15 minutes or set
-custom thumbnails.
+## How the studio reaches YouTube (25 Dec 2026)
+1. **Main route: our own free Google project** (`studio/youtube.py`): labels, thumbnails, titles, playlists, privacy,
+   reading the channel, analytics and trends. Free: 100 uploads a day and 10,000 units a day for the rest.
+2. **Film and Short uploads** use the same route once `data/settings.json` says `"youtube_direct_upload": true`. That is
+   set after a real test: write `test` into `ops/YOUTUBE_CHECK` (a 5-second unlisted clip goes up, is checked and deleted).
+3. **Spare route: Zapier's free plan** (100 tasks a month, secret `ZAPIER_MCP_URL`), only when our own key can't be used.
+   The studio works without it.
 
-## Later: our own API project (after YouTube's audit)
+Until 2 Nov 2026 YouTube locked every upload from an unaudited project as private; that is why Zapier was the main route.
+Google ended that rule (developers.google.com/youtube/v3/revision_history), so **no audit is needed**.
+The channel must be phone-verified on YouTube (videos over 15 minutes, custom thumbnails). To see what the key may do:
+write `check` into `ops/YOUTUBE_CHECK` and read `ops/YOUTUBE_CHECK_RESULT`.
+
+## Setting up our own project (done on 16 Dec 2026; part 4 again if the key is ever cancelled)
 
 The studio needs 3 GitHub secrets: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`.
 Do this on a computer, signed in to the Google account that owns the channel. About 20 minutes. All free.
@@ -43,14 +42,3 @@ Do this on a computer, signed in to the Google account that owns the channel. Ab
 3. Authorize APIs -> choose the channel's account (and the channel itself, if asked) -> allow.
 4. "Exchange authorization code for tokens" -> copy the **Refresh token** -> GitHub secret `YT_REFRESH_TOKEN`.
    Never paste it anywhere else.
-
-## 5. YouTube's API audit (before any upload)
-YouTube locks every video uploaded through an API project that hasn't passed its compliance audit as
-**private, for good, with no appeal**. So the studio does not upload until the audit has passed
-(`studio/upload.py` checks `"youtube_audit_passed": true` in `data/settings.json`).
-- Form: support.google.com/youtube/contact/yt_api_form (YouTube API Services - Audit and Quota Extension).
-- Describe it honestly: a private tool that uploads the owner's own original animated videos to the owner's own
-  channel, sets thumbnails, and reads the channel's own analytics; no other users.
-- When YouTube approves it, tell Claude (or set the flag) and uploads start.
-
-Reading analytics doesn't need the audit, so the learning side works as soon as the 3 secrets are in.

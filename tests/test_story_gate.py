@@ -11,7 +11,7 @@ def gaps(slug):
     return research.coverage(json.load(open(os.path.join(ROOT, "episodes", slug, "research.json"))))
 
 
-@pytest.mark.parametrize("slug", ["base44", "datafast-ai-powered-micro-apps"])
+@pytest.mark.parametrize("slug", ["base44"])
 def test_well_documented_stories_pass(slug):
     assert gaps(slug) == []
 

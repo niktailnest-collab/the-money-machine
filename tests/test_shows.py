@@ -89,9 +89,9 @@ def test_shorts_learn_from_their_results(tmp_path, monkeypatch):
 
 
 def test_upload_sends_the_ai_label_on_its_own(monkeypatch):
-    from studio import zapier as Z
+    from studio import youtube as Z
     calls = []
-    monkeypatch.setattr(Z, "youtube_api", lambda *a, **k: calls.append(a) or {})
+    monkeypatch.setattr(Z, "api", lambda *a, **k: calls.append(a) or {})
     Z._label("v1", "t", "d", ["a"], "private", "2026-12-26T14:00:00Z")  # (never fails on a read-back)
     assert calls[-1][2] == {"part": "status"} and calls[-1][3]["status"]["containsSyntheticMedia"] is True
     assert calls[-1][3]["status"]["publishAt"] == "2026-12-26T14:00:00Z"

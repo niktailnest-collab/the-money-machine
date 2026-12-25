@@ -55,7 +55,8 @@ YT_STEPS = ("1) On a computer, open console.cloud.google.com > Google Auth Platf
             "YT_CLIENT_ID and YT_CLIENT_SECRET). 3) Scopes: https://www.googleapis.com/auth/youtube "
             "https://www.googleapis.com/auth/yt-analytics.readonly > Authorize > choose the Money & Machines "
             "channel > Exchange for tokens. 4) Copy the Refresh token into GitHub > Settings > Secrets > Actions > "
-            "YT_REFRESH_TOKEN. Full guide: docs/YOUTUBE_SETUP.md. Films and uploads keep working meanwhile; only "
+            "YT_REFRESH_TOKEN. Full guide: docs/YOUTUBE_SETUP.md. Films keep being made meanwhile; uploads use the "
+            "spare route (Zapier, 100 free tasks a month); "
             "the learning from YouTube's numbers pauses.")
 
 
@@ -117,8 +118,8 @@ def check_films(st, ledger, now):
             if h is not None and h > 4 * 24 and v.get("retry_step") in ("upload", "short_upload"):
                 out.append((f"upload:{slug}", f"{v.get('title', slug)} was approved but hasn't reached YouTube for "
                                               f"{h / 24:.0f} days",
-                            "nothing unless this stays a week; then check Zapier (zapier.com) still has tasks left "
-                            "this month and its YouTube connection works"))
+                            "nothing unless this stays a week; then renew the YouTube key (docs/YOUTUBE_SETUP.md, "
+                            "part 4)"))
             continue
         limit = STEP_LIMIT_H.get(step)
         if limit and h is not None and h > limit + 2:

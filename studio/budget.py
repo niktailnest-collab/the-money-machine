@@ -1,9 +1,8 @@
 """Free allowances we must never run out of by accident (and never pay for): counted, and spread out.
 
-Why (20 Dec 2026): YouTube's Data API gives our own project 10,000 units a day (a search costs 100, an upload
-about 1,600); the Zapier plan has a monthly number of tasks (every Zapier tool call that runs an action uses some,
-and uploads go through Zapier); nothing counted them. A busy week of A/B tests, playlists and channel reads could
-use up Zapier's month and block the next film's upload for weeks.
+Why (20 Dec 2026): YouTube's Data API gives our own project 10,000 units a day (a search costs 100; since June
+2026 uploads have their own allowance of 100 a day). Zapier's free plan has 100 tasks a month. Since 25 Dec 2026 our own
+YouTube connection does the work (studio/youtube.py) and Zapier is only the spare route: its tasks are kept for that.
 
 data/usage.json: {"yt": {"<day>": {"<who>": units}}, "zapier": {"<month>": {"<who>": tasks}}} - every workflow
 adds to its own entry, so two workflows never overwrite each other (merged by key, studio/jsonmerge.py).
@@ -18,11 +17,11 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILE = os.path.join(ROOT, "data", "usage.json")
-DEFAULTS = {"zapier_tasks_month": 750, "yt_units_day": 10000}  # (Zapier: a real "out of tasks" reply also stops reads)
+DEFAULTS = {"zapier_tasks_month": 100, "yt_units_day": 10000}  # (the owner is on Zapier's FREE plan, 25 Dec 2026)
 ZAPIER_TASKS_PER_CALL = 2   # an MCP action call uses about 2 tasks
 ZAPIER_RESERVE = 40         # kept back each month for uploads (a film + its Short ≈ 4 calls ≈ 8 tasks)
-YT_RESERVE = 2000           # kept back each day for an upload through our own project
-YT_COST = {"search": 100, "videos.insert": 1600, "thumbnails.set": 50, "videos.update": 50, "playlists.insert": 50,
+YT_RESERVE = 1000           # kept back each day for the labels, thumbnail and playlists of an upload
+YT_COST = {"search": 100, "videos.insert": 1, "thumbnails.set": 50, "videos.update": 50, "playlists.insert": 50,
            "playlistItems.insert": 50, "videos": 1, "channels": 1, "playlistItems": 1, "playlists": 1,
            "commentThreads": 1, "captions": 50}
 

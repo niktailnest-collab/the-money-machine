@@ -1357,7 +1357,7 @@ def _cmd(st, text):
                 commit_push(f"Conductor: upload {slug}")
                 set_step(v, "upload", dispatch("film_upload.yml"))
             else:  # keep it waiting: once the YouTube keys are in, /approve again uploads it
-                say("✅ Film approved, but YouTube isn't connected yet (GitHub secret ZAPIER_MCP_URL, see "
+                say("✅ Film approved, but YouTube isn't connected yet (its 3 GitHub secrets, see "
                     "docs/YOUTUBE_SETUP.md). Add it, then approve again and I'll upload it.")
         elif v["step"] == "cast_review":
             say("Pick voices first, e.g. /cast tony 2" if is_cartoon(slug) else "Pick faces and voices first, e.g. /cast tony 2 1")

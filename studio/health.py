@@ -60,10 +60,10 @@ def keys():
             from studio import zapier
             zapier.connection()
         except Exception as x:
-            bad.append(f"Zapier can't reach the Money & Machines channel ({str(x)[:120]}) - reconnect YouTube in "
-                       "Zapier")
-    else:
-        bad.append("ZAPIER_MCP_URL secret is missing - films can't be uploaded")
+            print(f"[health] the spare route (Zapier) doesn't work: {str(x)[:120]}", flush=True)  # (only a spare)
+    from studio import youtube
+    if not youtube.key() and not e.get("ZAPIER_MCP_URL"):
+        bad.append("no way to YouTube: our own key isn't usable and there is no spare route - films can't be uploaded")
     return bad
 
 

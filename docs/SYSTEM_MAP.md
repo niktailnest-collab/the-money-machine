@@ -50,8 +50,8 @@ Original characters only (no famous look-alikes), no real logos, dramatisation l
 | Final check | A Kaggle GPU vision AI looks at a moment from every scene, the Short and the thumbnails (people in sets, gibberish, logos, blank frames, faces cut off or covered, captions, words over faces); repaints / re-cuts / remakes thumbnails once by itself; anything left is told to the owner in plain words; never holds a film back | `inspector.py`, `kaggle/inspect` | Kaggle GPU |
 | Thumbnails | 3 options from the film's own sets with the characters drawn big (the emotion and pose of each concept), fact-checked words, AI pick | `thumb_plan.py`, `thumbnail.py` | GitHub |
 | **Owner** | Telegram link → website: watch, pick a thumbnail, Approve / Make it again / No. `/change` notes on a drawn film can change lines, sets (kept empty) and how the characters act (faces, gestures: a new cut only) | `site/`, conductor | phone |
-| Upload | Film + its Short through Zapier to the Money & Machines channel, with the synthetic-content label; never twice. Films go public when approved (at least 2 days apart; otherwise YouTube's scheduled publishing at 14:00 UTC), each film's Short 24 h after its film (`upload.publish_plan`). An upload try that ended without an id is looked
-for on the channel (`zapier.find_upload`) before anything is uploaded again | `upload.py`, `zapier.py` | GitHub |
+| Upload | Film + its Short to the Money & Machines channel over our own YouTube connection (Zapier only as the spare route), with the synthetic-content label; never twice. Films go public when approved (at least 2 days apart; otherwise YouTube's scheduled publishing at 14:00 UTC), each film's Short 24 h after its film (`upload.publish_plan`). An upload try that ended without an id is looked
+for on the channel (`youtube.find_upload`) before anything is uploaded again | `upload.py`, `youtube.py`, `zapier.py` (spare) | GitHub |
 
 ## How it improves itself
 - **Weekly - own results** (`analytics.py`): views, retention, click-through → lessons for scripts and thumbnails,
@@ -92,7 +92,7 @@ for on the channel (`zapier.find_upload`) before anything is uploaded again | `u
   YouTube key (one message with exact steps), the $0 rule; one Telegram message when something changes, weekly
   reminder at most.
 - **Secrets** (`secrets_scan.py`): tests fail on a committed key; messages and logs are redacted.
-- **/takedown** (`takedown.py`): a person's videos made private via Zapier, waiting Shorts cancelled, never again.
+- **/takedown** (`takedown.py`): a person's videos made private on YouTube, waiting Shorts cancelled, never again.
 
 ## How it repairs itself
 - Retries (0/30/90 min, then daily); stuck runs cancelled; a video failing for 3 days is dropped (uploads never).

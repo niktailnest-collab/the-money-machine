@@ -52,13 +52,13 @@ def ensure(api, pl, name):
 def add(video_id, sb, api=None):
     """Files the film into "All stories" and its theme. Returns the playlist names it was added to."""
     pl, before = None, ""
-    from studio import budget
-    if api is None and not budget.allow("zapier", 3 * budget.ZAPIER_TASKS_PER_CALL):
+    from studio import budget, youtube
+    if api is None and not youtube.key() and not budget.allow("zapier", 3 * budget.ZAPIER_TASKS_PER_CALL):
         print("[playlists] skipped: Zapier's allowance this month is kept for uploads", flush=True)
         return []
     try:
         if api is None:
-            from studio.zapier import youtube_api as api
+            api = youtube.api
         pl = load()
         before = json.dumps(pl, sort_keys=True)
         pl.setdefault("themes", {})

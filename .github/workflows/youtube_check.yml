@@ -1,0 +1,41 @@
+name: Check our own YouTube connection
+
+# ops/YOUTUBE_CHECK, first word:
+#   check = read-only: which rights our key has and which channel it belongs to
+#   test  = puts a 5-second unlisted clip on the channel, checks it isn't locked, deletes it (only after the owner's yes)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["ops/YOUTUBE_CHECK"]
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          MODE=$(head -1 ops/YOUTUBE_CHECK | tr -dc 'a-z')
+          if [ "$MODE" = "test" ]; then
+            sudo apt-get install -y -q ffmpeg > /dev/null
+            ffmpeg -v error -f lavfi -i color=c=0x20242c:s=1280x720:d=5:r=30 -f lavfi -i anullsrc=d=5 -shortest -c:v libx264 -pix_fmt yuv420p -c:a aac /tmp/clip.mp4
+            python studio/youtube.py test /tmp/clip.mp4 > /tmp/r.txt 2>&1 || true
+          else
+            python studio/youtube.py check > /tmp/r.txt 2>&1 || true
+          fi
+          # never write a key into the result
+          sed -i -E "s#(ya29|1//)[A-Za-z0-9_.-]+#<hidden>#g; s#access_token=[^ &'\"]+#access_token=<hidden>#g" /tmp/r.txt
+          (date -u; echo "mode: ${MODE:-check}"; tail -c 2000 /tmp/r.txt) > ops/YOUTUBE_CHECK_RESULT
+          cat ops/YOUTUBE_CHECK_RESULT
+          git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
+          git add ops/YOUTUBE_CHECK_RESULT && bash .github/push.sh "YouTube check result"

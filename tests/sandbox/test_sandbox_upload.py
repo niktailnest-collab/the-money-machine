@@ -40,7 +40,7 @@ def yt(tmp_path, monkeypatch):
     root = tmp_path / "repo"
     (root / "data").mkdir(parents=True)
     (root / "episodes" / SLUG).mkdir(parents=True)
-    (root / "data" / "settings.json").write_text(json.dumps({"youtube_audit_passed": False}))
+    (root / "data" / "settings.json").write_text(json.dumps({"youtube_direct_upload": False}))
     (root / "data" / "videos.json").write_text(json.dumps({"videos": [{"slug": SLUG, "kind": "long"}]}))
     (root / "episodes" / SLUG / "storyboard.json").write_text(json.dumps(
         {"title": "The Weekend App", "film": "weekend_app", "subject": "Tony Dinh / TypingMind",

@@ -372,31 +372,30 @@ def test_zapier_odd_reply_shapes(monkeypatch):
     assert zapier.youtube_get("u") == {} and zapier.youtube_get("u") == {}
     monkeypatch.setattr(zapier, "public_url", lambda p, tag=None: "https://files.invalid/x.mp4")
     got, labels = [], []
-    monkeypatch.setattr(zapier, "finish", lambda *a, **k: labels.append(a[0]))
+    monkeypatch.setattr("studio.youtube.finish", lambda *a, **k: labels.append(a[0]))
     replies[:] = [[{"id": "VID1"}]]
     assert zapier.upload("x.mp4", "T", "D", [], on_id=got.append) == "VID1" and got == ["VID1"] == labels
 
 
 def test_a_calendar_short_whose_upload_reply_was_lost_is_found_not_posted_again(monkeypatch, tmp_path):
-    from studio import shorts_queue, upload as U, variety, zapier
+    from studio import shorts_queue, upload as U, variety, youtube
     monkeypatch.setattr(shorts_queue, "ROOT", str(tmp_path))
     monkeypatch.setattr(shorts_queue, "Q", str(tmp_path / "q.json"))
     monkeypatch.setattr(variety, "load_ledger", lambda: {"videos": []})
     monkeypatch.setattr(variety, "save_ledger", lambda l: None)
-    monkeypatch.setattr(U, "api_upload_allowed", lambda: False)
     monkeypatch.setenv("ZAPIER_MCP_URL", "https://zapier.invalid/mcp")
     json.dump({"items": [{"id": "b-short-1", "kind": "cutdown", "film": "b", "title": "A clip", "status": "queued"}]},
               open(tmp_path / "q.json", "w"))
     uploads, finished = [], []
 
     def lost(*a, **k):
-        uploads.append(a[2])
+        uploads.append(a[1])
         raise TimeoutError("timed out")
     monkeypatch.setattr(U, "upload_video", lost)
     with pytest.raises(TimeoutError):
         shorts_queue.upload("b-short-1", "x.mp4")
-    monkeypatch.setattr(zapier, "find_upload", lambda title: "S9" if title == "A clip #shorts" else None)
-    monkeypatch.setattr(zapier, "finish", lambda vid, *a, **k: finished.append(vid))
+    monkeypatch.setattr(youtube, "find_upload", lambda title: "S9" if title == "A clip #shorts" else None)
+    monkeypatch.setattr(youtube, "finish", lambda vid, *a, **k: finished.append(vid))
     assert shorts_queue.upload("b-short-1", "x.mp4") == "S9"
     assert uploads == ["A clip #shorts"] and finished == ["S9"]
 

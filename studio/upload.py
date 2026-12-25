@@ -7,7 +7,7 @@ python studio/upload.py <slug> <film_dir>       (film_dir holds <film>.mp4, <fil
 - Every upload is marked as altered/synthetic content (containsSyntheticMedia) and not made for kids.
 - A thumbnail is made from the film (studio/thumbnail.py) and set if the channel allows custom thumbnails.
 - Results go into data/videos.json (youtube_id) so the weekly learning job can read their analytics.
-Needs GitHub Secrets YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN.
+The route to YouTube is studio/youtube.py (our own free connection; Zapier as the spare).
 """
 import datetime
 import json
@@ -15,15 +15,10 @@ import shutil
 import os
 import re
 import sys
-import urllib.error
-import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from studio import variety  # noqa: E402
-from studio.analytics import token  # noqa: E402
-
-API = "https://www.googleapis.com"
 
 
 def sections(text):
@@ -48,77 +43,13 @@ def description_for(desc_path, short=False):
     return title, "\n\n".join(b for b in body if b)[:4900]
 
 
-def call(method, url, tok, body=None, headers=None, raw=None):
-    h = {"Authorization": f"Bearer {tok}", **(headers or {})}
-    data = raw if raw is not None else (json.dumps(body).encode() if body is not None else None)
-    if body is not None:
-        h["Content-Type"] = "application/json"
-    req = urllib.request.Request(url, data=data, headers=h, method=method)
-    try:  # (counted in data/usage.json; an upload is urgent, so it is never refused for the budget)
-        from studio import budget
-        if "googleapis.com/upload/youtube" in url or "/youtube/v3/" in url:
-            budget.charge("yt", budget.YT_COST["videos.insert"] if "/upload/youtube/v3/videos" in url and
-                          method == "POST" and "uploadType" in url else budget.yt_cost(url.split("?")[0], method),
-                          "upload")
-    except Exception:
-        pass
-    with urllib.request.urlopen(req, timeout=600) as r:
-        return r.headers, r.read()
-
-
-def api_upload_allowed():
-    """YouTube locks every video uploaded through an API project that has not passed YouTube's compliance audit as
-    private, for good, with no appeal (developers.google.com/youtube/v3/docs/videos/insert). So nothing is uploaded
-    until the owner's project has passed the audit: data/settings.json "youtube_audit_passed": true."""
-    p = os.path.join(ROOT, "data", "settings.json")
-    return bool(json.load(open(p)).get("youtube_audit_passed")) if os.path.exists(p) else False
-
-
-def upload_video(tok, path, title, description, tags, short=False, privacy="public", thumb=None, video_tag=None,
-                 thumb_tag=None, on_id=None, publish_at=None):
+def upload_video(path, title, description, tags, privacy="public", thumb=None, video_tag=None, thumb_tag=None,
+                 on_id=None, publish_at=None):
     """privacy: what the video should end as. The owner already watched and approved it, so by default it goes
-    public (owner, 14 Dec 2026: approve = it goes ahead)."""
-    if not api_upload_allowed():
-        from studio import zapier
-        if zapier.available():  # owner's choice while the audit is pending (studio/zapier.py)
-            return zapier.upload(path, title, description, tags, privacy=privacy, thumb=thumb, video_tag=video_tag,
-                                 thumb_tag=thumb_tag, on_id=on_id, publish_at=publish_at)
-        raise SystemExit("Not uploading: the YouTube API project has not passed YouTube's audit yet, and YouTube "
-                         "would lock this video as private for good. See docs/YOUTUBE_SETUP.md.")
-    meta = {"snippet": {"title": title, "description": description, "tags": tags, "categoryId": "27",
-                        "defaultLanguage": "en", "defaultAudioLanguage": "en"},
-            "status": dict({"privacyStatus": "private", "publishAt": publish_at} if publish_at else
-                           {"privacyStatus": privacy}, selfDeclaredMadeForKids=False, containsSyntheticMedia=True,
-                           embeddable=True)}
-    size = os.path.getsize(path)
-    hdr, _ = call("POST", f"{API}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", tok, meta,
-                  {"X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)})
-    loc = hdr["Location"]
-    chunk, sent = 32 * 1024 * 1024, 0
-    with open(path, "rb") as f:
-        while sent < size:
-            data = f.read(chunk)
-            end = sent + len(data) - 1
-            try:
-                _, body = call("PUT", loc, tok, raw=data, headers={"Content-Length": str(len(data)),
-                                                                   "Content-Range": f"bytes {sent}-{end}/{size}"})
-                return json.loads(body)["id"]
-            except urllib.error.HTTPError as e:
-                if e.code != 308:  # 308 = chunk received, send the next one
-                    raise
-            sent = end + 1
-            print(f"[upload] {os.path.basename(path)}: {sent * 100 // size}%", flush=True)
-    raise RuntimeError("upload ended without a video id")
-
-
-def set_thumbnail(tok, vid, png):
-    try:
-        call("POST", f"{API}/upload/youtube/v3/thumbnails/set?videoId={vid}", tok, raw=open(png, "rb").read(),
-             headers={"Content-Type": "image/jpeg" if png.endswith(".jpg") else "image/png"})
-        return True
-    except urllib.error.HTTPError as e:
-        print(f"[upload] thumbnail not set (HTTP {e.code}: the channel may need phone verification)", flush=True)
-        return False
+    public (owner, 14 Dec 2026: approve = it goes ahead). Our own YouTube connection first, Zapier as the spare."""
+    from studio import youtube
+    return youtube.upload(path, title, description, tags, privacy=privacy, thumb=thumb, video_tag=video_tag,
+                          thumb_tag=thumb_tag, on_id=on_id, publish_at=publish_at)
 
 
 FILM_GAP_DAYS = 2      # (owner, 20 Dec 2026: "if it's made, why wait" - a film goes public as soon as it is approved;
@@ -219,11 +150,10 @@ def main(slug, film_dir):
     held = next((v.get("hold") for v in led["videos"] if v["slug"] == slug), None)
     if held:
         raise SystemExit(f"{slug} is on hold and won't be uploaded: {held}")
-    from studio import zapier
-    tok = token() if api_upload_allowed() else None
-    if not tok and not zapier.available():
-        raise SystemExit("YouTube is not connected yet (Zapier: secret ZAPIER_MCP_URL; or our own API project "
-                         "after YouTube's audit: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN)")
+    from studio import youtube
+    if not youtube.available():
+        raise SystemExit("YouTube is not connected yet (secrets YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN; "
+                         "spare route: ZAPIER_MCP_URL). See docs/YOUTUBE_SETUP.md")
     sb = json.load(open(os.path.join(ROOT, "episodes", slug, "storyboard.json"), encoding="utf-8"))
     desc = os.path.join(film_dir, "description.txt")
     if os.path.exists(os.path.join(ROOT, "episodes", slug, "description.md")) and \
@@ -269,20 +199,21 @@ def main(slug, film_dir):
 
     def finish_pending(key, t, b, tg):
         if out.get(key + "_labels_pending"):  # uploaded earlier, but its labels/privacy weren't set yet
-            zapier.finish(out[key], t, b, tg, "public",
-                          out.get("film_publish_at") if key == "film_id" else out.get("short_publish_at"))
+            youtube.finish(out[key], t, b, tg, "public",
+                           out.get("film_publish_at") if key == "film_id" else out.get("short_publish_at"),
+                           thumb if key == "film_id" else None)
             out.pop(key + "_labels_pending")
             save()
 
     def earlier_try(key, t):
-        """An earlier run started this upload but never got its id back (e.g. Zapier timed out while YouTube went on
+        """An earlier run started this upload but never got its id back (e.g. the connection broke while YouTube went on
         with it): look for it on the channel instead of uploading it a second time."""
-        if out.get(key) or not out.get(key + "_attempt") or tok:
+        if out.get(key) or not out.get(key + "_attempt"):
             return
         at = datetime.datetime.strptime(out[key + "_attempt"], "%Y-%m-%dT%H:%M:%SZ")
         if datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) - at < datetime.timedelta(minutes=ATTEMPT_WAIT_MIN):
             raise RuntimeError("an earlier upload try may still be finishing on YouTube: checking again later")
-        vid = zapier.find_upload(t)  # (if this can't be read, the run fails and is retried: never a blind re-upload)
+        vid = youtube.find_upload(t)  # (if this can't be read, the run fails and is retried: never a blind re-upload)
         if vid:
             print(f"[upload] the earlier try did reach YouTube ({vid}): finishing it, not uploading again", flush=True)
             out[key], out[key + "_labels_pending"] = vid, True
@@ -297,7 +228,7 @@ def main(slug, film_dir):
     earlier_try("film_id", title or sb["title"])
     if not out.get("film_id"):
         trying("film_id")
-        out["film_id"] = upload_video(tok, film, title or sb["title"], body, ftags, thumb=thumb, video_tag=tag,
+        out["film_id"] = upload_video(film, title or sb["title"], body, ftags, thumb=thumb, video_tag=tag,
                                       thumb_tag=ttag or tag, on_id=got("film_id"),
                                       publish_at=out.get("film_publish_at"))
         out.pop("film_id_labels_pending", None)
@@ -310,8 +241,6 @@ def main(slug, film_dir):
         from studio import playlists
         out["playlists"] = playlists.add(out["film_id"], sb)
         save()
-    if tok and os.path.exists(thumb):  # (through Zapier the thumbnail goes with the upload)
-        out["thumbnail"] = set_thumbnail(tok, out["film_id"], thumb)
     trailer = os.path.join(film_dir, f"{sb['film']}_trailer_short.mp4")
     t_title, t_body = short_text(sb, short_hook(sb, film_dir, title), out["film_id"])
     wait = short_wait(out) if os.path.exists(trailer) and not out.get("short_id") else 0
@@ -328,7 +257,7 @@ def main(slug, film_dir):
         earlier_try("short_id", t_title)
     if os.path.exists(trailer) and not wait and not out.get("short_id"):
         trying("short_id")
-        out["short_id"] = upload_video(tok, trailer, t_title, t_body, tags[:5], short=True, video_tag=tag,
+        out["short_id"] = upload_video(trailer, t_title, t_body, tags[:5], video_tag=tag,
                                        on_id=got("short_id"), publish_at=out.get("short_publish_at"))
         out.pop("short_id_labels_pending", None)
         save()

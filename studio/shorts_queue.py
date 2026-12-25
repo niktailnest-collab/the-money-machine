@@ -80,9 +80,8 @@ def upload(iid, path):
     from studio import upload as U, variety
     q = load()
     item = next(i for i in q["items"] if i["id"] == iid)
-    from studio import zapier
-    tok = U.token() if U.api_upload_allowed() else None
-    if not tok and not zapier.available():
+    from studio import youtube
+    if not youtube.available():
         raise SystemExit("YouTube is not connected yet")
     led = variety.load_ledger()
     film = next((v for v in led["videos"] if v["slug"] == item.get("film")), {})
@@ -92,14 +91,13 @@ def upload(iid, path):
         item.get("disclaimer", "")
     title = item["title"][:85] + " #shorts"
     body = f"{item.get('hook', '')}{link}\n{disc}\n\n#shorts #ai #startup"
-    if not item.get("youtube_id") and item.get("attempt") and not tok:  # an earlier try ended without an id:
-        found = zapier.find_upload(title)                                # look on the channel first (never twice)
+    if not item.get("youtube_id") and item.get("attempt"):  # an earlier try ended without an id:
+        found = youtube.find_upload(title)                    # look on the channel first (never twice)
         if found:
             item.update(status="uploading", youtube_id=found)
             save(q)
     if item.get("youtube_id"):  # already went up on an earlier try: never post it twice, just finish it
-        from studio import zapier
-        zapier.finish(item["youtube_id"], title, body, ["AI", "startup", "Shorts"], "public")
+        youtube.finish(item["youtube_id"], title, body, ["AI", "startup", "Shorts"], "public")
         item.update(status="uploaded", uploaded=item.get("uploaded") or datetime.date.today().isoformat())
         save(q)
         if iid not in {v["slug"] for v in led["videos"]}:
@@ -115,7 +113,7 @@ def upload(iid, path):
     item["attempt"] = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).strftime("%Y-%m-%dT%H:%M:%SZ")
     save(q)
 
-    vid = U.upload_video(tok, path, title, body, ["AI", "startup", "Shorts"], short=True, video_tag=item.get("tag"),
+    vid = U.upload_video(path, title, body, ["AI", "startup", "Shorts"], video_tag=item.get("tag"),
                          on_id=got)
     today = datetime.date.today().isoformat()
     item.update(status="uploaded", youtube_id=vid, uploaded=today)

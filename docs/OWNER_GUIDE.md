@@ -67,7 +67,7 @@ Nothing to remember; the old typed commands still work (`/help`).
 
 ## Your accounts (GitHub > Settings > Secrets and variables > Actions)
 KAGGLE_USERNAME, KAGGLE_KEY, GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY, TAVILY_API_KEY,
-TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, ZAPIER_MCP_URL (uploads), YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
+TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, ZAPIER_MCP_URL (optional spare route to YouTube), YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
 (YouTube stats for learning and trends; docs/YOUTUBE_SETUP.md). Everything costs $0 (docs/COSTS.md).
 
 If a key stops working (for example Google cancels the YouTube refresh token), the studio keeps making films; only

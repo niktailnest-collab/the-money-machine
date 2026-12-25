@@ -89,22 +89,21 @@ def alt_title(v, sb):
 
 def set_title(v, title):
     """Changes only the title: everything else in the video's details is read first and sent back unchanged."""
-    from studio import zapier
-    cur = zapier.youtube_get("https://www.googleapis.com/youtube/v3/videos",
-                             {"part": "snippet", "id": v["youtube_id"]})
+    from studio import youtube
+    cur = youtube.get("https://www.googleapis.com/youtube/v3/videos",
+                      {"part": "snippet", "id": v["youtube_id"]})
     sn = ((cur.get("items") or [{}])[0]).get("snippet") or {}
     if not sn.get("description"):
         raise RuntimeError("couldn't read the video's details, so its title wasn't changed")
     keep = {k: sn[k] for k in ("description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage")
             if k in sn}
-    zapier.youtube_api("PUT", "https://www.googleapis.com/youtube/v3/videos", {"part": "snippet"},
-                       {"id": v["youtube_id"], "snippet": dict(keep, title=title[:100])})
+    youtube.api("PUT", "https://www.googleapis.com/youtube/v3/videos", {"part": "snippet"},
+                {"id": v["youtube_id"], "snippet": dict(keep, title=title[:100])})
 
 
 def set_thumb(v, url):
-    from studio import zapier
-    zapier._write("upload_video_thumbnail", "youtube_update_video_thumbnail",
-                  {"video_id": v["youtube_id"], "thumbnail": url})
+    from studio import youtube
+    youtube.set_thumb(v["youtube_id"], url)
 
 
 def option(slug, n):
@@ -143,8 +142,8 @@ def step(v, tok, st, today, act=True):
     if t["phase"] == "A":
         if (today - since).days < MIN_DAYS_A:
             return None
-        from studio import budget  # (20 Dec 2026) a new test waits while Zapier's month is nearly used up:
-        if act and not budget.allow("zapier", 2 * budget.ZAPIER_TASKS_PER_CALL):  # uploads come first
+        from studio import budget, youtube  # tests are free on our own connection; on the spare route (Zapier) a new
+        if act and not youtube.key() and not budget.allow("zapier", 2 * budget.ZAPIER_TASKS_PER_CALL):  # one waits
             print(f"[abtest] {v['slug']}: Zapier allowance kept for uploads; the test starts later", flush=True)
             return None
         if t["stage"] == "thumbnail":

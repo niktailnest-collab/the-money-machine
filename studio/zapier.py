@@ -1,5 +1,6 @@
-"""Uploading to YouTube through Zapier (owner's choice, 14 Dec 2026), while YouTube's audit of our own API project
-is pending. Uploads from our own unaudited project would be locked private for good; Zapier's YouTube app is not
+"""The SPARE route to YouTube, through Zapier's free plan (100 tasks a month). studio/youtube.py is the main one and
+calls this only when our own key can't be used. Zapier was the main route from 14 to 25 Dec 2026, because uploads from
+an unaudited project used to be locked private (rule ended by Google on 2 Nov 2026). Zapier's app is not locked
 (tested 14 Dec 2026: an unlisted test upload stayed unlisted after processing, then was deleted).
 
 The studio talks to the owner's Zapier MCP server (secret ZAPIER_MCP_URL; ZAPIER_MCP_TOKEN if the URL needs a bearer
@@ -163,23 +164,6 @@ def youtube_get(url, query=None):
     return body if isinstance(body, dict) else {}
 
 
-def find_upload(title):
-    """The id of a recent upload on the channel with exactly this title (also private / scheduled ones), or None.
-    Used when an earlier upload try ended without an id, so a film is never put on YouTube twice."""
-    ch = youtube_get("https://www.googleapis.com/youtube/v3/channels", {"part": "contentDetails", "mine": "true"})
-    up = (((ch.get("items") or [{}])[0].get("contentDetails") or {}).get("relatedPlaylists") or {}).get("uploads")
-    if not up:
-        raise RuntimeError(f"couldn't read the channel's uploads list: {str(ch)[:200]}")
-    r = youtube_get("https://www.googleapis.com/youtube/v3/playlistItems",
-                    {"part": "snippet", "playlistId": up, "maxResults": "25"})
-    want = title[:100].strip()
-    for it in r.get("items") or []:
-        sn = it.get("snippet") or {}
-        if str(sn.get("title", "")).strip() == want:
-            return (sn.get("resourceId") or {}).get("videoId")
-    return None
-
-
 def public_url(path, tag=None):
     """The public download link of a file we already published in a GitHub release: in release `tag` when given
     (file names like thumbnail_2.png repeat across videos), else the newest release that has that file name."""
@@ -214,38 +198,9 @@ def upload(path, title, description, tags, privacy="private", thumb=None, video_
         raise RuntimeError(f"Zapier upload returned no video id: {str(r)[:300]}")
     if on_id:
         on_id(vid)  # saved at once: if the labelling below fails, a retry finishes this video instead of re-uploading
-    finish(vid, title, description, tags, privacy, publish_at)
+    from studio import youtube
+    youtube.finish(vid, title, description, tags, privacy, publish_at)
     return vid
-
-
-def finish(vid, title, description, tags, privacy, publish_at=None):
-    """Sets category, language, the synthetic-media label and the final privacy (tries 3 times). With publish_at
-    (an ISO time) the video stays private and YouTube makes it public by itself at that time."""
-    import time
-    for attempt in range(3):
-        try:
-            _label(vid, title, description, tags, privacy, publish_at)
-            return
-        except Exception:
-            if attempt == 2:
-                raise
-            time.sleep(20 * (attempt + 1))
-
-
-def _label(vid, title, description, tags, privacy, publish_at=None):
-    # category Education, language, and YouTube's "altered or synthetic content" label (our stories are animated
-    # dramatisations with AI voices). Zapier's upload action has no field for these, so they are set right after.
-    youtube_api("PUT", "https://www.googleapis.com/youtube/v3/videos", {"part": "snippet,status"},
-                {"id": vid, "snippet": {"title": title[:100], "description": description[:4900], "tags": tags,
-                                        "categoryId": "27", "defaultLanguage": "en", "defaultAudioLanguage": "en"},
-                 "status": dict({"privacyStatus": "private", "publishAt": publish_at} if publish_at else
-                                {"privacyStatus": privacy}, selfDeclaredMadeForKids=False,
-                                containsSyntheticMedia=True, embeddable=True)})
-    # The label is sent once more on its own (part=status), which YouTube is known to accept. It can't be read
-    # back: YouTube's API never returns containsSyntheticMedia on a read, even right after it is set (19 Dec 2026).
-    status = dict({"privacyStatus": "private", "publishAt": publish_at} if publish_at else {"privacyStatus": privacy},
-                  selfDeclaredMadeForKids=False, containsSyntheticMedia=True, embeddable=True, license="youtube")
-    youtube_api("PUT", "https://www.googleapis.com/youtube/v3/videos", {"part": "status"}, {"id": vid, "status": status})
 
 
 if __name__ == "__main__":  # python studio/zapier.py check  -> is the Zapier connection working? (read-only)

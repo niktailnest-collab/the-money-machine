@@ -393,7 +393,7 @@ def test_budget_counts_and_keeps_a_reserve_for_uploads(tmp_path, monkeypatch):
     assert B.allow("zapier", 4, urgent=True, now=now, path=p)  # an upload still goes
     nxt = datetime.datetime(2027, 1, 1, tzinfo=datetime.timezone.utc)
     assert B.allow("zapier", 4, now=nxt, path=p)               # a new month starts fresh
-    B.charge("yt", 8000, "trends", now=now, path=p)
+    B.charge("yt", 9000, "trends", now=now, path=p)
     assert not B.allow("yt", B.yt_cost("search"), now=now, path=p)
     assert B.yt_cost("videos") == 1 and B.yt_cost("search") == 100
 
@@ -486,7 +486,7 @@ def test_watchdog_sees_disabled_workflows_and_stuck_uploads(tmp_path):
                                             "retry_step": "upload", "since": "2026-12-10T00:00:00Z"}}}
     out, sent = _wd(tmp_path, st=st, state=lambda wf: "disabled_inactivity" if wf == "builder.yml" else "active")
     assert "disabled:builder.yml" in out["problems"] and "upload:a" in out["problems"]
-    assert "Enable workflow" in sent[0] and "Zapier" in sent[0]
+    assert "Enable workflow" in sent[0] and "YOUTUBE_SETUP" in sent[0]
 
 
 def test_ask_ai_uses_the_live_model_list(monkeypatch):

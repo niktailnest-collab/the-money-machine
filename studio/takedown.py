@@ -2,7 +2,7 @@
 
 Owner, by Telegram (20 Dec 2026). In one step:
 1. every video of ours about that person (the film and its Short, also ones scheduled to go public) is made
-   PRIVATE on YouTube through the same Zapier connection the uploads use (nothing is deleted: the owner can fix
+   PRIVATE on YouTube through the same connection the uploads use (nothing is deleted: the owner can fix
    and re-publish a corrected film by hand, or delete it in YouTube Studio);
 2. Shorts of that film still waiting in the Shorts calendar are cancelled, and a film about them still being made
    is stopped;
@@ -71,7 +71,7 @@ def run(st, ledger, arg, api=None, queue=None, people_path=None, today=None):
         return "Send it like this: /takedown Tony Dinh | asked to be removed"
     vids, slugs, person = matches(st, ledger, target)
     if api is None:
-        from studio.zapier import youtube_api as api
+        from studio.youtube import api
     done, failed = [], []
     for v in vids:
         if not v.get("youtube_id") or v.get("taken_down"):
@@ -117,7 +117,7 @@ def run(st, ledger, arg, api=None, queue=None, people_path=None, today=None):
 def retry_pending(ledger, api=None):
     """Videos whose takedown couldn't reach YouTube: tried again. Returns the titles now private."""
     if api is None:
-        from studio.zapier import youtube_api as api
+        from studio.youtube import api
     out = []
     for v in ledger.get("videos", []):
         if v.get("takedown_pending") and v.get("youtube_id") and not v.get("taken_down"):
