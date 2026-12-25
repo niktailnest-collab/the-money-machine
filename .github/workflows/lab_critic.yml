@@ -1,0 +1,16 @@
+name: Style lab - critic
+on:
+  push:
+    branches: [documentary-engine]
+    paths: ["identity/review/**"]
+permissions: { contents: write }
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+        run: mkdir out; timeout 1200 python3 identity/critic.py identity/review/film.mp4 out/review.json 2>&1 | tee out/log.txt; zip -qr a.zip out
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release create lab-critic-${{ github.run_number }} a.zip --prerelease --target documentary-engine -t "Style lab - critic" -n "Working files"

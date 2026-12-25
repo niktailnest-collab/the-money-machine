@@ -25,6 +25,7 @@ def check(film, E):
     if px - ok: bad.append(f"text sizes {sorted(px - ok)} are not in the system")
     for w in E.get("words", []):
         if len(w["s"].split()) > I["type"]["max_words"] and w["px"] == I["type"]["statement_px"]: bad.append(f"too many words on screen: {w['s']!r}")
+        if w.get("contrast", 9) < 3: bad.append(f"hard to read ({w['contrast']}:1): {w['s']!r}")
     big = sorted((w["t0"], w["t1"], w["s"]) for w in E.get("words", []) if w["px"] == I["type"]["statement_px"]); bad += [f"two statements at once: {a[2]!r}, {b[2]!r}" for a, b in zip(big, big[1:]) if b[0] < a[1]]
     r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", film, "-vf", "blackdetect=d=0.08:pix_th=0.03,freezedetect=n=0.0002:d=1.5", "-af", "loudnorm=print_format=summary", "-f", "null", "-"], capture_output=True, text=True).stderr; bad += [l.split("] ")[-1] for l in r.splitlines() if "black_start" in l or "freeze_start" in l]; lu = next((float(l.split()[2]) for l in r.splitlines() if "Input Integrated" in l), 0)
     if abs(lu - I["sound"]["lufs"]) > 1.5: bad.append(f"loudness {lu}")

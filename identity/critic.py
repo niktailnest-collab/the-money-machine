@@ -1,0 +1,16 @@
+"""A second pair of eyes and ears: a reviewer model watches the finished cut with no background. python3 identity/critic.py FILM.mp4 OUT.json"""
+import base64, json, os, sys, time, urllib.request, urllib.error
+Q = """You are a strict supervising editor of premium business documentaries. You have never seen this project. Watch and LISTEN to this short sequence as one continuous film. Do not be kind; a false pass wastes money. Some pictures are deliberately miniature paper figures on a desk.
+Return JSON: {"transcript": exact words spoken, "same_voice_throughout": bool, "voice_emotion_0_10": n, "voice_notes": str, "music_balance": str, "sound_sync_problems": [{"t": sec, "problem": str}], "one_production_0_10": n, "shots_that_do_not_belong": [{"t": sec, "why": str}], "cuts_that_jar": [{"t": sec, "why": str}], "visible_defects": [{"t": sec, "what": str}], "text_problems": [{"t": sec, "what": str}], "dull_moments": [{"t": sec, "why": str}], "polish_0_10": n, "three_most_important_fixes": [str]}"""
+b = dict(contents=[dict(parts=[dict(inline_data=dict(mime_type="video/mp4", data=base64.b64encode(open(sys.argv[1], "rb").read()).decode()), video_metadata=dict(fps=6)), dict(text=Q)])], generationConfig=dict(responseMimeType="application/json", temperature=0))
+R = []
+for k in range(8):
+    for m in ("gemini-flash-latest", "gemini-pro-latest"):
+        try:
+            r = urllib.request.urlopen(urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", json.dumps(b).encode(), {"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]}), timeout=280); o = json.load(r); R.append(dict(model=o.get("modelVersion", m), review=json.loads(o["candidates"][0]["content"]["parts"][-1]["text"]))); print(m, "ok", flush=True)
+        except urllib.error.HTTPError as e: print(m, e.code, e.read()[:200], flush=True)
+        except Exception as e: print(m, str(e)[:200], flush=True)
+        if len(R) == 2: break
+    if len(R) == 2: break
+    time.sleep(30)
+json.dump(R, open(sys.argv[2], "w"), indent=1)
