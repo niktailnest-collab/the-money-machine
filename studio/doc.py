@@ -41,8 +41,8 @@ def load(slug):
     return json.load(open(os.path.join(ROOT, "episodes", slug, "doc.json"), encoding="utf-8"))
 
 
-def save(slug, name, data):
-    p = os.path.join(ROOT, "episodes", slug, name)
+def save(slug, name, data, root=None):
+    p = os.path.join(root or ROOT, "episodes", slug, name)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     json.dump(data, open(p, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 
@@ -341,6 +341,22 @@ def storyboard(doc, recipe=None):
             "trailer": None, "short": {"hook": doc["short"].get("hook", ""), "lines": doc["short"].get("lines") or []},
             "playbook_rules": doc.get("playbook_rules") or [], "owner_notes": doc.get("owner_notes") or {},
             **({"thumbnail_pick": doc["thumbnail_pick"]} if doc.get("thumbnail_pick") else {})}
+
+
+def reseed(slug, ids, root=None):
+    """Other versions of these pictures: the same scene, painted again from another start. Returns how many changed."""
+    cut, jobs = (json.load(open(os.path.join(root or ROOT, "episodes", slug, f), encoding="utf-8")) for f in ("cut.json", "jobs.json"))
+    new = {}
+    for j in jobs["jobs"]:
+        if j["id"] in ids and j["type"] == "scene":
+            old, j["seed"] = j["id"], j.get("seed", 0) + 7
+            j["id"] = new[old] = "s" + key({k: j[k] for k in ("prompt", "tall", "seed")})
+    for part in (cut["film"]["shots"], cut["short"]["shots"], cut["thumbs"]):
+        for s in part:
+            s["job"] = new.get(s["job"], s["job"])
+    save(slug, "cut.json", cut, root)
+    save(slug, "jobs.json", jobs, root)
+    return len(new)
 
 
 def script_text(doc):

@@ -116,6 +116,7 @@ class FakeWorld:
         self.inspection = json.loads(json.dumps(INSPECTION))  # what the fake final check reports
         self.push_rejects = self.pull_conflicts = 0
         self.topic_n = 0
+        self.hour_gap, self.short_uploads, self.script_problems, self.reports, self.gaps = False, [], [], [], {}
         if not real_git:
             self.populate(self.root)
         self._patch()
@@ -264,6 +265,8 @@ class FakeWorld:
                 return ("topics", None) if args[0] == "topics" else ("research", args[3])
             if script == "screenwriter.py":
                 return ("judge" if "--judge-only" in args else "write"), args[0]
+            if script == "doc_write.py":
+                return "doc_write", args[0]
             if script == "longform.py":
                 return "write", args[0]
             if script == "thumb_plan.py":
@@ -273,11 +276,13 @@ class FakeWorld:
             return "tools", None
         if wf == "kaggle_run.yml":
             job, slug = lines("kaggle/RUN")[:2]
-            return {"write": "draft", "cast": "cast", "thumb": "thumb_paint", "inspect": "inspect"}.get(job, "paint"), slug
+            return {"write": "draft", "cast": "cast", "thumb": "thumb_paint", "inspect": "inspect", "doc": "doc_paint"}.get(job, "paint"), slug
         f = {"film_pick.yml": "episodes/PICK", "film_cut.yml": "episodes/CUT", "thumb_make.yml": "episodes/THUMB",
-             "film_upload.yml": "episodes/UPLOAD", "shorts_peak.yml": "ops/PEAK"}.get(wf)
+             "film_upload.yml": "episodes/UPLOAD", "shorts_peak.yml": "ops/PEAK",
+             "doc_prepare.yml": "episodes/DOC", "doc_cut.yml": "episodes/DOCCUT"}.get(wf)
         step = {"film_pick.yml": "pick", "film_cut.yml": "cut", "thumb_make.yml": "thumb_make",
-                "film_upload.yml": "upload", "shorts_peak.yml": "clip"}.get(wf, wf)
+                "film_upload.yml": "upload", "shorts_peak.yml": "clip", "doc_prepare.yml": "doc_prepare",
+                "doc_cut.yml": "doc_cut"}.get(wf, wf)
         return step, (lines(f)[0] if f else None)
 
     def _start(self, wf):
@@ -324,7 +329,7 @@ class FakeWorld:
         s, ep = r.slug, f"episodes/{r.slug}"
         bad = how == "crash"
         if r.step == "research":
-            self.file(f"{ep}/research.json", "{broken" if bad else {"version": 2, "gaps": [], "claims": []})
+            self.file(f"{ep}/research.json", "{broken" if bad else {"version": 2, "gaps": self.gaps.get(s, []), "claims": []})
         elif r.step == "draft":
             buf = io.BytesIO()
             with zipfile.ZipFile(buf, "w") as z:
@@ -368,7 +373,34 @@ class FakeWorld:
             if not r.had_upload:  # what studio/upload.py does: never twice once upload.json holds the id
                 self.youtube_uploads.append((self.now, s))
                 n = len(self.youtube_uploads)
-                self.file(f"{ep}/upload.json", {"slug": s, "film_id": f"yt{n}", "short_id": f"ys{n}"})
+                up = {"slug": s, "film_id": f"yt{n}"}
+                if self.hour_gap:  # what studio/upload.py does since 25 Dec 2026
+                    up["short_upload_after"] = iso(self.now + _dt.timedelta(minutes=75))
+                else:
+                    up["short_id"] = f"ys{n}"
+                self.file(f"{ep}/upload.json", up)
+            elif self.hour_gap:
+                up = json.loads(self.file(f"{ep}/upload.json"))
+                if not up.get("short_id") and iso(self.now) >= up["short_upload_after"]:
+                    self.short_uploads.append((self.now, s))
+                    up.pop("short_upload_after")
+                    up["short_id"] = "ys"
+                    self.file(f"{ep}/upload.json", up)
+        elif r.step == "doc_write":
+            self.file(f"{ep}/storyboard.json", {**STORYBOARD, "style": "documentary"})
+            self.file(f"{ep}/doc_log.json", "{broken" if bad else {"problems": self.script_problems.pop(0) if self.script_problems else []})
+        elif r.step == "doc_prepare":
+            if not bad:
+                job = {"id": "s1", "type": "scene", "prompt": "a desk", "tall": False, "seed": 0}
+                self.file(f"{ep}/jobs.json", {"jobs": [job]})
+                self.file(f"{ep}/cut.json", {"film": {"shots": [{"job": "s1"}]}, "short": {"shots": []}, "thumbs": []})
+        elif r.step == "doc_paint":
+            self._release(f"kaggle-doc-{s}")
+        elif r.step == "doc_cut":
+            self._release(f"film-{s}")
+            self._release(f"thumbs-{s}")
+            self.file(f"{ep}/thumb_choice.json", THUMB_CHOICE)
+            self.file(f"{ep}/doc_report.json", "{broken" if bad else (self.reports.pop(0) if self.reports else {"gate": [], "notes": [], "redo": []}))
         elif r.step == "topics":
             self.topic_n += 1
             k = "".join("abcdefghij"[int(c)] for c in str(self.topic_n))  # (the conductor compares letters only)

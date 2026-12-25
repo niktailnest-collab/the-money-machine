@@ -57,7 +57,8 @@ SITE = "https://niktailnest-collab.github.io/the-money-machine/"  # the owner's 
 SITE_DIRTY = {"on": False}  # something new to review: rebuild the website at the end of this round
 # the longest a step's run may take (its workflow's own limits): past this + 1 h it is cancelled and retried
 STEP_TIMEOUT_H = {"inspect": 3, "draft": 13, "judge": 6, "write": 6, "thumb_plan": 6, "thumb_paint": 13, "thumb_make": 2,
-                  "research": 6, "cast": 13, "paint": 13, "pick": 2, "cut": 6, "upload": 2, "short_upload": 2, "clip": 6}
+                  "research": 6, "cast": 13, "paint": 13, "pick": 2, "cut": 6, "upload": 2, "short_upload": 2, "clip": 6,
+                  "doc_write": 6, "doc_prepare": 4, "doc_paint": 13, "doc_cut": 7}
 
 
 # ---------------------------------------------------------------- small helpers
@@ -246,6 +247,9 @@ def start_research(st, slug, deepen=False):
 def start_write(st, slug, notes=""):
     v = st["videos"][slug]
     v["notes"] = notes
+    if documentary(v):
+        start_doc(st, slug, "doc_write")
+        return
     notes = notes.replace('"', "'")
     if v.get("kind") == "tool_short":
         tool = ("tool_shorts.py", "write")
@@ -261,13 +265,100 @@ def start_write(st, slug, notes=""):
     set_step(v, "write", dispatch("studio_step.yml"))
 
 
+def documentary(v):
+    """Is this film made as a documentary (identity/README.md, studio/doc.py)? The look new films get is data/settings.json
+    "look" (owner, 25 Dec 2026: the next 2-3 long films in the new look, then their results decide); a film keeps its own."""
+    if v.get("kind", "long") != "long":
+        return False
+    if "look" not in v:
+        if v.get("film_tag") or v.get("kaggle_tag") or v.get("cast_tag"):  # (a film already made in the earlier look)
+            v["look"] = "cartoon"
+            return False
+        p = os.path.join(ROOT, "data", "settings.json")
+        v["look"] = (json.load(open(p)).get("look") if os.path.exists(p) else None) or "cartoon"
+    return v["look"] == "documentary"
+
+
+def start_doc(st, slug, step):
+    """One step of a documentary: script -> voice, pages, plan -> pictures on the GPU -> cut."""
+    v = st["videos"][slug]
+    if step == "doc_paint":
+        start_kaggle(st, slug, "doc")
+        return
+    if step == "doc_write":
+        rd = v.get("doc_redo") or {}
+        step_cmd("doc_write.py", slug, v.get("notes", ""), *([",".join(rd["parts"])] if rd.get("parts") else []))
+        wf = "studio_step.yml"
+    else:
+        write_file("episodes/DOC" if step == "doc_prepare" else "episodes/DOCCUT", f"{slug}\n# {NOW}\n")
+        wf = "doc_prepare.yml" if step == "doc_prepare" else "doc_cut.yml"
+    commit_push(f"Conductor: {STEP_WORDS[step]}, {slug}")
+    set_step(v, step, dispatch(wf))
+
+
+def doc_done(st, slug):
+    """A step of a documentary finished: on to the next."""
+    v, d = st["videos"][slug], os.path.join(ROOT, "episodes", slug)
+    if v["step"] == "doc_write":
+        log = json.load(open(os.path.join(d, "doc_log.json")))
+        sb = json.load(open(os.path.join(d, "storyboard.json"), encoding="utf-8"))
+        v["title"] = sb.get("title", slug)
+        if log.get("problems"):
+            v["auto_rewrites"] = v.get("auto_rewrites", 0) + 1
+            if v["auto_rewrites"] < 3:  # (it keeps its best version and works on the weak chapters)
+                start_doc(st, slug, "doc_write")
+                return
+            say(f"⚠️ {v['title']}: after 3 rewrites the script still doesn't meet the quality bar, so I've stopped it rather "
+                "than make a weak film. The studio goes on with the next story.")
+            v["note"] = "script quality bar not met after 3 rewrites: " + "; ".join(log["problems"])[:150]
+            set_step(v, "stopped")
+            next_story(st)
+            return
+        rd = v.pop("doc_redo", None) or {}
+        if rd.get("parts") and set(rd["parts"]) <= {"title", "desc"}:
+            say(f"🔤 New title: {v['title']}\n👉 Approve, or Make it again: {SITE}")
+            set_step(v, "film_review", waiting="your OK on the film")
+            return
+        start_doc(st, slug, "doc_prepare")
+    elif v["step"] == "doc_prepare":
+        if not os.path.exists(os.path.join(d, "jobs.json")):
+            raise RuntimeError("the prepare step left no jobs.json")
+        start_doc(st, slug, "doc_paint")
+    elif v["step"] == "doc_paint":
+        tag = latest_release(f"kaggle-doc-{slug}", v.get("since"))
+        if not tag:
+            v.pop("_succeeded", None)
+            count_failure(v, slug)
+            return
+        v["kaggle_tag"] = tag
+        v["kaggle_tags"] = [t for t in v.get("kaggle_tags", []) if t != tag] + [tag]
+        start_doc(st, slug, "doc_cut")
+    elif v["step"] == "doc_cut":
+        tag, thumbs = latest_release(f"film-{slug}", v.get("since")), latest_release(f"thumbs-{slug}", v.get("since"))
+        if not tag or not thumbs:
+            v.pop("_succeeded", None)
+            count_failure(v, slug)
+            return
+        v["film_tag"], v["thumbs_tag"] = tag, thumbs
+        rep = json.load(open(os.path.join(d, "doc_report.json")))
+        if rep.get("redo") and not v.get("doc_repaired"):  # once: the scenes the reviewer objected to are painted again
+            from studio import doc
+            v["doc_repaired"] = True
+            if doc.reseed(slug, rep["redo"], ROOT):
+                print(f"[conductor] {slug}: {len(rep['redo'])} scene(s) painted again after the review", flush=True)
+                start_doc(st, slug, "doc_paint")
+                return
+        left = [f"• {x}" for x in (rep.get("gate") or []) + (rep.get("notes") or [])][:8]
+        send_review(v, slug, "\n".join(left))
+
+
 def start_kaggle(st, slug, job, lines="", shots="", fetch=False):
     """fetch=True: the Kaggle notebook already finished (only publishing its outputs failed): publish, don't rerun."""
     v = st["videos"][slug]
     write_file("kaggle/RUN", f"{job}\n{slug}\n{lines}\n{shots}\n{'fetch' if fetch else ''}\n")
     v["kaggle_args"] = [job, lines, shots]  # a retry repeats exactly this job (not a whole new film)
     commit_push(f"Conductor: Kaggle {job} for {slug}")
-    set_step(v, {"cast": "cast", "thumb": "thumb_paint", "write": "draft", "inspect": "inspect"}.get(job, "paint"),
+    set_step(v, {"cast": "cast", "thumb": "thumb_paint", "write": "draft", "inspect": "inspect", "doc": "doc_paint"}.get(job, "paint"),
              dispatch("kaggle_run.yml"))
 
 
@@ -283,6 +374,16 @@ def start_remake(st, slug, parts, note, quiet=False):
     from studio import remake
     v = st["videos"][slug]
     parts = [p for p in parts if p in remake.PARTS]
+    if parts and documentary(v):
+        if not quiet:
+            say(f"✏️ Redoing {', '.join(remake.PARTS[p] for p in parts)}" + (f" for your note: \"{note[:200]}\"" if note else "") +
+                ". What stays good is kept; the link comes again when it's ready.")
+        v["notes"], v["doc_redo"] = note, {"parts": parts, "note": note}
+        v["prev_thumbs_tag"] = v.get("thumbs_tag")
+        for k in ("doc_repaired", "auto_rewrites"):
+            v.pop(k, None)
+        start_doc(st, slug, "doc_write")
+        return
     if not parts:  # (an odd button or command: never a crash, never a guess)
         say("Which part should be made again? The film, the Short, the thumbnail, the title or the description.")
         return
@@ -443,14 +544,16 @@ def retry(st, slug):
      "upload": lambda: (write_file("episodes/UPLOAD", f"{slug}\n{v['film_tag']}\n{v.get('thumbs_tag', '')}\n# {NOW}\n"),
                         commit_push(f"Conductor: upload {slug}"),
                         set_step(v, "upload", dispatch("film_upload.yml"))),
-     "short_upload": lambda: start_short_upload(st, slug)}
+     "short_upload": lambda: start_short_upload(st, slug),
+     **{s: (lambda s=s: start_doc(st, slug, s)) for s in DOC_STEPS}}
     starts[step]()  # if this raises, retry_step stays: the next round tries again (and counts the error)
     v.pop("retry_step", None)
     v.pop("retry_at", None)
 
 
 RETRYABLE = ("research", "write", "draft", "judge", "pick", "cut", "cast", "paint", "thumb_plan", "thumb_paint",
-             "thumb_make", "inspect", "remake", "upload", "short_upload")
+             "thumb_make", "inspect", "remake", "upload", "short_upload", "doc_write", "doc_prepare", "doc_paint", "doc_cut")
+DOC_STEPS = ("doc_write", "doc_prepare", "doc_paint", "doc_cut")
 
 
 def mark_rewrites(d, problems):
@@ -635,11 +738,11 @@ def advance(st, slug):
     if concl != "success":
         ex_p = os.path.join(ROOT, "data", "ai_exhausted.json")
         ex = json.load(open(ex_p)) if os.path.exists(ex_p) else {}
-        quota = v["step"] in AI_STEPS + ("draft", "cast", "thumb_make", "remake") and \
+        quota = v["step"] in AI_STEPS + ("draft", "cast", "thumb_make", "remake", "doc_prepare") and \
             ex.get("at", "") >= v.get("since", "9")  # (a remake needs the free AI too: its quota is a wait)
         kq_p = os.path.join(ROOT, "data", "kaggle_quota.json")
         kq = json.load(open(kq_p)) if os.path.exists(kq_p) else {}
-        if v["step"] in ("draft", "cast", "paint", "thumb_paint") and kq.get("at", "") >= v.get("since", "9"):
+        if v["step"] in ("draft", "cast", "paint", "thumb_paint", "doc_paint") and kq.get("at", "") >= v.get("since", "9"):
             # Kaggle's weekly free GPU hours are used up: wait for them (not a failure), checking once a day
             v["gpu_waits"] = v.get("gpu_waits", 0) + 1
             if v["gpu_waits"] <= 8:
@@ -671,7 +774,9 @@ def advance(st, slug):
         return
     v["_succeeded"] = True  # the counters are reset in main() only once its output was handled without a crash
     d = os.path.join(ROOT, "episodes", slug)
-    if v["step"] == "research":
+    if v["step"] in DOC_STEPS:
+        doc_done(st, slug)
+    elif v["step"] == "research":
         r = json.load(open(os.path.join(d, "research.json")))
         if r.get("version") == 2:  # coverage check: can this research carry an exact "how they did it" film?
             gaps = r.get("gaps", [])
@@ -1016,7 +1121,7 @@ def queue_or_start(st, item):
     return start_video(st, item)
 
 
-AI_STEPS = ("research", "write", "judge", "thumb_plan")
+AI_STEPS = ("research", "write", "judge", "thumb_plan", "doc_write")
 
 
 def ai_step_running(st, me):
@@ -1416,10 +1521,11 @@ STEP_WORDS = {"research": "researching the story", "write": "writing the script"
               "judge": "checking the script", "cast": "casting faces and voices", "paint": "painting the pictures "
               "and recording the voices", "pick": "choosing the best pictures", "cut": "editing the film",
               "thumb_plan": "planning thumbnails", "thumb_paint": "painting thumbnails", "thumb_make": "making "
-              "thumbnails", "upload": "uploading to YouTube", "short_wait": "film uploaded, its Short follows in about an hour", "short_upload": "uploading the Short", "film_review": "ready: waiting for your OK",
+              "thumbnails", "upload": "uploading to YouTube", "doc_write": "writing the script", "doc_prepare": "recording the narrator and planning the shots", "doc_paint": "making the pictures", "doc_cut": "cutting and checking the film", "short_wait": "film uploaded, its Short follows in about an hour", "short_upload": "uploading the Short", "film_review": "ready: waiting for your OK",
               "clip": "checking the best moment for a Short", "clip_review": "a Short waiting for your OK"}
 HOURS_LEFT = {"research": 26, "write": 25, "draft": 25, "judge": 17, "cast": 16, "paint": 14, "pick": 7, "cut": 6.5,
-              "thumb_plan": 3, "thumb_paint": 2.5, "thumb_make": 1, "upload": 0.5, "short_wait": 1, "short_upload": 0.5}  # typical hours until review
+              "thumb_plan": 3, "thumb_paint": 2.5, "thumb_make": 1, "upload": 0.5, "short_wait": 1, "short_upload": 0.5,
+              "doc_write": 16, "doc_prepare": 14, "doc_paint": 13, "doc_cut": 4}  # typical hours until review
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 
 
@@ -1947,6 +2053,10 @@ def _adopt_one(st, x):
             v["recut_after"] = x.get("say") or True                                        #  as this pass is done)
             return
         if v and v.get("step") in ("film_review", "waiting_retry", "inspect", "stopped") and v.get("kaggle_tag"):
+            if documentary(v):
+                v.pop("waiting", None)
+                start_doc(st, x["recut"], "doc_cut")
+                return
             v["inspect_round"] = 1
             v.pop("waiting", None)
             v.pop("recut_after", None)  # (this cut is the redraw: never a second one after it)
@@ -1966,7 +2076,8 @@ def _adopt_one(st, x):
                       "revoiced", "redone", "pending_shots", "redo_lines", "errors", "error_told"):
                 v.pop(k, None)
             if x.get("fresh"):  # start the film over (e.g. a new drawing style): forget its old outputs
-                for k in ("kaggle_tags", "kaggle_tag", "kaggle_args", "film_tag", "thumbs_tag", "thumb_kaggle_tag",
+                v.pop("look", None)  # (today's look)
+                for k in ("doc_repaired", "doc_redo", "kaggle_tags", "kaggle_tag", "kaggle_args", "film_tag", "thumbs_tag", "thumb_kaggle_tag",
                           "inspect_round", "inspect_note",
                           "qa_repainted", "music_tried", "need_music", "cast_picks", "cast_tag", "fetch_kernel"):
                     v.pop(k, None)
