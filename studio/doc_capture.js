@@ -13,7 +13,7 @@ const NO = ["Reject all", "Reject All", "Decline all", "Decline", "Only necessar
       r.title = await p.title(); const text = (await p.evaluate(() => document.body.innerText)).slice(0, 200000);
       r.blocked = r.status >= 400 || text.length < 200 || /verify you are human|just a moment|access denied|enable javascript and cookies|unusual traffic/i.test(r.title + " " + text.slice(0, 800));
       // what covers the page (banners, pop-ups) is hidden from the picture; the page itself is never changed
-      await p.evaluate(() => { for (const e of document.querySelectorAll("body *")) { const s = getComputedStyle(e); if ((s.position === "fixed" || s.position === "sticky") && s.zIndex !== "auto" && +s.zIndex > 50) { const q = e.getBoundingClientRect(); if (/cookie|consent|gdpr|subscribe|newsletter|sign up|privacy|chat/i.test((e.id + " " + e.className + " " + e.innerText).slice(0, 600)) || (q.width > 500 && q.height > 350)) e.style.setProperty("visibility", "hidden", "important"); } } });
+      await p.evaluate(() => { for (const e of document.querySelectorAll("body *")) { const s = getComputedStyle(e); if ((s.position === "fixed" || s.position === "sticky") && s.zIndex !== "auto" && +s.zIndex > 50) { const q = e.getBoundingClientRect(); if (/cookie|consent|gdpr|subscribe|newsletter|sign up|privacy|chat/i.test((e.id + " " + e.className + " " + e.innerText).slice(0, 600)) || (q.width > 500 && q.height > 350) || (q.width > 700 && q.top > 550)) e.style.setProperty("visibility", "hidden", "important"); } } });
       let box = null;
       if (find) {
         const l = p.getByText(find, { exact: false }); const n = Math.min(await l.count(), 12); let best = null;
