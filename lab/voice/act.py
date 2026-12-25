@@ -29,14 +29,14 @@ def judge(f, mime):
     """A model that can listen gives a second opinion; it is told to be harsh and to quote what sounds flat."""
     q = """You are a strict casting director for documentary narration. Listen to the whole recording. Return JSON only: {"emotion":1-10,"natural":1-10,"same_voice_throughout":1-10,"range":"one sentence on how the feeling changes","flattest_line":"quote","most_alive_line":"quote","sounds_like_ai":"what gives it away, if anything","would_keep_listening":1-10}. 5 is an average AI voice, 8 a good human narrator, 10 the best you have heard."""
     for m in ("gemini-flash-latest",):  # one judge only, or the scores cannot be compared
-        for _ in range(9):
+        for _ in range(3):
             o, e = post(f"models/{m}:generateContent", dict(contents=[dict(parts=[dict(inline_data=dict(mime_type=mime, data=base64.b64encode(open(f, "rb").read()).decode())), dict(text=q)])], generationConfig=dict(responseMimeType="application/json", temperature=0)))
             if o:
                 try: return json.loads(o["candidates"][0]["content"]["parts"][-1]["text"]) | dict(by=m)
                 except Exception as x: e = str(x)
             print("judge", m, str(e)[:160], flush=True); time.sleep(30)
     return {}
-for f in ("old1_male",): print("JUDGE", f, json.dumps(judge(f"lab/voice/{f}.mp3", "audio/mpeg")), flush=True)
+pass
 import whisper; W = whisper.load_model("small.en"); norm = lambda s: re.sub(r"[^a-z0-9 ]", " ", re.sub(r"<[^>]+>", " ", s.lower()).replace("-", " ")).split()
 for v in sys.argv[1].split(","):
     for model in ("gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"):
