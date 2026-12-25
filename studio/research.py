@@ -28,6 +28,41 @@ def norm(s):
     return re.sub(r"[^a-z0-9$%.,' ]+", " ", re.sub(r"\s+", " ", s)).strip()
 
 
+# Words that say what kind of thing a product is, not which one. The story search labels products loosely ("AI-Agent Driven Org
+# (Slack AI Workforce)", "DataFast & AI-Powered Micro-Apps"); demanding that whole label on a page threw every page away and
+# good stories were rejected with no facts at all (found 25 Dec 2026).
+GENERIC = set("""a an and the of for with by to in on my his her their your ai agent agents agentic driven powered based native org
+organization company business startup startups app apps micro tool tools software saas platform product products service services
+workforce team teams automation automated workflow workflows system systems studio agency personal custom clone news aggregator slack
+scaling playbook exit brand folder online digital smart new solo indie project projects portfolio model builder""".split())
+
+
+def labels(label):
+    """The real names inside a loose label: "DataFast & AI-Powered Micro-Apps" -> ["DataFast"]; [] if it names nothing."""
+    out = []
+    for part in re.split(r"[()/&,;|+]|\band\b|\bby\b", label or ""):
+        part = part.strip(" -\"'")
+        w = re.findall(r"[a-z0-9]+", part.lower())
+        if len(squash(part)) >= 3 and any(x not in GENERIC for x in w):
+            out.append(part)
+    return list(dict.fromkeys(out))
+
+
+def person_names(name):
+    """"Henry (Henry SaaS)" -> ["Henry SaaS"]: only names of two words or more, a first name alone is nobody."""
+    parts = [p.strip() for p in re.split(r"[()/,;|]", name or "") if p.strip()]
+    return [p for p in parts if len(p.split()) > 1] or [(name or "").strip()]
+
+
+def is_about(text, name, product):
+    """The page names the product, or - when the label names no product - the person in full, in a business story."""
+    body, real = squash(text[:60000]), labels(product)
+    if any(squash(p) in body for p in real):
+        return True
+    return not real and any(squash(n) in body for n in person_names(name)) and \
+        bool(re.search(r"\bAI\b|\bagents?\b|\bSaaS\b|\bstartup", text))
+
+
 FALLBACK_SEARCHES = ["solo founder AI app revenue interview", "AI startup bootstrapped founder story",
                      "built an AI product revenue interview", "AI business founder how we built it"]
 FALLBACK_HN = ["AI revenue solo", "Show HN AI made", "my AI SaaS MRR"]
@@ -73,7 +108,7 @@ def topics(n=8):
         "who we cover is fixed - follow the brief below, which is rewritten every week from what's rising). %sPrefer people who publish in their "
         "own words (their blog, newsletter, posts, podcast interviews) - those are the only stories we can tell "
         "exactly. %sSkip these people, already covered: %s. Skip big companies, scams, get-rich-quick "
-        "and anyone under 18. Only use URLs that appear in the results.\n\nReturn JSON: {\"topics\": [{\"name\", "
+        "and anyone under 18. Only use URLs that appear in the results. \"product\" is the exact name of the product or company as the results write it, never a description.\n\nReturn JSON: {\"topics\": [{\"name\", "
         "\"product\", \"hook\" (one sentence), \"why\" (one sentence), \"urls\": [..]}]}\n\nRESULTS:\n%s"
         % (n, f"This week's brief: {trends.notes('brief')} " if trends.notes("brief") else "",
            f"Getting attention on similar channels this month (prefer them when well documented): {hot}. " if hot
@@ -83,8 +118,10 @@ def topics(n=8):
     tl = [t for t in (out.get("topics", []) if isinstance(out, dict) else [])
           if isinstance(t, dict) and t.get("name")]
     allowed = {i["url"] for i in items}
-    for t in tl:
-        t["urls"] = [u for u in t.get("urls", []) if u in allowed][:4]
+    for t in tl:  # pages that really name this person come first; a name that stands in no result is made up
+        by_name = [i["url"] for i in items if any(squash(p) in squash(f"{i['title']} {i.get('snippet', '')} {i['url']}")
+                                                  for p in person_names(t["name"]))]
+        t["urls"] = list(dict.fromkeys(by_name + [u for u in t.get("urls", []) if u in allowed]))[:4] if by_name else []
     tl = [t for t in tl if t["urls"]]
     reg = people.load()
     keep = []
@@ -192,11 +229,12 @@ def crawl_own(root, name, product, limit=16):
     return [u for u, _ in ranked if score((u, cands[u])) > 0][:limit]
 
 
-def gather(name, product, max_primary=18, max_reputable=8, max_other=3):
-    """Pages to read, best sources first. Returns {url: {"text", "tier"}}."""
-    found = discover(name, product)
+def gather(name, product, max_primary=18, max_reputable=8, max_other=3, given=()):
+    """Pages to read, best sources first (given: the pages the story was found on). Returns {url: {"text", "tier"}}."""
+    label, names = product, person_names(name)
+    product, name = (labels(product) or [""])[0], names[0]  # (searches want the real name, not the whole label)
+    found = discover(name, product or label)
     pages = {}
-    prod = squash(product)
 
     def add(url, text, tier):
         url = url.split("?")[0].split("#")[0].rstrip("/") if "ycombinator" not in url else url
@@ -205,7 +243,7 @@ def gather(name, product, max_primary=18, max_reputable=8, max_other=3):
         # it must be about THIS person's story: the product is named (a surname alone matched a different
         # "Tony Dinh" talking about home loans), unless it is their own site or their own HN history
         body = squash(text[:60000])
-        about = prod in body or (tier == "primary" and squash(name) in body)
+        about = is_about(text, name, label) or (tier == "primary" and squash(name) in body)
         # a small site must also name the person: a blog about someone else's apps made WITH the product put that
         # stranger's revenue into Base44's file (24 Dec 2026)
         if tier == "other" and squash(name.split()[-1]) not in body:
@@ -230,10 +268,10 @@ def gather(name, product, max_primary=18, max_reputable=8, max_other=3):
     # 2. their own Hacker News comments and posts (first person, dated)
     users = [found["hn"]] if found["hn"] else []
     if not users:
-        authors = search.hn_authors(product)
+        authors = search.hn_authors(product) if product else []
         users = [a for a in dict.fromkeys(authors) if authors.count(a) >= 2][:1]
     for user in users:
-        posts = search.hn_by(user, product.split()[0]) + search.hn_by(user, "")
+        posts = (search.hn_by(user, product.split()[0]) if product else []) + search.hn_by(user, "")
         seen, txt = set(), []
         for x in sorted(posts, key=lambda x: x["date"]):
             if x["url"] not in seen:
@@ -244,11 +282,12 @@ def gather(name, product, max_primary=18, max_reputable=8, max_other=3):
     # 3. interviews and podcasts (their words), incl. YouTube transcripts
     queries = [f"{name} interview", f"{name} podcast {product}", f'"{name}" {product} transcript',
                f"{name} {product} indie hackers", f"{name} {product} starter story", f"{product} founder {name} story"]
+    queries = [re.sub(r"\s+", " ", q).strip() for q in queries]
     results = []
     for q in queries:
         results += search.search(q, 8)
         time.sleep(2)
-    urls = list(dict.fromkeys(found["interviews"] + [r["url"] for r in results]))
+    urls = list(dict.fromkeys(list(given) + found["interviews"] + [r["url"] for r in results]))
     yt = [u for u in urls if re.search(r"youtube\.com/watch|youtu\.be/", u)][:3]
     for u in yt:
         t = search.yt_transcript(u)
@@ -273,7 +312,7 @@ def gather(name, product, max_primary=18, max_reputable=8, max_other=3):
         if n < max_other and add(u, search.read(u), "other"):
             n += 1
         time.sleep(1)
-    w = search.wiki(name) or search.wiki(product)
+    w = search.wiki(name) or (search.wiki(product) if product else "")
     if w:
         add(f"https://en.wikipedia.org/wiki/{(name if search.wiki(name) else product).replace(' ', '_')}", w,
             "reputable")
@@ -312,7 +351,7 @@ def extract(name, product, url, page, chunk=12000):
     text = page["text"]
     limit = 8 if page["tier"] == "primary" else 3
     pieces = [text[i:i + chunk] for i in range(0, min(len(text), chunk * limit), chunk)] or [text]
-    keys = [k.lower() for k in (name.split()[-1], product.split()[0]) if len(k) > 2]
+    keys = [k.lower() for k in (person_names(name)[0].split()[-1], (labels(product) or product.split() or [""])[0].split()[0]) if len(k) > 2]
     if page["tier"] != "primary":
         pieces = [p for i, p in enumerate(pieces) if i == 0 or any(k in p.lower() for k in keys)]
     out, page_date = [], ""
@@ -355,10 +394,18 @@ def words(text):
     return set(w for w in re.findall(r"[a-z]{4,}", (text or "").lower()))
 
 
-def ledger(claims):
-    """Merge near-duplicates (same numbers and similar wording; the better source wins and records the others as
+UNITS = {"million", "billion", "thousand", "hundred", "dollars", "percent", "about", "over", "more", "than", "with", "from",
+         "that", "this", "were", "have", "been", "their", "them", "they", "into", "after", "before", "which", "when"}
+
+
+def ledger(claims, about=""):
+    """Merge near-duplicates (the same figures and similar wording; the better source wins and records the others as
     support), then mark claims 'strong' only if their source is primary/reputable or a primary/reputable claim
-    reports the same number."""
+    reports the same figure about the same thing (not just the same number: "15 users" says nothing about "15
+    employees"). Claims with different figures are never merged, however alike they sound ("$1 million in 2025" /
+    "$5 million in 2025"): that is a conflict, and both must stay visible. about: the names in the story, which
+    stand in every claim and prove nothing."""
+    common = UNITS | words(about)
     claims.sort(key=lambda c: (TIER_RANK.get(c["source"], 3), not c.get("first_person")))
     kept = []
     for c in claims:
@@ -367,7 +414,7 @@ def ledger(claims):
         for k in kept:
             kn = k["_n"]
             sim = len(cw & k["_w"]) / max(1, len(cw | k["_w"]))
-            if (cn and cn == kn and sim > 0.3) or sim > 0.75:
+            if numbers(c.get("claim")) == numbers(k.get("claim")) and ((cn and cn == kn and sim > 0.3) or sim > 0.75):
                 dup = k
                 break
         if dup:
@@ -375,12 +422,12 @@ def ledger(claims):
         else:
             c["_n"], c["_w"] = cn, cw
             kept.append(c)
-    good_nums = set()
+    good = [c for c in kept if c["source"] in ("primary", "reputable")]
     for c in kept:
-        if c["source"] in ("primary", "reputable"):
-            good_nums |= c["_n"]
+        mine = numbers(c.get("claim"))  # (years and small counts are never in it)
+        c["strong"] = c["source"] in ("primary", "reputable") or any(
+            mine and mine <= g["_n"] and (c["_w"] & g["_w"]) - common for g in good)
     for c in kept:
-        c["strong"] = c["source"] in ("primary", "reputable") or bool(c["_n"] & good_nums)
         c.pop("_n", None)
         c.pop("_w", None)
     return kept
@@ -503,12 +550,12 @@ def deepen(name, product, gaps, pages, per_gap=3):
             next((v for k, v in GAP_QUERIES.items() if any(w in g for w in k.split()[-2:])), [])
         n = 0
         for q in qs:
-            for r in search.search(q.format(name=name, product=product, year=yr), 6):
+            for r in search.search(q.format(name=person_names(name)[0], product=(labels(product) or [""])[0], year=yr), 6):
                 u = r["url"]
                 if n >= per_gap or u in pages or FARMS.search(u) or SOCIAL.search(u) or re.search(r"youtu", u):
                     continue
                 t = search.read(u)
-                if len(t) > 600 and mostly_english(t) and squash(product) in squash(t):
+                if len(t) > 600 and mostly_english(t) and is_about(t, name, product):
                     tier = "reputable" if REPUTABLE.search(u) else "other"
                     pages[u] = {"text": t, "tier": tier}
                     n += 1
@@ -519,6 +566,15 @@ def deepen(name, product, gaps, pages, per_gap=3):
     return added
 
 
+def story_pages(slug):
+    """The pages this story was found on (kept by the conductor): they are read first, they started it."""
+    try:
+        v = json.load(open(os.path.join(ROOT, "data", "state.json"), encoding="utf-8"))["videos"].get(slug) or {}
+    except (OSError, ValueError, KeyError):
+        return []
+    return [u for u in v.get("topic_urls") or [] if isinstance(u, str) and u.startswith("http")]
+
+
 def dossier(name, product, slug, deepen_gaps=False):
     """Pages read and facts extracted are saved as they go (research_progress.json), so when the free AIs run out
     the next try continues with the pages not yet done instead of starting over."""
@@ -526,10 +582,10 @@ def dossier(name, product, slug, deepen_gaps=False):
     os.makedirs(d, exist_ok=True)
     prog_p = os.path.join(d, "research_progress.json")
     prog = json.load(open(prog_p, encoding="utf-8")) if os.path.exists(prog_p) else {}
-    if prog.get("who") != [name, product] or prog.get("version") != 2:
-        prog = {"who": [name, product], "version": 2}
+    if prog.get("who") != [name, product] or prog.get("version") != 3:
+        prog = {"who": [name, product], "version": 3}
     if not prog.get("pages"):
-        prog["pages"] = gather(name, product)
+        prog["pages"] = gather(name, product, given=story_pages(slug))
         json.dump(prog, open(prog_p, "w", encoding="utf-8"), ensure_ascii=False)
     pages = prog["pages"]
     if deepen_gaps and not prog.get("deepened"):
@@ -563,7 +619,7 @@ def dossier(name, product, slug, deepen_gaps=False):
             c["first_person"] = False
         if c["source"] == "primary" and c.get("speaker") == "other":
             c["source"] = "other"
-    claims = ledger(claims)
+    claims = ledger(claims, f"{name} {product}")
     for i, c in enumerate(claims, 1):
         c["id"] = f"C{i:03d}"
     if "sheets" not in prog:

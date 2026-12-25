@@ -42,7 +42,8 @@ LOOPS = {
     "abtest.yml": (50, "the daily thumbnail/title tests and reach numbers", "nothing"),
     "builder.yml": (50, "the daily builder", "nothing"),
     "housekeeping.yml": (50, "the daily clean-up", "nothing"),
-    "conductor.yml": (3, "the conductor (the studio's manager)",
+    # (GitHub starts it only every 4 to 8 hours, not every 10 minutes: 3 hours gave false alarms, 22 Dec 2026)
+    "conductor.yml": (14, "the conductor (the studio's manager)",
                            "if this stays, open GitHub > Actions and press 'Enable workflow' on any workflow that "
                            "shows as disabled"),
 }

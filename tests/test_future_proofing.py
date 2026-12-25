@@ -160,7 +160,7 @@ def test_research_topics_skip_covered_people_and_duplicates(monkeypatch, tmp_pat
     monkeypatch.setattr(research, "ROOT", str(tmp_path))
     monkeypatch.setattr(research.time, "sleep", lambda s: None)
     monkeypatch.setattr(trends, "notes", lambda k: "")
-    monkeypatch.setattr(search, "search", lambda q, n: [{"title": "t", "url": f"https://u/{q[:3]}", "snippet": ""}])
+    monkeypatch.setattr(search, "search", lambda q, n: [{"title": "Tony Dinh, Ben Cera, Danny Postma", "url": f"https://u/{q[:3]}", "snippet": ""}])
     monkeypatch.setattr(search, "hn", lambda q, n: [])
     seen = {}
 

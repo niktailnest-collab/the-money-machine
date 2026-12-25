@@ -1,0 +1,82 @@
+"""The story checker: a page belongs to a story by its real names, and a figure is only backed by the same figure about the same thing."""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from studio import research as R, search  # noqa: E402
+
+TEXT = "An interview about running nine AI agents. " + "The revenue grew month after month and the agents did the work. " * 30
+
+
+def claim(text, source="reputable", url="a", **k):
+    return dict(claim=text, quote=text, source=source, url=url, phase="now", kind="event", date="2026-05", **k)
+
+
+def test_loose_labels_name_the_real_product():
+    assert R.labels("DataFast & AI-Powered Micro-Apps") == ["DataFast"]
+    assert R.labels("AI-Agent Driven Org (Slack AI Workforce)") == []
+    assert R.labels("ICM Architect Folder / Ace Surfaces Brand Agent")[0] == "ICM Architect Folder"
+    for real in ("Base44", "Photo AI", "TypingMind", "Polsia", "AiFA Labs"):
+        assert R.labels(real) == [real]
+
+
+def test_pages_about_the_story_are_kept_whatever_the_label():
+    assert R.is_about("Kenshi Arasaki. " + TEXT, "Kenshi Arasaki", "AI-Agent Driven Org (Slack AI Workforce)")
+    assert R.is_about("How DataFast grew. " + TEXT, "Marc Lou", "DataFast & AI-Powered Micro-Apps")
+    assert R.is_about("Today on Henry SaaS. " + TEXT, "Henry (Henry SaaS)", "SaaS Scaling Playbook & Exit")
+
+
+def test_a_namesake_or_a_stranger_is_still_refused():
+    assert not R.is_about("Tony Dinh helps families with home loans. " * 30, "Tony Dinh", "TypingMind")
+    assert not R.is_about("Kenshi Arasaki won the judo final. " * 30, "Kenshi Arasaki", "AI-Agent Driven Org (Slack AI Workforce)")
+    assert not R.is_about(TEXT, "Henry (Henry SaaS)", "SaaS Scaling Playbook & Exit")
+
+
+def test_different_figures_are_never_merged():
+    out = R.ledger([claim("Revenue was $1 million in 2025", "primary"), claim("Revenue was $5 million in 2025", "reputable", "b")])
+    assert len(out) == 2
+
+
+def test_the_same_figure_in_other_words_is_merged():
+    out = R.ledger([claim("Base44 was sold to Wix for $80 million in cash"), claim("Wix paid 80 million dollars to buy Base44 in cash", url="b")])
+    assert len(out) == 1 and out[0]["also"] == ["b"]
+
+
+def test_a_shared_number_alone_backs_nothing():
+    for good, weak in (("He got 15 users on launch day", "The company employs 15 people in Tel Aviv"),
+                       ("Base44 has 400,000 customers", "The Base44 video had 400,000 views"),
+                       ("Revenue was $80 million", "He turned down an $80 million offer")):
+        out = R.ledger([claim(good, "primary"), claim(weak, "other", "b")], "Maor Shlomo Base44")
+        assert [c["strong"] for c in out if c["url"] == "b"] == [False], weak
+    out = R.ledger([claim("Monthly revenue reached $30,000 in May", "primary"), claim("By May the app had monthly revenue of $30K, says a blog", "other", "b")])
+    assert all(c["strong"] for c in out)
+
+
+def test_the_story_s_own_pages_are_read(monkeypatch):
+    monkeypatch.setattr(R, "discover", lambda n, p: {"own": [], "hn": "", "interviews": []})
+    monkeypatch.setattr(R.time, "sleep", lambda s: None)
+    for f in ("search", "hn_by", "hn_authors"):
+        monkeypatch.setattr(search, f, lambda *a, **k: [])
+    monkeypatch.setattr(search, "wiki", lambda *a: "")
+    monkeypatch.setattr(search, "read", lambda u, *a: "Kenshi Arasaki. " + TEXT)
+    out = R.gather("Kenshi Arasaki", "AI-Agent Driven Org (Slack AI Workforce)", given=["https://example.com/interview"])
+    assert list(out) == ["https://example.com/interview"]
+
+
+def test_a_name_in_no_result_is_dropped_and_real_pages_come_first(monkeypatch, tmp_path):
+    from studio import ai, people, trends, variety
+    monkeypatch.setattr(R, "ROOT", str(tmp_path))
+    monkeypatch.setattr(R.time, "sleep", lambda s: None)
+    monkeypatch.setattr(variety, "load_ledger", lambda *a: {"videos": []})
+    monkeypatch.setattr(people, "names_to_skip", lambda *a: [])
+    monkeypatch.setattr(people, "load", lambda *a: {"people": []})
+    monkeypatch.setattr(people, "check", lambda *a, **k: (True, ""))
+    monkeypatch.setattr(trends, "notes", lambda k: "")
+    monkeypatch.setattr(search, "hn", lambda *a: [])
+    monkeypatch.setattr(search, "search", lambda *a: [dict(title="Allie Miller on agents", url="https://a.com/1", snippet=""),
+                                                     dict(title="How Liam Dunne built ListMint", url="https://b.com/2", snippet="")])
+    monkeypatch.setattr(ai, "generate", lambda *a, **k: {"topics": [
+        {"name": "Liam Dunne", "product": "ListMint", "hook": "", "urls": ["https://a.com/1"]},
+        {"name": "Made Up", "product": "Nothing", "hook": "", "urls": ["https://a.com/1"]}]})
+    got = R.topics()["topics"]
+    assert [t["name"] for t in got] == ["Liam Dunne"] and got[0]["urls"][0] == "https://b.com/2"
