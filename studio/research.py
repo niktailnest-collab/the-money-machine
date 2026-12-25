@@ -54,6 +54,27 @@ def person_names(name):
     return [p for p in parts if len(p.split()) > 1] or [(name or "").strip()]
 
 
+def names_person(text, name):
+    """The person stands in this text: the full name, or a surname long enough not to hide in other words ("Lou" is
+    in every "cloud", which let a computer-repair firm called DataFast into Marc Lou's story, 25 Dec 2026)."""
+    for n in person_names(name):
+        last = n.split()[-1]
+        if squash(n) in squash(text) or (len(last) >= 5 and re.search(rf"\b{re.escape(last)}\b", text, re.I)):
+            return True
+    return False
+
+
+def really_theirs(root, name):
+    """A site with the product's name may be another company's. It is theirs when the address carries the person's
+    name or the site itself names the person."""
+    if any(squash(n) in squash(urlparse(root).netloc) for n in person_names(name)):
+        return True
+    for u in (root, root + "/about", root + "/blog"):
+        if names_person(search.read(u), name) or any(names_person(f"{a} {x}".replace("-", " "), name) for x, a in search.links(u)):
+            return True
+    return False
+
+
 def is_about(text, name, product):
     """The page names the product, or - when the label names no product - the person in full, in a business story."""
     body, real = squash(text[:60000]), labels(product)
@@ -200,14 +221,6 @@ def discover(name, product):
     return found
 
 
-def own_domain(url, name, product, own_roots):
-    host = urlparse(url).netloc.replace("www.", "").lower()
-    if any(host == urlparse(r).netloc.replace("www.", "").lower() for r in own_roots):
-        return True
-    sq = squash(host.split(".")[0] if not host.startswith("news.") else host.split(".")[1])
-    return bool(sq) and (sq in (squash(name), squash(product)) or squash(name.split()[-1]) in sq and len(sq) < 20)
-
-
 def crawl_own(root, name, product, limit=16):
     """The best pages of a founder's own site: index pages + sitemap, ranked by story keywords."""
     cands = {}
@@ -246,7 +259,7 @@ def gather(name, product, max_primary=18, max_reputable=8, max_other=3, given=()
         about = is_about(text, name, label) or (tier == "primary" and squash(name) in body)
         # a small site must also name the person: a blog about someone else's apps made WITH the product put that
         # stranger's revenue into Base44's file (24 Dec 2026)
-        if tier == "other" and squash(name.split()[-1]) not in body:
+        if tier == "other" and not names_person(text[:60000], name):
             about = False
         if len(text) > 600 and mostly_english(text) and about and url not in pages:
             pages[url] = {"text": text, "tier": tier}
@@ -254,8 +267,13 @@ def gather(name, product, max_primary=18, max_reputable=8, max_other=3, given=()
         return False
 
     # 1. their own site(s)
-    roots = list(dict.fromkeys(f"{urlparse(u).scheme}://{urlparse(u).netloc}" for u in found["own"]))
-    primary_urls = list(found["own"])
+    root_of = lambda u: f"{urlparse(u).scheme}://{urlparse(u).netloc}"  # noqa: E731
+    roots = list(dict.fromkeys(root_of(u) for u in found["own"]))
+    strangers = {r for r in roots if not really_theirs(r, name)}
+    if strangers:
+        print(f"[research] same name, not shown to be {name}'s: {', '.join(sorted(strangers))}", flush=True)
+    roots = [r for r in roots if r not in strangers]
+    primary_urls = [u for u in found["own"] if root_of(u) in roots]
     for r in roots[:4]:
         primary_urls += crawl_own(r, name, product)
     n_primary = 0
@@ -269,7 +287,11 @@ def gather(name, product, max_primary=18, max_reputable=8, max_other=3, given=()
     users = [found["hn"]] if found["hn"] else []
     if not users:
         authors = search.hn_authors(product) if product else []
-        users = [a for a in dict.fromkeys(authors) if authors.count(a) >= 2][:1]
+        # (who posts about a product often is mostly not its maker: the account must carry the person's name)
+        parts = [squash(w) for n in names for w in n.split() if len(w) >= 3]
+        users = [a for a in dict.fromkeys(authors) if authors.count(a) >= 2 and
+                 (squash(name) in squash(a) or sum(w in squash(a) for w in parts) >= 2 or
+                  any(len(w) >= 5 and w in squash(a) for w in parts))][:1]
     for user in users:
         posts = (search.hn_by(user, product.split()[0]) if product else []) + search.hn_by(user, "")
         seen, txt = set(), []
@@ -297,7 +319,7 @@ def gather(name, product, max_primary=18, max_reputable=8, max_other=3, given=()
     rest = [u for u in urls if u not in pages and not FARMS.search(u) and not SOCIAL.search(u)
             and not re.search(r"youtube\.com|youtu\.be", u)]
     rep = [u for u in rest if REPUTABLE.search(u)]
-    own = [u for u in rest if own_domain(u, name, product, roots)]
+    own = [u for u in rest if root_of(u) in roots or any(squash(n) in squash(urlparse(u).netloc) for n in names)]
     other = [u for u in rest if u not in rep and u not in own]
     for u in own:
         if n_primary < max_primary and add(u, search.read(u), "primary"):
@@ -582,8 +604,8 @@ def dossier(name, product, slug, deepen_gaps=False):
     os.makedirs(d, exist_ok=True)
     prog_p = os.path.join(d, "research_progress.json")
     prog = json.load(open(prog_p, encoding="utf-8")) if os.path.exists(prog_p) else {}
-    if prog.get("who") != [name, product] or prog.get("version") != 3:
-        prog = {"who": [name, product], "version": 3}
+    if prog.get("who") != [name, product] or prog.get("version") != 4:
+        prog = {"who": [name, product], "version": 4}
     if not prog.get("pages"):
         prog["pages"] = gather(name, product, given=story_pages(slug))
         json.dump(prog, open(prog_p, "w", encoding="utf-8"), ensure_ascii=False)

@@ -63,6 +63,35 @@ def test_the_story_s_own_pages_are_read(monkeypatch):
     assert list(out) == ["https://example.com/interview"]
 
 
+def fake_web(monkeypatch, pages, own=(), found=(), authors=()):
+    monkeypatch.setattr(R, "discover", lambda n, p: {"own": list(own), "hn": "", "interviews": []})
+    monkeypatch.setattr(R.time, "sleep", lambda s: None)
+    monkeypatch.setattr(search, "search", lambda *a, **k: [dict(title="", url=u, snippet="") for u in found])
+    monkeypatch.setattr(search, "hn_by", lambda *a, **k: [dict(url="https://hn/1", date="2026-01-01", text="DataFast " * 200)])
+    monkeypatch.setattr(search, "hn_authors", lambda *a, **k: list(authors))
+    monkeypatch.setattr(search, "wiki", lambda *a: "")
+    monkeypatch.setattr(search, "links", lambda u: [])
+    monkeypatch.setattr(search, "sitemap", lambda u: [])
+    monkeypatch.setattr(search, "read", lambda u, *a: pages.get(u, ""))
+
+
+def test_another_company_with_the_same_name_stays_out(monkeypatch):
+    repair = "DataFast offers cloud services, backup and computer repair in Ohio. " * 30
+    real = "DataFast is web analytics made by Marc Lou. " * 30
+    pages = {"https://datafast.net": repair, "https://datafast.net/about": repair, "https://datafast.net/blogs": repair,
+             "https://datafa.st": real, "https://smallblog.com/x": repair}
+    fake_web(monkeypatch, pages, own=["https://datafast.net/blogs", "https://datafa.st"], found=["https://datafast.net/about", "https://smallblog.com/x"])
+    out = R.gather("Marc Lou", "DataFast & AI-Powered Micro-Apps")
+    assert list(out) == ["https://datafa.st"] and out["https://datafa.st"]["tier"] == "primary"
+
+
+def test_a_frequent_poster_is_not_the_founder(monkeypatch):
+    fake_web(monkeypatch, {}, authors=["ingve"] * 5)
+    assert not R.gather("Marc Lou", "DataFast")
+    fake_web(monkeypatch, {}, authors=["marclou"] * 3)
+    assert len(R.gather("Marc Lou", "DataFast")) == 1
+
+
 def test_a_name_in_no_result_is_dropped_and_real_pages_come_first(monkeypatch, tmp_path):
     from studio import ai, people, trends, variety
     monkeypatch.setattr(R, "ROOT", str(tmp_path))
