@@ -156,8 +156,9 @@ if A.gpu:
         if ds:
             for d in p.devices: d.use = d.type == kind
             Y.device = "GPU"; print("rendering on", kind, [d.name for d in ds]); break
-    try: Y.denoiser = "OPTIX" if p.compute_device_type == "OPTIX" else "OPENIMAGEDENOISE"
-    except Exception as e: print(e)
+Y.denoiser = "OPENIMAGEDENOISE"  # Kaggle's machines lack the OptiX denoiser
+try: Y.denoising_use_gpu = A.gpu
+except Exception as e: print(e)
 os.makedirs(A.out, exist_ok=True)
 if A.shot in ("pour", "left"):
     import numpy as np; SIM = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"sim_{A.shot}.npz"); N = LEN if A.shot == "pour" else 100

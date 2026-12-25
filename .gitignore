@@ -4,3 +4,4 @@ __pycache__/
 .env
 tools/
 data/study/transcripts.json
+__pycache__/
