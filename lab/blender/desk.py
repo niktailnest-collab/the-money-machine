@@ -4,7 +4,7 @@ Room rules: window on the left, 50-85 mm lens, shallow focus, one slow camera mo
 import argparse, glob, math, os, random, sys, time, bpy, cv2, numpy as np
 from mathutils import Vector
 P = argparse.ArgumentParser(); P.add_argument("shot"); P.add_argument("out"); P.add_argument("--room", required=True); P.add_argument("--w", type=int, default=1920); P.add_argument("--h", type=int, default=1080); P.add_argument("--spp", type=int, default=110); P.add_argument("--f", default=""); P.add_argument("--gpu", action="store_true"); P.add_argument("--part", default="0/1"); P.add_argument("--len", type=int, default=0); P.add_argument("--time", default=""); A = P.parse_args()
-LEN = A.len or dict(faces=84, fifteen=96, ads=150, box=150, crowd=140)[A.shot]; DAY = A.time or dict(faces="dawn", fifteen="dawn", ads="dawn", box="morning", crowd="morning")[A.shot]; random.seed(3); RM = A.room
+LEN = A.len or dict(faces=72, fifteen=70, ads=158, box=160, crowd=120)[A.shot]; DAY = A.time or dict(faces="dawn", fifteen="dawn", ads="dawn", box="morning", crowd="morning")[A.shot]; random.seed(3); RM = A.room
 bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; C = S.collection; S.render.fps = 24; S.frame_start = 1; S.frame_end = LEN
 def mat(n, col=(.8, .8, .8), rough=.5, metal=0., trans=0., coat=0., emit=0., tex=None, img=None, scale=1.):
     m = bpy.data.materials.new(n); m.use_nodes = True; N = m.node_tree; b = N.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (*col, 1); b.inputs["Roughness"].default_value = rough; b.inputs["Metallic"].default_value = metal; b.inputs["Transmission Weight"].default_value = trans; b.inputs["Coat Weight"].default_value = coat
@@ -65,7 +65,7 @@ def laptop():
         for c in range(13): box(LX - 1.44 + c * .24, LY - .19 + r * .215, .158, .205, .18, .016, kc, .008, 2)
     box(LX, LY - .78, .143, 1.15, .72, .006, mat("pad", (.52, .53, .54), .3, .9), .01)
     lid = bpy.data.objects.new("lid", None); C.objects.link(lid); lid.location = (LX, LY + 1.17, .15); L_ = box(0, 0, 0, 3.5, .07, 2.3, AL, .03); L_.location = (0, .035, 1.15); L_.parent = lid; bz = box(0, 0, 0, 3.44, .012, 2.24, mat("bezel", (.008, .008, .01), .15, coat=.6), .02); bz.location = (0, -.004, 1.15); bz.parent = lid
-    sm = bpy.data.materials.new("screen"); sm.use_nodes = True; n = sm.node_tree; b = n.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (.01, .01, .01, 1); b.inputs["Roughness"].default_value = .16; t = n.nodes.new("ShaderNodeTexImage"); v = f"{RM}/screen.mp4"
+    sm = bpy.data.materials.new("screen"); sm.use_nodes = True; n = sm.node_tree; b = n.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (.01, .01, .01, 1); b.inputs["Roughness"].default_value = .3; b.inputs["Specular IOR Level"].default_value = .12; t = n.nodes.new("ShaderNodeTexImage"); v = f"{RM}/screen.mp4"
     if A.shot == "box" and os.path.exists(v): t.image = bpy.data.images.load(v); t.image.source = "MOVIE"; t.image_user.frame_duration = 400; t.image_user.use_auto_refresh = True; t.image_user.frame_start = 1
     else: t.image = bpy.data.images.load(f"{RM}/screen.png")
     n.links.new(t.outputs[0], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = .5 if dawn else 1.0
@@ -95,15 +95,15 @@ if A.shot in ("faces", "fifteen"):
     else: cam([(1, (.6, -7.4, 1.7), (.1, 0, .62)), (LEN, (1.3, -12.2, 3.7), (.1, .7, .5))], [(1, (.1, -.5, .6)), (LEN, (.1, 0, .6))], 62, 1.6)
 elif A.shot == "ads":
     TO = mat("orange", (1., .19, .018), .3, .25, coat=.5); bpy.ops.mesh.primitive_cylinder_add(vertices=72, radius=.36, depth=.075); o = bpy.context.object; b = o.modifiers.new("b", "BEVEL"); b.width = .016; b.segments = 3; b.limit_method = "ANGLE"; bpy.ops.object.modifier_apply(modifier="b"); smooth(o); TK = o.data; TK.materials.append(TO); bpy.data.objects.remove(o); R = .36; EDGE = 8.47
-    for k in range(9):  # coins roll the length of the desk and drop off the end
-        o = bpy.data.objects.new("c", TK); C.objects.link(o); o.rotation_mode = "XYZ"; y = random.uniform(-.55, .35); f0 = -34 + k * 17; v = 6.2 / 46; x0 = EDGE - 6.2; tilt = random.uniform(-.05, .05)
-        for f in range(max(1, f0), min(LEN, f0 + 74) + 1):
+    for k in range(7):  # coins roll the length of the desk and drop off the end; the last goes on the word "nothing", then the desk is empty
+        o = bpy.data.objects.new("c", TK); C.objects.link(o); o.rotation_mode = "XYZ"; y = random.uniform(-.55, .35); f0 = 94 - 46 - k * 15; v = 6.2 / 46; x0 = EDGE - 6.2; tilt = random.uniform(-.05, .05)
+        for f in range(max(-12, f0), min(LEN, f0 + 74) + 1):
             u = f - f0; x = x0 + v * u
             if x <= EDGE: p = (x, y + tilt * u * .02, R); a = (x - x0) / R; r = (math.pi / 2 + tilt, a, 0)
             else: t = (x - EDGE) / v / 24; p = (EDGE + (x - EDGE) * .8, y, R - 49 * t * t * 1.0); r = (math.pi / 2 + tilt, (EDGE - x0) / R + t * 9, 0)
             o.location = p; o.rotation_euler = r; o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_euler", frame=f)
     cam([(1, (4.6, -5.3, 1.75), (6.6, .1, .3)), (LEN, (7.0, -5.6, 2.05), (8.2, 0, .05))], [(1, (6.4, -.35, .35)), (LEN, (8.3, -.3, .3))], 62, 1.4)
-elif A.shot == "box": cam([(1, (2.3, -4.9, 2.65), (.15, 3.0, 1.0)), (LEN, (.35, .55, 1.62), (LX + .02, LY + 1.6, 1.30))], [(1, (-.1, 3.7, 1.2)), (LEN, (-.1, 3.8, 1.3))], 50, 2.4)
+elif A.shot == "box": cam([(1, (2.3, -4.9, 2.65), (.15, 3.0, 1.0)), (100, (.02, 1.95, 1.42), (LX - .06, LY + 1.5, 1.27)), (LEN, (-.10, 2.15, 1.38), (LX - .10, LY + 1.5, 1.27))], [(1, (-.1, 3.7, 1.2)), (100, (-.1, 3.95, 1.3)), (LEN, (-.1, 3.95, 1.3))], 50, 2.4)
 elif A.shot == "crowd":  # 500 card people, each for 20 users: 10,000
     pl = []; r = random.Random(5); row = 0; y = -2.25
     while len(pl) < 500 and y < 4.9:
