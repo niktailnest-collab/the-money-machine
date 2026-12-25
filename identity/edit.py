@@ -9,7 +9,7 @@ for i, s in enumerate(S):
     if "--reuse" in sys.argv and os.path.exists(o) and not s.get("redo"): continue
     if s.get("smooth"):  # slow a short clip without stutter: new in-between frames
         m = f"{WK}/{i:02d}_slow.mp4"; sh("ffmpeg", "-v", "error", "-y", "-ss", s.get("start", 0), "-i", src, "-vf", f"setpts=PTS/{s['speed']},minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1", "-an", "-c:v", "libx264", "-crf", 12, "-preset", "veryfast", "-pix_fmt", "yuv420p", m); src = m; s = s | dict(start=0, speed=1)
-    sh(sys.executable, H_ + "/finish.py", src, o, "--time", s["time"], "--dur", n / FPS, "--start", s.get("start", 0), "--speed", s.get("speed", 1), "--zoom", s.get("zoom", "1:1"), "--shift", s.get("shift", "0:0"), "--strength", s.get("strength", .8), "--soft", s.get("soft", 0))
+    sh(sys.executable, H_ + "/finish.py", src, o, "--time", s["time"], "--dur", n / FPS, "--start", s.get("start", 0), "--speed", s.get("speed", 1), "--zoom", s.get("zoom", "1:1"), "--shift", s.get("shift", "0:0"), "--strength", s.get("strength", .8), "--soft", s.get("soft", 0), "--white", s.get("white", 0))
 open(WK + "/l.txt", "w").write("".join(f"file '{i:02d}.mp4'\n" for i in range(len(S)))); sh("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", 0, "-i", WK + "/l.txt", "-c", "copy", WK + "/pic.mp4")
 # ---- words: one place, two sizes, one way in
 fb, fs = ImageFont.truetype(F, T["statement_px"]), ImageFont.truetype(F, T["note_px"]); E = []
@@ -18,7 +18,7 @@ def under(t0, t1, box):
     x0, y0, x1, y1 = box; o = []
     for t in np.linspace(t0 + .15, t1 - .15, 4):
         b = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.2f}", "-i", WK + "/pic.mp4", "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True).stdout; o.append(np.frombuffer(b, "u1").reshape(H, W)[y0:y1, x0:x1].mean())
-    return "#1a1b1d" if min(o) > 150 else "#ffffff"
+    return "#1a1b1d" if min(o) > 138 else "#ffffff"
 def layer(draw, col="#ffffff"):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = Image.new("L", (W, H), 0); draw(ImageDraw.Draw(im), col); d2 = ImageDraw.Draw(sd); draw(d2, 255); k = (0 if col != "#ffffff" else 1) * np.array(sd.filter(ImageFilter.GaussianBlur(26))).astype("f4") / 255 * .62 + (0 if col != "#ffffff" else 1) * np.array(sd.filter(ImageFilter.GaussianBlur(5))).astype("f4") / 255 * .22; a = np.array(im).astype("f4") / 255; return a[..., :3], a[..., 3], np.clip(k, 0, .7)
 L = []

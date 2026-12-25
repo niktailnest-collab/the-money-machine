@@ -1,7 +1,7 @@
 {"version":1,"idea":"One place, one light. Every film happens at one oak desk under one window; every tool delivers into that room.",
 "light":{"dawn":{"L":40,"a":1,"b":-5,"use":"doubt, risk, being alone"},"morning":{"L":66,"a":2,"b":7,"use":"ideas, people arriving, success"},"evening":{"L":46,"a":5,"b":14,"use":"reckoning, what it cost, endings"}},
 "colour":{"accent":"#ff5a14","accent_means":"money, or the one thing that matters in the shot","ink":"#141516","paper":"#f1eee8","max_chroma":34},
-"type":{"family":"Mona Sans","statement_px":118,"note_px":28,"left_px":120,"statement_bottom_px":196,"note_bottom_px":74,"in_frames":9,"rise_px":10,"max_words":7,"one_at_a_time":true,"on_bright":"ink","on_dark":"white"},
+"type":{"family":"Mona Sans","statement_px":118,"note_px":28,"left_px":120,"statement_bottom_px":196,"note_bottom_px":74,"in_frames":9,"rise_px":10,"max_words":7,"one_at_a_time":true,"on_bright":"ink","on_dark":"white","clear_place":"a statement needs quiet picture behind it: compose the shot for it, do not dim the shot"},
 "camera":{"lens_mm":[50,85],"moves_per_shot":1,"in_means":"closer to the person","out_means":"seeing the size of something"},
 "cut":{"min_s":2.4,"max_s":7.5,"transition":"straight cut on a spoken word","max_light_jump":15,"max_colour_jump":11,"time_of_day_changes_per_minute":2},
 "sound":{"lufs":-14.5,"music_under_voice_db":-19,"one_score_per_film":true,"effects":"only for things seen touching something"},

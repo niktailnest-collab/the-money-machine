@@ -105,19 +105,19 @@ elif A.shot == "ads":
     cam([(1, (4.6, -5.3, 1.75), (6.6, .1, .3)), (LEN, (7.0, -5.6, 2.05), (8.2, 0, .05))], [(1, (6.4, -.35, .35)), (LEN, (8.3, -.3, .3))], 62, 1.4)
 elif A.shot == "box": cam([(1, (2.3, -4.9, 2.65), (.15, 3.0, 1.0)), (100, (.02, 1.95, 1.42), (LX - .06, LY + 1.5, 1.27)), (LEN, (-.10, 2.15, 1.38), (LX - .10, LY + 1.5, 1.27))], [(1, (-.1, 3.7, 1.2)), (100, (-.1, 3.95, 1.3)), (LEN, (-.1, 3.95, 1.3))], 50, 2.4)
 elif A.shot == "crowd":  # 500 card people, each for 20 users: 10,000
-    pl = []; r = random.Random(5); row = 0; y = -2.25
+    pl = []; r = random.Random(5); row = 0; y = -1.2  # clear wood in front: the number stands there
     while len(pl) < 500 and y < 4.9:
         x = -7.9 + (row % 2) * .17
         while x < 7.9:
             q = (x + r.uniform(-.06, .06), y + r.uniform(-.05, .05))
             if not (abs(q[0] - LX) < 1.95 and 1.25 < q[1] < 4.3) and not (math.hypot(q[0] - 4.1, q[1] - 1.9) < .75) and not (math.hypot(q[0] + 5.6, q[1] - 4.) < 1.0): pl.append(q)
-            x += .335
-        y += .43; row += 1
+            x += .305
+        y += .38; row += 1
     print("places", len(pl)); r.shuffle(pl); pl = pl[:500]; pl.sort(key=lambda q: math.hypot(q[0] - LX, (q[1] - 1.2) * 1.4) + r.uniform(0, .7))
     for k, (x, y) in enumerate(pl):
         o = stand(ST[r.randrange(len(ST))], x, y, r.uniform(-.25, .25), .74); f0 = 4 + (k / 500) ** .62 * (LEN * .62); z = o.location.z
         for f, dz, s in ((1, 0, 0.), (f0, 0, 0.), (f0 + 4, .10, .80), (f0 + 7, 0, .74)): o.location.z = z + dz; o.scale = (s,) * 3; o.keyframe_insert("location", frame=f); o.keyframe_insert("scale", frame=f)
-    cam([(1, (-1.2, -7.6, 1.45), (-.1, 1.6, .8)), (LEN, (1.4, -12.8, 5.2), (0, 1.1, .35))], [(1, (-.1, .2, .5)), (LEN, (0, -.6, .4))], 48, 1.8)
+    cam([(1, (-1.2, -7.6, 1.45), (-.1, 1.6, .8)), (LEN, (1.4, -12.8, 5.2), (0, .8, .3))], [(1, (-.1, .2, .5)), (LEN, (0, -.6, .4))], 48, 1.8)
 R_ = S.render; R_.engine = "CYCLES"; R_.resolution_x = A.w; R_.resolution_y = A.h; Y = S.cycles; Y.samples = A.spp; Y.use_adaptive_sampling = True; Y.adaptive_threshold = .025; Y.use_denoising = True; Y.denoiser = "OPENIMAGEDENOISE"; Y.max_bounces = 7; Y.sample_clamp_indirect = 6; Y.caustics_refractive = False; Y.caustics_reflective = False
 R_.use_motion_blur = True; R_.motion_blur_shutter = .5; R_.use_persistent_data = True; R_.image_settings.file_format = "JPEG"; R_.image_settings.quality = 96; S.view_settings.view_transform = "AgX"; S.view_settings.look = "AgX - Medium High Contrast"; S.view_settings.exposure = .1
 if A.gpu:

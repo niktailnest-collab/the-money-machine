@@ -27,7 +27,7 @@
   "checked": "2026-12-25",
   "restrictions": "not resold or shared as a stand-alone file",
   "expires": null,
-  "used_in": "lab/five looks, mixed film"
+  "used_in": "lab/five looks; identity sequence"
  },
  "mixkit-42342": {
   "id": "mixkit-42342",
@@ -43,5 +43,50 @@
   "restrictions": "not resold or shared as a stand-alone file",
   "expires": null,
   "used_in": "lab/five looks"
+ },
+ "polyhaven-oak_veneer_01": {
+  "id": "polyhaven-oak_veneer_01",
+  "kind": "3D asset",
+  "source": "https://polyhaven.com/a/oak_veneer_01",
+  "provider": "Poly Haven",
+  "creator": "Jenelle van Heerden",
+  "licence": "CC0",
+  "licence_url": "https://polyhaven.com/license",
+  "commercial": true,
+  "attribution_required": false,
+  "checked": "2026-12-25",
+  "restrictions": "",
+  "expires": null,
+  "used_in": "desk room"
+ },
+ "polyhaven-lebombo": {
+  "id": "polyhaven-lebombo",
+  "kind": "3D asset",
+  "source": "https://polyhaven.com/a/lebombo",
+  "provider": "Poly Haven",
+  "creator": "Greg Zaal",
+  "licence": "CC0",
+  "licence_url": "https://polyhaven.com/license",
+  "commercial": true,
+  "attribution_required": false,
+  "checked": "2026-12-25",
+  "restrictions": "",
+  "expires": null,
+  "used_in": "desk room"
+ },
+ "polyhaven-potted_plant_04": {
+  "id": "polyhaven-potted_plant_04",
+  "kind": "3D asset",
+  "source": "https://polyhaven.com/a/potted_plant_04",
+  "provider": "Poly Haven",
+  "creator": "James Ray Cock",
+  "licence": "CC0",
+  "licence_url": "https://polyhaven.com/license",
+  "commercial": true,
+  "attribution_required": false,
+  "checked": "2026-12-25",
+  "restrictions": "",
+  "expires": null,
+  "used_in": "desk room"
  }
 }
