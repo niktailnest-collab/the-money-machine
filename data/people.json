@@ -148,12 +148,13 @@
    ],
    "attempts": {
     "ai-agent-driven-org-slack-ai-workforce": {
-     "status": "in_progress",
+     "status": "stopped",
      "day": "2026-12-25",
      "urls": [
       "https://genaipm.com/wiki/people/greg-isenberg",
       "https://moderncreator.app/2026-08-12-greg-isenberg-my-top-secrets-to-running-an-ai-agent-workforce"
-     ]
+     ],
+     "reason": "sources too weak: who they were before (job, situation, money) - at least 3 solid facts; a dated money series (revenue / MRR / sales at several points in time); the build: at least 4 concrete steps an"
     }
    }
   }

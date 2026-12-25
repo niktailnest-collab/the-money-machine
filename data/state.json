@@ -448,18 +448,20 @@
    "title": "Kenshi Arasaki (AI-Agent Driven Org (Slack AI Workforce))",
    "history": [
     "2026-12-25T00:08:53Z research",
-    "2026-12-25T00:15:13Z research"
+    "2026-12-25T00:15:13Z research",
+    "2026-12-25T00:25:28Z stopped"
    ],
    "topic_urls": [
     "https://moderncreator.app/2026-08-12-greg-isenberg-my-top-secrets-to-running-an-ai-agent-workforce",
     "https://genaipm.com/wiki/people/greg-isenberg"
    ],
-   "step": "research",
-   "since": "2026-12-25T00:15:13Z",
-   "run": 51692392378,
+   "step": "stopped",
+   "since": "2026-12-25T00:25:28Z",
+   "run": null,
    "waiting": null,
    "deepened": true,
-   "fails": 0
+   "fails": 0,
+   "note": "sources too weak: who they were before (job, situation, money) - at least 3 solid facts; a dated money series (revenue / MRR / sales at several points in time); the build: at least 4 concrete steps an"
   }
  },
  "offset": 49724903,
