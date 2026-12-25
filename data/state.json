@@ -440,23 +440,24 @@
     "2026-12-25T13:40:32Z research",
     "2026-12-25T14:13:19Z doc_write",
     "2026-12-25T14:15:39Z waiting_retry",
-    "2026-12-25T14:17:51Z research"
+    "2026-12-25T14:17:51Z research",
+    "2026-12-25T14:32:21Z stopped"
    ],
    "topic_urls": [
     "https://www.indiehackers.com/post/numbers/marc-lous-analytics-app-tracked-1-billion-in-sales-this-year-it-made-284k-1C4HMBsn3wQLNpAHfYxh",
     "https://unicorne.beehiiv.com/p/this-app-for-tesla-owners-makes-3k-month",
     "https://www.youtube.com/watch?v=wQ-Vdahoa0Q"
    ],
-   "step": "research",
-   "since": "2026-12-25T14:17:51Z",
-   "run": 51798451139,
+   "step": "stopped",
+   "since": "2026-12-25T14:32:21Z",
+   "run": null,
    "waiting": null,
    "deepened": true,
-   "note": "sources too weak: where they are now (2025-2026), dated, from their own words or a reputable source",
+   "note": "sources too weak: who they were before (job, situation, money) - at least 3 solid facts",
    "notes": "",
    "retry_at": "2026-12-25T20:15:41.885159Z",
    "retry_step": "doc_write",
-   "quota_told": true
+   "fails": 0
   },
   "ai-agent-driven-org-slack-ai-workforce": {
    "name": "Kenshi Arasaki",
@@ -523,7 +524,16 @@
    ]
   }
  ],
- "queue": [],
+ "queue": [
+  {
+   "kind": "long",
+   "name": "Liam Dunne",
+   "product": "ListMint",
+   "urls": [
+    "https://smartlink.ausha.co/discovered-labs/0-to-100-000s-saas-revenue-in-6-months-interview-with-listmint-founder"
+   ]
+  }
+ ],
  "bot": "moneymachinestudio_bot",
  "tools_auto_day": "2026-12-15",
  "tools_run": null,
@@ -563,5 +573,7 @@
  "search_tries": 99,
  "search_next": "2026-12-25T03:00:35Z",
  "archive_day": "2026-12-25",
- "awaiting": "suggest"
+ "awaiting": "suggest",
+ "stories_day": "2026-12-25",
+ "stories_failed": 1
 }
