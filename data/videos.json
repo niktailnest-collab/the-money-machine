@@ -153,8 +153,17 @@
    "publish_at": "2026-12-21T05:07:48Z",
    "test": {
     "stage": "thumbnail",
-    "phase": "A",
-    "since": "2026-12-21"
+    "phase": "B",
+    "since": "2026-12-25",
+    "b": {
+     "thumb_url": "https://github.com/niktailnest-collab/the-money-machine/releases/download/thumbs-polsia-9/thumbnail_2.jpg",
+     "option": "2",
+     "orig": "1"
+    },
+    "a_window": [
+     "2026-12-21",
+     "2026-12-24"
+    ]
    }
   },
   {
