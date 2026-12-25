@@ -74,6 +74,14 @@ def test_a_film_where_nothing_moves_gets_one_more_try_before_the_owner_sees_it(d
     assert any("really move" in m for m in docs.owner_messages())
 
 
+def test_a_script_corrected_while_the_pictures_are_made_is_recorded_again(docs):
+    docs.simulate(400, None, until=step_is(SLUG, "doc_paint"))
+    docs.file(f"episodes/{SLUG}/doc.json", {"chapters": [{"lines": [{"id": "A01", "say": "Only what he said."}]}], "short": {}})
+    finished(docs)
+    steps = docs.steps_of(SLUG)
+    assert steps[steps.index("doc_paint"):steps.index("film_review")] == ["doc_paint", "doc_prepare", "doc_paint", "doc_cut"]
+
+
 def test_a_weak_script_is_rewritten_then_dropped_and_the_next_story_starts(docs):
     docs.script_problems = [["weak"]] * 3
     docs.file("data/settings.json", {**docs.settings(), "films_autopilot": True})

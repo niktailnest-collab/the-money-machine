@@ -37,6 +37,7 @@ Owner commands (Telegram):
   /site                       the link to the studio website (every message also has an "Open the studio" button)
 """
 import datetime
+import hashlib
 import json
 import os
 import re
@@ -279,6 +280,15 @@ def documentary(v):
     return v["look"] == "documentary"
 
 
+def doc_print(slug):
+    """A fingerprint of what is said and shown, to notice a script that was changed after it was recorded."""
+    p = os.path.join(ROOT, "episodes", slug, "doc.json")
+    if not os.path.exists(p):
+        return ""
+    d = json.load(open(p, encoding="utf-8"))
+    return hashlib.sha1(json.dumps([d.get("chapters"), d.get("short")], sort_keys=True).encode()).hexdigest()[:12]
+
+
 def start_doc(st, slug, step):
     """One step of a documentary: script -> voice, pages, plan -> pictures on the GPU -> cut."""
     v = st["videos"][slug]
@@ -290,6 +300,8 @@ def start_doc(st, slug, step):
         step_cmd("doc_write.py", slug, v.get("notes", ""), *([",".join(rd["parts"])] if rd.get("parts") else []))
         wf = "studio_step.yml"
     else:
+        if step == "doc_prepare":
+            v["doc_said"] = doc_print(slug)
         write_file("episodes/DOC" if step == "doc_prepare" else "episodes/DOCCUT", f"{slug}\n# {NOW}\n")
         wf = "doc_prepare.yml" if step == "doc_prepare" else "doc_cut.yml"
     commit_push(f"Conductor: {STEP_WORDS[step]}, {slug}")
@@ -332,6 +344,11 @@ def doc_done(st, slug):
             return
         v["kaggle_tag"] = tag
         v["kaggle_tags"] = [t for t in v.get("kaggle_tags", []) if t != tag] + [tag]
+        if v.get("doc_said") != doc_print(slug) and v.get("doc_again", 0) < 2:  # (corrected while the pictures were
+            v["doc_again"] = v.get("doc_again", 0) + 1                        # being made: record and plan it again)
+            print(f"[conductor] {slug}: the script changed after it was recorded, recording it again", flush=True)
+            start_doc(st, slug, "doc_prepare")
+            return
         start_doc(st, slug, "doc_cut")
     elif v["step"] == "doc_cut":
         tag, thumbs = latest_release(f"film-{slug}", v.get("since")), latest_release(f"thumbs-{slug}", v.get("since"))
