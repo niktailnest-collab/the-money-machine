@@ -1,0 +1,218 @@
+{
+ "voice": "/tmp/w/lv4/out/Sadaltager.wav",
+ "lead": 0.6,
+ "voice_end": 34.75,
+ "music": {
+  "file": "/tmp/w/h/music/lift.wav",
+  "start": 0,
+  "db": -9.5,
+  "ride": [
+   [
+    0,
+    3
+   ],
+   [
+    8,
+    3
+   ],
+   [
+    9.6,
+    0
+   ],
+   [
+    13.2,
+    0
+   ],
+   [
+    13.6,
+    -20
+   ],
+   [
+    14.1,
+    -20
+   ],
+   [
+    15.600000000000001,
+    -1
+   ],
+   [
+    20.0,
+    0
+   ],
+   [
+    30.6,
+    0
+   ],
+   [
+    31.9,
+    3
+   ],
+   [
+    34.6,
+    3
+   ],
+   [
+    35.4,
+    6
+   ]
+  ]
+ },
+ "shots": [
+  {
+   "src": "/tmp/w/l4/out/out/faces.mp4",
+   "t0": 0,
+   "t1": 2.72,
+   "time": "dawn",
+   "kind": "3d",
+   "label": "AI-made figures",
+   "strength": 0.7
+  },
+  {
+   "src": "/tmp/w/lp2/out/out/desk_21_full.mp4",
+   "t0": 2.72,
+   "t1": 6.95,
+   "time": "dawn",
+   "kind": "ai",
+   "label": "AI-generated scene",
+   "speed": 0.78,
+   "smooth": true,
+   "strength": 0.85
+  },
+  {
+   "src": "/tmp/w/l4/out/out/fifteen.mp4",
+   "t0": 6.95,
+   "t1": 9.6,
+   "time": "dawn",
+   "kind": "3d",
+   "label": "AI-made figures",
+   "strength": 0.7
+  },
+  {
+   "src": "/tmp/w/l3/out/out/ads.mp4",
+   "t0": 9.6,
+   "t1": 14.95,
+   "time": "dawn",
+   "kind": "3d",
+   "strength": 0.6
+  },
+  {
+   "src": "/tmp/w/doubt_fix.mp4",
+   "t0": 14.95,
+   "t1": 20.55,
+   "time": "dawn",
+   "kind": "ai",
+   "label": "AI-generated scene, not Maor Shlomo",
+   "speed": 0.58,
+   "smooth": true,
+   "strength": 0.7
+  },
+  {
+   "src": "/tmp/w/l3/out/out/box.mp4",
+   "t0": 20.55,
+   "t1": 26.95,
+   "time": "morning",
+   "kind": "3d",
+   "strength": 0.1,
+   "white": 85
+  },
+  {
+   "src": "/tmp/w/ai4/out/out/owner_21_full.mp4",
+   "t0": 26.95,
+   "t1": 30.2,
+   "time": "morning",
+   "kind": "ai",
+   "label": "AI-generated scene",
+   "zoom": "1.02:1.05",
+   "white": 102
+  },
+  {
+   "src": "/tmp/w/l6/out/out/crowd.mp4",
+   "t0": 30.2,
+   "t1": 36.4,
+   "time": "morning",
+   "kind": "3d",
+   "label": "AI-made figures",
+   "strength": 0.6,
+   "white": 89
+  }
+ ],
+ "fade_in": 0.02,
+ "fade_out": 0.9,
+ "words": [
+  {
+   "s": "\u201cIs it really|worth it or not?\u201d",
+   "t0": 16.75,
+   "t1": 20.55
+  },
+  {
+   "s": "10,000 users",
+   "t0": 32.05,
+   "t1": 36.4
+  }
+ ],
+ "notes": [
+  {
+   "s": "First launch: about 15 users. Source: his interview with CEO Insider",
+   "t0": 7.1,
+   "t1": 9.6
+  },
+  {
+   "s": "Maor Shlomo, founder of Base44, in an interview",
+   "t0": 16.75,
+   "t1": 20.55
+  },
+  {
+   "s": "The site today, base44.com, December 2026",
+   "t0": 24.3,
+   "t1": 26.3
+  },
+  {
+   "s": "First three weeks, 2025. 1 figure = 20 users. Source: TechCrunch",
+   "t0": 32.05,
+   "t1": 36.4
+  }
+ ],
+ "sounds": [
+  {
+   "file": "/tmp/w/snd/roll0.wav",
+   "at": 9.705,
+   "db": -19,
+   "pan": 0.25
+  },
+  {
+   "file": "/tmp/w/snd/roll2.wav",
+   "at": 10.33,
+   "db": -19,
+   "pan": 0.25
+  },
+  {
+   "file": "/tmp/w/snd/roll1.wav",
+   "at": 10.955,
+   "db": -19,
+   "pan": 0.25
+  },
+  {
+   "file": "/tmp/w/snd/roll0.wav",
+   "at": 11.58,
+   "db": -19,
+   "pan": 0.25
+  },
+  {
+   "file": "/home/claude/the-money-machine/assets/sfx/keyboard/911f6234.wav",
+   "at": 24.71666666666667,
+   "db": -21,
+   "len": 2.2
+  },
+  {
+   "file": "/tmp/w/snd/feet.wav",
+   "at": 31.9,
+   "db": -23
+  }
+ ],
+ "voice_cuts": [
+  [
+   13.75,
+   14.75
+  ]
+ ]
+}
