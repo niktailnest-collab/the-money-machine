@@ -429,12 +429,13 @@
    "name": "Marc Lou",
    "product": "DataFast & AI-Powered Micro-Apps",
    "kind": "long",
-   "title": "Marc Lou (DataFast & AI-Powered Micro-Apps)",
+   "title": "124 Days to $1K MRR: How a Solo Founder Fixed a Leak",
    "history": [
     "2026-12-24T00:08:28Z research",
     "2026-12-24T01:25:28Z research",
     "2026-12-24T01:27:40Z stopped",
-    "2026-12-25T10:49:17Z doc_write"
+    "2026-12-25T10:49:17Z doc_write",
+    "2026-12-25T11:34:49Z doc_write"
    ],
    "topic_urls": [
     "https://www.indiehackers.com/post/numbers/marc-lous-analytics-app-tracked-1-billion-in-sales-this-year-it-made-284k-1C4HMBsn3wQLNpAHfYxh",
@@ -442,13 +443,15 @@
     "https://www.youtube.com/watch?v=wQ-Vdahoa0Q"
    ],
    "step": "doc_write",
-   "since": "2026-12-25T10:49:17Z",
-   "run": 51773092420,
+   "since": "2026-12-25T11:34:49Z",
+   "run": 51778685045,
    "waiting": null,
    "deepened": true,
    "note": "sources too weak: where they are now (2025-2026), dated, from their own words or a reputable source",
    "notes": "",
-   "look": "documentary"
+   "look": "documentary",
+   "auto_rewrites": 1,
+   "fails": 0
   },
   "ai-agent-driven-org-slack-ai-workforce": {
    "name": "Kenshi Arasaki",
