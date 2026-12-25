@@ -116,3 +116,9 @@ def test_captions_show_the_script_not_the_listener():
     assert [x[0] for x in w] == ["Fifteen", "people.", "He", "just", "left."] and [x[1] for x in w] == sorted(x[1] for x in w)
     shown = " ".join(c["s"].replace("|", " ") for c in P.captions([dict(t, words=w)], 4.0))
     assert shown == "Fifteen people. He just left."
+
+
+def test_a_crowd_grows_on_its_own_number_not_a_later_one():
+    from studio import doc_plan as P
+    t = {"words": [["Ten", 0.0], ["thousand", .3], ["people,", .7], ["in", 1.2], ["three", 1.5], ["weeks.", 1.8]]}
+    assert P.moment({"do": "crowd"}, {}, t, P.LEAD, P.LEAD + 2.5) < .2

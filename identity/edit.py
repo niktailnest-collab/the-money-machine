@@ -20,16 +20,16 @@ open(WK + "/l.txt", "w").write("".join(f"file '{i:03d}.mp4'\n" for i in range(le
 fb, fs = ImageFont.truetype(F, T["statement_px"]), ImageFont.truetype(F, T["note_px"]); E = []
 def under(t0, t1, box):
     """How bright the picture is behind the words: ink on bright, white on dark."""
-    x0, y0, x1, y1 = box; o = []
+    x0, y0, x1, y1 = box; o = []; dk = []; br = []
     for t in np.linspace(t0 + .15, t1 - .15, 4):
-        b = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.2f}", "-i", WK + "/pic.mp4", "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True).stdout; o.append(np.frombuffer(b, "u1").reshape(H, W)[y0:y1, x0:x1].mean())
-    lin = lambda v: ((v / 255 + .055) / 1.055) ** 2.4; rd_ = lambda ink: min(((1.05 / (lin(v * .8) + .05)) if not ink else (lin(v) + .05) / (lin(27) + .05)) for v in o); ink = rd_(True) > rd_(False) and min(o) > 95; wide = [(1.05 / (lin(v * .8) + .05)) if not ink else (lin(v) + .05) / (lin(27) + .05) for v in o]; global CON; CON = round(min(wide), 1)  # .8: the soft shade under white words
+        b = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.2f}", "-i", WK + "/pic.mp4", "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True).stdout; b = np.frombuffer(b, "u1").reshape(H, W)[y0:y1, x0:x1]; o.append(b.mean()); dk.append(np.percentile(b, 15)); br.append(np.percentile(b, 85))
+    lin = lambda v: ((v / 255 + .055) / 1.055) ** 2.4; rd_ = lambda ink: min(((1.05 / (lin(v * .8) + .05)) if not ink else (lin(v) + .05) / (lin(27) + .05)) for v in (dk if ink else br)); ink = rd_(True) > rd_(False) and min(dk) > 112; wide = [(1.05 / (lin(v * .8) + .05)) if not ink else (lin(v) + .05) / (lin(27) + .05) for v in o]; global CON; CON = round(min(wide), 1)  # .8: the soft shade under white words
     return "#1a1b1d" if ink else "#ffffff"
 def layer(draw, col="#ffffff", more=0):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = Image.new("L", (W, H), 0); draw(ImageDraw.Draw(im), col); d2 = ImageDraw.Draw(sd); draw(d2, 255); k = (0 if col != "#ffffff" else 1) * np.array(sd.filter(ImageFilter.GaussianBlur(26))).astype("f4") / 255 * (.62 + .5 * more) + (0 if col != "#ffffff" else 1) * np.array(sd.filter(ImageFilter.GaussianBlur(5))).astype("f4") / 255 * .22; a = np.array(im).astype("f4") / 255; al, k = a[..., 3], np.clip(k, 0, .88 if more else .7); yy, xx = np.nonzero((al > 0) | (k > .004)); y0, y1, x0, x1 = max(0, yy.min() - T["rise_px"] - 1), min(H, yy.max() + T["rise_px"] + 2), xx.min(), xx.max() + 1; return a[y0:y1, x0:x1, :3], al[y0:y1, x0:x1], k[y0:y1, x0:x1], (y0, y1, x0, x1)
 L = []
 for w in Q.get("words", []):
-    ls = w["s"].split("|"); lh = T["statement_px"] * 1.02; y0 = H - T["statement_bottom_px"] - lh * (len(ls) - 1)
+    ls = w["s"].split("|"); fb = ImageFont.truetype(F, T["statement_px"]); fb = ImageFont.truetype(F, int(T["statement_px"] * min(1, (W - 2 * T["left_px"]) / max(fb.getlength(l) for l in ls)))); lh = T["statement_px"] * 1.02; y0 = H - T["statement_bottom_px"] - lh * (len(ls) - 1)
     L.append((w["t0"], w["t1"], layer(lambda d, c: [d.text((T["left_px"] - 6, y0 + i * lh), l, font=fb, fill=c, anchor="ls") for i, l in enumerate(ls)], under(w["t0"], w["t1"], (T["left_px"], int(y0 - T["statement_px"] * .8), T["left_px"] + int(max(fb.getlength(l) for l in ls)), H - T["statement_bottom_px"] + 10)), w.get("shade", 0)))); E.append(dict(contrast=CON * (1.6 if w.get("shade") else 1), s=w["s"].replace("|", " "), t0=w["t0"], t1=w["t1"], px=T["statement_px"]))
 for w in Q.get("notes", []): L.append((w["t0"], w["t1"], layer(lambda d, c: d.text((T["left_px"], H - T["note_bottom_px"]), w["s"], font=fs, fill=c, anchor="ls"), under(w["t0"], w["t1"], (T["left_px"], H - T["note_bottom_px"] - 30, T["left_px"] + 640, H - T["note_bottom_px"] + 8)), w.get("shade", 0)))); E.append(dict(contrast=CON * (1.6 if w.get("shade") else 1), s=w["s"], t0=w["t0"], t1=w["t1"], px=T["note_px"]))
 for s in S:

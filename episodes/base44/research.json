@@ -4961,7 +4961,7 @@
    "url": "https://www.antoinebuteau.com/lessons-from-maor-shlomo",
    "date": "2025",
    "phase": "before",
-   "claim": "He described waking up alone and asking whether it was worth it.",
+   "claim": "He said that when you are alone you can wake up one day and ask whether it is really worth it.",
    "quote": "when you're just alone, like you can wake up one day and say, \"Is it really worth it or not?\"",
    "kind": "fact",
    "speaker": "subject",
@@ -4971,9 +4971,9 @@
    "purpose": "",
    "result": "",
    "page_date": "",
-   "source": "reputable",
+   "source": "other",
    "strong": true,
-   "source_name": "a podcast interview"
+   "source_name": "his podcast interview"
   },
   {
    "id": "X04",
@@ -5072,8 +5072,8 @@
    "url": "https://www.youtube.com/watch?v=L9KvV_UOs3A",
    "date": "2025",
    "phase": "build",
-   "claim": "He started with three close friends, met them every other day to build projects, and when a project failed he built the missing feature.",
-   "quote": "I started with three users, really close friends",
+   "claim": "He started with three close friends, met them every other day to build projects, and when a project failed he built the missing feature. They sat around a table.",
+   "quote": "sit down with me every other day around the table",
    "kind": "fact",
    "speaker": "subject",
    "first_person": true,
@@ -5183,8 +5183,8 @@
    "url": "https://ceoinsider.io/interview/maor-shlomo",
    "date": "2025",
    "phase": "build",
-   "claim": "He removed the preview step before building, so people saw their app appear sooner.",
-   "quote": "",
+   "claim": "He removed the preview step before building, so people saw their app appear sooner. The step had slowed down the moment people got it.",
+   "quote": "slowed down the 'aha' moment",
    "kind": "fact",
    "speaker": "writer",
    "first_person": false,
@@ -5201,8 +5201,8 @@
    "url": "https://ceoinsider.io/interview/maor-shlomo",
    "date": "2025",
    "phase": "growth",
-   "claim": "The most effective growth was building in public on LinkedIn, plus extra credits for users who posted what they had built: a viral loop.",
-   "quote": "",
+   "claim": "The most effective growth was building in public on LinkedIn, plus extra credits for users who posted what they had built: a viral loop. He shared failures, lessons and numbers. The sign he waited for was users sharing it on their own.",
+   "quote": "failures, lessons, numbers",
    "kind": "fact",
    "speaker": "writer",
    "first_person": false,
@@ -5337,8 +5337,9 @@
    "purpose": "",
    "result": "",
    "page_date": "",
-   "source": "reputable",
-   "strong": true
+   "source": "other",
+   "strong": true,
+   "source_name": "his talk in Japan"
   },
   {
    "id": "X24",
@@ -5466,6 +5467,24 @@
    "source": "reputable",
    "strong": true,
    "source_name": "Lenny's Podcast"
+  },
+  {
+   "id": "X31",
+   "url": "https://www.calcalistech.com/ctechnews/article/y0kdgmw7a",
+   "date": "2025-08",
+   "phase": "growth",
+   "claim": "The day they signed the agreement to sell to Wix, the war with Iran broke out.",
+   "quote": "The day we signed the agreement to sell to Wix, the war with Iran broke out.",
+   "kind": "fact",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-07-06",
+   "source": "reputable",
+   "strong": true
   }
  ],
  "sheets": {

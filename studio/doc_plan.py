@@ -76,7 +76,10 @@ def moment(s, ln, t, a, b):
         hit = [x for w, x in ws if w in ("nothing", "gone", "zero", "none")]
         x = hit[-1] - .55 if hit else None
     elif s["do"] == "crowd":
-        x = next((x for w, x in ws if D.numbers(w) or w in D._ONES or w in D._TENS or w[:1].isdigit()), None)
+        big = {"ten", "eleven", "twelve", "hundred", "thousand", "million"}  # ("Ten thousand people, in three weeks": not "three")
+        x = next((x for w, x in ws if w in big or D.numbers(w) or w in D._ONES or w in D._TENS or w[:1].isdigit()), None)
+        if x is not None and x < a + .2:
+            x = a + .2  # said right on the cut: the crowd starts at once
     else:
         x = None
     return (x - a) / (b - a) if x is not None and a < x < b else None

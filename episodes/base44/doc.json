@@ -53,7 +53,7 @@
     },
     {
      "id": "A03",
-     "say": "Some mornings he'd ask himself: is it really worth it, or not?",
+     "say": "When you're alone, he said, you can wake up one day and ask: is it really worth it, or not?",
      "act": "honest and tired, a real question",
      "facts": [
       "X03"
@@ -229,7 +229,7 @@
    "lines": [
     {
      "id": "C01",
-     "say": "So in early twenty twenty-five he starts. No office, no investors. About eight thousand dollars of his own money.",
+     "say": "So in early twenty twenty-five he starts. No investors. About eight thousand dollars of his own money.",
      "act": "brisk, practical",
      "facts": [
       "X20",
@@ -282,7 +282,7 @@
     },
     {
      "id": "C04",
-     "say": "They build. It breaks. He watches exactly where it breaks, and he fixes that, right there, before he goes home.",
+     "say": "They build. It breaks. He watches exactly where it breaks, and he fixes it right there, on the spot.",
      "act": "rhythmic, quick, satisfying",
      "facts": [
       "X09",
@@ -546,7 +546,7 @@
     },
     {
      "id": "F02",
-     "say": "On LinkedIn, almost every day. What he built. What broke. The real numbers.",
+     "say": "On LinkedIn, in public. What failed. What he learned. The real numbers.",
      "act": "rhythmic, plain",
      "facts": [
       "X16"
@@ -693,7 +693,7 @@
     },
     {
      "id": "G03",
-     "say": "In May he counts it up. After paying for all of that, he still had a hundred and eighty-nine thousand dollars left. For ONE month.",
+     "say": "But in May, after paying for all of that, he still had a hundred and eighty-nine thousand dollars left. For ONE month.",
      "act": "telling it carefully because the number matters, then openly amazed",
      "facts": [
       "X21"
@@ -727,7 +727,7 @@
    "lines": [
     {
      "id": "H01",
-     "say": "Back in April, he'd started talking to Wix. The website company. Two hundred and fifty thousand people were using his thing by now, and he knew what came next.",
+     "say": "Back in April, he'd started talking to Wix. The website company. Two hundred and fifty thousand people were using his thing by now.",
      "act": "story voice, stakes rising",
      "facts": [
       "X23",
@@ -772,11 +772,10 @@
     },
     {
      "id": "H04",
-     "say": "The papers were signed in June, in the same days that war broke out between Israel and Iran.",
+     "say": "They signed in June. The same day, war broke out between Israel and Iran.",
      "act": "quiet, grave",
      "facts": [
-      "X23",
-      "X24"
+      "X31"
      ],
      "show": {
       "do": "scene",
@@ -933,7 +932,7 @@
     },
     {
      "id": "I07",
-     "say": "What we do know is how it started. A website for his girlfriend. Three friends at a kitchen table.",
+     "say": "What we do know is how it started. A website for his girlfriend. Three friends around a table.",
      "act": "winding down, sincere",
      "facts": [
       "X06",
@@ -1010,9 +1009,11 @@
      "X16"
     ],
     "show": {
-     "do": "crowd",
-     "n": 60,
-     "loose": true
+     "do": "scene",
+     "who": "three friends in their thirties",
+     "what": "a friend turns a phone around to show it to two others at a cafe table",
+     "where": "a small cafe with a big window",
+     "move": "he turns the phone and the others lean in"
     },
     "time": "morning"
    },
