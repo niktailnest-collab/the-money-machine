@@ -48,8 +48,7 @@
      ],
      "show": {
       "do": "lost"
-     },
-     "note": "A few thousand dollars, no real return. Source: interview with CEO Insider"
+     }
     },
     {
      "id": "A03",
@@ -60,10 +59,10 @@
      ],
      "show": {
       "do": "scene",
-      "who": "founder",
-      "what": "he sits back from the laptop, one hand rubbing the back of his neck, looking at the window",
+      "who": "nobody",
+      "what": "an empty chair pushed back from the desk, the laptop open, a cold cup of coffee next to it",
       "where": "desk",
-      "move": "he slowly lowers his hand and looks up at the window, breathing out"
+      "move": "the curtain moves slightly"
      },
      "words": "“Is it really|worth it or not?”",
      "quote": true
@@ -487,8 +486,7 @@
       "what": "he closes the laptop halfway and stares at the desk",
       "where": "desk",
       "move": "he slowly lowers the laptop lid"
-     },
-     "note": "A few thousand dollars, no real return. Source: interview with CEO Insider"
+     }
     },
     {
      "id": "E04",
@@ -514,12 +512,17 @@
      ],
      "show": {
       "do": "scene",
-      "who": "three friends in their thirties",
-      "what": "a friend turns a phone around to show it to two others at a cafe table",
+      "who": "two friends in their thirties",
+      "what": "one of them shows the other something on his phone at a cafe table",
       "where": "a small cafe with a big window",
-      "move": "he turns the phone and the others lean in"
+      "move": "he tilts the phone and the other leans in"
      },
-     "time": "morning"
+     "time": "morning",
+     "then": {
+      "do": "people",
+      "n": 9,
+      "loose": true
+     }
     }
    ]
   },
@@ -632,6 +635,13 @@
       "what": "a couple share breakfast by the window, one laptop pushed aside",
       "where": "a small kitchen by the window",
       "move": "she laughs and he shakes his head"
+     },
+     "then": {
+      "do": "scene",
+      "who": "nobody",
+      "what": "two breakfast plates and two glasses on a small table, a closed laptop pushed to the edge",
+      "where": "a small kitchen by the window",
+      "move": "sunlight shifts slightly"
      }
     },
     {
@@ -739,6 +749,13 @@
       "what": "he stands by the window on the phone, one hand in his pocket",
       "where": "desk",
       "move": "he turns slowly towards the window while listening"
+     },
+     "then": {
+      "do": "scene",
+      "who": "nobody",
+      "what": "a phone lies next to an open notebook with a pen on the desk",
+      "where": "desk",
+      "move": "the phone screen lights up"
      }
     },
     {
@@ -780,9 +797,9 @@
      "show": {
       "do": "scene",
       "who": "nobody",
-      "what": "a pen lies on signed papers on the desk, dark blue window behind, the lamp trembling slightly",
-      "where": "desk",
-      "move": "the lamp light flickers once, slow push in"
+      "what": "a few papers and a pen in the light of a desk lamp, dark blue night window behind",
+      "where": "a plain wooden table by a window at night",
+      "move": "the lamp light flickers once"
      }
     },
     {
@@ -885,7 +902,7 @@
       "take": 46,
       "loose": true
      },
-     "note": "Gross margin near zero, early 2026. Source: Wix earnings call, Nov 2026"
+     "note": "Source: Wix earnings call, Nov 2026"
     },
     {
      "id": "I04",
@@ -1010,10 +1027,10 @@
     ],
     "show": {
      "do": "scene",
-     "who": "three friends in their thirties",
-     "what": "a friend turns a phone around to show it to two others at a cafe table",
+     "who": "two friends in their thirties",
+     "what": "one of them shows the other something on his phone at a cafe table",
      "where": "a small cafe with a big window",
-     "move": "he turns the phone and the others lean in"
+     "move": "he tilts the phone and the other leans in"
     },
     "time": "morning"
    },

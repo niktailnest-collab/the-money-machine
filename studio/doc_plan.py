@@ -105,11 +105,9 @@ def plan(doc, V, pages, fx, tall=False):
             n = max(n, 2)
         cuts = [a] + cut_points(t, a, b, n) + [b]
         for k in range(n):
-            close = False
-            if k < len(shows):
+            close = False  # (the same people are never painted twice for one line: they came out as other people, in
+            if k < len(shows):  # other clothes or without a head - Base44, 25 Dec 2026. A detail of the room takes over.)
                 s = shows[k]
-            elif not tall and shows[-1]["do"] == "scene" and k == len(shows) and shows[-1].get("who") != "nobody":
-                s, close = shows[-1], True
             else:
                 s, away = AWAY[away % len(AWAY)], away + 1
             S.append(dict(line=ln["id"], t0=cuts[k], t1=cuts[k + 1], show=s, time=day, close=close, first=k == 0))
@@ -141,20 +139,16 @@ def plan(doc, V, pages, fx, tall=False):
         prev = j["id"]
         jobs.setdefault(j["id"], j)
         s.update(job=j["id"], kind="ai" if j["type"] == "scene" else "3d", do=s["show"]["do"])
-        real = doc["name"] if re.search(re.escape(doc["name"].split()[-1]) + r"|\bhe\b|\bhis\b|\bshe\b|\bher\b|\bhim\b", ln["say"], re.I) else ""
-        if s["kind"] == "ai":
-            s["label"] = f"AI-generated scene, not {doc['name']}" if ln.get("quote") and real else "AI-generated scene"
-        elif s["do"] in ("people", "crowd"):
-            s["label"] = "AI-made figures"
+        # nothing on the picture says "AI" (owner, 25 Dec 2026): YouTube's own label and the description say it
         if s["do"] == "bars":
             s["why"] = "a chart is read, not glanced at"
         if s["do"] == "page":
-            p = pages[D.key({"u": s["show"]["url"], "f": s["show"].get("find", "")})]
             host = re.sub(r"^www\.", "", re.match(r"https?://([^/]+)", s["show"]["url"])[1])
-            notes.append(dict(s=f"{host}, as seen {p.get('seen', '')}".strip().rstrip(","), t0=s["t0"] + dur * .62, t1=s["t1"]))
+            notes.append(dict(s="Source: " + next((v for k, v in D.SITES.items() if host.endswith(k)), host), t0=s["t0"] + dur * .62, t1=s["t1"], plate=True))  # (on its own strip: a page is full of words)
         elif s["first"]:
             nt = D.note_for(ln, fx)
-            if nt:
+            again = notes and nt.startswith("Source:") and notes[-1]["s"].endswith(nt) and s["t0"] - notes[-1]["t1"] < 30
+            if nt and not again:  # (the same source isn't repeated under picture after picture)
                 notes.append(dict(s=nt, t0=s["t0"], t1=s["t1"]))
         w = ln.get("words")
         if w and s["first"] and not tall and s["do"] not in ("card", "bars", "page"):

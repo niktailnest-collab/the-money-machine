@@ -13,7 +13,7 @@ def check(film, E):
         d = s["t1"] - s["t0"]; s["in"], s["out"] = look(frame(film, s["t0"] + .13)), look(frame(film, s["t1"] - .13)); mv = np.abs(frame(film, s["t0"] + .2).astype(int) - frame(film, s["t1"] - .2).astype(int)).mean()
         if not C["min_s"] <= d <= C["max_s"] and not s.get("why"): bad.append(f"shot {i + 1} lasts {d:.1f}s (allowed {C['min_s']} to {C['max_s']})")
         if mv < (1.2 if s["kind"] == "3d" else 2.2): bad.append(f"shot {i + 1} barely moves")
-        if s["kind"] in ("ai", "stock") and not s.get("label"): bad.append(f"shot {i + 1}: {s['kind']} picture without its label")
+        if s.get("label"): bad.append(f"shot {i + 1}: a label on the picture ({s['label']}): YouTube's own label and the description say it")
     turns = 0
     for i, (p, q) in enumerate(zip(S, S[1:])):
         dl = abs(p["out"]["L"] - q["in"]["L"]); dc = float(np.hypot(p["out"]["a"] - q["in"]["a"], p["out"]["b"] - q["in"]["b"])); turn = p["time"] != q["time"]; turns += turn; note.append(f"cut {i + 1}->{i + 2}: light {dl:.0f}, colour {dc:.0f}{' (time of day changes)' if turn else ''}")

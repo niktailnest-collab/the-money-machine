@@ -83,7 +83,10 @@ def test_shot_plan_keeps_the_house_rules():
     assert s[0]["t0"] == 0 and all(abs(a["t1"] - b["t0"]) < 1e-6 for a, b in zip(s, s[1:]))  # no holes, no overlaps
     assert all(D.MIN_S - .05 <= x["t1"] - x["t0"] <= 7.5 for x in s), [(x["line"], x["t1"] - x["t0"]) for x in s]
     assert not any(x["do"] == "page" for x in s)  # a page that couldn't be filmed is never shown
-    assert all(x["label"] for x in s if x["kind"] == "ai")  # AI scenes always say so
+    assert not any(x.get("label") for x in s + P.plan(d, fake_voice(d["short"]["lines"]), pages, FX, tall=True)[0]["shots"])
+    assert not any("AI" in n["s"] or "llustration" in n["s"] for n in f["notes"])  # nothing on the picture says AI (owner, 25 Dec 2026)
+    people = [jobs[x["job"]] for x in s if x["kind"] == "ai" and jobs[x["job"]]["who"] != "nobody"]
+    assert len({(p["who"], p["what"]) for p in people}) == len(people)  # the same people are never painted twice for one line
     assert all(jobs[x["job"]]["id"] == x["job"] for x in s)
     tall, _ = P.plan(d, fake_voice(d["short"]["lines"]), pages, FX, tall=True)
     assert tall["size"] == [1080, 1920] and tall["words"] and all(a["t1"] <= b["t0"] + 1e-6 for a, b in zip(tall["words"], tall["words"][1:]))
@@ -122,3 +125,16 @@ def test_a_crowd_grows_on_its_own_number_not_a_later_one():
     from studio import doc_plan as P
     t = {"words": [["Ten", 0.0], ["thousand", .3], ["people,", .7], ["in", 1.2], ["three", 1.5], ["weeks.", 1.8]]}
     assert P.moment({"do": "crowd"}, {}, t, P.LEAD, P.LEAD + 2.5) < .2
+
+
+def test_a_real_quote_never_stands_over_someone_else():
+    d = D.load("base44")
+    assert D.check(d) == []
+    line = next(x for x in D.lines(d) if x["id"] == "A03")
+    line["show"] = dict(do="scene", who="founder", what="he looks at the window", where="desk", move="he breathes")
+    assert any("exact words" in e for e in D.check(d))
+
+
+def test_the_gate_stops_a_film_with_a_label_on_it():
+    src = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "identity", "gate.py")).read()
+    assert "a label on the picture" in src and "without its label" not in src

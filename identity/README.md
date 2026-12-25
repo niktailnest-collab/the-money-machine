@@ -19,6 +19,9 @@ Rules learned the hard way
 - Whisper word times can be wrong around performed pauses: check the waveform before trimming (it nearly cost us the word "nothing").
 - No licensed clip is used unless it matches the room. None matching means none.
 - Compose a clear place for a statement; never dim a picture to make words readable.
-- A named real person next to an AI scene needs a label that says it is not them.
+- No "AI-generated" label on the picture, in films or Shorts (owner, 25 Dec 2026). YouTube's altered-content label and the description say it.
+- Because of that, a real person's exact words never stand over an AI picture of a person: use the desk, a page or an empty room.
+- The same people are never painted twice for one line: they come out as other people.
+- A source over a real page stands on its own strip.
 - One voice performance per film: all lines in one request, never line by line.
 - Gemini 3.8 Flash TTS is free for 10 requests a day; a film needs 1 or 2.

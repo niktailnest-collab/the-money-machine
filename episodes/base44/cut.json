@@ -19,8 +19,7 @@
     "close": false,
     "job": "d9ce35f146e",
     "kind": "3d",
-    "do": "people",
-    "label": "AI-made figures"
+    "do": "people"
    },
    {
     "line": "A01",
@@ -37,8 +36,7 @@
     "close": false,
     "job": "s468ed213b2",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "A02",
@@ -68,8 +66,7 @@
     "close": false,
     "job": "s6303f9826f",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene, not Maor Shlomo"
+    "do": "scene"
    },
    {
     "line": "A04",
@@ -101,8 +98,7 @@
     "close": false,
     "job": "s9f3b7ea92b",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "A05",
@@ -116,8 +112,7 @@
     "close": false,
     "job": "d00bcbe4903",
     "kind": "3d",
-    "do": "people",
-    "label": "AI-made figures"
+    "do": "people"
    },
    {
     "line": "A06",
@@ -149,8 +144,7 @@
     "close": false,
     "job": "s9c91bdf231",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "B01",
@@ -195,8 +189,7 @@
     "close": false,
     "job": "sa2eb04323e",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "B04",
@@ -213,8 +206,7 @@
     "close": false,
     "job": "sa4b4595f34",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "B04",
@@ -231,8 +223,7 @@
     "close": false,
     "job": "sc574f722aa",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "B05",
@@ -249,8 +240,7 @@
     "close": false,
     "job": "s5db55169e4",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "B05",
@@ -310,8 +300,7 @@
     "close": false,
     "job": "sc697695aee",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "C02",
@@ -340,8 +329,7 @@
     "close": false,
     "job": "d0d5333e74e",
     "kind": "3d",
-    "do": "people",
-    "label": "AI-made figures"
+    "do": "people"
    },
    {
     "line": "C03",
@@ -358,8 +346,7 @@
     "close": false,
     "job": "s90bacc99e7",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "C04",
@@ -376,8 +363,7 @@
     "close": false,
     "job": "sc473757ec9",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "C05",
@@ -394,8 +380,7 @@
     "close": false,
     "job": "s35449813de",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "C06",
@@ -412,8 +397,7 @@
     "close": false,
     "job": "sd144874c4a",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "C07",
@@ -442,8 +426,7 @@
     "close": false,
     "job": "dda3f7fe5eb",
     "kind": "3d",
-    "do": "people",
-    "label": "AI-made figures"
+    "do": "people"
    },
    {
     "line": "D02",
@@ -460,8 +443,7 @@
     "close": false,
     "job": "s536ecc6537",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "D03",
@@ -493,8 +475,7 @@
     "close": false,
     "job": "s356ebc90cd",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "D04",
@@ -526,8 +507,7 @@
     "close": false,
     "job": "sf762493a4c",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "D05",
@@ -544,8 +524,7 @@
     "close": false,
     "job": "sc37d4b54ff",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "D06",
@@ -562,8 +541,7 @@
     "close": false,
     "job": "s8b5fadf861",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "E01",
@@ -590,8 +568,7 @@
     "close": false,
     "job": "d132d85a52b",
     "kind": "3d",
-    "do": "people",
-    "label": "AI-made figures"
+    "do": "people"
    },
    {
     "line": "E03",
@@ -621,8 +598,7 @@
     "close": false,
     "job": "s3eeb5cc875",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "E04",
@@ -639,8 +615,7 @@
     "close": false,
     "job": "s20c650c733",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "E05",
@@ -657,8 +632,7 @@
     "close": false,
     "job": "s4261a6008f",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "E05",
@@ -675,8 +649,7 @@
     "close": true,
     "job": "s2623a1f626",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "F01",
@@ -693,8 +666,7 @@
     "close": false,
     "job": "s3af9af9c8f",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "F02",
@@ -726,8 +698,7 @@
     "close": false,
     "job": "s82d19c48a1",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "F03",
@@ -757,8 +728,7 @@
     "close": false,
     "job": "da1fc3c0507",
     "kind": "3d",
-    "do": "crowd",
-    "label": "AI-made figures"
+    "do": "crowd"
    },
    {
     "line": "F04",
@@ -775,8 +745,7 @@
     "close": false,
     "job": "sa3433dad99",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "F05",
@@ -793,8 +762,7 @@
     "close": false,
     "job": "s7daffee69e",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "F06",
@@ -809,8 +777,7 @@
     "close": false,
     "job": "d0580dfca05",
     "kind": "3d",
-    "do": "crowd",
-    "label": "AI-made figures"
+    "do": "crowd"
    },
    {
     "line": "F07",
@@ -827,8 +794,7 @@
     "close": false,
     "job": "s23247c00f8",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "F07",
@@ -845,8 +811,7 @@
     "close": true,
     "job": "sdcb85c44fc",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "F08",
@@ -894,8 +859,7 @@
     "close": false,
     "job": "s7a12d44c04",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "G02",
@@ -912,8 +876,7 @@
     "close": false,
     "job": "se5eb5a32b4",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "G02",
@@ -930,8 +893,7 @@
     "close": false,
     "job": "sac28c9855a",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "G03",
@@ -963,8 +925,7 @@
     "close": false,
     "job": "s0dbd9e2764",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "G04",
@@ -978,8 +939,7 @@
     "close": false,
     "job": "d00f7fa3e78",
     "kind": "3d",
-    "do": "people",
-    "label": "AI-made figures"
+    "do": "people"
    },
    {
     "line": "H01",
@@ -996,8 +956,7 @@
     "close": false,
     "job": "sa341c9edca",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "H01",
@@ -1014,8 +973,7 @@
     "close": true,
     "job": "se2dbe68e17",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "H02",
@@ -1032,8 +990,7 @@
     "close": false,
     "job": "s4887ea40b7",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "H03",
@@ -1065,8 +1022,7 @@
     "close": false,
     "job": "s4a32216eff",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "H05",
@@ -1114,8 +1070,7 @@
     "close": false,
     "job": "s9f3b7ea92b",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "I01",
@@ -1132,8 +1087,7 @@
     "close": false,
     "job": "sf02b1b7f79",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "I02",
@@ -1233,8 +1187,7 @@
     "close": false,
     "job": "sc8b5b48956",
     "kind": "ai",
-    "do": "scene",
-    "label": "AI-generated scene"
+    "do": "scene"
    },
    {
     "line": "I07",
@@ -1248,8 +1201,7 @@
     "close": false,
     "job": "deb15b73796",
     "kind": "3d",
-    "do": "people",
-    "label": "AI-made figures"
+    "do": "people"
    },
    {
     "line": "I08",
@@ -1263,8 +1215,7 @@
     "close": false,
     "job": "d5fb7fa1fd2",
     "kind": "3d",
-    "do": "people",
-    "label": "AI-made figures"
+    "do": "people"
    }
   ],
   "words": [
@@ -1311,7 +1262,7 @@
     "t1": 3.125
    },
    {
-    "s": "A few thousand dollars, no real return. Source: interview with CEO Insider",
+    "s": "Source: interview with CEO Insider",
     "t0": 6.791666666666667,
     "t1": 11.166666666666666
    },
@@ -1331,9 +1282,10 @@
     "t1": 24.541666666666668
    },
    {
-    "s": "base44.com, as seen Dec 2026",
+    "s": "Source: base44.com",
     "t0": 27.357499999999998,
-    "t1": 29.083333333333332
+    "t1": 29.083333333333332,
+    "plate": true
    },
    {
     "s": "Source: interview with CEO Insider, 2025",
@@ -1356,9 +1308,10 @@
     "t1": 71.45833333333333
    },
    {
-    "s": "base44.com, as seen Dec 2026",
+    "s": "Source: base44.com",
     "t0": 78.2975,
-    "t1": 80.625
+    "t1": 80.625,
+    "plate": true
    },
    {
     "s": "Source: Lenny's Podcast, 2025",
@@ -1366,9 +1319,10 @@
     "t1": 84.625
    },
    {
-    "s": "base44.com, as seen Dec 2026",
+    "s": "Source: base44.com",
     "t0": 110.53666666666666,
-    "t1": 112.5
+    "t1": 112.5,
+    "plate": true
    },
    {
     "s": "Source: Lenny's Podcast, 2025",
@@ -1381,29 +1335,20 @@
     "t1": 159.33333333333334
    },
    {
-    "s": "A few thousand dollars, no real return. Source: interview with CEO Insider",
+    "s": "Source: interview with CEO Insider",
     "t0": 159.33333333333334,
     "t1": 161.875
    },
    {
-    "s": "lennysnewsletter.com, as seen Dec 2026",
+    "s": "Source: Lenny's Podcast",
     "t0": 184.76083333333332,
-    "t1": 185.91666666666666
-   },
-   {
-    "s": "Illustration, not a count",
-    "t0": 194.70833333333334,
-    "t1": 198.45833333333334
+    "t1": 185.91666666666666,
+    "plate": true
    },
    {
     "s": "1 figure = 20 people. Source: TechCrunch, Jun 2025",
     "t0": 208.54166666666666,
     "t1": 211.375
-   },
-   {
-    "s": "Illustration, not a count",
-    "t0": 221.875,
-    "t1": 226.33333333333334
    },
    {
     "s": "1 coin = about $10,000. Source: TechCrunch, Jun 2025",
@@ -1416,14 +1361,15 @@
     "t1": 253.33333333333334
    },
    {
-    "s": "Source: note.com, 2026",
+    "s": "Source: his talk in Japan, 2026",
     "t0": 253.33333333333334,
     "t1": 259.1666666666667
    },
    {
-    "s": "techcrunch.com, as seen Dec 2026",
+    "s": "Source: TechCrunch",
     "t0": 272.94083333333333,
-    "t1": 274.6666666666667
+    "t1": 274.6666666666667,
+    "plate": true
    },
    {
     "s": "Source: TechCrunch, Jun 2025",
@@ -1441,14 +1387,15 @@
     "t1": 304.4583333333333
    },
    {
-    "s": "Gross margin near zero, early 2026. Source: Wix earnings call, Nov 2026",
+    "s": "Source: Wix earnings call, Nov 2026",
     "t0": 304.4583333333333,
     "t1": 310.9166666666667
    },
    {
-    "s": "finance.yahoo.com, as seen Dec 2026",
+    "s": "Source: Wix results",
     "t0": 314.24916666666667,
-    "t1": 316.2916666666667
+    "t1": 316.2916666666667,
+    "plate": true
    },
    {
     "s": "1 coin = $10 million. Source: CTech, Nov 2026",
@@ -1543,8 +1490,7 @@
     "close": false,
     "job": "d8585ad50ce",
     "kind": "3d",
-    "do": "people",
-    "label": "AI-made figures"
+    "do": "people"
    },
    {
     "line": "S02",
@@ -1587,8 +1533,7 @@
     "close": false,
     "job": "dbf6f44d166",
     "kind": "3d",
-    "do": "crowd",
-    "label": "AI-made figures"
+    "do": "crowd"
    },
    {
     "line": "S05",
@@ -1603,8 +1548,7 @@
     "close": false,
     "job": "da0e3cf1fff",
     "kind": "3d",
-    "do": "crowd",
-    "label": "AI-made figures"
+    "do": "crowd"
    },
    {
     "line": "S06",
@@ -1633,8 +1577,7 @@
     "close": false,
     "job": "d55f6807b1f",
     "kind": "3d",
-    "do": "people",
-    "label": "AI-made figures"
+    "do": "people"
    }
   ],
   "words": [

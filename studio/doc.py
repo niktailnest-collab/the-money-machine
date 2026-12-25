@@ -7,7 +7,7 @@ episodes/<slug>/doc.json is the whole film in words: chapters of narrated lines,
      "short": {"hook", "lines": [LINE]}, "thumbs": [{"words", "show"}]}
 LINE: {"id": "A01", "say", "act": "how to say it", "facts": ["C012"], "show": SHOW, "then": SHOW?, "words": "on screen"?, "time"?}
 SHOW (what is seen; everything happens in the one room or in rooms that share its light):
-    {"do": "scene", "who": "founder|<anyone>|nobody", "what", "where": "desk|<place>", "move": "what moves"}   AI-made, labelled
+    {"do": "scene", "who": "founder|<anyone>|nobody", "what", "where": "desk|<place>", "move": "what moves"}   AI-made; never labelled on screen
     {"do": "people", "n": 3}                    that many paper people on the desk
     {"do": "crowd", "n": 10000, "each": 20}     n/each figures
     {"do": "money", "n": 80, "take": 25}        counted coins; "take" of them slide away. "each": what one coin is
@@ -187,6 +187,8 @@ def check(doc, research=None):
                 errs.append(f"{i}: worn-out phrase '{BANNED.search(say).group(0)}'")
             if ADVICE.search(say):
                 errs.append(f"{i}: sounds like advice ('{ADVICE.search(say).group(0)}')")
+            if ln.get("quote") and (ln.get("show") or {}).get("do") == "scene" and (ln["show"].get("who") or "nobody") != "nobody":
+                errs.append(f"{i}: a real person's exact words can't stand over a picture of someone else; use the desk, a page or a scene with nobody in it")
             for k in ("show", "then"):
                 if k == "show" or ln.get(k):
                     check_show(ln.get(k), f"{i} {k}", errs)
@@ -313,7 +315,7 @@ def note_for(ln, fx):
         return ln["note"]
     s = ln.get("show") or {}
     if s.get("loose"):
-        return "Illustration, not a count"
+        return ""  # (nothing is counted: nothing to explain)
     bits = []
     if s.get("do") == "crowd" and int(s.get("each") or 1) > 1:
         bits.append(f"1 figure = {int(s['each']):,} people.")
@@ -331,7 +333,7 @@ def storyboard(doc, recipe=None):
     rows = [{"id": ln["id"], "spk": "narr", "text": ln["say"], "facts": ln.get("facts") or []} for ln in lines(doc)]
     beats = [{"chapter": [n, c["title"]], "lines": [x["id"] for x in c["lines"]], "shots": [], "mood": c["mood"]}
              for n, c in enumerate(doc["chapters"], 1)]
-    fic = "Scenes marked \"AI-generated\" are illustrations and never show the real person."
+    fic = "Scenes with people are illustrations and never show the real people."
     return {"slug": doc["slug"], "title": doc["title"], "film": doc["slug"], "subject": f"{doc['name']} / {doc['product']}", "kind": "long",
             "style": "documentary", "recipe": recipe or {"structure": "documentary", "voice_of_story": "narrator", "look": "one_place_one_light",
                                                           "chapter_style": "statement", "music": "one_score"},

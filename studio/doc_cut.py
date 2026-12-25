@@ -57,7 +57,7 @@ def picture(s, pics, wk, n, size, notes):
         if not have:
             raise SystemExit("[cut] there are no pictures at all")
         still = have[n % len(have)]
-        s.update(kind="ai", label="AI-generated scene", missing=True)
+        s.update(kind="ai", missing=True)
     dep, out = still[:-4] + "_depth.png", os.path.join(wk, f"pan_{n:03d}_{os.path.basename(still)[:-4]}_{dur:.2f}.mp4")
     if not os.path.exists(out):
         a = 1 if n % 2 else -1
