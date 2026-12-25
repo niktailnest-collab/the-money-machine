@@ -43,6 +43,9 @@ def test_the_writer_cannot_invent_numbers_pages_or_advice():
             dict(say="You should copy this today.", facts=[], show=dict(do="nonsense")), dict(say="And then it rained.", show=dict(do="page", ref="P2"), then=dict(do="crowd", n="12,000", loose=True))]
     ls, bad = W.tidy(rows, "A", PAGES, FX)
     assert any("9000" in b for b in bad) and any("advice" in b for b in bad)
+    more, b2 = W.tidy([dict(say="Evening light slants across the oak desk.", facts=["C1"], show=dict(do="desk")),
+                       dict(say="He then wrote a long and very moving letter to all of his forty old customers.", show=dict(do="desk"))], "B", PAGES, FX)
+    assert any("describes the picture" in b for b in b2) and any("without naming a fact" in b for b in b2)
     assert ls[1]["show"]["do"] == "desk" and ls[1]["facts"] == ["C1"]  # an unknown page or fact never gets through
     assert ls[3]["show"]["url"] == "https://a.org/b" and 20 <= ls[3]["then"]["n"] / ls[3]["then"]["each"] <= 500
     kept, _ = W.tidy(copy.deepcopy(rows), "A", PAGES, FX, keep_bad=True)

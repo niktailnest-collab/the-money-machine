@@ -210,7 +210,8 @@ def _retry_after(e, raw):
 
 def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192, retries=2, strong=False,
              job=None, temperature=None):
-    """strong=True: only the best free models (Gemini, Groq's gpt-oss-120b). For writing the films: when only
+    """strong="best": the full Gemini models only (writing a film; the caller waits when they are used up).
+    strong=True: only the best free models (Gemini, Groq's gpt-oss-120b). For writing the films: when only
     weaker models are left for the day, it is better to wait for tomorrow than to write worse (owner, 14 Dec 2026:
     no rush, results must be good).
     job="bulk": reading/extracting web pages and other high-volume work. Uses the free models with the largest daily
@@ -248,7 +249,9 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
             order += extra
     elif images and not search:  # pictures: OpenRouter's free vision models as the backup
         order += [("openrouter", m) for m in models("openrouter") if re.search(r"vl|vision|gemma|llama-4", m)]
-    if strong:
+    if strong == "best":  # the documentary writer: only the full Gemini models; none left today = wait for the reset
+        order = [o for o in order if o[0] == "gemini" and "lite" not in o[1]]
+    elif strong:
         order = [o for o in order if o[0] == "gemini" or "120b" in o[1]]
     if job == "bulk" and not search and not images:  # Flash-Lite first, full Flash last (it's the scarce one)
         lite = [o for o in order if o[0] == "gemini" and "lite" in o[1]]

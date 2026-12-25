@@ -120,7 +120,7 @@ def facts_of(research):
 
 
 def _near(v, have):
-    return any(abs(v - h) <= .02 * max(v, h) for h in have)
+    return any(abs(v - h) <= .05 * max(v, h) for h in have)  # ("about five thousand" for 5,338 is how people talk)
 
 
 BANNED = re.compile(

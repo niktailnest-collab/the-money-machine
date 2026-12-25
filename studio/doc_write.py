@@ -25,10 +25,14 @@ HOUSE = """HOW IT SOUNDS
 - Every chapter turns something: it starts with a want or a problem and ends somewhere new, with a reason to stay for the next one.
 - Be exact about HOW: what they did, in which order, with which tools, for how long, what it cost, what broke.
 - Honest: failures, costs and doubts are in. No praise, no lesson, no advice to viewers, no "you can do it too", no verdict on whether they did right.
+- Never describe the picture or the room: no desk, lamp, window, light, camera, screen glow, "he smiles", "night falls". The viewer sees it; you tell what happened.
+- Only what the facts say. No invented tweets, objects, habits, thoughts or feelings. A line without a fact is a short link of at most 12 words ("And then it got worse.").
+- Round figures as people do when they talk: "about five thousand dollars a month", not "five thousand three hundred and thirty-eight". At most one figure per line, at most four in a chapter.
 - Numbers are written the way they are spoken ("eighty million dollars", "twenty twenty-five"). Money and users always with their date somewhere near.
 - An old figure is told as the past ("in March twenty twenty-six it was..."), never as if it were today.
 - Explain any technical word in the same breath, in everyday language. Never two technical words in one sentence.
-- Forbidden: game-changer, journey, unlock, harness, landscape, delve, revolution, "little did he know", "everything changed", "it's not just X, it's Y", questions to the viewer about their own life."""
+- One line of explanation is worth more than three figures: what was the leak, how did he find it, what exactly did he change?
+- Forbidden: relentless, iteration, engine, traction, seamless, treadmill, safety net, game-changer, journey, unlock, harness, landscape, delve, revolution, "little did he know", "everything changed", "it's not just X, it's Y", questions to the viewer about their own life."""
 
 SHOWS = """WHAT IS ON SCREEN ("show", and "then" for a second picture when a line has more than 16 words)
 Everything happens in one room with one oak desk under a window, or in rooms that share its light.
@@ -47,8 +51,10 @@ Never the same kind three lines in a row, never more than 3 scenes in a row. The
 "words" (optional, at most 5 times in the film): up to 7 words that appear over the picture while they are spoken: a key figure or a quote ("quote":true if it is the person's own words)."""
 
 
-def gen(prompt, **k):
-    return ai.generate(prompt, want_json=True, strong=True, max_tokens=k.pop("max_tokens", 8000), temperature=k.pop("temperature", .7), **k)
+def gen(prompt, best=True, **k):
+    """best: the writing itself (owner, 14 Dec 2026: no rush, results must be good - so it waits for the good model instead of
+    writing with a weaker one). The judge is deliberately another kind of AI."""
+    return ai.generate(prompt, want_json=True, strong="best" if best else True, max_tokens=k.pop("max_tokens", 8000), temperature=k.pop("temperature", .7), **k)
 
 
 def facts(research, limit=110, chars=21000):
@@ -70,6 +76,8 @@ def facts(research, limit=110, chars=21000):
     return "\n".join(out)
 
 
+STAGE = re.compile(r"\b(oak desk|the desk|his desk|her desk|lamp|the camera|evening light|morning light|night (deepens|falls|ends|feels)|sunrise|the room feels|he smiles|she smiles|"
+                   r"the window|flickers?|glows?|silence)\b", re.I)
 NO_PAGE = re.compile(r"youtube\.com|youtu\.be|podcasts\.apple|spotify|//(www\.)?(x|twitter|linkedin|facebook|instagram|reddit)\.com|\.pdf", re.I)
 
 
@@ -92,8 +100,8 @@ def page_list(research, home):
 
 def example():
     e = json.load(open(EX, encoding="utf-8"))
-    ch = e["chapters"][1]
-    return json.dumps({"title": ch["title"], "time": ch["time"], "mood": ch["mood"], "lines": [{k: v for k, v in ln.items() if k != "id"} for ln in ch["lines"]]}, ensure_ascii=False)
+    return "\n".join(json.dumps({"title": ch["title"], "time": ch["time"], "mood": ch["mood"], "lines": [{k: v for k, v in ln.items() if k != "id"} for ln in ch["lines"]]},
+                                ensure_ascii=False) for ch in e["chapters"][:3])
 
 
 def learned():
@@ -147,7 +155,7 @@ REAL PAGES: {json.dumps(pages, ensure_ascii=False)}
 
 {f'WHAT OUR VIEWERS TAUGHT US: {les["text"][:900]}' if les['text'] else ''}
 {f'THE OWNER ASKS: {notes}' if notes else ''}
-EXAMPLE of a finished chapter (another film; copy its rhythm and care, never its content):
+EXAMPLES of finished chapters (another film; copy their rhythm, plainness and care, never their content):
 {example()}
 {f'YOUR LAST VERSION HAD THESE PROBLEMS, fix all of them: {trouble}' if trouble else ''}
 "act" tells the narrator how to say the line (feeling and pace, 3 to 10 words), changing from line to line. Lines have 3 to 32 words; split long thoughts. About {c.get('words') or 130} words in total.
@@ -213,6 +221,12 @@ def tidy(lines, prefix, pages, fx, keep_bad=False):
             m = rx.search(x["say"])
             if m:
                 bad.append(f"{x['id']}: {what} '{m.group(0)}'")
+        if STAGE.search(x["say"]) and not any(STAGE.search(fx[f]["claim"] + str(fx[f].get("quote"))) for f in x["facts"]):
+            bad.append(f"{x['id']}: describes the picture ('{STAGE.search(x['say']).group(0)}') instead of telling what happened")
+            x["_num"] = True
+        if not x["facts"] and nw > 14:
+            bad.append(f"{x['id']}: states something without naming a fact; name it, shorten it to a link, or drop it")
+            x["_num"] = True
         have = set()
         for f in x["facts"]:
             have |= D.numbers(f"{fx[f]['claim']} {fx[f].get('quote', '')} {fx[f].get('date', '')}")
@@ -240,7 +254,7 @@ THE SCRIPT (spoken by one narrator):
 {text}
 
 Return JSON: {{"hook":0-10 (would a stranger stay after 15 seconds?),"story":0-10 (one person, wants, turns, stakes),"clarity":0-10 (could a 15-year-old retell it?),"how":0-10 (do we learn exactly how it was done?),"voice":0-10 (does it sound like a person talking, not a script?),
-"wrong":["claims that the facts don't support, with line ids"],"weak":[{{"chapter":number,"why":"what exactly to change, one or two sentences"}}] (at most 3, the worst first),"boring_lines":["ids"]}}""", temperature=.2)
+"wrong":["claims that the facts don't support, with line ids"],"weak":[{{"chapter":number,"why":"what exactly to change, one or two sentences"}}] (at most 3, the worst first),"boring_lines":["ids"]}}""", best=False, temperature=.2)
     sc = {k: float(r.get(k) or 0) for k in ("hook", "story", "clarity", "how", "voice")}
     return dict(scores=sc, wrong=[str(x)[:200] for x in r.get("wrong") or []][:6], weak=[w for w in r.get("weak") or [] if isinstance(w, dict)][:3],
                 ok=min(sc.values()) >= 6 and sum(sc.values()) / 5 >= 7 and not r.get("wrong"), by=ai.last_model)
