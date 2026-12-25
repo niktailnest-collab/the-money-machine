@@ -6,17 +6,22 @@ INK = (" Contemporary editorial illustration for a business magazine cover, bold
 CUT = (" Studio product photograph on a plain pure white background, single object centred, whole object visible, even soft light, crisp edges, true-to-life colour. No text, no logos.")
 PHO = (" Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, shallow depth of field. Screens show no readable text. No logos, no captions.")
 S = {
- "ink_windows": ("The front of a modern apartment building at night filling the whole frame, a grid of about twenty lit windows, in each window a different person working on a laptop or phone: a baker, a yoga teacher, a mechanic, a student, a parent with a baby.", INK),
- "ink_hall": ("An enormous server hall drawn like a cathedral, towering dark racks on both sides receding to a glowing orange vanishing point, one tiny person standing in the aisle seen from behind, long shadow.", INK),
- "ink_bill": ("A young man in a sweatshirt sits on the floor of a small modern apartment at night with a laptop, a very long blank paper receipt unrolls from the laptop across the floor towards the viewer.", INK),
- "ink_morning": ("Early morning in a small modern kitchen, a young man in a sweatshirt stands with a coffee mug looking at a laptop on the counter, huge orange sun rising behind city towers through a wide window.", INK),
- "cut_phone": ("A human hand holding a modern smartphone upright, blank dark screen facing the viewer, forearm visible.", CUT), "cut_coin": ("A human hand reaching in from the right dropping a single large plain blank orange disc, fingers pinching the disc.", CUT),
- "cut_server": ("A tall black server rack cabinet with small lights, seen from the front at a slight angle.", CUT), "cut_laptop": ("An open modern silver laptop seen from the front at a slight angle, blank white screen.", CUT),
- "cut_mega": ("A modern white megaphone, side view.", CUT), "cut_person": ("A young woman in a yellow raincoat typing on a phone, full body, side view, standing.", CUT), "cut_baker": ("A male baker in an apron looking down at a phone in his hand, full body, standing, front view.", CUT), "cut_mech": ("A female mechanic in blue overalls tapping on a tablet, full body, standing, three-quarter view.", CUT),
+ "cut_p00": ('Full-body photo of a young male software developer in a green hoodie holding a phone, standing straight, facing the camera, whole body from head to shoes visible, one person only.', CUT),
+ "cut_p01": ('Full-body photo of an older woman teacher in a mustard cardigan holding a tablet, standing straight, facing the camera, whole body from head to shoes visible, one person only.', CUT),
+ "cut_p02": ('Full-body photo of a male barista in a grey apron holding a coffee cup, standing straight, facing the camera, whole body from head to shoes visible, one person only.', CUT),
+ "cut_p03": ('Full-body photo of a young woman student with a backpack looking at her phone, standing straight, facing the camera, whole body from head to shoes visible, one person only.', CUT),
+ "cut_p04": ('Full-body photo of a bearded man in a navy jacket with crossed arms, standing straight, facing the camera, whole body from head to shoes visible, one person only.', CUT),
+ "cut_p05": ("Full-body photo of a woman in a white doctor's coat holding a clipboard, standing straight, facing the camera, whole body from head to shoes visible, one person only.", CUT),
+ "cut_p06": ('Full-body photo of a man in a denim shirt with a camera around his neck, standing straight, facing the camera, whole body from head to shoes visible, one person only.', CUT),
+ "cut_p07": ('Full-body photo of a woman in a black blazer holding a laptop under her arm, standing straight, facing the camera, whole body from head to shoes visible, one person only.', CUT),
+ "cut_p08": ('Full-body photo of a male florist in a dark green apron holding a small plant, standing straight, facing the camera, whole body from head to shoes visible, one person only.', CUT),
+ "cut_p09": ('Full-body photo of a young man in a red cycling jacket holding a helmet, standing straight, facing the camera, whole body from head to shoes visible, one person only.', CUT),
+ "cut_p10": ('Full-body photo of a middle-aged woman in a blue raincoat holding an umbrella, standing straight, facing the camera, whole body from head to shoes visible, one person only.', CUT),
+ "cut_p11": ('Full-body photo of a woman chef in a white jacket with a towel on her shoulder, standing straight, facing the camera, whole body from head to shoes visible, one person only.', CUT),
+ "doubt": ('Blue early dawn before sunrise. Seen from behind and slightly to the side, a young man with curly dark hair in a plain grey sweatshirt sits back in his chair away from the laptop at the desk, one hand rubbing the back of his neck, head tilted down towards the window, face not visible, a small warm desk lamp is the only light on. The room: small modern apartment, pale oak desk directly under one big window on the left, soft window daylight from the left, white wall, two green potted plants on the sill, one matte black mug, one plain silver laptop with no logo.', PHO),
  "desk": ("Over-the-shoulder view from behind of a young man in a plain grey sweatshirt working alone on a laptop at a wooden desk by a big window, small modern apartment, early morning, plants, a mug.", PHO),
- "balcony": ("Seen from behind, a young man in a grey sweatshirt leans on an apartment balcony rail at blue hour looking over a modern city with lit windows, his laptop still open on a small table beside him.", PHO),
 }
-MOTION = {"desk": "He types steadily on the laptop, his shoulders and hands move, leaves sway gently by the window. Slow push in.", "balcony": "He breathes and shifts his weight, a light breeze moves his hair and clothes, city lights twinkle. Slow drift to the left."}
+MOTION = {"desk": "He types steadily on the laptop, his shoulders and hands move, leaves sway gently by the window. Slow push in.", "doubt": "He slowly rubs the back of his neck, breathes out, his shoulders sink. The lamp glows steadily. Very slow push in."}
 json.dump({k: [a + b, MOTION.get(k, "")] for k, (a, b) in S.items()}, open(W + "/jobs.json", "w"))
 sh = lambda c: subprocess.run(c, shell=True, check=True)
 sh("pip install -q -U 'diffusers>=0.35' transformers accelerate bitsandbytes ftfy imageio imageio-ffmpeg safetensors sentencepiece peft 2>&1 | tail -2")
@@ -70,14 +75,14 @@ def sliced(query,key,value,attn_mask=None,dropout_p=0.0,is_causal=False,scale=No
 F.scaled_dot_product_attention=sliced; torch.nn.functional.scaled_dot_product_attention=sliced
 mode=sys.argv[1]; end=float(sys.argv[2]); only=sys.argv[3]; R="Wan-AI/Wan2.2-TI2V-5B-Diffusers"; E=torch.load("/kaggle/working/emb.pt"); J=json.load(open("/kaggle/working/jobs.json")); O="/kaggle/working/out/"
 src=("FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers" if mode=="fast" else R)
-tr=WanTransformer3DModel.from_pretrained(src,subfolder="transformer",torch_dtype=torch.float16); vae=AutoencoderKLWan.from_pretrained(R,subfolder="vae",torch_dtype=torch.float32)
+tr=WanTransformer3DModel.from_pretrained(src,subfolder="transformer",torch_dtype=torch.float16,low_cpu_mem_usage=True); vae=AutoencoderKLWan.from_pretrained(R,subfolder="vae",torch_dtype=torch.float32)
 p=WanImageToVideoPipeline.from_pretrained(R,transformer=tr,vae=vae,text_encoder=None,tokenizer=None,image_encoder=None,image_processor=None,torch_dtype=torch.float16)
 p.scheduler=UniPCMultistepScheduler.from_config(p.scheduler.config,flow_shift=5.0 if mode=="full" else 8.0); p.vae.to("cuda"); p.vae.enable_tiling(); log=[]
 p.transformer.enable_group_offload(onload_device=torch.device("cuda"),offload_device=torch.device("cpu"),offload_type="block_level",num_blocks_per_group=2)  # 10 GB of weights don't fit beside the picture: stream them
 LADDER=[(704,1280,81),(704,1280,49),(544,960,81)]; rung=0
 kw=dict(num_inference_steps=16,guidance_scale=5.0) if mode=="full" else dict(num_inference_steps=4,guidance_scale=1.0)
 todo=[(k,s) for s in (21,) for k in J]+([(k,22) for k in J] if mode=="fast" else [])
-todo=[(only,21)]
+todo=[(only,21)]; import gc; gc.collect(); print("LOADED",flush=True)
 while todo:
     k,s=todo[0]; t=time.time()
     if any("clip" in l and "err" not in l for l in log) and time.time()+max(l["sec"] for l in log)>end: print("out of time"); break
@@ -95,7 +100,14 @@ for n, c in (("paint", PAINT), ("depth", DEPTH), ("emb", EMB), ("move", MOVE)): 
 env = lambda g: dict(os.environ, CUDA_VISIBLE_DEVICES=str(g), HF_HUB_DISABLE_PROGRESS_BARS="1", PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True")
 ps = [subprocess.Popen([sys.executable, W + "/paint.py", str(g)], env=env(g)) for g in (0, 1)]; [p.wait() for p in ps]; print("stills", round(time.time() - T0), flush=True)
 subprocess.run([sys.executable, W + "/depth.py"], env=env(0)); print("depth", round(time.time() - T0), flush=True)
-J = json.load(open(W + "/jobs.json")); json.dump({k: J[k] for k in MOTION}, open(W + "/jobs.json", "w")); subprocess.run([sys.executable, W + "/emb.py"], env=env(0))
-a = subprocess.Popen([sys.executable, W + "/move.py", "full", str(T0 + 9999), "desk"], env=env(0)); time.sleep(420)  # start the second only once the first has moved to the GPU
-b = subprocess.Popen([sys.executable, W + "/move.py", "full", str(T0 + 9999), "balcony"], env=env(1)); a.wait(); b.wait()
-os.system(f"rm -f {W}/emb.pt; ls -la {OUT}"); print("all", round(time.time() - T0))
+J = json.load(open(W + "/jobs.json")); json.dump({k: J[k] for k in MOTION}, open(W + "/jobs.json", "w")); subprocess.run([sys.executable, W + "/emb.py"], env=env(0)); os.system("free -g; df -h /kaggle/working | tail -1")
+def go(g, k): return subprocess.Popen([sys.executable, "-u", W + "/move.py", "full", str(T0 + 9999), k], env=env(g), stdout=open(f"{OUT}/move_{k}.txt", "w"), stderr=subprocess.STDOUT)
+def ready(p, k, sec=1500):  # wait until this one has its model loaded, so two never load at once
+    t = time.time()
+    while p.poll() is None and time.time() - t < sec:
+        if "LOADED" in open(f"{OUT}/move_{k}.txt").read(): return
+        time.sleep(10)
+a = go(0, "doubt"); ready(a, "doubt"); os.system("free -g"); b = go(1, "desk"); a.wait(); b.wait(); print("codes", a.returncode, b.returncode)
+for k, p in (("doubt", a), ("desk", b)):
+    if p.returncode: print("again", k, flush=True); q = go(0, k); q.wait(); print("code", q.returncode)
+os.system(f"tail -n 6 {OUT}/move_*.txt; rm -f {W}/emb.pt; ls -la {OUT}"); print("all", round(time.time() - T0))
