@@ -11,6 +11,17 @@ function scene(d) { const s = el(root, "scene clip"); s.dataset.start = d.t0; s.
 function clip(p, c, t, id, d0) { const v = document.getElementById("vid" + vidN++); const w = el(p, "fill"); w.appendChild(v); if (c.pos) v.style.objectPosition = c.pos; tl.fromTo(w, { scale: c.z0 || 1.0 }, { scale: c.z1 || 1.05, duration: +c.dur, ease: "none" }, t); if (c.ai || c.tag) { const a = el(p, "ai", d0 || "", c.tag || "AI-generated scene"); tl.set(a, { opacity: 0 }, 0); tl.set(a, { opacity: 1 }, t + .001); tl.set(a, { opacity: 0 }, t + +c.dur - .02); } return w; }
 const cam = (c, d, K) => K.slice(1).forEach((k, i) => { const { at, ease, until, dur = until - at, ...to } = k, { at: a0, ease: e0, dur: d0, until: u0, ...from } = K[i]; tl.fromTo(c, from, { ...to, duration: dur, ease: ease || "power2.inOut", immediateRender: i == 0 }, at); });
 const S = {
+  /* paper cut-outs on flat colour. Everything moves in small held steps, like stop motion */
+  collage(d) { const s = scene(d); s.style.background = d.bg; const st = (dur, fps = 10) => `steps(${Math.max(1, Math.round(dur * fps))})`; const g = el(s, "fill paper"); const w = el(s, "fill");
+    d.items.forEach((o, n) => { const e = el(w, "abs cut", `left:${o.x}px;top:${o.y}px;${o.w ? `width:${o.w}px;` : ""}z-index:${o.z ?? n + 1}`), r = o.r || 0;
+      if (o.img) e.innerHTML = `<img src="img/${o.img}.png" style="position:static;width:100%;display:block">`;
+      else if (o.coin) e.innerHTML = `<div class="tok" style="width:${o.coin}px;height:${o.coin}px;background:${o.c || "#fff"}"></div>`;
+      else { e.className = "abs big"; e.style.cssText += `font-size:${o.size}px;color:${o.c || "#141516"};line-height:.9;${o.css || ""}`; e.innerHTML = o.s.replace(/\|/g, "<br>"); }
+      const f = { left: { x: -1500 }, right: { x: 1500 }, up: { y: 1150 }, down: { y: -1150 }, pop: { scale: 0 } }[o.from || "pop"], D = o.in || (o.from && o.from != "pop" ? .5 : .3);
+      tl.set(e, { opacity: 0 }, 0); tl.set(e, { opacity: 1 }, o.at); tl.fromTo(e, { x: 0, y: 0, scale: 1, rotation: r + (o.spin ?? 9), ...f }, { x: 0, y: 0, scale: 1, rotation: r, duration: D, ease: st(D, 12) }, o.at);
+      if (o.to) tl.to(e, { x: o.to.x || 0, y: o.to.y || 0, rotation: o.to.r ?? r, duration: o.to.dur, ease: st(o.to.dur, 12) }, o.to.at);
+      if (o.img && !o.still) for (let t = o.at + D + .25, i = 0; t < d.t1 - .1 && !(o.to && t > o.to.at - .1); t += .34, i++) tl.set(e, { rotation: r + (i % 2 ? .9 : -.8) }, t);
+      if (o.gone) tl.set(e, { opacity: 0 }, o.gone); }); },
   film(d) { const s = scene(d); let t = d.t0; d.clips.forEach((c, i) => { clip(s, c, t, "v" + Math.round(t * 1000) + i); t += +c.dur; }); if (d.shade) el(s, "fill", `background:${d.shade}`); (d.text || []).forEach(x => { const e = words(s, `left:${x.x || 64}px;top:${x.y || 640}px;font-size:${x.size || 150}px;color:${x.c || "#fff"};${x.css || ""}`, x.s, x.at); if (x.out) out(e, x.out); }); },
   /* the real product: the camera starts inside the text box and pulls back to the whole page */
   prompt(d) { const s = scene(d); s.style.background = "var(--fog)"; const w = el(s, "world"), c = el(w, "cam"), p = el(c, "win", "left:160px;top:90px;width:1600px;height:900px"); el(p, "", "").innerHTML = `<img src="img/base44_typed.png" style="width:1600px;height:900px;left:0;top:0">`;
