@@ -440,57 +440,62 @@
    "deepened": true,
    "fails": 0,
    "note": "sources too weak: where they are now (2025-2026), dated, from their own words or a reputable source"
+  },
+  "ai-agent-driven-org-slack-ai-workforce": {
+   "name": "Kenshi Arasaki",
+   "product": "AI-Agent Driven Org (Slack AI Workforce)",
+   "kind": "long",
+   "title": "Kenshi Arasaki (AI-Agent Driven Org (Slack AI Workforce))",
+   "history": [
+    "2026-12-25T00:08:53Z research"
+   ],
+   "topic_urls": [
+    "https://moderncreator.app/2026-08-12-greg-isenberg-my-top-secrets-to-running-an-ai-agent-workforce",
+    "https://genaipm.com/wiki/people/greg-isenberg"
+   ],
+   "step": "research",
+   "since": "2026-12-25T00:08:53Z",
+   "run": 51691567670,
+   "waiting": null
   }
  },
  "offset": 49724903,
  "paused": false,
- "current": "datafast-ai-powered-micro-apps",
+ "current": "ai-agent-driven-org-slack-ai-workforce",
  "topics": [
   {
-   "name": "Marc Lou",
-   "product": "DataFast & AI-Powered Micro-Apps",
-   "hook": "Marc Lou built multiple micro-apps including DataFast, generating over $284,000 in revenue in a single year by rapidly launching solo products with AI tools.",
-   "why": "His transparent public breakdowns of revenue, timeline, and solo-founder stack offer an ideal template for indie hackers leveraging AI tools.",
-   "urls": [
-    "https://www.indiehackers.com/post/numbers/marc-lous-analytics-app-tracked-1-billion-in-sales-this-year-it-made-284k-1C4HMBsn3wQLNpAHfYxh",
-    "https://unicorne.beehiiv.com/p/this-app-for-tesla-owners-makes-3k-month",
-    "https://www.youtube.com/watch?v=wQ-Vdahoa0Q"
-   ]
-  },
-  {
    "name": "Kenshi Arasaki",
-   "product": "Slack-Driven AI Agent Workforce",
-   "hook": "Kenshi Arasaki scaled a three-person company to an estimated $70M to $80M run rate by orchestrating nine automated AI-agent departments directly inside Slack.",
-   "why": "His interview with Greg Isenberg provides an actionable, documented look into real-world AI agent org charts, memory design, and operational scaling.",
+   "product": "AI-Agent Driven Org (Slack AI Workforce)",
+   "hook": "Kenshi Arasaki scaled a 3-person team to an estimated $80 million run rate in seven months by running nine AI-agent departments coordinated via Slack.",
+   "why": "Detailed in a recent interview with Greg Isenberg, Arasaki shares the exact organizational chart, token budgets, and memory architecture for running an autonomous AI workforce.",
    "urls": [
     "https://moderncreator.app/2026-08-12-greg-isenberg-my-top-secrets-to-running-an-ai-agent-workforce",
-    "https://genaipm.com/wiki/people/greg-isenberg",
-    "https://moderncreator.app/2026-05-18-greg-isenberg-9-ai-startup-idea-niches-to-make-50k-mo-data-backed"
-   ]
-  },
-  {
-   "name": "Harish Mandadi",
-   "product": "AiFA Labs",
-   "hook": "Harish Mandadi turned operational bottlenecks he spotted during SAP implementations into AiFA Labs, an AI SaaS hitting over $1.04M in annual revenue.",
-   "why": "His journey highlights how solving specific enterprise pain points with targeted AI software leads to strong bootstrapped cash flow.",
-   "urls": [
-    "https://www.starterstory.com/ideas/ai-saas-business/success-stories"
+    "https://genaipm.com/wiki/people/greg-isenberg"
    ]
   },
   {
    "name": "Liam Dunne",
    "product": "ListMint",
-   "hook": "Liam Dunne took his B2B AI SaaS product ListMint from $0 to hundreds of thousands in revenue in under six months.",
-   "why": "He openly documented his timeline and go-to-market strategies on podcasts, proving how fast early-stage founders can reach validation.",
+   "hook": "Liam Dunne built and scaled ListMint from $0 to hundreds of thousands of dollars in SaaS revenue within six months.",
+   "why": "In his podcast interview on Discovered Labs, Dunne walks through the early-stage building process, product validation, and monetization steps for B2B AI SaaS.",
    "urls": [
     "https://smartlink.ausha.co/discovered-labs/0-to-100-000s-saas-revenue-in-6-months-interview-with-listmint-founder"
    ]
   },
   {
+   "name": "Harish Mandadi",
+   "product": "AiFA Labs",
+   "hook": "Harish Mandadi identified enterprise workflow inefficiencies during SAP implementations and built AiFA Labs into a $1.04M per year AI software business.",
+   "why": "Documented on Starter Story, Mandadi details how leveraging domain expertise and AI automation allowed him to build a bootstrapped, highly profitable enterprise SaaS.",
+   "urls": [
+    "https://www.starterstory.com/ideas/ai-saas-business/success-stories"
+   ]
+  },
+  {
    "name": "Kevin Rose",
-   "product": "Personal AI News Aggregator Pipeline",
-   "hook": "Kevin Rose built a full personal news filtering application solo using AI workflows, vector clusters, and automated RSS ingestion.",
-   "why": "His live screenshare breakdown with Greg Isenberg showcases the exact modern AI tech stack solo creators can use to build custom software without large engineering teams.",
+   "product": "Personal AI News Aggregator (Techmeme Clone)",
+   "hook": "Kevin Rose built an automated personal news curation app from scratch using RSS feeds, vector clusters, and AI tools.",
+   "why": "In a hands-on screen-sharing workflow breakdown with Greg Isenberg, Rose details every step of his pipeline and how solo founders can leverage modern AI tools to build complex personal applications.",
    "urls": [
     "https://moderncreator.app/2026-06-15-greg-isenberg-how-a-tj-maxx-cashier-built-a-200k-app-with-ai"
    ]
@@ -532,10 +537,9 @@
  "doctored": [],
  "menu_set": true,
  "films_auto_day": "2026-12-25",
- "topics_run": 51690472353,
- "search_tries": 1,
+ "topics_run": null,
+ "search_tries": 99,
  "search_next": "2026-12-25T03:00:35Z",
  "archive_day": "2026-12-25",
- "awaiting": "suggest",
- "topics_auto": true
+ "awaiting": "suggest"
 }

@@ -138,6 +138,24 @@
      "reason": "sources too weak: where they are now (2025-2026), dated, from their own words or a reputable source"
     }
    }
+  },
+  {
+   "key": "kenshi-arasaki",
+   "name": "Kenshi Arasaki",
+   "aliases": [],
+   "products": [
+    "AI-Agent Driven Org (Slack AI Workforce)"
+   ],
+   "attempts": {
+    "ai-agent-driven-org-slack-ai-workforce": {
+     "status": "in_progress",
+     "day": "2026-12-25",
+     "urls": [
+      "https://genaipm.com/wiki/people/greg-isenberg",
+      "https://moderncreator.app/2026-08-12-greg-isenberg-my-top-secrets-to-running-an-ai-agent-workforce"
+     ]
+    }
+   }
   }
  ]
 }
