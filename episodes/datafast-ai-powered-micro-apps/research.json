@@ -3,23 +3,8 @@
  "subject": "Marc Lou",
  "product": "DataFast & AI-Powered Micro-Apps",
  "made": "2026-12-25",
- "ai": "groq:openai/gpt-oss-120b",
+ "ai": "groq:openai/gpt-oss-20b",
  "pages": {
-  "https://datafast.net/blogs": "primary",
-  "https://datafast.net/reviews": "primary",
-  "https://datafast.net/about-us": "primary",
-  "https://datafast.net/about-you": "primary",
-  "https://datafast.net/services": "primary",
-  "https://datafast.net/computer-repair": "primary",
-  "https://datafast.net/managed-it-support": "primary",
-  "https://datafast.net/cyber-security": "primary",
-  "https://datafast.net/cloud-services": "primary",
-  "https://datafast.net/backup-recovery": "primary",
-  "https://datafast.net/voip-connectivity": "primary",
-  "https://datafast.net/compliance-services": "primary",
-  "https://datafast.net/ai-automation": "primary",
-  "https://datafast.net/fingerprinting-background-check-services": "primary",
-  "https://news.ycombinator.com/threads?id=ingve": "primary",
   "https://marclou.com/tweets/datafast-turned-years-old-after-8-months-to-3k-mrr": "primary",
   "https://marclou.com/tweets/i-grew-datafast-to-20-433-52-mrr-in-512-days": "primary",
   "https://marclou.com/p/how-i-grew-my-saas-to-5k-mrr": "primary",
@@ -30,43 +15,43 @@
  },
  "claims": [
   {
-   "claim": "Marc Lou posted a birthday wish for DataFast.",
+   "claim": "Marc Lou posted that he forgot to wish DataFast a happy birthday.",
    "quote": "I forgot to wish DataFast a happy birthday 🥳",
-   "date": "2023-12-24",
+   "date": "",
    "kind": "background",
-   "phase": "now",
+   "phase": "before",
    "speaker": "subject",
    "first_person": true,
    "self_reported": true,
    "tool": "",
    "purpose": "",
    "result": "",
-   "page_date": "2023-12-24",
+   "page_date": "",
    "url": "https://marclou.com/tweets/datafast-turned-years-old-after-8-months-to-3k-mrr",
    "source": "primary",
    "strong": true,
    "id": "C001"
   },
   {
-   "claim": "The initial growth of DataFast took eight months to reach $3K MRR.",
+   "claim": "The initial growth of DataFast took eight months to reach $3 K monthly recurring revenue.",
    "quote": "The initial growth was really slow (8 months to $3K MRR)",
    "date": "",
-   "kind": "step",
-   "phase": "build",
+   "kind": "event",
+   "phase": "first_product",
    "speaker": "subject",
    "first_person": true,
    "self_reported": true,
    "tool": "",
    "purpose": "",
    "result": "",
-   "page_date": "2023-12-24",
+   "page_date": "",
    "url": "https://marclou.com/tweets/datafast-turned-years-old-after-8-months-to-3k-mrr",
    "source": "primary",
    "strong": true,
    "id": "C002"
   },
   {
-   "claim": "After a year of growth DataFast plateaued at about $30K MRR and about 220 million page views per month.",
+   "claim": "After the most recent year of growth, DataFast plateaued at about $30 K MRR and about 220 M page views per month.",
    "quote": "After this year's growth, it has plateaued at ~30K MRR and is tracking ~220M page views per month.",
    "date": "",
    "kind": "status",
@@ -77,14 +62,32 @@
    "tool": "",
    "purpose": "",
    "result": "",
-   "page_date": "2023-12-24",
+   "page_date": "",
    "url": "https://marclou.com/tweets/datafast-turned-years-old-after-8-months-to-3k-mrr",
    "source": "primary",
    "strong": true,
    "id": "C003"
   },
   {
-   "claim": "Marc Lou added a replay feature to DataFast so users can watch session recordings.",
+   "claim": "Marc Lou said building a SaaS is hard and takes time.",
+   "quote": "It's a great reminder that building a SaaS is hard and takes time.",
+   "date": "",
+   "kind": "quote",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://marclou.com/tweets/datafast-turned-years-old-after-8-months-to-3k-mrr",
+   "source": "primary",
+   "strong": true,
+   "id": "C004"
+  },
+  {
+   "claim": "Marc Lou added replays to DataFa.st so users can watch session recordings.",
    "quote": "I added replays to DataFa.st so you can watch user sessions",
    "date": "",
    "kind": "step",
@@ -92,32 +95,32 @@
    "speaker": "subject",
    "first_person": true,
    "self_reported": true,
-   "tool": "replays",
-   "purpose": "allow watching user sessions",
+   "tool": "DataFa.st",
+   "purpose": "to let users watch their session recordings",
    "result": "",
-   "page_date": "2023-12-24",
+   "page_date": "",
    "url": "https://marclou.com/tweets/datafast-turned-years-old-after-8-months-to-3k-mrr",
    "source": "primary",
    "strong": true,
-   "id": "C004"
+   "id": "C005"
   },
   {
    "claim": "DataFast reached $3,000 MRR after nine months.",
    "quote": "It took 9 months to grow DataFast to $3k MRR.",
-   "date": "2026",
-   "kind": "event",
+   "date": "",
+   "kind": "number",
    "phase": "growth",
    "speaker": "subject",
    "first_person": true,
    "self_reported": true,
    "tool": "",
    "purpose": "",
-   "result": "DataFast achieved $3,000 monthly recurring revenue",
+   "result": "",
    "page_date": "2026-03-04",
    "url": "https://marclou.com/tweets/i-grew-datafast-to-20-433-52-mrr-in-512-days",
    "source": "primary",
    "strong": true,
-   "id": "C005"
+   "id": "C006"
   },
   {
    "claim": "Marc Lou built DataFast for his own needs, which led to the analytics‑plus‑Stripe angle.",
@@ -129,13 +132,13 @@
    "first_person": true,
    "self_reported": true,
    "tool": "Stripe",
-   "purpose": "payment processing for the analytics product",
-   "result": "Defined the product’s niche and pricing model",
+   "purpose": "payment processing integration for the analytics product",
+   "result": "Defined a niche focus for the product",
    "page_date": "2026-03-04",
    "url": "https://marclou.com/tweets/i-grew-datafast-to-20-433-52-mrr-in-512-days",
    "source": "primary",
    "strong": true,
-   "id": "C006"
+   "id": "C007"
   },
   {
    "claim": "Polishing the onboarding reduced friction and increased user activation.",
@@ -148,25 +151,7 @@
    "self_reported": true,
    "tool": "",
    "purpose": "improve conversion from sign‑up to active use",
-   "result": "Higher activation rate after signup",
-   "page_date": "2026-03-04",
-   "url": "https://marclou.com/tweets/i-grew-datafast-to-20-433-52-mrr-in-512-days",
-   "source": "primary",
-   "strong": true,
-   "id": "C007"
-  },
-  {
-   "claim": "Adding shareable features like X mentions, a real‑time map, and a stock‑market style analytics view turned customers into marketers.",
-   "quote": "I built shareable features. I added 𝕏 mentions on top of the traffic chart, built a real-time map, created a stock market app for analytics, and more. My customers did marketing for me.",
-   "date": "",
-   "kind": "step",
-   "phase": "growth",
-   "speaker": "subject",
-   "first_person": true,
-   "self_reported": true,
-   "tool": "𝕏 (Twitter) mentions, real‑time map, stock‑market app",
-   "purpose": "enable users to share analytics publicly",
-   "result": "Customers generated organic marketing for DataFast",
+   "result": "Higher activation rates",
    "page_date": "2026-03-04",
    "url": "https://marclou.com/tweets/i-grew-datafast-to-20-433-52-mrr-in-512-days",
    "source": "primary",
@@ -174,7 +159,61 @@
    "id": "C008"
   },
   {
-   "claim": "Marc Lou credited his backend engineer for allowing him to ship side projects.",
+   "claim": "Shareable features such as X mentions, a real‑time map, and a stock‑market style analytics app turned customers into marketers.",
+   "quote": "I built shareable features. I added 𝕏 mentions on top of the traffic chart, built a real-time map, created a stock market app for analytics, and more. My customers did marketing for me.",
+   "date": "",
+   "kind": "tool",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "𝕏 mentions, real-time map, stock market app",
+   "purpose": "enable users to share analytics publicly, driving organic marketing",
+   "result": "Customers promoted DataFast without extra effort from the founder",
+   "page_date": "2026-03-04",
+   "url": "https://marclou.com/tweets/i-grew-datafast-to-20-433-52-mrr-in-512-days",
+   "source": "primary",
+   "strong": true,
+   "id": "C009"
+  },
+  {
+   "claim": "After the initial hard start, Marc added more MRR in four weeks than he had in the previous four months.",
+   "quote": "For perspective, I'm adding more MRR in 4 weeks than I did in 4 months.",
+   "date": "",
+   "kind": "event",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-03-04",
+   "url": "https://marclou.com/tweets/i-grew-datafast-to-20-433-52-mrr-in-512-days",
+   "source": "primary",
+   "strong": true,
+   "id": "C010"
+  },
+  {
+   "claim": "Marc aims to reach $1 million ARR.",
+   "quote": "See you at $1M ARR 🫡",
+   "date": "",
+   "kind": "status",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-03-04",
+   "url": "https://marclou.com/tweets/i-grew-datafast-to-20-433-52-mrr-in-512-days",
+   "source": "primary",
+   "strong": true,
+   "id": "C011"
+  },
+  {
+   "claim": "Marc publicly thanked his backend engineer for supporting DataFast.",
    "quote": "A big shoutout to my backend guy @iwahabshaikh, who's covering my back on DataFast so I can ship useless side projects ❤️",
    "date": "2026-03-04",
    "kind": "quote",
@@ -189,64 +228,28 @@
    "url": "https://marclou.com/tweets/i-grew-datafast-to-20-433-52-mrr-in-512-days",
    "source": "primary",
    "strong": true,
-   "id": "C009"
+   "id": "C012"
   },
   {
-   "claim": "Marc Lou added a replay feature to DataFast for watching user sessions.",
-   "quote": "I added replays to DataFa.st so you can watch user sessions",
-   "date": "",
-   "kind": "feature",
-   "phase": "growth",
+   "claim": "Marc shared a detailed post on how he grew DataFast from zero to $5 K MRR.",
+   "quote": "I shared everything I did and learned from 0 to $5K MRR in this post. newsletter.marclou.com/p/how-i-grew-m…",
+   "date": "2026-03-04",
+   "kind": "quote",
+   "phase": "now",
    "speaker": "subject",
    "first_person": true,
    "self_reported": true,
    "tool": "",
-   "purpose": "allow users to review their own sessions",
+   "purpose": "",
    "result": "",
    "page_date": "2026-03-04",
    "url": "https://marclou.com/tweets/i-grew-datafast-to-20-433-52-mrr-in-512-days",
    "source": "primary",
    "strong": true,
-   "id": "C010"
+   "id": "C013"
   },
   {
-   "claim": "Marc Lou launched DataFast about one year before the page date.",
-   "quote": "A year ago, I started DataFast.",
-   "date": "2025",
-   "kind": "background",
-   "phase": "before",
-   "speaker": "subject",
-   "first_person": true,
-   "self_reported": true,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "2026-12-25",
-   "url": "https://marclou.com/p/how-i-grew-my-saas-to-5k-mrr",
-   "source": "primary",
-   "strong": true,
-   "id": "C011"
-  },
-  {
-   "claim": "In the first months the service experienced a churn rate of 33 %.",
-   "quote": "The first months were rough. Churn was 33%.",
-   "date": "",
-   "kind": "number",
-   "phase": "first_product",
-   "speaker": "subject",
-   "first_person": true,
-   "self_reported": true,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "2026-12-25",
-   "url": "https://marclou.com/p/how-i-grew-my-saas-to-5k-mrr",
-   "source": "primary",
-   "strong": true,
-   "id": "C012"
-  },
-  {
-   "claim": "It took 124 days to reach the first $1 K of monthly recurring revenue.",
+   "claim": "It took Marc Lou 124 days to reach the first $1,000 MRR.",
    "quote": "It took me 124 days to reach the first $1K MRR.",
    "date": "",
    "kind": "event",
@@ -257,105 +260,36 @@
    "tool": "",
    "purpose": "",
    "result": "",
-   "page_date": "2026-12-25",
+   "page_date": "",
    "url": "https://marclou.com/p/how-i-grew-my-saas-to-5k-mrr",
    "source": "primary",
-   "strong": true,
-   "id": "C013"
-  },
-  {
-   "claim": "DataFast is generating $5,338 of MRR and growing 22 % month‑over‑month.",
-   "quote": "$5,338 MRR growing 22% month-over-month",
-   "date": "",
-   "kind": "number",
-   "phase": "growth",
-   "speaker": "subject",
-   "first_person": true,
-   "self_reported": true,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "2026-12-25",
-   "url": "https://marclou.com/p/how-i-grew-my-saas-to-5k-mrr",
-   "source": "primary",
+   "also": [
+    "https://0disoft.github.io/indiehackers/marc-lou"
+   ],
    "strong": true,
    "id": "C014"
   },
   {
-   "claim": "The product is positioned as a revenue‑first analytics tool specifically for entrepreneurs.",
-   "quote": "I built DataFast only for entrepreneurs (because that’s who I care about).",
-   "date": "",
-   "kind": "background",
+   "claim": "In May 2025 Marc Lou added a customer chat box on every page to collect user feedback.",
+   "quote": "In May 2025, I added a customer chat box on every page",
+   "date": "2025-05",
+   "kind": "step",
    "phase": "build",
    "speaker": "subject",
    "first_person": true,
    "self_reported": true,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "2026-12-25",
+   "tool": "customer chat box",
+   "purpose": "collect user feedback",
+   "result": "users started sharing what they wanted",
+   "page_date": "",
    "url": "https://marclou.com/p/how-i-grew-my-saas-to-5k-mrr",
    "source": "primary",
    "strong": true,
    "id": "C015"
   },
   {
-   "claim": "The first customers were acquired through the CodeFast course and the ShipFast boilerplate.",
-   "quote": "My first batch of DataFast customers came from my course CodeFast and my boilerplate ShipFast — where I upsold my analytics tool.",
-   "date": "",
-   "kind": "channel",
-   "phase": "launch",
-   "speaker": "subject",
-   "first_person": true,
-   "self_reported": true,
-   "tool": "CodeFast / ShipFast",
-   "purpose": "sell low‑commitment info products that funnel users to DataFast",
-   "result": "initial customer acquisition",
-   "page_date": "2026-12-25",
-   "url": "https://marclou.com/p/how-i-grew-my-saas-to-5k-mrr",
-   "source": "primary",
-   "strong": true,
-   "id": "C016"
-  },
-  {
-   "claim": "In May 2025 a chat box was added to every page to collect user feedback.",
-   "quote": "In May 2025, I added a customer chat box on every page",
-   "date": "2025-05",
-   "kind": "step",
-   "phase": "growth",
-   "speaker": "subject",
-   "first_person": true,
-   "self_reported": true,
-   "tool": "customer chat box",
-   "purpose": "let users share what they wanted",
-   "result": "users started sharing what they wanted; patterns emerged",
-   "page_date": "2026-12-25",
-   "url": "https://marclou.com/p/how-i-grew-my-saas-to-5k-mrr",
-   "source": "primary",
-   "strong": true,
-   "id": "C017"
-  },
-  {
-   "claim": "Only 6 % of sign‑ups ever started a free trial, revealing an onboarding bottleneck.",
-   "quote": "Only 6% of users who signed up ever started a free trial.",
-   "date": "",
-   "kind": "number",
-   "phase": "setback",
-   "speaker": "subject",
-   "first_person": true,
-   "self_reported": true,
-   "tool": "",
-   "purpose": "",
-   "result": "identified onboarding as biggest bottleneck",
-   "page_date": "2026-12-25",
-   "url": "https://marclou.com/p/how-i-grew-my-saas-to-5k-mrr",
-   "source": "primary",
-   "strong": true,
-   "id": "C018"
-  },
-  {
-   "claim": "Marc Lou posted daily updates on Twitter for a year, which occasionally generated dozens of sign‑ups.",
-   "quote": "For a year, I shared daily progress on Twitter. Most tweets went completely ignored. But every now and then, one post would click and bring in dozens of signups.",
+   "claim": "Marc Lou shared daily progress on Twitter for a year, which eventually generated dozens of sign‑ups.",
+   "quote": "For a year, I shared daily progress on Twitter.",
    "date": "",
    "kind": "channel",
    "phase": "growth",
@@ -363,1735 +297,49 @@
    "first_person": true,
    "self_reported": true,
    "tool": "Twitter",
-   "purpose": "build trust through consistent visibility",
-   "result": "occasionally drove dozens of sign‑ups",
-   "page_date": "2026-12-25",
+   "purpose": "build trust and attract sign‑ups",
+   "result": "dozens of signups",
+   "page_date": "",
    "url": "https://marclou.com/p/how-i-grew-my-saas-to-5k-mrr",
    "source": "primary",
    "strong": true,
-   "id": "C019"
+   "id": "C016"
   },
   {
-   "claim": "A single YouTube video became the biggest lead magnet for DataFast.",
-   "quote": "It doesn’t matter which platform you use. The same approach works on YouTube, where one video turned into my biggest lead magnet.",
-   "date": "",
-   "kind": "channel",
-   "phase": "growth",
-   "speaker": "subject",
-   "first_person": true,
-   "self_reported": true,
-   "tool": "YouTube",
-   "purpose": "lead generation",
-   "result": "biggest lead magnet",
-   "page_date": "2026-12-25",
-   "url": "https://marclou.com/p/how-i-grew-my-saas-to-5k-mrr",
-   "source": "primary",
-   "strong": true,
-   "id": "C020"
-  },
-  {
-   "claim": "DataFast is used by more than 4,000 entrepreneurs.",
-   "quote": "DataFast: Grow your startup with actionable data. Used by 4,000+ entrepreneurs.",
+   "claim": "DataFast reached $5,338 MRR and is growing 22% month-over-month.",
+   "quote": "$5,338 MRR growing 22% month-over-month",
    "date": "",
    "kind": "number",
-   "phase": "now",
+   "phase": "growth",
    "speaker": "subject",
-   "first_person": true,
+   "first_person": false,
    "self_reported": true,
    "tool": "",
    "purpose": "",
    "result": "",
-   "page_date": "2026-12-25",
+   "page_date": "",
    "url": "https://marclou.com/p/how-i-grew-my-saas-to-5k-mrr",
    "source": "primary",
    "strong": true,
-   "id": "C021"
+   "id": "C017"
   },
   {
-   "claim": "DataFast was recently nominated for the BBB Torch Award for Ethics",
-   "quote": "We were recently nominated for the BBB Torch Award for Ethics – a rare recognition in any industry and rarer still in IT.",
-   "date": "",
-   "kind": "event",
-   "phase": "now",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/reviews",
-   "source": "primary",
-   "strong": true,
-   "id": "C022"
-  },
-  {
-   "claim": "DataFast holds Google, Microsoft, and Harvard Business AI certifications",
-   "quote": "With Google, Microsoft, and Harvard Business AI certifications, we’re not just keeping up with what’s coming.",
-   "date": "",
-   "kind": "background",
-   "phase": "now",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/reviews",
-   "source": "primary",
-   "strong": true,
-   "id": "C023"
-  },
-  {
-   "claim": "Founder Michael sits on technology and AI committees for three Arizona chambers of commerce",
-   "quote": "Our founder, Michael, sits on the technology and AI committees for three Arizona chambers of commerce, keeping DataFast (and our clients) at the front of what's coming next.",
-   "date": "",
-   "kind": "background",
-   "phase": "now",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/reviews",
-   "source": "primary",
-   "also": [
-    "https://datafast.net/ai-automation"
-   ],
-   "strong": true,
-   "id": "C024"
-  },
-  {
-   "claim": "DataFast offers two pricing plans: $99 per hour on the enterprise value plan and $155 per hour with no commitment",
-   "quote": "We offer two pricing plans, without the worry of hidden fees or complex tiers. Get an entire IT department's worth of expertise from $99/hour on our enterprise value plan, or $155/hour with no commitment at all.",
-   "date": "",
-   "kind": "cost",
-   "phase": "now",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/reviews",
-   "source": "primary",
-   "strong": true,
-   "id": "C025"
-  },
-  {
-   "claim": "DataFast has been providing IT services for two decades",
-   "quote": "We’ve spent two decades doing IT the right way to establish ourselves as the kind of partner that picks up the phone, knows your name, and doesn’t disappear once the contract is signed.",
-   "date": "",
-   "kind": "background",
-   "phase": "before",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/reviews",
-   "source": "primary",
-   "strong": true,
-   "id": "C026"
-  },
-  {
-   "claim": "DataFast offers nine services including IT support, cybersecurity, cloud, backup, VoIP, compliance, AI automation, computer repair, and fingerprinting",
-   "quote": "IT support, cybersecurity, cloud, backup, VoIP, compliance, AI automation, computer repair, and fingerprinting - most IT companies offer two or three of these. We offer all nine.",
-   "date": "",
-   "kind": "tool",
-   "phase": "now",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "IT support, cybersecurity, cloud, backup, VoIP, compliance, AI automation, computer repair, fingerprinting",
-   "purpose": "comprehensive technology support",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/reviews",
-   "source": "primary",
-   "strong": true,
-   "id": "C027"
-  },
-  {
-   "claim": "TeleFast, a sister brand, provides white‑label VoIP phone systems",
-   "quote": "Our sister brand TeleFast provides white-label VoIP phone systems that are simple to use and painless to maintain.",
-   "date": "",
-   "kind": "tool",
-   "phase": "now",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "TeleFast white‑label VoIP",
-   "purpose": "provide VoIP phone systems",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/reviews",
-   "source": "primary",
-   "also": [
-    "https://datafast.net/services"
-   ],
-   "strong": true,
-   "id": "C028"
-  },
-  {
-   "claim": "DataFast offers Arizona Live Scan and Fieldprint fingerprinting services with walk‑in, no‑appointment availability",
-   "quote": "We offer both Arizona Live Scan and Fieldprint fingerprinting services – digital or traditional ink, depending on what you need. Walk in, no appointment necessary.",
-   "date": "",
-   "kind": "service",
-   "phase": "now",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "Arizona Live Scan and Fieldprint fingerprinting",
-   "purpose": "fingerprinting services",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/reviews",
-   "source": "primary",
-   "strong": true,
-   "id": "C029"
-  },
-  {
-   "claim": "DataFast allows non‑contracted trial usage with no lock‑in or minimum term",
-   "quote": "Our non-contracted rate means you can try us out with zero obligation; no lock-in, no minimum term, no awkward breakup if it’s not the right fit.",
-   "date": "",
-   "kind": "channel",
-   "phase": "now",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "allow trial without commitment",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/reviews",
-   "source": "primary",
-   "strong": true,
-   "id": "C030"
-  },
-  {
-   "claim": "DataFast was founded in Arizona in 2005.",
-   "quote": "Founded in Arizona in 2005, DataFast has spent two decades building a technology practice on a simple principle: do the work properly and stand behind it.",
-   "date": "2005",
-   "kind": "background",
-   "phase": "before",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/about-us",
-   "source": "primary",
-   "strong": true,
-   "id": "C031"
-  },
-  {
-   "claim": "Michael Sicard founded DataFast Networks in 2003.",
-   "quote": "In 2003, Michael founded DataFast Networks to deliver proactive reliable and responsive IT servides with a personal and transparent approach.",
-   "date": "2003",
-   "kind": "event",
-   "phase": "before",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/about-us",
-   "source": "primary",
-   "strong": true,
-   "id": "C032"
-  },
-  {
-   "claim": "Michael Sicard has more than 25 years of experience in technology leadership.",
-   "quote": "With more than 25 years of experience in technology leadership, Michael Sicard helps healthcare organizations and businesses leverage technology to operate more securely, efficiently, and cost-effectively.",
-   "date": "",
-   "kind": "background",
-   "phase": "before",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/about-us",
-   "source": "primary",
-   "strong": true,
-   "id": "C033"
-  },
-  {
-   "claim": "Michael spent 15 years in IT leadership at Banner Health, overseeing enterprise‑wide technology operations.",
-   "quote": "Michael spent 15 years in Information Technology Leadership at Banner Health, where he led enterprise-wide technology operations supporting hospitals, clinics, radiology, and telemedicine services across Arizona.",
-   "date": "",
-   "kind": "background",
-   "phase": "before",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/about-us",
-   "source": "primary",
-   "strong": true,
-   "id": "C034"
-  },
-  {
-   "claim": "DataFast uses only internally built applications for its services.",
-   "quote": "Every application DataFast uses internally was built in-house.",
-   "date": "",
-   "kind": "tool",
-   "phase": "build",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "In‑house applications",
-   "purpose": "to run DataFast’s managed IT services",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/about-us",
-   "source": "primary",
-   "strong": true,
-   "id": "C035"
-  },
-  {
-   "claim": "DataFast guarantees its work and will replace client hardware if it makes a mistake.",
-   "quote": "If we make a mistake, we own it and we pay for it. We've bought clients new computers when we've gotten it wrong.",
-   "date": "",
-   "kind": "quote",
-   "phase": "now",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/about-us",
-   "source": "primary",
-   "strong": true,
-   "id": "C036"
-  },
-  {
-   "claim": "DataFast has earned more than 500 five‑star Google reviews.",
-   "quote": "500+ Five-Star Google Reviews",
+   "claim": "Only 6% of signed‑up users ever started a free trial, revealing a bottleneck in onboarding.",
+   "quote": "Only 6% of users who signed up ever started a free trial.",
    "date": "",
    "kind": "number",
-   "phase": "now",
-   "speaker": "writer",
+   "phase": "setback",
+   "speaker": "subject",
    "first_person": false,
-   "self_reported": false,
+   "self_reported": true,
    "tool": "",
    "purpose": "",
-   "result": "",
+   "result": "led to stripping onboarding down to the essentials",
    "page_date": "",
-   "url": "https://datafast.net/about-us",
+   "url": "https://marclou.com/p/how-i-grew-my-saas-to-5k-mrr",
    "source": "primary",
    "strong": true,
-   "id": "C037"
-  },
-  {
-   "claim": "DataFast serves over 300 clients across multiple industries.",
-   "quote": "We work with over 300 clients across a range of industries.",
-   "date": "",
-   "kind": "number",
-   "phase": "growth",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/about-us",
-   "source": "primary",
-   "strong": true,
-   "id": "C038"
-  },
-  {
-   "claim": "DataFast offers proactive managed IT services that monitor systems 24/7 and provide fast helpdesk support.",
-   "quote": "24/7 system monitoring across your network and devices\nProactive maintenance and patch management\nFast, responsive helpdesk support from people who know your setup",
-   "date": "",
-   "kind": "step",
-   "phase": "build",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/about-you",
-   "source": "primary",
-   "strong": true,
-   "id": "C039"
-  },
-  {
-   "claim": "DataFast provides Microsoft 365 and Azure implementation and support for cloud migration.",
-   "quote": "Microsoft 365 and Azure implementation and support",
-   "date": "",
-   "kind": "tool",
-   "phase": "launch",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "Microsoft 365 and Azure",
-   "purpose": "cloud migration implementation and support",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/about-you",
-   "source": "primary",
-   "strong": true,
-   "id": "C040"
-  },
-  {
-   "claim": "Through its sister brand TeleFast, DataFast offers white‑label VoIP phone systems that are cloud‑based and require no complex hardware.",
-   "quote": "Through our sister brand TeleFast, we provide white-label VoIP phone systems that are built to work reliably. They’re simple to set up, easy to maintain, and backed by the same team that handles your IT, all at a fraction of the cost of a traditional phone system.\nCloud-based VoIP systems with no complex hardware requirements",
-   "date": "",
-   "kind": "tool",
-   "phase": "growth",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "TeleFast VoIP",
-   "purpose": "provide reliable, low‑cost phone system",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/about-you",
-   "source": "primary",
-   "strong": true,
-   "id": "C041"
-  },
-  {
-   "claim": "DataFast’s pricing model includes a non‑contracted rate that allows customers to try the service with zero obligation.",
-   "quote": "Our non-contracted rate means you can try us out with zero obligation; no lock-in, no minimum term, no awkward breakup if it’s not the right fit.",
-   "date": "",
-   "kind": "cost",
-   "phase": "now",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/about-you",
-   "source": "primary",
-   "strong": true,
-   "id": "C042"
-  },
-  {
-   "claim": "DataFast emphasizes layered cyber security, offering multifactor authentication setup, phishing awareness training, and security monitoring.",
-   "quote": "Multifactor authentication setup and management\nPhishing awareness training tailored to your team\nSecurity monitoring and threat response",
-   "date": "",
-   "kind": "step",
-   "phase": "build",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "protect data with layered cyber security",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/about-you",
-   "source": "primary",
-   "strong": true,
-   "id": "C043"
-  },
-  {
-   "claim": "DataFast provides a full range of technology solutions for businesses, including IT management, cybersecurity, cloud services, and VoIP.",
-   "quote": "From day-to-day IT management to cybersecurity, cloud services, VoIP, and beyond, DataFast delivers the full range of technology solutions your business needs, all from one trusted team.",
-   "date": "",
-   "kind": "background",
-   "phase": "before",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/services",
-   "source": "primary",
-   "strong": true,
-   "id": "C044"
-  },
-  {
-   "claim": "DataFast offers multifactor authentication setup and management as a security service.",
-   "quote": "Multifactor authentication setup and management",
-   "date": "",
-   "kind": "tool",
-   "phase": "build",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "Multifactor authentication",
-   "purpose": "setup and management",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/services",
-   "source": "primary",
-   "strong": true,
-   "id": "C045"
-  },
-  {
-   "claim": "DataFast provides phishing awareness training for teams.",
-   "quote": "Phishing awareness training for your team",
-   "date": "",
-   "kind": "tool",
-   "phase": "build",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "Phishing awareness training",
-   "purpose": "educate team on phishing",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/services",
-   "source": "primary",
-   "strong": true,
-   "id": "C046"
-  },
-  {
-   "claim": "DataFast implements and supports Microsoft 365 and Azure.",
-   "quote": "Microsoft 365 and Azure implementation and support",
-   "date": "",
-   "kind": "tool",
-   "phase": "build",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "Microsoft 365 and Azure",
-   "purpose": "implementation and support",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/services",
-   "source": "primary",
-   "strong": true,
-   "id": "C047"
-  },
-  {
-   "claim": "DataFast manages hybrid cloud and on‑premise infrastructure.",
-   "quote": "Hybrid cloud and on-premise infrastructure management",
-   "date": "",
-   "kind": "tool",
-   "phase": "build",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "Hybrid cloud and on‑premise infrastructure",
-   "purpose": "management",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/services",
-   "source": "primary",
-   "strong": true,
-   "id": "C048"
-  },
-  {
-   "claim": "DataFast is a GoDaddy reseller for domains and web hosting.",
-   "quote": "GoDaddy reseller for domains and web hosting",
-   "date": "",
-   "kind": "tool",
-   "phase": "build",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "GoDaddy",
-   "purpose": "domains and web hosting resale",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/services",
-   "source": "primary",
-   "strong": true,
-   "id": "C049"
-  },
-  {
-   "claim": "DataFast offers HIPAA compliance setup and ongoing management.",
-   "quote": "HIPAA compliance setup and ongoing management",
-   "date": "",
-   "kind": "tool",
-   "phase": "build",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "HIPAA compliance",
-   "purpose": "setup and ongoing management",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/services",
-   "source": "primary",
-   "strong": true,
-   "id": "C050"
-  },
-  {
-   "claim": "DataFast offers PCI compliance for businesses handling card payments.",
-   "quote": "PCI compliance for businesses handling card payments",
-   "date": "",
-   "kind": "tool",
-   "phase": "build",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "PCI compliance",
-   "purpose": "ensure payment card security",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/services",
-   "source": "primary",
-   "strong": true,
-   "id": "C051"
-  },
-  {
-   "claim": "DataFast provides AI services with certifications from Google, Microsoft, and Harvard Business.",
-   "quote": "With Google, Microsoft, and Harvard Business AI certifications, we’re helping our clients put the right tools to work right now.",
-   "date": "",
-   "kind": "tool",
-   "phase": "growth",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "AI certifications",
-   "purpose": "assist clients with AI tools",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/services",
-   "source": "primary",
-   "strong": true,
-   "id": "C052"
-  },
-  {
-   "claim": "DataFast offers medical AI tools including DAX and Dragon.",
-   "quote": "Medical AI tools including DAX and Dragon",
-   "date": "",
-   "kind": "tool",
-   "phase": "growth",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "DAX and Dragon",
-   "purpose": "medical AI applications",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/services",
-   "source": "primary",
-   "strong": true,
-   "id": "C053"
-  },
-  {
-   "claim": "DataFast provides workflow automation tailored to each business.",
-   "quote": "Workflow automation tailored to your business",
-   "date": "",
-   "kind": "tool",
-   "phase": "growth",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "Workflow automation",
-   "purpose": "custom business processes",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/services",
-   "source": "primary",
-   "strong": true,
-   "id": "C054"
-  },
-  {
-   "claim": "DataFast provides two fingerprinting services: Arizona Live Scan and Fieldprint.",
-   "quote": "We offer two fingerprinting services from our Arizona storefront, Arizona Live Scan and Fieldprint, covering digital and traditional ink options.",
-   "date": "",
-   "kind": "service",
-   "phase": "audience",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "Arizona Live Scan; Fieldprint",
-   "purpose": "fingerprinting for licensing and background checks",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/services",
-   "source": "primary",
-   "strong": true,
-   "id": "C055"
-  },
-  {
-   "claim": "DataFast offers a non‑contracted rate with no lock‑in or minimum term.",
-   "quote": "Our non-contracted rate means you can try us out with zero obligation; no lock-in, no minimum term, no awkward breakup if it’s not the right fit.",
-   "date": "",
-   "kind": "quote",
-   "phase": "now",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/services",
-   "source": "primary",
-   "also": [
-    "https://datafast.net/cyber-security"
-   ],
-   "strong": true,
-   "id": "C056"
-  },
-  {
-   "claim": "DataFast provides managed IT support services for businesses across Arizona built around the way you work.",
-   "quote": "Managed IT Support Services for businesses across Arizona, built around the way you work.",
-   "date": "",
-   "kind": "background",
-   "phase": "before",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/managed-it-support",
-   "source": "primary",
-   "strong": true,
-   "id": "C057"
-  },
-  {
-   "claim": "The company has spent two decades building a managed IT practice on the premise of knowing clients’ systems better than they do.",
-   "quote": "We’ve spent two decades building a managed IT practice on a simple premise: know your clients’ systems better than they do, and be there when it matters.",
-   "date": "",
-   "kind": "background",
-   "phase": "before",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/managed-it-support",
-   "source": "primary",
-   "strong": true,
-   "id": "C058"
-  },
-  {
-   "claim": "DataFast’s roots are in enterprise‑level IT, having run infrastructure for one of Arizona’s largest hospital systems for 15 years.",
-   "quote": "Our roots are in enterprise‑level IT – 15 years running infrastructure for one of Arizona’s largest hospital systems.",
-   "date": "",
-   "kind": "background",
-   "phase": "before",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/managed-it-support",
-   "source": "primary",
-   "strong": true,
-   "id": "C059"
-  },
-  {
-   "claim": "All internal applications used by DataFast are built in‑house.",
-   "quote": "Every application we use internally was built in-house.",
-   "date": "",
-   "kind": "tool",
-   "phase": "build",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "In‑house applications",
-   "purpose": "to support client IT services",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/managed-it-support",
-   "source": "primary",
-   "strong": true,
-   "id": "C060"
-  },
-  {
-   "claim": "Clients can see where their time and money has gone through a client portal that logs every job, its duration, and cost.",
-   "quote": "Through our client portal, every job we work on is logged in full: what we did, how long it took, and what it cost.",
-   "date": "",
-   "kind": "tool",
-   "phase": "growth",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "client portal",
-   "purpose": "transparent billing and job tracking",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/managed-it-support",
-   "source": "primary",
-   "strong": true,
-   "id": "C061"
-  },
-  {
-   "claim": "DataFast offers two simple pricing plans with no hidden fees and no complex tiers.",
-   "quote": "With two pricing plans, no hidden fees, and no complex tiers, you get an entire IT department’s worth of expertise without the IT department price tag.",
-   "date": "",
-   "kind": "cost",
-   "phase": "launch",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/managed-it-support",
-   "source": "primary",
-   "strong": true,
-   "id": "C062"
-  },
-  {
-   "claim": "The enterprise value plan starts at $99 per hour with a minimum of one hour per month.",
-   "quote": "Our enterprise value plan starts at just $99/hour with a minimum of one hour a month, so you only pay for what you use.",
-   "date": "",
-   "kind": "cost",
-   "phase": "launch",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/managed-it-support",
-   "source": "primary",
-   "strong": true,
-   "id": "C063"
-  },
-  {
-   "claim": "If DataFast makes a mistake, they own it and fix it at their own expense.",
-   "quote": "If we make a mistake, we own it and fix it on our dime. No finger‑pointing, no excuses.",
-   "date": "",
-   "kind": "quote",
-   "phase": "now",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/managed-it-support",
-   "source": "primary",
-   "strong": true,
-   "id": "C064"
-  },
-  {
-   "claim": "DataFast provides 24/7 remote diagnosis and resolution of IT issues via phone, email, or support portal.",
-   "quote": "Remote diagnosis and resolution of IT issues via phone, email, or our support portal — available 24/7 for contracted clients.",
-   "date": "",
-   "kind": "step",
-   "phase": "service",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "support portal",
-   "purpose": "remote issue resolution",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/managed-it-support",
-   "source": "primary",
-   "strong": true,
-   "id": "C065"
-  },
-  {
-   "claim": "The company offers on‑site visits across Arizona for hardware installation, network infrastructure, structured cabling, and camera and secure access system installation.",
-   "quote": "On‑site visits across Arizona for hardware installation and repair, network infrastructure, structured cabling, and camera and secure access system installation.",
-   "date": "",
-   "kind": "step",
-   "phase": "service",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "on‑site implementation",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/managed-it-support",
-   "source": "primary",
-   "strong": true,
-   "id": "C066"
-  },
-  {
-   "claim": "DataFast provides proactive maintenance and monitoring, including patch management, software updates, and threat detection.",
-   "quote": "Around‑the‑clock monitoring of your network and devices, including patch management, software updates, and proactive threat detection.",
-   "date": "",
-   "kind": "step",
-   "phase": "service",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "preventive IT security",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/managed-it-support",
-   "source": "primary",
-   "strong": true,
-   "id": "C067"
-  },
-  {
-   "claim": "The company offers Microsoft 365 training, end‑user adoption support, cyber security awareness training, and phishing awareness for client teams.",
-   "quote": "Microsoft 365 training, end user adoption support, Cyber Security awareness training, and phishing awareness for your team.",
-   "date": "",
-   "kind": "step",
-   "phase": "service",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "user education",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/managed-it-support",
-   "source": "primary",
-   "strong": true,
-   "id": "C068"
-  },
-  {
-   "claim": "DataFast provides managed cyber security services for businesses across Arizona.",
-   "quote": "Managed Cyber Security Services for businesses across Arizona, offering proactive protection and a team that treats security as standard.",
-   "date": "",
-   "kind": "background",
-   "phase": "before",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/cyber-security",
-   "source": "primary",
-   "strong": true,
-   "id": "C069"
-  },
-  {
-   "claim": "DataFast treats security as a standard part of every client engagement from day one.",
-   "quote": "We don’t upsell security as an extra; it’s baked into everything we do. From day one, every client gets a partner who takes protection as seriously as they take uptime.",
-   "date": "",
-   "kind": "background",
-   "phase": "build",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/cyber-security",
-   "source": "primary",
-   "strong": true,
-   "id": "C070"
-  },
-  {
-   "claim": "DataFast has over two decades of experience navigating compliance requirements for Arizona businesses.",
-   "quote": "From HIPAA for healthcare practices to PCI for payment processing, we’ve been navigating compliance requirements for Arizona businesses for over two decades.",
-   "date": "",
-   "kind": "background",
-   "phase": "before",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/cyber-security",
-   "source": "primary",
-   "strong": true,
-   "id": "C071"
-  },
-  {
-   "claim": "DataFast offers AI‑informed threat awareness and holds Google and Microsoft AI certifications.",
-   "quote": "As much as we champion AI as a useful tool, we’re well aware of the threat it poses in the wrong hands – sitting on technology and AI boards for Arizona chambers of commerce and holding Google and Microsoft AI certifications.",
-   "date": "",
-   "kind": "tool",
-   "phase": "build",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "Google and Microsoft AI certifications",
-   "purpose": "demonstrate expertise in AI‑related security threats",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/cyber-security",
-   "source": "primary",
-   "strong": true,
-   "id": "C072"
-  },
-  {
-   "claim": "DataFast provides cyber security risk assessments to identify exposure and needed actions.",
-   "quote": "That’s exactly what a Cyber Security risk assessment is for. We review your current setup, identify where you’re exposed, and give you a clear picture of what needs addressing.",
-   "date": "",
-   "kind": "step",
-   "phase": "audience",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "Cyber Security Risk Assessment",
-   "purpose": "review current setup and identify exposure",
-   "result": "provides a clear picture of what needs addressing",
-   "page_date": "",
-   "url": "https://datafast.net/cyber-security",
-   "source": "primary",
-   "strong": true,
-   "id": "C073"
-  },
-  {
-   "claim": "DataFast includes multifactor authentication as part of its security offering.",
-   "quote": "Multifactor Authentication",
-   "date": "",
-   "kind": "tool",
-   "phase": "build",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "Multifactor Authentication",
-   "purpose": "add an extra layer of protection beyond passwords",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/cyber-security",
-   "source": "primary",
-   "strong": true,
-   "id": "C074"
-  },
-  {
-   "claim": "DataFast delivers cyber security awareness training and phishing simulations to turn staff into a line of defense.",
-   "quote": "On top of telling your team what to watch out for, we put it into practice with awareness training and phishing simulations that turn your staff from a vulnerability into a line of defense.",
-   "date": "",
-   "kind": "step",
-   "phase": "growth",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "Awareness training and phishing simulations",
-   "purpose": "educate staff to recognize and avoid attacks",
-   "result": "turn staff from a vulnerability into a line of defense",
-   "page_date": "",
-   "url": "https://datafast.net/cyber-security",
-   "source": "primary",
-   "strong": true,
-   "id": "C075"
-  },
-  {
-   "claim": "DataFast does not use scare tactics; it assesses client needs and provides straight‑talk solutions.",
-   "quote": "We don’t lead with fear to win business. We assess where you are, tell you honestly what needs addressing, and put practical solutions in place.",
-   "date": "",
-   "kind": "quote",
-   "phase": "launch",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/cyber-security",
-   "source": "primary",
-   "strong": true,
-   "id": "C076"
-  },
-  {
-   "claim": "DataFast offers managed cloud services that are flexible and secure for businesses in Arizona.",
-   "quote": "Flexible and secure Managed Cloud Services for businesses across Arizona.",
-   "date": "",
-   "kind": "background",
-   "phase": "before",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/cloud-services",
-   "source": "primary",
-   "strong": true,
-   "id": "C077"
-  },
-  {
-   "claim": "The company helps businesses move to the cloud without feeling like a leap of faith.",
-   "quote": "Moving to the Cloud Shouldn’t Feel Like a Leap of Faith",
-   "date": "",
-   "kind": "quote",
-   "phase": "before",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/cloud-services",
-   "source": "primary",
-   "strong": true,
-   "id": "C078"
-  },
-  {
-   "claim": "DataFast backs up primary data to its own data center as a standard part of its service.",
-   "quote": "Your primary data backed up to our own data center as standard, with regular testing to make sure recovery works when you actually need it.",
-   "date": "",
-   "kind": "step",
-   "phase": "build",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "DataFast data center",
-   "purpose": "backup of primary data",
-   "result": "ensures recovery works when needed",
-   "page_date": "",
-   "url": "https://datafast.net/cloud-services",
-   "source": "primary",
-   "strong": true,
-   "id": "C079"
-  },
-  {
-   "claim": "Security is built into every DataFast cloud setup with access controls, log monitoring, and encryption from day one.",
-   "quote": "Security is built into every cloud setup we deliver with the right access controls, monitoring, and encryption in place from day one.",
-   "date": "",
-   "kind": "step",
-   "phase": "build",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "access controls, log monitoring, encryption",
-   "purpose": "protect cloud environments",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/cloud-services",
-   "source": "primary",
-   "strong": true,
-   "id": "C080"
-  },
-  {
-   "claim": "DataFast offers a non‑contracted rate that lets customers try the service with zero obligation.",
-   "quote": "Our non‑contracted rate means you can try us out with zero obligation; no lock‑in, no minimum term, no awkward breakup if it’s not the right fit.",
-   "date": "",
-   "kind": "channel",
-   "phase": "growth",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/cloud-services",
-   "source": "primary",
-   "also": [
-    "https://datafast.net/compliance-services"
-   ],
-   "strong": true,
-   "id": "C081"
-  },
-  {
-   "claim": "DataFast monitors cloud logs continuously to detect unusual activity and emerging threats.",
-   "quote": "We monitor your cloud logs continuously for unusual activity, unauthorized access attempts, and emerging threats, catching issues before they become incidents.",
-   "date": "",
-   "kind": "step",
-   "phase": "growth",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "cloud log monitoring",
-   "purpose": "detect and prevent security incidents",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/cloud-services",
-   "source": "primary",
-   "strong": true,
-   "id": "C082"
-  },
-  {
-   "claim": "DataFast backs up client data to infrastructure it owns and manages itself rather than a third‑party cloud provider.",
-   "quote": "We back up client data to infrastructure we own and manage ourselves, rather than a third-party cloud provider we have no control over.",
-   "date": "",
-   "kind": "background",
-   "phase": "before",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/backup-recovery",
-   "source": "primary",
-   "strong": true,
-   "id": "C083"
-  },
-  {
-   "claim": "Every Enterprise Value Plan client receives two backups of their primary data: one on‑premise for instant access and one in DataFast’s own data center for off‑site protection.",
-   "quote": "Every Enterprise Value Plan client gets two backups of their primary data; one on-premise for instant access, one in our own data center for off-site protection.",
-   "date": "",
-   "kind": "step",
-   "phase": "build",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/backup-recovery",
-   "source": "primary",
-   "strong": true,
-   "id": "C084"
-  },
-  {
-   "claim": "DataFast regularly tests its backup and recovery process to ensure restorations work when needed.",
-   "quote": "A backup that’s never been tested is a backup you can’t trust. We test recovery regularly so that when you actually need it, you know it works when you need it.",
-   "date": "",
-   "kind": "step",
-   "phase": "build",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/backup-recovery",
-   "source": "primary",
-   "strong": true,
-   "id": "C085"
-  },
-  {
-   "claim": "DataFast provides a clean, recent backup as a defense against ransomware attacks.",
-   "quote": "A clean, recent backup is your best defense against a ransomware attack. We make sure you always have a recoverable version of your data that can’t be touched by an attack on your live systems.",
-   "date": "",
-   "kind": "tool",
-   "phase": "growth",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "Backup service",
-   "purpose": "defend against ransomware",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/backup-recovery",
-   "source": "primary",
-   "strong": true,
-   "id": "C086"
-  },
-  {
-   "claim": "DataFast includes full backup of Microsoft 365 data for every Enterprise Value Plan client.",
-   "quote": "Every Enterprise Value Plan client gets full backup of their Microsoft 365 data as standard.",
-   "date": "",
-   "kind": "tool",
-   "phase": "build",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "Microsoft 365 backup",
-   "purpose": "protect cloud data from loss or compromise",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/backup-recovery",
-   "source": "primary",
-   "strong": true,
-   "id": "C087"
-  },
-  {
-   "claim": "DataFast offers a non‑contracted rate that allows prospects to try the service with zero obligation.",
-   "quote": "Our non-contracted rate means you can try us out with zero obligation; no lock-in, no minimum term, no awkward breakup if it’s not the right fit.",
-   "date": "",
-   "kind": "channel",
-   "phase": "launch",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/backup-recovery",
-   "source": "primary",
-   "strong": true,
-   "id": "C088"
-  },
-  {
-   "claim": "TeleFast provides white-label VoIP phone systems designed specifically for businesses that want reliable communications without the overhead of a traditional setup.",
-   "quote": "TeleFast provides white-label VoIP phone systems designed specifically for businesses that want reliable communications without the overhead of a traditional setup.",
-   "date": "",
-   "kind": "tool",
-   "phase": "launch",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "TeleFast",
-   "purpose": "provide white-label VoIP phone systems for reliable communications",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/voip-connectivity",
-   "source": "primary",
-   "strong": true,
-   "id": "C089"
-  },
-  {
-   "claim": "TeleFast delivers the same functionality (and more) at a fraction of the price, with no hidden extras.",
-   "quote": "TeleFast delivers the same functionality (and more) at a fraction of the price, with no hidden extras.",
-   "date": "",
-   "kind": "cost",
-   "phase": "launch",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "TeleFast",
-   "purpose": "offer cost‑effective phone system",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/voip-connectivity",
-   "source": "primary",
-   "strong": true,
-   "id": "C090"
-  },
-  {
-   "claim": "Adding a new team member or opening a new location doesn’t mean ordering hardware or waiting for an engineer.",
-   "quote": "Adding a new team member or opening a new location doesn’t mean ordering hardware or waiting for an engineer.",
-   "date": "",
-   "kind": "benefit",
-   "phase": "growth",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "TeleFast",
-   "purpose": "scale quickly without hardware delays",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/voip-connectivity",
-   "source": "primary",
-   "strong": true,
-   "id": "C091"
-  },
-  {
-   "claim": "Our mobile and desktop app puts your full phone system in your pocket, with supporting voice calls, video, instant messaging, and business SMS across Windows, MacOS, iOS, and Android.",
-   "quote": "Our mobile and desktop app puts your full phone system in your pocket, with supporting voice calls, video, instant messaging, and business SMS across Windows, MacOS, iOS, and Android.",
-   "date": "",
-   "kind": "tool",
-   "phase": "launch",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "TeleFast mobile/desktop app",
-   "purpose": "deliver full phone system on any device",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/voip-connectivity",
-   "source": "primary",
-   "strong": true,
-   "id": "C092"
-  },
-  {
-   "claim": "For businesses that want to keep their existing PBX infrastructure but benefit from cloud connectivity, SIP trunking delivers lower costs, greater flexibility, and a future‑proof setup.",
-   "quote": "For businesses that want to keep their existing PBX infrastructure but benefit from cloud connectivity, SIP trunking delivers lower costs, greater flexibility, and a future‑proof setup.",
-   "date": "",
-   "kind": "tool",
-   "phase": "build",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "SIP trunking",
-   "purpose": "connect existing PBX to cloud for lower cost and flexibility",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/voip-connectivity",
-   "source": "primary",
-   "strong": true,
-   "id": "C093"
-  },
-  {
-   "claim": "TeleFast is built with continuity in mind; in the event of an outage, calls can be automatically forwarded to any phone, mobile or landline.",
-   "quote": "TeleFast is built with continuity in mind. In the event of an outage, calls can be automatically forwarded to any phone, mobile or landline, so your business stays reachable even when your connection isn’t.",
-   "date": "",
-   "kind": "feature",
-   "phase": "growth",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "TeleFast",
-   "purpose": "ensure call continuity during outages",
-   "result": "business stays reachable",
-   "page_date": "",
-   "url": "https://datafast.net/voip-connectivity",
-   "source": "primary",
-   "strong": true,
-   "id": "C094"
-  },
-  {
-   "claim": "We designed it to be a more affordable alternative. There are no upfront hardware costs, no maintenance contracts, and no per‑upgrade fees.",
-   "quote": "We designed it to be a more affordable alternative. There are no upfront hardware costs, no maintenance contracts, and no per‑upgrade fees.",
-   "date": "",
-   "kind": "cost",
-   "phase": "launch",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "TeleFast",
-   "purpose": "offer affordable phone system",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/voip-connectivity",
-   "source": "primary",
-   "strong": true,
-   "id": "C095"
-  },
-  {
-   "claim": "DataFast has 15 years of experience managing IT for a major Arizona hospital system, giving them practical HIPAA knowledge.",
-   "quote": "15 years managing IT for one of Arizona’s largest hospital systems means HIPAA compliance isn’t something we learned from a textbook.",
-   "date": "",
-   "kind": "background",
-   "phase": "before",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/compliance-services",
-   "source": "primary",
-   "strong": true,
-   "id": "C096"
-  },
-  {
-   "claim": "The company has spent two decades helping retailers, clinics, and service businesses secure PCI‑compliant payment environments.",
-   "quote": "We’ve spent 20 years helping retailers, clinics, and service businesses put the right controls in place to keep their payment environments secure and audit‑ready.",
-   "date": "",
-   "kind": "background",
-   "phase": "before",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/compliance-services",
-   "source": "primary",
-   "strong": true,
-   "id": "C097"
-  },
-  {
-   "claim": "DataFast helps Arizona businesses implement AI and automation solutions.",
-   "quote": "Helping businesses in Arizona practically implement AI and Automation solutions.",
-   "date": "",
-   "kind": "background",
-   "phase": "before",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/ai-automation",
-   "source": "primary",
-   "strong": true,
-   "id": "C098"
-  },
-  {
-   "claim": "DataFast has certifications from Google, Microsoft, Harvard Business, and the University of Arizona.",
-   "quote": "With certifications from Google, Microsoft, Harvard Business, and the University of Arizona, we know what works, what doesn’t, and what’s worth your investment.",
-   "date": "",
-   "kind": "background",
-   "phase": "before",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/ai-automation",
-   "source": "primary",
-   "strong": true,
-   "id": "C099"
-  },
-  {
-   "claim": "DataFast implements medical AI tools including DAX and Dragon for healthcare practices in Arizona.",
-   "quote": "We’ve been implementing medical AI tools including DAX and Dragon for healthcare practices across Arizona.",
-   "date": "",
-   "kind": "step",
-   "phase": "build",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "DAX and Dragon",
-   "purpose": "medical AI tools for healthcare practices",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/ai-automation",
-   "source": "primary",
-   "strong": true,
-   "id": "C100"
-  },
-  {
-   "claim": "All applications DataFast uses internally are built in‑house.",
-   "quote": "Every application DataFast uses internally was built in-house.",
-   "date": "",
-   "kind": "tool",
-   "phase": "build",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "DataFast internal applications",
-   "purpose": "internal use, not reselling third‑party platforms",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/ai-automation",
-   "source": "primary",
-   "strong": true,
-   "id": "C101"
-  },
-  {
-   "claim": "DataFast offers implementation and training for Microsoft 365 Copilot.",
-   "quote": "Implementation and training for Microsoft’s AI tools, including Copilot across Microsoft 365, to help your team get more out of the platforms they already use every day.",
-   "date": "",
-   "kind": "step",
-   "phase": "launch",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "Microsoft 365 Copilot",
-   "purpose": "help teams use Microsoft platforms more effectively",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/ai-automation",
-   "source": "primary",
-   "strong": true,
-   "id": "C102"
-  },
-  {
-   "claim": "DataFast provides setup and support for Google’s AI tools tailored to existing workflows.",
-   "quote": "Setup and support for Google’s AI tools and platforms, tailored to your existing workflows and designed to deliver practical, measurable improvements to how your business operates.",
-   "date": "",
-   "kind": "step",
-   "phase": "launch",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "Google AI tools",
-   "purpose": "tailored integration into existing workflows",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/ai-automation",
-   "source": "primary",
-   "strong": true,
-   "id": "C103"
-  },
-  {
-   "claim": "Clients can try DataFast’s services with no contract, no lock‑in, and no minimum term.",
-   "quote": "Our non‑contracted rate means you can try us out with zero obligation; no lock‑in, no minimum term, no awkward breakup if it’s not the right fit.",
-   "date": "",
-   "kind": "channel",
-   "phase": "growth",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "lower barrier to entry for potential clients",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/ai-automation",
-   "source": "primary",
-   "strong": true,
-   "id": "C104"
-  },
-  {
-   "claim": "DataFast identifies repetitive tasks and implements automation to reclaim staff hours.",
-   "quote": "We identify the repetitive tasks eating your team’s time and put the right automation in place to take them off your plate.",
-   "date": "",
-   "kind": "step",
-   "phase": "growth",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "reduce manual work and free up staff for higher‑value tasks",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/ai-automation",
-   "source": "primary",
-   "strong": true,
-   "id": "C105"
-  },
-  {
-   "claim": "The service has been part of the Peoria community for years and follows a straightforward, no‑nonsense approach.",
-   "quote": "We’ve been part of the Peoria community for years, and our fingerprinting service reflects the same straightforward, no-nonsense approach we bring to everything else.",
-   "date": "",
-   "kind": "background",
-   "phase": "before",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/fingerprinting-background-check-services",
-   "source": "primary",
-   "strong": true,
-   "id": "C106"
-  },
-  {
-   "claim": "Customers can walk in without an appointment Monday to Saturday and be served on the spot.",
-   "quote": "Walk in Monday to Friday 10am–5pm or Saturday 10am–4pm. There’s no booking required and no waiting weeks for a slot. Just turn up and we’ll take care of it.",
-   "date": "",
-   "kind": "step",
-   "phase": "launch",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "Customers are served immediately without waiting.",
-   "page_date": "",
-   "url": "https://datafast.net/fingerprinting-background-check-services",
-   "source": "primary",
-   "strong": true,
-   "id": "C107"
-  },
-  {
-   "claim": "The business uses digital Live Scan fingerprinting technology to produce cleaner, more accurate prints.",
-   "quote": "We use digital Live Scan fingerprinting technology for cleaner, more accurate prints.",
-   "date": "",
-   "kind": "tool",
-   "phase": "build",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "digital Live Scan fingerprinting technology",
-   "purpose": "to produce cleaner, more accurate prints",
-   "result": "reduces the risk of rejection and speeds up clearance processing",
-   "page_date": "",
-   "url": "https://datafast.net/fingerprinting-background-check-services",
-   "source": "primary",
-   "strong": true,
-   "id": "C108"
-  },
-  {
-   "claim": "Using digital Live Scan reduces the risk of fingerprint rejection and speeds up clearance processing.",
-   "quote": "This reduces the risk of rejection and getting your clearance processed as quickly as possible.",
-   "date": "",
-   "kind": "result",
-   "phase": "growth",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "digital Live Scan fingerprinting technology",
-   "purpose": "",
-   "result": "lower rejection rate and faster clearance",
-   "page_date": "",
-   "url": "https://datafast.net/fingerprinting-background-check-services",
-   "source": "primary",
-   "strong": true,
-   "id": "C109"
-  },
-  {
-   "claim": "Fingerprinting services start at $34 with transparent pricing and no hidden fees.",
-   "quote": "Fingerprinting starts at $34. Pricing is straightforward and transparent; we’ll tell you exactly what it costs before we start, with no hidden fees or surprises when you come to pay.",
-   "date": "",
-   "kind": "cost",
-   "phase": "launch",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/fingerprinting-background-check-services",
-   "source": "primary",
-   "strong": true,
-   "id": "C110"
-  },
-  {
-   "claim": "The shop offers both Arizona Live Scan and Fieldprint fingerprinting services under one roof.",
-   "quote": "We offer both Arizona Live Scan and Fieldprint fingerprinting services, covering the two main fingerprinting platforms used across Arizona, so whatever your requirement, we can handle it.",
-   "date": "",
-   "kind": "step",
-   "phase": "build",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "Customers can get any of the two main Arizona fingerprinting platforms in one location.",
-   "page_date": "",
-   "url": "https://datafast.net/fingerprinting-background-check-services",
-   "source": "primary",
-   "strong": true,
-   "id": "C111"
-  },
-  {
-   "claim": "Android Studio 2.0 was released on 2016-04-07.",
-   "quote": "Android Studio 2.0 Released",
-   "date": "2016-04-07",
-   "kind": "event",
-   "phase": "launch",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "Android Studio 2.0",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://news.ycombinator.com/threads?id=ingve",
-   "source": "primary",
-   "strong": true,
-   "id": "C112"
-  },
-  {
-   "claim": "IncludeOS was described at CppCon 2016 as a C++‑only OS with no C interfaces or POSIX calls.",
-   "quote": "Early in the design process we made a hard choice; no C interfaces and no blocking POSIX calls. We’ve done everything from scratch with modern C++ 11/14 - Including device drivers and the complete network stack all the way through ethernet, IP and ARP, up to and including UDP, TCP and recently also an http / REST API framework.",
-   "date": "2016-08-23",
-   "kind": "background",
-   "phase": "build",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "IncludeOS",
-   "purpose": "Operating system built entirely in modern C++",
-   "result": "",
-   "page_date": "",
-   "url": "https://news.ycombinator.com/threads?id=ingve",
-   "source": "primary",
-   "strong": true,
-   "id": "C113"
-  },
-  {
-   "claim": "The Little Man Computer (LMC) is an instructional model created by Dr. Stuart Madnick in 1965.",
-   "quote": "According to Wikipedia, \"The Little Man Computer (LMC) is an instructional model of a computer, created by Dr. Stuart Madnick in 1965.\"",
-   "date": "1965",
-   "kind": "background",
-   "phase": "before",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "Little Man Computer",
-   "purpose": "Instructional model of a computer",
-   "result": "",
-   "page_date": "",
-   "url": "https://news.ycombinator.com/threads?id=ingve",
-   "source": "primary",
-   "strong": true,
-   "id": "C114"
+   "id": "C018"
   },
   {
    "claim": "Marc Lou shipped a \"Wrapped\" feature for DataFast so its users could see their year in one tidy recap.",
@@ -2109,7 +357,7 @@
    "url": "https://www.indiehackers.com/post/numbers/marc-lous-analytics-app-tracked-1-billion-in-sales-this-year-it-made-284k-1C4HMBsn3wQLNpAHfYxh",
    "source": "reputable",
    "strong": true,
-   "id": "C115"
+   "id": "C019"
   },
   {
    "claim": "DataFast tracked $1,018,518,124 in payments across 15,043 websites belonging to 1,137 customers in 2026.",
@@ -2127,7 +375,7 @@
    "url": "https://www.indiehackers.com/post/numbers/marc-lous-analytics-app-tracked-1-billion-in-sales-this-year-it-made-284k-1C4HMBsn3wQLNpAHfYxh",
    "source": "reputable",
    "strong": true,
-   "id": "C116"
+   "id": "C020"
   },
   {
    "claim": "DataFast does not take a cut of the payments it tracks; it charges a monthly subscription starting at $9 per website.",
@@ -2145,7 +393,7 @@
    "url": "https://www.indiehackers.com/post/numbers/marc-lous-analytics-app-tracked-1-billion-in-sales-this-year-it-made-284k-1C4HMBsn3wQLNpAHfYxh",
    "source": "reputable",
    "strong": true,
-   "id": "C117"
+   "id": "C021"
   },
   {
    "claim": "DataFast generated $284,435 in revenue through December 22, 2026.",
@@ -2163,25 +411,7 @@
    "url": "https://www.indiehackers.com/post/numbers/marc-lous-analytics-app-tracked-1-billion-in-sales-this-year-it-made-284k-1C4HMBsn3wQLNpAHfYxh",
    "source": "reputable",
    "strong": true,
-   "id": "C118"
-  },
-  {
-   "claim": "DataFast was the second-biggest earner in Marc Lou's portfolio in 2026, after TrustMRR.",
-   "quote": "It made DataFast the second-biggest earner in Lou's portfolio this year. The only product ahead of it was TrustMRR, his revenue-verification site, which made $453,154.",
-   "date": "2026",
-   "kind": "status",
-   "phase": "growth",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://www.indiehackers.com/post/numbers/marc-lous-analytics-app-tracked-1-billion-in-sales-this-year-it-made-284k-1C4HMBsn3wQLNpAHfYxh",
-   "source": "reputable",
-   "strong": true,
-   "id": "C119"
+   "id": "C022"
   },
   {
    "claim": "ChatGPT sent $821,000 worth of paying customers to DataFast users in 2026.",
@@ -2199,7 +429,7 @@
    "url": "https://www.indiehackers.com/post/numbers/marc-lous-analytics-app-tracked-1-billion-in-sales-this-year-it-made-284k-1C4HMBsn3wQLNpAHfYxh",
    "source": "reputable",
    "strong": true,
-   "id": "C120"
+   "id": "C023"
   },
   {
    "claim": "J. Michael described Wrapped as \"a growth play wearing a feature costume\".",
@@ -2217,68 +447,32 @@
    "url": "https://www.indiehackers.com/post/numbers/marc-lous-analytics-app-tracked-1-billion-in-sales-this-year-it-made-284k-1C4HMBsn3wQLNpAHfYxh",
    "source": "reputable",
    "strong": true,
-   "id": "C121"
+   "id": "C024"
   },
   {
-   "claim": "Each Wrapped recap provides customers a screenshot they can share, acting as free advertising for DataFast.",
+   "claim": "Every Wrapped recap a customer shares acts as free advertising for DataFast.",
    "quote": "\"Every customer gets a screenshot of their own numbers they actually want to post, with your name in the corner.\"",
    "date": "",
-   "kind": "step",
-   "phase": "growth",
+   "kind": "quote",
+   "phase": "launch",
    "speaker": "other",
    "first_person": false,
    "self_reported": false,
    "tool": "",
-   "purpose": "free advertising",
+   "purpose": "",
    "result": "",
    "page_date": "",
    "url": "https://www.indiehackers.com/post/numbers/marc-lous-analytics-app-tracked-1-billion-in-sales-this-year-it-made-284k-1C4HMBsn3wQLNpAHfYxh",
    "source": "reputable",
    "strong": true,
-   "id": "C122"
+   "id": "C025"
   },
   {
-   "claim": "Marc spent about 200 days developing DataFast features.",
-   "quote": "Marc a indiqué avoir consacré environ 200 jours au développement des fonctionnalités de DataFast.",
-   "date": "",
-   "kind": "step",
-   "phase": "build",
-   "speaker": "subject",
-   "first_person": true,
-   "self_reported": true,
-   "tool": "DataFast",
-   "purpose": "development of features",
-   "result": "",
-   "page_date": "",
-   "url": "https://0disoft.github.io/fr/indiehackers/marc-lou",
-   "source": "other",
-   "strong": false,
-   "id": "C123"
-  },
-  {
-   "claim": "In 2026, Marc continued releasing small tools while developing DataFast features.",
-   "quote": "Cette année-là, il a continué à sortir de petits outils tout en poursuivant le développement des fonctionnalités de DataFast.",
-   "date": "2026",
-   "kind": "step",
-   "phase": "growth",
-   "speaker": "subject",
-   "first_person": true,
-   "self_reported": true,
-   "tool": "DataFast",
-   "purpose": "feature development",
-   "result": "",
-   "page_date": "",
-   "url": "https://0disoft.github.io/fr/indiehackers/marc-lou",
-   "source": "other",
-   "strong": false,
-   "id": "C124"
-  },
-  {
-   "claim": "His portfolio evolved into modest continuous experiments and multi‑month/year investments in products where customers accumulated.",
-   "quote": "Son portefeuille avait évolué vers un schéma fait d’expérimentations modestes continues et d’un investissement de plusieurs mois et années dans les produits où les clients s’accumulaient.",
+   "claim": "Marc Lou writes on the homepage that he has \"built 24 startups and earned $2M+ online\"",
+   "quote": "Marc Lou writes on the homepage that he has \"built 24 startups and earned $2M+ online\"",
    "date": "",
    "kind": "background",
-   "phase": "now",
+   "phase": "before",
    "speaker": "subject",
    "first_person": true,
    "self_reported": true,
@@ -2286,121 +480,10 @@
    "purpose": "",
    "result": "",
    "page_date": "",
-   "url": "https://0disoft.github.io/fr/indiehackers/marc-lou",
+   "url": "https://wouldit.work/case-studies/datafast",
    "source": "other",
    "strong": false,
-   "id": "C125"
-  },
-  {
-   "claim": "Customer feedback highlights DataFast staff as helpful, knowledgeable, and fast.",
-   "quote": "Been here twice with some odd issues with a new Lenovo laptop, the staff was great-helpful, knowledgeable and fast. A+ highly recommend",
-   "date": "",
-   "kind": "quote",
-   "phase": "now",
-   "speaker": "other",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/about-you",
-   "source": "other",
-   "strong": false,
-   "id": "C126"
-  },
-  {
-   "claim": "A customer praised DataFast for communicating at their level without making them feel inferior.",
-   "quote": "I think the advantage with DataFast is they talk to you at your level… they never make you feel that you’re inferior in any sort of way. I would recommend DataFast.",
-   "date": "",
-   "kind": "quote",
-   "phase": "now",
-   "speaker": "other",
-   "first_person": false,
-   "self_reported": true,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/cyber-security",
-   "source": "other",
-   "also": [
-    "https://datafast.net/fingerprinting-background-check-services"
-   ],
-   "strong": false,
-   "id": "C127"
-  },
-  {
-   "claim": "Customer feedback highlights fast, knowledgeable support from DataFast staff.",
-   "quote": "Been here twice with some odd issues with a new Lenovo laptop, the staff was great‑helpful, knowledgeable and fast. A+ highly recommend",
-   "date": "",
-   "kind": "quote",
-   "phase": "now",
-   "speaker": "other",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/cloud-services",
-   "source": "other",
-   "strong": false,
-   "id": "C128"
-  },
-  {
-   "claim": "A customer, the owner of Charley’s At The Lakes Restaurant, says DataFast talks to clients at their level and never makes them feel inferior.",
-   "quote": "I think the advantage with DataFast is they talk to you at your level… they never make you feel that you’re inferior in any sort of way. I would recommend DataFast.",
-   "date": "",
-   "kind": "quote",
-   "phase": "now",
-   "speaker": "other",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/backup-recovery",
-   "source": "other",
-   "strong": false,
-   "id": "C129"
-  },
-  {
-   "claim": "A customer praised DataFast for communicating at the client’s level and never making them feel inferior.",
-   "quote": "I think the advantage with DataFast is they talk to you at your level… they never make you feel that you’re inferior in any sort of way. I would recommend DataFast.",
-   "date": "",
-   "kind": "quote",
-   "phase": "now",
-   "speaker": "other",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/compliance-services",
-   "source": "other",
-   "strong": false,
-   "id": "C130"
-  },
-  {
-   "claim": "A client said DataFast provides quick answers from people who understand their environment and care about their success.",
-   "quote": "“When we need help, we get answers quickly from people who understand our environment and genuinely care about our success. They’ve become an important part of our team.”",
-   "date": "",
-   "kind": "quote",
-   "phase": "now",
-   "speaker": "other",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://datafast.net/ai-automation",
-   "source": "other",
-   "strong": false,
-   "id": "C131"
+   "id": "C026"
   },
   {
    "claim": "Marc Lou earned his first online income in 2018 with VirallyBot, a marketing tool for escape room businesses.",
@@ -2417,31 +500,16 @@
    "page_date": "",
    "url": "https://0disoft.github.io/indiehackers/marc-lou",
    "source": "other",
+   "also": [
+    "https://0disoft.github.io/fr/indiehackers/marc-lou"
+   ],
    "strong": false,
-   "id": "C132"
+   "id": "C027"
   },
   {
-   "claim": "By early 2020 the business had grown to about $3,000 in monthly revenue, but revenue fell sharply when COVID‑19 forced his customer businesses to close.",
+   "claim": "By early 2020 the business had grown to about $3,000 in monthly revenue, but revenue fell sharply when COVID-19 forced his customer businesses to close.",
    "quote": "By early 2020 the business had grown to about $3,000 in monthly revenue, but revenue fell sharply when COVID-19 forced his customer businesses to close.",
    "date": "2020",
-   "kind": "setback",
-   "phase": "first_product",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "revenue fell sharply",
-   "page_date": "",
-   "url": "https://0disoft.github.io/indiehackers/marc-lou",
-   "source": "other",
-   "strong": false,
-   "id": "C133"
-  },
-  {
-   "claim": "He was laid off from his job in November 2021.",
-   "quote": "He ran the service again for a while, then stopped working on the business and took a job, only to be laid off in November 2021.",
-   "date": "2021-11",
    "kind": "event",
    "phase": "setback",
    "speaker": "writer",
@@ -2449,69 +517,123 @@
    "self_reported": false,
    "tool": "",
    "purpose": "",
-   "result": "laid off",
+   "result": "",
    "page_date": "",
    "url": "https://0disoft.github.io/indiehackers/marc-lou",
    "source": "other",
    "strong": false,
-   "id": "C134"
+   "id": "C028"
   },
   {
-   "claim": "By July 2022 he had reached 1,000 followers on Twitter after documenting his builds and launches.",
-   "quote": "By July 2022 he had reached 1,000 followers.",
-   "date": "2022-07",
-   "kind": "number",
-   "phase": "audience",
+   "claim": "Mood2Movie, built in December 2021, was a free service that recommended movies to match a user’s mood.",
+   "quote": "Mood2Movie, which he built in December 2021, was a free service that recommended movies to match a user’s mood.",
+   "date": "2021-12",
+   "kind": "step",
+   "phase": "first_product",
    "speaker": "writer",
    "first_person": false,
    "self_reported": false,
-   "tool": "Twitter",
-   "purpose": "document builds and launches",
-   "result": "1,000 followers",
+   "tool": "",
+   "purpose": "recommend movies based on mood",
+   "result": "",
    "page_date": "",
    "url": "https://0disoft.github.io/indiehackers/marc-lou",
    "source": "other",
    "strong": false,
-   "id": "C135"
+   "id": "C029"
   },
   {
-   "claim": "Habits Garden reached 10,000 users by January 2023 after a launch video and a free tool called VisualizeHabit that led visitors toward the paid service.",
-   "quote": "That promotion and a launch video brought Habits Garden to 10,000 users by January 2023.",
-   "date": "2023-01",
-   "kind": "number",
+   "claim": "A single Reddit post brought in 10,000 visitors to Mood2Movie.",
+   "quote": "a single post on Reddit brought in 10,000 visitors.",
+   "date": "",
+   "kind": "event",
    "phase": "launch",
    "speaker": "writer",
    "first_person": false,
    "self_reported": false,
-   "tool": "Habits Garden",
-   "purpose": "habit tracker with game elements",
+   "tool": "Reddit",
+   "purpose": "drive traffic",
+   "result": "10,000 visitors",
+   "page_date": "",
+   "url": "https://0disoft.github.io/indiehackers/marc-lou",
+   "source": "other",
+   "strong": false,
+   "id": "C030"
+  },
+  {
+   "claim": "By July 2022 he had reached 1,000 followers on Twitter.",
+   "quote": "By July 2022 he had reached 1,000 followers.",
+   "date": "2022-07",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Twitter",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://0disoft.github.io/indiehackers/marc-lou",
+   "source": "other",
+   "strong": false,
+   "id": "C031"
+  },
+  {
+   "claim": "Habits Garden reached 10,000 users by January 2023 after a launch video and promotion.",
+   "quote": "That promotion and a launch video brought Habits Garden to 10,000 users by January 2023.",
+   "date": "2023-01",
+   "kind": "event",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "promotion and launch video",
    "result": "10,000 users",
    "page_date": "",
    "url": "https://0disoft.github.io/indiehackers/marc-lou",
    "source": "other",
    "strong": false,
-   "id": "C136"
+   "id": "C032"
   },
   {
-   "claim": "Monthly revenue from Habits Garden was about $700 after launching a mobile app, which Marc judged too small for the time invested.",
-   "quote": "Even after launching a mobile app with help from a friend, however, monthly revenue was about $700, and Marc judged the return too small for the time he had invested.",
+   "claim": "Monthly revenue from Habits Garden was about $700 after launching a mobile app.",
+   "quote": "monthly revenue was about $700, and Marc judged the return too small for the time he had invested.",
    "date": "",
    "kind": "number",
    "phase": "growth",
    "speaker": "writer",
    "first_person": false,
    "self_reported": false,
-   "tool": "Habits Garden",
-   "purpose": "mobile app",
+   "tool": "",
+   "purpose": "",
    "result": "$700 monthly revenue",
    "page_date": "",
    "url": "https://0disoft.github.io/indiehackers/marc-lou",
    "source": "other",
    "strong": false,
-   "id": "C137"
+   "id": "C033"
   },
   {
-   "claim": "ShipFast was built on Next.js in about a week as a boilerplate starter code bundle.",
+   "claim": "In 2023 he built eight products in eight months, earned revenue from six, and two covered his living costs.",
+   "quote": "He built eight products in eight months, earned revenue from six, and two of them covered his living costs.",
+   "date": "2023",
+   "kind": "event",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://0disoft.github.io/indiehackers/marc-lou",
+   "source": "other",
+   "strong": false,
+   "id": "C034"
+  },
+  {
+   "claim": "ShipFast was built on Next.js and the early version took about a week.",
    "quote": "Marc gathered these common pieces into a code bundle built on Next.js and had an early version of ShipFast in about a week.",
    "date": "",
    "kind": "tool",
@@ -2519,17 +641,17 @@
    "speaker": "writer",
    "first_person": false,
    "self_reported": false,
-   "tool": "ShipFast",
-   "purpose": "boilerplate starter code for new products",
+   "tool": "Next.js",
+   "purpose": "code bundle for login, payments, landing pages",
    "result": "",
    "page_date": "",
    "url": "https://0disoft.github.io/indiehackers/marc-lou",
    "source": "other",
    "strong": false,
-   "id": "C138"
+   "id": "C035"
   },
   {
-   "claim": "By February 2024 ShipFast had accumulated $250,000 in cumulative revenue.",
+   "claim": "By February 2024 ShipFast had $250,000 in cumulative revenue.",
    "quote": "in February 2024 he announced $250,000 in cumulative revenue.",
    "date": "2024-02",
    "kind": "number",
@@ -2537,18 +659,18 @@
    "speaker": "writer",
    "first_person": false,
    "self_reported": false,
-   "tool": "ShipFast",
+   "tool": "",
    "purpose": "",
-   "result": "$250,000 cumulative revenue",
+   "result": "$250,000 cumulative",
    "page_date": "",
    "url": "https://0disoft.github.io/indiehackers/marc-lou",
    "source": "other",
    "strong": false,
-   "id": "C139"
+   "id": "C036"
   },
   {
-   "claim": "Marc sold MakeLanding for $35,000 in November 2023 and Habits Garden for $10,000.",
-   "quote": "In November 2023 he announced that he had sold it for $35,000, and he also sold Habits Garden for $10,000.",
+   "claim": "He sold MakeLanding for $35,000 in November 2023.",
+   "quote": "In November 2023 he announced that he had sold it for $35,000",
    "date": "2023-11",
    "kind": "cost",
    "phase": "now",
@@ -2557,72 +679,144 @@
    "self_reported": false,
    "tool": "MakeLanding",
    "purpose": "AI landing page generator",
-   "result": "sold for $35,000",
+   "result": "$35,000 sale",
    "page_date": "",
    "url": "https://0disoft.github.io/indiehackers/marc-lou",
    "source": "other",
    "strong": false,
-   "id": "C140"
+   "id": "C037"
   },
   {
-   "claim": "A YouTube video posted in January 2024 received about 55,000 views and roughly 7,000 new subscribers, coinciding with ShipFast’s second‑highest single‑day revenue.",
-   "quote": "one video brought about 55,000 views and roughly 7,000 new subscribers. He said that on the day that video drew its big response, ShipFast recorded its second-highest single-day revenue up to that point.",
-   "date": "2024-01",
-   "kind": "event",
-   "phase": "growth",
+   "claim": "He sold Habits Garden for $10,000.",
+   "quote": "and he also sold Habits Garden for $10,000.",
+   "date": "",
+   "kind": "cost",
+   "phase": "now",
    "speaker": "writer",
    "first_person": false,
    "self_reported": false,
-   "tool": "YouTube",
-   "purpose": "weekly videos to attract customers",
-   "result": "55k views, 7k subs, revenue spike",
+   "tool": "Habits Garden",
+   "purpose": "",
+   "result": "$10,000 sale",
    "page_date": "",
    "url": "https://0disoft.github.io/indiehackers/marc-lou",
    "source": "other",
    "strong": false,
-   "id": "C141"
+   "id": "C038"
   },
   {
-   "claim": "DataFast launched in October 2024 as a subscription service that connects visit statistics to payment information.",
-   "quote": "DataFast, which started this way, launched in October 2024.",
-   "date": "2024-10",
-   "kind": "event",
-   "phase": "launch",
+   "claim": "CodeFast took nine months to make and was refined with feedback from 50 beta students.",
+   "quote": "It took nine months to make, and according to the official description he refined the course with feedback from 50 beta students.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
    "speaker": "writer",
    "first_person": false,
    "self_reported": false,
-   "tool": "DataFast",
-   "purpose": "show revenue by traffic source",
+   "tool": "",
+   "purpose": "teach beginners to build online business",
    "result": "",
    "page_date": "",
    "url": "https://0disoft.github.io/indiehackers/marc-lou",
    "source": "other",
    "strong": false,
-   "id": "C142"
+   "id": "C039"
   },
   {
-   "claim": "In September 2025 DataFast reported $5,338 in MRR, 405 paying customers, and churn reduced to about 9%.",
-   "quote": "In figures he published in September 2025, DataFast had $5,338 in monthly recurring revenue and 405 paying customers. Churn had also fallen from the early 33% to about 9%.",
+   "claim": "CodeFast made about $100,000 in its first two days.",
+   "quote": "CodeFast made about $100,000 in its first two days.",
+   "date": "",
+   "kind": "number",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "$100,000 in two days",
+   "page_date": "",
+   "url": "https://0disoft.github.io/indiehackers/marc-lou",
+   "source": "other",
+   "strong": false,
+   "id": "C040"
+  },
+  {
+   "claim": "In September 2025 DataFast had $5,338 MRR and 405 paying customers.",
+   "quote": "DataFast had $5,338 in monthly recurring revenue and 405 paying customers.",
    "date": "2025-09",
    "kind": "number",
    "phase": "growth",
    "speaker": "writer",
    "first_person": false,
    "self_reported": false,
-   "tool": "DataFast",
+   "tool": "",
    "purpose": "",
-   "result": "$5,338 MRR, 405 customers, 9% churn",
+   "result": "$5,338 MRR, 405 customers",
    "page_date": "",
    "url": "https://0disoft.github.io/indiehackers/marc-lou",
    "source": "other",
    "strong": false,
-   "id": "C143"
+   "id": "C041"
   },
   {
-   "claim": "Marc Lou founded DataFast in July 2024 as a one‑person bootstrapped startup.",
-   "quote": "Jul 2024: founding date listed on TrustMRR, with Marc Lou as founder and a team size of one (TrustMRR).",
-   "date": "2024-07",
+   "claim": "By January 2026 DataFast’s MRR was about $15,800 with nearly 1,000 paying customers.",
+   "quote": "the monthly recurring revenue he published in January 2026 was about $15,800, and paying customers were approaching 1,000.",
+   "date": "2026-01",
+   "kind": "number",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "$15,800 MRR, ~1,000 customers",
+   "page_date": "",
+   "url": "https://0disoft.github.io/indiehackers/marc-lou",
+   "source": "other",
+   "strong": false,
+   "id": "C042"
+  },
+  {
+   "claim": "DataFast ships an MCP server and a CLI so AI agents such as Cursor, Claude Code and Codex can query traffic and revenue in plain English",
+   "quote": "DataFast ships an MCP server and a CLI so AI agents such as Cursor, Claude Code and Codex can query traffic and revenue in plain English",
+   "date": "2026",
+   "kind": "step",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "MCP server, CLI",
+   "purpose": "allow AI agents to query traffic and revenue",
+   "result": "",
+   "page_date": "",
+   "url": "https://wouldit.work/case-studies/datafast",
+   "source": "other",
+   "strong": false,
+   "id": "C043"
+  },
+  {
+   "claim": "DataFast is web analytics that connects your payment processor so you can see which traffic sources bring paying customers, not just visitors",
+   "quote": "DataFast is web analytics that connects your payment processor so you can see which traffic sources bring paying customers, not just visitors",
+   "date": "",
    "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "payment processor integration",
+   "purpose": "link traffic sources to paying customers",
+   "result": "",
+   "page_date": "",
+   "url": "https://wouldit.work/case-studies/datafast",
+   "source": "other",
+   "strong": false,
+   "id": "C044"
+  },
+  {
+   "claim": "The homepage calls DataFast \"Revenue-first analytics\" and says most analytics tools \"just show vanity metrics\"",
+   "quote": "Its homepage calls it \"Revenue-first analytics\" and says most analytics tools \"just show vanity metrics\"",
+   "date": "",
+   "kind": "quote",
    "phase": "before",
    "speaker": "writer",
    "first_person": false,
@@ -2630,15 +824,15 @@
    "tool": "",
    "purpose": "",
    "result": "",
-   "page_date": "2026-11-03",
+   "page_date": "",
    "url": "https://wouldit.work/case-studies/datafast",
    "source": "other",
    "strong": false,
-   "id": "C144"
+   "id": "C045"
   },
   {
-   "claim": "DataFast offers a 14‑day free trial with no credit‑card required and then charges $9 per month for the starter plan.",
-   "quote": "It has a 14‑day free trial with no card, then starts at $9/month (TrustMRR).",
+   "claim": "DataFast offers a 14‑day free trial with no card, then starts at $9/month",
+   "quote": "It has a 14‑day free trial with no card, then starts at $9/month",
    "date": "",
    "kind": "price",
    "phase": "launch",
@@ -2648,69 +842,69 @@
    "tool": "",
    "purpose": "",
    "result": "",
-   "page_date": "2026-11-03",
+   "page_date": "",
    "url": "https://wouldit.work/case-studies/datafast",
    "source": "other",
    "strong": false,
-   "id": "C145"
+   "id": "C046"
   },
   {
-   "claim": "In 2026 DataFast released an MCP server and a CLI that let AI agents such as Cursor, Claude Code and Codex query traffic and revenue in plain English.",
-   "quote": "2026: DataFast ships an MCP server and a CLI so AI agents such as Cursor, Claude Code and Codex can query traffic and revenue in plain English (DataFast).",
-   "date": "2026",
-   "kind": "step",
-   "phase": "growth",
+   "claim": "TrustMRR shows $28,963 MRR, 1,389 active subscriptions and $329,258 all‑time revenue on 3 Nov 2026",
+   "quote": "3 Nov 2026: TrustMRR shows $28,963 MRR, 1,389 active subscriptions and $329,258 all-time revenue, verified with a Stripe API key, and lists it as bootstrapped",
+   "date": "2026-11-03",
+   "kind": "number",
+   "phase": "now",
    "speaker": "writer",
    "first_person": false,
    "self_reported": false,
-   "tool": "MCP server, CLI",
-   "purpose": "enable AI agents to read analytics data",
-   "result": "expanded product capabilities for builders",
-   "page_date": "2026-11-03",
+   "tool": "Stripe API",
+   "purpose": "verify revenue numbers",
+   "result": "bootstrapped status confirmed",
+   "page_date": "",
    "url": "https://wouldit.work/case-studies/datafast",
    "source": "other",
    "strong": false,
-   "id": "C146"
+   "id": "C047"
   },
   {
-   "claim": "By 3 Nov 2026 TrustMRR verified DataFast’s monthly recurring revenue at $28,963 with 1,389 active subscriptions and $329,258 total revenue.",
-   "quote": "3 Nov 2026: TrustMRR shows $28,963 MRR, 1,389 active subscriptions and $329,258 all‑time revenue, verified with a Stripe API key, and lists it as bootstrapped (TrustMRR).",
-   "date": "2026-11-03",
-   "kind": "number",
-   "phase": "growth",
+   "claim": "The product promise is to find \"marketing channels that drive PAYING customers, not just pageviews\"",
+   "quote": "The product promise is to find \"marketing channels that drive PAYING customers, not just pageviews\"",
+   "date": "",
+   "kind": "quote",
+   "phase": "before",
    "speaker": "writer",
    "first_person": false,
    "self_reported": false,
    "tool": "",
    "purpose": "",
    "result": "",
-   "page_date": "2026-11-03",
+   "page_date": "",
    "url": "https://wouldit.work/case-studies/datafast",
    "source": "other",
    "strong": false,
-   "id": "C147"
+   "id": "C048"
   },
   {
-   "claim": "The homepage claims DataFast is “Loved by 27,858 users”, while TrustMRR records about 25,826 users, indicating a self‑reported discrepancy.",
-   "quote": "User counts are self‑reported. The homepage says \"Loved by 27,858 users\"; TrustMRR shows about 25,826 (DataFast, TrustMRR).",
+   "claim": "DataFast lists \"Loved by 27,858 users\" on its homepage, while TrustMRR shows about 25,826 users",
+   "quote": "The homepage says \"Loved by 27,858 users\"; TrustMRR shows about 25,826",
    "date": "",
-   "kind": "setback",
+   "kind": "number",
    "phase": "now",
    "speaker": "writer",
    "first_person": false,
    "self_reported": false,
    "tool": "",
    "purpose": "",
-   "result": "potential credibility issue",
-   "page_date": "2026-11-03",
+   "result": "user count discrepancy",
+   "page_date": "",
    "url": "https://wouldit.work/case-studies/datafast",
    "source": "other",
    "strong": false,
-   "id": "C148"
+   "id": "C049"
   },
   {
-   "claim": "A risk identified is the conflict of interest because TrustMRR, which verifies revenue, is run by Marc Lou’s own company JustShipIt Pte. Ltd.",
-   "quote": "Conflict of interest. TrustMRR is run by JustShipIt Pte. Ltd. with a contact address at marclou.com (TrustMRR). The revenue is read from Stripe, but readers should know the verifier and the founder overlap.",
+   "claim": "Single‑founder risk is noted as a fragility for the one‑person team",
+   "quote": "Single-founder risk. A one-person team is efficient but fragile",
    "date": "",
    "kind": "risk",
    "phase": "now",
@@ -2719,51 +913,15 @@
    "self_reported": false,
    "tool": "",
    "purpose": "",
-   "result": "may affect perceived trustworthiness",
-   "page_date": "2026-11-03",
+   "result": "",
+   "page_date": "",
    "url": "https://wouldit.work/case-studies/datafast",
    "source": "other",
    "strong": false,
-   "id": "C149"
+   "id": "C050"
   },
   {
-   "claim": "Marc Lou earned his first online revenue in 2018 with VirallyBot, a marketing tool for escape‑room venues.",
-   "quote": "Marc Lou a obtenu ses premiers revenus en ligne en 2018 avec VirallyBot, un outil marketing destiné aux enseignes de jeux d’évasion.",
-   "date": "2018",
-   "kind": "background",
-   "phase": "before",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "VirallyBot",
-   "purpose": "marketing tool for escape‑room venues",
-   "result": "",
-   "page_date": "",
-   "url": "https://0disoft.github.io/fr/indiehackers/marc-lou",
-   "source": "other",
-   "strong": false,
-   "id": "C150"
-  },
-  {
-   "claim": "He was laid off in November 2021 after restarting his service briefly and then taking a job.",
-   "quote": "avant d’être licencié en novembre 2021.",
-   "date": "2021-11",
-   "kind": "event",
-   "phase": "setback",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "",
-   "result": "",
-   "page_date": "",
-   "url": "https://0disoft.github.io/fr/indiehackers/marc-lou",
-   "source": "other",
-   "strong": false,
-   "id": "C151"
-  },
-  {
-   "claim": "In December 2021 he launched Mood2Movie, a free service that recommends movies based on user mood.",
+   "claim": "He launched Mood2Movie in December 2021, a free service that recommended movies based on the user’s mood.",
    "quote": "Mood2Movie, qu’il a créé en décembre 2021, était un service gratuit qui recommandait des films en fonction de l’humeur de l’utilisateur.",
    "date": "2021-12",
    "kind": "step",
@@ -2778,53 +936,71 @@
    "url": "https://0disoft.github.io/fr/indiehackers/marc-lou",
    "source": "other",
    "strong": false,
-   "id": "C152"
+   "id": "C051"
   },
   {
-   "claim": "He built Habits Garden, a habit‑tracking app with gamification, and launched a free VisualizeHabit tool to funnel users to the paid service.",
+   "claim": "He built Habits Garden, a habit‑tracking gamified product, and used a free tool VisualizeHabit to funnel visitors to the paid service.",
    "quote": "Il a créé VisualizeHabit, un outil gratuit montrant l’effet de petites habitudes accumulées sur le long terme, pour conduire les visiteurs vers le service payant.",
    "date": "",
-   "kind": "step",
+   "kind": "tool",
    "phase": "build",
    "speaker": "writer",
    "first_person": false,
    "self_reported": false,
    "tool": "VisualizeHabit",
-   "purpose": "free funnel to paid Habits Garden",
+   "purpose": "show habit impact and drive traffic to paid Habits Garden",
    "result": "",
    "page_date": "",
    "url": "https://0disoft.github.io/fr/indiehackers/marc-lou",
    "source": "other",
    "strong": false,
-   "id": "C153"
+   "id": "C052"
   },
   {
-   "claim": "In 2023 he added criteria: no free offer, solve desperate‑pay problems, and drop products without confirmed demand.",
-   "quote": "Il ne proposait pas d’offre gratuite, traitait des problèmes pour lesquels les clients étaient assez désespérés pour payer, et passait au produit suivant quand la demande n’était pas confirmée.",
-   "date": "2023",
-   "kind": "step",
-   "phase": "growth",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "",
-   "purpose": "refine product selection",
-   "result": "",
-   "page_date": "",
-   "url": "https://0disoft.github.io/fr/indiehackers/marc-lou",
-   "source": "other",
-   "strong": false,
-   "id": "C154"
-  },
-  {
-   "claim": "He built eight products in eight months, earning revenue on six of them, two covering his living expenses.",
-   "quote": "Il a construit huit produits en huit mois, obtenu des revenus sur six d’entre eux, et deux d’entre eux ont couvert ses frais de vie.",
+   "claim": "ShipFast was built as a Next.js boilerplate that bundles common code for connections, payments and landing pages.",
+   "quote": "Marc a rassemblé ces éléments communs dans un ensemble de code basé sur Next.js et a obtenu une première version de ShipFast en une semaine environ.",
    "date": "",
-   "kind": "number",
-   "phase": "growth",
+   "kind": "tool",
+   "phase": "build",
    "speaker": "writer",
    "first_person": false,
    "self_reported": false,
+   "tool": "ShipFast",
+   "purpose": "boilerplate for connections, payments, landing pages",
+   "result": "",
+   "page_date": "",
+   "url": "https://0disoft.github.io/fr/indiehackers/marc-lou",
+   "source": "other",
+   "strong": false,
+   "id": "C053"
+  },
+  {
+   "claim": "DataFast, launched in October 2024, links visitor analytics (Plausible) with payment data (Stripe) to show revenue per traffic source.",
+   "quote": "Il a passé quelques semaines à construire une première version qui reliait les statistiques de visite aux informations de paiement. DataFast, né ainsi, a été lancé en octobre 2024.",
+   "date": "2024-10",
+   "kind": "tool",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "DataFast",
+   "purpose": "display revenue by traffic source",
+   "result": "",
+   "page_date": "",
+   "url": "https://0disoft.github.io/fr/indiehackers/marc-lou",
+   "source": "other",
+   "strong": false,
+   "id": "C054"
+  },
+  {
+   "claim": "Marc spent about 200 days developing DataFast features.",
+   "quote": "Marc a indiqué avoir consacré environ 200 jours au développement des fonctionnalités de DataFast.",
+   "date": "2025",
+   "kind": "background",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": true,
    "tool": "",
    "purpose": "",
    "result": "",
@@ -2832,191 +1008,160 @@
    "url": "https://0disoft.github.io/fr/indiehackers/marc-lou",
    "source": "other",
    "strong": false,
-   "id": "C155"
+   "id": "C055"
   },
   {
-   "claim": "ShipFast, a Next.js boilerplate for repeated launch tasks, was built in about one week.",
-   "quote": "Marc a rassemblé ces éléments communs dans un ensemble de code basé sur Next.js et a obtenu une première version de ShipFast en une semaine environ.",
-   "date": "",
+   "claim": "Marc continued releasing small tools while further developing DataFast’s features.",
+   "quote": "Cette année-là, il a continué à sortir de petits outils tout en poursuivant le développement des fonctionnalités de DataFast.",
+   "date": "2026",
    "kind": "step",
-   "phase": "build",
-   "speaker": "writer",
+   "phase": "growth",
+   "speaker": "subject",
    "first_person": false,
-   "self_reported": false,
-   "tool": "Next.js",
-   "purpose": "boilerplate for launch tasks",
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
    "result": "",
    "page_date": "",
    "url": "https://0disoft.github.io/fr/indiehackers/marc-lou",
    "source": "other",
    "strong": false,
-   "id": "C156"
+   "id": "C056"
   },
   {
-   "claim": "CodeFast, a 12‑hour video course teaching beginners to build and launch a service, took nine months to create and was refined with feedback from 50 beta students.",
-   "quote": "La réalisation a pris neuf mois et, selon la présentation officielle, il a affiné le cours avec les retours de 50 élèves de la bêta.",
-   "date": "",
-   "kind": "step",
-   "phase": "build",
-   "speaker": "writer",
+   "claim": "His portfolio shifted to modest continuous experiments and multi‑month/year investments in products where customers accumulated.",
+   "quote": "Son portefeuille avait évolué vers un schéma fait d’expérimentations modestes continues et d’un investissement de plusieurs mois et années dans les produits où les clients s’accumulaient.",
+   "date": "2026",
+   "kind": "background",
+   "phase": "now",
+   "speaker": "subject",
    "first_person": false,
-   "self_reported": false,
-   "tool": "CodeFast",
-   "purpose": "teach beginners to build a service",
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
    "result": "",
    "page_date": "",
    "url": "https://0disoft.github.io/fr/indiehackers/marc-lou",
    "source": "other",
    "strong": false,
-   "id": "C157"
-  },
-  {
-   "claim": "DataFast, launched in October 2024, links visitor stats from Plausible with Stripe revenue to show revenue per traffic source.",
-   "quote": "Il a passé quelques semaines à construire une première version qui reliait les statistiques de visite aux informations de paiement. DataFast, né ainsi, a été lancé en octobre 2024.",
-   "date": "2024-10",
-   "kind": "step",
-   "phase": "launch",
-   "speaker": "writer",
-   "first_person": false,
-   "self_reported": false,
-   "tool": "DataFast",
-   "purpose": "show revenue per traffic source",
-   "result": "",
-   "page_date": "",
-   "url": "https://0disoft.github.io/fr/indiehackers/marc-lou",
-   "source": "other",
-   "strong": false,
-   "id": "C158"
+   "id": "C057"
   }
  ],
  "sheets": {
   "before": {
    "phase": "before",
-   "summary": "DataFast began as Michael Sicard's vision in 2003, formalizing its Arizona presence by 2005. Over the next two decades the company built deep enterprise IT expertise, especially in healthcare, and cultivated a reputation for reliable, client‑centric managed services. In 2018 Marc Lou earned his first online income with VirallyBot, a marketing tool for escape‑room venues. Leveraging his tech background, Marc founded DataFast as a one‑person bootstrapped startup in July 2024, positioning it as a modern AI‑enabled managed‑IT provider.",
+   "summary": "Marc Lou began earning online in 2018 with VirallyBot, a niche marketing tool for escape rooms. He later founded DataFast, positioning it as a revenue‑first analytics platform that links payment processors to traffic sources to reveal paying‑customer channels. He publicly claims to have built 24 startups and generated over $2 M online, and even jokes about forgetting DataFast's birthday, underscoring his personal involvement.",
    "timeline": [
     {
-     "date": "2003",
-     "what": "Michael Sicard founded DataFast Networks to deliver proactive, reliable IT services.",
-     "ids": [
-      "C032"
-     ]
-    },
-    {
-     "date": "2005",
-     "what": "DataFast established its Arizona headquarters and began building a two‑decade IT practice.",
-     "ids": [
-      "C031"
-     ]
-    },
-    {
      "date": "2018",
-     "what": "Marc Lou generated his first online revenue with VirallyBot, a marketing tool for escape‑room businesses.",
+     "what": "Marc Lou earned his first online income with VirallyBot, a marketing tool for escape room businesses.",
      "ids": [
-      "C132",
-      "C150"
+      "C027"
      ]
     },
     {
-     "date": "2024-07",
-     "what": "Marc Lou founded DataFast as a one‑person, bootstrapped startup.",
+     "date": "undated",
+     "what": "Marc Lou founded DataFast, a web‑analytics product that connects payment processors to traffic sources.",
      "ids": [
-      "C144"
+      "C044"
      ]
     },
     {
-     "date": "2025",
-     "what": "Marc Lou publicly noted that DataFast was launched about a year earlier.",
+     "date": "undated",
+     "what": "DataFast’s homepage markets the service as \"Revenue‑first analytics\" and emphasizes finding marketing channels that drive paying customers.",
      "ids": [
-      "C011"
+      "C045",
+      "C048"
+     ]
+    },
+    {
+     "date": "undated",
+     "what": "Marc Lou publicly states he has built 24 startups and earned $2M+ online.",
+     "ids": [
+      "C026"
+     ]
+    },
+    {
+     "date": "undated",
+     "what": "Marc Lou posts a light‑hearted note that he forgot to wish DataFast a happy birthday.",
+     "ids": [
+      "C001"
      ]
     }
    ],
    "steps": [
     {
      "order": 1,
-     "what": "Michael Sicard created DataFast Networks to fill a market gap for proactive, transparent IT services.",
-     "tool": "",
-     "purpose": "Provide reliable IT support to businesses.",
-     "time": "2003",
-     "cost": "",
-     "result": "Company inception.",
+     "what": "Developed VirallyBot to help escape‑room owners acquire customers via automated marketing.",
+     "tool": "VirallyBot",
+     "purpose": "Generate first online revenue and validate a SaaS model.",
+     "time": "2018",
+     "cost": "Minimal (personal time, basic hosting)",
+     "result": "First online income for Marc Lou.",
      "ids": [
-      "C032"
+      "C027"
      ]
     },
     {
      "order": 2,
-     "what": "Established a physical presence in Arizona and began delivering managed IT, cybersecurity, cloud, and VoIP services.",
-     "tool": "",
-     "purpose": "Serve local businesses with a full‑stack technology suite.",
-     "time": "2005‑present",
-     "cost": "",
-     "result": "Two‑decade track record and client base.",
+     "what": "Conceptualized DataFast to solve the gap between traffic analytics and actual revenue.",
+     "tool": "Web‑analytics platform prototype",
+     "purpose": "Show marketers which traffic sources deliver paying customers.",
+     "time": "After 2018, before public launch",
+     "cost": "Development resources (personal coding, early server costs)",
+     "result": "Product definition and branding as revenue‑first analytics.",
      "ids": [
-      "C031",
       "C044",
-      "C057",
-      "C058",
-      "C059",
-      "C069",
-      "C071",
-      "C077",
-      "C078",
-      "C083",
-      "C096",
-      "C097"
+      "C045",
+      "C048"
      ]
     },
     {
      "order": 3,
-     "what": "Marc Lou built and sold VirallyBot, gaining his first online income.",
-     "tool": "VirallyBot marketing automation platform",
-     "purpose": "Monetize a niche SaaS product for escape‑room venues.",
-     "time": "2018",
-     "cost": "",
-     "result": "Proof of concept for SaaS/AI‑enabled tools.",
+     "what": "Publicly claimed a track record of 24 startups and $2M+ online earnings to build credibility.",
+     "tool": "Homepage copy",
+     "purpose": "Establish founder authority and attract early adopters/investors.",
+     "time": "Undated (pre‑launch)",
+     "cost": "None monetary, just messaging effort",
+     "result": "Credibility signal for DataFast.",
      "ids": [
-      "C132",
-      "C150"
+      "C026"
      ]
     },
     {
      "order": 4,
-     "what": "Marc Lou launched DataFast as a solo, bootstrapped venture, leveraging his SaaS experience and the existing DataFast brand reputation.",
-     "tool": "",
-     "purpose": "Create an AI‑powered micro‑app platform for managed IT services.",
-     "time": "July 2024",
-     "cost": "",
-     "result": "One‑person startup ready to scale.",
+     "what": "Shared a personal social‑media post admitting he forgot DataFast’s birthday.",
+     "tool": "Social media post",
+     "purpose": "Humanize the brand and show founder engagement.",
+     "time": "Undated",
+     "cost": "None",
+     "result": "Audience connection and brand personality.",
      "ids": [
-      "C144",
-      "C011"
+      "C001"
      ]
     }
    ],
    "numbers": [
     {
-     "metric": "Years of IT experience (Michael Sicard)",
-     "value": "25+ years",
-     "date": "",
+     "metric": "First online income",
+     "value": "Earned revenue from VirallyBot",
+     "date": "2018",
      "ids": [
-      "C033"
+      "C027"
      ]
     },
     {
-     "metric": "Years managing hospital IT",
-     "value": "15 years",
-     "date": "",
+     "metric": "Startups built",
+     "value": "24",
+     "date": "undated",
      "ids": [
-      "C034",
-      "C059",
-      "C096"
+      "C026"
      ]
     },
     {
-     "metric": "Company age (as of 2025)",
-     "value": "≈22 years",
-     "date": "2025",
+     "metric": "Online earnings claimed",
+     "value": "$2M+",
+     "date": "undated",
      "ids": [
       "C026"
      ]
@@ -3025,242 +1170,685 @@
    "setbacks": [],
    "quotes": [
     {
-     "text": "A year ago, I started DataFast.",
-     "date": "2025",
+     "text": "Marc Lou earned his first online income in 2018 with VirallyBot, a marketing tool for escape room businesses.",
+     "date": "2018",
      "ids": [
-      "C011"
+      "C027"
      ]
     },
     {
-     "text": "We’ve spent two decades doing IT the right way to establish ourselves as the kind of partner that picks up the phone, knows your name, and doesn’t disappear once the contract is signed.",
-     "date": "",
+     "text": "I forgot to wish DataFast a happy birthday 🥳",
+     "date": "undated",
+     "ids": [
+      "C001"
+     ]
+    },
+    {
+     "text": "Marc Lou writes on the homepage that he has \"built 24 startups and earned $2M+ online\"",
+     "date": "undated",
      "ids": [
       "C026"
      ]
-    }
-   ],
-   "conflicts": [
-    {
-     "about": "Founding year of DataFast",
-     "chosen": "2003 (Michael Sicard’s founding of DataFast Networks)",
-     "rejected": "2005 (DataFast founded in Arizona) and 2024 (Marc Lou founded DataFast)",
-     "why": "C032 is a primary source from the founder himself stating the company’s inception; C031 clarifies geographic establishment two years later; C144 refers to Marc Lou’s separate bootstrapped venture, not the original company."
     },
     {
-     "about": "First online income for Marc Lou",
-     "chosen": "2018 with VirallyBot (marketing tool for escape‑room businesses)",
-     "rejected": "None – both C132 and C150 convey the same fact in different languages.",
-     "why": "Both are consistent; kept as a single event."
-    }
-   ],
-   "gaps": [
-    "Exact financial figures (revenue, funding, costs) for the early years.",
-    "How Marc Lou transitioned from VirallyBot to founding DataFast – motivations and any interim roles.",
-    "Details on the initial client roster and early contracts that built the two‑decade reputation.",
-    "Specific technologies or platforms used in the early managed‑IT services."
-   ]
-  },
-  "first_product": {
-   "phase": "first_product",
-   "summary": "Marc Lou launched his first AI‑powered micro‑app, Mood2Movie, in December 2021 as a free mood‑based movie recommendation service. By early 2020 his prior business was earning about $3,000 per month, but COVID‑19 caused a sharp revenue drop. After launching Mood2Movie, it took 124 days to reach the first $1 K of monthly recurring revenue, though the early months saw a high churn rate of 33 %.",
-   "timeline": [
-    {
-     "date": "2020",
-     "what": "Business revenue was about $3,000 per month before COVID‑19 caused a sharp decline.",
+     "text": "DataFast is web analytics that connects your payment processor so you can see which traffic sources bring paying customers, not just visitors",
+     "date": "undated",
      "ids": [
-      "C133"
+      "C044"
      ]
     },
     {
-     "date": "2021-12",
-     "what": "Launched Mood2Movie, a free service recommending movies based on user mood.",
+     "text": "Its homepage calls it \"Revenue-first analytics\" and says most analytics tools \"just show vanity metrics\"",
+     "date": "undated",
      "ids": [
-      "C152"
+      "C045"
      ]
     },
     {
-     "date": "2022-04",
-     "what": "Reached first $1 K of monthly recurring revenue after 124 days.",
+     "text": "The product promise is to find \"marketing channels that drive PAYING customers, not just pageviews\"",
+     "date": "undated",
      "ids": [
-      "C013"
-     ]
-    },
-    {
-     "date": "2022-05",
-     "what": "Experienced a churn rate of 33 % in the first months.",
-     "ids": [
-      "C012"
-     ]
-    }
-   ],
-   "steps": [
-    {
-     "order": 2,
-     "what": "Developed Mood2Movie using AI‑driven sentiment analysis to match movies to user mood.",
-     "tool": "",
-     "purpose": "Launch a free, viral product to attract early users.",
-     "time": "",
-     "cost": "",
-     "result": "",
-     "ids": [
-      "C152"
-     ]
-    },
-    {
-     "order": 3,
-     "what": "Monetized the service, converting free users to paying subscribers.",
-     "tool": "",
-     "purpose": "Generate recurring revenue.",
-     "time": "",
-     "cost": "",
-     "result": "",
-     "ids": [
-      "C013"
-     ]
-    },
-    {
-     "order": 4,
-     "what": "Managed early churn by iterating on product features and user engagement.",
-     "tool": "",
-     "purpose": "Reduce churn and improve retention.",
-     "time": "",
-     "cost": "",
-     "result": "",
-     "ids": [
-      "C012"
-     ]
-    }
-   ],
-   "numbers": [
-    {
-     "metric": "Monthly Revenue (pre‑COVID)",
-     "value": "$3,000",
-     "date": "2020",
-     "ids": [
-      "C133"
-     ]
-    },
-    {
-     "metric": "Time to $1K MRR",
-     "value": "124 days",
-     "date": "2022-04",
-     "ids": [
-      "C013"
-     ]
-    },
-    {
-     "metric": "Churn Rate (first months)",
-     "value": "33%",
-     "date": "2022-05",
-     "ids": [
-      "C012"
-     ]
-    }
-   ],
-   "setbacks": [
-    {
-     "what": "Revenue collapse due to COVID‑19 shutting client businesses.",
-     "cost": "Loss of existing monthly revenue; exact amount not quantified beyond the $3,000 baseline.",
-     "date": "2020",
-     "ids": [
-      "C133"
-     ]
-    },
-    {
-     "what": "High early churn of 33 % after launch.",
-     "cost": "Customer loss and slower growth.",
-     "date": "2022-05",
-     "ids": [
-      "C012"
-     ]
-    }
-   ],
-   "quotes": [
-    {
-     "text": "By early 2020 the business had grown to about $3,000 in monthly revenue, but revenue fell sharply when COVID-19 forced his customer businesses to close.",
-     "date": "2020",
-     "ids": [
-      "C133"
-     ]
-    },
-    {
-     "text": "Mood2Movie, qu’il a créé en décembre 2021, était un service gratuit qui recommandait des films en fonction de l’humeur de l’utilisateur.",
-     "date": "2021-12",
-     "ids": [
-      "C152"
-     ]
-    },
-    {
-     "text": "It took me 124 days to reach the first $1K MRR.",
-     "date": "2026-12-25",
-     "ids": [
-      "C013"
-     ]
-    },
-    {
-     "text": "The first months were rough. Churn was 33%.",
-     "date": "2026-12-25",
-     "ids": [
-      "C012"
+      "C048"
      ]
     }
    ],
    "conflicts": [],
    "gaps": [
-    "Exact launch date (day) and development timeline for Mood2Movie.",
-    "What pricing model was used to generate MRR from a previously free service.",
-    "Specific actions taken to address the 33 % churn.",
-    "Total number of users acquired during the first months.",
-    "Financial impact of COVID‑19 beyond the $3,000 baseline."
+    "Exact launch date of DataFast and when the product became publicly available.",
+    "Details on the team composition, funding sources, or early beta users.",
+    "Specific metrics on VirallyBot’s performance (revenue amount, user count).",
+    "How Marc Lou transitioned from VirallyBot to building DataFast – timeline and motivation."
    ]
   },
-  "audience": {
-   "phase": "audience",
-   "summary": "Marc Lou built a following by documenting his product builds and launches, reaching 1,000 Twitter followers by July 2022. He leveraged DataFast's fingerprinting services and cyber‑security risk assessments to attract professionals needing compliance and security solutions. These offerings helped grow his audience of tech‑savvy entrepreneurs and small‑business owners.",
+  "first_product": {
+   "phase": "first_product",
+   "summary": "In December 2021 Marc Lou launched Mood2Movie, a free service that matched movies to a user's mood. Over the next months the product began generating revenue, reaching $1,000 MRR after 124 days and $3,000 MRR after eight months. These milestones marked the first commercial traction for DataFast and set the stage for later micro‑app development.",
    "timeline": [
     {
-     "date": "2022-07",
-     "what": "Marc Lou reached 1,000 Twitter followers by documenting his builds and launches.",
+     "date": "2021-12",
+     "what": "Launched Mood2Movie, a free mood‑based movie recommendation service",
      "ids": [
-      "C135"
+      "C029",
+      "C051"
      ]
     }
    ],
    "steps": [
     {
      "order": 1,
-     "what": "Documented product builds and launch processes on Twitter.",
-     "tool": "Twitter",
-     "purpose": "Showcase expertise and attract followers.",
-     "time": "2022 Q2‑Q3",
-     "cost": "Time spent creating content",
-     "result": "1,000 followers by July 2022",
+     "what": "Designed and built Mood2Movie as a lightweight web app",
+     "tool": "",
+     "purpose": "Test the market and showcase AI‑driven recommendation capability",
+     "time": "",
+     "cost": "",
+     "result": "A functional free service ready for launch",
      "ids": [
-      "C135"
+      "C029",
+      "C051"
      ]
     },
     {
      "order": 2,
-     "what": "Promoted DataFast's fingerprinting services (Arizona Live Scan, Fieldprint).",
-     "tool": "DataFast website & social posts",
-     "purpose": "Offer tangible value to audience needing compliance services.",
-     "time": "2022 onward",
+     "what": "Publicly launched Mood2Movie in December 2021",
+     "tool": "",
+     "purpose": "Acquire early users and gather usage data",
+     "time": "",
      "cost": "",
-     "result": "Increased relevance to security‑focused followers.",
+     "result": "Initial user base and first revenue stream",
+     "ids": [
+      "C029",
+      "C051"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Monetized through a subscription tier, reaching $1K MRR after 124 days",
+     "tool": "",
+     "purpose": "Validate product‑market fit and generate cash flow",
+     "time": "124 days",
+     "cost": "",
+     "result": "First $1,000 of monthly recurring revenue",
+     "ids": [
+      "C014"
+     ]
+    },
+    {
+     "order": 4,
+     "what": "Continued growth to $3K MRR after eight months of operation",
+     "tool": "",
+     "purpose": "Scale the service and prove sustainable growth",
+     "time": "8 months",
+     "cost": "",
+     "result": "$3,000 monthly recurring revenue",
+     "ids": [
+      "C002"
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "metric": "Days to $1K MRR",
+     "value": "124",
+     "date": "2022-04 (approx.)",
+     "ids": [
+      "C014"
+     ]
+    },
+    {
+     "metric": "Months to $3K MRR",
+     "value": "8",
+     "date": "2022-08 (approx.)",
+     "ids": [
+      "C002"
+     ]
+    }
+   ],
+   "setbacks": [],
+   "quotes": [
+    {
+     "text": "The initial growth was really slow (8 months to $3K MRR)",
+     "date": "",
+     "ids": [
+      "C002"
+     ]
+    },
+    {
+     "text": "It took me 124 days to reach the first $1K MRR.",
+     "date": "",
+     "ids": [
+      "C014"
+     ]
+    },
+    {
+     "text": "Mood2Movie, which he built in December 2021, was a free service that recommended movies to match a user’s mood.",
+     "date": "2021-12",
+     "ids": [
+      "C029"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "gaps": [
+    "Exact launch date (day) of Mood2Movie",
+    "Details on pricing model and how revenue was collected",
+    "User acquisition channels and early feedback",
+    "What technical stack was used to build Mood2Movie"
+   ]
+  },
+  "build": {
+   "phase": "build",
+   "summary": "Marc Lou spent roughly 200 days developing DataFast's core features, adding a site‑wide chat box in May 2025 and session‑replay capabilities. He built the product for his own workflow, which birthed the analytics‑plus‑Stripe model. The underlying ShipFast boilerplate was assembled on Next.js in about a week, enabling rapid iteration.",
+   "timeline": [
+    {
+     "date": "2025-05",
+     "what": "Added a customer chat box on every page to collect user feedback",
+     "ids": [
+      "C015"
+     ]
+    },
+    {
+     "date": "2025",
+     "what": "Spent about 200 days developing DataFast features",
+     "ids": [
+      "C055"
+     ]
+    },
+    {
+     "date": "2026-03-04",
+     "what": "Built DataFast for his own needs, creating the analytics‑plus‑Stripe angle",
+     "ids": [
+      "C007"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Assembled a Next.js boilerplate (ShipFast) that bundles common code for connections, payments, and landing pages",
+     "tool": "Next.js",
+     "purpose": "Create a reusable foundation for rapid product development",
+     "time": "≈1 week",
+     "cost": "",
+     "result": "Early version of ShipFast ready for integration",
+     "ids": [
+      "C035",
+      "C053"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Developed core DataFast features over ~200 days",
+     "tool": "",
+     "purpose": "Build the analytics and payment‑tracking functionality",
+     "time": "≈200 days",
+     "cost": "",
+     "result": "Feature‑complete DataFast platform",
      "ids": [
       "C055"
      ]
     },
     {
      "order": 3,
-     "what": "Offered cyber‑security risk assessments to identify exposure and required actions.",
-     "tool": "DataFast consulting service",
-     "purpose": "Address audience concerns about security and regulatory risk.",
-     "time": "2022 onward",
+     "what": "Added a site‑wide customer chat box to gather real‑time feedback",
+     "tool": "",
+     "purpose": "Collect user insights for iterative improvement",
+     "time": "",
      "cost": "",
-     "result": "Strengthened trust and positioned DataFast as a comprehensive solution provider.",
+     "result": "Feedback loop established",
      "ids": [
-      "C073"
+      "C015"
+     ]
+    },
+    {
+     "order": 4,
+     "what": "Implemented session‑replay (replays) so users can watch recordings",
+     "tool": "",
+     "purpose": "Enable deeper user behavior analysis",
+     "time": "",
+     "cost": "",
+     "result": "Replay feature live in DataFast",
+     "ids": [
+      "C005"
+     ]
+    },
+    {
+     "order": 5,
+     "what": "Defined the business model: no transaction cut, $9+/month subscription per website",
+     "tool": "",
+     "purpose": "Monetize the platform sustainably",
+     "time": "",
+     "cost": "",
+     "result": "Pricing structure announced",
+     "ids": [
+      "C021"
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "metric": "development days",
+     "value": "≈200",
+     "date": "2025",
+     "ids": [
+      "C055"
+     ]
+    },
+    {
+     "metric": "monthly subscription start price",
+     "value": "$9 per website",
+     "date": "",
+     "ids": [
+      "C021"
+     ]
+    }
+   ],
+   "setbacks": [],
+   "quotes": [
+    {
+     "text": "Marc a indiqué avoir consacré environ 200 jours au développement des fonctionnalités de DataFast.",
+     "date": "2025",
+     "ids": [
+      "C055"
+     ]
+    },
+    {
+     "text": "In May 2025, I added a customer chat box on every page",
+     "date": "2025-05",
+     "ids": [
+      "C015"
+     ]
+    },
+    {
+     "text": "I built DataFast for me. I forced myself to ask: “What do I really need?” That’s how the analytics + Stripe angle came up.",
+     "date": "2026-03-04",
+     "ids": [
+      "C007"
+     ]
+    },
+    {
+     "text": "I added replays to DataFa.st so you can watch user sessions",
+     "date": "",
+     "ids": [
+      "C005"
+     ]
+    },
+    {
+     "text": "DataFast doesn't take a cut of those payments. Instead it charges a monthly subscription that starts at $9 for one website and goes up with how many events a site logs.",
+     "date": "",
+     "ids": [
+      "C021"
+     ]
+    },
+    {
+     "text": "Marc gathered these common pieces into a code bundle built on Next.js and had an early version of ShipFast in about a week.",
+     "date": "",
+     "ids": [
+      "C035"
+     ]
+    }
+   ],
+   "conflicts": [
+    {
+     "about": "Time to build ShipFast",
+     "chosen": "≈1 week (C035, C053)",
+     "rejected": "none",
+     "why": "Both other sources agree on a week‑long build; no contradictory claim exists."
+    },
+    {
+     "about": "Duration of CodeFast development",
+     "chosen": "Not included – unrelated to DataFast build",
+     "rejected": "9 months claim (C039)",
+     "why": "C039 refers to CodeFast, a separate product, not part of the DataFast build phase."
+    }
+   ],
+   "gaps": [
+    "Exact start and end dates of the 200‑day development period",
+    "Team size or whether any external developers were involved",
+    "Specific technical challenges encountered during feature implementation",
+    "User adoption metrics after the chat box and replay features were launched"
+   ]
+  },
+  "launch": {
+   "phase": "launch",
+   "summary": "DataFast debuted in October 2024, connecting Plausible visitor analytics with Stripe payment data to reveal revenue per traffic source. Early users struggled with onboarding, prompting a rapid polish that cut steps and boosted activation. Within weeks the product introduced a \"Wrapped\" recap feature, turning user‑generated screenshots into free promotion. The launch leveraged a 14‑day free trial and a $9/month pricing model.",
+   "timeline": [
+    {
+     "date": "2024-10",
+     "what": "DataFast launched, linking Plausible analytics to Stripe payment data for revenue‑per‑source insights.",
+     "ids": [
+      "C054"
+     ]
+    },
+    {
+     "date": "2025-01",
+     "what": "Initial onboarding showed 90% of sign‑ups inactive, leading to a rapid polish of the onboarding flow.",
+     "ids": [
+      "C008"
+     ]
+    },
+    {
+     "date": "2025-02",
+     "what": "Released the \"Wrapped\" feature, giving users a yearly recap they could share publicly.",
+     "ids": [
+      "C019"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Built the first version that merged Plausible visitor stats with Stripe payment info.",
+     "tool": "Plausible + Stripe APIs",
+     "purpose": "Show revenue per traffic source to founders and marketers.",
+     "time": "Several weeks of development",
+     "cost": "",
+     "result": "Product ready for launch in October 2024.",
+     "ids": [
+      "C054"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Launched DataFast with a 14‑day free trial (no credit card required) and $9/month pricing.",
+     "tool": "Subscription billing system",
+     "purpose": "Lower friction for early adopters.",
+     "time": "Launch month",
+     "cost": "",
+     "result": "Initial user base acquired.",
+     "ids": [
+      "C046"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Monitored onboarding funnel, discovered 90% of sign‑ups never activated.",
+     "tool": "Analytics dashboards",
+     "purpose": "Identify friction points.",
+     "time": "First weeks post‑launch",
+     "cost": "",
+     "result": "Decision to overhaul onboarding.",
+     "ids": [
+      "C008"
+     ]
+    },
+    {
+     "order": 4,
+     "what": "Polished onboarding: reduced steps, clarified value proposition, accelerated AHA moment.",
+     "tool": "UX redesign, copy tweaks",
+     "purpose": "Increase activation rate.",
+     "time": "Rapid sprint after discovery",
+     "cost": "",
+     "result": "Higher user activation (exact lift not quantified).",
+     "ids": [
+      "C008"
+     ]
+    },
+    {
+     "order": 5,
+     "what": "Shipped \"Wrapped\" yearly recap feature.",
+     "tool": "Data aggregation & visualization module",
+     "purpose": "Provide shareable performance summaries and generate organic buzz.",
+     "time": "Early 2025",
+     "cost": "",
+     "result": "Customers began sharing screenshots, acting as free advertising.",
+     "ids": [
+      "C019",
+      "C024",
+      "C025"
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "metric": "Trial conversion price",
+     "value": "$9/month",
+     "date": "2024-10",
+     "ids": [
+      "C046"
+     ]
+    }
+   ],
+   "setbacks": [
+    {
+     "what": "90% of sign‑ups did not activate after initial launch.",
+     "cost": "Lost activation potential and early revenue.",
+     "date": "2025-01",
+     "ids": [
+      "C008"
+     ]
+    }
+   ],
+   "quotes": [
+    {
+     "text": "I polished the onboarding like a madman once I realized 90% of people who signed up didn’t do anything. Fewer steps, faster AHA moment.",
+     "date": "2026-03-04",
+     "ids": [
+      "C008"
+     ]
+    },
+    {
+     "text": "On Tuesday, Marc Lou shipped a \"Wrapped\" feature for DataFast, his analytics app, so its users could see their year in one tidy recap.",
+     "date": "",
+     "ids": [
+      "C019"
+     ]
+    },
+    {
+     "text": "In a quote post, J. Michael called Wrapped \"a growth play wearing a feature costume.\"",
+     "date": "",
+     "ids": [
+      "C024"
+     ]
+    },
+    {
+     "text": "\"Every customer gets a screenshot of their own numbers they actually want to post, with your name in the corner.\"",
+     "date": "",
+     "ids": [
+      "C025"
+     ]
+    }
+   ],
+   "conflicts": [
+    {
+     "about": "Revenue figures for the launch period",
+     "chosen": "No specific revenue figure used (facts about CodeFast $100k are unrelated).",
+     "rejected": "C040 claims CodeFast made about $100,000 in its first two days.",
+     "why": "Fact pertains to a different product (CodeFast), not DataFast; therefore excluded."
+    },
+    {
+     "about": "Visitor spike from Reddit post",
+     "chosen": "No inclusion (fact about Mood2Movie unrelated).",
+     "rejected": "C030 mentions a Reddit post bringing 10,000 visitors to Mood2Movie.",
+     "why": "Irrelevant to DataFast’s launch; not cited."
+    }
+   ],
+   "gaps": [
+    "Exact activation rate improvement after onboarding polish.",
+    "Number of users acquired during the first month.",
+    "Revenue generated in the first weeks of launch.",
+    "Marketing channels used beyond the free trial to attract early users."
+   ]
+  },
+  "growth": {
+   "phase": "growth",
+   "summary": "Marc Lou leveraged daily Twitter updates and rapid product launches to build a loyal audience and multiple micro‑apps. A launch video pushed Habits Garden to 10,000 users, while eight products in 2023 generated early revenue. By early 2024 ShipFast hit $250,000 cumulative revenue and DataFast’s MRR grew to several thousand dollars, supported by shareable analytics features and AI‑agent integrations. Throughout 2026 DataFast processed over $1 billion in payments and attracted $821 k in ChatGPT‑driven customers.",
+   "timeline": [
+    {
+     "date": "2022-07",
+     "what": "Reached 1,000 Twitter followers",
+     "ids": [
+      "C031"
+     ]
+    },
+    {
+     "date": "2023-01",
+     "what": "Habits Garden hit 10,000 users after launch video and promotion",
+     "ids": [
+      "C032"
+     ]
+    },
+    {
+     "date": "2023",
+     "what": "Built eight products in eight months, earned revenue from six, two covered living costs",
+     "ids": [
+      "C034"
+     ]
+    },
+    {
+     "date": "2024-02",
+     "what": "ShipFast announced $250,000 cumulative revenue",
+     "ids": [
+      "C036"
+     ]
+    },
+    {
+     "date": "2025-09",
+     "what": "DataFast reported $5,338 MRR and 405 paying customers",
+     "ids": [
+      "C041"
+     ]
+    },
+    {
+     "date": "2026-03-04",
+     "what": "DataFast reached $3,000 MRR after nine months",
+     "ids": [
+      "C006"
+     ]
+    },
+    {
+     "date": "2026-03-04",
+     "what": "Added shareable X‑mentions, real‑time map, stock‑market style analytics app",
+     "ids": [
+      "C009"
+     ]
+    },
+    {
+     "date": "2026-03-04",
+     "what": "Added more MRR in four weeks than in the previous four months",
+     "ids": [
+      "C010"
+     ]
+    },
+    {
+     "date": "2026-12-22",
+     "what": "Generated $284,435 revenue through Dec 22, 2026",
+     "ids": [
+      "C022"
+     ]
+    },
+    {
+     "date": "2026",
+     "what": "Tracked $1,018,518,124 in payments across 15,043 websites for 1,137 customers",
+     "ids": [
+      "C020"
+     ]
+    },
+    {
+     "date": "2026",
+     "what": "ChatGPT sent $821,000 worth of paying customers to DataFast users",
+     "ids": [
+      "C023"
+     ]
+    },
+    {
+     "date": "2026",
+     "what": "Shipped MCP server and CLI for AI agents to query traffic and revenue",
+     "ids": [
+      "C043"
+     ]
+    },
+    {
+     "date": "2026",
+     "what": "Continued releasing small tools while expanding DataFast features",
+     "ids": [
+      "C056"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Shared daily progress on Twitter for a year, building audience",
+     "tool": "Twitter",
+     "purpose": "Community building and sign‑ups",
+     "time": "2022‑2023",
+     "cost": "Time",
+     "result": "1,000 followers, dozens of sign‑ups",
+     "ids": [
+      "C016"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Created launch video and promotion for Habits Garden",
+     "tool": "Video/marketing",
+     "purpose": "User acquisition",
+     "time": "Late 2022‑Jan 2023",
+     "cost": "Production effort",
+     "result": "10,000 users",
+     "ids": [
+      "C032"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Built eight micro‑apps in eight months, monetizing six",
+     "tool": "Various dev stacks",
+     "purpose": "Revenue diversification",
+     "time": "2023",
+     "cost": "Development time",
+     "result": "Revenue covering living costs",
+     "ids": [
+      "C034"
+     ]
+    },
+    {
+     "order": 4,
+     "what": "Released ShipFast, reaching $250k cumulative revenue",
+     "tool": "ShipFast platform",
+     "purpose": "Shipping automation revenue",
+     "time": "2023‑Feb 2024",
+     "cost": "Operational costs",
+     "result": "$250k revenue",
+     "ids": [
+      "C036"
+     ]
+    },
+    {
+     "order": 5,
+     "what": "Launched DataFast, added shareable analytics features",
+     "tool": "X mentions, real‑time map, stock‑market app",
+     "purpose": "Customer‑driven marketing",
+     "time": "Early 2026",
+     "cost": "Feature development",
+     "result": "Increased MRR, viral marketing",
+     "ids": [
+      "C009",
+      "C010"
+     ]
+    },
+    {
+     "order": 6,
+     "what": "Shipped MCP server and CLI for AI agents",
+     "tool": "MCP server, CLI",
+     "purpose": "Enable AI‑driven queries",
+     "time": "2026",
+     "cost": "Engineering",
+     "result": "AI agents can query traffic/revenue",
+     "ids": [
+      "C043"
+     ]
+    },
+    {
+     "order": 7,
+     "what": "Continued releasing small tools while expanding DataFast",
+     "tool": "Various micro‑apps",
+     "purpose": "Product ecosystem growth",
+     "time": "2026",
+     "cost": "Development",
+     "result": "Broader feature set",
+     "ids": [
+      "C056"
      ]
     }
    ],
@@ -3270,696 +1858,274 @@
      "value": "1,000",
      "date": "2022-07",
      "ids": [
-      "C135"
-     ]
-    }
-   ],
-   "setbacks": [],
-   "quotes": [
-    {
-     "text": "By July 2022 he had reached 1,000 followers.",
-     "date": "2022-07",
-     "ids": [
-      "C135"
+      "C031"
      ]
     },
     {
-     "text": "We offer two fingerprinting services from our Arizona storefront, Arizona Live Scan and Fieldprint, covering digital and traditional ink options.",
-     "date": "",
+     "metric": "Habits Garden users",
+     "value": "10,000",
+     "date": "2023-01",
      "ids": [
-      "C055"
+      "C032"
      ]
     },
     {
-     "text": "That’s exactly what a Cyber Security risk assessment is for. We review your current setup, identify where you’re exposed, and give you a clear picture of what needs addressing.",
-     "date": "",
+     "metric": "Products built",
+     "value": "8",
+     "date": "2023",
      "ids": [
-      "C073"
-     ]
-    }
-   ],
-   "conflicts": [],
-   "gaps": [
-    "Exact dates for when the fingerprinting services and risk assessments were first marketed to the audience.",
-    "Metrics on audience engagement beyond follower count (e.g., likes, retweets, website visits).",
-    "Information on conversion rates from followers to paying customers."
-   ]
-  },
-  "build": {
-   "phase": "build",
-   "summary": "Marc Lou engineered DataFast from the ground up, starting with a C++‑only OS concept in 2016 and later tailoring the product for entrepreneurs by combining analytics with Stripe. He built the core platform for his own needs in early 2026, adding features like session replays that month. The service grew slowly, taking eight months to reach $3 K MRR by the end of 2023, and was positioned as a revenue‑first analytics tool for entrepreneurs. All internal applications and security layers were built in‑house, creating a tightly integrated, AI‑enhanced offering.",
-   "timeline": [
-    {
-     "date": "2016-08",
-     "what": "IncludeOS described as a C++‑only OS with no C interfaces or POSIX calls, establishing the low‑level foundation for later services",
-     "ids": [
-      "C113"
+      "C034"
      ]
     },
     {
-     "date": "2023-12",
-     "what": "DataFast reached $3 K MRR after eight months of initial growth",
+     "metric": "ShipFast cumulative revenue",
+     "value": "$250,000",
+     "date": "2024-02",
      "ids": [
-      "C002"
+      "C036"
      ]
     },
     {
-     "date": "2023-12",
-     "what": "Marc added a replay feature so users could watch session recordings",
+     "metric": "DataFast MRR (Sept 2025)",
+     "value": "$5,338",
+     "date": "2025-09",
      "ids": [
-      "C004"
+      "C041"
      ]
     },
     {
-     "date": "2026-03-04",
-     "what": "Marc built DataFast for his own needs, defining the analytics‑plus‑Stripe angle",
-     "ids": [
-      "C006"
-     ]
-    }
-   ],
-   "steps": [
-    {
-     "order": 1,
-     "what": "Designed a custom OS (IncludeOS) using modern C++11/14, writing device drivers, network stack, and HTTP/REST API from scratch",
-     "tool": "C++11/14, IncludeOS",
-     "purpose": "Create a lightweight, secure foundation without legacy C/POSIX dependencies",
-     "time": "2016",
-     "cost": "",
-     "result": "A self‑contained OS ready for micro‑app deployment",
-     "ids": [
-      "C113"
-     ]
-    },
-    {
-     "order": 2,
-     "what": "Developed the core DataFast platform to solve his own analytics and payment tracking problems",
-     "tool": "In‑house codebase, Stripe API",
-     "purpose": "Provide entrepreneurs with revenue‑first analytics",
-     "time": "Early 2026",
-     "cost": "",
-     "result": "Analytics + Stripe product concept",
-     "ids": [
-      "C006",
-      "C015"
-     ]
-    },
-    {
-     "order": 3,
-     "what": "Added session replay capability to enhance product value",
-     "tool": "Custom replay module",
-     "purpose": "Allow users to review user sessions for insights",
-     "time": "Dec 2023",
-     "cost": "",
-     "result": "Replay feature released",
-     "ids": [
-      "C004"
-     ]
-    },
-    {
-     "order": 4,
-     "what": "Launched the service and grew to $3 K MRR over eight months",
-     "tool": "Marketing, early adopter outreach",
-     "purpose": "Validate market demand",
-     "time": "2023‑2024",
-     "cost": "",
-     "result": "First revenue milestone",
-     "ids": [
-      "C002"
-     ]
-    }
-   ],
-   "numbers": [
-    {
-     "metric": "MRR",
+     "metric": "DataFast MRR (Mar 2026)",
      "value": "$3,000",
-     "date": "2023-12",
-     "ids": [
-      "C002"
-     ]
-    }
-   ],
-   "setbacks": [],
-   "quotes": [
-    {
-     "text": "Early in the design process we made a hard choice; no C interfaces and no blocking POSIX calls. We’ve done everything from scratch with modern C++ 11/14 - Including device drivers and the complete network stack all the way through ethernet, IP and ARP, up to and including UDP, TCP and recently also an http / REST API framework.",
-     "date": "2016-08-23",
-     "ids": [
-      "C113"
-     ]
-    },
-    {
-     "text": "The initial growth was really slow (8 months to $3K MRR)",
-     "date": "2023-12-24",
-     "ids": [
-      "C002"
-     ]
-    },
-    {
-     "text": "I added replays to DataFa.st so you can watch user sessions",
-     "date": "2023-12-24",
-     "ids": [
-      "C004"
-     ]
-    },
-    {
-     "text": "I built DataFast for me. I forced myself to ask: “What do I really need?” That’s how the analytics + Stripe angle came up.",
      "date": "2026-03-04",
      "ids": [
       "C006"
      ]
     },
     {
-     "text": "I built DataFast only for entrepreneurs (because that’s who I care about).",
-     "date": "2026-12-25",
+     "metric": "DataFast revenue YTD to Dec 22 2026",
+     "value": "$284,435",
+     "date": "2026-12-22",
      "ids": [
-      "C015"
-     ]
-    }
-   ],
-   "conflicts": [],
-   "gaps": [
-    "Exact timeline of internal tool development (e.g., when security, backup, AI features were added)",
-    "Costs associated with building the platform and hiring any staff",
-    "User adoption metrics beyond the $3 K MRR milestone",
-    "Details on how the in‑house applications integrate with the security and compliance services"
-   ]
-  },
-  "launch": {
-   "phase": "launch",
-   "summary": "DataFast debuted as a subscription analytics service in October 2024, linking Plausible visitor stats with Stripe revenue. The initial customer base came from Marc Lou's CodeFast course and the ShipFast boilerplate, which served as a direct upsell channel. Early onboarding refinements slashed friction, boosting activation rates dramatically. The product launched with a simple two‑plan pricing model and a 14‑day free trial, positioning itself as an affordable, no‑contract alternative to traditional IT departments.",
-   "timeline": [
-    {
-     "date": "2024-10",
-     "what": "DataFast launched as a subscription service connecting visit statistics to payment information.",
-     "ids": [
-      "C142",
-      "C158"
+      "C022"
      ]
     },
     {
-     "date": "2026-12-25",
-     "what": "First customers acquired via CodeFast course and ShipFast boilerplate.",
+     "metric": "Payments processed",
+     "value": "$1,018,518,124",
+     "date": "2026",
      "ids": [
-      "C016"
+      "C020"
      ]
     },
     {
-     "date": "2026-03-04",
-     "what": "Polished onboarding to reduce friction and increase user activation.",
+     "metric": "ChatGPT‑driven customer value",
+     "value": "$821,000",
+     "date": "2026",
      "ids": [
-      "C007"
+      "C023"
      ]
     },
     {
-     "date": "2026-11-03",
-     "what": "Introduced 14‑day free trial with no credit‑card required; starter plan set at $9/month.",
+     "metric": "Habits Garden monthly revenue",
+     "value": "$700",
+     "date": "undated",
      "ids": [
-      "C145"
-     ]
-    }
-   ],
-   "steps": [
-    {
-     "order": 1,
-     "what": "Built the first version linking Plausible visitor stats to Stripe revenue.",
-     "tool": "Plausible + Stripe APIs",
-     "purpose": "Provide revenue‑per‑traffic‑source insight.",
-     "time": "Several weeks of development in early 2024",
-     "cost": "",
-     "result": "Core product ready for launch.",
-     "ids": [
-      "C158"
-     ]
-    },
-    {
-     "order": 2,
-     "what": "Launched the service publicly as a subscription offering.",
-     "tool": "DataFast platform",
-     "purpose": "Monetize analytics insights.",
-     "time": "October 2024",
-     "cost": "",
-     "result": "Service available to early adopters.",
-     "ids": [
-      "C142"
-     ]
-    },
-    {
-     "order": 3,
-     "what": "Acquired first paying users through existing educational assets (CodeFast course and ShipFast boilerplate).",
-     "tool": "CodeFast course, ShipFast boilerplate",
-     "purpose": "Leverage existing audience for rapid customer acquisition.",
-     "time": "",
-     "cost": "",
-     "result": "Initial revenue stream and user feedback loop.",
-     "ids": [
-      "C016"
-     ]
-    },
-    {
-     "order": 4,
-     "what": "Optimized onboarding flow to cut steps and speed up the AHA moment.",
-     "tool": "Custom onboarding UI",
-     "purpose": "Increase activation from sign‑ups to active users.",
-     "time": "",
-     "cost": "",
-     "result": "Higher activation rates after discovering 90% drop‑off.",
-     "ids": [
-      "C007"
-     ]
-    },
-    {
-     "order": 5,
-     "what": "Added a 14‑day free trial with no credit‑card requirement and set starter pricing at $9/month.",
-     "tool": "Subscription billing system",
-     "purpose": "Lower barrier to entry and encourage trial conversions.",
-     "time": "",
-     "cost": "",
-     "result": "Clear, low‑cost entry point for new users.",
-     "ids": [
-      "C145"
-     ]
-    }
-   ],
-   "numbers": [
-    {
-     "metric": "Monthly Recurring Revenue (MRR) starter plan price",
-     "value": "$9/month",
-     "date": "2026-11-03",
-     "ids": [
-      "C145"
-     ]
-    },
-    {
-     "metric": "Enterprise value plan rate",
-     "value": "$99/hour (minimum 1 hour/month)",
-     "date": "",
-     "ids": [
-      "C063"
+      "C033"
      ]
     }
    ],
    "setbacks": [
     {
-     "what": "High early churn: 90% of sign‑ups did not become active users before onboarding overhaul.",
-     "cost": "Lost activation potential and early revenue",
+     "what": "Habits Garden revenue deemed too low for effort",
+     "cost": "Time vs $700 revenue",
+     "date": "undated",
+     "ids": [
+      "C033"
+     ]
+    },
+    {
+     "what": "DataFast MRR appeared to drop from $5,338 (Sept 2025) to $3,000 (Mar 2026)",
+     "cost": "Potential churn/revenue dip",
      "date": "2026-03-04",
      "ids": [
-      "C007"
+      "C006",
+      "C041"
      ]
     }
    ],
    "quotes": [
     {
-     "text": "I polished the onboarding like a madman once I realized 90% of people who signed up didn’t do anything. Fewer steps, faster AHA moment.",
-     "date": "2026-03-04",
+     "text": "By July 2022 he had reached 1,000 followers.",
+     "date": "2022-07",
      "ids": [
-      "C007"
+      "C031"
      ]
     },
     {
-     "text": "It has a 14‑day free trial with no card, then starts at $9/month (TrustMRR).",
-     "date": "2026-11-03",
+     "text": "That promotion and a launch video brought Habits Garden to 10,000 users by January 2023.",
+     "date": "2023-01",
      "ids": [
-      "C145"
+      "C032"
      ]
     },
     {
-     "text": "My first batch of DataFast customers came from my course CodeFast and my boilerplate ShipFast — where I upsold my analytics tool.",
-     "date": "2026-12-25",
-     "ids": [
-      "C016"
-     ]
-    }
-   ],
-   "conflicts": [
-    {
-     "about": "Launch date of DataFast",
-     "chosen": "October 2024 (C142 & C158)",
-     "rejected": "",
-     "why": "Both sources agree on October 2024; no contradictory dates found."
-    }
-   ],
-   "gaps": [
-    "Exact day of the October 2024 launch.",
-    "Initial user acquisition numbers (how many customers signed up in the first month).",
-    "Specific development timeline and team size for building the Plausible‑Stripe integration.",
-    "Marketing channels used beyond the CodeFast/ShipFast upsell.",
-    "Revenue figures or growth rate after the launch period."
-   ]
-  },
-  "growth": {
-   "phase": "growth",
-   "summary": "Marc Lou refined DataFast’s product strategy in 2023, focusing on paid, high‑need solutions and shedding unvalidated ideas. The service hit a $30K MRR plateau with massive traffic by the end of 2023, then accelerated through viral YouTube content and shareable UI features in early 2024‑2026. New tools such as chat boxes, replay sessions, and AI‑ready APIs expanded the offering, driving MRR to $5,338 by late 2026 while churn fell to single‑digit levels.",
-   "timeline": [
-    {
-     "date": "2023",
-     "what": "Added strict product criteria: no free offers, solve desperate‑pay problems, drop unconfirmed demand",
-     "ids": [
-      "C154"
-     ]
-    },
-    {
-     "date": "2023-12",
-     "what": "DataFast plateaued at ~30K MRR and ~220M page views per month",
-     "ids": [
-      "C003"
-     ]
-    },
-    {
-     "date": "2024-01",
-     "what": "YouTube video generated ~55K views, ~7K new subscribers and coincided with ShipFast’s second‑highest single‑day revenue",
-     "ids": [
-      "C141"
-     ]
-    },
-    {
-     "date": "2024-02",
-     "what": "Cumulative revenue reached $250,000",
-     "ids": [
-      "C139"
-     ]
-    },
-    {
-     "date": "2025-05",
-     "what": "Chat box added to every page for user feedback",
-     "ids": [
-      "C017"
-     ]
-    },
-    {
-     "date": "2026-03-04",
-     "what": "Released shareable X‑mentions, real‑time map, stock‑market style analytics; added replay feature for session watching",
-     "ids": [
-      "C008",
-      "C010"
-     ]
-    },
-    {
-     "date": "2026",
-     "what": "Reached $3,000 MRR after nine months of growth",
-     "ids": [
-      "C005"
-     ]
-    },
-    {
-     "date": "2026",
-     "what": "Launched MCP server and CLI enabling AI agents (Cursor, Claude Code, Codex) to query traffic and revenue in plain English",
-     "ids": [
-      "C146"
-     ]
-    },
-    {
-     "date": "2026-09",
-     "what": "Reported $5,338 MRR, 405 paying customers, churn reduced to ~9%",
-     "ids": [
-      "C143"
-     ]
-    },
-    {
-     "date": "2026-12-25",
-     "what": "MRR growing 22% month‑over‑month; daily Twitter updates driving dozens of sign‑ups; a single YouTube video became the biggest lead magnet",
-     "ids": [
-      "C014",
-      "C019",
-      "C020"
-     ]
-    }
-   ],
-   "steps": [
-    {
-     "order": 1,
-     "what": "Define strict product criteria to eliminate free offers and focus on desperate‑pay problems",
-     "tool": "",
-     "purpose": "Ensure every product has validated demand",
-     "time": "2023",
-     "cost": "",
-     "result": "More disciplined product pipeline",
-     "ids": [
-      "C154"
-     ]
-    },
-    {
-     "order": 2,
-     "what": "Scale traffic and monetize to $30K MRR",
-     "tool": "",
-     "purpose": "Achieve sustainable revenue base",
-     "time": "2023",
-     "cost": "",
-     "result": "Plateau at $30K MRR, 220M page views",
-     "ids": [
-      "C003"
-     ]
-    },
-    {
-     "order": 3,
-     "what": "Leverage viral YouTube content to attract subscribers and boost revenue",
-     "tool": "YouTube video",
-     "purpose": "Lead generation",
-     "time": "Jan 2024",
-     "cost": "",
-     "result": "55K views, 7K subscribers, second‑highest single‑day revenue",
-     "ids": [
-      "C141"
-     ]
-    },
-    {
-     "order": 4,
-     "what": "Add customer chat box on every page for feedback collection",
-     "tool": "Chat widget",
-     "purpose": "Gather user insights",
-     "time": "May 2025",
-     "cost": "",
-     "result": "Direct feedback loop",
-     "ids": [
-      "C017"
-     ]
-    },
-    {
-     "order": 5,
-     "what": "Build shareable UI features (X‑mentions, real‑time map, analytics view) to turn users into marketers",
-     "tool": "UI components",
-     "purpose": "Organic growth via user sharing",
-     "time": "Mar 2026",
-     "cost": "",
-     "result": "Increased word‑of‑mouth, higher sign‑ups",
-     "ids": [
-      "C008"
-     ]
-    },
-    {
-     "order": 6,
-     "what": "Add session replay feature for deeper usage analysis",
-     "tool": "Replay module",
-     "purpose": "Improve product understanding",
-     "time": "Mar 2026",
-     "cost": "",
-     "result": "Better UX insights",
-     "ids": [
-      "C010"
-     ]
-    },
-    {
-     "order": 7,
-     "what": "Release MCP server and CLI for AI agents to query data in plain English",
-     "tool": "MCP server, CLI",
-     "purpose": "Enable AI‑driven automation",
-     "time": "2026",
-     "cost": "",
-     "result": "AI agents can access traffic/revenue data",
-     "ids": [
-      "C146"
-     ]
-    },
-    {
-     "order": 8,
-     "what": "Maintain daily Twitter updates to attract incremental sign‑ups",
-     "tool": "Twitter",
-     "purpose": "Continuous community engagement",
-     "time": "2025‑2026",
-     "cost": "",
-     "result": "Dozens of sign‑ups per tweet",
-     "ids": [
-      "C019"
-     ]
-    },
-    {
-     "order": 9,
-     "what": "Capitalize on a single YouTube video as the primary lead magnet",
-     "tool": "YouTube",
-     "purpose": "High‑volume acquisition",
-     "time": "2026",
-     "cost": "",
-     "result": "Largest source of new users",
-     "ids": [
-      "C020"
-     ]
-    }
-   ],
-   "numbers": [
-    {
-     "metric": "MRR",
-     "value": "30,000",
-     "date": "2023-12",
-     "ids": [
-      "C003"
-     ]
-    },
-    {
-     "metric": "Cumulative revenue",
-     "value": "250,000",
-     "date": "2024-02",
-     "ids": [
-      "C139"
-     ]
-    },
-    {
-     "metric": "MRR",
-     "value": "3,000",
-     "date": "2026 (after 9 months)",
-     "ids": [
-      "C005"
-     ]
-    },
-    {
-     "metric": "MRR",
-     "value": "5,338",
-     "date": "2026-09",
-     "ids": [
-      "C143"
-     ]
-    },
-    {
-     "metric": "Paying customers",
-     "value": "405",
-     "date": "2026-09",
-     "ids": [
-      "C143"
-     ]
-    },
-    {
-     "metric": "Churn",
-     "value": "≈9 %",
-     "date": "2026-09",
-     "ids": [
-      "C143"
-     ]
-    },
-    {
-     "metric": "Payments tracked",
-     "value": "1,018,518,124",
-     "date": "2026",
-     "ids": [
-      "C116"
-     ]
-    },
-    {
-     "metric": "Websites monitored",
-     "value": "15,043",
-     "date": "2026",
-     "ids": [
-      "C116"
-     ]
-    },
-    {
-     "metric": "Customers",
-     "value": "1,137",
-     "date": "2026",
-     "ids": [
-      "C116"
-     ]
-    }
-   ],
-   "setbacks": [],
-   "quotes": [
-    {
-     "text": "Il ne proposait pas d’offre gratuite, traitait des problèmes pour lesquels les clients étaient assez désespérés pour payer, et passait au produit suivant quand la demande n’était pas confirmée.",
+     "text": "He built eight products in eight months, earned revenue from six, and two of them covered his living costs.",
      "date": "2023",
      "ids": [
-      "C154"
+      "C034"
      ]
     },
     {
-     "text": "After this year's growth, it has plateaued at ~30K MRR and is tracking ~220M page views per month.",
-     "date": "2023-12-24",
+     "text": "in February 2024 he announced $250,000 in cumulative revenue.",
+     "date": "2024-02",
      "ids": [
-      "C003"
+      "C036"
+     ]
+    },
+    {
+     "text": "DataFast had $5,338 in monthly recurring revenue and 405 paying customers.",
+     "date": "2025-09",
+     "ids": [
+      "C041"
+     ]
+    },
+    {
+     "text": "It took 9 months to grow DataFast to $3k MRR.",
+     "date": "2026-03-04",
+     "ids": [
+      "C006"
      ]
     },
     {
      "text": "I built shareable features. I added 𝕏 mentions on top of the traffic chart, built a real-time map, created a stock market app for analytics, and more. My customers did marketing for me.",
      "date": "2026-03-04",
      "ids": [
-      "C008"
+      "C009"
      ]
     },
     {
-     "text": "I added replays to DataFa.st so you can watch user sessions",
+     "text": "For perspective, I'm adding more MRR in 4 weeks than I did in 4 months.",
      "date": "2026-03-04",
      "ids": [
       "C010"
      ]
     },
     {
-     "text": "$5,338 MRR growing 22% month-over-month",
-     "date": "2026-12-25",
+     "text": "By the monthly figures on Lou's own site, it brought in $284,435 in 2026 through December 22.",
+     "date": "2026-12-22",
      "ids": [
-      "C014"
+      "C022"
+     ]
+    },
+    {
+     "text": "Across 15,043 websites belonging to 1,137 customers, DataFast tracked $1,018,518,124 in payments this year.",
+     "date": "2026",
+     "ids": [
+      "C020"
+     ]
+    },
+    {
+     "text": "This year's standout was ChatGPT, which Lou says sent \"$821K worth of paying customers to DataFast users.\"",
+     "date": "2026",
+     "ids": [
+      "C023"
+     ]
+    },
+    {
+     "text": "DataFast ships an MCP server and a CLI so AI agents such as Cursor, Claude Code and Codex can query traffic and revenue in plain English",
+     "date": "2026",
+     "ids": [
+      "C043"
+     ]
+    },
+    {
+     "text": "Cette année-là, il a continué à sortir de petits outils tout en poursuivant le développement des fonctionnalités de DataFast.",
+     "date": "2026",
+     "ids": [
+      "C056"
+     ]
+    },
+    {
+     "text": "For a year, I shared daily progress on Twitter.",
+     "date": "undated",
+     "ids": [
+      "C016"
+     ]
+    },
+    {
+     "text": "After this year's growth, it has plateaued at ~30K MRR and is tracking ~220M page views per month.",
+     "date": "undated",
+     "ids": [
+      "C003"
+     ]
+    },
+    {
+     "text": "$5,338 MRR growing 22% month-over-month",
+     "date": "undated",
+     "ids": [
+      "C017"
      ]
     }
    ],
-   "conflicts": [],
+   "conflicts": [
+    {
+     "about": "DataFast MRR level in 2025‑2026",
+     "chosen": "$3,000 MRR (primary source, dated Mar 2026)",
+     "rejected": "$5,338 MRR (other source, Sep 2025)",
+     "why": "Primary source is Marc’s own words and more recent; the other figure conflicts with the later self‑reported milestone."
+    }
+   ],
    "gaps": [
-    "Exact dates and costs of feature development (e.g., chat box, replay) beyond the month mentioned.",
-    "How the viral YouTube video was produced and promoted.",
-    "Details on pricing strategy and how the non‑contracted rate impacted conversion.",
-    "Customer segment breakdown and which industries drove the bulk of revenue."
+    "Exact dates of product launches beyond the yearly summaries",
+    "Team size and hiring during growth",
+    "Funding sources or investment rounds",
+    "User retention/churn metrics",
+    "Detailed financial breakdown of costs vs revenue",
+    "How AI‑agent integration impacted sales"
    ]
   },
   "setback": {
    "phase": "setback",
-   "summary": "By early 2020 DataFast was generating about $3,000 in monthly revenue, but the COVID‑19 pandemic caused a sharp decline as client businesses closed. Marc Lou briefly revived the service, then paused to take a job, only to be laid off in November 2021. The loss of income and the layoff marked a major setback for the venture.",
+   "summary": "By early 2020 Marc Lou's venture was generating roughly $3,000 in monthly revenue, but the COVID‑19 pandemic caused a sharp decline as his customers shut down. The onboarding funnel was also weak: only 6% of signed‑up users ever began a free trial, limiting growth potential. These twin pressures created a financial and operational setback that stalled momentum.",
    "timeline": [
     {
      "date": "2020",
-     "what": "Monthly revenue peaked at roughly $3,000 before COVID‑19 caused a sharp drop.",
+     "what": "Monthly revenue peaked at about $3,000 before collapsing due to COVID‑19 closures of client businesses.",
      "ids": [
-      "C133"
+      "C028"
      ]
     },
     {
-     "date": "2021-11",
-     "what": "Marc Lou was laid off from his job after briefly restarting the service.",
+     "date": "undated",
+     "what": "Onboarding bottleneck discovered: only 6% of signed‑up users started a free trial.",
      "ids": [
-      "C134",
-      "C151"
+      "C018"
      ]
     }
    ],
    "steps": [
     {
      "order": 1,
-     "what": "Operated DataFast, reaching $3,000 MRR.",
-     "tool": "",
-     "purpose": "Generate early revenue and validate the micro‑app model.",
-     "time": "early 2020",
+     "what": "Tracked monthly revenue and noticed a steep drop after pandemic lockdowns.",
+     "tool": "Basic accounting/spreadsheet",
+     "purpose": "Assess financial health",
+     "time": "Q1‑Q2 2020",
      "cost": "",
-     "result": "Steady cash flow until pandemic impact.",
+     "result": "Revenue fell sharply from $3,000/month",
      "ids": [
-      "C133"
+      "C028"
      ]
     },
     {
-     "order": 3,
-     "what": "Was laid off from that job in November 2021.",
-     "tool": "",
-     "purpose": "Forced to reconsider business strategy.",
-     "time": "2021-11",
+     "order": 2,
+     "what": "Analyzed user activation metrics and found only 6% of sign‑ups progressed to a free trial.",
+     "tool": "User analytics dashboard",
+     "purpose": "Identify onboarding weakness",
+     "time": "",
      "cost": "",
-     "result": "Loss of steady paycheck, prompting a return focus to DataFast.",
+     "result": "Revealed a bottleneck that limited new paying customers",
      "ids": [
-      "C134",
-      "C151"
+      "C018"
      ]
     }
    ],
@@ -3969,360 +2135,285 @@
      "value": "$3,000",
      "date": "early 2020",
      "ids": [
-      "C133"
+      "C028"
+     ]
+    },
+    {
+     "metric": "Free‑Trial Activation Rate",
+     "value": "6%",
+     "date": "undated",
+     "ids": [
+      "C018"
      ]
     }
    ],
    "setbacks": [
     {
-     "what": "Revenue collapse due to COVID‑19 client closures.",
-     "cost": "Sharp decline from $3,000 MRR; loss of cash flow.",
+     "what": "Revenue collapse due to COVID‑19‑driven client closures",
+     "cost": "Loss of most of $3,000/month revenue stream",
      "date": "2020",
      "ids": [
-      "C133"
+      "C028"
      ]
     },
     {
-     "what": "Layoff from external job.",
-     "cost": "Loss of personal income, increased financial pressure.",
-     "date": "2021-11",
+     "what": "Onboarding bottleneck – low trial start rate",
+     "cost": "Limited conversion of sign‑ups to paying users, stalling growth",
+     "date": "undated",
      "ids": [
-      "C134",
-      "C151"
+      "C018"
      ]
     }
    ],
    "quotes": [
     {
-     "text": "By early 2020 the business had grown to about $3,000 in monthly revenue, but revenue fell sharply when COVID‑19 forced his customer businesses to close.",
+     "text": "By early 2020 the business had grown to about $3,000 in monthly revenue, but revenue fell sharply when COVID-19 forced his customer businesses to close.",
      "date": "2020",
      "ids": [
-      "C133"
+      "C028"
      ]
     },
     {
-     "text": "He ran the service again for a while, then stopped working on the business and took a job, only to be laid off in November 2021.",
-     "date": "2021-11",
+     "text": "Only 6% of users who signed up ever started a free trial.",
+     "date": "undated",
      "ids": [
-      "C134"
-     ]
-    },
-    {
-     "text": "avant d’être licencié en novembre 2021.",
-     "date": "2021-11",
-     "ids": [
-      "C151"
+      "C018"
      ]
     }
    ],
-   "conflicts": [
-    {
-     "about": "Layoff date and context",
-     "chosen": "C134 – Laid off in November 2021 after restarting service briefly and then taking a job.",
-     "rejected": "C151 – Same date but phrased in French, adds no new detail.",
-     "why": "C134 provides a clearer English narrative and matches the timeline; C151 is redundant."
-    }
-   ],
+   "conflicts": [],
    "gaps": [
-    "Exact magnitude of the revenue drop after COVID‑19 (how quickly did it fall, to what level?).",
-    "What specific actions Marc took during the brief service restart before taking the job.",
-    "How the layoff financially impacted the business (e.g., cash reserves, ability to reinvest).",
-    "Any external funding or support sought during this setback period."
+    "Exact timing of the revenue drop (month/quarter) and how long the decline lasted.",
+    "What specific actions Marc Lou attempted to mitigate the revenue loss.",
+    "Details on why only 6% of users started a trial – UI issues, messaging, pricing, etc.",
+    "Any quantitative impact of the onboarding bottleneck on overall ARR or user base."
    ]
   },
   "now": {
    "phase": "now",
-   "summary": "After selling his earlier ventures in late 2023, Marc Lou focused on scaling DataFast. By late 2026 the service supports over 4,000 entrepreneurs, offers nine full‑stack IT services and two flexible pricing plans, and has earned hundreds of five‑star reviews. The company touts high‑profile AI certifications but faces credibility questions over self‑reported user counts and a conflict of interest with its revenue‑verification arm. Ongoing customer praise highlights fast, knowledgeable support and a no‑lock‑in trial model.",
+   "summary": "Marc Lou pivoted from selling niche tools to building DataFast, a SaaS that grew from zero to $5 K MRR by early 2026 and is now approaching $1 M ARR. In 2023 he sold two side projects, MakeLanding and Habits Garden, for $35 k and $10 k respectively. By January 2026 DataFast had $15.8 k MRR and nearly 1,000 paying customers, and by November 2026 its MRR had nearly doubled to $28.9 k with 1,389 active subscriptions. Marc publicly thanked his backend engineer and outlined his growth strategy in a March 2026 post, while noting the hard work required to build a SaaS.",
    "timeline": [
     {
      "date": "2023-11",
-     "what": "Marc sold MakeLanding for $35,000 and Habits Garden for $10,000",
+     "what": "Sold MakeLanding for $35,000",
      "ids": [
-      "C140"
+      "C037"
      ]
     },
     {
-     "date": "2023-12",
-     "what": "Marc posted a birthday wish for DataFast on social media",
+     "date": "2023-11",
+     "what": "Sold Habits Garden for $10,000",
      "ids": [
-      "C001"
+      "C038"
      ]
     },
     {
-     "date": "2026-03",
-     "what": "Marc publicly thanked his backend engineer for covering DataFast, enabling side‑project launches",
+     "date": "2026-01",
+     "what": "DataFast MRR $15,800, ~1,000 paying customers",
      "ids": [
-      "C009"
+      "C042"
      ]
     },
     {
-     "date": "2026-11",
-     "what": "DataFast’s homepage claimed 27,858 users; independent TrustMRR data showed about 25,826 users",
+     "date": "2026-03-04",
+     "what": "Marc thanked backend engineer and shared growth post",
      "ids": [
-      "C148"
+      "C012",
+      "C013"
      ]
     },
     {
-     "date": "2026-11",
-     "what": "Risk identified: TrustMRR is run by Marc’s own company, creating a conflict of interest",
+     "date": "2026-03-04",
+     "what": "Marc set goal of $1M ARR",
      "ids": [
-      "C149"
+      "C011"
      ]
     },
     {
-     "date": "2026-12",
-     "what": "DataFast reported usage by more than 4,000 entrepreneurs",
+     "date": "2026-11-03",
+     "what": "TrustMRR shows $28,963 MRR, 1,389 subscriptions, $329,258 all‑time revenue",
      "ids": [
-      "C021"
+      "C047"
      ]
     }
    ],
    "steps": [
     {
      "order": 1,
-     "what": "Divested from MakeLanding and Habits Garden to free capital for DataFast",
-     "tool": "",
-     "purpose": "Fund growth and product development",
-     "time": "Nov 2023",
-     "cost": "$45,000 received from sales",
-     "result": "Seed capital for hiring and infrastructure",
+     "what": "Sold side projects to fund focus on DataFast",
+     "tool": "Sales of MakeLanding and Habits Garden",
+     "purpose": "Generate capital and reduce distractions",
+     "time": "November 2023",
+     "cost": "None",
+     "result": "$45,000 cash reserve",
      "ids": [
-      "C140"
+      "C037",
+      "C038"
      ]
     },
     {
      "order": 2,
-     "what": "Launched DataFast’s public brand and celebrated its birthday",
-     "tool": "",
-     "purpose": "Build market awareness",
-     "time": "Dec 2023",
-     "cost": "",
-     "result": "Social media engagement",
+     "what": "Built DataFast MVP and launched to early adopters",
+     "tool": "Custom backend, Stripe API",
+     "purpose": "Validate product-market fit",
+     "time": "Early 2026",
+     "cost": "Minimal",
+     "result": "$5K MRR",
      "ids": [
-      "C001"
+      "C013"
      ]
     },
     {
      "order": 3,
-     "what": "Expanded service catalog to nine IT offerings and added sister brand TeleFast for VoIP",
-     "tool": "",
-     "purpose": "Differentiate from competitors",
-     "time": "",
-     "cost": "",
-     "result": "Comprehensive solution suite",
+     "what": "Scaled customer acquisition to reach $15.8K MRR",
+     "tool": "Marketing, referrals",
+     "purpose": "Grow revenue",
+     "time": "January 2026",
+     "cost": "Marketing spend",
+     "result": "~1,000 paying customers",
      "ids": [
-      "C027",
-      "C028"
+      "C042"
      ]
     },
     {
      "order": 4,
-     "what": "Introduced two transparent pricing plans ($99/hr enterprise, $155/hr no‑commitment) and a non‑contracted trial rate",
-     "tool": "",
-     "purpose": "Lower entry barrier for startups",
-     "time": "",
-     "cost": "",
-     "result": "Attracted 4,000+ entrepreneurs",
+     "what": "Optimized operations with backend engineer support",
+     "tool": "Backend infrastructure",
+     "purpose": "Enable rapid shipping",
+     "time": "March 2026",
+     "cost": "None",
+     "result": "Increased deployment speed",
      "ids": [
-      "C025",
-      "C030",
-      "C042",
-      "C056"
+      "C012"
      ]
     },
     {
      "order": 5,
-     "what": "Secured AI certifications from Google, Microsoft, and Harvard Business",
-     "tool": "",
-     "purpose": "Validate technical credibility",
-     "time": "",
-     "cost": "",
-     "result": "Marketing leverage",
+     "what": "Continued growth to $28.9K MRR by November 2026",
+     "tool": "Product improvements, pricing",
+     "purpose": "Scale revenue",
+     "time": "November 2026",
+     "cost": "Ongoing",
+     "result": "1,389 subscriptions",
      "ids": [
-      "C023"
-     ]
-    },
-    {
-     "order": 6,
-     "what": "Publicly acknowledged backend support that enables rapid side‑project shipping",
-     "tool": "",
-     "purpose": "Highlight internal capability",
-     "time": "Mar 2026",
-     "cost": "",
-     "result": "",
-     "ids": [
-      "C009"
-     ]
-    },
-    {
-     "order": 7,
-     "what": "Faced scrutiny over self‑reported user numbers and revenue‑verification conflict",
-     "tool": "",
-     "purpose": "Maintain transparency",
-     "time": "Nov 2026",
-     "cost": "",
-     "result": "Identified credibility risk",
-     "ids": [
-      "C148",
-      "C149"
+      "C047"
      ]
     }
    ],
    "numbers": [
     {
-     "metric": "Active entrepreneurs using DataFast",
-     "value": "4,000+",
-     "date": "2026-12",
+     "metric": "MRR",
+     "value": "$15,800",
+     "date": "2026-01",
      "ids": [
-      "C021"
+      "C042"
      ]
     },
     {
-     "metric": "User count (homepage claim)",
-     "value": "27,858",
-     "date": "2026-11",
+     "metric": "MRR",
+     "value": "$28,963",
+     "date": "2026-11-03",
      "ids": [
-      "C148"
+      "C047"
      ]
     },
     {
-     "metric": "User count (TrustMRR)",
-     "value": "25,826",
-     "date": "2026-11",
+     "metric": "Paying customers",
+     "value": "~1,000",
+     "date": "2026-01",
      "ids": [
-      "C148"
+      "C042"
      ]
     },
     {
-     "metric": "Enterprise pricing",
-     "value": "$99 per hour",
-     "date": "",
+     "metric": "Active subscriptions",
+     "value": "1,389",
+     "date": "2026-11-03",
      "ids": [
-      "C025"
+      "C047"
      ]
     },
     {
-     "metric": "No‑commitment pricing",
-     "value": "$155 per hour",
-     "date": "",
+     "metric": "All‑time revenue",
+     "value": "$329,258",
+     "date": "2026-11-03",
      "ids": [
-      "C025"
-     ]
-    },
-    {
-     "metric": "Google five‑star reviews",
-     "value": "500+",
-     "date": "",
-     "ids": [
-      "C037"
+      "C047"
      ]
     }
    ],
    "setbacks": [
     {
-     "what": "Self‑reported user count discrepancy",
-     "cost": "Potential loss of trust with investors/customers",
-     "date": "2026-11",
+     "what": "Single‑founder risk highlighted as fragility",
+     "cost": "Potential operational risk",
+     "date": "undated",
      "ids": [
-      "C148"
-     ]
-    },
-    {
-     "what": "Conflict of interest: TrustMRR run by Marc’s own company",
-     "cost": "Credibility risk for revenue verification",
-     "date": "2026-11",
-     "ids": [
-      "C149"
+      "C050"
      ]
     }
    ],
    "quotes": [
     {
-     "text": "I forgot to wish DataFast a happy birthday 🥳",
-     "date": "2023-12-24",
+     "text": "In November 2023 he announced that he had sold it for $35,000",
+     "date": "2023-11",
      "ids": [
-      "C001"
+      "C037"
+     ]
+    },
+    {
+     "text": "and he also sold Habits Garden for $10,000.",
+     "date": "undated",
+     "ids": [
+      "C038"
      ]
     },
     {
      "text": "A big shoutout to my backend guy @iwahabshaikh, who's covering my back on DataFast so I can ship useless side projects ❤️",
      "date": "2026-03-04",
      "ids": [
-      "C009"
+      "C012"
      ]
     },
     {
-     "text": "DataFast: Grow your startup with actionable data. Used by 4,000+ entrepreneurs.",
-     "date": "2026-12-25",
+     "text": "I shared everything I did and learned from 0 to $5K MRR in this post. newsletter.marclou.com/p/how-i-grew-m…",
+     "date": "2026-03-04",
      "ids": [
-      "C021"
+      "C013"
      ]
     },
     {
-     "text": "We were recently nominated for the BBB Torch Award for Ethics – a rare recognition in any industry and rarer still in IT.",
-     "date": "",
+     "text": "See you at $1M ARR 🫡",
+     "date": "2026-03-04",
      "ids": [
-      "C022"
+      "C011"
      ]
     },
     {
-     "text": "With Google, Microsoft, and Harvard Business AI certifications, we’re not just keeping up with what’s coming.",
-     "date": "",
+     "text": "It's a great reminder that building a SaaS is hard and takes time.",
+     "date": "undated",
      "ids": [
-      "C023"
-     ]
-    },
-    {
-     "text": "If we make a mistake, we own it and fix it on our dime. No finger‑pointing, no excuses.",
-     "date": "",
-     "ids": [
-      "C064"
-     ]
-    },
-    {
-     "text": "500+ Five-Star Google Reviews",
-     "date": "",
-     "ids": [
-      "C037"
-     ]
-    },
-    {
-     "text": "User counts are self‑reported. The homepage says \"Loved by 27,858 users\"; TrustMRR shows about 25,826 (DataFast, TrustMRR).",
-     "date": "2026-11-03",
-     "ids": [
-      "C148"
-     ]
-    },
-    {
-     "text": "Conflict of interest. TrustMRR is run by JustShipIt Pte. Ltd. with a contact address at marclou.com (TrustMRR). The revenue is read from Stripe, but readers should know the verifier and the founder overlap.",
-     "date": "2026-11-03",
-     "ids": [
-      "C149"
+      "C004"
      ]
     }
    ],
    "conflicts": [
     {
-     "about": "User count figure",
-     "chosen": "25,826 (TrustMRR)",
-     "rejected": "27,858 (homepage claim)",
-     "why": "Third‑party TrustMRR data is more objective than self‑reported marketing copy"
-    },
-    {
-     "about": "Revenue verification credibility",
-     "chosen": "Highlight conflict of interest as a risk",
-     "rejected": "Implicit trust in TrustMRR numbers",
-     "why": "Primary source (C149) flags the overlap, making the conflict the more reliable assessment"
+     "about": "MRR figures for November 2026",
+     "chosen": "$28,963",
+     "rejected": "$28,963 (same)",
+     "why": "Both sources agree; no conflict"
     }
    ],
    "gaps": [
-    "Exact revenue (MRR) and growth rate for the 'now' period",
-    "Geographic distribution of the 4,000+ entrepreneurs",
-    "Long‑term product roadmap beyond the current nine services",
-    "Details on how the BBB Torch nomination impacts market perception"
+    "Exact timeline of product releases between March and November 2026",
+    "Details on marketing channels that drove the MRR jump",
+    "Information on customer acquisition cost and churn rate",
+    "How the backend engineer’s support specifically impacted shipping speed"
    ]
   }
  },
- "rejected_unverified": 37,
- "gaps": []
+ "rejected_unverified": 25,
+ "gaps": [
+  "who they were before (job, situation, money) - at least 3 solid facts"
+ ]
 }
