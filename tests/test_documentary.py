@@ -105,3 +105,11 @@ def test_line_times_follow_the_sound_not_the_listener():
     y, T2 = V.tighten(x, copy.deepcopy(T))
     a = int(T2[0]["words"][2][1] * SR)
     assert len(y) < len(x) and np.abs(y[a + 600:a + int(.35 * SR)]).max() > .25  # the pause is shorter, the word is still there
+
+
+def test_captions_show_the_script_not_the_listener():
+    t = dict(id="S01", t0=0.0, t1=3.0, words=[["people.", .7], ["He", 1.4], ["left.", 1.9]])  # "Fifteen" was heard as "15"
+    w = P.every_word(t, "Fifteen people. He just left.")["words"]
+    assert [x[0] for x in w] == ["Fifteen", "people.", "He", "just", "left."] and [x[1] for x in w] == sorted(x[1] for x in w)
+    shown = " ".join(c["s"].replace("|", " ") for c in P.captions([dict(t, words=w)], 4.0))
+    assert shown == "Fifteen people. He just left."

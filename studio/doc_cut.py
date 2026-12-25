@@ -186,7 +186,7 @@ def balance(q, wk, rounds=3):
                 for x, down in ((p, dl > 0), (n, dl < 0)):
                     if x.get("white"):
                         x["white"] = round(float(np.clip(x["white"] + (-3 if down else 2), 74, 94)), 1)
-            if dc > col:
+            if dc > col + (6 if p.get("tint") or n.get("tint") else 0):
                 jumps += 1
                 for x in (p, n):
                     x["strength"] = min(1.0, round(x["strength"] + .18, 2))
@@ -202,7 +202,7 @@ def assemble(film, jobs, voice, assets, pics, out, wk, tall=False):
     shots = []
     for n, s in enumerate(film["shots"]):
         pic = picture(s, pics, os.path.dirname(wk), n, size, notes)
-        shots.append(dict(t0=s["t0"], t1=s["t1"], time=s["time"], kind=s["kind"], label=s.get("label"), why=s.get("why") or ("" if s["t1"] - s["t0"] <= 7.5 else "the line needs it"), **pic))
+        shots.append(dict(t0=s["t0"], t1=s["t1"], time=s["time"], kind=s["kind"], label=s.get("label"), tint=s["do"] in ("money", "lost", "bars"), why=s.get("why") or ("" if s["t1"] - s["t0"] <= 7.5 else "the line needs it"), **pic))
     music = os.path.join(os.path.dirname(wk), os.path.basename(wk) + "_music.wav")
     has = score(film, pics, music)
     snd, ride = sounds(film, jobs)
@@ -216,7 +216,7 @@ def assemble(film, jobs, voice, assets, pics, out, wk, tall=False):
         sh(sys.executable, os.path.join(IDN, "edit.py"), wk + ".json", wk + ".mp4", "--reuse", env=dict(os.environ, SHOTS_AT_ONCE="4"))
         subprocess.run([sys.executable, os.path.join(IDN, "gate.py"), wk + ".mp4", wk + "_work/edit.json", wk + "_gate.json"])
         bad = json.load(open(wk + "_gate.json"))["bad"]
-        again = False
+        again, before = False, json.dumps(q)
         for b in bad:
             m = re.match(r"shot (\d+) barely moves", b)
             if m:
@@ -239,7 +239,7 @@ def assemble(film, jobs, voice, assets, pics, out, wk, tall=False):
                 q["shots"][int(m[1]) - 1]["why"] = "the line needs it"
                 again = True
         print(f"[cut] gate, round {r + 1}: {'; '.join(bad) or 'PASS'}", flush=True)
-        if not bad or not again:
+        if not bad or not again or json.dumps(q) == before:  # (nothing left to try)
             break
     shutil.copy(wk + ".mp4", out)
     return bad, notes, q

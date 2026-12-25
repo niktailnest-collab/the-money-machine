@@ -23,6 +23,26 @@ AWAY = [  # small in-between pictures of the same room, for lines that outlast t
     dict(do="scene", who="nobody", what="the desk chair pushed back, the laptop open, the room empty", where="desk", move="the curtain moves slightly")]
 
 
+def every_word(t, say):
+    """All words of the script with a time each: a word the listener wrote differently ("15" for "Fifteen") gets its time from
+    its neighbours. What is shown is always the script, never the listener's spelling."""
+    want, have = say.split(), t["words"]
+    at, k = [None] * len(want), 0
+    for i, w in enumerate(want):
+        if k < len(have) and have[k][0] == w:
+            at[i], k = have[k][1], k + 1
+        else:  # is it further on? then the ones between were never in the script's order
+            n = next((j for j in range(k, len(have)) if have[j][0] == w), None)
+            left = want[i + 1:]
+            if n is not None and sum(h[0] in left for h in have[k:n]) == 0:
+                at[i], k = have[n][1], n + 1
+    known = [(-1, t["t0"])] + [(i, x) for i, x in enumerate(at) if x is not None] + [(len(want), t["t1"])]
+    for (i, a), (j, b) in zip(known, known[1:]):
+        for m in range(i + 1, j):
+            at[m] = a if i < 0 and m == 0 else a + (b - a) * (m - i) / (j - i)
+    return dict(t, words=[[w, round(x, 2)] for w, x in zip(want, at)])
+
+
 def spans(T, total):
     """[line, start, end] of every line's picture time: from just before it is spoken to just before the next one."""
     a = [0.0] + [max(0, t["t0"] + LEAD - .12) for t in T[1:]]
@@ -65,6 +85,7 @@ def moment(s, ln, t, a, b):
 def plan(doc, V, pages, fx, tall=False):
     T = V["lines"]
     by = {ln["id"]: (ln, "dawn") for ln in doc["short"]["lines"]} if tall else {ln["id"]: (ln, c["time"]) for c in doc["chapters"] for ln in c["lines"]}
+    T = [every_word(t, by[t["id"]][0]["say"]) for t in T]
     total = T[-1]["t1"] + LEAD + TAIL
     S, away = [], 0
 

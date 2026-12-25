@@ -18,7 +18,8 @@ def check(film, E):
     for i, (p, q) in enumerate(zip(S, S[1:])):
         dl = abs(p["out"]["L"] - q["in"]["L"]); dc = float(np.hypot(p["out"]["a"] - q["in"]["a"], p["out"]["b"] - q["in"]["b"])); turn = p["time"] != q["time"]; turns += turn; note.append(f"cut {i + 1}->{i + 2}: light {dl:.0f}, colour {dc:.0f}{' (time of day changes)' if turn else ''}")
         if not turn and dl > C["max_light_jump"]: bad.append(f"cut {i + 1}->{i + 2}: light jumps {dl:.0f}")
-        if not turn and dc > C["max_colour_jump"]: bad.append(f"cut {i + 1}->{i + 2}: colour jumps {dc:.0f}")
+        if not turn and dc > C["max_colour_jump"] + (6 if p.get("tint") or q.get("tint") else 0):  # (orange coins fill the picture: that is their point)
+            bad.append(f"cut {i + 1}->{i + 2}: colour jumps {dc:.0f}")
         if p.get("look") and p.get("look") == q.get("look") and p["kind"] == q["kind"]: bad.append(f"shots {i + 1} and {i + 2} are the same framing")
     mins = max(1, (S[-1]["t1"] - S[0]["t0"]) / 60)
     if turns > C["time_of_day_changes_per_minute"] * mins: bad.append(f"time of day changes {turns} times")
