@@ -7,7 +7,7 @@ R = []
 for k in range(8):
     for m in ("gemini-flash-latest", "gemini-pro-latest"):
         try:
-            r = urllib.request.urlopen(urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", json.dumps(b).encode(), {"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]}), timeout=280); o = json.load(r); R.append(dict(model=o.get("modelVersion", m), review=json.loads(o["candidates"][0]["content"]["parts"][-1]["text"]))); print(m, "ok", flush=True)
+            r = urllib.request.urlopen(urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", json.dumps(b).encode(), {"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]}), timeout=150); o = json.load(r); R.append(dict(model=o.get("modelVersion", m), review=json.loads(o["candidates"][0]["content"]["parts"][-1]["text"]))); print(m, "ok", flush=True)
         except urllib.error.HTTPError as e: print(m, e.code, e.read()[:200], flush=True)
         except Exception as e: print(m, str(e)[:200], flush=True)
         if len(R) == 2: break
