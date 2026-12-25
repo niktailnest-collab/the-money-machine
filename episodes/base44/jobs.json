@@ -1,18 +1,19 @@
 {
  "slug": "base44",
+ "assets": "docassets-base44-1",
  "home": "ba4d0b7f6a",
  "jobs": [
   {
    "type": "desk",
    "shot": "fifteen",
    "time": "dawn",
-   "len": 88,
+   "len": 75,
    "params": {
     "n": 15
    },
    "tall": false,
    "still": false,
-   "id": "dbda8d0e1e3"
+   "id": "d9ce35f146e"
   },
   {
    "type": "scene",
@@ -30,13 +31,13 @@
    "type": "desk",
    "shot": "ads",
    "time": "dawn",
-   "len": 138,
+   "len": 105,
    "params": {
-    "at": 0.77
+    "at": 0.74
    },
    "tall": false,
    "still": false,
-   "id": "d4f0c08b026"
+   "id": "df949ad62e5"
   },
   {
    "type": "scene",
@@ -54,38 +55,49 @@
    "type": "desk",
    "shot": "money",
    "time": "morning",
-   "len": 147,
+   "len": 88,
    "params": {
     "n": 80,
     "take": 0
    },
    "tall": false,
    "still": false,
-   "id": "decc708cddf"
+   "id": "d5563e1b47e"
+  },
+  {
+   "type": "scene",
+   "prompt": "Bright soft morning, clear window daylight from the left. only a pair of hands. hands typing on the laptop keys, the mug beside them. The room: small modern apartment, pale oak desk directly under one big window on the left, white wall, two green potted plants on the sill, one matte black mug, one plain silver laptop with no logo. Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, shallow depth of field. Screens show no readable text. No logos, no captions, no letters.",
+   "tall": false,
+   "motion": "the fingers type calmly",
+   "seed": 0,
+   "id": "s9f3b7ea92b",
+   "what": "hands typing on the laptop keys, the mug beside them",
+   "who": "only a pair of hands",
+   "close": false
   },
   {
    "type": "desk",
    "shot": "fifteen",
    "time": "morning",
-   "len": 108,
+   "len": 63,
    "params": {
     "n": 1
    },
    "tall": false,
    "still": false,
-   "id": "d735d708bfe"
+   "id": "d00bcbe4903"
   },
   {
    "type": "desk",
    "shot": "page",
    "time": "morning",
-   "len": 152,
+   "len": 109,
    "params": {
     "page": "d62b6aff41"
    },
    "tall": false,
    "still": false,
-   "id": "d0b9d6ed96e"
+   "id": "d17c8f91e7a"
   },
   {
    "type": "scene",
@@ -103,24 +115,24 @@
    "type": "desk",
    "shot": "card",
    "time": "evening",
-   "len": 115,
+   "len": 91,
    "params": {
     "text": "$130 million",
     "sub": "raised by his first company"
    },
    "tall": false,
    "still": false,
-   "id": "d593b0f9cba"
+   "id": "d2770cdde89"
   },
   {
    "type": "desk",
    "shot": "desk",
    "time": "evening",
-   "len": 146,
+   "len": 129,
    "params": {},
    "tall": false,
    "still": false,
-   "id": "d363020bcc1"
+   "id": "d79927f230d"
   },
   {
    "type": "scene",
@@ -135,17 +147,6 @@
   },
   {
    "type": "scene",
-   "prompt": "Early evening, last amber light outside the window on the left, warm lamp on, long soft shadows. only a pair of hands. hands typing on the laptop keys, the mug beside them. The room: small modern apartment, pale oak desk directly under one big window on the left, white wall, two green potted plants on the sill, one matte black mug, one plain silver laptop with no logo. Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, shallow depth of field. Screens show no readable text. No logos, no captions, no letters.",
-   "tall": false,
-   "motion": "the fingers type calmly",
-   "seed": 0,
-   "id": "s0cea9fffb6",
-   "what": "hands typing on the laptop keys, the mug beside them",
-   "who": "only a pair of hands",
-   "close": false
-  },
-  {
-   "type": "scene",
    "prompt": "Early evening, last amber light outside the window on the left, warm lamp on, long soft shadows. a woman in her thirties with paint on her sleeves. a woman paints at a large table, a laptop open beside the paint jars. Place: an artist's studio corner at home. Present-day interior with a large window on the left, pale wood, a few green plants, plain walls, calm and uncluttered. Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, shallow depth of field. Screens show no readable text. No logos, no captions, no letters.",
    "tall": false,
    "motion": "she dips the brush and paints a slow stroke",
@@ -153,8 +154,7 @@
    "id": "sa4b4595f34",
    "what": "a woman paints at a large table, a laptop open beside the paint jars",
    "who": "a woman in her thirties with paint on her sleeves",
-   "close": false,
-   "animate": 11
+   "close": false
   },
   {
    "type": "scene",
@@ -165,8 +165,7 @@
    "id": "sc574f722aa",
    "what": "he frowns at the laptop, chin in hand, a sketchbook beside him",
    "who": "founder",
-   "close": false,
-   "animate": 13
+   "close": false
   },
   {
    "type": "scene",
@@ -183,48 +182,37 @@
    "type": "desk",
    "shot": "card",
    "time": "evening",
-   "len": 114,
+   "len": 88,
    "params": {
     "text": "~$1 million",
     "sub": "what agencies quoted the Scouts"
    },
    "tall": false,
    "still": false,
-   "id": "d804a761509"
+   "id": "d4abe07e1ab"
   },
   {
    "type": "desk",
    "shot": "desk",
    "time": "evening",
-   "len": 87,
+   "len": 113,
    "params": {},
    "tall": false,
    "still": false,
-   "id": "d2ec8fb6408"
-  },
-  {
-   "type": "scene",
-   "prompt": "Early evening, last amber light outside the window on the left, warm lamp on, long soft shadows. No people. the plants on the window sill and the soft shapes of the street behind the glass. The room: small modern apartment, pale oak desk directly under one big window on the left, white wall, two green potted plants on the sill, one matte black mug, one plain silver laptop with no logo. Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, shallow depth of field. Screens show no readable text. No logos, no captions, no letters.",
-   "tall": false,
-   "motion": "the leaves sway gently",
-   "seed": 0,
-   "id": "s1500f00500",
-   "what": "the plants on the window sill and the soft shapes of the street behind the glass",
-   "who": "nobody",
-   "close": false
+   "id": "d4b7bb0763c"
   },
   {
    "type": "desk",
    "shot": "money",
    "time": "morning",
-   "len": 79,
+   "len": 73,
    "params": {
     "n": 8,
     "take": 0
    },
    "tall": false,
    "still": false,
-   "id": "d459a1e9d6c"
+   "id": "d3e01f4ebb4"
   },
   {
    "type": "scene",
@@ -242,25 +230,25 @@
    "type": "desk",
    "shot": "page",
    "time": "morning",
-   "len": 171,
+   "len": 147,
    "params": {
     "page": "ba61a9623f"
    },
    "tall": false,
    "still": false,
-   "id": "d97458ee413"
+   "id": "d76ce704aec"
   },
   {
    "type": "desk",
    "shot": "fifteen",
    "time": "morning",
-   "len": 109,
+   "len": 96,
    "params": {
     "n": 3
    },
    "tall": false,
    "still": false,
-   "id": "dd0f550ff62"
+   "id": "d0d5333e74e"
   },
   {
    "type": "scene",
@@ -271,8 +259,7 @@
    "id": "s90bacc99e7",
    "what": "he sits beside a friend at a kitchen table, both looking at one laptop",
    "who": "two young men seen from behind, side by side",
-   "close": false,
-   "animate": 12
+   "close": false
   },
   {
    "type": "scene",
@@ -283,18 +270,8 @@
    "id": "sc473757ec9",
    "what": "a finger points at a laptop while another hand writes a short note on paper",
    "who": "two people, only their hands",
-   "close": false
-  },
-  {
-   "type": "scene",
-   "prompt": "Bright soft morning, clear window daylight from the left. Close-up detail of hands and objects, very shallow focus, no face in the picture: two people, only their hands. a finger points at a laptop while another hand writes a short note on paper. Place: a kitchen table. Present-day interior with a large window on the left, pale wood, a few green plants, plain walls, calm and uncluttered. Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, shallow depth of field. Screens show no readable text. No logos, no captions, no letters.",
-   "tall": false,
-   "motion": "the hand writes a line and underlines it",
-   "seed": 0,
-   "id": "sbca00a88d4",
-   "what": "a finger points at a laptop while another hand writes a short note on paper",
-   "who": "two people, only their hands",
-   "close": true
+   "close": false,
+   "animate": 11
   },
   {
    "type": "scene",
@@ -319,38 +296,28 @@
    "close": false
   },
   {
-   "type": "scene",
-   "prompt": "Bright soft morning, clear window daylight from the left. only one hand. a hand writes in a small notebook next to the laptop. The room: small modern apartment, pale oak desk directly under one big window on the left, white wall, two green potted plants on the sill, one matte black mug, one plain silver laptop with no logo. Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, shallow depth of field. Screens show no readable text. No logos, no captions, no letters.",
-   "tall": false,
-   "motion": "the pen moves along a line",
-   "seed": 0,
-   "id": "sa3433dad99",
-   "what": "a hand writes in a small notebook next to the laptop",
-   "who": "only one hand",
-   "close": false
-  },
-  {
    "type": "desk",
    "shot": "page",
    "time": "morning",
-   "len": 103,
+   "len": 124,
    "params": {
     "page": "c09ed97b32"
    },
    "tall": false,
    "still": false,
-   "id": "dfe9ad79470"
+   "id": "d84b6a2b8e8"
   },
   {
-   "type": "scene",
-   "prompt": "Bright soft morning, clear window daylight from the left. No people. steam rises from the black mug on the wooden desk. The room: small modern apartment, pale oak desk directly under one big window on the left, white wall, two green potted plants on the sill, one matte black mug, one plain silver laptop with no logo. Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, shallow depth of field. Screens show no readable text. No logos, no captions, no letters.",
+   "type": "desk",
+   "shot": "fifteen",
+   "time": "morning",
+   "len": 79,
+   "params": {
+    "n": 1
+   },
    "tall": false,
-   "motion": "thin steam curls up",
-   "seed": 0,
-   "id": "s9838467083",
-   "what": "steam rises from the black mug on the wooden desk",
-   "who": "nobody",
-   "close": false
+   "still": false,
+   "id": "dda3f7fe5eb"
   },
   {
    "type": "scene",
@@ -361,29 +328,30 @@
    "id": "s536ecc6537",
    "what": "he leans back with a mug while the laptop works by itself",
    "who": "founder",
-   "close": false
+   "close": false,
+   "animate": 4
   },
   {
    "type": "desk",
    "shot": "card",
    "time": "morning",
-   "len": 119,
+   "len": 109,
    "params": {
     "text": "Claude: screens|Gemini: logic",
     "sub": "which AI did which job"
    },
    "tall": false,
    "still": false,
-   "id": "db6bff70525"
+   "id": "d64f2a42161"
   },
   {
    "type": "scene",
-   "prompt": "Bright soft morning, clear window daylight from the left. No people. the desk chair pushed back, the laptop open, the room empty. The room: small modern apartment, pale oak desk directly under one big window on the left, white wall, two green potted plants on the sill, one matte black mug, one plain silver laptop with no logo. Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, shallow depth of field. Screens show no readable text. No logos, no captions, no letters.",
+   "prompt": "Bright soft morning, clear window daylight from the left. No people. the plants on the window sill and the soft shapes of the street behind the glass. The room: small modern apartment, pale oak desk directly under one big window on the left, white wall, two green potted plants on the sill, one matte black mug, one plain silver laptop with no logo. Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, shallow depth of field. Screens show no readable text. No logos, no captions, no letters.",
    "tall": false,
-   "motion": "the curtain moves slightly",
+   "motion": "the leaves sway gently",
    "seed": 0,
-   "id": "s9bc66fa7b9",
-   "what": "the desk chair pushed back, the laptop open, the room empty",
+   "id": "s356ebc90cd",
+   "what": "the plants on the window sill and the soft shapes of the street behind the glass",
    "who": "nobody",
    "close": false
   },
@@ -391,14 +359,14 @@
    "type": "desk",
    "shot": "card",
    "time": "morning",
-   "len": 140,
+   "len": 136,
    "params": {
     "text": "Python|MongoDB|Render",
     "sub": "the whole toolbox"
    },
    "tall": false,
    "still": false,
-   "id": "d41121a0227"
+   "id": "d3a2edabfcf"
   },
   {
    "type": "scene",
@@ -409,8 +377,7 @@
    "id": "sf762493a4c",
    "what": "a clean desk seen from above, one notebook, one pen, one laptop",
    "who": "only one hand",
-   "close": false,
-   "animate": 4
+   "close": false
   },
   {
    "type": "scene",
@@ -425,17 +392,6 @@
   },
   {
    "type": "scene",
-   "prompt": "Bright soft morning, clear window daylight from the left. Close-up detail of hands and objects, very shallow focus, no face in the picture: a man in his early thirties with short dark curly hair in a plain grey sweatshirt, seen from behind or in profile, face turned away and not clearly visible. his hand slides one paper card off a neat row of cards on the desk. The room: small modern apartment, pale oak desk directly under one big window on the left, white wall, two green potted plants on the sill, one matte black mug, one plain silver laptop with no logo. Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, shallow depth of field. Screens show no readable text. No logos, no captions, no letters.",
-   "tall": false,
-   "motion": "the hand slides the card away",
-   "seed": 0,
-   "id": "sabcc93507f",
-   "what": "his hand slides one paper card off a neat row of cards on the desk",
-   "who": "founder",
-   "close": true
-  },
-  {
-   "type": "scene",
    "prompt": "Bright soft morning, clear window daylight from the left. a woman in her forties in a green jumper. a woman looks at a laptop and breaks into a smile, hand going to her mouth. Place: a small flower shop counter. Present-day interior with a large window on the left, pale wood, a few green plants, plain walls, calm and uncluttered. Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, shallow depth of field. Screens show no readable text. No logos, no captions, no letters.",
    "tall": false,
    "motion": "she smiles and leans closer to the screen",
@@ -446,25 +402,14 @@
    "close": false
   },
   {
-   "type": "scene",
-   "prompt": "Bright soft morning, clear window daylight from the left. Close-up detail of hands and objects, very shallow focus, no face in the picture: a woman in her forties in a green jumper. a woman looks at a laptop and breaks into a smile, hand going to her mouth. Place: a small flower shop counter. Present-day interior with a large window on the left, pale wood, a few green plants, plain walls, calm and uncluttered. Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, shallow depth of field. Screens show no readable text. No logos, no captions, no letters.",
-   "tall": false,
-   "motion": "she smiles and leans closer to the screen",
-   "seed": 0,
-   "id": "sa8e4b999a1",
-   "what": "a woman looks at a laptop and breaks into a smile, hand going to her mouth",
-   "who": "a woman in her forties in a green jumper",
-   "close": true
-  },
-  {
    "type": "desk",
    "shot": "desk",
    "time": "dawn",
-   "len": 134,
+   "len": 155,
    "params": {},
    "tall": false,
    "still": false,
-   "id": "d7538a8ad80"
+   "id": "dc14b26d7a1"
   },
   {
    "type": "desk",
@@ -482,11 +427,11 @@
    "type": "desk",
    "shot": "ads",
    "time": "dawn",
-   "len": 86,
+   "len": 61,
    "params": {},
    "tall": false,
    "still": false,
-   "id": "d7658fd1c69"
+   "id": "d7fc9993c92"
   },
   {
    "type": "scene",
@@ -549,13 +494,13 @@
    "type": "desk",
    "shot": "page",
    "time": "morning",
-   "len": 79,
+   "len": 73,
    "params": {
     "page": "e296c70317"
    },
    "tall": false,
    "still": false,
-   "id": "df1fecca263"
+   "id": "d342dd1b755"
   },
   {
    "type": "scene",
@@ -572,36 +517,36 @@
    "type": "desk",
    "shot": "card",
    "time": "morning",
-   "len": 171,
+   "len": 150,
    "params": {
     "text": "Post it.|Get credits.",
     "sub": "the loop, in four words"
    },
    "tall": false,
    "still": false,
-   "id": "dd202104580"
+   "id": "d3fad5cef64"
   },
   {
    "type": "desk",
    "shot": "crowd",
    "time": "morning",
-   "len": 95,
+   "len": 90,
    "params": {
     "n": 60
    },
    "tall": false,
    "still": false,
-   "id": "d3ea1e342c0"
+   "id": "da1fc3c0507"
   },
   {
    "type": "scene",
-   "prompt": "Bright soft morning, clear window daylight from the left. only a pair of hands. hands typing on the laptop keys, the mug beside them. The room: small modern apartment, pale oak desk directly under one big window on the left, white wall, two green potted plants on the sill, one matte black mug, one plain silver laptop with no logo. Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, shallow depth of field. Screens show no readable text. No logos, no captions, no letters.",
+   "prompt": "Bright soft morning, clear window daylight from the left. only one hand. a hand writes in a small notebook next to the laptop. The room: small modern apartment, pale oak desk directly under one big window on the left, white wall, two green potted plants on the sill, one matte black mug, one plain silver laptop with no logo. Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, shallow depth of field. Screens show no readable text. No logos, no captions, no letters.",
    "tall": false,
-   "motion": "the fingers type calmly",
+   "motion": "the pen moves along a line",
    "seed": 0,
-   "id": "s9f3b7ea92b",
-   "what": "hands typing on the laptop keys, the mug beside them",
-   "who": "only a pair of hands",
+   "id": "sa3433dad99",
+   "what": "a hand writes in a small notebook next to the laptop",
+   "who": "only one hand",
    "close": false
   },
   {
@@ -613,20 +558,21 @@
    "id": "s7daffee69e",
    "what": "a man laughs at his laptop in a bright room, seen from the side, hand on his forehead",
    "who": "a man with short dark curly hair in a grey sweatshirt, seen from the side",
-   "close": false
+   "close": false,
+   "animate": 12
   },
   {
    "type": "desk",
    "shot": "crowd",
    "time": "morning",
-   "len": 60,
+   "len": 68,
    "params": {
     "n": 500,
     "at": 0.12
    },
    "tall": false,
    "still": false,
-   "id": "d4a66ab3c4f"
+   "id": "d0580dfca05"
   },
   {
    "type": "scene",
@@ -654,27 +600,27 @@
    "type": "desk",
    "shot": "card",
    "time": "morning",
-   "len": 65,
+   "len": 58,
    "params": {
     "text": "4 weeks",
     "sub": "not twelve months"
    },
    "tall": false,
    "still": false,
-   "id": "dc6fcc5455b"
+   "id": "df8cf545ca1"
   },
   {
    "type": "desk",
    "shot": "money",
    "time": "evening",
-   "len": 103,
+   "len": 107,
    "params": {
     "n": 40,
     "take": 20
    },
    "tall": false,
    "still": false,
-   "id": "da71f5dc3d4"
+   "id": "d16995bce68"
   },
   {
    "type": "scene",
@@ -700,40 +646,51 @@
    "close": false
   },
   {
+   "type": "scene",
+   "prompt": "Early evening, last amber light outside the window on the left, warm lamp on, long soft shadows. No people. steam rises from the black mug on the wooden desk. The room: small modern apartment, pale oak desk directly under one big window on the left, white wall, two green potted plants on the sill, one matte black mug, one plain silver laptop with no logo. Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, shallow depth of field. Screens show no readable text. No logos, no captions, no letters.",
+   "tall": false,
+   "motion": "thin steam curls up",
+   "seed": 0,
+   "id": "sac28c9855a",
+   "what": "steam rises from the black mug on the wooden desk",
+   "who": "nobody",
+   "close": false
+  },
+  {
    "type": "desk",
    "shot": "money",
    "time": "evening",
-   "len": 103,
+   "len": 97,
    "params": {
     "n": 19,
     "take": 0
    },
    "tall": false,
    "still": false,
-   "id": "d693bca08bf"
+   "id": "d367a6ff4a4"
   },
   {
    "type": "scene",
-   "prompt": "Early evening, last amber light outside the window on the left, warm lamp on, long soft shadows. only one hand. a hand writes in a small notebook next to the laptop. The room: small modern apartment, pale oak desk directly under one big window on the left, white wall, two green potted plants on the sill, one matte black mug, one plain silver laptop with no logo. Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, shallow depth of field. Screens show no readable text. No logos, no captions, no letters.",
+   "prompt": "Early evening, last amber light outside the window on the left, warm lamp on, long soft shadows. No people. the desk chair pushed back, the laptop open, the room empty. The room: small modern apartment, pale oak desk directly under one big window on the left, white wall, two green potted plants on the sill, one matte black mug, one plain silver laptop with no logo. Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, shallow depth of field. Screens show no readable text. No logos, no captions, no letters.",
    "tall": false,
-   "motion": "the pen moves along a line",
+   "motion": "the curtain moves slightly",
    "seed": 0,
-   "id": "sa8f19a6197",
-   "what": "a hand writes in a small notebook next to the laptop",
-   "who": "only one hand",
+   "id": "s0dbd9e2764",
+   "what": "the desk chair pushed back, the laptop open, the room empty",
+   "who": "nobody",
    "close": false
   },
   {
    "type": "desk",
    "shot": "fifteen",
    "time": "evening",
-   "len": 152,
+   "len": 118,
    "params": {
     "n": 6
    },
    "tall": false,
    "still": false,
-   "id": "df1c552e9ec"
+   "id": "d00f7fa3e78"
   },
   {
    "type": "scene",
@@ -770,27 +727,16 @@
    "close": false
   },
   {
-   "type": "scene",
-   "prompt": "Blue early dawn before sunrise, cool window light from the left, one small warm desk lamp is on. Close-up detail of hands and objects, very shallow focus, no face in the picture: a man in his early thirties with short dark curly hair in a plain grey sweatshirt, seen from behind or in profile, face turned away and not clearly visible. he sits on the edge of the desk in the dark room, looking at three sheets of paper laid side by side. The room: small modern apartment, pale oak desk directly under one big window on the left, white wall, two green potted plants on the sill, one matte black mug, one plain silver laptop with no logo. Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, shallow depth of field. Screens show no readable text. No logos, no captions, no letters.",
-   "tall": false,
-   "motion": "he picks up one sheet and looks at it",
-   "seed": 0,
-   "id": "sdb253792a4",
-   "what": "he sits on the edge of the desk in the dark room, looking at three sheets of paper laid side by side",
-   "who": "founder",
-   "close": true
-  },
-  {
    "type": "desk",
    "shot": "page",
    "time": "dawn",
-   "len": 156,
+   "len": 109,
    "params": {
     "page": "7eb7cde247"
    },
    "tall": false,
    "still": false,
-   "id": "ddf855b77a2"
+   "id": "d28151cdac5"
   },
   {
    "type": "scene",
@@ -807,27 +753,27 @@
    "type": "desk",
    "shot": "card",
    "time": "morning",
-   "len": 99,
+   "len": 129,
    "params": {
     "text": "$80 million",
     "sub": "18 June 2025, in cash"
    },
    "tall": false,
    "still": false,
-   "id": "dacf0017d6d"
+   "id": "db399b4f0c4"
   },
   {
    "type": "desk",
    "shot": "money",
    "time": "morning",
-   "len": 119,
+   "len": 87,
    "params": {
     "n": 80,
     "take": 25
    },
    "tall": false,
    "still": false,
-   "id": "d207eea30a7"
+   "id": "d8684d14d44"
   },
   {
    "type": "scene",
@@ -845,7 +791,7 @@
    "type": "desk",
    "shot": "bars",
    "time": "morning",
-   "len": 127,
+   "len": 221,
    "params": {
     "items": [
      {
@@ -873,56 +819,45 @@
    },
    "tall": false,
    "still": false,
-   "id": "ddbed1f90be"
+   "id": "d256db5085a"
   },
   {
    "type": "desk",
    "shot": "money",
    "time": "morning",
-   "len": 104,
+   "len": 155,
    "params": {
     "n": 50,
     "take": 46
    },
    "tall": false,
    "still": false,
-   "id": "dfb6f0aaca7"
+   "id": "d9841fa5ce6"
   },
   {
    "type": "desk",
    "shot": "page",
    "time": "morning",
-   "len": 163,
+   "len": 129,
    "params": {
     "page": "958de72449"
    },
    "tall": false,
    "still": false,
-   "id": "ddf4e53c40b"
+   "id": "de66440bad4"
   },
   {
    "type": "desk",
    "shot": "money",
    "time": "morning",
-   "len": 103,
+   "len": 148,
    "params": {
     "n": 28,
     "take": 0
    },
    "tall": false,
    "still": false,
-   "id": "d7d06690098"
-  },
-  {
-   "type": "scene",
-   "prompt": "Bright soft morning, clear window daylight from the left. No people. the plants on the window sill and the soft shapes of the street behind the glass. The room: small modern apartment, pale oak desk directly under one big window on the left, white wall, two green potted plants on the sill, one matte black mug, one plain silver laptop with no logo. Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, shallow depth of field. Screens show no readable text. No logos, no captions, no letters.",
-   "tall": false,
-   "motion": "the leaves sway gently",
-   "seed": 0,
-   "id": "s356ebc90cd",
-   "what": "the plants on the window sill and the soft shapes of the street behind the glass",
-   "who": "nobody",
-   "close": false
+   "id": "d12e0bd8b20"
   },
   {
    "type": "scene",
@@ -936,39 +871,28 @@
    "close": false
   },
   {
-   "type": "scene",
-   "prompt": "Bright soft morning, clear window daylight from the left. Close-up detail of hands and objects, very shallow focus, no face in the picture: a man in his early thirties with short dark curly hair in a plain grey sweatshirt, seen from behind or in profile, face turned away and not clearly visible. he sits at the desk, hands around a mug, looking out of the window, calm. The room: small modern apartment, pale oak desk directly under one big window on the left, white wall, two green potted plants on the sill, one matte black mug, one plain silver laptop with no logo. Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, shallow depth of field. Screens show no readable text. No logos, no captions, no letters.",
-   "tall": false,
-   "motion": "he turns the mug slowly in his hands",
-   "seed": 0,
-   "id": "sa308abac91",
-   "what": "he sits at the desk, hands around a mug, looking out of the window, calm",
-   "who": "founder",
-   "close": true
-  },
-  {
    "type": "desk",
    "shot": "fifteen",
    "time": "morning",
-   "len": 72,
+   "len": 150,
    "params": {
     "n": 3
    },
    "tall": false,
    "still": false,
-   "id": "da8d5c7bae1"
+   "id": "deb15b73796"
   },
   {
    "type": "desk",
    "shot": "fifteen",
    "time": "morning",
-   "len": 77,
+   "len": 85,
    "params": {
     "n": 15
    },
    "tall": false,
    "still": false,
-   "id": "d92fa30cdd9"
+   "id": "d5fb7fa1fd2"
   },
   {
    "type": "desk",
@@ -1010,61 +934,50 @@
    "type": "desk",
    "shot": "fifteen",
    "time": "dawn",
-   "len": 148,
+   "len": 128,
    "params": {
     "n": 15
    },
    "tall": true,
    "still": false,
-   "id": "d8896f7dcf0"
+   "id": "d8585ad50ce"
   },
   {
    "type": "desk",
    "shot": "ads",
    "time": "dawn",
-   "len": 91,
+   "len": 74,
    "params": {
-    "at": 0.65
+    "at": 0.64
    },
    "tall": true,
    "still": false,
-   "id": "d1c48374b6d"
+   "id": "d7b92c71076"
   },
   {
    "type": "desk",
    "shot": "card",
    "time": "morning",
-   "len": 87,
+   "len": 154,
    "params": {
     "text": "Post it.|Get credits.",
     "sub": "one tiny rule"
    },
    "tall": true,
    "still": false,
-   "id": "ddeb17750d8"
-  },
-  {
-   "type": "scene",
-   "prompt": "Bright soft morning, clear window daylight from the left. only a pair of hands. hands typing on the laptop keys, the mug beside them. The room: small modern apartment, pale oak desk directly under one big window on the left, white wall, two green potted plants on the sill, one matte black mug, one plain silver laptop with no logo. Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, shallow depth of field. Screens show no readable text. No logos, no captions, no letters.",
-   "tall": true,
-   "motion": "the fingers type calmly",
-   "seed": 0,
-   "id": "s22b14c1213",
-   "what": "hands typing on the laptop keys, the mug beside them",
-   "who": "only a pair of hands",
-   "close": false
+   "id": "ddbc323d393"
   },
   {
    "type": "desk",
    "shot": "crowd",
    "time": "morning",
-   "len": 93,
+   "len": 66,
    "params": {
     "n": 60
    },
    "tall": true,
    "still": false,
-   "id": "db477fd0887"
+   "id": "dbf6f44d166"
   },
   {
    "type": "desk",
@@ -1073,36 +986,36 @@
    "len": 60,
    "params": {
     "n": 500,
-    "at": 0.12
+    "at": 0.63
    },
    "tall": true,
    "still": false,
-   "id": "d045daaae22"
+   "id": "da0e3cf1fff"
   },
   {
    "type": "desk",
    "shot": "money",
    "time": "morning",
-   "len": 124,
+   "len": 157,
    "params": {
     "n": 80,
     "take": 0
    },
    "tall": true,
    "still": false,
-   "id": "d3fe00b4513"
+   "id": "d558af26b62"
   },
   {
    "type": "desk",
    "shot": "fifteen",
    "time": "morning",
-   "len": 171,
+   "len": 155,
    "params": {
     "n": 1
    },
    "tall": true,
    "still": false,
-   "id": "d22cf1c34c4"
+   "id": "d55f6807b1f"
   }
  ],
  "music": {
