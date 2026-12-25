@@ -40,8 +40,7 @@ def mark(k):
 
 
 def env(g, **k):
-    return dict(os.environ, CUDA_VISIBLE_DEVICES=str(g), HF_HUB_DISABLE_PROGRESS_BARS="1", PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True",
-                PYTHONPATH=RP, **k)
+    return dict(os.environ, CUDA_VISIBLE_DEVICES=str(g), HF_HUB_DISABLE_PROGRESS_BARS="1", PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True", **k)
 
 
 def both(script, *args, log):

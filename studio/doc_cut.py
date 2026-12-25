@@ -376,6 +376,10 @@ def main(slug, assets, pics, out, use_critic=True):
     sbad, snotes, _ = assemble(cut["short"], J, "short.wav", assets, pics, short_mp4, os.path.join(wd, "short"), tall=True)
     reviews = critic(film_mp4, " ".join(x["say"] for x in D.lines(doc)), os.path.join(wd, "film")) if use_critic else []
     redo, told = answer(reviews, cut["film"], J) if use_critic else (set(), [])
+    rp = os.path.join(pics, "report.json")
+    flawed = json.load(open(rp)).get("flawed", {}) if os.path.exists(rp) else {}
+    used = {s["job"] for s in cut["film"]["shots"] + cut["short"]["shots"]}
+    redo |= {i for i, b in flawed.items() if i in used and {"body", "face", "writing", "a person"} & set(b)}  # (still wrong after 3 tries)
     thumbnails(slug, doc, cut["thumbs"], pics, out)
     json.dump(timeline(cut["film"], V), open(os.path.join(out, "timeline.json"), "w"), indent=1)
     json.dump(timeline(cut["short"], VS), open(os.path.join(out, "short_timeline.json"), "w"), indent=1)
