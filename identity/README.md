@@ -13,7 +13,10 @@ One place, one light. Every film happens at one oak desk under one window; every
 
 A film is finished only when the gate passes, the critic's findings are answered, and a person or the director has watched it whole.
 
+Results, 25 Dec 2026: gate PASS. Reviewer (Gemini 3.8 Flash): one production 5 -> 7-8, polish 5-6 -> 8 between cuts 1 and 2; final cut judged only by the smaller 3.5 Flash-Lite (8-9), so not directly comparable.
+
 Rules learned the hard way
+- Whisper word times can be wrong around performed pauses: check the waveform before trimming (it nearly cost us the word "nothing").
 - No licensed clip is used unless it matches the room. None matching means none.
 - Compose a clear place for a statement; never dim a picture to make words readable.
 - A named real person next to an AI scene needs a label that says it is not them.
