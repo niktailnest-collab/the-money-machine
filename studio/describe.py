@@ -39,7 +39,7 @@ def default_template(sb):
     """The description when nobody wrote one: what the film covers (its own recap, which comes from cited facts),
     chapters, sources and the dramatisation label. Plain and factual: no advice, no calls to copy anything."""
     recap = " ".join(sb.get("recap") or [])[:900]
-    urls = list(dict.fromkeys(u.split("?")[0] for u in (sb.get("sources") or [])))
+    urls = list(dict.fromkeys((u if "watch?" in u else u.split("?")[0]) for u in (sb.get("sources") or [])))
     sources = "\n".join(f"- {u}" for u in urls[:12])
     return "\n".join([
         "TITLE", sb["title"], "",

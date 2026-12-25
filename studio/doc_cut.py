@@ -270,7 +270,9 @@ def answer(reviews, film, jobs):
         for x in r.get(k) or []:
             s = at(x.get("t"))
             what = str(x.get("what") or x.get("why") or "")
-            if s and s["kind"] == "ai" and not re.search(r"label|watermark|disclaimer|caption", what, re.I):
+            if re.search(r"label|watermark|disclaimer|caption", what, re.I):
+                continue  # (our own honest labels)
+            if s and s["kind"] == "ai":
                 redo.add(s["job"])
             notes.append(f"{int(float(x.get('t') or 0)) // 60}:{int(float(x.get('t') or 0)) % 60:02d} {what[:140]}")
     if r.get("same_voice_throughout") is False:
@@ -291,25 +293,26 @@ def thumbnails(slug, doc, thumbs, pics, out):
         if not src:
             continue
         im = Image.open(src).convert("RGB")
-        k = max(1280 / im.width, 720 / im.height)
+        room = "/desk/" in src.replace(os.sep, "/")  # the desk room is built with clear wood in front: the words stand there
+        k = max(1280 / im.width, 720 / im.height) * (1.17 if room else 1)
         im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
-        x, y = (im.width - 1280) // 2, (im.height - 720) // 2
+        x, y = (im.width - 1280) // 2, (im.height - 720) // (1 if room else 2)
         im = im.crop((x, y, x + 1280, y + 720))
         a = np.asarray(im).astype("f4")
         a = np.clip((a - 118) * 1.14 + 124, 0, 255)  # it is seen small, on a phone: a little more punch than the film
-        g = a.mean(2)
+        g = np.asarray(Image.fromarray(a.mean(2).astype("u1")).resize((160, 90), Image.BOX)).astype("f4")  # (shapes, not wood grain)
         busy = lambda q: float(np.abs(np.diff(q, axis=1)).mean() + np.abs(np.diff(q, axis=0)).mean())  # noqa: E731
         lines = t["words"].split("|")
-        px = 190
+        px = 172
         dr = ImageDraw.Draw(im)
         while px > 60 and max(dr.textlength(ln, font=ImageFont.truetype(font, px)) for ln in lines) > 1140:
             px -= 4
         h = int(px * 1.02 * len(lines))
-        top = busy(g[30:30 + h + 40]) < busy(g[720 - h - 90:690])  # the words go where the picture is quiet
+        top = not room and busy(g[4:4 + h // 8 + 5]) < busy(g[90 - h // 8 - 11:86])  # the words go where the picture is quiet
         y0 = 48 if top else 720 - h - 58
         yy = np.arange(720, dtype="f4")[:, None, None]
         c, half = y0 + h / 2, h / 2 + 30
-        shade = np.clip(1 - np.maximum(0, np.abs(yy - c) - half) / 170, 0, 1) * .66
+        shade = np.clip(1 - np.maximum(0, np.abs(yy - c) - half) / 170, 0, 1) * (.42 if room else .6)
         im = Image.fromarray(np.clip(a * (1 - shade) + np.float32([12, 13, 16]) * shade, 0, 255).astype("u1"))
         glow = Image.new("L", im.size, 0)
         dg = ImageDraw.Draw(glow)
