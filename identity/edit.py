@@ -3,7 +3,9 @@ SEQ: {"voice":wav,"lead":s,"music":{file,start,db,ride:[[s,db],..]},"shots":[{t0
 import json, os, subprocess, sys, numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 H_ = os.path.dirname(os.path.abspath(__file__)); I = json.load(open(H_ + "/identity.json")); Q = json.load(open(sys.argv[1])); OUT = sys.argv[2]; WK = os.path.splitext(OUT)[0] + "_work"; os.makedirs(WK, exist_ok=True); FPS, W, H = 24, 1920, 1080; F = H_ + "/../lab/blender/mona-bold.ttf"; T = I["type"]
-sh = lambda *a: subprocess.run([str(x) for x in a], check=True); S = Q["shots"]; N = round(S[-1]["t1"] * FPS); fr = lambda t: round(t * FPS)
+sh = lambda *a: subprocess.run([str(x) for x in a], check=True); S = Q["shots"]
+for w in S + Q.get("words", []) + Q.get("notes", []): w["t0"], w["t1"] = round(w["t0"] * 24) / 24, round(w["t1"] * 24) / 24  # everything starts and ends on a whole frame: no label leaks over a cut
+N = round(S[-1]["t1"] * FPS); fr = lambda t: round(t * FPS)
 for i, s in enumerate(S):
     o = f"{WK}/{i:02d}.mp4"; n = fr(s["t1"]) - fr(s["t0"]); src = s["src"]
     if "--reuse" in sys.argv and os.path.exists(o) and not s.get("redo"): continue
@@ -38,14 +40,17 @@ for k in range(N):
         a = np.frombuffer(b, "u1").reshape(H, W, 3).astype("f4") / 255
         for l, u in on:
             if len(l) > 3: u = 1
-            u = max(0, u); u = 1 - (1 - u) ** 3; c, m, k_ = l[2]; dy = round((1 - u) * T["rise_px"]) if len(l) == 3 and t - l[0] < 1 else 0; m2 = np.roll(m, dy, 0) if dy else m; a = a * (1 - (k_ * u)[..., None]); a = a * (1 - (m2 * u)[..., None]) + (np.roll(c, dy, 0) if dy else c) * (m2 * u)[..., None]
+            u = max(0, u); u = 1 - (1 - u) ** 3; c, m, k_ = l[2]; dy = round((1 - u) * T["rise_px"]) if len(l) == 3 and t - l[0] < 1 else 0; m2 = (np.roll(m, dy, 0) if dy else m) * (.72 if len(l) > 3 else 1); a = a * (1 - (k_ * u)[..., None]); a = a * (1 - (m2 * u)[..., None]) + (np.roll(c, dy, 0) if dy else c) * (m2 * u)[..., None]
         a = a * min(1, (t + .02) / fi) * min(1, max(0, (N / FPS - t) / Q.get("fade_out", .8))); b = (np.clip(a, 0, 1) * 255 + .5).astype("u1").tobytes()
     e.stdin.write(b)
 e.stdin.close(); e.wait()
 # ---- sound
 SR = 48000; M = np.zeros((int(N / FPS * SR) + SR, 2), "f4")
 def load(f): sh("ffmpeg", "-v", "error", "-y", "-i", f, "-ar", SR, "-ac", 2, WK + "/t.wav"); return sf.read(WK + "/t.wav", dtype="f4")[0]
-sh("ffmpeg", "-v", "error", "-y", "-i", Q["voice"], "-af", "highpass=f=70,equalizer=f=240:t=q:w=1:g=-1.5,equalizer=f=3400:t=q:w=1.2:g=1.8,acompressor=threshold=-22dB:ratio=2.2:attack=12:release=160:makeup=3,alimiter=limit=0.8", "-ar", SR, "-ac", 2, WK + "/v.wav"); v = sf.read(WK + "/v.wav", dtype="f4")[0]; j = int(Q["lead"] * SR); v = v[: int(Q.get("voice_end", 1e9) * SR)]; f = int(.12 * SR); v[-f:] *= np.linspace(1, 0, f)[:, None]; v = v[: len(M) - j]; V = np.zeros_like(M); V[j:j + len(v)] = v
+sh("ffmpeg", "-v", "error", "-y", "-i", Q["voice"], "-af", "highpass=f=70,equalizer=f=240:t=q:w=1:g=-1.5,equalizer=f=3400:t=q:w=1.2:g=1.8,acompressor=threshold=-22dB:ratio=2.2:attack=12:release=160:makeup=3,alimiter=limit=0.8", "-ar", SR, "-ac", 2, WK + "/v.wav"); v = sf.read(WK + "/v.wav", dtype="f4")[0]; 
+for a_, b_ in sorted(Q.get("voice_cuts", []), reverse=True):  # a pause that outstays its welcome is shortened, with a soft join
+    a_, b_, f = int(a_ * SR), int(b_ * SR), int(.03 * SR); w_ = np.linspace(0, 1, f)[:, None]; v = np.concatenate([v[:a_], v[a_:a_ + f] * (1 - w_) + v[b_:b_ + f] * w_, v[b_ + f:]])
+j = int(Q["lead"] * SR); v = v[: int(Q.get("voice_end", 1e9) * SR)]; f = int(.12 * SR); v[-f:] *= np.linspace(1, 0, f)[:, None]; v = v[: len(M) - j]; V = np.zeros_like(M); V[j:j + len(v)] = v
 env = np.abs(V).max(1); n = int(.05 * SR); env = np.convolve(env, np.ones(n) / n, "same"); d = np.clip(env / .06, 0, 1); n = int(.35 * SR); d = np.convolve(d, np.hanning(n) / np.hanning(n).sum(), "same")
 m = load(Q["music"]["file"])[int(Q["music"].get("start", 0) * SR):][: len(M)]; g = 10 ** (Q["music"]["db"] / 20); mm = np.zeros_like(M); mm[: len(m)] = m; rd = Q["music"].get("ride") or [[0, 0]]; g = g * 10 ** (np.interp(np.arange(len(M)) / SR, [p[0] for p in rd], [p[1] for p in rd]) / 20); mm *= (g * (1 - .5 * d))[:, None]; M += mm + V
 rng = np.random.default_rng(2); t_ = rng.normal(0, 1, len(M)); t_ = np.convolve(t_, np.ones(90) / 90, "same"); M += (t_ * 10 ** (-52 / 20) / t_.std())[:, None]  # the room itself, barely there

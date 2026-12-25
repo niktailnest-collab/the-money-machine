@@ -4,7 +4,7 @@ Room rules: window on the left, 50-85 mm lens, shallow focus, one slow camera mo
 import argparse, glob, math, os, random, sys, time, bpy, cv2, numpy as np
 from mathutils import Vector
 P = argparse.ArgumentParser(); P.add_argument("shot"); P.add_argument("out"); P.add_argument("--room", required=True); P.add_argument("--w", type=int, default=1920); P.add_argument("--h", type=int, default=1080); P.add_argument("--spp", type=int, default=110); P.add_argument("--f", default=""); P.add_argument("--gpu", action="store_true"); P.add_argument("--part", default="0/1"); P.add_argument("--len", type=int, default=0); P.add_argument("--time", default=""); A = P.parse_args()
-LEN = A.len or dict(faces=72, fifteen=70, ads=158, box=160, crowd=120)[A.shot]; DAY = A.time or dict(faces="dawn", fifteen="dawn", ads="dawn", box="morning", crowd="morning")[A.shot]; random.seed(3); RM = A.room
+LEN = A.len or dict(faces=72, fifteen=70, ads=158, box=160, crowd=152)[A.shot]; DAY = A.time or dict(faces="dawn", fifteen="dawn", ads="dawn", box="morning", crowd="morning")[A.shot]; random.seed(3); RM = A.room
 bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; C = S.collection; S.render.fps = 24; S.frame_start = 1; S.frame_end = LEN
 def mat(n, col=(.8, .8, .8), rough=.5, metal=0., trans=0., coat=0., emit=0., tex=None, img=None, scale=1.):
     m = bpy.data.materials.new(n); m.use_nodes = True; N = m.node_tree; b = N.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (*col, 1); b.inputs["Roughness"].default_value = rough; b.inputs["Metallic"].default_value = metal; b.inputs["Transmission Weight"].default_value = trans; b.inputs["Coat Weight"].default_value = coat
@@ -115,9 +115,9 @@ elif A.shot == "crowd":  # 500 card people, each for 20 users: 10,000
         y += .38; row += 1
     print("places", len(pl)); r.shuffle(pl); pl = pl[:500]; pl.sort(key=lambda q: math.hypot(q[0] - LX, (q[1] - 1.2) * 1.4) + r.uniform(0, .7))
     for k, (x, y) in enumerate(pl):
-        o = stand(ST[r.randrange(len(ST))], x, y, r.uniform(-.25, .25), .74); f0 = 4 + (k / 500) ** .62 * (LEN * .62); z = o.location.z
+        o = stand(ST[r.randrange(len(ST))], x, y, r.uniform(-.25, .25), .74); f0 = 6 + k * 3.2 if k < 11 else 42 + ((k - 11) / 489) ** .7 * 52; z = o.location.z
         for f, dz, s in ((1, 0, 0.), (f0, 0, 0.), (f0 + 4, .10, .80), (f0 + 7, 0, .74)): o.location.z = z + dz; o.scale = (s,) * 3; o.keyframe_insert("location", frame=f); o.keyframe_insert("scale", frame=f)
-    cam([(1, (-1.2, -7.6, 1.45), (-.1, 1.6, .8)), (LEN, (1.4, -12.8, 5.2), (0, .8, .3))], [(1, (-.1, .2, .5)), (LEN, (0, -.6, .4))], 48, 1.8)
+    cam([(1, (-1.2, -7.9, 1.5), (-.1, 1.6, .62)), (LEN, (1.4, -12.8, 5.2), (0, .8, .3))], [(1, (-.1, .2, .5)), (LEN, (0, -.6, .4))], 48, 1.8)
 R_ = S.render; R_.engine = "CYCLES"; R_.resolution_x = A.w; R_.resolution_y = A.h; Y = S.cycles; Y.samples = A.spp; Y.use_adaptive_sampling = True; Y.adaptive_threshold = .025; Y.use_denoising = True; Y.denoiser = "OPENIMAGEDENOISE"; Y.max_bounces = 7; Y.sample_clamp_indirect = 6; Y.caustics_refractive = False; Y.caustics_reflective = False
 R_.use_motion_blur = True; R_.motion_blur_shutter = .5; R_.use_persistent_data = True; R_.image_settings.file_format = "JPEG"; R_.image_settings.quality = 96; S.view_settings.view_transform = "AgX"; S.view_settings.look = "AgX - Medium High Contrast"; S.view_settings.exposure = .1
 if A.gpu:
