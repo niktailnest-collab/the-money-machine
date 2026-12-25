@@ -1,0 +1,19 @@
+name: Style lab - directed voice
+on:
+  push:
+    branches: [documentary-engine]
+    paths: ["lab/voice/**"]
+permissions: { contents: write }
+jobs:
+  act:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q soundfile numpy openai-whisper --extra-index-url https://download.pytorch.org/whl/cpu
+      - env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+        run: python lab/voice/act.py "$(cat lab/voice/voices)" 2>&1 | tee out.log; mkdir -p out; mv out.log out/; zip -qr a.zip out
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release create lab-voice-${{ github.run_number }} a.zip --prerelease --target documentary-engine -t "Style lab - voice" -n "Working files"
