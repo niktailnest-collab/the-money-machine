@@ -3,6 +3,23 @@
 The whole studio on one page (updated 21 Dec 2026). Everything runs on free services (GitHub Actions, Kaggle,
 free AI APIs, Zapier, Telegram) with nobody watching. The owner only approves finished films.
 
+
+## Documentary films (the look of new films since 25 Dec 2026)
+`data/settings.json` `"look": "documentary"`; a film keeps the look it started with. The rest of this page describes the cartoon route, which
+still works. Research, approval, upload, website and the weekly learners are shared.
+
+| Step | What happens | Where | Runs on |
+|---|---|---|---|
+| `research` | facts with sources; a story without enough evidence is replaced by the next one **the same day** (up to 5 a day) | `research.py`, conductor `next_story` | GitHub |
+| `doc_write` | outline, chapters, a second AI judges, weak chapters again, Short, title, thumbnails. No number without a source, no page that isn't in the research | `doc_write.py`, `doc.py` (format and checks), `examples/doc_example.json` | GitHub (free AIs) |
+| `doc_prepare` | the narrator (Gemini TTS, 10 free requests a day, takes kept in `docassets-*` releases), real pages photographed, every shot timed to the words | `doc_voice.py`, `doc_capture.js`, `doc_plan.py`, `doc_prepare.yml` | GitHub |
+| `doc_paint` | AI scenes checked by a vision AI, the desk room in 3D, a few scenes that really move, the score. Nothing is made twice | `kaggle/doc/run.py`, `identity/desk.py` | Kaggle GPU (6-10 h) |
+| `doc_cut` | light balanced between neighbours, edit, sound, gate, reviewer model, Short, thumbnails, description | `doc_cut.py`, `identity/{finish,edit,gate,critic}.py`, `doc_cut.yml` | GitHub |
+| repair | scenes the reviewer or the checker rejects are painted again once, then cut again | conductor `doc_done` | both |
+| `upload` -> `short_wait` -> `short_upload` | the film first; its Short in its own run at least an hour later, scheduled for the next day | `upload.py`, conductor | GitHub |
+
+To start a step by hand: `ops/ADD_VIDEOS.json` with `[{"restart": "<slug>", "step": "doc_cut"}]` (any step above).
+
 ## What the channel posts (owner, 15 Dec 2026)
 
 | Type | Per month | Made by |

@@ -4,18 +4,18 @@ You don't need to do anything for the studio to work. It finds stories, research
 places, records voices, animates the characters, edits, makes thumbnails and uploads to YouTube on free services,
 and it improves itself.
 
-**The look (since 18 Dec 2026):** a 2D cartoon. The people are drawn characters, each with its own clear look
-(hair, clothes, colours), who move, gesture, react and talk with lip sync. They act on AI-painted backgrounds of
-the real places in the story. Every line on screen says who is speaking. Shorts are drawn upright and follow
-whoever is talking.
+**The look (since 25 Dec 2026, on trial for the next 2-3 long films):** modern business documentaries, "One place, one
+light" (`identity/README.md`). One narrator tells a true story; counted coins, little paper people, printed cards and
+real web pages appear on one desk by one window, mixed with labelled AI scenes. After those films, their results decide
+whether the look stays. (The earlier 2D cartoon look still works: `data/settings.json`, `"look": "cartoon"`.)
 
 ## Your part (the only thing you do)
 1. A Telegram message arrives with a link when a **film is finished**.
 2. Open the link, watch the film, and if you like, pick one of the thumbnails.
 3. Press one button:
    - **Approve** - it goes up on YouTube **right away**. Only if another film went public in the last 2 days does
-     it wait (YouTube publishes it by itself at 7:30 pm India time on its day). Its Short goes public
-     **a day after** the film, never at the same time. Telegram tells you both dates.
+     it wait (YouTube publishes it by itself at 7:30 pm India time on its day). Its Short is uploaded
+     **on its own, at least an hour later**, and scheduled to go public **a day after** the film. Telegram tells you both.
    - **Make it again** - tick what you don't like: 🎬 the long film, 📱 the Short, 🖼 the thumbnail, 🔤 the title,
      📝 the description (any mix), or ♻️ everything fresh - and optionally say why. Only those parts are redone
      (a new title takes minutes, new thumbnails about 30 minutes, a new Short or film a few hours), then the link
@@ -33,7 +33,7 @@ Approve, Make it again or No.
 | 🎬 ... is ready to watch | A film is finished | Watch it, press Approve / Make it again / No |
 | 🔎 The final check noticed | Something it couldn't fix by itself | Look at that part, then decide as usual |
 | 🔧 ... repainting | The final check found a problem and is fixing it | Nothing |
-| 📺 On YouTube | Uploaded; shows when it goes public | Nothing |
+| 📺 The film is on YouTube / On YouTube | Uploaded; its Short follows about an hour later | Nothing |
 | ⏳ / ⚠️ ... failed again / GPU hours used up | A step is retrying or waiting for free quota | Nothing (it continues by itself) |
 | 📊 Daily update, weekly report, strategy notes, trends | Information | Nothing (read if you like) |
 | Anything asking you to renew or reconnect (YouTube, Zapier) | A login expired | Follow its one-line instruction |
