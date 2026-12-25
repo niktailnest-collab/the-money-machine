@@ -57,7 +57,7 @@ SITE = "https://niktailnest-collab.github.io/the-money-machine/"  # the owner's 
 SITE_DIRTY = {"on": False}  # something new to review: rebuild the website at the end of this round
 # the longest a step's run may take (its workflow's own limits): past this + 1 h it is cancelled and retried
 STEP_TIMEOUT_H = {"inspect": 3, "draft": 13, "judge": 6, "write": 6, "thumb_plan": 6, "thumb_paint": 13, "thumb_make": 2,
-                  "research": 6, "cast": 13, "paint": 13, "pick": 2, "cut": 6, "upload": 2, "clip": 6}
+                  "research": 6, "cast": 13, "paint": 13, "pick": 2, "cut": 6, "upload": 2, "short_upload": 2, "clip": 6}
 
 
 # ---------------------------------------------------------------- small helpers
@@ -387,6 +387,14 @@ def start_cut(st, slug):
     set_step(v, "cut", dispatch("film_cut.yml"))
 
 
+def start_short_upload(st, slug):
+    """The Short's own upload, an hour or more after its film (studio/upload.py keeps the gap itself too)."""
+    v = st["videos"][slug]
+    write_file("episodes/UPLOAD", f"{slug}\n{v['film_tag']}\n{v.get('thumbs_tag', '')}\n# {NOW}\n")
+    commit_push(f"Conductor: upload the Short of {slug}")
+    set_step(v, "short_upload", dispatch("film_upload.yml"))
+
+
 def start_thumb_plan(st, slug):
     v = st["videos"][slug]
     step_cmd("thumb_plan.py", slug)
@@ -434,14 +442,15 @@ def retry(st, slug):
                                     (v.get("remake") or {}).get("note", ""), quiet=True),
      "upload": lambda: (write_file("episodes/UPLOAD", f"{slug}\n{v['film_tag']}\n{v.get('thumbs_tag', '')}\n# {NOW}\n"),
                         commit_push(f"Conductor: upload {slug}"),
-                        set_step(v, "upload", dispatch("film_upload.yml")))}
+                        set_step(v, "upload", dispatch("film_upload.yml"))),
+     "short_upload": lambda: start_short_upload(st, slug)}
     starts[step]()  # if this raises, retry_step stays: the next round tries again (and counts the error)
     v.pop("retry_step", None)
     v.pop("retry_at", None)
 
 
 RETRYABLE = ("research", "write", "draft", "judge", "pick", "cut", "cast", "paint", "thumb_plan", "thumb_paint",
-             "thumb_make", "inspect", "remake", "upload")
+             "thumb_make", "inspect", "remake", "upload", "short_upload")
 
 
 def mark_rewrites(d, problems):
@@ -553,7 +562,7 @@ def count_failure(v, slug):
         # no developer is watching: wait a day and try again (outages and upstream changes often clear by
         # themselves); after 3 such days, give up on this video so the channel keeps moving
         v["stuck_days"] = v.get("stuck_days", 0) + 1
-        if v["stuck_days"] > 3 and v["step"] != "upload" and v.get("film_tag") and \
+        if v["stuck_days"] > 3 and v["step"] not in POSTING and v.get("film_tag") and \
                 (v.get("thumbs_tag") or v.get("prev_thumbs_tag")) and \
                 any(h.endswith(" film_review") for h in v.get("history", [])):
             # redoing a part of a film the owner already had (Make it again, /change) kept failing: the film comes
@@ -566,7 +575,7 @@ def count_failure(v, slug):
                 f"the film is back as it was. Approve it, or try Make it again later: {SITE}")
             set_step(v, "film_review", waiting="your OK on the film")
             return
-        if v["stuck_days"] > 3 and v["step"] != "upload":  # (an approved film is never dropped: keep trying)
+        if v["stuck_days"] > 3 and v["step"] not in POSTING:  # (an approved film is never dropped: keep trying)
             say(f"❌ {v.get('title', slug)}: the {v['step']} step kept failing for 3 days, so this video is "
                 f"dropped and the studio moves on to the next story. (Details for a developer: "
                 f"https://github.com/{REPO}/actions/runs/{v['run']})")
@@ -591,6 +600,10 @@ def advance(st, slug):
             if v.get("retry_step") in AI_STEPS and other:
                 return  # one AI-heavy step at a time, so two jobs don't drain the same free allowance
             retry(st, slug)
+        return
+    if v["step"] == "short_wait":  # the film is on YouTube; its Short follows on its own
+        if NOW >= v.get("short_at", NOW):
+            start_short_upload(st, slug)
         return
     if not v.get("run") or v["step"] in ("script_review", "cast_review", "film_review", "clip_review", "done",
                                          "stopped"):
@@ -671,6 +684,7 @@ def advance(st, slug):
                     "Skipping it; the studio will pick another story.")
                 v["note"] = ("sources too weak: " + "; ".join(gaps))[:200]
                 set_step(v, "stopped")
+                next_story(st)
                 return
             start_write(st, slug)
             return
@@ -851,7 +865,7 @@ def advance(st, slug):
             start_kaggle(st, slug, "film", lines="music", shots="none")
             return
         start_cut(st, slug)
-    elif v["step"] == "upload":
+    elif v["step"] in ("upload", "short_upload"):
         up = json.load(open(os.path.join(d, "upload.json")))
         try:  # extra Shorts cut from the film: only older (non-cartoon) films that planned any (a drawn film's
             from studio import shorts_queue  # one Short has its own script and went up with the film)
@@ -867,11 +881,21 @@ def advance(st, slug):
                 return "now"
             t = datetime.datetime.fromisoformat(iso.replace("Z", "")) + datetime.timedelta(hours=5, minutes=30)
             return t.strftime("%a %d %b, %I:%M %p").replace(" 0", " ")
-        say(f"📺 On YouTube (goes public {when(up.get('film_publish_at'))}):\nFilm: https://youtu.be/{up['film_id']}\n"
-            + (f"Its Short (public {when(up.get('short_publish_at'))}, a day after the film): "
-               f"https://youtu.be/{up['short_id']}\n" if up.get("short_id") else "")
-            + "(marked as altered/synthetic content, as YouTube asks for AI voices and dramatised scenes)")
-        set_step(v, "done")
+        if up.get("short_id"):
+            say(f"📺 On YouTube:\nFilm: https://youtu.be/{up['film_id']}\nIts Short: https://youtu.be/{up['short_id']} "
+                f"(public {when(up.get('short_publish_at'))})\n"
+                "(marked as altered/synthetic content, as YouTube asks for AI voices and dramatised scenes)")
+            set_step(v, "done")
+        elif up.get("short_upload_after"):
+            v["short_at"] = up["short_upload_after"]
+            if v["step"] == "upload":
+                say(f"📺 The film is on YouTube (goes public {when(up.get('film_publish_at'))}):\n"
+                    f"https://youtu.be/{up['film_id']}\nIts Short is uploaded on its own in about an hour and goes "
+                    f"public {when(up.get('short_publish_at'))}.")
+            set_step(v, "short_wait")
+        else:
+            say(f"📺 On YouTube (goes public {when(up.get('film_publish_at'))}):\nhttps://youtu.be/{up['film_id']}")
+            set_step(v, "done")
     elif v["step"] == "cut":
         v["film_tag"] = latest_release(f"film-{slug}", v.get("since"))
         if not v["film_tag"]:
@@ -1010,12 +1034,15 @@ def revive(v):
         v["fails"] = 0
 
 
+POSTING = ("upload", "short_wait", "short_upload")  # approved and on its way to YouTube: nothing is being made
+
+
 def busy(st):
     """The video the studio is actively making (not one that only waits for the owner), if any. One at a time keeps
     the free GPU and AI quotas for that video."""
     for s_, x in st["videos"].items():
-        if x.get("step") not in ("done", "stopped", "script_review", "cast_review", "film_review") \
-                and not x.get("waiting"):
+        if x.get("step") not in ("done", "stopped", "script_review", "cast_review", "film_review", *POSTING) \
+                and not (x.get("step") == "waiting_retry" and x.get("retry_step") in POSTING) and not x.get("waiting"):
             return s_
     return None
 
@@ -1333,8 +1360,8 @@ def _cmd(st, text):
     elif c == "/stop":
         if not v:
             say("Nothing to stop right now. /status to see where things are.")
-        elif v.get("step") in ("done", "upload") or (v.get("step") == "waiting_retry"
-                                                     and v.get("retry_step") == "upload"):
+        elif v.get("step") in ("done", *POSTING) or (v.get("step") == "waiting_retry"
+                                                     and v.get("retry_step") in POSTING):
             # (an approved film is never cut off halfway on YouTube; a finished one stays as it is)
             say(f"{v.get('title', slug)} is already approved and {'on YouTube' if v.get('step') == 'done' else 'being uploaded'}"
                 "; it can't be stopped from here. Pause the studio with /pause if you need to.")
@@ -1389,10 +1416,10 @@ STEP_WORDS = {"research": "researching the story", "write": "writing the script"
               "judge": "checking the script", "cast": "casting faces and voices", "paint": "painting the pictures "
               "and recording the voices", "pick": "choosing the best pictures", "cut": "editing the film",
               "thumb_plan": "planning thumbnails", "thumb_paint": "painting thumbnails", "thumb_make": "making "
-              "thumbnails", "upload": "uploading to YouTube", "film_review": "ready: waiting for your OK",
+              "thumbnails", "upload": "uploading to YouTube", "short_wait": "film uploaded, its Short follows in about an hour", "short_upload": "uploading the Short", "film_review": "ready: waiting for your OK",
               "clip": "checking the best moment for a Short", "clip_review": "a Short waiting for your OK"}
 HOURS_LEFT = {"research": 26, "write": 25, "draft": 25, "judge": 17, "cast": 16, "paint": 14, "pick": 7, "cut": 6.5,
-              "thumb_plan": 3, "thumb_paint": 2.5, "thumb_make": 1, "upload": 0.5}  # typical hours until review
+              "thumb_plan": 3, "thumb_paint": 2.5, "thumb_make": 1, "upload": 0.5, "short_wait": 1, "short_upload": 0.5}  # typical hours until review
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 
 
@@ -1466,7 +1493,7 @@ def progress_lines(st, doctor_days=1):
             lines.append("• Nothing being made right now.")
     month = now.strftime("%Y-%m")
     made = sum(1 for v in st["videos"].values() if v.get("kind", "long") == "long" and v.get("step") in
-               ("done", "upload", "film_review") and any(h[:7] == month and h.endswith((" film_review", " upload"))
+               ("done", *POSTING, "film_review") and any(h[:7] == month and h.endswith((" film_review", " upload"))
                                                        for h in v.get("history", [])))
     lines.append(f"• This month: {made} film{'s' if made != 1 else ''} made (goal: at least {FILMS_PER_MONTH}; "
                  "more is fine).")
@@ -1498,7 +1525,7 @@ def keep_films_coming(st):
     # also on once any film reached the owner and was decided (approved, made again, or said no to / dropped):
     # one "no" must never stop the channel
     decided = any(v.get("kind", "long") == "long" and any(" film_review" in h for h in v.get("history", []))
-                  and v.get("step") in ("done", "stopped", "upload") for v in st["videos"].values())
+                  and v.get("step") in ("done", "stopped", *POSTING) for v in st["videos"].values())
     if not (auto or decided):
         return
     # a film that only waits for the owner's OK doesn't hold up the next one (18 Dec 2026: publishing is spaced a
@@ -1506,8 +1533,8 @@ def keep_films_coming(st):
     # (an approved film whose upload is waiting to retry - e.g. Zapier's monthly allowance ran out - isn't being
     # made: it must not stop the next films for weeks)
     active = [v for v in st["videos"].values() if v.get("kind", "long") == "long"
-              and v.get("step") not in ("done", "stopped", "film_review", "upload")
-              and not (v.get("step") == "waiting_retry" and v.get("retry_step") == "upload")]
+              and v.get("step") not in ("done", "stopped", "film_review", *POSTING)
+              and not (v.get("step") == "waiting_retry" and v.get("retry_step") in POSTING)]
     if active or st.get("queue") or st.get("topics_run"):
         return
     month = NOW[:7]
@@ -1538,6 +1565,39 @@ def keep_films_coming(st):
     st["topics_run"] = dispatch("studio_step.yml")
 
 
+STORIES_PER_DAY = 5  # (25 Dec 2026: one rejected story used to end the day - five days passed without a film)
+
+
+def pick_story(st, topics):
+    """The first story of a list that was never tried before (however the name is written), or None."""
+    key = lambda n: re.sub(r"[^a-z]", "", (n or "").lower())
+    tried = {key(v.get("name")) for v in st["videos"].values()}
+    from studio import people  # (20 Dec 2026: never the same person or product twice)
+    reg = people_sync(st)
+    return next((x for x in topics if key(x.get("name")) not in tried
+                 and people.check(x["name"], x.get("product", ""), urls=x.get("urls") or (), reg=reg)[0]), None)
+
+
+def next_story(st):
+    """A story turned out too thin: go straight on with the next one from the list, or search again within the hour.
+    At most STORIES_PER_DAY a day, so the free AI allowance lasts."""
+    if not (json.load(open(os.path.join(ROOT, "data", "settings.json"))).get("films_autopilot")) or st.get("queue"):
+        return
+    if st.get("stories_day") != NOW[:10]:
+        st["stories_day"], st["stories_failed"] = NOW[:10], 0
+    st["stories_failed"] += 1
+    if st["stories_failed"] >= STORIES_PER_DAY:
+        return
+    pick = pick_story(st, st.get("topics") or [])
+    if pick:
+        queue_or_start(st, {"kind": "long", "name": pick["name"], "product": pick["product"],
+                            "urls": pick.get("urls") or []})
+        return
+    st["search_tries"] = min(st.get("search_tries", 0), 3) if st.get("search_tries", 0) < 99 else st["stories_failed"]
+    st["search_next"] = (datetime.datetime.strptime(NOW[:19], "%Y-%m-%dT%H:%M:%S") +
+                         datetime.timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def topics_done(st):
     run = st.get("topics_run")
     if not run:
@@ -1553,12 +1613,7 @@ def topics_done(st):
         t = []  # the search failed: don't treat yesterday's list as new
     st["topics"] = t
     if st.pop("topics_auto", False):  # the studio looked by itself: start the first story not tried before
-        key = lambda n: re.sub(r"[^a-z]", "", (n or "").lower())
-        tried = {key(v.get("name")) for v in st["videos"].values()}
-        from studio import people  # (20 Dec 2026: never the same person or product twice, however it's written)
-        reg = people_sync(st)
-        pick = next((x for x in t if key(x["name"]) not in tried
-                     and people.check(x["name"], x.get("product", ""), urls=x.get("urls") or (), reg=reg)[0]), None)
+        pick = pick_story(st, t)
         if pick:
             queue_or_start(st, {"kind": "long", "name": pick["name"], "product": pick["product"],
                                 "urls": pick.get("urls") or []})
@@ -2025,7 +2080,7 @@ def main():
                     v["retry_crashes"] = v.get("retry_crashes", 0) + 1
                     v["retry_at"] = (datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
                                      + datetime.timedelta(hours=1)).isoformat() + "Z"
-                    if v["retry_crashes"] > 24 and v.get("retry_step") != "upload":
+                    if v["retry_crashes"] > 24 and v.get("retry_step") not in POSTING:
                         say(f"❌ {v.get('title', slug)}: its {v.get('retry_step')} step couldn't be restarted for a "
                             "day, so this video is dropped and the studio moves on.")
                         v["note"] = f"{v.get('retry_step')} step couldn't be restarted (technical failure)"

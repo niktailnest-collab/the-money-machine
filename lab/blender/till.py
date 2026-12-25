@@ -5,7 +5,7 @@ import argparse, math, os, random, sys, bpy
 from mathutils import Vector
 P = argparse.ArgumentParser(); P.add_argument("shot"); P.add_argument("out"); P.add_argument("--w", type=int, default=1920); P.add_argument("--h", type=int, default=1080)
 P.add_argument("--spp", type=int, default=96); P.add_argument("--f", default=""); P.add_argument("--step", type=int, default=1); P.add_argument("--gpu", action="store_true"); P.add_argument("--part", default="0/1"); P.add_argument("--sim", action="store_true", help="run the token physics once and save it"); A = P.parse_args()
-FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "mona-bold.ttf"); FPS = 24; LEN = dict(pour=86, serve=130, left=220, count=126, launch=80)[A.shot]
+FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../identity/mona-bold.ttf"); FPS = 24; LEN = dict(pour=86, serve=130, left=220, count=126, launch=80)[A.shot]
 bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; C = S.collection; random.seed(7)
 S.render.fps = FPS; S.frame_start = 1; S.frame_end = LEN
 

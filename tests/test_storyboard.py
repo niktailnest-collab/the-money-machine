@@ -41,7 +41,7 @@ def test_every_storyboard_passes():
 
 
 def test_gate_catches_mistakes():
-    sb = SB.load(all_storyboards()[0])
+    sb = next(s for s in map(SB.load, all_storyboards()) if s.get("style") != "documentary")
     bad = copy.deepcopy(sb)
     bad["lines"][0]["text"] = "It made 22,000 dollars. You can copy this."
     bad["lines"][1]["talk"] = "zz"

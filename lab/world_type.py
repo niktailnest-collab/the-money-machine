@@ -3,7 +3,7 @@ python3 lab/world_type.py SPEC.json OUT.mp4 [--at seconds,..]   SPEC: clip, star
 import json, os, subprocess, sys
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
-W, H, FPS = 1920, 1080, 24; FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "blender/mona-bold.ttf"); MODEL = os.environ.get("MATTE", "/tmp/w/mod/isnet-general-use.onnx"); _s = None
+W, H, FPS = 1920, 1080, 24; FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../identity/mona-bold.ttf"); MODEL = os.environ.get("MATTE", "/tmp/w/mod/isnet-general-use.onnx"); _s = None
 
 def frames(p, start, dur, speed=1.0):
     n = int(round(dur * FPS)); c = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(start), "-i", p, "-vf", f"setpts=PTS/{speed},fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}", "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)

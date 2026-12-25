@@ -66,6 +66,9 @@ def check(sb, repo=ROOT, draft=False):
             errs.append(f"missing '{k}'")
     if errs:
         return errs
+    if sb.get("style") == "documentary":  # (its own checks: studio/doc.py; this file is the website's and learners' copy)
+        ids = {x["id"] for x in sb["lines"]}
+        return [f"chapter line {i} doesn't exist" for b in sb["beats"] for i in b.get("lines", []) if i not in ids]
     chars, shots = sb["chars"], sb["shots"]
     cartoon = sb.get("style") == "cartoon"
     for cid, c in chars.items():

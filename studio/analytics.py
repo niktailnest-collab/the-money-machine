@@ -93,6 +93,8 @@ def on_screen(b, sb):
         shows = sc.get("shows") or {}
         parts.append(f"graphics: {', '.join(sorted({s.get('kind', '?') for s in shows.values()}))}" if shows
                      else "no graphics, only people talking")
+    elif b.get("pictures"):  # documentary films: what was in the picture
+        parts.append("on screen: " + ", ".join(b["pictures"]))
     elif any(str(s).startswith("call:") for s in b.get("shots", [])):
         parts.append("call scene")
     return "; ".join(parts)

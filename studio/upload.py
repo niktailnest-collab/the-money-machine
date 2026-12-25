@@ -127,6 +127,21 @@ FILM_GAP_DAYS = 2      # (owner, 20 Dec 2026: "if it's made, why wait" - a film 
 PUBLISH_HOUR_UTC = 14  # 7:30 pm in India, 9 am in New York: an hour that suits the channel's main audiences
 ATTEMPT_WAIT_MIN = 30  # an upload try that ended without an id is looked for on the channel only after this long
 SHORT_DELAY_H = 24     # the trailer Short goes up a day after its film, never at the same time
+SHORT_UPLOAD_GAP_MIN = 75  # (owner, 25 Dec 2026: the two files must not even REACH YouTube together - at least an hour
+                           # between the uploads; the Short is then scheduled to go public a day after the film)
+
+
+def _utc():
+    return datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None, microsecond=0)
+
+
+def short_wait(out, now=None):
+    """Minutes until the Short may be uploaded (0 = now). A film uploaded before this rule has no time: no wait."""
+    at = out.get("film_uploaded_at")
+    if not at:
+        return 0
+    due = datetime.datetime.fromisoformat(at.replace("Z", "")) + datetime.timedelta(minutes=SHORT_UPLOAD_GAP_MIN)
+    return max(0, int(-(-(due - (now or _utc())).total_seconds() // 60)))
 
 
 def publish_plan(led, now=None, slug=None):
@@ -248,6 +263,7 @@ def main(slug, film_dir):
     def got(key):
         def f(vid):
             out[key], out[key + "_labels_pending"] = vid, True
+            out[key.replace("_id", "_uploaded_at")] = _utc().isoformat() + "Z"
             save()
         return f
 
@@ -270,6 +286,7 @@ def main(slug, film_dir):
         if vid:
             print(f"[upload] the earlier try did reach YouTube ({vid}): finishing it, not uploading again", flush=True)
             out[key], out[key + "_labels_pending"] = vid, True
+            out.setdefault(key.replace("_id", "_uploaded_at"), _utc().isoformat() + "Z")
             save()
 
     def trying(key):
@@ -284,6 +301,7 @@ def main(slug, film_dir):
                                       thumb_tag=ttag or tag, on_id=got("film_id"),
                                       publish_at=out.get("film_publish_at"))
         out.pop("film_id_labels_pending", None)
+        out.setdefault("film_uploaded_at", _utc().isoformat() + "Z")
         save()
     finish_pending("film_id", title or sb["title"], body, ftags)
     print(f"[upload] film: https://youtu.be/{out['film_id']}", flush=True)
@@ -296,9 +314,19 @@ def main(slug, film_dir):
         out["thumbnail"] = set_thumbnail(tok, out["film_id"], thumb)
     trailer = os.path.join(film_dir, f"{sb['film']}_trailer_short.mp4")
     t_title, t_body = short_text(sb, short_hook(sb, film_dir, title), out["film_id"])
-    if os.path.exists(trailer):
+    wait = short_wait(out) if os.path.exists(trailer) and not out.get("short_id") else 0
+    if wait:  # this run was the film's; the conductor starts the Short's own run once the hour has passed
+        due = _utc() + datetime.timedelta(minutes=wait)
+        out["short_upload_after"] = due.isoformat() + "Z"
+        print(f"[upload] the Short is uploaded separately, not before {out['short_upload_after']}", flush=True)
+    else:
+        out.pop("short_upload_after", None)
+        if out.get("short_publish_at") and not out.get("short_id"):  # (a late retry: never a time already past)
+            soon = (_utc() + datetime.timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+            out["short_publish_at"] = max(out["short_publish_at"], soon)
+    if os.path.exists(trailer) and not wait:
         earlier_try("short_id", t_title)
-    if os.path.exists(trailer) and not out.get("short_id"):
+    if os.path.exists(trailer) and not wait and not out.get("short_id"):
         trying("short_id")
         out["short_id"] = upload_video(tok, trailer, t_title, t_body, tags[:5], short=True, video_tag=tag,
                                        on_id=got("short_id"), publish_at=out.get("short_publish_at"))

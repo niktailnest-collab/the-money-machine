@@ -1,0 +1,359 @@
+"""The documentary format ("One place, one light", identity/README.md): what a film is made of, and the checks on it.
+
+episodes/<slug>/doc.json is the whole film in words: chapters of narrated lines, each with what the viewer sees.
+    {"slug", "name", "product", "product_url", "title", "question", "promise", "recap": [..],
+     "founder": "how the unnamed stand-in looks", "home": "https://... (shown on the laptop)",
+     "chapters": [{"id": "A", "title", "time": dawn|morning|evening, "mood": low|lift|reckon, "lines": [LINE]}],
+     "short": {"hook", "lines": [LINE]}, "thumbs": [{"words", "show"}]}
+LINE: {"id": "A01", "say", "act": "how to say it", "facts": ["C012"], "show": SHOW, "then": SHOW?, "words": "on screen"?, "time"?}
+SHOW (what is seen; everything happens in the one room or in rooms that share its light):
+    {"do": "scene", "who": "founder|<anyone>|nobody", "what", "where": "desk|<place>", "move": "what moves"}   AI-made, labelled
+    {"do": "people", "n": 3}                    that many paper people on the desk
+    {"do": "crowd", "n": 10000, "each": 20}     n/each figures
+    {"do": "money", "n": 80, "take": 25}        counted coins; "take" of them slide away. "each": what one coin is
+    {"do": "lost"}                              coins roll off the desk
+    {"do": "bars", "unit": "$10 million", "items": [{"v": 100, "label": "March 2026", "show": "$100M"}]}
+    {"do": "card", "text": "18 June 2025", "sub": "..."}
+    {"do": "page", "url": "https://...", "find": "words on the page"}   the real page, on the laptop
+    {"do": "desk"}                              the empty room
+"loose": true on a picture = it illustrates an idea and counts nothing (its note says so).
+"""
+import hashlib
+import json
+import os
+import re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FPS = 24
+DOS = ("scene", "people", "crowd", "money", "lost", "bars", "card", "page", "desk")
+TIMES = ("dawn", "morning", "evening")
+MOODS = ("low", "lift", "reckon")
+MIN_S, MAX_S = 2.4, 7.2
+WORDS = (820, 1500)  # narration of a long film: about 6 to 10 minutes
+
+_ONES = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
+                                    "fifteen sixteen seventeen eighteen nineteen".split())}
+_TENS = {w: 10 * i for i, w in enumerate("x x twenty thirty forty fifty sixty seventy eighty ninety".split()) if w != "x"}
+_BIG = {"hundred": 100, "thousand": 1000, "million": 10 ** 6, "billion": 10 ** 9}
+
+
+def load(slug):
+    return json.load(open(os.path.join(ROOT, "episodes", slug, "doc.json"), encoding="utf-8"))
+
+
+def save(slug, name, data):
+    p = os.path.join(ROOT, "episodes", slug, name)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    json.dump(data, open(p, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+
+
+def digits(text):
+    """Spoken numbers as figures: "a hundred and eighty-nine thousand dollars" -> "189000 dollars"."""
+    text = re.sub(r"\btwenty[ -]twenty(?:[ -](one|two|three|four|five|six|seven|eight|nine))?\b",
+                  lambda m: str(2020 + (_ONES[m.group(1).lower()] if m.group(1) else 0)), str(text or ""), flags=re.I)
+    text = re.sub(r"\b(?:a )?quarter of a (million|billion)", lambda m: {"million": "250 thousand", "billion": "250 million"}[m.group(1).lower()], text, flags=re.I)
+    text = re.sub(r"\bhalf a (million|billion)", lambda m: {"million": "500 thousand", "billion": "500 million"}[m.group(1).lower()], text, flags=re.I)
+    out, cur, tot, on = [], 0, 0, False
+    toks = re.findall(r"[A-Za-z]+|\d[\d,]*(?:\.\d+)?|[^\sA-Za-z\d]+|\s+", text.replace("-", " "))
+
+    def flush():
+        nonlocal cur, tot, on
+        if on:
+            v = tot + cur
+            out.append(f"{v:g}" if v < 10 ** 6 else str(int(v)))
+            out.append(" ")
+        cur, tot, on = 0, 0, False
+    i = 0
+    while i < len(toks):
+        t = toks[i]
+        w = t.lower()
+        nxt = next((x.lower() for x in toks[i + 1:] if x.strip()), "")
+        if w in _ONES or w in _TENS:
+            cur, on = cur + _ONES.get(w, _TENS.get(w, 0)), True
+        elif w == "a" and nxt in ("hundred", "thousand", "million", "billion"):
+            cur, on = 1, True
+        elif w in _BIG and on:
+            if w == "hundred":
+                cur = (cur or 1) * 100
+            else:
+                tot, cur = tot + (cur or 1) * _BIG[w], 0
+        elif w == "and" and on and nxt in {**_ONES, **_TENS} and toks[i - 2:i - 1] and toks[i - 2].lower() in _BIG:
+            pass
+        elif re.fullmatch(r"\d[\d,]*(?:\.\d+)?", t) and nxt in ("thousand", "million", "billion"):
+            flush()
+            v = float(t.replace(",", "")) * _BIG[nxt]
+            out.append(f"{v:g}" if v < 10 ** 6 else str(int(v)))
+            j = i + 1
+            while toks[j].lower() != nxt:
+                j += 1
+            i = j
+        elif t.isspace():
+            if not on:
+                out.append(t)
+        else:
+            flush()
+            out.append(t)
+        i += 1
+    flush()
+    return re.sub(r"\s+", " ", "".join(out)).strip()
+
+
+def numbers(text):
+    """Every number that makes a claim (small bare counts under 13 and years are left alone), as plain values."""
+    out = set()
+    d = digits(text)
+    for cur, n, mult in re.findall(r"([$€£]?)\s?(\d[\d,]*(?:\.\d+)?)\s?(k|m|bn|b|thousand|million|billion)?\b", d, re.I):
+        v = float(n.replace(",", "").rstrip(".") or 0) * {"k": 1e3, "thousand": 1e3, "m": 1e6, "million": 1e6, "b": 1e9, "bn": 1e9,
+                                                          "billion": 1e9}.get(mult.lower(), 1)
+        if not cur and not mult and (v <= 12 or 1900 <= v <= 2100):
+            continue
+        out.add(round(v, 2))
+    return out
+
+
+def lines(doc):
+    return [ln for ch in doc["chapters"] for ln in ch["lines"]]
+
+
+def facts_of(research):
+    return {c["id"]: c for c in research.get("claims", [])}
+
+
+def _near(v, have):
+    return any(abs(v - h) <= .02 * max(v, h) for h in have)
+
+
+BANNED = re.compile(
+    r"testament to|pivotal|\bdelve|tapestry|\blandscape\b|\brealm\b|\bembark|game[- ]changer|revolutioni[sz]|\bunlock|\bharness|"
+    r"skyrocket|seamless|cutting[- ]edge|supercharge|little did (he|she|they) know|everything changed|rest is history|buckle up|"
+    r"dive in|fast[- ]paced world|ever[- ]evolving|at the end of the day|only time will tell|one thing is clear|\bmoreover\b|"
+    r"\bnotably\b|without further ado|stay tuned|in this video|not just .{2,40}(but|it'?s)", re.I)
+ADVICE = re.compile(r"\bsteal\b|copy this|get rich|passive income|guarantee|quit your job|you can do (it|this) too|"
+                    r"\byou should\b|here'?s how you|follow these", re.I)
+
+
+def check_show(s, where, errs):
+    if not isinstance(s, dict) or s.get("do") not in DOS:
+        errs.append(f"{where}: unknown picture {str(s)[:60]}")
+        return
+    d = s["do"]
+    if d == "scene" and len(str(s.get("what", ""))) < 12:
+        errs.append(f"{where}: the scene doesn't say what is seen")
+    if d == "people" and not 1 <= int(s.get("n") or 0) <= 40:
+        errs.append(f"{where}: 'people' needs n from 1 to 40 (more: use crowd)")
+    if d == "crowd" and not 20 <= int(s.get("n") or 0) / max(1, int(s.get("each") or 1)) <= 500:
+        errs.append(f"{where}: a crowd shows 20 to 500 figures; set 'each' (people per figure)")
+    if d == "money" and not (1 <= int(s.get("n") or 0) <= 120 and (s.get("each") or s.get("loose"))):
+        errs.append(f"{where}: 'money' needs n (1 to 120 coins) and each (what one coin is worth)")
+    if d == "bars" and not (2 <= len(s.get("items") or []) <= 6 and s.get("unit") and all(
+            isinstance(i.get("v"), (int, float)) and i.get("show") and i.get("label") for i in s["items"])):
+        errs.append(f"{where}: 'bars' needs a unit and 2 to 6 items with v, label and show")
+    if d == "card" and not 1 <= len(str(s.get("text", "")).replace("|", " ").split()) <= 6:
+        errs.append(f"{where}: a card holds 1 to 6 words")
+    if d == "page" and not str(s.get("url", "")).startswith("https://"):
+        errs.append(f"{where}: a page needs its https address")
+
+
+def shown_text(s):
+    """Everything a picture says in figures."""
+    if s.get("do") == "bars":
+        return " ".join(f"{i['show']} {i['label']}" for i in s.get("items") or [])
+    if s.get("do") == "card":
+        return f"{s.get('text', '')} {s.get('sub', '')}"
+    if s.get("do") in ("crowd", "people") and not s.get("loose"):
+        return f"{s.get('n', '')} people"
+    return ""
+
+
+def check(doc, research=None):
+    """Plain-language problems with a film's script and pictures. Empty = it can be made."""
+    errs = [f"missing '{k}'" for k in ("slug", "name", "title", "founder", "home", "chapters", "short", "thumbs") if not doc.get(k)]
+    if errs:
+        return errs
+    fx = facts_of(research) if research else None
+    ids, n_scene, run = set(), 0, 0
+    parts = [(c.get("title", "?"), c["lines"], False) for c in doc["chapters"]] + [("Short", doc["short"].get("lines") or [], True)]
+    for title, lns, short in parts:
+        for ln in lns:
+            i = ln.get("id", "?")
+            say = ln.get("say", "")
+            if i in ids:
+                errs.append(f"{i}: used twice")
+            ids.add(i)
+            nw = len(say.split())
+            if not 2 <= nw <= 34:
+                errs.append(f"{i}: {nw} words in one line (2 to 34)")
+            if BANNED.search(say):
+                errs.append(f"{i}: worn-out phrase '{BANNED.search(say).group(0)}'")
+            if ADVICE.search(say):
+                errs.append(f"{i}: sounds like advice ('{ADVICE.search(say).group(0)}')")
+            for k in ("show", "then"):
+                if k == "show" or ln.get(k):
+                    check_show(ln.get(k), f"{i} {k}", errs)
+            if ln.get("words") and len(ln["words"].replace("|", " ").split()) > 7:
+                errs.append(f"{i}: more than 7 words on screen")
+            if fx is not None:
+                cited = [fx[f] for f in ln.get("facts") or [] if f in fx]
+                have = set().union(*[numbers(f"{c['claim']} {c.get('quote', '')} {c.get('date', '')}") for c in cited]) if cited else set()
+                shows = " ".join(shown_text(ln.get(k) or {}) for k in ("show", "then"))
+                for v in numbers(say) | numbers(ln.get("words", "")) | numbers(shows):
+                    if not _near(v, have):
+                        errs.append(f"{i}: the number {v:g} is not in its facts")
+            if not short:
+                run = run + 1 if (ln.get("show") or {}).get("do") == "scene" else 0
+                n_scene += (ln.get("show") or {}).get("do") == "scene"
+                if run > 4:
+                    errs.append(f"{i}: more than 4 AI scenes in a row; show a real page, people, money or a card")
+                    run = 0
+    total = sum(len(x["say"].split()) for x in lines(doc))
+    if not WORDS[0] <= total <= WORDS[1]:
+        errs.append(f"{total} words of narration (allowed {WORDS[0]} to {WORDS[1]})")
+    if len(doc["chapters"]) < 5:
+        errs.append("fewer than 5 chapters")
+    for c in doc["chapters"]:
+        if c.get("time") not in TIMES or c.get("mood") not in MOODS:
+            errs.append(f"chapter {c.get('id')}: time must be {'/'.join(TIMES)} and mood {'/'.join(MOODS)}")
+    st = sum(len(x["say"].split()) for x in doc["short"].get("lines") or [])
+    if not 55 <= st <= 130:
+        errs.append(f"the Short has {st} words (55 to 130)")
+    if not any((ln.get(k) or {}).get("do") == "page" for ln in lines(doc) for k in ("show", "then")):
+        errs.append("no real page is shown anywhere: a documentary needs real evidence")
+    if not 2 <= len(doc["thumbs"]) <= 4:
+        errs.append("2 to 4 thumbnail ideas are needed")
+    for k, t in enumerate(doc["thumbs"], 1):
+        check_show(t.get("show"), f"thumbnail {k}", errs)
+        if not 1 <= len(str(t.get("words", "")).replace("|", " ").split()) <= 5:
+            errs.append(f"thumbnail {k}: 1 to 5 words")
+    return errs
+
+
+# ------------------------------------------------------------------------------------------ words -> pictures
+LIGHT = {"dawn": "Blue early dawn before sunrise, cool window light from the left, one small warm desk lamp is on.",
+         "morning": "Bright soft morning, clear window daylight from the left.",
+         "evening": "Early evening, last amber light outside the window on the left, warm lamp on, long soft shadows."}
+ROOM = ("The room: small modern apartment, pale oak desk directly under one big window on the left, white wall, two green potted "
+        "plants on the sill, one matte black mug, one plain silver laptop with no logo.")
+ELSE = "Present-day interior with a large window on the left, pale wood, a few green plants, plain walls, calm and uncluttered."
+PHOTO = (" Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, "
+         "shallow depth of field. Screens show no readable text. No logos, no captions, no letters.")
+DESK = {"people": "fifteen", "crowd": "crowd", "money": "money", "lost": "ads", "bars": "bars", "card": "card", "page": "page", "desk": "desk"}
+
+
+def prompt(s, time, founder, close=False):
+    who = str(s.get("who") or "nobody")
+    subj = {"founder": f"{founder}, seen from behind or in profile, face turned away and not clearly visible. ", "nobody": "No people. "}.get(
+        who, f"{who}. ")
+    where = str(s.get("where") or "desk")
+    place = ROOM if where == "desk" else f"Place: {where}. {ELSE}"
+    lead = "Close-up detail of hands and objects, very shallow focus, no face in the picture: " if close else ""
+    return f"{LIGHT[time]} {lead}{subj}{s['what'].rstrip('.')}. {place}{PHOTO}"
+
+
+def key(d):
+    return hashlib.sha1(json.dumps(d, sort_keys=True).encode()).hexdigest()[:10]
+
+
+def job(s, time, dur, doc, tall=False, close=False, still=False, seed=0, at=None):
+    """One picture as a job for the GPU: {"id", "type": scene|desk, ...}. The same job always gets the same id, so nothing
+    is ever made twice (a second version of the same scene has another seed)."""
+    if s["do"] == "scene":
+        j = dict(type="scene", prompt=prompt(s, time, doc["founder"], close), tall=tall, motion=str(s.get("move") or ""), seed=seed)
+        return dict(j, id="s" + key({k: j[k] for k in ("prompt", "tall", "seed")}), what=s["what"], who=s.get("who") or "nobody", close=close)
+    p = {}
+    n = round(dur * FPS)
+    if s["do"] == "people":
+        p = {"n": int(s["n"])}
+    elif s["do"] == "crowd":
+        p = {"n": max(1, round(int(s["n"]) / int(s.get("each") or 1)))}
+    elif s["do"] == "money":
+        p = {"n": int(s["n"]), "take": int(s.get("take") or 0)}
+    elif s["do"] == "bars":
+        p = {"items": [{k: i[k] for k in ("v", "label", "show")} for i in s["items"]], "unit": bar_unit(s)}
+    elif s["do"] == "card":
+        p = {"text": s["text"], "sub": s.get("sub", "")}
+    elif s["do"] == "page":
+        p = {"page": key({"u": s["url"], "f": s.get("find", "")})}
+    if at is not None and s["do"] in ("crowd", "lost", "money"):
+        p["at"] = round(min(.8, max(.12, at)), 2)
+    j = dict(type="desk", shot=DESK[s["do"]], time=time, len=n, params=p, tall=tall, still=still)
+    return dict(j, id="d" + key(j))
+
+
+def bar_unit(s):
+    """What one coin stands for, as a plain number in the items' own unit ("$10 million" with items in millions -> 10)."""
+    top = max(i["v"] for i in s["items"])
+    m = re.search(r"\d[\d,.]*", str(s.get("unit")))
+    u = float(m.group(0).replace(",", "")) if m else 0
+    return u if u and 4 <= top / u <= 26 else top / 22
+
+
+SITES = {"techcrunch.com": "TechCrunch", "ceoinsider.io": "interview with CEO Insider", "globes.co.il": "Globes", "calcalistech.com": "CTech",
+         "lennysnewsletter.com": "Lenny's Podcast", "indiehackers.com": "Indie Hackers", "starterstory.com": "Starter Story",
+         "youtube.com": "his own interview", "x.com": "his own posts", "twitter.com": "his own posts", "linkedin.com": "his own posts",
+         "fool.com": "Wix earnings call", "finance.yahoo.com": "Wix results", "news.ycombinator.com": "Hacker News"}
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+
+def source_note(facts):
+    """"Source: TechCrunch, Jun 2025" for the first fact that carries a source."""
+    for c in facts:
+        host = re.sub(r"^(www|en|m)\.", "", (re.match(r"https?://([^/]+)", c.get("url") or "") or [None, ""])[1])
+        if not host:
+            continue
+        name = c.get("source_name") or next((v for k, v in SITES.items() if host.endswith(k)), host)
+        d = str(c.get("page_date") or c.get("date") or "")
+        when = f", {MONTHS[int(d[5:7]) - 1]} {d[:4]}" if re.match(r"20\d\d-\d\d", d) and 1 <= int(d[5:7]) <= 12 else (f", {d[:4]}" if re.match(r"20\d\d", d) else "")
+        return f"Source: {name}{when}"
+    return ""
+
+
+def note_for(ln, fx):
+    """The small line under a picture: what the objects stand for, then where the figure comes from."""
+    if ln.get("note"):
+        return ln["note"]
+    s = ln.get("show") or {}
+    if s.get("loose"):
+        return "Illustration, not a count"
+    bits = []
+    if s.get("do") == "crowd" and int(s.get("each") or 1) > 1:
+        bits.append(f"1 figure = {int(s['each']):,} people.")
+    if s.get("do") in ("money", "lost", "bars") and (s.get("each") or s.get("unit")):
+        bits.append(f"1 coin = {s.get('each') or s.get('unit')}.")
+    src = source_note([fx[f] for f in ln.get("facts") or [] if f in fx])
+    if src and (bits or numbers(ln["say"]) or s.get("do") in ("bars", "people") or ln.get("quote")):
+        bits.append(src)
+    return " ".join(bits)
+
+
+# ------------------------------------------------------------------------------------------ for the rest of the studio
+def storyboard(doc, recipe=None):
+    """The same film in the shape the website, the uploader and the learners read (episodes/<slug>/storyboard.json)."""
+    rows = [{"id": ln["id"], "spk": "narr", "text": ln["say"], "facts": ln.get("facts") or []} for ln in lines(doc)]
+    beats = [{"chapter": [n, c["title"]], "lines": [x["id"] for x in c["lines"]], "shots": [], "mood": c["mood"]}
+             for n, c in enumerate(doc["chapters"], 1)]
+    fic = "Scenes marked \"AI-generated\" are illustrations and never show the real person."
+    return {"slug": doc["slug"], "title": doc["title"], "film": doc["slug"], "subject": f"{doc['name']} / {doc['product']}", "kind": "long",
+            "style": "documentary", "recipe": recipe or {"structure": "documentary", "voice_of_story": "narrator", "look": "one_place_one_light",
+                                                          "chapter_style": "statement", "music": "one_score"},
+            "chars": {"narr": {"name": "Narrator", "cast": False}}, "shots": {}, "lines": rows, "beats": beats, "promise": doc.get("promise", ""),
+            "main_question": doc.get("question", ""), "label": "Real story, public sources", "recap": doc.get("recap") or [],
+            "disclaimer": f"{fic} Figures are as reported on the date shown. Not financial advice.", "sources": doc.get("sources") or [],
+            "trailer": None, "short": {"hook": doc["short"].get("hook", ""), "lines": doc["short"].get("lines") or []},
+            "playbook_rules": doc.get("playbook_rules") or [], "owner_notes": doc.get("owner_notes") or {},
+            **({"thumbnail_pick": doc["thumbnail_pick"]} if doc.get("thumbnail_pick") else {})}
+
+
+def script_text(doc):
+    out = [f"# {doc['title']}", ""]
+    for n, c in enumerate(doc["chapters"], 1):
+        out += [f"## {n}. {c['title']}", ""] + [f"{ln['say']}  " for ln in c["lines"]] + [""]
+    return "\n".join(out + ["## The Short", ""] + [f"{ln['say']}  " for ln in doc["short"]["lines"]])
+
+
+if __name__ == "__main__":
+    import sys
+    d = load(sys.argv[1])
+    rp = os.path.join(ROOT, "episodes", sys.argv[1], "research.json")
+    bad = check(d, json.load(open(rp)) if os.path.exists(rp) else None)
+    print("\n".join(bad) or f"OK: {sum(len(x['say'].split()) for x in lines(d))} words, {len(lines(d))} lines")
+    sys.exit(bool(bad))

@@ -27,7 +27,7 @@ def chapters(sb, timeline):
             num, title = b["chapter"]
             title = title if any(c.isupper() for c in title[1:]) else title.title()  # keeps "AI", "B2B"
             name = title if not num else f"Chapter {num}: {title}"
-            t = max(0.0, first[b['lines'][0]] - 1.9)  # the chapter card shows 1.9 s before
+            t = max(0.0, first[b['lines'][0]] - (0 if sb.get("style") == "documentary" else 1.9))  # (chapter card: 1.9 s before)
             if t < 10:  # YouTube: chapters start at 0:00 and are at least 10 s long
                 out = ["0:00 " + name]
                 continue

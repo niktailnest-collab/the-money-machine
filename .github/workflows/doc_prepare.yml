@@ -1,0 +1,80 @@
+name: Documentary - voice, pages and shot plan
+
+# episodes/DOC: line 1 = episode slug. Reads episodes/<slug>/doc.json (studio/doc_write.py) and makes:
+#   release docassets-<slug>-N (assets.zip): the narrator's recordings with timings, the real pages as pictures
+#   episodes/<slug>/cut.json and jobs.json: every shot with its times, every picture the GPU has to make
+# Recordings and pages of earlier runs are reused. When the free voice allowance runs out, what is recorded so far is
+# still published, and the next run carries on from there.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["episodes/DOC"]
+
+permissions: { contents: write }
+concurrency: { group: doc-prepare, cancel-in-progress: false }
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          EP=$(sed -n 1p episodes/DOC | tr -d '[:space:]'); echo "EP=$EP" >> $GITHUB_ENV
+          echo "ASSETS_TAG=docassets-$EP-${{ github.run_number }}" >> $GITHUB_ENV
+          python3 studio/doc.py "$EP"  # the script's checks, before anything is spent
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q numpy soundfile openai-whisper --extra-index-url https://download.pytorch.org/whl/cpu
+      - name: What earlier runs recorded
+        run: |
+          mkdir -p old out/pages
+          for T in $(gh release list --repo ${{ github.repository }} --limit 100 --json tagName --jq '.[].tagName' | grep -E "^docassets-$EP-[0-9]+$" | sort -t- -k99 -V | tail -2); do
+            gh release download "$T" --repo ${{ github.repository }} -p assets.zip -D old --clobber && unzip -q -o old/assets.zip -d old && echo "from $T" || true
+          done
+          ls old old/takes 2>/dev/null | head -20
+      - name: The real pages
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          sys.path.insert(0, ".")
+          from studio import doc as D
+          d = D.load(os.environ["EP"]); want = {D.key({"u": d["home"], "f": ""}): dict(url=d["home"], find="")}
+          for ln in D.lines(d) + d["short"]["lines"]:
+              for k in ("show", "then"):
+                  s = ln.get(k) or {}
+                  if s.get("do") == "page": want[D.key({"u": s["url"], "f": s.get("find", "")})] = dict(url=s["url"], find=s.get("find", ""))
+          old = json.load(open("old/pages/pages.json")) if os.path.exists("old/pages/pages.json") else {}
+          keep = {k: v for k, v in old.items() if k in want and v.get("ok") and os.path.exists(f"old/pages/{k}.png")}
+          json.dump([dict(id=k, **v) for k, v in want.items() if k not in keep], open("pages_todo.json", "w")); json.dump(keep, open("pages_kept.json", "w"))
+          print(len(want), "pages,", len(keep), "kept")
+          PY
+          npm i --silent playwright > /dev/null 2>&1; npx playwright install --with-deps chromium > /dev/null 2>&1
+          timeout 1500 node studio/doc_capture.js pages_todo.json out/pages || echo '{}' > out/pages/pages.json
+          python3 - <<'PY'
+          import datetime, json, shutil
+          n, k = json.load(open("out/pages/pages.json")), json.load(open("pages_kept.json"))
+          for i, v in n.items(): v["seen"] = datetime.date.today().strftime("%b %Y")
+          for i in k: shutil.copy(f"old/pages/{i}.png", f"out/pages/{i}.png")
+          json.dump({**k, **n}, open("out/pages/pages.json", "w"), indent=1)
+          PY
+      - name: The narrator
+        id: voice
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+        run: python studio/doc_voice.py "$EP" out old
+      - name: Which picture when
+        run: python studio/doc_plan.py "$EP" out out/pages/pages.json
+      - name: Keep the recordings and pages (also when the run stopped half-way)
+        if: always()
+        run: |
+          mkdir -p out/takes; [ -d old/takes ] && cp -n old/takes/* out/takes/ || true
+          (cd out && zip -q -r ../assets.zip .) && gh release create "$ASSETS_TAG" assets.zip --prerelease --repo ${{ github.repository }} --title "Voice and pages: $EP" --notes "Working files"
+      - name: Save the plan
+        if: always()
+        run: |
+          git add episodes/$EP data/ai_exhausted.json || true
+          bash .github/push.sh "Documentary: voice, pages and plan for $EP"

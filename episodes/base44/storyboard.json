@@ -1,0 +1,751 @@
+{
+ "slug": "base44",
+ "title": "15 Signups, Then $80 Million: The One-Man App",
+ "film": "base44",
+ "subject": "Maor Shlomo / Base44",
+ "kind": "long",
+ "style": "documentary",
+ "recipe": {
+  "structure": "documentary",
+  "voice_of_story": "narrator",
+  "look": "one_place_one_light",
+  "chapter_style": "statement",
+  "music": "one_score"
+ },
+ "chars": {
+  "narr": {
+   "name": "Narrator",
+   "cast": false
+  }
+ },
+ "shots": {},
+ "lines": [
+  {
+   "id": "A01",
+   "spk": "narr",
+   "text": "Fifteen people. He'd built the whole thing by himself, he put it out into the world, and fifteen people signed up.",
+   "facts": [
+    "X01"
+   ]
+  },
+  {
+   "id": "A02",
+   "spk": "narr",
+   "text": "So he bought ads. A few thousand dollars. And he got back... nothing.",
+   "facts": [
+    "X02"
+   ]
+  },
+  {
+   "id": "A03",
+   "spk": "narr",
+   "text": "Some mornings he'd ask himself: is it really worth it, or not?",
+   "facts": [
+    "X03"
+   ]
+  },
+  {
+   "id": "A04",
+   "spk": "narr",
+   "text": "Six months after he started, that same project was sold for eighty million dollars. In cash.",
+   "facts": [
+    "X25"
+   ]
+  },
+  {
+   "id": "A05",
+   "spk": "narr",
+   "text": "And until the last few weeks, the whole company was one man.",
+   "facts": [
+    "X30"
+   ]
+  },
+  {
+   "id": "A06",
+   "spk": "narr",
+   "text": "So what happened in between? Because it wasn't luck, and it wasn't the ads.",
+   "facts": [
+    "X02"
+   ]
+  },
+  {
+   "id": "B01",
+   "spk": "narr",
+   "text": "His name is Maor Shlomo. He'd done the big startup before. A hundred and thirty million dollars raised, a sales team, HR, the lot.",
+   "facts": [
+    "X04"
+   ]
+  },
+  {
+   "id": "B02",
+   "spk": "narr",
+   "text": "And he found out something awkward. He didn't like running it. He liked making things.",
+   "facts": [
+    "X04"
+   ]
+  },
+  {
+   "id": "B03",
+   "spk": "narr",
+   "text": "Then came more than a year in the army reserves. When he got out, he just wanted to build something small.",
+   "facts": [
+    "X05"
+   ]
+  },
+  {
+   "id": "B04",
+   "spk": "narr",
+   "text": "Two things kept bugging him. His girlfriend is an artist, and she needed a website. He tried to make her one, with a normal website builder. It was painful.",
+   "facts": [
+    "X06"
+   ]
+  },
+  {
+   "id": "B05",
+   "spk": "narr",
+   "text": "And the Scouts, where he volunteered, needed software to run things. They had no programmers. The agencies wanted close to a million dollars.",
+   "facts": [
+    "X07"
+   ]
+  },
+  {
+   "id": "B06",
+   "spk": "narr",
+   "text": "Both times he had the same thought. Hang on. An AI should be able to build this.",
+   "facts": [
+    "X08"
+   ]
+  },
+  {
+   "id": "C01",
+   "spk": "narr",
+   "text": "So in early twenty twenty-five he starts. No office, no investors. About eight thousand dollars of his own money.",
+   "facts": [
+    "X20",
+    "X22"
+   ]
+  },
+  {
+   "id": "C02",
+   "spk": "narr",
+   "text": "The idea fits in one sentence. You describe the app you want, in normal words, and it builds it.",
+   "facts": [
+    "X11"
+   ]
+  },
+  {
+   "id": "C03",
+   "spk": "narr",
+   "text": "But he doesn't launch it. He finds three close friends. Three. And every other day, he sits down with them while they try to make something.",
+   "facts": [
+    "X09"
+   ]
+  },
+  {
+   "id": "C04",
+   "spk": "narr",
+   "text": "They build. It breaks. He watches exactly where it breaks, and he fixes that, right there, before he goes home.",
+   "facts": [
+    "X09",
+    "X10"
+   ]
+  },
+  {
+   "id": "C05",
+   "spk": "narr",
+   "text": "Do that every other day and something funny happens. You stop guessing what people want. You've seen it.",
+   "facts": [
+    "X09"
+   ]
+  },
+  {
+   "id": "C06",
+   "spk": "narr",
+   "text": "Here's one thing he saw. The hard part was never the screens. It was everything behind them. Logins. A database. Emails.",
+   "facts": [
+    "X11"
+   ]
+  },
+  {
+   "id": "C07",
+   "spk": "narr",
+   "text": "So he built all of that in. You never see it. You just get an app that works.",
+   "facts": [
+    "X11"
+   ]
+  },
+  {
+   "id": "D01",
+   "spk": "narr",
+   "text": "Now, how does one person do the work of a whole team?",
+   "facts": [
+    "X30"
+   ]
+  },
+  {
+   "id": "D02",
+   "spk": "narr",
+   "text": "He lets the AI type. He said he hadn't written any screen code by hand in three months.",
+   "facts": [
+    "X14"
+   ]
+  },
+  {
+   "id": "D03",
+   "spk": "narr",
+   "text": "But he didn't use one AI for everything. He gave each one the job it was best at. Claude made the screens. Gemini did the logic.",
+   "facts": [
+    "X13"
+   ]
+  },
+  {
+   "id": "D04",
+   "spk": "narr",
+   "text": "Everything else he kept boring. Python. One database. One place for all the code. Boring is good, because the AI reads it too, and simple code confuses it less.",
+   "facts": [
+    "X12"
+   ]
+  },
+  {
+   "id": "D05",
+   "spk": "narr",
+   "text": "And then he deleted something. There was a step where you could check the plan before the app got built. Sensible, right?",
+   "facts": [
+    "X15"
+   ]
+  },
+  {
+   "id": "D06",
+   "spk": "narr",
+   "text": "He took it out. People saw their app sooner. And that was the moment they got hooked.",
+   "facts": [
+    "X15"
+   ]
+  },
+  {
+   "id": "E01",
+   "spk": "narr",
+   "text": "So he launches. Product Hunt, the place where new software gets discovered. And you know this part.",
+   "facts": [
+    "X01"
+   ]
+  },
+  {
+   "id": "E02",
+   "spk": "narr",
+   "text": "Fifteen people.",
+   "facts": [
+    "X01"
+   ]
+  },
+  {
+   "id": "E03",
+   "spk": "narr",
+   "text": "He pays influencers. Nothing. He pays for ads. Nothing. A few thousand dollars, gone.",
+   "facts": [
+    "X02"
+   ]
+  },
+  {
+   "id": "E04",
+   "spk": "narr",
+   "text": "And when you're on your own, there's nobody at the next desk to tell you it's fine.",
+   "facts": [
+    "X03"
+   ]
+  },
+  {
+   "id": "E05",
+   "spk": "narr",
+   "text": "But his three friends were still using it. And then they did something he hadn't asked for. They showed it to other people.",
+   "facts": [
+    "X09"
+   ]
+  },
+  {
+   "id": "F01",
+   "spk": "narr",
+   "text": "That was the signal he'd been waiting for. So he stopped buying attention, and started talking.",
+   "facts": [
+    "X16"
+   ]
+  },
+  {
+   "id": "F02",
+   "spk": "narr",
+   "text": "On LinkedIn, almost every day. What he built. What broke. The real numbers.",
+   "facts": [
+    "X16"
+   ]
+  },
+  {
+   "id": "F03",
+   "spk": "narr",
+   "text": "Then he adds one tiny thing. Post the app you made, and you get free credits to make more.",
+   "facts": [
+    "X16"
+   ]
+  },
+  {
+   "id": "F04",
+   "spk": "narr",
+   "text": "Think about that. Every person who builds something now shows it to everyone they know. The users are the ads.",
+   "facts": [
+    "X16"
+   ]
+  },
+  {
+   "id": "F05",
+   "spk": "narr",
+   "text": "He tries Product Hunt again. This time so many people vote that the website decides they must be robots.",
+   "facts": [
+    "X17"
+   ]
+  },
+  {
+   "id": "F06",
+   "spk": "narr",
+   "text": "Three weeks. Ten THOUSAND users.",
+   "facts": [
+    "X18"
+   ]
+  },
+  {
+   "id": "F07",
+   "spk": "narr",
+   "text": "He'd made a bet with his girlfriend. If the company makes one and a half million dollars a year by the end of twenty twenty-five, they buy a nice car.",
+   "facts": [
+    "X19"
+   ]
+  },
+  {
+   "id": "F08",
+   "spk": "narr",
+   "text": "It took four weeks.",
+   "facts": [
+    "X19"
+   ]
+  },
+  {
+   "id": "G01",
+   "spk": "narr",
+   "text": "Now, there's a catch. Every time one of those people types something, he pays. Real money, to an AI company, for every single request.",
+   "facts": [
+    "X21"
+   ]
+  },
+  {
+   "id": "G02",
+   "spk": "narr",
+   "text": "So more users doesn't just mean more money. It means a bigger bill. And if each of them costs you more than they pay you, growing just makes it worse.",
+   "facts": [
+    "X21"
+   ]
+  },
+  {
+   "id": "G03",
+   "spk": "narr",
+   "text": "In May he counts it up. After paying for all of that, he still had a hundred and eighty-nine thousand dollars left. For ONE month.",
+   "facts": [
+    "X21"
+   ]
+  },
+  {
+   "id": "G04",
+   "spk": "narr",
+   "text": "And he still had no investors. Six employees, and he'd only just hired them.",
+   "facts": [
+    "X22"
+   ]
+  },
+  {
+   "id": "H01",
+   "spk": "narr",
+   "text": "Back in April, he'd started talking to Wix. The website company. Two hundred and fifty thousand people were using his thing by now, and he knew what came next.",
+   "facts": [
+    "X23",
+    "X18"
+   ]
+  },
+  {
+   "id": "H02",
+   "spk": "narr",
+   "text": "He could stay small. He could go and raise a mountain of money. Or he could join somebody who already had the crowd.",
+   "facts": [
+    "X26"
+   ]
+  },
+  {
+   "id": "H03",
+   "spk": "narr",
+   "text": "The way he put it, the scale they needed wasn't something they could grow into on their own.",
+   "facts": [
+    "X26"
+   ]
+  },
+  {
+   "id": "H04",
+   "spk": "narr",
+   "text": "The papers were signed in June, in the same days that war broke out between Israel and Iran.",
+   "facts": [
+    "X23",
+    "X24"
+   ]
+  },
+  {
+   "id": "H05",
+   "spk": "narr",
+   "text": "Eighteenth of June, twenty twenty-five. Eighty million dollars, in cash.",
+   "facts": [
+    "X25"
+   ]
+  },
+  {
+   "id": "H06",
+   "spk": "narr",
+   "text": "And twenty-five million of that was set aside for the people who worked there. Six people, most of them hired weeks before.",
+   "facts": [
+    "X25",
+    "X22"
+   ]
+  },
+  {
+   "id": "I01",
+   "spk": "narr",
+   "text": "So, did he sell too early?",
+   "facts": [
+    "X27"
+   ]
+  },
+  {
+   "id": "I02",
+   "spk": "narr",
+   "text": "Look at what happened next. In March twenty twenty-six, Base44 was bringing in a hundred million dollars a year. By November, close to a quarter of a billion.",
+   "facts": [
+    "X27"
+   ]
+  },
+  {
+   "id": "I03",
+   "spk": "narr",
+   "text": "But that bill never went away. At the start of twenty twenty-six, almost everything it earned went straight back out to run it.",
+   "facts": [
+    "X28"
+   ]
+  },
+  {
+   "id": "I04",
+   "spk": "narr",
+   "text": "By the autumn, it kept fifty-eight cents of every dollar. That's a big turn, in half a year.",
+   "facts": [
+    "X28"
+   ]
+  },
+  {
+   "id": "I05",
+   "spk": "narr",
+   "text": "And he wasn't finished getting paid. If it keeps hitting its targets, the price could end up at two hundred and eighty million.",
+   "facts": [
+    "X29"
+   ]
+  },
+  {
+   "id": "I06",
+   "spk": "narr",
+   "text": "Maybe he'd have made more alone. Maybe the bill would have buried him. Nobody can tell you, and he can't either.",
+   "facts": [
+    "X28",
+    "X29"
+   ]
+  },
+  {
+   "id": "I07",
+   "spk": "narr",
+   "text": "What we do know is how it started. A website for his girlfriend. Three friends at a kitchen table.",
+   "facts": [
+    "X06",
+    "X09"
+   ]
+  },
+  {
+   "id": "I08",
+   "spk": "narr",
+   "text": "And fifteen people.",
+   "facts": [
+    "X01"
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "chapter": [
+    1,
+    "Fifteen people"
+   ],
+   "lines": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06"
+   ],
+   "shots": [],
+   "mood": "low"
+  },
+  {
+   "chapter": [
+    2,
+    "Two broken things"
+   ],
+   "lines": [
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06"
+   ],
+   "shots": [],
+   "mood": "reckon"
+  },
+  {
+   "chapter": [
+    3,
+    "Three friends"
+   ],
+   "lines": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07"
+   ],
+   "shots": [],
+   "mood": "lift"
+  },
+  {
+   "chapter": [
+    4,
+    "How one man did it"
+   ],
+   "lines": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06"
+   ],
+   "shots": [],
+   "mood": "lift"
+  },
+  {
+   "chapter": [
+    5,
+    "Nothing"
+   ],
+   "lines": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05"
+   ],
+   "shots": [],
+   "mood": "low"
+  },
+  {
+   "chapter": [
+    6,
+    "The loop"
+   ],
+   "lines": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F08"
+   ],
+   "shots": [],
+   "mood": "lift"
+  },
+  {
+   "chapter": [
+    7,
+    "The bill"
+   ],
+   "lines": [
+    "G01",
+    "G02",
+    "G03",
+    "G04"
+   ],
+   "shots": [],
+   "mood": "reckon"
+  },
+  {
+   "chapter": [
+    8,
+    "Eighty million"
+   ],
+   "lines": [
+    "H01",
+    "H02",
+    "H03",
+    "H04",
+    "H05",
+    "H06"
+   ],
+   "shots": [],
+   "mood": "reckon"
+  },
+  {
+   "chapter": [
+    9,
+    "What it became"
+   ],
+   "lines": [
+    "I01",
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I08"
+   ],
+   "shots": [],
+   "mood": "lift"
+  }
+ ],
+ "promise": "Maor Shlomo built Base44 almost entirely alone. His launch got about 15 users and his ads got nothing. Six months after he started, Wix paid $80 million in cash. This is what he did in between.",
+ "main_question": "How does an app that fifteen people wanted sell for eighty million dollars six months later?",
+ "label": "Real story, public sources",
+ "recap": [
+  "He built with three friends first, and fixed whatever broke.",
+  "Ads failed; users who earned credits by sharing did the job.",
+  "Every user cost him money in AI bills, and he still made $189,000 in one month."
+ ],
+ "disclaimer": "Scenes marked \"AI-generated\" are illustrations and never show the real person. Figures are as reported on the date shown. Not financial advice.",
+ "sources": [
+  "https://techcrunch.com/2025/06/18/6-month-old-solo-owned-vibe-coder-base44-sells-to-wix-for-80m-cash/",
+  "https://en.globes.co.il/en/article-wix-acquires-israeli-vibe-coding-co-base44-1001513267",
+  "https://ceoinsider.io/interview/maor-shlomo",
+  "https://www.lennysnewsletter.com/p/the-base44-bootstrapped-startup-success-story-maor-shlomo",
+  "https://www.youtube.com/watch?v=L9KvV_UOs3A",
+  "https://finance.yahoo.com/markets/stocks/articles/wix-reports-third-quarter-2026-060000846.html",
+  "https://www.fool.com/earnings/call-transcripts/2026/11/10/wixcom-wix-q3-2026-earnings-call-transcript/",
+  "https://www.calcalistech.com/ctechnews/article/fu5xrwt7i",
+  "https://note.com/ai_eng_tech/n/nf72d47824429",
+  "https://www.antoinebuteau.com/lessons-from-maor-shlomo"
+ ],
+ "trailer": null,
+ "short": {
+  "hook": "He launched it. 15 people signed up.",
+  "lines": [
+   {
+    "id": "S01",
+    "say": "Fifteen people. That's how many signed up when he launched the app he'd built alone.",
+    "act": "rueful, straight in",
+    "facts": [
+     "X01"
+    ],
+    "show": {
+     "do": "people",
+     "n": 15
+    }
+   },
+   {
+    "id": "S02",
+    "say": "He bought ads. A few thousand dollars. Nothing.",
+    "act": "wry, quick",
+    "facts": [
+     "X02"
+    ],
+    "show": {
+     "do": "lost"
+    },
+    "time": "dawn",
+    "note": "Source: interview with CEO Insider"
+   },
+   {
+    "id": "S03",
+    "say": "So he stopped buying ads, and changed one tiny rule. Post what you made with it, and you get free credits.",
+    "act": "leaning in",
+    "facts": [
+     "X16"
+    ],
+    "show": {
+     "do": "card",
+     "text": "Post it.|Get credits.",
+     "sub": "one tiny rule"
+    },
+    "time": "morning"
+   },
+   {
+    "id": "S04",
+    "say": "Suddenly every user was showing it to everyone they knew.",
+    "act": "speeding up",
+    "facts": [
+     "X16"
+    ],
+    "show": {
+     "do": "crowd",
+     "n": 60,
+     "loose": true
+    },
+    "time": "morning"
+   },
+   {
+    "id": "S05",
+    "say": "Ten thousand people, in three weeks.",
+    "act": "excited",
+    "facts": [
+     "X18"
+    ],
+    "show": {
+     "do": "crowd",
+     "n": 10000,
+     "each": 20
+    },
+    "time": "morning"
+   },
+   {
+    "id": "S06",
+    "say": "Six months after he started, Wix bought it. Eighty million dollars, in cash.",
+    "act": "thrilled",
+    "facts": [
+     "X25"
+    ],
+    "show": {
+     "do": "money",
+     "n": 80,
+     "each": "$1 million"
+    },
+    "time": "morning"
+   },
+   {
+    "id": "S07",
+    "say": "No investors. And until the last few weeks, the whole company was one man.",
+    "act": "warm, amazed",
+    "facts": [
+     "X22",
+     "X30"
+    ],
+    "show": {
+     "do": "people",
+     "n": 1
+    },
+    "time": "morning"
+   }
+  ]
+ },
+ "playbook_rules": [],
+ "owner_notes": {}
+}

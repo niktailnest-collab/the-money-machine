@@ -1,0 +1,1106 @@
+{
+ "slug": "base44",
+ "name": "Maor Shlomo",
+ "product": "Base44",
+ "product_url": "https://base44.com/",
+ "home": "https://base44.com/",
+ "title": "15 Signups, Then $80 Million: The One-Man App",
+ "question": "How does an app that fifteen people wanted sell for eighty million dollars six months later?",
+ "promise": "Maor Shlomo built Base44 almost entirely alone. His launch got about 15 users and his ads got nothing. Six months after he started, Wix paid $80 million in cash. This is what he did in between.",
+ "recap": [
+  "He built with three friends first, and fixed whatever broke.",
+  "Ads failed; users who earned credits by sharing did the job.",
+  "Every user cost him money in AI bills, and he still made $189,000 in one month."
+ ],
+ "founder": "a man in his early thirties with short dark curly hair in a plain grey sweatshirt",
+ "chapters": [
+  {
+   "id": "A",
+   "title": "Fifteen people",
+   "time": "dawn",
+   "mood": "low",
+   "lines": [
+    {
+     "id": "A01",
+     "say": "Fifteen people. He'd built the whole thing by himself, he put it out into the world, and fifteen people signed up.",
+     "act": "plain and rueful, straight in, as if admitting something",
+     "facts": [
+      "X01"
+     ],
+     "show": {
+      "do": "people",
+      "n": 15
+     },
+     "then": {
+      "do": "scene",
+      "who": "founder",
+      "what": "he types on a laptop at the desk, shoulders hunched, seen over his shoulder",
+      "where": "desk",
+      "move": "he types steadily, his shoulders move a little, leaves sway by the window"
+     }
+    },
+    {
+     "id": "A02",
+     "say": "So he bought ads. A few thousand dollars. And he got back... nothing.",
+     "act": "quick, wry, half laughing at how badly it went",
+     "facts": [
+      "X02"
+     ],
+     "show": {
+      "do": "lost"
+     },
+     "note": "A few thousand dollars, no real return. Source: interview with CEO Insider"
+    },
+    {
+     "id": "A03",
+     "say": "Some mornings he'd ask himself: is it really worth it, or not?",
+     "act": "honest and tired, a real question",
+     "facts": [
+      "X03"
+     ],
+     "show": {
+      "do": "scene",
+      "who": "founder",
+      "what": "he sits back from the laptop, one hand rubbing the back of his neck, looking at the window",
+      "where": "desk",
+      "move": "he slowly lowers his hand and looks up at the window, breathing out"
+     },
+     "words": "“Is it really|worth it or not?”",
+     "quote": true
+    },
+    {
+     "id": "A04",
+     "say": "Six months after he started, that same project was sold for eighty million dollars. In cash.",
+     "act": "quiet disbelief, let the number land",
+     "facts": [
+      "X25"
+     ],
+     "show": {
+      "do": "money",
+      "n": 80,
+      "each": "$1 million"
+     },
+     "words": "$80 million",
+     "time": "morning"
+    },
+    {
+     "id": "A05",
+     "say": "And until the last few weeks, the whole company was one man.",
+     "act": "leaning in, telling a secret",
+     "facts": [
+      "X30"
+     ],
+     "show": {
+      "do": "people",
+      "n": 1
+     },
+     "time": "morning"
+    },
+    {
+     "id": "A06",
+     "say": "So what happened in between? Because it wasn't luck, and it wasn't the ads.",
+     "act": "curious, playful, setting off",
+     "facts": [
+      "X02"
+     ],
+     "show": {
+      "do": "page",
+      "url": "https://base44.com/",
+      "find": "Every builder needs a base"
+     },
+     "time": "morning"
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "title": "Two broken things",
+   "time": "evening",
+   "mood": "reckon",
+   "lines": [
+    {
+     "id": "B01",
+     "say": "His name is Maor Shlomo. He'd done the big startup before. A hundred and thirty million dollars raised, a sales team, HR, the lot.",
+     "act": "introducing a friend, matter of fact",
+     "facts": [
+      "X04"
+     ],
+     "show": {
+      "do": "scene",
+      "who": "one man in a shirt, far away, small in the frame",
+      "what": "an open-plan startup office after hours, rows of empty desks, one person far away at the end switching off a lamp",
+      "where": "a modern open-plan office",
+      "move": "the far lamp goes off, the camera drifts slowly"
+     },
+     "then": {
+      "do": "card",
+      "text": "$130 million",
+      "sub": "raised by his first company"
+     }
+    },
+    {
+     "id": "B02",
+     "say": "And he found out something awkward. He didn't like running it. He liked making things.",
+     "act": "amused, sympathetic",
+     "facts": [
+      "X04"
+     ],
+     "show": {
+      "do": "desk"
+     }
+    },
+    {
+     "id": "B03",
+     "say": "Then came more than a year in the army reserves. When he got out, he just wanted to build something small.",
+     "act": "slower, respectful, then lighter",
+     "facts": [
+      "X05"
+     ],
+     "show": {
+      "do": "scene",
+      "who": "nobody",
+      "what": "a plain backpack and boots by the front door of a small flat, warm light from the next room",
+      "where": "the hallway of a small flat",
+      "move": "the light flickers softly, dust in the air"
+     }
+    },
+    {
+     "id": "B04",
+     "say": "Two things kept bugging him. His girlfriend is an artist, and she needed a website. He tried to make her one, with a normal website builder. It was painful.",
+     "act": "warm, a little exasperated",
+     "facts": [
+      "X06"
+     ],
+     "show": {
+      "do": "scene",
+      "who": "a woman in her thirties with paint on her sleeves",
+      "what": "a woman paints at a large table, a laptop open beside the paint jars",
+      "where": "an artist's studio corner at home",
+      "move": "she dips the brush and paints a slow stroke"
+     },
+     "then": {
+      "do": "scene",
+      "who": "founder",
+      "what": "he frowns at the laptop, chin in hand, a sketchbook beside him",
+      "where": "desk",
+      "move": "he scrolls, sighs and rubs his chin"
+     }
+    },
+    {
+     "id": "B05",
+     "say": "And the Scouts, where he volunteered, needed software to run things. They had no programmers. The agencies wanted close to a million dollars.",
+     "act": "building, astonished at the price",
+     "facts": [
+      "X07"
+     ],
+     "show": {
+      "do": "scene",
+      "who": "four young volunteers",
+      "what": "volunteers in plain t-shirts sort camping gear and paper lists on a long table",
+      "where": "a community hall with a wooden floor",
+      "move": "they pass boxes along the table"
+     },
+     "then": {
+      "do": "card",
+      "text": "~$1 million",
+      "sub": "what agencies quoted the Scouts"
+     }
+    },
+    {
+     "id": "B06",
+     "say": "Both times he had the same thought. Hang on. An AI should be able to build this.",
+     "act": "the penny drops, bright",
+     "facts": [
+      "X08"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "words": "“LLMs should be able|to build this”",
+     "quote": true
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "title": "Three friends",
+   "time": "morning",
+   "mood": "lift",
+   "lines": [
+    {
+     "id": "C01",
+     "say": "So in early twenty twenty-five he starts. No office, no investors. About eight thousand dollars of his own money.",
+     "act": "brisk, practical",
+     "facts": [
+      "X20",
+      "X22"
+     ],
+     "show": {
+      "do": "money",
+      "n": 8,
+      "each": "$1,000 of his own money"
+     },
+     "then": {
+      "do": "scene",
+      "who": "founder",
+      "what": "he opens the laptop on a tidy desk, morning light on the wood",
+      "where": "desk",
+      "move": "he opens the laptop lid and pulls the chair closer"
+     }
+    },
+    {
+     "id": "C02",
+     "say": "The idea fits in one sentence. You describe the app you want, in normal words, and it builds it.",
+     "act": "simple, clear, delighted by how simple it is",
+     "facts": [
+      "X11"
+     ],
+     "show": {
+      "do": "page",
+      "url": "https://base44.com/",
+      "find": "Build your own apps"
+     }
+    },
+    {
+     "id": "C03",
+     "say": "But he doesn't launch it. He finds three close friends. Three. And every other day, he sits down with them while they try to make something.",
+     "act": "conspiratorial, emphasise three",
+     "facts": [
+      "X09"
+     ],
+     "show": {
+      "do": "people",
+      "n": 3
+     },
+     "then": {
+      "do": "scene",
+      "who": "two young men seen from behind, side by side",
+      "what": "he sits beside a friend at a kitchen table, both looking at one laptop",
+      "where": "a bright kitchen",
+      "move": "the friend points at the screen and he nods"
+     }
+    },
+    {
+     "id": "C04",
+     "say": "They build. It breaks. He watches exactly where it breaks, and he fixes that, right there, before he goes home.",
+     "act": "rhythmic, quick, satisfying",
+     "facts": [
+      "X09",
+      "X10"
+     ],
+     "show": {
+      "do": "scene",
+      "who": "two people, only their hands",
+      "what": "a finger points at a laptop while another hand writes a short note on paper",
+      "where": "a kitchen table",
+      "move": "the hand writes a line and underlines it"
+     }
+    },
+    {
+     "id": "C05",
+     "say": "Do that every other day and something funny happens. You stop guessing what people want. You've seen it.",
+     "act": "thoughtful, a small smile",
+     "facts": [
+      "X09"
+     ],
+     "show": {
+      "do": "scene",
+      "who": "founder",
+      "what": "he walks through a sunny street with a coffee, laptop bag on his shoulder",
+      "where": "a quiet residential street in the morning",
+      "move": "he walks slowly away from the camera, trees move"
+     }
+    },
+    {
+     "id": "C06",
+     "say": "Here's one thing he saw. The hard part was never the screens. It was everything behind them. Logins. A database. Emails.",
+     "act": "explaining to a friend, clear",
+     "facts": [
+      "X11"
+     ],
+     "show": {
+      "do": "scene",
+      "who": "nobody",
+      "what": "a tidy bundle of cables and a small home server on a shelf, one green light blinking",
+      "where": "a shelf in a study",
+      "move": "the small light blinks, slow drift"
+     }
+    },
+    {
+     "id": "C07",
+     "say": "So he built all of that in. You never see it. You just get an app that works.",
+     "act": "proud on his behalf",
+     "facts": [
+      "X11"
+     ],
+     "show": {
+      "do": "page",
+      "url": "https://base44.com/blog/what-is-base44",
+      "find": "database"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D",
+   "title": "How one man did it",
+   "time": "morning",
+   "mood": "lift",
+   "lines": [
+    {
+     "id": "D01",
+     "say": "Now, how does one person do the work of a whole team?",
+     "act": "the question everyone has, playful",
+     "facts": [
+      "X30"
+     ],
+     "show": {
+      "do": "people",
+      "n": 1
+     }
+    },
+    {
+     "id": "D02",
+     "say": "He lets the AI type. He said he hadn't written any screen code by hand in three months.",
+     "act": "matter of fact, then impressed",
+     "facts": [
+      "X14"
+     ],
+     "show": {
+      "do": "scene",
+      "who": "founder",
+      "what": "he leans back with a mug while the laptop works by itself",
+      "where": "desk",
+      "move": "he sips from the mug, light moves across the desk"
+     }
+    },
+    {
+     "id": "D03",
+     "say": "But he didn't use one AI for everything. He gave each one the job it was best at. Claude made the screens. Gemini did the logic.",
+     "act": "precise, enjoying the detail",
+     "facts": [
+      "X13"
+     ],
+     "show": {
+      "do": "card",
+      "text": "Claude: screens|Gemini: logic",
+      "sub": "which AI did which job"
+     }
+    },
+    {
+     "id": "D04",
+     "say": "Everything else he kept boring. Python. One database. One place for all the code. Boring is good, because the AI reads it too, and simple code confuses it less.",
+     "act": "dry humour on boring",
+     "facts": [
+      "X12"
+     ],
+     "show": {
+      "do": "card",
+      "text": "Python|MongoDB|Render",
+      "sub": "the whole toolbox"
+     },
+     "then": {
+      "do": "scene",
+      "who": "only one hand",
+      "what": "a clean desk seen from above, one notebook, one pen, one laptop",
+      "where": "desk",
+      "move": "a hand squares the notebook with the edge of the desk"
+     }
+    },
+    {
+     "id": "D05",
+     "say": "And then he deleted something. There was a step where you could check the plan before the app got built. Sensible, right?",
+     "act": "mischievous",
+     "facts": [
+      "X15"
+     ],
+     "show": {
+      "do": "scene",
+      "who": "founder",
+      "what": "his hand slides one paper card off a neat row of cards on the desk",
+      "where": "desk",
+      "move": "the hand slides the card away"
+     }
+    },
+    {
+     "id": "D06",
+     "say": "He took it out. People saw their app sooner. And that was the moment they got hooked.",
+     "act": "quickening",
+     "facts": [
+      "X15"
+     ],
+     "show": {
+      "do": "scene",
+      "who": "a woman in her forties in a green jumper",
+      "what": "a woman looks at a laptop and breaks into a smile, hand going to her mouth",
+      "where": "a small flower shop counter",
+      "move": "she smiles and leans closer to the screen"
+     }
+    }
+   ]
+  },
+  {
+   "id": "E",
+   "title": "Nothing",
+   "time": "dawn",
+   "mood": "low",
+   "lines": [
+    {
+     "id": "E01",
+     "say": "So he launches. Product Hunt, the place where new software gets discovered. And you know this part.",
+     "act": "deflating gently",
+     "facts": [
+      "X01"
+     ],
+     "show": {
+      "do": "page",
+      "url": "https://www.producthunt.com/products/base44",
+      "find": "Base44"
+     }
+    },
+    {
+     "id": "E02",
+     "say": "Fifteen people.",
+     "act": "flat, dry",
+     "facts": [
+      "X01"
+     ],
+     "show": {
+      "do": "people",
+      "n": 15
+     },
+     "words": "15 users"
+    },
+    {
+     "id": "E03",
+     "say": "He pays influencers. Nothing. He pays for ads. Nothing. A few thousand dollars, gone.",
+     "act": "a tired list, a shrug at the end",
+     "facts": [
+      "X02"
+     ],
+     "show": {
+      "do": "lost"
+     },
+     "then": {
+      "do": "scene",
+      "who": "founder",
+      "what": "he closes the laptop halfway and stares at the desk",
+      "where": "desk",
+      "move": "he slowly lowers the laptop lid"
+     },
+     "note": "A few thousand dollars, no real return. Source: interview with CEO Insider"
+    },
+    {
+     "id": "E04",
+     "say": "And when you're on your own, there's nobody at the next desk to tell you it's fine.",
+     "act": "soft, close, real feeling",
+     "facts": [
+      "X03"
+     ],
+     "show": {
+      "do": "scene",
+      "who": "nobody",
+      "what": "an empty second chair beside the desk, his jacket on it, city lights outside",
+      "where": "desk",
+      "move": "the curtain moves slightly, slow push in"
+     }
+    },
+    {
+     "id": "E05",
+     "say": "But his three friends were still using it. And then they did something he hadn't asked for. They showed it to other people.",
+     "act": "a small light coming back",
+     "facts": [
+      "X09"
+     ],
+     "show": {
+      "do": "scene",
+      "who": "three friends in their thirties",
+      "what": "a friend turns a phone around to show it to two others at a cafe table",
+      "where": "a small cafe with a big window",
+      "move": "he turns the phone and the others lean in"
+     },
+     "time": "morning"
+    }
+   ]
+  },
+  {
+   "id": "F",
+   "title": "The loop",
+   "time": "morning",
+   "mood": "lift",
+   "lines": [
+    {
+     "id": "F01",
+     "say": "That was the signal he'd been waiting for. So he stopped buying attention, and started talking.",
+     "act": "decisive, energy up",
+     "facts": [
+      "X16"
+     ],
+     "show": {
+      "do": "scene",
+      "who": "founder",
+      "what": "he writes a post on his phone at the desk, a small smile in profile",
+      "where": "desk",
+      "move": "he taps the phone with his thumbs"
+     }
+    },
+    {
+     "id": "F02",
+     "say": "On LinkedIn, almost every day. What he built. What broke. The real numbers.",
+     "act": "rhythmic, plain",
+     "facts": [
+      "X16"
+     ],
+     "show": {
+      "do": "page",
+      "url": "https://www.lennysnewsletter.com/p/the-base44-bootstrapped-startup-success-story-maor-shlomo",
+      "find": "LinkedIn"
+     },
+     "then": {
+      "do": "scene",
+      "who": "nobody",
+      "what": "a phone on a wooden table lights up with notifications, out of focus",
+      "where": "a wooden cafe table",
+      "move": "the phone screen glows and dims"
+     }
+    },
+    {
+     "id": "F03",
+     "say": "Then he adds one tiny thing. Post the app you made, and you get free credits to make more.",
+     "act": "leaning in, here comes the clever bit",
+     "facts": [
+      "X16"
+     ],
+     "show": {
+      "do": "card",
+      "text": "Post it.|Get credits.",
+      "sub": "the loop, in four words"
+     }
+    },
+    {
+     "id": "F04",
+     "say": "Think about that. Every person who builds something now shows it to everyone they know. The users are the ads.",
+     "act": "excited, laying it out",
+     "facts": [
+      "X16"
+     ],
+     "show": {
+      "do": "crowd",
+      "n": 60,
+      "loose": true
+     }
+    },
+    {
+     "id": "F05",
+     "say": "He tries Product Hunt again. This time so many people vote that the website decides they must be robots.",
+     "act": "laughing",
+     "facts": [
+      "X17"
+     ],
+     "show": {
+      "do": "scene",
+      "who": "a man with short dark curly hair in a grey sweatshirt, seen from the side",
+      "what": "a man laughs at his laptop in a bright room, seen from the side, hand on his forehead",
+      "where": "desk",
+      "move": "his shoulders shake with laughter"
+     }
+    },
+    {
+     "id": "F06",
+     "say": "Three weeks. Ten THOUSAND users.",
+     "act": "properly excited, voice rising",
+     "facts": [
+      "X18"
+     ],
+     "show": {
+      "do": "crowd",
+      "n": 10000,
+      "each": 20
+     },
+     "words": "10,000 users"
+    },
+    {
+     "id": "F07",
+     "say": "He'd made a bet with his girlfriend. If the company makes one and a half million dollars a year by the end of twenty twenty-five, they buy a nice car.",
+     "act": "fond, telling a good story",
+     "facts": [
+      "X19"
+     ],
+     "show": {
+      "do": "scene",
+      "who": "a man with short dark curly hair seen from behind and a woman laughing",
+      "what": "a couple share breakfast by the window, one laptop pushed aside",
+      "where": "a small kitchen by the window",
+      "move": "she laughs and he shakes his head"
+     }
+    },
+    {
+     "id": "F08",
+     "say": "It took four weeks.",
+     "act": "deadpan, tiny pause before it",
+     "facts": [
+      "X19"
+     ],
+     "show": {
+      "do": "card",
+      "text": "4 weeks",
+      "sub": "not twelve months"
+     }
+    }
+   ]
+  },
+  {
+   "id": "G",
+   "title": "The bill",
+   "time": "evening",
+   "mood": "reckon",
+   "lines": [
+    {
+     "id": "G01",
+     "say": "Now, there's a catch. Every time one of those people types something, he pays. Real money, to an AI company, for every single request.",
+     "act": "oh, but wait: quicker, a bit worried for him",
+     "facts": [
+      "X21"
+     ],
+     "show": {
+      "do": "money",
+      "n": 40,
+      "take": 20,
+      "loose": true
+     },
+     "then": {
+      "do": "scene",
+      "who": "founder",
+      "what": "he goes through a long printed bill at the desk with a pencil",
+      "where": "desk",
+      "move": "his pencil moves down the page"
+     }
+    },
+    {
+     "id": "G02",
+     "say": "So more users doesn't just mean more money. It means a bigger bill. And if each of them costs you more than they pay you, growing just makes it worse.",
+     "act": "serious, clear",
+     "facts": [
+      "X21"
+     ],
+     "show": {
+      "do": "scene",
+      "who": "nobody",
+      "what": "a stack of plain envelopes and a calculator on the desk under a warm lamp",
+      "where": "desk",
+      "move": "slow push in, the lamp light warms"
+     }
+    },
+    {
+     "id": "G03",
+     "say": "In May he counts it up. After paying for all of that, he still had a hundred and eighty-nine thousand dollars left. For ONE month.",
+     "act": "telling it carefully because the number matters, then openly amazed",
+     "facts": [
+      "X21"
+     ],
+     "show": {
+      "do": "money",
+      "n": 19,
+      "each": "about $10,000"
+     },
+     "words": "$189,000 profit"
+    },
+    {
+     "id": "G04",
+     "say": "And he still had no investors. Six employees, and he'd only just hired them.",
+     "act": "proud of him",
+     "facts": [
+      "X22"
+     ],
+     "show": {
+      "do": "people",
+      "n": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "H",
+   "title": "Eighty million",
+   "time": "dawn",
+   "mood": "reckon",
+   "lines": [
+    {
+     "id": "H01",
+     "say": "Back in April, he'd started talking to Wix. The website company. Two hundred and fifty thousand people were using his thing by now, and he knew what came next.",
+     "act": "story voice, stakes rising",
+     "facts": [
+      "X23",
+      "X18"
+     ],
+     "show": {
+      "do": "scene",
+      "who": "founder",
+      "what": "he stands by the window on the phone, one hand in his pocket",
+      "where": "desk",
+      "move": "he turns slowly towards the window while listening"
+     }
+    },
+    {
+     "id": "H02",
+     "say": "He could stay small. He could go and raise a mountain of money. Or he could join somebody who already had the crowd.",
+     "act": "weighing it, honest",
+     "facts": [
+      "X26"
+     ],
+     "show": {
+      "do": "scene",
+      "who": "founder",
+      "what": "he sits on the edge of the desk in the dark room, looking at three sheets of paper laid side by side",
+      "where": "desk",
+      "move": "he picks up one sheet and looks at it"
+     }
+    },
+    {
+     "id": "H03",
+     "say": "The way he put it, the scale they needed wasn't something they could grow into on their own.",
+     "act": "quoting him, sober",
+     "facts": [
+      "X26"
+     ],
+     "show": {
+      "do": "page",
+      "url": "https://techcrunch.com/2025/06/18/6-month-old-solo-owned-vibe-coder-base44-sells-to-wix-for-80m-cash/",
+      "find": "organically"
+     },
+     "quote": true
+    },
+    {
+     "id": "H04",
+     "say": "The papers were signed in June, in the same days that war broke out between Israel and Iran.",
+     "act": "quiet, grave",
+     "facts": [
+      "X23",
+      "X24"
+     ],
+     "show": {
+      "do": "scene",
+      "who": "nobody",
+      "what": "a pen lies on signed papers on the desk, dark blue window behind, the lamp trembling slightly",
+      "where": "desk",
+      "move": "the lamp light flickers once, slow push in"
+     }
+    },
+    {
+     "id": "H05",
+     "say": "Eighteenth of June, twenty twenty-five. Eighty million dollars, in cash.",
+     "act": "clear, letting it stand",
+     "facts": [
+      "X25"
+     ],
+     "show": {
+      "do": "card",
+      "text": "$80 million",
+      "sub": "18 June 2025, in cash"
+     },
+     "time": "morning"
+    },
+    {
+     "id": "H06",
+     "say": "And twenty-five million of that was set aside for the people who worked there. Six people, most of them hired weeks before.",
+     "act": "warm surprise",
+     "facts": [
+      "X25",
+      "X22"
+     ],
+     "show": {
+      "do": "money",
+      "n": 80,
+      "take": 25,
+      "each": "$1 million"
+     },
+     "time": "morning"
+    }
+   ]
+  },
+  {
+   "id": "I",
+   "title": "What it became",
+   "time": "morning",
+   "mood": "lift",
+   "lines": [
+    {
+     "id": "I01",
+     "say": "So, did he sell too early?",
+     "act": "a real question, light",
+     "facts": [
+      "X27"
+     ],
+     "show": {
+      "do": "scene",
+      "who": "founder",
+      "what": "he looks out over the rooftops from a balcony with a coffee, seen from behind",
+      "where": "a small balcony over city rooftops",
+      "move": "wind moves his hair and the plants slightly"
+     }
+    },
+    {
+     "id": "I02",
+     "say": "Look at what happened next. In March twenty twenty-six, Base44 was bringing in a hundred million dollars a year. By November, close to a quarter of a billion.",
+     "act": "building with each step",
+     "facts": [
+      "X27"
+     ],
+     "show": {
+      "do": "bars",
+      "unit": "$10 million",
+      "items": [
+       {
+        "v": 100,
+        "label": "March 2026",
+        "show": "$100M"
+       },
+       {
+        "v": 150,
+        "label": "May",
+        "show": "$150M"
+       },
+       {
+        "v": 200,
+        "label": "August",
+        "show": "$200M"
+       },
+       {
+        "v": 250,
+        "label": "November",
+        "show": "~$250M"
+       }
+      ]
+     }
+    },
+    {
+     "id": "I03",
+     "say": "But that bill never went away. At the start of twenty twenty-six, almost everything it earned went straight back out to run it.",
+     "act": "but: honest, balancing",
+     "facts": [
+      "X28"
+     ],
+     "show": {
+      "do": "money",
+      "n": 50,
+      "take": 46,
+      "loose": true
+     },
+     "note": "Gross margin near zero, early 2026. Source: Wix earnings call, Nov 2026"
+    },
+    {
+     "id": "I04",
+     "say": "By the autumn, it kept fifty-eight cents of every dollar. That's a big turn, in half a year.",
+     "act": "steady, fair",
+     "facts": [
+      "X28"
+     ],
+     "show": {
+      "do": "page",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/wix-reports-third-quarter-2026-060000846.html",
+      "find": "Base44"
+     }
+    },
+    {
+     "id": "I05",
+     "say": "And he wasn't finished getting paid. If it keeps hitting its targets, the price could end up at two hundred and eighty million.",
+     "act": "eyebrows up",
+     "facts": [
+      "X29"
+     ],
+     "show": {
+      "do": "money",
+      "n": 28,
+      "each": "$10 million"
+     },
+     "words": "up to $280 million"
+    },
+    {
+     "id": "I06",
+     "say": "Maybe he'd have made more alone. Maybe the bill would have buried him. Nobody can tell you, and he can't either.",
+     "act": "thoughtful, no verdict",
+     "facts": [
+      "X28",
+      "X29"
+     ],
+     "show": {
+      "do": "scene",
+      "who": "founder",
+      "what": "he sits at the desk, hands around a mug, looking out of the window, calm",
+      "where": "desk",
+      "move": "he turns the mug slowly in his hands"
+     }
+    },
+    {
+     "id": "I07",
+     "say": "What we do know is how it started. A website for his girlfriend. Three friends at a kitchen table.",
+     "act": "winding down, sincere",
+     "facts": [
+      "X06",
+      "X09"
+     ],
+     "show": {
+      "do": "people",
+      "n": 3
+     }
+    },
+    {
+     "id": "I08",
+     "say": "And fifteen people.",
+     "act": "a small smile on the last words",
+     "facts": [
+      "X01"
+     ],
+     "show": {
+      "do": "people",
+      "n": 15
+     }
+    }
+   ]
+  }
+ ],
+ "short": {
+  "hook": "He launched it. 15 people signed up.",
+  "title": "",
+  "lines": [
+   {
+    "id": "S01",
+    "say": "Fifteen people. That's how many signed up when he launched the app he'd built alone.",
+    "act": "rueful, straight in",
+    "facts": [
+     "X01"
+    ],
+    "show": {
+     "do": "people",
+     "n": 15
+    }
+   },
+   {
+    "id": "S02",
+    "say": "He bought ads. A few thousand dollars. Nothing.",
+    "act": "wry, quick",
+    "facts": [
+     "X02"
+    ],
+    "show": {
+     "do": "lost"
+    },
+    "time": "dawn",
+    "note": "Source: interview with CEO Insider"
+   },
+   {
+    "id": "S03",
+    "say": "So he stopped buying ads, and changed one tiny rule. Post what you made with it, and you get free credits.",
+    "act": "leaning in",
+    "facts": [
+     "X16"
+    ],
+    "show": {
+     "do": "card",
+     "text": "Post it.|Get credits.",
+     "sub": "one tiny rule"
+    },
+    "time": "morning"
+   },
+   {
+    "id": "S04",
+    "say": "Suddenly every user was showing it to everyone they knew.",
+    "act": "speeding up",
+    "facts": [
+     "X16"
+    ],
+    "show": {
+     "do": "crowd",
+     "n": 60,
+     "loose": true
+    },
+    "time": "morning"
+   },
+   {
+    "id": "S05",
+    "say": "Ten thousand people, in three weeks.",
+    "act": "excited",
+    "facts": [
+     "X18"
+    ],
+    "show": {
+     "do": "crowd",
+     "n": 10000,
+     "each": 20
+    },
+    "time": "morning"
+   },
+   {
+    "id": "S06",
+    "say": "Six months after he started, Wix bought it. Eighty million dollars, in cash.",
+    "act": "thrilled",
+    "facts": [
+     "X25"
+    ],
+    "show": {
+     "do": "money",
+     "n": 80,
+     "each": "$1 million"
+    },
+    "time": "morning"
+   },
+   {
+    "id": "S07",
+    "say": "No investors. And until the last few weeks, the whole company was one man.",
+    "act": "warm, amazed",
+    "facts": [
+     "X22",
+     "X30"
+    ],
+    "show": {
+     "do": "people",
+     "n": 1
+    },
+    "time": "morning"
+   }
+  ]
+ },
+ "thumbs": [
+  {
+   "words": "15 USERS|$80 MILLION",
+   "show": {
+    "do": "people",
+    "n": 15
+   },
+   "why": "the contrast is the story"
+  },
+  {
+   "words": "HE BUILT IT|ALONE",
+   "show": {
+    "do": "scene",
+    "who": "founder",
+    "what": "he sits alone at the desk in a dark blue room, only the laptop lights him, seen from behind",
+    "where": "desk",
+    "move": ""
+   },
+   "why": "one person"
+  },
+  {
+   "words": "NO INVESTORS|$80 MILLION",
+   "show": {
+    "do": "money",
+    "n": 80,
+    "each": "$1 million"
+   },
+   "why": "the money, counted"
+  }
+ ],
+ "sources": [
+  "https://techcrunch.com/2025/06/18/6-month-old-solo-owned-vibe-coder-base44-sells-to-wix-for-80m-cash/",
+  "https://en.globes.co.il/en/article-wix-acquires-israeli-vibe-coding-co-base44-1001513267",
+  "https://ceoinsider.io/interview/maor-shlomo",
+  "https://www.lennysnewsletter.com/p/the-base44-bootstrapped-startup-success-story-maor-shlomo",
+  "https://www.youtube.com/watch?v=L9KvV_UOs3A",
+  "https://finance.yahoo.com/markets/stocks/articles/wix-reports-third-quarter-2026-060000846.html",
+  "https://www.fool.com/earnings/call-transcripts/2026/11/10/wixcom-wix-q3-2026-earnings-call-transcript/",
+  "https://www.calcalistech.com/ctechnews/article/fu5xrwt7i",
+  "https://note.com/ai_eng_tech/n/nf72d47824429",
+  "https://www.antoinebuteau.com/lessons-from-maor-shlomo"
+ ],
+ "written_by": "hand (first film; the example the writer learns from)"
+}

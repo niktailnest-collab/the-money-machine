@@ -4,7 +4,7 @@ import argparse, math, os, random, sys, time, bpy
 import numpy as np
 from mathutils import Vector
 P = argparse.ArgumentParser(); P.add_argument("shot"); P.add_argument("out"); P.add_argument("--w", type=int, default=1920); P.add_argument("--h", type=int, default=1080); P.add_argument("--spp", type=int, default=90); P.add_argument("--f", default=""); P.add_argument("--gpu", action="store_true"); P.add_argument("--part", default="0/1"); P.add_argument("--len", type=int, default=0); A = P.parse_args()
-HERE = os.path.dirname(os.path.abspath(__file__)); FONT = HERE + "/mona-bold.ttf"; LEN = A.len or dict(fifteen=200, ads=150, crowd=130, pays=170, left=260, end=170)[A.shot]; random.seed(11)
+HERE = os.path.dirname(os.path.abspath(__file__)); FONT = HERE + "/../../identity/mona-bold.ttf"; LEN = A.len or dict(fifteen=200, ads=150, crowd=130, pays=170, left=260, end=170)[A.shot]; random.seed(11)
 bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; C = S.collection; S.render.fps = 24; S.frame_start = 1; S.frame_end = LEN
 def mat(n, col, rough=.5, metal=0., trans=0., coat=0., emit=0., ior=None):
     m = bpy.data.materials.new(n); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (*col, 1); b.inputs["Roughness"].default_value = rough; b.inputs["Metallic"].default_value = metal; b.inputs["Transmission Weight"].default_value = trans; b.inputs["Coat Weight"].default_value = coat

@@ -1,0 +1,54 @@
+name: Documentary - cut the film
+
+# episodes/DOCCUT: line 1 = episode slug. Joins the newest voice/pages (release named in jobs.json) with every picture the
+# GPU runs made (releases kaggle-doc-<slug>-N) into the film, its Short, thumbnails and description
+# (studio/doc_cut.py), measured by the gate and watched by a reviewer model.
+#   -> releases film-<slug>-N and thumbs-<slug>-N, episodes/<slug>/doc_report.json + thumb_choice.json
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["episodes/DOCCUT"]
+
+permissions: { contents: write }
+concurrency: { group: doc-cut, cancel-in-progress: false }
+
+jobs:
+  cut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "EP=$(sed -n 1p episodes/DOCCUT | tr -d '[:space:]')" >> $GITHUB_ENV
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q numpy pillow soundfile "opencv-python-headless<5"
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc || true; df -h . | tail -1
+      - name: Voice, pages and pictures
+        run: |
+          mkdir -p a k
+          T=$(python3 -c "import json;print(json.load(open('episodes/$EP/jobs.json'))['assets'])")
+          gh release download "$T" --repo ${{ github.repository }} -p assets.zip -D /tmp && unzip -q -o /tmp/assets.zip -d a
+          for T in $(gh release list --repo ${{ github.repository }} --limit 100 --json tagName --jq '.[].tagName' | grep -E "^kaggle-doc-$EP-[0-9]+$" | sort -V); do
+            gh release download "$T" --repo ${{ github.repository }} -p outputs.zip -D /tmp --clobber && unzip -q -o /tmp/outputs.zip -d /tmp/k && cp -r /tmp/k/out/. k/ && rm -rf /tmp/k /tmp/outputs.zip && echo "from $T"
+          done
+          ls k; ls k/scenes k/desk k/moves k/music | wc -l; cat k/report.json | head -c 1500 || true
+      - name: Cut
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python studio/doc_cut.py "$EP" a k out/film
+      - name: Publish
+        run: |
+          mkdir -p out/thumbs && mv out/film/thumbnail* out/thumbs/
+          gh release create "film-${EP}-${{ github.run_number }}" out/film/*.mp4 out/film/*.txt out/film/timeline.json out/film/short_timeline.json out/film/_work/film_music.wav --prerelease \
+            --repo ${{ github.repository }} --title "Film ${EP} cut ${{ github.run_number }}" --notes "Documentary"
+          gh release create "thumbs-${EP}-${{ github.run_number }}" out/thumbs/* --prerelease --repo ${{ github.repository }} --title "Thumbnails ${EP}" --notes "Documentary"
+      - name: Save the report
+        if: always()
+        run: |
+          git add episodes/$EP || true
+          bash .github/push.sh "Documentary: cut of $EP"

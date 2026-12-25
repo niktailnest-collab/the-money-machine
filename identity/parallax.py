@@ -1,10 +1,12 @@
 """A still becomes a real camera move: near things slide further than far things, using a depth map.
-python3 lab/parallax.py IMG DEPTH OUT.mp4 DUR '{"x":[-1,1],"y":[0,0],"z":[1.04,1.12],"amp":38}' [--at t]"""
+python3 identity/parallax.py IMG DEPTH OUT.mp4 DUR '{"x":[-1,1],"y":[0,0],"z":[1.04,1.12],"amp":38}' [--at t]"""
 import json, subprocess, sys
 import cv2, numpy as np
 W, H, FPS = 1920, 1080, 24
 def fit(im): h, w = im.shape[:2]; k = max(W / w, H / h) * 1.06; im = cv2.resize(im, (round(w * k), round(h * k)), interpolation=cv2.INTER_LANCZOS4); y, x = (im.shape[0] - H) // 2, (im.shape[1] - W) // 2; return im, x, y
 def main(img, dep, out, dur, k, at=None):
+    global W, H
+    W, H = k.get("size", [1920, 1080])
     im, ox, oy = fit(cv2.imread(img)); d = cv2.imread(dep, 0); d = cv2.resize(d, (im.shape[1], im.shape[0]), interpolation=cv2.INTER_CUBIC).astype("f4"); lo, hi = np.percentile(d, (1, 99)); d = np.clip((d - lo) / (hi - lo), 0, 1)
     if k.get("flat"): d[:] = k.get("focus", .45)
     d = cv2.GaussianBlur(cv2.dilate(d, np.ones((13, 13))), (0, 0), 5)  # grow near objects a little so their edges stay whole

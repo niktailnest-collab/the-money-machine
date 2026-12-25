@@ -40,7 +40,7 @@ KEEP_PER_KIND = 3
 MAX_DELETE = 80
 ARCHIVE_DAYS = 30
 LOG = os.path.join(ROOT, "data", "cleanup_log.json")
-KINDS = r"kaggle-(write|cast|film|thumb|sets|inspect|study)|film|thumbs|cutparts|clip"  # what the studio makes now
+KINDS = r"kaggle-(write|cast|film|thumb|sets|inspect|study|doc)|docassets|film|thumbs|cutparts|clip"  # what the studio makes now
 
 
 def _settings():

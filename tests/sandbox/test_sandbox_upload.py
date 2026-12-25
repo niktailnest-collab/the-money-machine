@@ -63,14 +63,26 @@ def yt(tmp_path, monkeypatch):
     monkeypatch.setattr(playlists, "FILE", str(root / "data" / "playlists.json"))
     monkeypatch.setattr(time, "sleep", lambda s: None)
     f.root, f.film = root, str(film)
-    f.run = lambda: U.main(SLUG, str(film))  # one film_upload.yml run (upload.json is kept between runs)
+    import datetime as dt
+    clock = {"t": dt.datetime.now(dt.timezone.utc).replace(tzinfo=None, microsecond=0)}
+    monkeypatch.setattr(U, "_utc", lambda: clock["t"])
+
+    def run(later=0):  # one film_upload.yml run, `later` minutes on (upload.json is kept between runs)
+        clock["t"] += dt.timedelta(minutes=later)
+        return U.main(SLUG, str(film))
+    f.run = run
     return f
 
 
 def test_clean_upload(yt):
     out = yt.run()
+    assert yt.uploads == ["The Weekend App"] and not out.get("short_id") and out["short_upload_after"]
+    out = yt.run(later=59)  # started too early (a repeated run): still not
+    assert yt.uploads == ["The Weekend App"] and not out.get("short_id")
+    out = yt.run(later=20)
     assert yt.uploads == ["The Weekend App", "He built it in a weekend #shorts"]
     assert out["film_id"] == "vid1" and out["short_id"] == "vid2"
+    assert "short_upload_after" not in out and out["short_publish_at"] > out["public_at"]  # scheduled, a day later
     led = json.load(open(yt.root / "data" / "videos.json"))
     assert led["videos"][0]["youtube_id"] == "vid1"
     assert any(v["slug"] == SLUG + "-trailer" for v in led["videos"])
@@ -94,8 +106,9 @@ def test_labels_fail_after_film_id_never_uploads_twice(yt):
 
 def test_short_labels_fail_never_uploads_either_twice(yt):
     yt.fail_labels = {"vid2"}
+    yt.run()
     with pytest.raises(RuntimeError):
-        yt.run()
+        yt.run(later=80)
     yt.fail_labels = set()
     out = yt.run()
     assert yt.uploads == ["The Weekend App", "He built it in a weekend #shorts"]
@@ -104,8 +117,9 @@ def test_short_labels_fail_never_uploads_either_twice(yt):
 
 def test_short_upload_fails_before_id_retry_uploads_only_the_short(yt):
     yt.fail_upload = {"#shorts"}
+    yt.run()
     with pytest.raises(RuntimeError):
-        yt.run()
+        yt.run(later=80)
     yt.fail_upload = set()
     out = yt.run()
     assert yt.uploads == ["The Weekend App", "He built it in a weekend #shorts"]
@@ -132,7 +146,8 @@ def test_upload_reaches_youtube_but_zapier_times_out_is_never_uploaded_twice(yt,
     with pytest.raises(TimeoutError):
         yt.run()
     yt.write = real
-    out = yt.run()
+    yt.run()
+    out = yt.run(later=80)
     assert yt.uploads.count("The Weekend App") == 1
     assert out["film_id"] == "vid1" and "vid1" in yt.labels and out["short_id"] == "vid2"
 
@@ -157,6 +172,7 @@ def test_short_title_follows_the_short_that_was_made(yt):
     sbp.write_text(json.dumps(sb))
     (yt.root.parent / "film" / "short_source.txt").write_text("cut\n")  # its own Short failed: the clip went in
     yt.run()
+    yt.run(later=80)
     assert yt.uploads[1] == "He built it in a weekend #shorts"
 
 
@@ -167,6 +183,7 @@ def test_short_title_uses_its_own_script_and_survives_a_null_trailer(yt):
     sbp.write_text(json.dumps(sb))
     (yt.root.parent / "film" / "short_source.txt").write_text("own\n")
     yt.run()
+    yt.run(later=80)
     assert yt.uploads[1] == "She quit her job for one app #shorts"
 
 
