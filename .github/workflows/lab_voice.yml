@@ -12,6 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - run: sudo apt-get install -y -qq ffmpeg > /dev/null
       - run: pip install -q soundfile numpy openai-whisper --extra-index-url https://download.pytorch.org/whl/cpu
       - env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
         run: python lab/voice/act.py "$(cat lab/voice/voices)" 2>&1 | tee out.log; mkdir -p out; mv out.log out/; zip -qr a.zip out
