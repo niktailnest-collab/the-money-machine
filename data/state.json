@@ -435,23 +435,28 @@
     "2026-12-24T01:25:28Z research",
     "2026-12-24T01:27:40Z stopped",
     "2026-12-25T10:49:17Z doc_write",
-    "2026-12-25T11:34:49Z doc_write"
+    "2026-12-25T11:34:49Z doc_write",
+    "2026-12-25T11:53:16Z waiting_retry"
    ],
    "topic_urls": [
     "https://www.indiehackers.com/post/numbers/marc-lous-analytics-app-tracked-1-billion-in-sales-this-year-it-made-284k-1C4HMBsn3wQLNpAHfYxh",
     "https://unicorne.beehiiv.com/p/this-app-for-tesla-owners-makes-3k-month",
     "https://www.youtube.com/watch?v=wQ-Vdahoa0Q"
    ],
-   "step": "doc_write",
-   "since": "2026-12-25T11:34:49Z",
-   "run": 51778685045,
+   "step": "waiting_retry",
+   "since": "2026-12-25T11:53:16Z",
+   "run": null,
    "waiting": null,
    "deepened": true,
    "note": "sources too weak: where they are now (2025-2026), dated, from their own words or a reputable source",
    "notes": "",
    "look": "documentary",
    "auto_rewrites": 1,
-   "fails": 0
+   "fails": 0,
+   "quota_waits": 1,
+   "retry_at": "2026-12-25T17:53:18.710223Z",
+   "retry_step": "doc_write",
+   "quota_told": true
   },
   "ai-agent-driven-org-slack-ai-workforce": {
    "name": "Kenshi Arasaki",
