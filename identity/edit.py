@@ -13,15 +13,21 @@ for i, s in enumerate(S):
 open(WK + "/l.txt", "w").write("".join(f"file '{i:02d}.mp4'\n" for i in range(len(S)))); sh("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", 0, "-i", WK + "/l.txt", "-c", "copy", WK + "/pic.mp4")
 # ---- words: one place, two sizes, one way in
 fb, fs = ImageFont.truetype(F, T["statement_px"]), ImageFont.truetype(F, T["note_px"]); E = []
-def layer(draw):
-    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = Image.new("L", (W, H), 0); draw(ImageDraw.Draw(im), "#ffffff"); d2 = ImageDraw.Draw(sd); draw(d2, 255); k = np.array(sd.filter(ImageFilter.GaussianBlur(26))).astype("f4") / 255 * .62 + np.array(sd.filter(ImageFilter.GaussianBlur(5))).astype("f4") / 255 * .22; a = np.array(im).astype("f4") / 255; return a[..., :3], a[..., 3], np.clip(k, 0, .7)
+def under(t0, t1, box):
+    """How bright the picture is behind the words: ink on bright, white on dark."""
+    x0, y0, x1, y1 = box; o = []
+    for t in np.linspace(t0 + .15, t1 - .15, 4):
+        b = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.2f}", "-i", WK + "/pic.mp4", "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True).stdout; o.append(np.frombuffer(b, "u1").reshape(H, W)[y0:y1, x0:x1].mean())
+    return "#1a1b1d" if min(o) > 150 else "#ffffff"
+def layer(draw, col="#ffffff"):
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = Image.new("L", (W, H), 0); draw(ImageDraw.Draw(im), col); d2 = ImageDraw.Draw(sd); draw(d2, 255); k = (0 if col != "#ffffff" else 1) * np.array(sd.filter(ImageFilter.GaussianBlur(26))).astype("f4") / 255 * .62 + (0 if col != "#ffffff" else 1) * np.array(sd.filter(ImageFilter.GaussianBlur(5))).astype("f4") / 255 * .22; a = np.array(im).astype("f4") / 255; return a[..., :3], a[..., 3], np.clip(k, 0, .7)
 L = []
 for w in Q.get("words", []):
     ls = w["s"].split("|"); lh = T["statement_px"] * 1.02; y0 = H - T["statement_bottom_px"] - lh * (len(ls) - 1)
     L.append((w["t0"], w["t1"], layer(lambda d, c: [d.text((T["left_px"] - 6, y0 + i * lh), l, font=fb, fill=c, anchor="ls") for i, l in enumerate(ls)]))); E.append(dict(s=w["s"].replace("|", " "), t0=w["t0"], t1=w["t1"], px=T["statement_px"]))
-for w in Q.get("notes", []): L.append((w["t0"], w["t1"], layer(lambda d, c: d.text((T["left_px"], H - T["note_bottom_px"]), w["s"], font=fs, fill=c, anchor="ls")))); E.append(dict(s=w["s"], t0=w["t0"], t1=w["t1"], px=T["note_px"]))
+for w in Q.get("notes", []): L.append((w["t0"], w["t1"], layer(lambda d, c: d.text((T["left_px"], H - T["note_bottom_px"]), w["s"], font=fs, fill=c, anchor="ls"), under(w["t0"], w["t1"], (T["left_px"], H - T["note_bottom_px"] - 30, T["left_px"] + 640, H - T["note_bottom_px"] + 8))))); E.append(dict(s=w["s"], t0=w["t0"], t1=w["t1"], px=T["note_px"]))
 for s in S:
-    if s.get("label"): L.append((s["t0"], s["t1"], layer(lambda d, c: d.text((W - T["left_px"], H - T["note_bottom_px"]), s["label"], font=fs, fill=c, anchor="rs")), 1)); E.append(dict(s=s["label"], t0=s["t0"], t1=s["t1"], px=T["note_px"]))
+    if s.get("label"): L.append((s["t0"], s["t1"], layer(lambda d, c: d.text((W - T["left_px"], H - T["note_bottom_px"]), s["label"], font=fs, fill=c, anchor="rs"), under(s["t0"], s["t1"], (W - T["left_px"] - 300, H - T["note_bottom_px"] - 30, W - T["left_px"], H - T["note_bottom_px"] + 8))), 1)); E.append(dict(s=s["label"], t0=s["t0"], t1=s["t1"], px=T["note_px"]))
 r = subprocess.Popen(["ffmpeg", "-v", "error", "-i", WK + "/pic.mp4", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE); e = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-crf", "17", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-g", "48", WK + "/titled.mp4"], stdin=subprocess.PIPE); fi = Q.get("fade_in", .5)
 for k in range(N):
     b = r.stdout.read(W * H * 3)
