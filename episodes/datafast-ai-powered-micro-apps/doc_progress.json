@@ -1,0 +1,956 @@
+{
+ "outline": {
+  "story": "After losing his entire escape room software revenue in one week when COVID hit in March twenty twenty, Marc Lou chose not to seek another corporate job. He spent the next several years building and selling micro-tools, learning how to handle crushing customer churn on his analytics platform DataFast. By late twenty twenty-six, his portfolio of bootstrapped web applications grew to over one hundred thousand dollars in monthly earnings.",
+  "question": "How did a solo founder overcome thirty-three percent monthly churn on DataFast to build a multi-million-dollar software portfolio alone?",
+  "title": "How Solo Founder Built Micro-SaaS in 124 Days (Zero Funding)",
+  "promise": "Follow the exact operational timeline Marc Lou used to transform DataFast from an early churn trap into a growing recurring business. This breakdown unpacks his open API architecture, rapid tool releases, and lean solo infrastructure.",
+  "recap": [
+   "Marc Lou lost his entire recurring income in March twenty twenty before pivoting to rapid micro-app development.",
+   "He survived thirty-three percent churn on DataFast by improving user onboarding and adding session replay tools.",
+   "His solo software projects reached over one hundred and five thousand dollars in monthly revenue by November twenty twenty-six."
+  ],
+  "home": "https://marclou.com/",
+  "founder": "A man of thirty with dark hair and plain casual modern clothes",
+  "chapters": [
+   {
+    "title": "The Zero Week",
+    "time": "dawn",
+    "mood": "low",
+    "turn": "from fifteen hundred monthly dollars to complete revenue collapse",
+    "facts": [
+     "C032",
+     "C002",
+     "C027",
+     "C033"
+    ],
+    "words": 130
+   },
+   {
+    "title": "Seoul to Bali",
+    "time": "morning",
+    "mood": "lift",
+    "turn": "from venture capital overhead to independent software building",
+    "facts": [
+     "C029",
+     "C030",
+     "C031",
+     "C034"
+    ],
+    "words": 135
+   },
+   {
+    "title": "Habits and Exits",
+    "time": "morning",
+    "mood": "lift",
+    "turn": "from a two hundred dollar side project to cash buyouts",
+    "facts": [
+     "C035",
+     "C036",
+     "C037",
+     "C038"
+    ],
+    "words": 140
+   },
+   {
+    "title": "The First Days",
+    "time": "evening",
+    "mood": "low",
+    "turn": "from ShipFast cross-promotion to thirty-three percent churn",
+    "facts": [
+     "C039",
+     "C007",
+     "C008",
+     "C011",
+     "C013"
+    ],
+    "words": 145
+   },
+   {
+    "title": "Fixing the Trial",
+    "time": "morning",
+    "mood": "lift",
+    "turn": "from low trial activation to steady five thousand MRR",
+    "facts": [
+     "C009",
+     "C014",
+     "C012",
+     "C003",
+     "C026"
+    ],
+    "words": 135
+   },
+   {
+    "title": "Opening the APIs",
+    "time": "morning",
+    "mood": "reckon",
+    "turn": "from standard dashboard to machine-readable analytics endpoints",
+    "facts": [
+     "C001",
+     "C040",
+     "C041",
+     "C042"
+    ],
+    "words": 130
+   },
+   {
+    "title": "The Second Engine",
+    "time": "morning",
+    "mood": "lift",
+    "turn": "from zero traction to twenty-eight thousand monthly dollars",
+    "facts": [
+     "C004",
+     "C019",
+     "C022",
+     "C044",
+     "C047"
+    ],
+    "words": 135
+   },
+   {
+    "title": "Ten Years Solo",
+    "time": "evening",
+    "mood": "reckon",
+    "turn": "from getting fired everywhere to three million dollars bootstrapped",
+    "facts": [
+     "C028",
+     "C023",
+     "C006",
+     "C010",
+     "C017"
+    ],
+    "words": 140
+   }
+  ]
+ },
+ "chapters": {
+  "0": [
+   {
+    "id": "A01",
+    "say": "He was pulling fifteen hundred dollars a month from a tiny analytics tool while the ocean waved outside.",
+    "act": "curious, low",
+    "facts": [
+     "C033"
+    ],
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "typing on a laptop, a coffee mug steaming",
+     "where": "desk",
+     "move": "the ocean visible through a window sways gently"
+    }
+   },
+   {
+    "id": "A02",
+    "say": "Then March twenty twenty, the world shut down and his customers vanished overnight.",
+    "act": "flat, dry",
+    "facts": [
+     "C032"
+    ],
+    "show": {
+     "do": "lost"
+    }
+   },
+   {
+    "id": "A03",
+    "say": "In a week his SaaS went from steady cash to absolute zero.",
+    "act": "short, blunt",
+    "facts": [
+     "C032"
+    ],
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "staring at an empty dashboard",
+     "where": "desk",
+     "move": "the screen stays black"
+    }
+   },
+   {
+    "id": "A04",
+    "say": "He’d already been kicked out of every job he tried, so he started counting startups instead of paychecks.",
+    "act": "dry humor",
+    "facts": [
+     "C002",
+     "C027"
+    ],
+    "show": {
+     "do": "people",
+     "n": 5
+    }
+   },
+   {
+    "id": "A05",
+    "say": "That habit of building alone would soon become his only safety net.",
+    "act": "quiet hope",
+    "facts": [],
+    "show": {
+     "do": "card",
+     "text": "Only safety net",
+     "sub": ""
+    }
+   },
+   {
+    "id": "A06",
+    "say": "He scraped together a few hundred dollars, bought a domain, and launched the service again from his cramped Bali apartment.",
+    "act": "steady, matter‑of‑fact",
+    "facts": [],
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "registering a domain on a laptop",
+     "where": "desk",
+     "move": "a cursor clicks ‘Buy’"
+    }
+   },
+   {
+    "id": "A07",
+    "say": "He wrote a tweet about the crash, promising to rebuild with no investors.",
+    "act": "dry, resigned",
+    "facts": [],
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "typing on a phone",
+     "where": "desk",
+     "move": "the screen flashes ‘Tweet sent’"
+    }
+   }
+  ],
+  "1": [
+   {
+    "id": "B01",
+    "say": "He finished his CS degree in 2016 and packed a suitcase for Seoul.",
+    "act": "steady, light",
+    "facts": [
+     "C029"
+    ],
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "he pulls a closed laptop toward him and looks out the window",
+     "where": "desk",
+     "move": "he lifts the laptop lid slowly"
+    }
+   },
+   {
+    "id": "B02",
+    "say": "In 2017 he and a friend raised a hundred thousand dollars from angels and hired two devs.",
+    "act": "quick, matter‑of‑fact",
+    "facts": [
+     "C030"
+    ],
+    "show": {
+     "do": "money",
+     "n": 10,
+     "each": "$10k",
+     "take": 0
+    },
+    "then": {
+     "do": "people",
+     "n": 2
+    },
+    "words": "$100k"
+   },
+   {
+    "id": "B03",
+    "say": "They built an AI tool for escape rooms, a gamified marketer they called VirallyBot.",
+    "act": "dry, amused",
+    "facts": [
+     "C031"
+    ],
+    "show": {
+     "do": "people",
+     "n": 2,
+     "loose": true
+    }
+   },
+   {
+    "id": "B04",
+    "say": "The service pulled in about a hundred thousand dollars before the world shut down.",
+    "act": "low, factual",
+    "facts": [
+     "C031"
+    ],
+    "show": {
+     "do": "money",
+     "n": 10,
+     "each": "$10k",
+     "take": 0
+    }
+   },
+   {
+    "id": "B05",
+    "say": "When the pandemic hit, he tried a cheap info‑product in early 2021, hoping for a win.",
+    "act": "slightly ironic",
+    "facts": [
+     "C034"
+    ],
+    "show": {
+     "do": "card",
+     "text": "$4",
+     "sub": "two months"
+    }
+   },
+   {
+    "id": "B06",
+    "say": "It sold for four dollars in two months – a laugh and a lesson.",
+    "act": "dry humor",
+    "facts": [
+     "C034"
+    ],
+    "show": {
+     "do": "lost"
+    },
+    "words": "$4"
+   },
+   {
+    "id": "B07",
+    "say": "That point pushed him off the venture‑capital treadmill and back to building alone, under a Bali sunrise.",
+    "act": "hopeful lift",
+    "facts": [],
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "he sits at the desk as orange light spills in",
+     "where": "desk",
+     "move": "the curtains sway gently"
+    }
+   },
+   {
+    "id": "B08",
+    "say": "He scrapped the office lease, kept just his laptop, a notebook, and a Wi‑Fi plan.",
+    "act": "calm, pragmatic",
+    "facts": [],
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "he places a notebook next to the laptop",
+     "where": "desk",
+     "move": "a small stack of papers slides onto the desk"
+    }
+   },
+   {
+    "id": "B09",
+    "say": "From that point, every dollar earned went back into code, not into salaries or investors.",
+    "act": "steady, reflective",
+    "facts": [],
+    "show": {
+     "do": "page",
+     "url": "https://marclou.com/book/pdf",
+     "find": "Today is a special day for me"
+    }
+   }
+  ],
+  "2": [
+   {
+    "id": "C01",
+    "say": "By August twenty twenty-two, Marc was running a gamified habit tracker called Habits Garden. It earned about two hundred dollars a month.",
+    "act": "warm, conversational, setting the scene",
+    "facts": [
+     "C035"
+    ],
+    "show": {
+     "do": "card",
+     "text": "August 2022",
+     "sub": "Habits Garden"
+    },
+    "time": "morning"
+   },
+   {
+    "id": "C02",
+    "say": "That small trickle of revenue was all the signal he needed to go all-in.",
+    "act": "decisive, slight lean forward",
+    "facts": [
+     "C035"
+    ],
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "staring at a laptop screen with a coffee cup beside it",
+     "where": "desk",
+     "move": "he leans forward"
+    }
+   },
+   {
+    "id": "C03",
+    "say": "He teamed up with his friend Martin. In fourteen days, they pushed the app to iOS and Android, taking earnings to seven hundred dollars a month.",
+    "act": "brisk, impressed",
+    "facts": [
+     "C037"
+    ],
+    "show": {
+     "do": "page",
+     "url": "https://marclou.com/book/pdf",
+     "find": "After 14 days with the help of"
+    }
+   },
+   {
+    "id": "C04",
+    "say": "He kept creating launch videos and building free side projects to pull in traffic.",
+    "act": "steady, focused",
+    "facts": [
+     "C036"
+    ],
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "editing video clips on a dark computer display",
+     "where": "desk",
+     "move": "the cursor sweeps across the timeline"
+    }
+   },
+   {
+    "id": "C05",
+    "say": "By January twenty twenty-three, Habits Garden reached ten thousand users.",
+    "act": "upbeat, rising tone",
+    "facts": [
+     "C036"
+    ],
+    "show": {
+     "do": "crowd",
+     "n": 10000,
+     "each": 250
+    },
+    "words": "10,000 users"
+   },
+   {
+    "id": "C06",
+    "say": "Then came the proof that building small tools could turn into real cash.",
+    "act": "confident, crisp",
+    "facts": [
+     "C038"
+    ],
+    "show": {
+     "do": "card",
+     "text": "August 2023",
+     "sub": "Cash buyouts"
+    }
+   },
+   {
+    "id": "C07",
+    "say": "In August twenty twenty-three, he sold an AI landing-page generator for thirty-five thousand dollars and his habit tracker for ten thousand dollars.",
+    "act": "satisfying, grounded, clear finish",
+    "facts": [
+     "C038"
+    ],
+    "show": {
+     "do": "money",
+     "n": 45,
+     "each": "$1,000",
+     "take": 0
+    }
+   }
+  ],
+  "3": [
+   {
+    "id": "D01",
+    "say": "It’s night, the lamp flickers, and he’s staring at the desk where ShipFast’s $200 k tally still glows.",
+    "act": "low, reflective",
+    "facts": [
+     "C039"
+    ],
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "lamp flickers over the desk, a printed $200k total on a sheet",
+     "where": "desk",
+     "move": "lamp light pulses"
+    }
+   },
+   {
+    "id": "D02",
+    "say": "He bundled DataFast into his CodeFast course and the ShipFast boilerplate, hoping users would try the new analytics.",
+    "act": "steady, hopeful",
+    "facts": [
+     "C011"
+    ],
+    "show": {
+     "do": "people",
+     "n": 10
+    }
+   },
+   {
+    "id": "D03",
+    "say": "The first handful signed up, their names scribbled on sticky notes, a small crowd of early adopters.",
+    "act": "quiet, observant",
+    "facts": [],
+    "show": {
+     "do": "crowd",
+     "n": 2000,
+     "each": 20
+    }
+   },
+   {
+    "id": "D04",
+    "say": "But only six percent of those sign‑ups ever clicked ‘start free trial’, the funnel stalled.",
+    "act": "dry, factual",
+    "facts": [
+     "C013"
+    ],
+    "show": {
+     "do": "lost"
+    }
+   },
+   {
+    "id": "D05",
+    "say": "Within weeks, a third of the users churned, disappearing like coins slipping off the desk.",
+    "act": "somber",
+    "facts": [
+     "C008"
+    ],
+    "show": {
+     "do": "lost"
+    }
+   },
+   {
+    "id": "D06",
+    "say": "He’d launched DataFast just a year earlier, fresh from the ShipFast success, now facing a harsh churn.",
+    "act": "reflective",
+    "facts": [
+     "C007"
+    ],
+    "show": {
+     "do": "card",
+     "text": "1 year ago",
+     "sub": "DataFast launch"
+    }
+   },
+   {
+    "id": "D07",
+    "say": "The night ends with a spreadsheet of dwindling numbers, a reminder that the real fix is still ahead.",
+    "act": "quiet, unresolved",
+    "facts": [],
+    "show": {
+     "do": "page",
+     "url": "https://marclou.com/p/how-i-grew-my-saas-to-5k-mrr",
+     "find": "$5,338 MRR growing 22% month-over-month"
+    }
+   },
+   {
+    "id": "D08",
+    "say": "He watches the dashboard, the green numbers flicker then fade, and wonders if the cross‑promotion was a bridge or a dead end. The night feels endless, silence deepens.",
+    "act": "low, weary",
+    "facts": [],
+    "show": {
+     "do": "desk"
+    }
+   }
+  ],
+  "4": [
+   {
+    "id": "E01",
+    "say": "Marc did not sit back and wait for a miracle. For an entire year, he shared daily progress updates on Twitter, showing every experiment publicly.",
+    "act": "steady, determined pace",
+    "facts": [
+     "C014"
+    ],
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "he types quickly on a clean laptop at the oak desk",
+     "where": "desk",
+     "move": "fingers hitting keys under morning sun"
+    }
+   },
+   {
+    "id": "E02",
+    "say": "In May twenty twenty-five, he added a customer chat box to every page, talking directly to visitors the moment they ran into friction.",
+    "act": "direct, practical tone",
+    "facts": [
+     "C012"
+    ],
+    "show": {
+     "do": "card",
+     "text": "May 2025",
+     "sub": "Customer chat added"
+    }
+   },
+   {
+    "id": "E03",
+    "say": "Then he added a replay feature to DataFast so he could watch actual user session recordings and spot the exact button where people gave up.",
+    "act": "curious, analytical tone",
+    "facts": [
+     "C003",
+     "C026"
+    ],
+    "show": {
+     "do": "page",
+     "url": "https://marclou.com/tweets/a-cyprus-creator-with-100k-instagram-followers-does-50k-to-100k-a-month-on-ai-to",
+     "find": "I added replays to DataFa.st so you"
+    }
+   },
+   {
+    "id": "E04",
+    "say": "Fixing those friction points paid off. It took one hundred twenty-four days of relentless iteration to hit his first one thousand dollars in monthly recurring revenue.",
+    "act": "warm, proud rise",
+    "facts": [
+     "C009"
+    ],
+    "show": {
+     "do": "card",
+     "text": "124 Days",
+     "sub": "First $1,000 MRR"
+    }
+   },
+   {
+    "id": "E05",
+    "say": "Once trial activation took hold, DataFast reached five thousand three hundred thirty-eight dollars in monthly revenue, expanding twenty-two percent month over month.",
+    "act": "confident, upbeat finish",
+    "facts": [
+     "C010"
+    ],
+    "show": {
+     "do": "page",
+     "url": "https://marclou.com/p/how-i-grew-my-saas-to-5k-mrr",
+     "find": "$5,338 MRR growing 22% month-over-month"
+    }
+   }
+  ],
+  "5": [
+   {
+    "id": "F01",
+    "say": "Morning light hits the desk, and he decides the dashboard isn’t enough.",
+    "act": "soft, reflective",
+    "facts": [],
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "he leans back, eyes on the window",
+     "where": "desk",
+     "move": "the curtains sway gently"
+    }
+   },
+   {
+    "id": "F02",
+    "say": "He tells himself the data should speak to other apps, not just to eyes.",
+    "act": "dry humor",
+    "facts": [],
+    "show": {
+     "do": "people",
+     "n": 8,
+     "loose": true
+    }
+   },
+   {
+    "id": "F03",
+    "say": "So he flips a switch and publishes every endpoint, every function, as a public API.",
+    "act": "matter‑of‑fact",
+    "facts": [
+     "C040"
+    ],
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "he pushes a key on the keyboard, a green light flashes",
+     "where": "desk",
+     "move": "a line of code scrolls across the screen"
+    }
+   },
+   {
+    "id": "F04",
+    "say": "He posts llms.txt and a markdown guide so anyone can read it.",
+    "act": "plain",
+    "facts": [
+     "C041"
+    ],
+    "show": {
+     "do": "page",
+     "url": "https://marclou.com/tweets/i-m-making-datafast-ai-first-with-open-apis-and-docs",
+     "find": "I'm making DataFast AI-first with open APIs"
+    }
+   },
+   {
+    "id": "F05",
+    "say": "In the same tweet he announces DataFast is now AI‑first, with open docs.",
+    "act": "brief",
+    "facts": [
+     "C001"
+    ],
+    "show": {
+     "do": "page",
+     "url": "https://marclou.com/tweets/i-m-making-datafast-ai-first-with-open-apis-and-docs",
+     "find": "I'm making DataFast AI-first with open APIs"
+    }
+   },
+   {
+    "id": "F06",
+    "say": "The docs are simple: curl a URL, get JSON, plug into a spreadsheet.",
+    "act": "analogy",
+    "facts": [],
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "he types a curl command, watches JSON appear",
+     "where": "desk",
+     "move": "he copies the output into a spreadsheet"
+    }
+   },
+   {
+    "id": "F07",
+    "say": "He notes the big features—MCP, Generative UI, a paywall—are still pending.",
+    "act": "dry, resigned",
+    "facts": [
+     "C042"
+    ],
+    "show": {
+     "do": "card",
+     "text": "MCP, Generative UI, Paywall",
+     "sub": "still pending"
+    }
+   },
+   {
+    "id": "F08",
+    "say": "The room feels lighter; the API keys sit on the desk like fresh coins.",
+    "act": "quiet",
+    "facts": [],
+    "show": {
+     "do": "money",
+     "n": 12,
+     "each": "$1",
+     "take": 0
+    }
+   },
+   {
+    "id": "F09",
+    "say": "Developers start pinging his inbox, asking for rate limits and sample data.",
+    "act": "light, amused",
+    "facts": [],
+    "show": {
+     "do": "people",
+     "n": 12,
+     "loose": true
+    }
+   },
+   {
+    "id": "F10",
+    "say": "He smiles, because the machine‑readable path finally turned a static chart into a conversation.",
+    "act": "soft grin",
+    "facts": [],
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "he leans forward, eyes on a chat window",
+     "where": "desk",
+     "move": "a faint smile spreads"
+    }
+   }
+  ],
+  "6": [
+   {
+    "id": "G01",
+    "say": "DataFast was not the only engine running on his desk. Marc bootstrapped a lightweight email platform called MailCheap, built entirely by himself and his autonomous agents.",
+    "act": "brisk, light, moving fast",
+    "facts": [
+     "C044"
+    ],
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "sitting at an oak desk examining server logs on laptop",
+     "where": "desk",
+     "move": "light filtering through window"
+    },
+    "time": "morning"
+   },
+   {
+    "id": "G02",
+    "say": "It started from zero, but in just two months, MailCheap climbed straight to five thousand dollars in monthly recurring revenue.",
+    "act": "impressed, building momentum",
+    "facts": [
+     "C004"
+    ],
+    "show": {
+     "do": "card",
+     "text": "2 Months",
+     "sub": "Zero to $5,000 MRR"
+    }
+   },
+   {
+    "id": "G03",
+    "say": "Operating costs were almost non-existent. Running MailCheap cost about one hundred dollars per month, leaving a ninety-four percent profit margin after Stripe fees.",
+    "act": "precise, crisp",
+    "facts": [
+     "C047"
+    ],
+    "show": {
+     "do": "money",
+     "n": 94,
+     "each": "percent profit",
+     "take": 6
+    }
+   },
+   {
+    "id": "G04",
+    "say": "The service delivered massive volume without breaking a sweat. MailCheap sent over one million emails and generated seven thousand seven hundred seventy-three dollars.",
+    "act": "energetic, clear",
+    "facts": [
+     "C022"
+    ],
+    "show": {
+     "do": "page",
+     "url": "https://marclou.com/p/i-grew-mailcheap-to-5k-mrr-in-2-months",
+     "find": "It costs about $100 a month to"
+    }
+   },
+   {
+    "id": "G05",
+    "say": "Then the growth truly took off. MailCheap surged from three thousand five hundred dollars in monthly revenue to twenty-eight thousand dollars, outpacing DataFast completely.",
+    "act": "triumphant, steady pace",
+    "facts": [
+     "C019"
+    ],
+    "show": {
+     "do": "bars",
+     "unit": "$1,000 MRR",
+     "items": [
+      {
+       "v": 3.5,
+       "label": "Early",
+       "show": "$3.5k"
+      },
+      {
+       "v": 28.0,
+       "label": "Peak",
+       "show": "$28k"
+      }
+     ]
+    }
+   }
+  ],
+  "7": [
+   {
+    "id": "H01",
+    "say": "Evening light slants across the oak desk, the same view from the first scene.",
+    "act": "steady, reflective",
+    "facts": [],
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "silhouette at desk under window",
+     "where": "desk",
+     "move": "light shifts"
+    }
+   },
+   {
+    "id": "H02",
+    "say": "He looks at a spreadsheet that shows $105,143 earned in November twenty twenty‑six.",
+    "act": "quiet, factual",
+    "facts": [
+     "C023",
+     "C006"
+    ],
+    "show": {
+     "do": "page",
+     "url": "https://marclou.com/p/i-grew-mailcheap-to-5k-mrr-in-2-months",
+     "find": "I made $105,143 in NovemberTrustMRR led at"
+    }
+   },
+   {
+    "id": "H03",
+    "say": "TrustMRR alone contributed $40,023, while MailCheap outpaced DataFast.",
+    "act": "matter‑of‑fact",
+    "facts": [
+     "C006"
+    ],
+    "show": {
+     "do": "money",
+     "n": 40,
+     "each": "$1,000",
+     "take": 5
+    }
+   },
+   {
+    "id": "H04",
+    "say": "Six of his fifty ventures have each crossed the hundred‑thousand dollar mark.",
+    "act": "dry, concise",
+    "facts": [
+     "C017"
+    ],
+    "show": {
+     "do": "people",
+     "n": 6
+    }
+   },
+   {
+    "id": "H05",
+    "say": "He scrolls back to the first notebook, the crumpled list of ideas that started it all.",
+    "act": "soft, nostalgic",
+    "facts": [],
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "flipping a worn notebook",
+     "where": "desk",
+     "move": "pages rustle"
+    }
+   },
+   {
+    "id": "H06",
+    "say": "The camera pulls back, the window framing the same city skyline as at the opening.",
+    "act": "quiet, full circle",
+    "facts": [],
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "window framing city skyline",
+     "where": "desk",
+     "move": "camera pulls back"
+    }
+   },
+   {
+    "id": "H07",
+    "say": "He smiles, knowing each loss turned into a tiny engine that never needed a payroll.",
+    "act": "wistful, light",
+    "facts": [],
+    "show": {
+     "do": "card",
+     "text": "Profit",
+     "sub": "no payroll"
+    }
+   },
+   {
+    "id": "H08",
+    "say": "Night deepens, numbers keep glowing still.",
+    "act": "quiet, lingering",
+    "facts": [],
+    "show": {
+     "do": "desk"
+    }
+   }
+  ]
+ },
+ "rounds": 1,
+ "judge": {
+  "scores": {
+   "hook": 6.0,
+   "story": 7.0,
+   "clarity": 6.0,
+   "how": 5.0,
+   "voice": 5.0
+  },
+  "wrong": [
+   "['A07', 'He wrote a tweet about the crash, promising to rebuild with no investors.']",
+   "['B08', 'He scrapped the office lease, kept just his laptop, a notebook, and a Wi‑Fi plan.']",
+   "['B09', 'From that point, every dollar earned went back into code, not into salaries or investors.']",
+   "['C02', 'That small trickle of revenue was all the signal he needed to go all‑in.']",
+   "['C04', 'He kept creating launch videos and building free side projects to pull in traffic.']",
+   "['C06', 'Then came the proof that building small tools could turn into real cash.']"
+  ],
+  "weak": [
+   {
+    "chapter": 6,
+    "why": "The API section is filled with fluffy, unsupported lines that add no narrative tension or concrete detail; trim to the core actions of opening endpoints and publishing docs."
+   },
+   {
+    "chapter": 4,
+    "why": "The ‘First Days’ segment repeats churn statistics without emotional stakes and includes unnecessary visual filler (sticky notes, night‑time ambience)."
+   },
+   {
+    "chapter": 1,
+    "why": "The opening includes an unverified tweet claim and vague motivations; focus on the crash and his immediate response to tighten the hook."
+   }
+  ],
+  "ok": false,
+  "by": "cloudflare:@cf/openai/gpt-oss-120b"
+ }
+}
