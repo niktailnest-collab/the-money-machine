@@ -1,0 +1,15 @@
+name: Modern look - sample assets
+on:
+  push:
+    branches: [documentary-engine]
+    paths: ["modern/fetch/stock.py"]
+permissions: { contents: write }
+jobs:
+  stock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -q ffmpeg >/dev/null 2>&1; python3 modern/fetch/stock.py; cd out && zip -qr ../a.zip stock
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release create modern-stock-${{ github.run_number }} a.zip --prerelease --target documentary-engine -t "Modern look - footage previews" -n "Working files"

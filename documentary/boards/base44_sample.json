@@ -1,0 +1,635 @@
+{
+ "title": "Base44 - opening sample",
+ "lead": 0.7,
+ "tail": 3.3,
+ "texts": {
+  "N01": "June eighteenth, twenty twenty-five. Israel and Iran are at war. And a thirty-one-year-old programmer is selling his side project.",
+  "N02": "The price? Eighty million dollars. In cash.",
+  "N03": "The company is six months old. It has no investors. And he owns all of it.",
+  "N04": "What did he put in? About thirty thousand shekels of his own money. That's roughly eight and a half thousand dollars.",
+  "N05": "It was called Base forty-four. You typed what you wanted, in plain words, and it built you the app.",
+  "N06": "The first users were three close friends. Three weeks after launch, there were ten thousand.",
+  "N07": "He tried paying for attention. Ads. Influencers. A few thousand dollars, gone. Nothing came back.",
+  "N08": "So he just kept posting what he was building. And in May, after paying the A.I. bills, he shared one number. Profit for the month: a hundred and eighty-nine thousand dollars.",
+  "N09": "Now, the headlines said he did it alone. Not quite. Twenty-five million of that eighty was set aside for the small team he'd hired near the end.",
+  "N10": "And the buyer? Wix says that side project is now closing in on two hundred and fifty million dollars. A year.",
+  "N11": "So here's the question. Did he get out at the perfect moment? Or did he sell the best thing he ever built, way too early?"
+ },
+ "lines": [
+  [
+   "N01",
+   0
+  ],
+  [
+   "N02",
+   0.45
+  ],
+  [
+   "N03",
+   0.4
+  ],
+  [
+   "N04",
+   0.4
+  ],
+  [
+   "N05",
+   1.0
+  ],
+  [
+   "N06",
+   0.75
+  ],
+  [
+   "N07",
+   1.15
+  ],
+  [
+   "N08",
+   0.4
+  ],
+  [
+   "N09",
+   0.95
+  ],
+  [
+   "N10",
+   0.5
+  ],
+  [
+   "N11",
+   0.8
+  ]
+ ],
+ "scenes": [
+  {
+   "type": "footage",
+   "t0": 0,
+   "clips": [
+    {
+     "file": "press.mp4",
+     "dur": 3.32,
+     "tag": "Archive film: Spot News, 1937",
+     "from": 1.1
+    },
+    {
+     "file": "newsroom.mp4",
+     "dur": 2.18,
+     "z0": 1.12,
+     "z1": 1.03,
+     "tag": "Archive film: Spot News, 1937"
+    },
+    {
+     "file": "lamp.mp4",
+     "dur": 9,
+     "z0": 1.02,
+     "z1": 1.1,
+     "tag": "Archive film: Using the Bank, 1947"
+    }
+   ],
+   "src": "Source: Calcalist (CTech), 18 Jun 2025",
+   "srcAt": 6.4,
+   "text": [
+    {
+     "s": "18 June 2025",
+     "at": "N01:june",
+     "size": 190,
+     "dur": 0.9,
+     "out": "N01:israel-0.12"
+    },
+    {
+     "s": "Israel and Iran, at war",
+     "at": "N01:israel",
+     "size": 128,
+     "dur": 0.8,
+     "out": "N01:and#2-0.05"
+    },
+    {
+     "s": "31 years old",
+     "at": "N01:31",
+     "size": 170,
+     "dur": 0.5
+    }
+   ]
+  },
+  {
+   "type": "number",
+   "t0": "N02-0.2",
+   "value": "$80,000,000",
+   "at": "N02:80",
+   "label": "PURCHASE PRICE / BASE44 TO WIX",
+   "stamp": "Cash",
+   "stampAt": "N02:cash-0.12",
+   "src": "Source: TechCrunch, 18 Jun 2025"
+  },
+  {
+   "type": "ledger",
+   "t0": "N03-0.25",
+   "title": "THE COMPANY BEING SOLD",
+   "src": "Source: Calcalist, Globes, 18 Jun 2025",
+   "rows": [
+    {
+     "k": "AGE",
+     "v": "6 months",
+     "at": "N03:company",
+     "vAt": "N03:six|6"
+    },
+    {
+     "k": "OUTSIDE INVESTORS",
+     "v": "0",
+     "at": "N03:it",
+     "vAt": "N03:no"
+    },
+    {
+     "k": "OWNER",
+     "v": "Maor Shlomo",
+     "size": 112,
+     "at": "N03:and",
+     "vAt": "N03:owns",
+     "c": "var(--green)"
+    }
+   ]
+  },
+  {
+   "type": "footage",
+   "t0": "N04-0.25",
+   "clips": [
+    {
+     "file": "cash.mp4",
+     "dur": 9,
+     "tag": "Archive film: Using the Bank, 1947",
+     "from": 1.75
+    }
+   ]
+  },
+  {
+   "type": "scale",
+   "t0": "N04:about-0.1",
+   "pull": "N04:money+0.05",
+   "small": {
+    "n": 8500,
+    "v": "NIS 30,000",
+    "k": "HIS OWN MONEY IN<br>(ABOUT $8,500)"
+   },
+   "big": {
+    "n": 80000000,
+    "v": "$80M",
+    "k": "THE SALE"
+   },
+   "note": "his own money in,<br>drawn to scale",
+   "src": "Source: Globes, 18 Jun 2025"
+  },
+  {
+   "type": "machine",
+   "t0": "N05-0.2",
+   "title": "WHAT IT DID",
+   "name": "BASE44",
+   "prompt": "an app to run my yoga class",
+   "typeAt": "N05:you",
+   "typeDur": 1.5,
+   "feedAt": "N05:in#1",
+   "outAt": "N05:built-0.45",
+   "app": "yoga class",
+   "appRows": [
+    [
+     "Mon 7am",
+     "12 / 15"
+    ],
+    [
+     "Wed 6pm",
+     "15 / 15"
+    ],
+    [
+     "Sat 9am",
+     "8 / 15"
+    ]
+   ],
+   "foot": "Illustration, not a real screen"
+  },
+  {
+   "type": "crowd",
+   "t0": "N06-0.2",
+   "n": 10000,
+   "first": 3,
+   "firstLabel": "close friends",
+   "pull": "N06:friends+0.25",
+   "numAt": "N06:ten|10-0.05",
+   "label": "users, three weeks<br>after launch",
+   "src": "Source: Shlomo interview; TechCrunch, 18 Jun 2025"
+  },
+  {
+   "type": "ledger",
+   "t0": "N07-0.25",
+   "title": "WHAT HE PAID FOR ATTENTION",
+   "top": 300,
+   "step": 290,
+   "cam0": {
+    "rotationX": 16,
+    "rotationZ": -3.2,
+    "z": 230,
+    "x": -60,
+    "y": 90
+   },
+   "src": "Source: Shlomo, CEO Insider interview",
+   "rows": [
+    {
+     "k": "PAID ADS",
+     "v": "",
+     "at": "N07:ads",
+     "stamp": "No return",
+     "stampAt": "N07:gone",
+     "sx": 900,
+     "rot": -5
+    },
+    {
+     "k": "INFLUENCERS",
+     "v": "",
+     "at": "N07:influencers",
+     "stamp": "No return",
+     "stampAt": "N07:nothing",
+     "sx": 860,
+     "rot": 3
+    }
+   ]
+  },
+  {
+   "type": "footage",
+   "t0": "N08-0.2",
+   "clips": [
+    {
+     "file": "drum.mp4",
+     "dur": 9,
+     "tag": "Archive film: Spot News, 1937"
+    }
+   ],
+   "text": [
+    {
+     "s": "He kept posting",
+     "at": "N08:kept",
+     "size": 170,
+     "dur": 0.6
+    }
+   ]
+  },
+  {
+   "type": "tape",
+   "t0": "N08:and#1-0.25",
+   "lines": [
+    {
+     "k": "BASE44",
+     "v": "MAY 2025",
+     "at": "N08:may",
+     "b": 1
+    },
+    {
+     "k": "AI model bills",
+     "v": "paid",
+     "at": "N08:paying"
+    }
+   ],
+   "totalLabel": "PROFIT FOR THE MONTH",
+   "total": "$189,000",
+   "totalAt": "N08:189|hundred",
+   "src": "Source: Shlomo on LinkedIn, via TechCrunch"
+  },
+  {
+   "type": "footage",
+   "t0": "N09-0.25",
+   "clips": [
+    {
+     "file": "readers.mp4",
+     "dur": 1.75,
+     "tag": "Archive film: Spot News, 1937",
+     "from": 2.0
+    },
+    {
+     "file": "paper.mp4",
+     "dur": 9,
+     "tag": "Archive film: Spot News, 1937"
+    }
+   ],
+   "text": [
+    {
+     "s": "Alone? Not quite.",
+     "at": "N09:not",
+     "size": 170,
+     "dur": 0.4
+    }
+   ]
+  },
+  {
+   "type": "split",
+   "t0": "N09:25-0.62",
+   "title": "WHERE THE $80 MILLION WENT",
+   "total": {
+    "n": 80,
+    "v": "$80M"
+   },
+   "part": {
+    "n": 25,
+    "v": "$25M"
+   },
+   "at": "N09:25+0.25",
+   "noteAt": "N09:small",
+   "note": "Set aside to keep the team.<br>Six people, says Calcalist.<br>Eight, says TechCrunch.",
+   "src": "Source: TechCrunch, 18 Jun 2025"
+  },
+  {
+   "type": "footage",
+   "t0": "N10-0.25",
+   "clips": [
+    {
+     "file": "board.mp4",
+     "dur": 9,
+     "tag": "Archive film: Machine: Master or Slave?, 1941"
+    }
+   ]
+  },
+  {
+   "type": "plot",
+   "t0": "N10:wix-0.3",
+   "title": "BASE44, YEARLY RECURRING REVENUE, 2026",
+   "max": 265,
+   "pts": [
+    {
+     "x": 0.06,
+     "y": 100,
+     "k": "Mar",
+     "v": "$100M"
+    },
+    {
+     "x": 0.29,
+     "y": 150,
+     "k": "May",
+     "v": "$150M"
+    },
+    {
+     "x": 0.64,
+     "y": 200,
+     "k": "Aug",
+     "v": "$200M"
+    },
+    {
+     "x": 1,
+     "y": 250,
+     "k": "Nov",
+     "v": "~$250M"
+    }
+   ],
+   "ref": {
+    "y": 80,
+    "k": "What Wix paid up front: $80M",
+    "at": "N10:wix+0.35"
+   },
+   "drawAt": "N10:side",
+   "drawDur": 2.6,
+   "lastAt": "N10:250|two-0.1",
+   "src": "Source: Wix filings with the SEC, Nov 2026"
+  },
+  {
+   "type": "footage",
+   "t0": "N11-0.25",
+   "clips": [
+    {
+     "file": "vault.mp4",
+     "dur": 9,
+     "tag": "Archive film: Using the Bank, 1947"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "t0": "N11:did-0.3",
+   "opts": [
+    {
+     "s": "Perfect moment?",
+     "at": "N11:perfect-0.25"
+    },
+    {
+     "s": "Way too early?",
+     "at": "N11:way-0.5"
+    }
+   ]
+  },
+  {
+   "type": "title",
+   "t0": "N11$+0.75",
+   "clips": [
+    {
+     "file": "wheel.mp4",
+     "dur": 9
+    }
+   ]
+  }
+ ],
+ "music": [
+  {
+   "file": "tension",
+   "t0": 0,
+   "t1": "N04-0.2",
+   "db": -23
+  },
+  {
+   "file": "build",
+   "t0": "N04-0.4",
+   "t1": "N09",
+   "db": -22
+  },
+  {
+   "file": "climb",
+   "t0": "N09-0.5",
+   "t1": null,
+   "db": -21,
+   "fade": 1.6
+  }
+ ],
+ "sfx": [
+  {
+   "f": "keyboard/39e8de14",
+   "at": "N01:june",
+   "db": -26,
+   "len": 0.9
+  },
+  {
+   "f": "keyboard/39e8de14",
+   "at": "N01:israel",
+   "db": -26,
+   "len": 0.7
+  },
+  {
+   "f": "keyboard/39e8de14",
+   "at": "N01:31",
+   "db": -26,
+   "len": 0.6
+  },
+  {
+   "f": "paper/85f55895",
+   "at": "N02-0.2",
+   "db": -17,
+   "len": 0.7
+  },
+  {
+   "f": "keyboard/39e8de14",
+   "at": "N02:80",
+   "db": -20,
+   "len": 1.0
+  },
+  {
+   "f": "boom/427ca9d2",
+   "at": "N02:cash+0.04",
+   "db": -9,
+   "len": 1.2
+  },
+  {
+   "f": "paper/910aa4c0",
+   "at": "N03-0.25",
+   "db": -18,
+   "len": 0.7
+  },
+  {
+   "f": "click/69f154e0",
+   "at": "N03:six",
+   "db": -12
+  },
+  {
+   "f": "click/69f154e0",
+   "at": "N03:no",
+   "db": -12
+  },
+  {
+   "f": "click/69f154e0",
+   "at": "N03:owns",
+   "db": -12
+  },
+  {
+   "f": "whoosh/bf5f3ccf",
+   "at": "N04:money+0.55",
+   "db": -13
+  },
+  {
+   "f": "paper/85f55895",
+   "at": "N05-0.2",
+   "db": -18,
+   "len": 0.7
+  },
+  {
+   "f": "keyboard/39e8de14",
+   "at": "N05:you",
+   "db": -22,
+   "len": 1.5
+  },
+  {
+   "f": "paper/910aa4c0",
+   "at": "N05:in",
+   "db": -18,
+   "len": 1.0
+  },
+  {
+   "f": "click/69f154e0",
+   "at": "N05:built",
+   "db": -13
+  },
+  {
+   "f": "whoosh/bf5f3ccf",
+   "at": "N06:friends+0.95",
+   "db": -13
+  },
+  {
+   "f": "paper/85f55895",
+   "at": "N07-0.25",
+   "db": -18,
+   "len": 0.7
+  },
+  {
+   "f": "boom/6f38d44c",
+   "at": "N07:gone+0.17",
+   "db": -10,
+   "len": 0.9
+  },
+  {
+   "f": "boom/427ca9d2",
+   "at": "N07:nothing+0.17",
+   "db": -9,
+   "len": 1.0
+  },
+  {
+   "f": "keyboard/39e8de14",
+   "at": "N08:kept",
+   "db": -21,
+   "len": 1.6
+  },
+  {
+   "f": "paper/910aa4c0",
+   "at": "N08:and#1",
+   "db": -18,
+   "len": 0.7
+  },
+  {
+   "f": "click/69f154e0",
+   "at": "N08:paying",
+   "db": -15
+  },
+  {
+   "f": "click/69f154e0",
+   "at": "N08:bills",
+   "db": -15
+  },
+  {
+   "f": "boom/6f38d44c",
+   "at": "N08:189",
+   "db": -9,
+   "len": 1.2
+  },
+  {
+   "f": "paper/85f55895",
+   "at": "N09:25-0.62",
+   "db": -18,
+   "len": 0.7
+  },
+  {
+   "f": "click/69f154e0",
+   "at": "N09:25+0.25",
+   "db": -11
+  },
+  {
+   "f": "whoosh/bf5f3ccf",
+   "at": "N09:25+0.35",
+   "db": -17,
+   "len": 0.8
+  },
+  {
+   "f": "paper/910aa4c0",
+   "at": "N10:wix-0.3",
+   "db": -18,
+   "len": 0.7
+  },
+  {
+   "f": "boom/6f38d44c",
+   "at": "N10:250",
+   "db": -10,
+   "len": 1.2
+  },
+  {
+   "f": "paper/85f55895",
+   "at": "N11:did-0.3",
+   "db": -18,
+   "len": 0.7
+  },
+  {
+   "f": "click/69f154e0",
+   "at": "N11:perfect",
+   "db": -14
+  },
+  {
+   "f": "click/69f154e0",
+   "at": "N11:way",
+   "db": -14
+  },
+  {
+   "f": "boom/427ca9d2",
+   "at": "N11$+0.85",
+   "db": -8,
+   "len": 1.8
+  }
+ ]
+}

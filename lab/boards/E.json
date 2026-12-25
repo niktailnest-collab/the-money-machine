@@ -1,0 +1,153 @@
+{
+ "kit": "modern/kit",
+ "lead": 0.3,
+ "tail": 0.85,
+ "texts": {
+  "M04": "Here's how the money works. Customers pay every month. But every time they type something, an A.I. model has to do the work. And he pays for that.",
+  "M05": "So the business is whatever's left over. In May 2025, what was left over was a hundred and eighty-nine thousand dollars. In one month."
+ },
+ "theme": {
+  "accent": "#ff6a13",
+  "second": "#3d56e8"
+ },
+ "lines": [
+  [
+   "M04",
+   0
+  ],
+  [
+   "M05",
+   0.35
+  ]
+ ],
+ "score": [],
+ "title": "E",
+ "music": [
+  {
+   "file": "climb",
+   "t0": 0,
+   "t1": null,
+   "db": -20
+  }
+ ],
+ "sfx": [
+  {
+   "f": "coins/few",
+   "at": "M04:pay",
+   "db": -20
+  },
+  {
+   "f": "coins/few",
+   "at": "M04:month",
+   "db": -20
+  },
+  {
+   "f": "boom/6f38d44c",
+   "at": "M05:189",
+   "db": -13,
+   "len": 1.4
+  }
+ ],
+ "scenes": [
+  {
+   "type": "film",
+   "t0": 0,
+   "clips": [
+    {
+     "file": "windows.mp4",
+     "dur": 3.4,
+     "tag": "AI-generated illustration",
+     "z1": 1.0
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "t0": "M04:every#2-0.35",
+   "clips": [
+    {
+     "file": "hall.mp4",
+     "dur": 4,
+     "tag": "AI-generated illustration",
+     "z1": 1.0
+    }
+   ],
+   "text": [
+    {
+     "s": "AI does|the work",
+     "x": 700,
+     "y": 70,
+     "size": 120,
+     "c": "#141b2d",
+     "css": "width:520px;text-align:center;",
+     "at": "M04:ai"
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "t0": "M04:pays-0.3",
+   "clips": [
+    {
+     "file": "bill.mp4",
+     "dur": 6,
+     "tag": "AI-generated illustration",
+     "z1": 1.0
+    }
+   ],
+   "text": [
+    {
+     "s": "He pays.",
+     "x": 1010,
+     "y": 90,
+     "size": 150,
+     "at": "M04:pays",
+     "out": "M05-0.1"
+    },
+    {
+     "s": "What\u2019s left|is the business.",
+     "x": 1010,
+     "y": 90,
+     "size": 108,
+     "at": "M05:whatever"
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "t0": "M05:what#2-0.2",
+   "clips": [
+    {
+     "file": "morning.mp4",
+     "dur": 5.4,
+     "tag": "AI-generated illustration",
+     "z1": 1.0
+    }
+   ],
+   "text": [
+    {
+     "s": "$189,000",
+     "x": 222,
+     "y": 70,
+     "size": 200,
+     "c": "#141b2d",
+     "at": "M05:189"
+    },
+    {
+     "s": "May 2025",
+     "x": 232,
+     "y": 268,
+     "size": 88,
+     "c": "#e25500",
+     "at": "M05:one"
+    }
+   ],
+   "src": [
+    {
+     "s": "Source: Maor Shlomo on LinkedIn, via TechCrunch",
+     "at": "M05:one"
+    }
+   ]
+  }
+ ]
+}

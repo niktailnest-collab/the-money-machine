@@ -1,0 +1,22 @@
+name: Modern look - narration test
+on:
+  push:
+    branches: [documentary-engine]
+    paths: ["modern/fetch/voice.py", "modern/fetch/lines.json"]
+permissions: { contents: write }
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy: { fail-fast: false, matrix: { who: [him, her] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get install -y -q ffmpeg sox >/dev/null 2>&1
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts openai-whisper soundfile
+          python modern/fetch/voice.py ${{ matrix.who }}; cd out && zip -qr ../v.zip voice
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release create modern-voice-${{ matrix.who }}-${{ github.run_number }} v.zip --prerelease --target documentary-engine -t "Modern look - narration ${{ matrix.who }}" -n "Working files"

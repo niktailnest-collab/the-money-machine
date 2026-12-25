@@ -1,0 +1,51 @@
+{
+ "script": [
+  {
+   "id": "M01",
+   "text": "This is a text box. You type what you want, and it builds you the app.",
+   "seconds": 3.5
+  },
+  {
+   "id": "M02",
+   "text": "So someone who runs a yoga studio can describe a booking system, and just, get one.",
+   "seconds": 4.5
+  },
+  {
+   "id": "M03",
+   "text": "The company behind it started as one guy's side project. Maor Shlomo. No investors. AI helped him write the code, run the marketing, and answer the support tickets.",
+   "seconds": 10.6
+  },
+  {
+   "id": "M04",
+   "text": "Here's how the money works. Customers pay every month. But every time they type something, an AI model has to do the work. And he pays for that.",
+   "seconds": 8.3
+  },
+  {
+   "id": "M05",
+   "text": "So the business is whatever's left over. In May 2025, what was left over was a hundred and eighty-nine thousand dollars. In one month.",
+   "seconds": 8.4
+  },
+  {
+   "id": "M06",
+   "text": "The next month, Wix bought the company. Eighty million dollars, in cash.",
+   "seconds": 4.4
+  },
+  {
+   "id": "M07",
+   "text": "And today? Wix puts it at close to two hundred and fifty million dollars a year.",
+   "seconds": 4.5
+  },
+  {
+   "id": "M08",
+   "text": "That's the headline version. The real one has a launch that got fifteen users, money burned on ads, and mornings when he wasn't sure it was worth it.",
+   "seconds": 8.2
+  }
+ ],
+ "facts": "Base44 (AI app builder) founded early 2025 by Maor Shlomo in Israel, his own money, no investors. Profit $189,000 in May 2025 after AI costs (his LinkedIn post, reported by TechCrunch). Sold to Wix, announced 18 June 2025, $80 million cash (TechCrunch, Calcalist, Globes); 6 to 8 staff at sale. Yearly recurring revenue under Wix: $100 million March 2026, $150 million May 2026, $200 million August 2026, about $250 million November 2026 (Wix filings). First Product Hunt launch: about 15 users; a few thousand dollars of ads with no return (his interviews).",
+ "names": [
+  "Maor Shlomo",
+  "Shlomo",
+  "Wix"
+ ],
+ "recent": []
+}

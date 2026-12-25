@@ -1,0 +1,91 @@
+{
+ "kit": "modern/kit",
+ "lead": 0.3,
+ "tail": 0.85,
+ "texts": {
+  "M04": "Here's how the money works. Customers pay every month. But every time they type something, an A.I. model has to do the work. And he pays for that.",
+  "M05": "So the business is whatever's left over. In May 2025, what was left over was a hundred and eighty-nine thousand dollars. In one month."
+ },
+ "theme": {
+  "accent": "#ff6a13",
+  "second": "#3d56e8"
+ },
+ "lines": [
+  [
+   "M04",
+   0
+  ],
+  [
+   "M05",
+   0.35
+  ]
+ ],
+ "score": [],
+ "title": "C",
+ "music": [
+  {
+   "file": "lift",
+   "t0": 0,
+   "t1": null,
+   "db": -21
+  }
+ ],
+ "sfx": [
+  {
+   "f": "boom/6f38d44c",
+   "at": "M05:189",
+   "db": -12,
+   "len": 1.4
+  }
+ ],
+ "scenes": [
+  {
+   "type": "film",
+   "t0": 0,
+   "clips": [
+    {
+     "file": "c1.mp4",
+     "dur": 3.4,
+     "tag": "Stock footage",
+     "z1": 1.0
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "t0": "M04:every#2-0.35",
+   "clips": [
+    {
+     "file": "c2.mp4",
+     "dur": 5,
+     "tag": "Stock footage",
+     "z1": 1.0
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "t0": "M05-0.2",
+   "clips": [
+    {
+     "file": "c3.mp4",
+     "dur": 4.1,
+     "tag": "Stock footage",
+     "z1": 1.0
+    },
+    {
+     "file": "c4.mp4",
+     "dur": 4,
+     "tag": "Stock footage: Austin, Texas",
+     "z1": 1.0
+    }
+   ],
+   "src": [
+    {
+     "s": "Profit, May 2025. Source: Maor Shlomo on LinkedIn, via TechCrunch",
+     "at": "M05:one"
+    }
+   ]
+  }
+ ]
+}

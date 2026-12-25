@@ -1,0 +1,21 @@
+"""A second pair of eyes and ears: a reviewer model watches the finished cut with no background. python3 identity/critic.py FILM.mp4 OUT.json"""
+import base64, difflib, json, os, re, sys, time, urllib.request, urllib.error
+Q = """You are a strict supervising editor of premium business documentaries. You have never seen this project. Watch and LISTEN to this short sequence as one continuous film. Do not be kind; a false pass wastes money. Some pictures are deliberately miniature paper figures on a desk. The release date is January 2027, and small labels naming AI-made pictures are required by the channel's honesty rule: do not list either as a fault.
+Return JSON: {"transcript": exact words spoken, "same_voice_throughout": bool, "voice_emotion_0_10": n, "voice_notes": str, "music_balance": str, "sound_sync_problems": [{"t": sec, "problem": str}], "one_production_0_10": n, "shots_that_do_not_belong": [{"t": sec, "why": str}], "cuts_that_jar": [{"t": sec, "why": str}], "visible_defects": [{"t": sec, "what": str}], "text_problems": [{"t": sec, "what": str}], "works_best": [{"t": sec, "what": str}], "dull_moments": [{"t": sec, "why": str}], "polish_0_10": n, "three_most_important_fixes": [str]}"""
+b = dict(contents=[dict(parts=[dict(inline_data=dict(mime_type="video/mp4", data=base64.b64encode(open(sys.argv[1], "rb").read()).decode()), video_metadata=dict(fps=6)), dict(text=Q)])], generationConfig=dict(responseMimeType="application/json", temperature=0))
+R = []
+for k in range(14):
+    for m in ("gemini-flash-latest", "gemini-flash-lite-latest"):
+        try:
+            r = urllib.request.urlopen(urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", json.dumps(b).encode(), {"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]}), timeout=150); o = json.load(r); R.append(dict(model=o.get("modelVersion", m), review=json.loads(o["candidates"][0]["content"]["parts"][-1]["text"]))); print(m, "ok", flush=True)
+        except urllib.error.HTTPError as e: print(m, e.code, e.read()[:200], flush=True)
+        except Exception as e: print(m, str(e)[:200], flush=True)
+        if len(R) == 2: break
+    if len(R) == 2: break
+    time.sleep(30)
+SC = os.path.join(os.path.dirname(sys.argv[1]), "script.txt")
+if os.path.exists(SC):  # every word of the script must be heard: a cut or a mix can swallow one
+    NUM = {"15": "fifteen", "10000": "ten thousand", "3": "three"}; w = lambda t: [y for x in re.sub(r"[^a-z0-9' ]", " ", t.lower().replace("\u2019", "'").replace(",000", "000")).split() for y in NUM.get(x.strip("'"), x.strip("'")).split()]
+    for r in R:
+        a, b = w(open(SC).read()), w(r["review"]["transcript"]); r["words_not_heard"] = [" ".join(a[i:j]) for t, i, j, _, _ in difflib.SequenceMatcher(None, a, b, False).get_opcodes() if t in ("delete", "replace")]; print("not heard:", r["words_not_heard"], flush=True)
+json.dump(R, open(sys.argv[2], "w"), indent=1)

@@ -1,0 +1,26 @@
+name: Style lab - stills on Kaggle
+on:
+  push:
+    branches: [documentary-engine]
+    paths: ["lab/kaggle/stills/**"]
+permissions: { contents: write }
+env: { KAGGLE_USERNAME: "${{ secrets.KAGGLE_USERNAME }}", KAGGLE_KEY: "${{ secrets.KAGGLE_KEY }}" }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q kaggle
+      - name: Start
+        run: |
+          mkdir push && cp lab/kaggle/stills/run.py push/
+          cat > push/kernel-metadata.json <<META
+          {"id": "${KAGGLE_USERNAME}/mm-lab-stills", "title": "mm-lab-stills", "code_file": "run.py", "language": "python", "kernel_type": "script", "is_private": true,
+           "enable_gpu": true, "enable_internet": true, "machine_shape": "NvidiaTeslaT4", "dataset_sources": [], "kernel_sources": [], "competition_sources": []}
+          META
+          kaggle kernels push -p push
+      - run: bash .github/kaggle_wait.sh mm-lab-stills 180
+      - run: mkdir -p out && python kaggle/fetch_out.py "${KAGGLE_USERNAME}/mm-lab-stills" out || true; tail -c 6000 out/*.log || true; zip -qr a.zip out
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release create lab-stills-${{ github.run_number }} a.zip --prerelease --target documentary-engine -t "Style lab - stills" -n "Working files"

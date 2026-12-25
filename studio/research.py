@@ -204,7 +204,12 @@ def gather(name, product, max_primary=18, max_reputable=8, max_other=3):
             return False
         # it must be about THIS person's story: the product is named (a surname alone matched a different
         # "Tony Dinh" talking about home loans), unless it is their own site or their own HN history
-        about = prod in squash(text[:60000]) or (tier == "primary" and squash(name) in squash(text[:60000]))
+        body = squash(text[:60000])
+        about = prod in body or (tier == "primary" and squash(name) in body)
+        # a small site must also name the person: a blog about someone else's apps made WITH the product put that
+        # stranger's revenue into Base44's file (24 Dec 2026)
+        if tier == "other" and squash(name.split()[-1]) not in body:
+            about = False
         if len(text) > 600 and mostly_english(text) and about and url not in pages:
             pages[url] = {"text": text, "tier": tier}
             return True
@@ -436,6 +441,14 @@ def sheets(name, product, claims, budget_chars=18000):
     return out
 
 
+MONEY = re.compile(r"[$€£₹]\s?\d|\b\d[\d,.]*\s?(?:k|m|million|billion|thousand)?\s?(?:dollars|euros|usd|mrr|arr)\b|"
+                   r"\b(?:revenue|mrr|arr|income|profit|sales)\b[^.]*\d", re.I)
+# where someone stands today: a figure, or an event that changed their situation (sold, acquired, hired, shut down).
+# Plain titles ("Roadmap for 2027") are not a status.
+STATUS = re.compile(r"\d[\d,.]*\s?[km+]?\s?(?:million\s)?(?:users|customers|subscribers|people|employees|downloads)|"
+                    r"\b(?:acquire[sd]?|acquisition|sold|shut down|hired|profitable|earn(?:s|ed)|revenue|customers)\b", re.I)
+
+
 def coverage(res):
     """What a 15-minute 'exactly how they did it' film needs. Returns the list of gaps (empty = ready to write)."""
     cl = [c for c in res["claims"] if c.get("strong")]
@@ -443,9 +456,9 @@ def coverage(res):
     gaps = []
     if sum(c.get("phase") == "before" for c in cl) < 3:
         gaps.append("who they were before (job, situation, money) - at least 3 solid facts")
-    money = [c for c in cl if c.get("kind") in ("number", "cost") and re.search(r"\$|€|£|revenue|mrr|arr|income|"
-                                                                              r"sales|profit", c["claim"], re.I)
-             and (c.get("date") or c.get("page_date"))]
+    # judged by what the fact says, not by the label the extractor gave it: "$1 million ARR three weeks after launch"
+    # is a money fact even when it is filed as an "event"
+    money = [c for c in cl if MONEY.search(c["claim"]) and (c.get("date") or c.get("page_date"))]
     if len(money) < 3:
         gaps.append("a dated money series (revenue / MRR / sales at several points in time)")
     steps = sum(len(sh.get(p, {}).get("steps", [])) for p in ("build", "first_product", "launch"))
@@ -461,9 +474,8 @@ def coverage(res):
     def recent(c):
         d = c.get("date") or c.get("page_date") or ""
         return d[:4].isdigit() and int(d[:4]) >= yr - 1
-    if not any(c.get("phase") == "now" and recent(c) and c["source"] in ("primary", "reputable")
-               and re.search(r"revenue|mrr|users|customers|subscribers|team|sold|still|now|today|run", c["claim"], re.I)
-               for c in cl):
+    if not any(c.get("phase") in ("now", "growth", "launch") and recent(c) and c["source"] in ("primary", "reputable")
+               and (MONEY.search(c["claim"]) or STATUS.search(c["claim"])) for c in cl):
         gaps.append(f"where they are now ({yr - 1}-{yr}), dated, from their own words or a reputable source")
     if sum(1 for c in res["claims"] if c["source"] == "primary") < 15:
         gaps.append("too few facts from their own words (fewer than 15 primary facts)")

@@ -1,0 +1,535 @@
+{
+ "title": "Base44 - modern sample",
+ "kit": "modern/kit",
+ "lead": 0.5,
+ "tail": 3.9,
+ "texts": {
+  "M01": "This is a text box. You type what you want, and it builds you the app.",
+  "M02": "So someone who runs a yoga studio can describe a booking system, and just, get one.",
+  "M03": "The company behind it started as one guy's side project. Maor Shlomo. No investors. A.I. helped him write the code, run the marketing, and answer the support tickets.",
+  "M04": "Here's how the money works. Customers pay every month. But every time they type something, an A.I. model has to do the work. And he pays for that.",
+  "M05": "So the business is whatever's left over. In May 2025, what was left over was a hundred and eighty-nine thousand dollars. In one month.",
+  "M06": "The next month, Wix bought the company. Eighty million dollars, in cash.",
+  "M07": "And today? Wix puts it at close to two hundred and fifty million dollars a year.",
+  "M08": "That's the headline version. The real one has a launch that got fifteen users, money burned on ads, and mornings when he wasn't sure it was worth it."
+ },
+ "theme": {
+  "accent": "#ff6a13",
+  "second": "#3d56e8"
+ },
+ "lines": [
+  [
+   "M01",
+   0
+  ],
+  [
+   "M02",
+   0.55
+  ],
+  [
+   "M03",
+   0.35
+  ],
+  [
+   "M04",
+   0.5
+  ],
+  [
+   "M05",
+   0.35
+  ],
+  [
+   "M06",
+   0.9
+  ],
+  [
+   "M07",
+   0.45
+  ],
+  [
+   "M08",
+   0.75
+  ]
+ ],
+ "scenes": [
+  {
+   "type": "prompt",
+   "t0": 0,
+   "typeAt": "M01:type-0.25",
+   "typeDur": 2.1,
+   "pull": "M01:builds|build-0.35"
+  },
+  {
+   "type": "film",
+   "t0": "M02-0.25",
+   "clips": [
+    {
+     "file": "owner.mp4",
+     "dur": 2.62,
+     "ai": 1,
+     "z0": 1.0,
+     "z1": 1.03
+    },
+    {
+     "file": "tablet.mp4",
+     "dur": 9,
+     "ai": 1,
+     "z0": 1.02,
+     "z1": 1.05
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "t0": "M03-0.2",
+   "clips": [
+    {
+     "file": "desk.mp4",
+     "dur": 9,
+     "ai": 1,
+     "z0": 1.06,
+     "z1": 1.0
+    }
+   ]
+  },
+  {
+   "type": "press",
+   "t0": "M03:mar-0.25",
+   "wins": [
+    {
+     "img": "ct.png",
+     "iw": 630,
+     "k": 2.55,
+     "cx": 0,
+     "cy": 0,
+     "x": 157,
+     "y": 66,
+     "w": 1606,
+     "h": 848,
+     "marks": [
+      {
+       "x": 123,
+       "y": 230,
+       "w": 128,
+       "h": 23,
+       "at": "M03:mar+0.05",
+       "c": "#ffb27f"
+      },
+      {
+       "x": 280,
+       "y": 280,
+       "w": 312,
+       "h": 23,
+       "at": "M03:no-0.05",
+       "c": "#ffb27f"
+      }
+     ]
+    }
+   ],
+   "cam": [
+    {
+     "scale": 1.16,
+     "x": 60,
+     "y": -60,
+     "rotationY": -7,
+     "rotationX": 4
+    },
+    {
+     "scale": 1.0,
+     "x": 0,
+     "y": 0,
+     "rotationY": 2,
+     "rotationX": 1,
+     "at": "M03:mar-0.25",
+     "until": "M03:ai",
+     "ease": "sine.out"
+    }
+   ]
+  },
+  {
+   "type": "split",
+   "t0": "M03:ai-0.2",
+   "head": "One person, with AI, covered",
+   "clips": [
+    {
+     "file": "hands.mp4",
+     "dur": 9,
+     "tag": "Stock footage"
+    }
+   ],
+   "rows": [
+    {
+     "s": "Code",
+     "at": "M03:code"
+    },
+    {
+     "s": "Marketing",
+     "at": "M03:marketing"
+    },
+    {
+     "s": "Support",
+     "at": "M03:support"
+    }
+   ]
+  },
+  {
+   "type": "model",
+   "t0": "M04-0.25",
+   "clips": [
+    {
+     "file": "system.mp4",
+     "dur": 9
+    }
+   ],
+   "num": {
+    "s": "$189,000",
+    "at": "M05:189|hundred-0.05",
+    "note": "left over in one month, after the AI bills",
+    "noteAt": "M05:in#2"
+   }
+  },
+  {
+   "type": "press",
+   "t0": "M06-0.3",
+   "wins": [
+    {
+     "img": "tc.png",
+     "iw": 912,
+     "k": 1.72,
+     "cx": 0,
+     "cy": 0,
+     "x": 176,
+     "y": 112,
+     "w": 1568,
+     "h": 693,
+     "marks": [
+      {
+       "x": 110,
+       "y": 246,
+       "w": 206,
+       "h": 6,
+       "at": "M06:80|eighty",
+       "c": "#fff",
+       "mix": "normal"
+      }
+     ]
+    }
+   ],
+   "cam": [
+    {
+     "scale": 2.0,
+     "x": 640,
+     "y": -60,
+     "rotationY": 12,
+     "rotationX": 5
+    },
+    {
+     "scale": 1.0,
+     "x": 0,
+     "y": 0,
+     "rotationY": 0,
+     "rotationX": 0,
+     "at": "M06-0.3",
+     "dur": 2.1,
+     "ease": "power3.out"
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "t0": "M07-0.3",
+   "clips": [
+    {
+     "file": "office.mp4",
+     "dur": 9,
+     "tag": "Stock footage",
+     "z0": 1.0,
+     "z1": 1.05
+    }
+   ]
+  },
+  {
+   "type": "growth",
+   "t0": "M07:wix-0.2",
+   "title": "Base44 yearly recurring revenue, next to what Wix first paid",
+   "max": 268,
+   "bars": [
+    {
+     "n": 80,
+     "v": "$80M",
+     "k": "Price, Jun 2025",
+     "at": "M07:wix-0.1"
+    },
+    {
+     "n": 100,
+     "v": "$100M",
+     "k": "Mar 2026",
+     "at": "M07:wix+0.1"
+    },
+    {
+     "n": 150,
+     "v": "$150M",
+     "k": "May 2026",
+     "at": "M07:wix+0.35"
+    },
+    {
+     "n": 200,
+     "v": "$200M",
+     "k": "Aug 2026",
+     "at": "M07:wix+0.6"
+    },
+    {
+     "n": 250,
+     "v": "~$250M",
+     "k": "Nov 2026",
+     "at": "M07:250|two-0.1"
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "t0": "M08-0.3",
+   "shade": "linear-gradient(180deg,rgba(10,12,16,.05) 40%,rgba(10,12,16,.62))",
+   "clips": [
+    {
+     "file": "night.mp4",
+     "dur": 2.75,
+     "ai": 1,
+     "z0": 1.0,
+     "z1": 1.03
+    },
+    {
+     "file": "balcony.mp4",
+     "dur": 9,
+     "ai": 1,
+     "z0": 1.0,
+     "z1": 1.05
+    }
+   ],
+   "text": [
+    {
+     "s": "First launch: about 15 users",
+     "at": "M08:15|fifteen-0.15",
+     "y": 720,
+     "size": 104
+    },
+    {
+     "s": "Ads: a few thousand dollars, no return",
+     "at": "M08:money-0.1",
+     "y": 850,
+     "size": 84
+    }
+   ]
+  },
+  {
+   "type": "quote",
+   "t0": "M08:mornings-0.2",
+   "s": "“Is it really|worth it or not?”",
+   "at": "M08:wasn+0.1",
+   "size": 230,
+   "ny": 790,
+   "note": "Maor Shlomo, on building it alone",
+   "noteAt": "M08:worth"
+  },
+  {
+   "type": "title",
+   "t0": "M08$+1.55"
+  }
+ ],
+ "score": {
+  "t0": "M03-0.1",
+  "t1": "M08$+1.55",
+  "cells": [
+   {
+    "k": "Date",
+    "w": 330,
+    "v": [
+     {
+      "s": "Early 2025"
+     },
+     {
+      "s": "May 2025",
+      "at": "M05:may"
+     },
+     {
+      "s": "June 2025",
+      "at": "M06-0.1"
+     },
+     {
+      "s": "Nov 2026",
+      "at": "M07:today"
+     },
+     {
+      "s": "Early 2025",
+      "at": "M08-0.2"
+     }
+    ]
+   },
+   {
+    "k": "Team",
+    "w": 250,
+    "v": [
+     {
+      "s": "1"
+     },
+     {
+      "s": "Under 10",
+      "at": "M05:may"
+     },
+     {
+      "s": "6 to 8",
+      "at": "M06-0.1"
+     },
+     {
+      "s": "About 300",
+      "at": "M07:today"
+     },
+     {
+      "s": "1",
+      "at": "M08-0.2"
+     }
+    ]
+   },
+   {
+    "k": "Money",
+    "w": 640,
+    "v": [
+     {
+      "s": "His own savings"
+     },
+     {
+      "s": "$189,000 profit in a month",
+      "at": "M05:189|hundred",
+      "c": "var(--accent)"
+     },
+     {
+      "s": "Sold for $80M",
+      "at": "M06:80|eighty",
+      "c": "var(--accent)"
+     },
+     {
+      "s": "~$250M a year",
+      "at": "M07:250|two",
+      "c": "var(--accent)"
+     },
+     {
+      "s": "His own savings",
+      "at": "M08-0.2"
+     }
+    ]
+   },
+   {
+    "k": "Source",
+    "w": 700,
+    "src": 1,
+    "v": [
+     {
+      "s": "Calcalist, 18 Jun 2025"
+     },
+     {
+      "s": "Shlomo on LinkedIn, via TechCrunch",
+      "at": "M05-0.1"
+     },
+     {
+      "s": "TechCrunch, 18 Jun 2025",
+      "at": "M06-0.1"
+     },
+     {
+      "s": "Wix filings, Nov 2026",
+      "at": "M07-0.1"
+     },
+     {
+      "s": "Shlomo, CEO Insider and podcast interviews",
+      "at": "M08-0.2"
+     }
+    ]
+   }
+  ]
+ },
+ "music": [
+  {
+   "file": "lift",
+   "t0": 0,
+   "t1": "M04-0.2",
+   "db": -23
+  },
+  {
+   "file": "hype",
+   "t0": "M04-0.5",
+   "t1": "M08-0.2",
+   "db": -23
+  },
+  {
+   "file": "low",
+   "t0": "M08-0.6",
+   "t1": null,
+   "db": -22,
+   "fade": 1.4
+  }
+ ],
+ "sfx": [
+  {
+   "f": "keyboard/911f6234",
+   "at": "M01:type-0.2",
+   "db": -20,
+   "len": 1.9
+  },
+  {
+   "f": "whoosh/bf5f3ccf",
+   "at": "M01:builds|build-0.1",
+   "db": -17
+  },
+  {
+   "f": "whoosh/26ab3948",
+   "at": "M03:mar-0.25",
+   "db": -19
+  },
+  {
+   "f": "whoosh/34ba7605",
+   "at": "M03:ai-0.2",
+   "db": -19
+  },
+  {
+   "f": "click/69f154e0",
+   "at": "M03:code",
+   "db": -14
+  },
+  {
+   "f": "click/69f154e0",
+   "at": "M03:marketing",
+   "db": -14
+  },
+  {
+   "f": "click/69f154e0",
+   "at": "M03:support",
+   "db": -14
+  },
+  {
+   "f": "boom/6f38d44c",
+   "at": "M05:189|hundred",
+   "db": -11,
+   "len": 1.4
+  },
+  {
+   "f": "whoosh/cb134a30",
+   "at": "M06-0.3",
+   "db": -17
+  },
+  {
+   "f": "click/69f154e0",
+   "at": "M06:80|eighty",
+   "db": -13
+  },
+  {
+   "f": "boom/6f38d44c",
+   "at": "M07:250|two",
+   "db": -12,
+   "len": 1.2
+  },
+  {
+   "f": "whoosh/bf5f3ccf",
+   "at": "M08$+1.5",
+   "db": -17
+  }
+ ]
+}
