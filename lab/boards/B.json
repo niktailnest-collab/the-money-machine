@@ -1,0 +1,108 @@
+{
+ "kit": "modern/kit",
+ "lead": 0.3,
+ "tail": 0.55,
+ "texts": {
+  "M04": "Here's how the money works. Customers pay every month. But every time they type something, an A.I. model has to do the work. And he pays for that.",
+  "M05": "So the business is whatever's left over. In May 2025, what was left over was a hundred and eighty-nine thousand dollars. In one month."
+ },
+ "theme": {
+  "accent": "#ff6a13",
+  "second": "#3d56e8"
+ },
+ "lines": [
+  [
+   "M04",
+   0
+  ],
+  [
+   "M05",
+   0.35
+  ]
+ ],
+ "score": [],
+ "title": "B",
+ "music": [
+  {
+   "file": "low",
+   "t0": 0,
+   "t1": null,
+   "db": -20
+  }
+ ],
+ "sfx": [
+  {
+   "f": "coins/pour",
+   "at": 0.35,
+   "db": -15,
+   "len": 3.2
+  },
+  {
+   "f": "coins/few",
+   "at": "M04:type",
+   "db": -20
+  },
+  {
+   "f": "coins/few",
+   "at": "M04:work",
+   "db": -20
+  },
+  {
+   "f": "boom/6f38d44c",
+   "at": "M05:189",
+   "db": -11,
+   "len": 1.4
+  },
+  {
+   "f": "click/69f154e0",
+   "at": "M05:000|189+0.98",
+   "db": -14
+  }
+ ],
+ "scenes": [
+  {
+   "type": "film",
+   "t0": 0,
+   "clips": [
+    {
+     "file": "pour.mp4",
+     "dur": 3.5,
+     "z1": 1.0
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "t0": "M04:every#2-0.3",
+   "clips": [
+    {
+     "file": "serve.mp4",
+     "dur": 5,
+     "z1": 1.0
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "t0": "M05-0.2",
+   "clips": [
+    {
+     "file": "left.mp4",
+     "dur": 9,
+     "z1": 1.0
+    }
+   ],
+   "src": [
+    {
+     "s": "1 token = $1,000. There are 189.",
+     "at": "M05:left+0.3",
+     "out": "M05:189-0.2"
+    },
+    {
+     "s": "Profit, May 2025. Source: Maor Shlomo on LinkedIn, via TechCrunch",
+     "at": "M05:one"
+    }
+   ]
+  }
+ ]
+}

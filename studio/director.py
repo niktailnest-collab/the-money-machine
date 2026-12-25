@@ -9,12 +9,12 @@ import collections, json, os, re, sys
 LOOKS = {
  "screen":  dict(what="the real product or web page, captured, camera travelling through it", when="what the product is or does; the strongest opening", proof=True, gpu=0),
  "press":   dict(what="the real article or filing, marker landing on the spoken words", when="a claim someone could doubt: sale, funding, revenue", proof=True, gpu=0),
- "counted": dict(what="filmed-looking 3D where money is physically counted: one token = a fixed sum, exact number of tokens", when="any amount that matters, growth, profit, comparison of sums", proof=False, gpu=.9),
- "system":  dict(what="3D working model of the business: who pays whom, what the AI does", when="how the business or an agent workflow works", proof=False, gpu=.9),
+ "counted": dict(what="filmed-looking 3D where money is physically counted: one token = a fixed sum, exact number of tokens", when="any amount that matters, growth, profit, comparison of sums", proof=False, gpu=2),
+ "system":  dict(what="3D working model of the business: who pays whom, what the AI does", when="how the business or an agent workflow works", proof=False, gpu=2),
  "inworld": dict(what="licensed real footage with the key words standing inside the place", when="everyday work, customers, cities, a plain idea that needs human warmth", proof=False, gpu=0),
  "collage": dict(what="paper cut-outs of people and objects on flat colour, stop-motion rhythm", when="lists, humour, fast turns, many kinds of people, things going wrong", proof=False, gpu=.3),
  "painted": dict(what="editorial illustration with a camera moving through its depth", when="a moment nobody filmed: doubt, night work, a decision", proof=False, gpu=.4),
- "life":    dict(what="photoreal AI scene of an unnamed person, labelled", when="a short human beat when no licensed clip fits", proof=False, gpu=3),
+ "life":    dict(what="photoreal AI scene of an unnamed person, labelled", when="a short human beat when no licensed clip fits", proof=False, gpu=6.5),
  "chart":   dict(what="clean animated chart from the facts", when="five or more numbers over time", proof=False, gpu=0),
  "quote":   dict(what="only the person's words, still", when="one line worth silence; once or twice a film", proof=False, gpu=0)}
 AIMADE = ("life", "painted", "collage"); MAX_SHARE = .34; GPU_MIN = 420  # minutes a film may use, of about 1,800 a week

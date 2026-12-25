@@ -1,0 +1,517 @@
+{
+ "kit": "modern/kit",
+ "lead": 0.3,
+ "tail": 0.85,
+ "texts": {
+  "M04": "Here's how the money works. Customers pay every month. But every time they type something, an A.I. model has to do the work. And he pays for that.",
+  "M05": "So the business is whatever's left over. In May 2025, what was left over was a hundred and eighty-nine thousand dollars. In one month."
+ },
+ "theme": {
+  "accent": "#ff6a13",
+  "second": "#3d56e8"
+ },
+ "lines": [
+  [
+   "M04",
+   0
+  ],
+  [
+   "M05",
+   0.35
+  ]
+ ],
+ "score": [],
+ "title": "D",
+ "music": [
+  {
+   "file": "hype",
+   "t0": 0,
+   "t1": null,
+   "db": -20
+  }
+ ],
+ "sfx": [
+  {
+   "f": "click/69f154e0",
+   "at": 0.1,
+   "db": -15
+  },
+  {
+   "f": "click/69f154e0",
+   "at": 0.4,
+   "db": -15
+  },
+  {
+   "f": "click/69f154e0",
+   "at": 0.7,
+   "db": -15
+  },
+  {
+   "f": "click/69f154e0",
+   "at": "M04:type",
+   "db": -15
+  },
+  {
+   "f": "click/69f154e0",
+   "at": "M04:ai",
+   "db": -15
+  },
+  {
+   "f": "click/69f154e0",
+   "at": "M05:left",
+   "db": -15
+  },
+  {
+   "f": "coins/few",
+   "at": "M04:pay",
+   "db": -19
+  },
+  {
+   "f": "coins/few",
+   "at": "M04:pays",
+   "db": -17
+  },
+  {
+   "f": "boom/6f38d44c",
+   "at": "M05:189",
+   "db": -11,
+   "len": 1.4
+  }
+ ],
+ "scenes": [
+  {
+   "type": "collage",
+   "t0": 0,
+   "bg": "#ff5a14",
+   "made": "AI-made cut-outs",
+   "items": [
+    {
+     "img": "k_baker",
+     "x": 960,
+     "y": 130,
+     "w": 345,
+     "from": "up",
+     "at": 0.02,
+     "r": -2
+    },
+    {
+     "img": "k_person",
+     "x": 1270,
+     "y": 110,
+     "w": 360,
+     "from": "up",
+     "at": 0.3,
+     "r": 2
+    },
+    {
+     "img": "k_mech",
+     "x": 1570,
+     "y": 130,
+     "w": 350,
+     "from": "up",
+     "at": 0.6,
+     "r": -1
+    },
+    {
+     "s": "Customers|pay",
+     "x": 70,
+     "y": 110,
+     "size": 168,
+     "at": "M04:customers",
+     "spin": -3
+    },
+    {
+     "s": "every|month",
+     "x": 70,
+     "y": 560,
+     "size": 168,
+     "c": "#ffffff",
+     "at": "M04:every",
+     "spin": 3
+    },
+    {
+     "coin": 110,
+     "x": 1040,
+     "y": 360,
+     "c": "#ffffff",
+     "at": "M04:pay+0.2",
+     "to": {
+      "x": -420,
+      "y": 300,
+      "dur": 0.5,
+      "at": "M04:pay+0.45"
+     },
+     "z": 20
+    },
+    {
+     "coin": 110,
+     "x": 1350,
+     "y": 330,
+     "c": "#ffffff",
+     "at": "M04:pay+0.35",
+     "to": {
+      "x": -620,
+      "y": 420,
+      "dur": 0.5,
+      "at": "M04:pay+0.6"
+     },
+     "z": 20
+    },
+    {
+     "coin": 110,
+     "x": 1680,
+     "y": 360,
+     "c": "#ffffff",
+     "at": "M04:pay+0.5",
+     "to": {
+      "x": -840,
+      "y": 520,
+      "dur": 0.5,
+      "at": "M04:pay+0.75"
+     },
+     "z": 20
+    }
+   ]
+  },
+  {
+   "type": "collage",
+   "t0": "M04:every#2-0.35",
+   "bg": "#2b45f0",
+   "made": "AI-made cut-outs",
+   "items": [
+    {
+     "img": "k_phone",
+     "x": 60,
+     "y": 110,
+     "w": 800,
+     "from": "left",
+     "at": "M04:every#2-0.3",
+     "r": -4
+    },
+    {
+     "s": "Build me a|booking page",
+     "x": 338,
+     "y": 400,
+     "size": 58,
+     "c": "#ffffff",
+     "at": "M04:type",
+     "r": -4,
+     "spin": 0,
+     "z": 30
+    },
+    {
+     "s": "Every|request",
+     "x": 850,
+     "y": 110,
+     "size": 164,
+     "c": "#ffffff",
+     "at": "M04:type"
+    },
+    {
+     "img": "k_server",
+     "x": 1500,
+     "y": 150,
+     "w": 430,
+     "from": "right",
+     "at": "M04:ai-0.1",
+     "r": 3
+    },
+    {
+     "s": "is work|for an AI",
+     "x": 850,
+     "y": 560,
+     "size": 126,
+     "c": "#ffd23c",
+     "at": "M04:model"
+    }
+   ]
+  },
+  {
+   "type": "collage",
+   "t0": "M04:pays-0.3",
+   "bg": "#f4efe4",
+   "made": "AI-made cut-outs",
+   "items": [
+    {
+     "img": "k_server",
+     "x": 90,
+     "y": 60,
+     "w": 560,
+     "at": "M04:pays-0.29",
+     "in": 0.12,
+     "r": -2
+    },
+    {
+     "img": "k_coin",
+     "x": 760,
+     "y": 60,
+     "w": 1180,
+     "from": "right",
+     "at": "M04:pays-0.25",
+     "r": 0,
+     "to": {
+      "x": -230,
+      "dur": 0.5,
+      "at": "M04:pays"
+     }
+    },
+    {
+     "s": "He pays.",
+     "x": 760,
+     "y": 800,
+     "size": 230,
+     "c": "#141b2d",
+     "at": "M04:pays"
+    }
+   ]
+  },
+  {
+   "type": "collage",
+   "t0": "M05-0.2",
+   "bg": "#141b2d",
+   "made": "AI-made cut-outs",
+   "items": [
+    {
+     "img": "k_laptop",
+     "x": 880,
+     "y": 300,
+     "w": 1000,
+     "from": "right",
+     "at": "M05-0.1",
+     "r": 2
+    },
+    {
+     "s": "What\u2019s|left over",
+     "x": 70,
+     "y": 150,
+     "size": 210,
+     "c": "#ffffff",
+     "at": "M05:whatever"
+    },
+    {
+     "s": "is the business",
+     "x": 78,
+     "y": 600,
+     "size": 100,
+     "c": "#ff5a14",
+     "at": "M05:over"
+    },
+    {
+     "coin": 150,
+     "x": 1130,
+     "y": 560,
+     "c": "#ff5a14",
+     "at": "M05:left+0.0",
+     "from": "down",
+     "in": 0.3,
+     "z": 20,
+     "spin": 0
+    },
+    {
+     "coin": 150,
+     "x": 1138,
+     "y": 526,
+     "c": "#ff5a14",
+     "at": "M05:left+0.1",
+     "from": "down",
+     "in": 0.3,
+     "z": 21,
+     "spin": 0
+    },
+    {
+     "coin": 150,
+     "x": 1146,
+     "y": 492,
+     "c": "#ff5a14",
+     "at": "M05:left+0.2",
+     "from": "down",
+     "in": 0.3,
+     "z": 22,
+     "spin": 0
+    },
+    {
+     "coin": 150,
+     "x": 1154,
+     "y": 458,
+     "c": "#ff5a14",
+     "at": "M05:left+0.3",
+     "from": "down",
+     "in": 0.3,
+     "z": 23,
+     "spin": 0
+    },
+    {
+     "coin": 150,
+     "x": 1162,
+     "y": 424,
+     "c": "#ff5a14",
+     "at": "M05:left+0.4",
+     "from": "down",
+     "in": 0.3,
+     "z": 24,
+     "spin": 0
+    },
+    {
+     "coin": 150,
+     "x": 1170,
+     "y": 390,
+     "c": "#ff5a14",
+     "at": "M05:left+0.5",
+     "from": "down",
+     "in": 0.3,
+     "z": 25,
+     "spin": 0
+    },
+    {
+     "coin": 150,
+     "x": 1178,
+     "y": 356,
+     "c": "#ff5a14",
+     "at": "M05:left+0.6",
+     "from": "down",
+     "in": 0.3,
+     "z": 26,
+     "spin": 0
+    },
+    {
+     "coin": 150,
+     "x": 1186,
+     "y": 322,
+     "c": "#ff5a14",
+     "at": "M05:left+0.7",
+     "from": "down",
+     "in": 0.3,
+     "z": 27,
+     "spin": 0
+    }
+   ]
+  },
+  {
+   "type": "collage",
+   "t0": "M05:what#2-0.2",
+   "bg": "#ff5a14",
+   "made": "AI-made cut-outs",
+   "items": [
+    {
+     "coin": 150,
+     "x": 90,
+     "y": 90,
+     "c": "#ffffff",
+     "at": "M05:what#2+0.02",
+     "r": 0
+    },
+    {
+     "coin": 110,
+     "x": 330,
+     "y": 40,
+     "c": "#ffffff",
+     "at": "M05:what#2+0.09",
+     "r": 0
+    },
+    {
+     "coin": 130,
+     "x": 560,
+     "y": 120,
+     "c": "#ffffff",
+     "at": "M05:what#2+0.16",
+     "r": 0
+    },
+    {
+     "coin": 120,
+     "x": 1290,
+     "y": 60,
+     "c": "#ffffff",
+     "at": "M05:what#2+0.23",
+     "r": 0
+    },
+    {
+     "coin": 160,
+     "x": 1530,
+     "y": 110,
+     "c": "#ffffff",
+     "at": "M05:what#2+0.30",
+     "r": 0
+    },
+    {
+     "coin": 110,
+     "x": 1740,
+     "y": 40,
+     "c": "#ffffff",
+     "at": "M05:what#2+0.37",
+     "r": 0
+    },
+    {
+     "coin": 130,
+     "x": 120,
+     "y": 800,
+     "c": "#ffffff",
+     "at": "M05:what#2+0.44",
+     "r": 0
+    },
+    {
+     "coin": 150,
+     "x": 360,
+     "y": 880,
+     "c": "#ffffff",
+     "at": "M05:what#2+0.51",
+     "r": 0
+    },
+    {
+     "coin": 150,
+     "x": 1370,
+     "y": 870,
+     "c": "#ffffff",
+     "at": "M05:what#2+0.58",
+     "r": 0
+    },
+    {
+     "coin": 140,
+     "x": 1640,
+     "y": 800,
+     "c": "#ffffff",
+     "at": "M05:what#2+0.65",
+     "r": 0
+    },
+    {
+     "coin": 110,
+     "x": 1010,
+     "y": 930,
+     "c": "#ffffff",
+     "at": "M05:what#2+0.72",
+     "r": 0
+    },
+    {
+     "coin": 100,
+     "x": 900,
+     "y": 40,
+     "c": "#ffffff",
+     "at": "M05:what#2+0.79",
+     "r": 0
+    },
+    {
+     "s": "$189,000",
+     "x": 95,
+     "y": 325,
+     "size": 400,
+     "c": "#141b2d",
+     "at": "M05:189",
+     "spin": -4
+    },
+    {
+     "s": "May 2025. One month.",
+     "x": 520,
+     "y": 745,
+     "size": 104,
+     "c": "#ffffff",
+     "at": "M05:one"
+    }
+   ],
+   "src": [
+    {
+     "s": "Source: Maor Shlomo on LinkedIn, via TechCrunch",
+     "at": "M05:one"
+    }
+   ]
+  }
+ ]
+}

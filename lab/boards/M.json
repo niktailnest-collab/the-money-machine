@@ -1,0 +1,614 @@
+{
+ "title": "M",
+ "kit": "modern/kit",
+ "lead": 0.5,
+ "tail": 4.4,
+ "texts": {
+  "M01": "This is a text box. You type what you want, and it builds you the app.",
+  "M02": "So someone who runs a yoga studio can describe a booking system, and just, get one.",
+  "M03": "The company behind it started as one guy's side project. Maor Shlomo. No investors. A.I. helped him write the code, run the marketing, and answer the support tickets.",
+  "M04": "Here's how the money works. Customers pay every month. But every time they type something, an A.I. model has to do the work. And he pays for that.",
+  "M05": "So the business is whatever's left over. In May 2025, what was left over was a hundred and eighty-nine thousand dollars. In one month.",
+  "M06": "The next month, Wix bought the company. Eighty million dollars, in cash.",
+  "M07": "And today? Wix puts it at close to two hundred and fifty million dollars a year.",
+  "M08": "That's the headline version. The real one has a launch that got fifteen users, money burned on ads, and mornings when he wasn't sure it was worth it."
+ },
+ "theme": {
+  "accent": "#ff6a13",
+  "second": "#3d56e8"
+ },
+ "lines": [
+  [
+   "M01",
+   0
+  ],
+  [
+   "M02",
+   0.55
+  ],
+  [
+   "M03",
+   0.35
+  ],
+  [
+   "M04",
+   0.5
+  ],
+  [
+   "M05",
+   0.35
+  ],
+  [
+   "M06",
+   0.9
+  ],
+  [
+   "M07",
+   0.45
+  ],
+  [
+   "M08",
+   0.75
+  ]
+ ],
+ "scenes": [
+  {
+   "type": "prompt",
+   "t0": 0,
+   "typeAt": "M01:type-0.25",
+   "typeDur": 2.1,
+   "pull": "M01:builds|build-0.35"
+  },
+  {
+   "type": "film",
+   "t0": "M02-0.25",
+   "clips": [
+    {
+     "file": "owner.mp4",
+     "dur": 2.6,
+     "ai": 1,
+     "z0": 1.0,
+     "z1": 1.03
+    }
+   ]
+  },
+  {
+   "type": "collage",
+   "t0": "M02:booking-0.1",
+   "bg": "#1f8f6d",
+   "made": "AI-made cut-out",
+   "items": [
+    {
+     "img": "k_owner",
+     "x": 90,
+     "y": 90,
+     "w": 690,
+     "at": "M02:booking-0.09",
+     "in": 0.12,
+     "r": -1
+    },
+    {
+     "s": "Mon 7:00|Sunrise flow",
+     "x": 900,
+     "y": 110,
+     "size": 62,
+     "c": "#141b2d",
+     "at": "M02:booking",
+     "spin": 5,
+     "z": 30,
+     "css": "background:#ffffff;padding:26px 34px 30px;border-radius:18px;box-shadow:9px 11px 0 rgba(10,12,20,.25);line-height:1.02;"
+    },
+    {
+     "s": "Wed 18:30|Beginners",
+     "x": 1360,
+     "y": 300,
+     "size": 62,
+     "c": "#141b2d",
+     "at": "M02:system",
+     "spin": 5,
+     "z": 30,
+     "css": "background:#ffffff;padding:26px 34px 30px;border-radius:18px;box-shadow:9px 11px 0 rgba(10,12,20,.25);line-height:1.02;"
+    },
+    {
+     "s": "Booked",
+     "x": 960,
+     "y": 480,
+     "size": 62,
+     "c": "#ffffff",
+     "at": "M02:just",
+     "spin": 5,
+     "z": 30,
+     "css": "background:#ff5a14;padding:26px 34px 30px;border-radius:18px;box-shadow:9px 11px 0 rgba(10,12,20,.25);line-height:1.02;"
+    },
+    {
+     "s": "Got one.",
+     "x": 880,
+     "y": 730,
+     "size": 230,
+     "c": "#ffffff",
+     "at": "M02:get",
+     "spin": -3
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "t0": "M03-0.2",
+   "clips": [
+    {
+     "file": "desk.mp4",
+     "dur": 5,
+     "ai": 1,
+     "z1": 1.0
+    }
+   ]
+  },
+  {
+   "type": "press",
+   "t0": "M03:mar-0.25",
+   "wins": [
+    {
+     "img": "ct.png",
+     "iw": 630,
+     "k": 2.55,
+     "cx": 0,
+     "cy": 0,
+     "x": 157,
+     "y": 66,
+     "w": 1606,
+     "h": 848,
+     "marks": [
+      {
+       "x": 123,
+       "y": 230,
+       "w": 128,
+       "h": 23,
+       "at": "M03:mar+0.05",
+       "c": "#ffb27f"
+      },
+      {
+       "x": 280,
+       "y": 280,
+       "w": 312,
+       "h": 23,
+       "at": "M03:no-0.05",
+       "c": "#ffb27f"
+      }
+     ]
+    }
+   ],
+   "cam": [
+    {
+     "scale": 1.16,
+     "x": 60,
+     "y": -60,
+     "rotationY": -7,
+     "rotationX": 4
+    },
+    {
+     "scale": 1.0,
+     "x": 0,
+     "y": 0,
+     "rotationY": 2,
+     "rotationX": 1,
+     "at": "M03:mar-0.25",
+     "until": "M03:ai",
+     "ease": "sine.out"
+    }
+   ]
+  },
+  {
+   "type": "collage",
+   "t0": "M03:ai-0.2",
+   "bg": "#2b45f0",
+   "made": "AI-made cut-outs",
+   "items": [
+    {
+     "img": "k_desk",
+     "x": 60,
+     "y": 170,
+     "w": 880,
+     "at": "M03:ai-0.19",
+     "in": 0.12,
+     "r": -1
+    },
+    {
+     "s": "+ AI",
+     "x": 690,
+     "y": 60,
+     "size": 150,
+     "c": "#ffd23c",
+     "at": "M03:helped"
+    },
+    {
+     "s": "Code",
+     "x": 1080,
+     "y": 120,
+     "size": 200,
+     "c": "#ffffff",
+     "at": "M03:code"
+    },
+    {
+     "img": "k_laptop",
+     "x": 1560,
+     "y": 110,
+     "w": 310,
+     "at": "M03:code+0.1",
+     "r": 6
+    },
+    {
+     "s": "Marketing",
+     "x": 1080,
+     "y": 445,
+     "size": 150,
+     "c": "#ffffff",
+     "at": "M03:marketing",
+     "spin": -5
+    },
+    {
+     "img": "k_mega",
+     "x": 1500,
+     "y": 570,
+     "w": 300,
+     "at": "M03:marketing+0.15",
+     "r": -10
+    },
+    {
+     "s": "Support",
+     "x": 1080,
+     "y": 790,
+     "size": 190,
+     "c": "#ffffff",
+     "at": "M03:support",
+     "spin": 4
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "t0": "M04-0.25",
+   "clips": [
+    {
+     "file": "windows.mp4",
+     "dur": 2.05,
+     "tag": "AI-generated illustration",
+     "z1": 1.0,
+     "from": 0.45
+    },
+    {
+     "file": "pour.mp4",
+     "dur": 3.5,
+     "z1": 1.0
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "t0": "M04:every#2-0.2",
+   "clips": [
+    {
+     "file": "c2.mp4",
+     "dur": 1.75,
+     "tag": "Stock footage",
+     "z1": 1.0
+    },
+    {
+     "file": "serve.mp4",
+     "dur": 5,
+     "z1": 1.0,
+     "from": 1.6
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "t0": "M05-0.2",
+   "clips": [
+    {
+     "file": "left.mp4",
+     "dur": 9,
+     "z1": 1.0
+    }
+   ],
+   "src": [
+    {
+     "s": "1 token = $1,000. There are 189.",
+     "at": "M05:left+0.3",
+     "out": "M05:189-0.2"
+    },
+    {
+     "s": "Profit, May 2025. Source: Maor Shlomo on LinkedIn, via TechCrunch",
+     "at": "M05:one"
+    }
+   ]
+  },
+  {
+   "type": "press",
+   "t0": "M06-0.3",
+   "wins": [
+    {
+     "img": "tc.png",
+     "iw": 912,
+     "k": 1.72,
+     "cx": 0,
+     "cy": 0,
+     "x": 176,
+     "y": 112,
+     "w": 1568,
+     "h": 693,
+     "marks": [
+      {
+       "x": 110,
+       "y": 246,
+       "w": 206,
+       "h": 6,
+       "at": "M06:80|eighty",
+       "c": "#fff",
+       "mix": "normal"
+      }
+     ]
+    }
+   ],
+   "cam": [
+    {
+     "scale": 2.0,
+     "x": 640,
+     "y": -60,
+     "rotationY": 12,
+     "rotationX": 5
+    },
+    {
+     "scale": 1.0,
+     "x": 0,
+     "y": 0,
+     "rotationY": 0,
+     "rotationX": 0,
+     "at": "M06-0.3",
+     "dur": 2.1,
+     "ease": "power3.out"
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "t0": "M07-0.15",
+   "clips": [
+    {
+     "file": "count.mp4",
+     "dur": 5,
+     "z1": 1.0
+    }
+   ],
+   "src": [
+    {
+     "s": "1 token = $1 million. Yearly recurring revenue, Wix filings (November: about $250M). First column: price paid.",
+     "at": "M07:wix"
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "t0": "M08-0.2",
+   "clips": [
+    {
+     "file": "bill.mp4",
+     "dur": 3,
+     "tag": "AI-generated illustration",
+     "z1": 1.0
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "t0": "M08:one-0.1",
+   "clips": [
+    {
+     "file": "launch.mp4",
+     "dur": 3,
+     "z1": 1.0
+    }
+   ],
+   "src": [
+    {
+     "s": "First launch: about 15 users. Source: his interview with CEO Insider",
+     "at": "M08:15|fifteen"
+    }
+   ]
+  },
+  {
+   "type": "collage",
+   "t0": "M08:money-0.12",
+   "bg": "#ff5a14",
+   "made": "AI-made cut-outs",
+   "items": [
+    {
+     "img": "k_mega",
+     "x": 120,
+     "y": 190,
+     "w": 800,
+     "at": "M08:money-0.11",
+     "in": 0.12,
+     "r": -6
+    },
+    {
+     "s": "Ads",
+     "x": 1060,
+     "y": 170,
+     "size": 300,
+     "c": "#141b2d",
+     "at": "M08:burned"
+    },
+    {
+     "s": "No return",
+     "x": 1010,
+     "y": 580,
+     "size": 170,
+     "c": "#ffffff",
+     "at": "M08:ads",
+     "spin": -6
+    }
+   ]
+  },
+  {
+   "type": "film",
+   "t0": "M08:mornings-0.15",
+   "clips": [
+    {
+     "file": "balcony.mp4",
+     "dur": 3,
+     "ai": 1,
+     "z1": 1.0
+    }
+   ]
+  },
+  {
+   "type": "quote",
+   "t0": "M08:sure-0.1",
+   "s": "\u201cIs it really|worth it or not?\u201d",
+   "at": "M08:sure",
+   "size": 230,
+   "ny": 790,
+   "note": "Maor Shlomo, on building it alone",
+   "noteAt": "M08:worth"
+  },
+  {
+   "type": "title",
+   "t0": "M08$+1.55"
+  }
+ ],
+ "score": [],
+ "music": [
+  {
+   "file": "lift",
+   "t0": 0,
+   "t1": "M04-0.2",
+   "db": -22
+  },
+  {
+   "file": "low",
+   "t0": "M04-0.5",
+   "t1": "M06-0.2",
+   "db": -19
+  },
+  {
+   "file": "hype",
+   "t0": "M06-0.4",
+   "t1": "M08-0.1",
+   "db": -22
+  },
+  {
+   "file": "climb",
+   "t0": "M08-0.5",
+   "t1": null,
+   "db": -21,
+   "fade": 1.4
+  }
+ ],
+ "sfx": [
+  {
+   "f": "keyboard/911f6234",
+   "at": "M01:type-0.2",
+   "db": -20,
+   "len": 1.9
+  },
+  {
+   "f": "whoosh/bf5f3ccf",
+   "at": "M01:builds|build-0.1",
+   "db": -17
+  },
+  {
+   "f": "click/69f154e0",
+   "at": "M02:booking",
+   "db": -15
+  },
+  {
+   "f": "click/69f154e0",
+   "at": "M02:system",
+   "db": -15
+  },
+  {
+   "f": "click/69f154e0",
+   "at": "M02:just",
+   "db": -15
+  },
+  {
+   "f": "click/69f154e0",
+   "at": "M03:code",
+   "db": -15
+  },
+  {
+   "f": "click/69f154e0",
+   "at": "M03:marketing",
+   "db": -15
+  },
+  {
+   "f": "click/69f154e0",
+   "at": "M03:support",
+   "db": -15
+  },
+  {
+   "f": "click/69f154e0",
+   "at": "M06:80|eighty",
+   "db": -15
+  },
+  {
+   "f": "click/69f154e0",
+   "at": "M08:burned",
+   "db": -15
+  },
+  {
+   "f": "click/69f154e0",
+   "at": "M08:ads",
+   "db": -15
+  },
+  {
+   "f": "whoosh/26ab3948",
+   "at": "M03:mar-0.25",
+   "db": -19
+  },
+  {
+   "f": "coins/few",
+   "at": "M04-0.1",
+   "db": -21
+  },
+  {
+   "f": "coins/pour",
+   "at": "M04:pay-0.3",
+   "db": -16,
+   "len": 2.6
+  },
+  {
+   "f": "coins/few",
+   "at": "M04:type",
+   "db": -20
+  },
+  {
+   "f": "boom/6f38d44c",
+   "at": "M05:189",
+   "db": -11,
+   "len": 1.4
+  },
+  {
+   "f": "whoosh/cb134a30",
+   "at": "M06-0.3",
+   "db": -17
+  },
+  {
+   "f": "coins/fill",
+   "at": "M07+0.1",
+   "db": -17,
+   "len": 3
+  },
+  {
+   "f": "boom/6f38d44c",
+   "at": "M07:250",
+   "db": -12,
+   "len": 1.2
+  },
+  {
+   "f": "whoosh/bf5f3ccf",
+   "at": "M08$+1.5",
+   "db": -17
+  }
+ ]
+}
