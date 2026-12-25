@@ -110,8 +110,8 @@
    ],
    "attempts": {
     "base44": {
-     "status": "stopped",
-     "day": "2026-12-23",
+     "status": "in_progress",
+     "day": "2026-12-25",
      "urls": [
       "https://afternoonkid.kr/solo-developer-ai-saas-success-stories"
      ],
