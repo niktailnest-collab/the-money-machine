@@ -1,12 +1,55 @@
-{"overall":"A man in his early thirties telling a close friend, late at night across a kitchen table, a true story he still can't quite believe. Same person, same room, same distance from the microphone from the first word to the last. He feels every turn of it: he drops low, he speeds up, he laughs, he goes quiet. Never an announcer, never an advert.",
-"lines":[
-["N01","Fifteen people. <short pause> He'd built the whole thing by himself. He put it out into the world. And fifteen people signed up.","quiet and a little sad, almost under his breath, letting 'fifteen people' hurt"],
-["N02","So he bought ads. A few thousand dollars. And he got back... <short pause> nothing.","wry, wincing, the last word flat and small"],
-["N03","Some mornings he'd ask himself: is it really worth it, or not?","low, tired, honest, slow, as if it were his own question"],
-["N04","But here's what he had. A text box. That's it. You type what you want, and it builds you the app.","leaning in, spark returning, quick and playful"],
-["N05","And then... people got it. Ten thousand users. In three weeks!","building fast, breaking into real delight, amazed laugh in the voice"],
-["N06","Now, there's a catch. Every time one of them types something, he pays. Real money, to an AI company, for every single request.","dropping back down, conspiratorial, worried, 'he pays' heavy"],
-["N07","And in May, twenty twenty-five, after paying for all of that, he still had a hundred and eighty-nine thousand dollars left. <short pause> For one month.","slow and careful, building suspense to the number, then hushed disbelief on 'for one month'"],
-["N08","The next month, Wix bought the company. Eighty MILLION dollars. In cash. <chuckle>","big, thrilled, can't keep the grin out of his voice"],
-["N09","And remember... no investors. It was his.","quietly proud, warm, a small nod"],
-["N10","Today it brings in close to a quarter of a billion dollars a year. <short pause> And it started with fifteen people.","calm awe, slowing right down, soft and warm on the last sentence"]]}
+{
+ "overall": "A real person talking to a good friend, not performing. Full normal speaking voice, never whispered, never breathy, no dramatic pauses. Brisk, uneven, conversational pace. Same person and same distance from the microphone throughout",
+ "lines": [
+  [
+   "N01",
+   "Fifteen people. He'd built the whole thing by himself, he put it out into the world, and fifteen people signed up.",
+   "plain and rueful, straight in, as if admitting something"
+  ],
+  [
+   "N02",
+   "So he bought ads. A few thousand dollars. And he got back... nothing.",
+   "quick, wry, half laughing at how badly it went"
+  ],
+  [
+   "N03",
+   "Some mornings he'd ask himself: is it really worth it, or not?",
+   "honest and tired, a real question"
+  ],
+  [
+   "N04",
+   "But here's what he had. A text box. That's it. You type what you want, and it builds you the app.",
+   "energy comes back, showing a friend something cool"
+  ],
+  [
+   "N05",
+   "And then people got it. Ten THOUSAND users, in three weeks!",
+   "speeding up, properly excited, voice rising"
+  ],
+  [
+   "N06",
+   "Now, there's a catch. Every time one of them types something, he pays. Real money, to an AI company, for every single request.",
+   "oh, but wait: quicker, a bit worried for him"
+  ],
+  [
+   "N07",
+   "And in May, twenty twenty-five, after paying for all of that, he still had a hundred and eighty-nine thousand dollars left. For ONE month.",
+   "telling it carefully because the number matters, then openly amazed"
+  ],
+  [
+   "N08",
+   "The next month, Wix bought the company. Eighty MILLION dollars. In cash. <laugh>",
+   "thrilled, loud, grinning"
+  ],
+  [
+   "N09",
+   "And remember... no investors. It was his.",
+   "warm and proud of him"
+  ],
+  [
+   "N10",
+   "Today it brings in close to a quarter of a billion dollars a year. And it started with fifteen people.",
+   "settling down, sincere, a small smile on the last words"
+  ]
+ ]
+}
