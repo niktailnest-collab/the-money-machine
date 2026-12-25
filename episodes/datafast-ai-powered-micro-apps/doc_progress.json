@@ -126,93 +126,102 @@
   "0": [
    {
     "id": "A01",
-    "say": "He was pulling fifteen hundred dollars a month from a tiny analytics tool while the ocean waved outside.",
-    "act": "curious, low",
+    "say": "Before he built forty-three startups, Marc Lou kept getting fired from every regular job he ever landed.",
+    "act": "direct, engaging hook",
     "facts": [
-     "C033"
+     "C002"
     ],
     "show": {
      "do": "scene",
      "who": "founder",
-     "what": "typing on a laptop, a coffee mug steaming",
+     "what": "a cardboard box resting on an oak desk under morning light",
      "where": "desk",
-     "move": "the ocean visible through a window sways gently"
-    }
+     "move": "the light slowly brightens across the wood"
+    },
+    "words": "Fired everywhere"
    },
    {
     "id": "A02",
-    "say": "Then March twenty twenty, the world shut down and his customers vanished overnight.",
-    "act": "flat, dry",
+    "say": "He decided to build for himself instead. Out in Bali, his marketing software for escape rooms was generating fifteen hundred dollars per month.",
+    "act": "warm, steady storytelling",
+    "facts": [
+     "C033"
+    ],
+    "show": {
+     "do": "money",
+     "n": 15,
+     "each": "$100"
+    }
+   },
+   {
+    "id": "A03",
+    "say": "It was consistent income, enough to keep him building without needing a company manager telling him what to do.",
+    "act": "dry, grounded tone",
+    "facts": [
+     "C033"
+    ],
+    "show": {
+     "do": "card",
+     "text": "Bali 2018",
+     "sub": "$1,500 monthly revenue"
+    }
+   },
+   {
+    "id": "A04",
+    "say": "Then March twenty twenty arrived, bringing global lockdowns with it.",
+    "act": "sudden shift, low voice",
+    "facts": [
+     "C032"
+    ],
+    "show": {
+     "do": "scene",
+     "who": "nobody",
+     "what": "an empty room with blinds casting dark stripes on the desk",
+     "where": "desk",
+     "move": "blinds rustle gently in the morning air"
+    },
+    "time": "dawn"
+   },
+   {
+    "id": "A05",
+    "say": "Escape rooms around the world shuttered their doors overnight, and nobody needed his software anymore.",
+    "act": "quiet, sober delivery",
+    "facts": [
+     "C032"
+    ],
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "founder sitting back in a chair staring silently at the empty wall",
+     "where": "desk",
+     "move": "he tilts his head down slowly"
+    }
+   },
+   {
+    "id": "A06",
+    "say": "In just one week, his monthly revenue fell straight to zero.",
+    "act": "sharp, heavy ending",
     "facts": [
      "C032"
     ],
     "show": {
      "do": "lost"
-    }
-   },
-   {
-    "id": "A03",
-    "say": "In a week his SaaS went from steady cash to absolute zero.",
-    "act": "short, blunt",
-    "facts": [
-     "C032"
-    ],
-    "show": {
-     "do": "scene",
-     "who": "founder",
-     "what": "staring at an empty dashboard",
-     "where": "desk",
-     "move": "the screen stays black"
-    }
-   },
-   {
-    "id": "A04",
-    "say": "He’d already been kicked out of every job he tried, so he started counting startups instead of paychecks.",
-    "act": "dry humor",
-    "facts": [
-     "C002",
-     "C027"
-    ],
-    "show": {
-     "do": "people",
-     "n": 5
-    }
-   },
-   {
-    "id": "A05",
-    "say": "That habit of building alone would soon become his only safety net.",
-    "act": "quiet hope",
-    "facts": [],
-    "show": {
-     "do": "card",
-     "text": "Only safety net",
-     "sub": ""
-    }
-   },
-   {
-    "id": "A06",
-    "say": "He scraped together a few hundred dollars, bought a domain, and launched the service again from his cramped Bali apartment.",
-    "act": "steady, matter‑of‑fact",
-    "facts": [],
-    "show": {
-     "do": "scene",
-     "who": "founder",
-     "what": "registering a domain on a laptop",
-     "where": "desk",
-     "move": "a cursor clicks ‘Buy’"
+    },
+    "then": {
+     "do": "page",
+     "url": "https://marclou.com/tweets/i-m-making-datafast-ai-first-with-open-apis-and-docs",
+     "find": "I was fired everywhere, so I built"
     }
    },
    {
     "id": "A07",
-    "say": "He wrote a tweet about the crash, promising to rebuild with no investors.",
-    "act": "dry, resigned",
-    "facts": [],
+    "say": "He had no investors to bail him out and no backup plan, starting a relentless streak of forty-three standalone products.",
+    "act": "resolute lingering cadence",
+    "facts": [
+     "C027"
+    ],
     "show": {
-     "do": "scene",
-     "who": "founder",
-     "what": "typing on a phone",
-     "where": "desk",
-     "move": "the screen flashes ‘Tweet sent’"
+     "do": "desk"
     }
    }
   ],
@@ -919,38 +928,37 @@
    }
   ]
  },
- "rounds": 1,
+ "rounds": 2,
  "judge": {
   "scores": {
-   "hook": 6.0,
-   "story": 7.0,
-   "clarity": 6.0,
-   "how": 5.0,
-   "voice": 5.0
+   "hook": 5.0,
+   "story": 5.0,
+   "clarity": 4.0,
+   "how": 4.0,
+   "voice": 4.0
   },
   "wrong": [
-   "['A07', 'He wrote a tweet about the crash, promising to rebuild with no investors.']",
-   "['B08', 'He scrapped the office lease, kept just his laptop, a notebook, and a Wi‑Fi plan.']",
-   "['B09', 'From that point, every dollar earned went back into code, not into salaries or investors.']",
-   "['C02', 'That small trickle of revenue was all the signal he needed to go all‑in.']",
-   "['C04', 'He kept creating launch videos and building free side projects to pull in traffic.']",
-   "['C06', 'Then came the proof that building small tools could turn into real cash.']"
+   "A01 claims VirallyBot was an analytics tool, but facts state it was a gamified marketing tool for escape rooms.",
+   "B03 conflates the 2017 Seoul AI startup with VirallyBot, which was built in 2018.",
+   "A06 invents that he relaunched the service from Bali immediately after COVID, when escape rooms closed and he moved to an info-product.",
+   "F09 invents developers pinging his inbox for rate limits, which is not in the source facts."
   ],
   "weak": [
    {
-    "chapter": 6,
-    "why": "The API section is filled with fluffy, unsupported lines that add no narrative tension or concrete detail; trim to the core actions of opening endpoints and publishing docs."
+    "chapter": 1,
+    "why": "It misidentifies VirallyBot as an analytics tool and relies on cinematic melodrama rather than clearly framing who Marc Lou is and the actual sequence of events."
    },
    {
     "chapter": 4,
-    "why": "The ‘First Days’ segment repeats churn statistics without emotional stakes and includes unnecessary visual filler (sticky notes, night‑time ambience)."
+    "why": "It drowns a crucial SaaS metric transition in purple prose about flickering lamps and scribbled sticky notes instead of explaining the actual funnel breakdown."
    },
    {
-    "chapter": 1,
-    "why": "The opening includes an unverified tweet claim and vague motivations; focus on the crash and his immediate response to tighten the hook."
+    "chapter": 6,
+    "why": "It pads out simple API and documentation updates with fabricated developer interactions and atmospheric filler about desk coins."
    }
   ],
   "ok": false,
-  "by": "cloudflare:@cf/openai/gpt-oss-120b"
- }
+  "by": "gemini:gemini-3.8-flash"
+ },
+ "judged": "1f7c016bb8"
 }
