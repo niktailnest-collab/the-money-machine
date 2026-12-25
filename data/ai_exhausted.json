@@ -1,17 +1,11 @@
 {
- "at": "2026-12-25T13:43:55Z",
+ "at": "2026-12-25T14:14:37Z",
  "tried": [
-  "gemini:gemini-3.8-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
-  "gemini:gemini-3.8-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
+  "gemini:gemini-3.8-flash HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+  "gemini:gemini-3.8-flash HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
   "gemini:gemini-3.8-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
   "gemini:gemini-3.7-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
-  "gemini:gemini-3.7-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
-  "gemini:gemini-3.7-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
   "gemini:gemini-3.6-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
-  "gemini:gemini-3.6-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
-  "gemini:gemini-3.6-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
-  "gemini:gemini-3.5-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
-  "gemini:gemini-3.5-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to",
   "gemini:gemini-3.5-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to"
  ]
 }
