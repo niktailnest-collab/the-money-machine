@@ -2,7 +2,7 @@
 
 generate(prompt, want_json=False, search=False, images=None, max_tokens=8192) -> text (or parsed JSON)
   search=True  lets Gemini look things up on Google and returns the sources it used (see last_sources)
-  images=[png bytes]  sends pictures (Gemini only), used to judge painted takes
+  images=[png or jpg bytes]  sends pictures (Gemini, then Groq's Qwen, OpenRouter, Cloudflare)
 
 Live model lists are read at run time and ordered by studio/models.json, so retired models are skipped.
 Every fallback is logged; the caller decides whether to alert the owner.
@@ -247,8 +247,12 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
             order = extra + order
         else:
             order += extra
-    elif images and not search:  # pictures: OpenRouter's free vision models as the backup
+    elif images and not search:  # pictures: Groq's Qwen saw best of all backups (tried side by side on 26 Dec 2026,
+        # studio/try_models.py), at most 5 pictures at once; then OpenRouter's and Cloudflare's free vision models
+        if len(images) <= 5:
+            order += [("groq", m) for m in models("groq") if re.search(r"qwen3\.[6-9]|qwen[4-9]|vl|vision|llama-4", m)]
         order += [("openrouter", m) for m in models("openrouter") if re.search(r"vl|vision|gemma|llama-4", m)]
+        order += [("cloudflare", m) for m in models("cloudflare") if re.search(r"qwen3\.[6-9]|gemma-[4-9]|vision|llama-4|mistral-small-3", m)]
     if strong == "best":  # the documentary writer: only the full Gemini models; none left today = wait for the reset
         order = [o for o in order if o[0] == "gemini" and "lite" not in o[1]]
     elif strong:
@@ -281,7 +285,7 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
                     text = _gemini(model, prompt, want_json, search, images, max_tokens, temperature)
                 elif kind == "groq":
                     text = _openai_style("https://api.groq.com/openai/v1/chat/completions", os.environ[key], model,
-                                         prompt, want_json, min(max_tokens, 8000), temperature=temperature,
+                                         prompt, want_json, min(max_tokens, 8000), images, temperature=temperature,
                                          effort=effort if "gpt-oss" in model else None)
                 elif kind == "mistral":
                     text = _openai_style("https://api.mistral.ai/v1/chat/completions", os.environ[key], model,
@@ -295,7 +299,7 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
                 elif kind == "cloudflare":
                     text = _openai_style(f"https://api.cloudflare.com/client/v4/accounts/"
                                          f"{_cf()[1]}/ai/v1/chat/completions",
-                                         _cf()[0], model, prompt, want_json, min(max_tokens, 4000),
+                                         _cf()[0], model, prompt, want_json, min(max_tokens, 4000), images,
                                          temperature=temperature)
                 elif kind == "cohere":
                     text = _openai_style("https://api.cohere.ai/compatibility/v1/chat/completions", os.environ[key],

@@ -17,7 +17,7 @@ from studio import doc as D  # noqa: E402
 from studio.audit import guide  # noqa: E402
 
 KINDS = ("body", "count", "changed", "clash", "unreadable", "lettering", "label", "wrong", "odd")
-BATCH = 4
+BATCH = 2  # shots at once: four pictures and the one before them (Groq's vision AI takes five)
 STILL = .35  # mean change of brightness (0-255) between two moments of a shot; below this a picture stands completely still
 
 
@@ -55,7 +55,8 @@ def shots(part, says):
 
 
 def look(batch, pics, doubt=None):
-    names = []
+    first = batch[0]["shot"] - 1
+    names = [f"shot {first}, near its end (only to compare with; don't judge it)"] if first in pics else []
     for s in batch:
         names += [f"shot {s['shot']}, near its start", f"shot {s['shot']}, near its end"]
     info = [{k: s[k] for k in ("shot", "said", "plan", "our_text", "source_note")} for s in batch]
@@ -73,7 +74,7 @@ Return JSON: {{"checked":[{{"shot":n,"kind":"...","real":true or false,"sure":0-
         q += """
 Return JSON: {"shots":[{"shot":n,"seen":"what is really in the picture, max 25 words, with the number of people and every word of text you can read","faults":[{"kind":"one of the kinds","what":"max 20 words","sure":0-10}]}]}
 One entry for every shot, also when it has no fault."""
-    return ai.generate(q, want_json=True, images=[p for s in batch for p in pics[s["shot"]]], max_tokens=6000, temperature=0, retries=2, job=None if doubt else "bulk")
+    return ai.generate(q, want_json=True, images=([pics[first][1]] if first in pics else []) + [p for s in batch for p in pics[s["shot"]]], max_tokens=3000, temperature=0, retries=3, job=None if doubt else "bulk")
 
 
 def measure(sh, pics):
@@ -131,15 +132,15 @@ def inspect(sh, pics, second=True):
     real = [f for f in faults if not f.get("first")]
     if second and doubtful:
         ids = sorted({f["shot"] for f in doubtful})
-        for i in range(0, len(ids), 3):
-            b = [s for s in sh if s["shot"] in ids[i:i + 3]]
-            say = [{k: f[k] for k in ("shot", "kind", "what")} for f in doubtful if f["shot"] in ids[i:i + 3]]
+        for i in range(0, len(ids), BATCH):
+            b = [s for s in sh if s["shot"] in ids[i:i + BATCH]]
+            say = [{k: f[k] for k in ("shot", "kind", "what")} for f in doubtful if f["shot"] in ids[i:i + BATCH]]
             try:
                 r = look(b, pics, doubt=say)
                 by.add(ai.last_model)
             except Exception as e:  # noqa: BLE001
-                notes.append(f"no second look at shots {ids[i:i + 3]} ({str(e)[:80]})")
-                real += [f for f in doubtful if f["shot"] in ids[i:i + 3] and f["sure"] >= 8]
+                notes.append(f"no second look at shots {ids[i:i + BATCH]} ({str(e)[:80]})")
+                real += [f for f in doubtful if f["shot"] in ids[i:i + BATCH] and f["sure"] >= 8]
                 continue
             for x in (r.get("checked") if isinstance(r, dict) else None) or []:
                 f = next((f for f in doubtful if str(f["shot"]) == str(x.get("shot")) and f["kind"] == x.get("kind")), None)

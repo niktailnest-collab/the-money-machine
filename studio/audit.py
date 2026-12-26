@@ -15,7 +15,7 @@ from studio import ai  # noqa: E402
 from studio import doc as D  # noqa: E402
 
 GUIDE = os.path.join(ROOT, "docs", "skills", "SOURCE_CHECK.md")
-BATCH = 9
+BATCH = 6  # (small enough for Groq's free 8,000 tokens a minute, so there is a second checker when Google's allowance is used up)
 
 
 def guide(name):
@@ -28,7 +28,7 @@ def evidence(line, fx):
     for f in line.get("facts") or []:
         c = fx.get(f)
         if c:
-            out.append(dict(id=f, date=c.get("date") or c.get("page_date") or "unknown", source=c.get("source"), says=c["claim"], exact_words=str(c.get("quote") or "")[:700]))
+            out.append(dict(id=f, date=c.get("date") or c.get("page_date") or "unknown", source=c.get("source"), says=c["claim"], exact_words=str(c.get("quote") or "")[:500]))
     return out
 
 
@@ -44,7 +44,7 @@ LINES TO CHECK, each with its sources:
 
 For EVERY line, first list each separate thing it states (who, what, when, how often, how many, where, in which order, why), then look for each one in that line's sources.
 Return JSON: {{"lines":[{{"id":"A01","states":["..."],"extra":["each stated thing that no source of this line says; empty if none"],"ok":true or false,"fix":"only if not ok: the line reworded so that it says only what the sources say, same length or shorter, same spoken tone"}}]}}""",
-                    want_json=True, strong=True, max_tokens=8000, temperature=0, retries=2)
+                    want_json=True, strong=True, max_tokens=3600, temperature=0, retries=3)
     out = {}
     for x in (r.get("lines") if isinstance(r, dict) else None) or []:
         if isinstance(x, dict) and x.get("id"):
