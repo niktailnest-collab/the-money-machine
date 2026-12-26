@@ -21,7 +21,7 @@ from studio import doc as D  # noqa: E402
 VOC = json.load(open(os.path.join(HERE, "vocabulary.json"), encoding="utf-8"))
 WORLDS = os.path.join(ROOT, "data", "reel_worlds.json")
 TEXTURES, MOTIFS, GROUNDS = ("dots", "grid", "lines", "none"), ("handles", "crop", "marker", "scan", "slab", "none"), ("warm", "cool", "neutral", "green", "rose")
-MODES, ENTER = ("light", "dark", "accent"), ("cut", "push", "up", "zoom", "rise", "iris", "wipe", "fade")
+MODES, ENTER = ("light", "dark", "accent", "alt"), ("cut", "push", "up", "zoom", "rise", "iris", "wipe", "fade")
 CUES = ("at", "labelAt", "underAt", "strikeAt", "subAt", "typeAt", "breakAt", "fixAt", "gotAt", "jobAt", "midAt", "textAt", "pickAt", "realAt", "backAt", "totalAt", "bigAt", "bAt", "gapAt", "robotAt", "peopleAt", "zoomAt", "hotAt")
 WORDY = re.compile(r"^text:(\d+)$")
 
@@ -201,6 +201,16 @@ def check_shot(s, line, near, ws, dur, pics, pages, facts=""):
         elif t.startswith("one of"):
             if v not in t[7:].split("|"):
                 a.pop(k)
+    if do in ("number", "crowd") and isinstance(a.get("n"), (int, float)):  # "$80,000,000M": the unit was meant to be read, not added
+        if re.fullmatch(r"\s*(k|m|b|bn|million|billion|thousand)\s*", str(a.get("post", "")), re.I) and known(a["n"]):
+            a.pop("post")
+        for x in shown_numbers(f"{a.get('pre', '')}{a['n']:g}{a.get('post', '')}" if a["n"] < 1e6 else f"{int(a['n'])}{a.get('post', '')}"):
+            if not known(x):
+                bad.append(f"{do}: {a.get('pre', '')}{a['n']:g}{a.get('post', '')} is not what is said; write the full number in n and leave post empty")
+    if do == "team":  # empty places are what makes one person look alone
+        a["of"] = int(max(a.get("of") or 0, a.get("n", 1) if a.get("n", 1) >= 5 else 7))
+    if do == "say" and a.get("sub") and not a.get("subAt"):
+        a["subAt"] = max(0.6, round(dur * .6, 1))
     if do == "quote" and norm(a.get("text", "")) not in norm(line) and norm(a.get("text", "")) not in norm(near):
         bad.append("quote: these are not the exact words of the line")
     if do == "page" and a.get("page") not in pages:
@@ -297,10 +307,12 @@ PICTURES YOU CAN ORDER (name: when to use it. what it takes, with an example)
 
 HOW TO WRITE IT
 - Return JSON: {{"lines": {{"<line id>": [picture, ...]}}}} with every line id. One picture per line, two if the line is longer than about 6 seconds or turns in the middle. [] = the picture before simply goes on (only short lines).
-- picture = {{"do": name, "a": {{...}}, "mode": "light"|"dark"|"accent", "enter": "push"|"up"|"zoom"|"rise"|"iris"|"wipe"|"fade"|"cut", "on": "words"}}. "on" only for the second picture of a line: the exact words at which it comes in.
+- picture = {{"do": name, "a": {{...}}, "mode": "light"|"dark"|"accent"|"alt", "enter": "push"|"up"|"zoom"|"rise"|"iris"|"wipe"|"fade"|"cut", "on": "words"}}. "on" only for the second picture of a line: the exact words at which it comes in.
 - A cue ("at", "labelAt", "jobAt" ...) is one to three EXACT words of that line, copied letter for letter, at which this part appears; or a number of seconds after the line starts. Use cues everywhere: things must appear when they are named. "word#2" = the second time it is said.
 - Only figures and names from the line itself (or its FACTS). Never invent one. Write figures short: $80M, 10,000.
-- mode: dark for doubt, loss, cost and night; light for making and explaining; accent (a full colour screen) at most once or twice in the whole chapter, for the one line that matters most.
+- mode: dark for doubt, loss, cost and night; light for making and explaining; accent and alt (a full screen in the film's first or second colour) once each per chapter, for lines that matter. Change the mode every two or three pictures: a film that stays light looks flat.
+- The first thing must be on screen within a second: never let the narrator talk over an empty picture. If the decisive word comes late, start with another picture and bring this one in with "on".
+- number: n is the whole figure (80000000), pre "$"; no "M" behind it.
 - Never the same picture twice within three pictures. Prefer a picture that shows HOW something works over "say". "say" at most once in four lines.
 - enter "fade" when the mood changes, "zoom" when going into a detail, "rise" for a new part, "push"/"up" for the next thought.
 
@@ -315,12 +327,28 @@ CHAPTER "{chap}":
 {L}"""
 
 
-def direct(slug, assets, pics_dir, tall=False, ask=None, rounds=3):
+class Waiting(Exception):
+    """The free AIs are used up for now: the plan so far is kept, and the studio carries on when they are back."""
+
+
+def batches(chapters, most=17):
+    """Neighbouring chapters together, about 17 lines at a time: four questions for a film instead of nine."""
+    out = []
+    for c in chapters:
+        if out and len(out[-1][1]) + len(c["lines"]) <= most:
+            out[-1] = (out[-1][0] + " / " + c["title"], out[-1][1] + c["lines"])
+        else:
+            out.append((c["title"], list(c["lines"])))
+    return out
+
+
+def direct(slug, assets, pics_dir, tall=False, ask=None, rounds=3, wait=False):
+    """wait=True (a real film): without a free AI it raises Waiting instead of making a plain film; a try-out goes on by rule."""
     if ask is None:
         from studio import ai
 
         def ask(q):
-            r = ai.generate(q, want_json=True, strong=True, max_tokens=9000, temperature=.6)
+            r = ai.generate(q, want_json=True, strong=True, max_tokens=16000, temperature=.6)
             print("[director] asked", ai.last_model)
             return r
     doc = D.load(slug)
@@ -347,14 +375,25 @@ def direct(slug, assets, pics_dir, tall=False, ask=None, rounds=3):
         idea, W, score = own_world(ask, doc, past)
     W = dict(W, idea=idea)
     plan, prev, used, ruled = {}, [], set(), []
-    parts = [("the whole Short", lines)] if tall else [(c["title"], c["lines"]) for c in doc["chapters"]]
+    parts = [("the whole Short", lines)] if tall else batches(doc["chapters"])
+    pg = os.path.join(d, "short_progress.json" if tall else "plan_progress.json")  # (what is planned already survives a day without free AI)
+    mark = {x["id"]: x["say"] for x in lines}
+    done = json.load(open(pg, encoding="utf-8")) if os.path.exists(pg) else {}
+    if done.get("said") != mark:
+        done = dict(said=mark, world=W, idea=idea, score=score, got={})
+    elif wait:
+        W, idea, score = done["world"], done["idea"], done["score"]
     for title, ls in parts:
-        got, want, extra = {}, list(ls), ""
-        for r in range(rounds):
+        got, want, extra = dict(done["got"].get(ls[0]["id"], {})), list(ls), ""
+        ready = bool(got)
+        for r in range(0 if ready else rounds):
             try:
                 p = (ask(prompt(doc, title, ls, times, W, prev[-3:], pics, pages, used, tall, facts) + extra) or {}).get("lines") or {}
             except Exception as e:
                 print(f"[director] {title}: no AI answer ({type(e).__name__} {str(e)[:90]})")
+                if wait and type(e).__name__ == "AIUnavailable" and not got:
+                    json.dump(done, open(pg, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+                    raise Waiting(str(e)[:300])
                 break
             p = {**got, **{k: v for k, v in p.items() if k in {x["id"] for x in want}}} if r else p
             u = set(used)
@@ -365,6 +404,9 @@ def direct(slug, assets, pics_dir, tall=False, ask=None, rounds=3):
                 break
             want = [x for x in ls if x["id"] in bad]
             extra = "\n\nYOUR LAST PLAN:\n" + json.dumps({"lines": p}, ensure_ascii=False)[:7000] + "\nCORRECT ONLY THESE LINES and return just them, in the same form:\n" + "\n".join(f"- {k}: " + "; ".join(v[:4]) for k, v in bad.items())
+        if got and not ready:
+            done["got"][ls[0]["id"]] = got
+            json.dump(done, open(pg, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
         for x in ls:  # what is still wrong is replaced by a plain, correct picture
             ws, dur = times[x["id"]]
             u = set(used)
@@ -384,6 +426,11 @@ def direct(slug, assets, pics_dir, tall=False, ask=None, rounds=3):
                     v = boxes[s["a"]["page"]]
                     s["a"].update(box=v["box"], rows=max(1, min(4, round(v["box"][3] / .034))))
             plan[x["id"]], prev = shots, last
+    if wait and len(ruled) > .3 * len(lines):
+        os.remove(pg)
+        raise SystemExit(f"[director] {len(ruled)} of {len(lines)} lines could only be planned by rule: too plain to show")
+    if os.path.exists(pg):
+        os.remove(pg)
     out = dict(idea=idea, by="rules" if len(ruled) == len(lines) else "ai", ruled=ruled, world={k: v for k, v in W.items() if k != "idea"}, score={c["id"]: score.get(c["id"]) if score.get(c["id"]) in ("low", "lift", "reckon") else c.get("mood", "lift") for c in doc["chapters"]}, lines=plan)
     json.dump(out, open(os.path.join(d, "short_plan.json" if tall else "plan.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     n = collections.Counter(s["do"] for v in plan.values() for s in v)

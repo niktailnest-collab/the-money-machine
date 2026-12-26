@@ -277,7 +277,7 @@ def documentary(v):
             return False
         p = os.path.join(ROOT, "data", "settings.json")
         v["look"] = (json.load(open(p)).get("look") if os.path.exists(p) else None) or "cartoon"
-    return v["look"] == "documentary"
+    return v["look"] in ("documentary", "story")
 
 
 def doc_print(slug):
@@ -297,6 +297,11 @@ def start_doc(st, slug, step):
         return
     if step == "doc_paint":
         start_kaggle(st, slug, "doc")
+        return
+    if step == "doc_cut" and v.get("look") == "story":  # drawn by the story engine (reel/), directed by a free AI
+        write_file("episodes/REEL", f"{slug}\nai\nfilm\n# {NOW}\n")
+        commit_push(f"Conductor: {STEP_WORDS[step]}, {slug}")
+        set_step(v, step, dispatch("reel.yml"))
         return
     if step == "doc_write":
         rd = v.get("doc_redo") or {}
@@ -731,6 +736,12 @@ def count_failure(v, slug):
     if v.get("step") == "doc_watch" and v.get("fails", 0) >= 1:  # (tried twice)
         send_review(v, slug, "• The studio couldn't watch this film shot by shot (the free GPU was busy or used up), so please look a little more carefully.")
         return
+    if v.get("step") == "doc_paint" and v.get("look") == "story" and v.get("fails", 0) >= 1:
+        # (tried twice) the story engine draws its films itself; the few painted moments are welcome, not needed
+        print(f"[conductor] {slug}: no painted scenes this time, the film is made without them", flush=True)
+        v["fails"] = 0
+        start_doc({"videos": {slug: v}}, slug, "doc_cut")
+        return
     if v.get("step") == "inspect":  # the final check is a bonus: never hold the film back because it couldn't run
         send_review(v, slug, "• The automatic final check couldn't run this time (the free GPU was busy or "
                              "used up), so please look a little more carefully.")
@@ -825,7 +836,7 @@ def advance(st, slug):
     if concl != "success":
         ex_p = os.path.join(ROOT, "data", "ai_exhausted.json")
         ex = json.load(open(ex_p)) if os.path.exists(ex_p) else {}
-        quota = v["step"] in AI_STEPS + ("draft", "cast", "thumb_make", "remake", "doc_prepare") and \
+        quota = v["step"] in AI_STEPS + ("draft", "cast", "thumb_make", "remake", "doc_prepare", "doc_cut") and \
             ex.get("at", "") >= v.get("since", "9")  # (a remake needs the free AI too: its quota is a wait)
         kq_p = os.path.join(ROOT, "data", "kaggle_quota.json")
         kq = json.load(open(kq_p)) if os.path.exists(kq_p) else {}

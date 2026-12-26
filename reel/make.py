@@ -2,7 +2,8 @@
 
 python reel/make.py <slug> ASSETS_DIR PICTURES_DIR OUT_DIR [--how "ai|plan|ai trial"] [--no-short]
 Order: direct -> lay out every shot and look it over (faults are redone in a plainer way) -> draw -> sound -> measure -> Short -> thumbnails.
-OUT: <slug>.mp4, <slug>_short.mp4, thumbnail_1..3.jpg, timeline.json, short_timeline.json, description.txt, report.json
+OUT: <slug>.mp4, <slug>_trailer_short.mp4, thumbnail(_1..3).jpg/png, timeline.json, short_timeline.json, description.txt, report.json
+(the same names as the other film makers, so approval, website and upload work unchanged)
 """
 import argparse
 import asyncio
@@ -85,16 +86,29 @@ def measure(path, film):
 def one(slug, a, k, out, short, jobs):
     film, changed = lay_out(slug, a, k, out, short)
     n = "short" if short else "film"
-    pic, end = os.path.join(out, f"_{n}.mp4"), os.path.join(out, f"{slug}{'_short' if short else ''}.mp4")
+    pic, end = os.path.join(out, f"_{n}.mp4"), os.path.join(out, f"{slug}{'_trailer_short' if short else ''}.mp4")
     subprocess.run([sys.executable, os.path.join(HERE, "render.py"), os.path.join(out, n + ".json"), pic, "--jobs", str(jobs)], check=True)
     sound.mix(os.path.join(out, n + ".json"), os.path.join(out, n + "_cues.json"), os.path.join(a, "short.wav" if short else "voice.wav"), os.path.join(k, "music"), pic, end)
     m = measure(end, film)
     m.update(changed=changed, missing=film["missing"])
-    json.dump(dict(total=film["total"], chapters=film["chapters"], shots=[{x: s.get(x) for x in ("line", "t0", "t1", "do", "mode")} for s in film["shots"]]), open(os.path.join(out, f"{'short_' if short else ''}timeline.json"), "w"), indent=1)
+    json.dump(timeline(film, json.load(open(os.path.join(a, "short.json" if short else "voice.json")))), open(os.path.join(out, f"{'short_' if short else ''}timeline.json"), "w"), indent=1)
     shutil.rmtree(pic + "_parts", ignore_errors=True)
     os.remove(pic)
     print(f"[make] {n}: {m}")
     return m
+
+
+def timeline(film, V):
+    """Line by line: when it is said and what is seen (the learning loops and the description read this)."""
+    out = []
+    for t in V["lines"]:
+        ss = [s for s in film["shots"] if s["line"] == t["id"] or t["id"] in s.get("also", [])]
+        a, b = (ss[0]["t0"], ss[-1]["t1"]) if ss else (t["t0"] + film["lead"], t["t1"] + film["lead"])
+        out.append(dict(lines=[[t["id"], t["t0"] + film["lead"], t["t1"] + film["lead"]]], mood=(film.get("score") or {}).get(t["id"][0], "lift"), t0=a, t1=b, pictures=[s["do"] for s in ss]))
+    for x, y in zip(out, out[1:]):
+        x["t1"] = y["t0"]
+    out[-1]["t1"] = film["total"]
+    return out
 
 
 def thumbs(slug, k, out):
@@ -123,15 +137,19 @@ def thumbs(slug, k, out):
     for i, f in enumerate(sorted(os.listdir(d)), 1):
         o = os.path.join(out, f"thumbnail_{i}.jpg")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(d, f), "-vf", "scale=1280:720:flags=lanczos", "-q:v", "2", o], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(d, f), "-vf", "scale=1280:720:flags=lanczos", o[:-3] + "png"], check=True)
         names.append(o)
     shutil.rmtree(d)
+    for x in ("jpg", "png"):
+        shutil.copy(os.path.join(out, "thumbnail_1." + x), os.path.join(out, "thumbnail." + x))
+    D.save(slug, "thumb_choice.json", dict(slug=slug, chosen=1, judge=dict(why="first idea; the daily test decides"), options=[dict(n=i, words=t["words"], why=t.get("why", "")) for i, t in enumerate(T, 1)]))
     return names
 
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("slug"); p.add_argument("assets"); p.add_argument("pics"); p.add_argument("out")
-    p.add_argument("--how", default="plan"); p.add_argument("--no-short", action="store_true"); p.add_argument("--jobs", type=int, default=max(2, (os.cpu_count() or 2)))
+    p.add_argument("--how", default="plan"); p.add_argument("--no-short", action="store_true"); p.add_argument("--real", action="store_true"); p.add_argument("--jobs", type=int, default=max(2, (os.cpu_count() or 2)))
     x = p.parse_args()
     a, k, out = (os.path.abspath(q) for q in (x.assets, x.pics, x.out))
     os.makedirs(out, exist_ok=True)
@@ -142,9 +160,9 @@ def main():
         keep = {n: open(EP(x.slug, n), encoding="utf-8").read() for n in ("plan.json", "short_plan.json") if os.path.exists(EP(x.slug, n))}
     try:
         if "ai" in how or not os.path.exists(EP(x.slug, "plan.json")):
-            direct.direct(x.slug, a, k)
+            direct.direct(x.slug, a, k, wait=x.real)
         if not x.no_short and ("ai" in how or not os.path.exists(EP(x.slug, "short_plan.json"))):
-            direct.direct(x.slug, a, k, tall=True)
+            direct.direct(x.slug, a, k, tall=True, wait=x.real)
         rep = dict(how=x.how, film=one(x.slug, a, k, out, False, x.jobs))
         if not x.no_short:
             rep["short"] = one(x.slug, a, k, out, True, x.jobs)
@@ -153,8 +171,21 @@ def main():
         rep.update(idea=P.get("idea"), by=P.get("by", "hand"), ruled=P.get("ruled", []), minutes=round((time.time() - t0) / 60, 1))
         json.dump(rep, open(os.path.join(out, "report.json"), "w"), indent=1, ensure_ascii=False)
         json.dump(rep, open(EP(x.slug, "trial_report.json" if trial else "report.json"), "w"), indent=1, ensure_ascii=False)
+        open(os.path.join(out, "short_source.txt"), "w").write("own\n")
+        try:
+            from studio import describe
+            describe.build(x.slug, os.path.join(out, "timeline.json"), os.path.join(out, "description.txt"))
+        except (OSError, KeyError) as e:
+            rep["film"]["bad"].append(f"no description ({type(e).__name__})")
         if not trial:
             direct.remember(x.slug)
+            r, q = rep["film"], rep.get("short") or {}  # what the conductor reads before it shows the film to the owner
+            D.save(x.slug, "doc_report.json", dict(slug=x.slug, maker="story engine", seconds=round(r["seconds"]), short_seconds=round(q.get("seconds", 0)), shots=r["shots"], gate=r["bad"], short_gate=q.get("bad", []),
+                                                    notes=[f"picture missing: {m}" for m in r["missing"]], redo=[], moving=0, meant_to_move=0))
+    except direct.Waiting as e:  # the conductor sees this note and starts again when the allowance is back
+        import datetime
+        json.dump(dict(at=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), tried=[str(e)]), open(os.path.join(ROOT, "data", "ai_exhausted.json"), "w"), indent=1)
+        raise SystemExit("[make] waiting for the free AIs; the plan so far is saved")
     finally:
         for n in ("plan.json", "short_plan.json"):
             if os.path.exists(EP(x.slug, n)):

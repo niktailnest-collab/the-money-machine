@@ -31,7 +31,7 @@
   "S03": [
    {
     "do": "steps",
-    "mode": "light",
+    "mode": "alt",
     "enter": "zoom",
     "a": {
      "label": "One tiny rule",

@@ -18,6 +18,8 @@ function sv(p, tag, at = {}) { const e = document.createElementNS("http://www.w3
 function fit(e, maxW, px, min = 30, maxH = 1e9) { // (measured on the words themselves, not on the box around them)
   const r = document.createRange(); r.selectNodeContents(e); e.style.fontSize = px + "px"; let n = 0; const over = () => { const b = r.getBoundingClientRect(); return b.width > maxW + 1 || b.height > maxH + 1 || (e.scrollWidth > e.clientWidth + 2 && e.style.whiteSpace !== "nowrap"); };
   while (px > min && over() && n++ < 120) { px *= .97; e.style.fontSize = px + "px"; } return px; }
+/* the places where things are going to appear: drawn at once, so the eye knows what is coming and nothing ever looks empty */
+function ghost(cx, p, x, y, w, h, r = 24) { const g = svg(p, w, h, { left: x + "px", top: y + "px" }), q = sv(g, "rect", { x: 2, y: 2, width: Math.max(4, w - 4), height: Math.max(4, h - 4), rx: Math.min(r, h / 2), fill: "none", stroke: cx.C.dim, "stroke-width": 3, "stroke-dasharray": "10 12", opacity: 0 }); cx.tl.to(q, { attr: { opacity: .55 }, duration: .3 }, .05); return g; }
 /* the film's own mark around the thing that matters: chosen once per film (world.motif) */
 function deco(cx, x, y, w, h, t) {
   const { set, tl, C } = cx, m = cx.world.motif || "none"; if (m === "none") return; const g = svg(set, cx.W, cx.H, { left: 0, top: 0 }), col = C.flood ? C.ink : C.acc;
@@ -44,16 +46,19 @@ R.load = async (data) => {
   F.shots.forEach((s, i) => { s.i = i; s.dur = s.t1 - s.t0; }); return F.shots.length;
 };
 function vars(root, s) {
-  const w = F.world, dark = s.mode === "dark", flood = s.mode === "accent", p = flood ? { ...w.dark, bg: w.accent, bg2: w.accent, ink: w.onAccent || "#fff", dim: w.onAccent || "#fff", line: "rgba(255,255,255,.3)", card: "rgba(255,255,255,.16)" } : dark ? w.dark : w.light;
+  const w = F.world, dark = s.mode === "dark", flood = s.mode === "accent" || s.mode === "alt", fc = s.mode === "alt" ? w.accent2 : w.accent, p = flood ? { ...w.dark, bg: fc, bg2: fc, ink: w.onAccent || "#fff", dim: w.onAccent || "#fff", line: "rgba(255,255,255,.3)", card: "rgba(255,255,255,.16)" } : dark ? w.dark : w.light;
   const v = { bg: p.bg, bg2: p.bg2, ink: p.ink, dim: p.dim, line: p.line, card: p.card, acc: flood ? p.ink : w.accent, acc2: w.accent2, bad: w.bad || "#e5484d", good: w.good || "#2f9e62", sh: dark ? .55 : .22, r: (w.radius ?? 22) + "px" };
   for (const k in v) root.style.setProperty("--" + k, v[k]); return { ...v, dark: dark || flood, flood };
 }
 function build(i) {
   if (built.has(i)) return built.get(i);
   const s = F.shots[i], root = el(null, {}, null, "shot"), C = vars(root, s); film.insertBefore(root, grain);
-  const w = F.world, lx = [30, 72, 50, 22, 80][i % 5], tex = { dots: `radial-gradient(${C.line} 2.2px,transparent 2.6px)`, grid: `linear-gradient(${C.line} 1.5px,transparent 1.5px),linear-gradient(90deg,${C.line} 1.5px,transparent 1.5px)`, lines: `linear-gradient(${C.line} 1.5px,transparent 1.5px)`, none: "none" }[w.texture || "none"];
+  const w = F.world, lx = [30, 72, 50, 22, 80][i % 5], tex = { dots: `radial-gradient(${C.line} 3px,transparent 3.6px)`, grid: `linear-gradient(${C.line} 1.5px,transparent 1.5px),linear-gradient(90deg,${C.line} 1.5px,transparent 1.5px)`, lines: `linear-gradient(${C.line} 1.5px,transparent 1.5px)`, none: "none" }[w.texture || "none"];
   el(root, { background: `radial-gradient(90% 90% at ${lx}% 12%,${C.bg2} 0%,${C.bg} 75%)` }, null, "lit");
-  if (tex !== "none" && !s.plain) el(root, { backgroundImage: tex, backgroundSize: w.texture === "dots" ? "48px 48px" : "96px 96px", backgroundPosition: "center", maskImage: "radial-gradient(75% 75% at 50% 50%,#000 20%,transparent 100%)", webkitMaskImage: "radial-gradient(75% 75% at 50% 50%,#000 20%,transparent 100%)", opacity: .8 }, null, "tex");
+  if (tex !== "none" && !s.plain) el(root, { backgroundImage: tex, backgroundSize: w.texture === "dots" ? "48px 48px" : "96px 96px", backgroundPosition: "center", maskImage: "radial-gradient(75% 75% at 50% 50%,#000 20%,transparent 100%)", webkitMaskImage: "radial-gradient(75% 75% at 50% 50%,#000 20%,transparent 100%)", opacity: 1 }, null, "tex");
+  { // soft lights far behind the scene: depth, and something that always moves a little
+    const r = rnd(i * 31 + 5), L = [...Array(3)].map((_, k) => { const d = W * (.42 + r() * .3), c = [C.acc2, C.flood ? C.ink : w.accent, C.flood ? C.ink : w.accent2][k], e = el(root, { position: "absolute", width: d, height: d, left: r() * W - d / 2, top: r() * H - d / 2, background: `radial-gradient(circle,${c.startsWith("#") ? c : "#888888"}${C.flood ? "2e" : C.dark ? "3d" : "2b"} 0%,${c.startsWith("#") ? c : "#888888"}00 68%)` }, null, "far"); return [e, (r() - .5) * 90, (r() - .5) * 60]; }); root._far = t => L.forEach(([e, x, y]) => { e.style.transform = `translate(${(x * t / 4).toFixed(1)}px,${(y * t / 4).toFixed(1)}px)`; });
+  }
   const set = el(root, {}, null, "set"), tl = gsap.timeline({ paused: true }), live = [], cues = [], wait = [];
   const ws = (s.words || []).map(([a, b]) => [norm(a), b - s.t0]);
   const cx = {
@@ -78,7 +83,7 @@ R.build = build;
 const T_LEN = { cut: 0, push: .46, up: .5, zoom: .46, rise: .6, iris: .55, wipe: .5, fade: .7 };
 function trans(kind, p, out, inn, s) { // p 0..1 across the change
   const e = ease.io(p), b = Math.sin(Math.PI * p), O = out && out.style, I = inn.style;
-  if (kind === "push" || kind === "up") { const x = kind === "push"; if (O) { O.transform = x ? `translateX(${-e * W}px)` : `translateY(${-e * H}px)`; O.filter = b > .05 ? `blur(${(b * 9).toFixed(1)}px)` : ""; } I.transform = x ? `translateX(${(1 - e) * W}px)` : `translateY(${(1 - e) * H}px)`; I.filter = b > .05 ? `blur(${(b * 9).toFixed(1)}px)` : ""; }
+  if (kind === "push" || kind === "up") { const x = kind === "push"; if (O) { O.transform = x ? `translateX(${-e * W}px)` : `translateY(${-e * H}px)`; out.lastChild.style.filter = b > .05 ? `blur(${(b * 9).toFixed(1)}px)` : ""; } I.transform = x ? `translateX(${(1 - e) * W}px)` : `translateY(${(1 - e) * H}px)`; inn.lastChild.style.filter = b > .05 ? `blur(${(b * 9).toFixed(1)}px)` : ""; }
   else if (kind === "zoom") { if (O) { O.transform = `scale(${1 + e * 1.1})`; O.opacity = 1 - clamp(p * 2.2 - .7); O.filter = `blur(${(ease.in(p) * 22).toFixed(1)}px)`; O.zIndex = 3; } I.transform = `scale(${mix(.72, 1, ease.out(p))})`; }
   else if (kind === "rise") { if (O) { O.transform = `scale(${1 - .07 * e})`; O.filter = `brightness(${1 - .5 * e})`; } I.transform = `translateY(${(1 - e) * H}px)`; I.borderRadius = `${(1 - e) * 60}px ${(1 - e) * 60}px 0 0`; }
   else if (kind === "iris") { const [x, y] = s.from || [50, 50]; I.clipPath = `circle(${(ease.io(p) * 118).toFixed(2)}% at ${x}% ${y}%)`; }
@@ -94,8 +99,8 @@ R.frame = async (n) => {
   }
   const wait = [];
   for (const i of on) {
-    const o = build(i), s = F.shots[i], k = clamp(t - s.t0, 0, s.dur + .6); Object.assign(o.root.style, NO); o.root.style.zIndex = 2;
-    o.tl.seek(k, false); for (const f of o.live) wait.push(f(k)); wait.push(...o.wait);
+    const o = build(i), s = F.shots[i], k = clamp(t - s.t0, 0, s.dur + .6); Object.assign(o.root.style, NO); o.root.style.zIndex = 2; o.root.lastChild.style.filter = "";
+    o.tl.seek(k, false); o.root._far(k); for (const f of o.live) wait.push(f(k)); wait.push(...o.wait);
   }
   if (on.length > 1) { const [i, j] = on, s = F.shots[j], d = T_LEN[s.enter || "cut"]; trans(s.enter, clamp((t - s.t0 + d / 2) / d), built.get(i).root, built.get(j).root, s); }
   grain.style.transform = `translate(${(n * 73) % 128}px,${(n * 41) % 128}px)`;

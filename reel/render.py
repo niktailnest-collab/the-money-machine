@@ -32,7 +32,7 @@ async def part(film, a, b, out, k):
         br, pg = await stage(pw, film)
         cdp = await pg.context.new_cdp_session(pg)
         import base64
-        enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-r", str(film["fps"]), "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-g", "60", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", out], stdin=subprocess.PIPE)
+        enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-r", str(film["fps"]), "-i", "-", "-vf", "scale=in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-g", "60", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", out], stdin=subprocess.PIPE)
         t0 = time.time()
         for n in range(a, b):
             await pg.evaluate("n => R.frame(n)", n)
@@ -65,12 +65,37 @@ async def stills(film, times, d):
         await br.close()
 
 
+async def holes(pg, film, step=.4, most=1.1):
+    """Stretches in which the narrator talks and the screen is as good as empty: [shot, from, to]."""
+    import io
+    import numpy as np
+    from PIL import Image
+    out, run = [], None
+    for k in range(int(film["total"] / step)):
+        t = k * step + .1
+        await pg.evaluate("n => R.frame(n)", int(t * film["fps"]))
+        a = np.asarray(Image.open(io.BytesIO(await pg.screenshot(type="jpeg", quality=60))).convert("L").resize((240, 135)), dtype="float32")
+        full = float(((np.abs(np.diff(a, axis=1))[:-1] > 9) | (np.abs(np.diff(a, axis=0))[:, :-1] > 9)).mean())
+        if full < .006:
+            run = run or t
+        elif run:
+            if t - run > most:
+                i = next(i for i, s in enumerate(film["shots"]) if s["t0"] <= run + step < s["t1"] or s is film["shots"][-1])
+                out.append([i, run, t])
+            run = None
+    return out
+
+
 async def look_over(film, cues=None):
     """Every shot near its end: is anything cut off, on top of something else, or too small? And the list of sounds."""
     from playwright.async_api import async_playwright
     async with async_playwright() as pw:
         br, pg = await stage(pw, film)
         res = [await pg.evaluate("i => R.inspect(i)", i) for i in range(len(film["shots"]))]
+        hole = await holes(pg, film)
+        for i, a, b in hole:
+            res[i]["bad"].append(f"nothing to see for {b - a:.1f} s")
+            res[i]["empty"] = round(b - a, 1)
         q = await pg.evaluate("R.cues()")
         await br.close()
     if cues:

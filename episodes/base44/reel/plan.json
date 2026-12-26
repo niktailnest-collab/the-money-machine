@@ -1,65 +1,1206 @@
 {
  "idea": "The film happens on a builder's canvas: things get put together, break, and get mended in front of you. The first fifteen people stay orange all the way through, also when ten thousand stand around them. Dark when he doubts or pays, light when he builds.",
- "world": {"accent": "#ff5b1f", "accent2": "#3a56f0", "texture": "dots", "motif": "handles", "radius": 22,
-  "light": {"bg": "#efece5", "bg2": "#fffdf8", "ink": "#191714", "dim": "#7d776c", "line": "rgba(25,23,20,.13)", "card": "#ffffff"},
-  "dark": {"bg": "#11100e", "bg2": "#2a251f", "ink": "#f5f0e7", "dim": "#9b9386", "line": "rgba(255,255,255,.15)", "card": "#25211c"}},
- "score": {"A": "low", "B": "lift", "C": "lift", "D": "lift", "E": "low", "F": "lift", "G": "reckon", "H": "reckon", "I": "lift"},
+ "world": {
+  "accent": "#ff5b1f",
+  "accent2": "#3a56f0",
+  "texture": "dots",
+  "motif": "handles",
+  "radius": 22,
+  "light": {
+   "bg": "#efece5",
+   "bg2": "#fffdf8",
+   "ink": "#191714",
+   "dim": "#7d776c",
+   "line": "rgba(25,23,20,.13)",
+   "card": "#ffffff"
+  },
+  "dark": {
+   "bg": "#11100e",
+   "bg2": "#2a251f",
+   "ink": "#f5f0e7",
+   "dim": "#9b9386",
+   "line": "rgba(255,255,255,.15)",
+   "card": "#25211c"
+  }
+ },
+ "score": {
+  "A": "low",
+  "B": "lift",
+  "C": "lift",
+  "D": "lift",
+  "E": "low",
+  "F": "lift",
+  "G": "reckon",
+  "H": "reckon",
+  "I": "lift"
+ },
  "lines": {
-  "A01": [{"do": "crowd", "mode": "dark", "a": {"n": 15, "label": "people signed up", "labelAt": "signed up"}}],
-  "A02": [{"do": "drain", "mode": "dark", "enter": "push", "a": {"in": "A few thousand dollars", "inLabel": "Spent on ads", "outLabel": "Came back", "out": "nothing", "at": "bought ads", "backAt": "nothing"}}],
-  "A03": [{"do": "clip", "mode": "dark", "enter": "fade", "a": {"clip": "s6303f9826f"}}, {"do": "say", "on": "is it really", "mode": "dark", "a": {"text": "Is it really|worth it, or not?", "hot": "worth"}}],
-  "A04": [{"do": "months", "mode": "light", "enter": "wipe", "a": {"label": "Six months later", "labelAt": "Six months", "items": ["1", "2", "3", "4", "5", "6"], "end": "sold", "until": 0.42}}, {"do": "number", "on": "eighty million", "mode": "accent", "enter": "zoom", "a": {"pre": "$", "n": 80000000, "at": "dollars", "under": "in cash", "underAt": "cash"}}],
-  "A05": [{"do": "team", "mode": "light", "enter": "up", "a": {"n": 1, "of": 7, "label": "The whole company", "at": "one man", "labelAt": "whole company"}}],
-  "A06": [{"do": "title", "mode": "light", "enter": "push", "a": {"left": "15 people", "right": "$80M", "at": "in between"}}],
-  "B01": [{"do": "org", "mode": "light", "enter": "fade", "a": {"root": "Maor Shlomo", "label": "Before Base44: $130 million raised", "labelAt": "hundred and thirty", "items": [{"s": "Sales", "at": "sales team"}, {"s": "HR", "at": "HR"}, {"s": "The lot", "at": "lot"}]}}],
-  "B02": [{"do": "say", "mode": "light", "enter": "up", "a": {"text": "Running it.|Making things.", "strike": "running it", "strikeAt": "running it", "hot": "making things"}}],
-  "B03": [{"do": "clip", "mode": "light", "enter": "fade", "a": {"still": "s35449813de", "z": [1.02, 1.14], "origin": "55% 40%"}}],
-  "B04": [{"do": "clip", "mode": "light", "a": {"still": "sa4b4595f34", "z": [1.0, 1.08], "origin": "70% 60%", "framed": 1}}, {"do": "clutter", "on": "He tried", "mode": "light", "enter": "zoom", "a": {"at": "with a normal"}}],
-  "B05": [{"do": "invoice", "mode": "light", "enter": "push", "a": {"label": "Software for|the Scouts", "labelAt": "Scouts", "head": "Agency quote", "items": ["", "", "", ""], "v": "≈ $1,000,000", "at": "million"}}],
-  "B06": [{"do": "say", "mode": "accent", "enter": "iris", "a": {"text": "An AI should be able|to build this.", "hot": ""}}],
-  "C01": [{"do": "ledger", "mode": "light", "enter": "up", "a": {"items": [{"k": "He starts", "v": "Early 2025", "at": "early"}, {"k": "Investors", "v": "None", "at": "investors"}, {"k": "His own money", "v": "≈ $8,000", "at": "eight thousand", "hot": 1}]}}],
-  "C02": [{"do": "build", "mode": "light", "enter": "push", "a": {"ask": "A website for my paintings, with a small shop", "typeAt": 0.1, "at": "normal words"}}],
-  "C03": [{"do": "calendar", "on": "He finds", "mode": "light", "enter": "up", "a": {"people": 3, "peopleLabel": "close friends", "peopleAt": "three close", "label": "Every other day", "labelAt": "every other", "at": "every other"}}],
-  "C04": [{"do": "breakfix", "mode": "light", "enter": "zoom", "a": {"breakAt": "breaks", "zoomAt": "watches", "fixAt": "fixes", "piece": 9}}],
-  "C05": [{"do": "clip", "mode": "light", "enter": "fade", "a": {"clip": "sc473757ec9", "rate": 16}}, {"do": "say", "on": "You stop", "mode": "light", "a": {"text": "You stop guessing.|You've seen it.", "hot": "seen", "strike": "guessing", "strikeAt": "want"}}],
-  "C06": [{"do": "layers", "mode": "light", "enter": "fade", "a": {"at": "behind them", "items": [{"s": "Logins", "at": "logins"}, {"s": "A database", "at": "database"}, {"s": "Emails", "at": "emails"}]}}],
-  "C07": [{"do": "layers", "mode": "light", "a": {"close": 1, "at": "all of that", "items": [{"s": "Logins"}, {"s": "A database"}, {"s": "Emails"}]}}],
-  "D01": [{"do": "team", "mode": "light", "enter": "push", "a": {"n": 1, "of": 8, "label": "One person. A whole team's work.", "at": "one person", "labelAt": "work"}}],
-  "D02": [{"do": "code", "mode": "dark", "enter": "rise", "a": {"stamp": "3 months, none by hand", "at": "three months"}}],
-  "D03": [{"do": "say", "mode": "light", "enter": "up", "a": {"text": "Not one AI|for everything.", "hot": "one"}}, {"do": "assign", "on": "He gave", "mode": "light", "enter": "push", "a": {"label": "Each AI got the job it was best at", "labelAt": 0.2, "items": [{"who": "Claude", "job": "the screens", "at": "Claude", "jobAt": "screens"}, {"who": "Gemini", "job": "the logic", "at": "Gemini", "jobAt": "logic"}]}}],
-  "D04": [{"do": "stack", "mode": "light", "enter": "push", "a": {"label": "Everything else: boring", "labelAt": "boring", "items": [{"s": "Python", "at": "Python"}, {"s": "One database", "at": "One database"}, {"s": "One place for all the code", "at": "One place"}]}}, {"do": "say", "on": "Boring is good", "mode": "light", "enter": "up", "a": {"text": "Boring is good.|The AI reads it too.", "hot": "AI"}}],
-  "D05": [{"do": "steps", "mode": "light", "enter": "push", "a": {"items": [{"s": "Describe it", "at": 0.6}, {"s": "Check the plan", "at": "check the plan"}, {"s": "See your app", "at": "app"}]}}],
-  "D06": [{"do": "steps", "mode": "light", "a": {"shown": 1, "cut": 1, "at": "took it out", "hotAt": "sooner", "items": [{"s": "Describe it"}, {"s": "Check the plan"}, {"s": "See your app"}]}}],
-  "E01": [{"do": "press", "mode": "dark", "enter": "rise", "a": {"text": "Launch", "at": "launches", "label": "on Product Hunt", "labelAt": "Product Hunt"}}],
-  "E02": [{"do": "crowd", "on": -0.35, "mode": "dark", "a": {"n": 15, "label": "people", "hold": 1, "at": 0.0}}],
-  "E03": [{"do": "attempts", "mode": "dark", "enter": "push", "a": {"items": [{"s": "Influencers", "got": "nothing", "at": "influencers", "gotAt": "nothing"}, {"s": "Ads", "got": "nothing", "at": "ads", "gotAt": "nothing#2"}], "total": "A few thousand dollars, gone.", "totalAt": "few thousand"}}],
-  "E04": [{"do": "clip", "mode": "dark", "enter": "fade", "a": {"clip": "s9c91bdf231", "rate": 18, "z": [1.0, 1.12], "origin": "68% 45%", "amb": "night"}}],
-  "E05": [{"do": "spread", "mode": "light", "enter": "iris", "a": {"from": 3, "n": 46, "at": "showing"}}],
-  "F01": [{"do": "say", "mode": "light", "enter": "push", "a": {"text": "Buying attention.|Talking.", "strike": "buying attention", "strikeAt": "attention", "hot": "talking"}}],
-  "F02": [{"do": "posts", "mode": "light", "enter": "up", "a": {"label": "In|public", "labelAt": "public", "items": [{"s": "What failed", "at": "what failed"}, {"s": "What he learned", "at": "what he"}, {"s": "The real numbers", "at": "real numbers"}]}}],
-  "F03": [{"do": "loop", "mode": "light", "enter": "zoom", "a": {"items": [{"s": "Make an app", "at": 0.5}, {"s": "Post it", "at": "Post"}, {"s": "Get free credits", "at": "free credits", "hot": 1}], "mid": "The users|are the ads", "midAt": "users are"}}],
+  "A01": [
+   {
+    "do": "crowd",
+    "mode": "dark",
+    "a": {
+     "n": 15,
+     "label": "people signed up",
+     "labelAt": "signed up"
+    }
+   }
+  ],
+  "A02": [
+   {
+    "do": "drain",
+    "mode": "dark",
+    "enter": "push",
+    "a": {
+     "in": "A few thousand dollars",
+     "inLabel": "Spent on ads",
+     "outLabel": "Came back",
+     "out": "nothing",
+     "at": "bought ads",
+     "backAt": "nothing"
+    }
+   }
+  ],
+  "A03": [
+   {
+    "do": "clip",
+    "mode": "dark",
+    "enter": "fade",
+    "a": {
+     "clip": "s6303f9826f"
+    }
+   },
+   {
+    "do": "say",
+    "on": "is it really",
+    "mode": "dark",
+    "a": {
+     "text": "Is it really|worth it, or not?",
+     "hot": "worth"
+    }
+   }
+  ],
+  "A04": [
+   {
+    "do": "months",
+    "mode": "light",
+    "enter": "wipe",
+    "a": {
+     "label": "Six months later",
+     "labelAt": "Six months",
+     "items": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+     ],
+     "end": "sold",
+     "until": 0.42
+    }
+   },
+   {
+    "do": "number",
+    "on": "eighty million",
+    "mode": "accent",
+    "enter": "zoom",
+    "a": {
+     "pre": "$",
+     "n": 80000000,
+     "at": "dollars",
+     "under": "in cash",
+     "underAt": "cash"
+    }
+   }
+  ],
+  "A05": [
+   {
+    "do": "team",
+    "mode": "light",
+    "enter": "up",
+    "a": {
+     "n": 1,
+     "of": 7,
+     "label": "The whole company",
+     "at": "one man",
+     "labelAt": "whole company"
+    }
+   }
+  ],
+  "A06": [
+   {
+    "do": "title",
+    "mode": "dark",
+    "enter": "push",
+    "a": {
+     "left": "15 people",
+     "right": "$80M",
+     "at": "in between"
+    }
+   }
+  ],
+  "B01": [
+   {
+    "do": "org",
+    "mode": "light",
+    "enter": "fade",
+    "a": {
+     "root": "Maor Shlomo",
+     "label": "Before Base44: $130 million raised",
+     "labelAt": "hundred and thirty",
+     "items": [
+      {
+       "s": "Sales",
+       "at": "sales team"
+      },
+      {
+       "s": "HR",
+       "at": "HR"
+      },
+      {
+       "s": "The lot",
+       "at": "lot"
+      }
+     ]
+    }
+   }
+  ],
+  "B02": [
+   {
+    "do": "say",
+    "mode": "dark",
+    "enter": "up",
+    "a": {
+     "text": "Running it.|Making things.",
+     "strike": "running it",
+     "strikeAt": "running it",
+     "hot": "making things"
+    }
+   }
+  ],
+  "B03": [
+   {
+    "do": "months",
+    "mode": "dark",
+    "enter": "push",
+    "a": {
+     "label": "More than a year",
+     "labelAt": "more than",
+     "items": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+     ],
+     "until": 0.4
+    }
+   },
+   {
+    "do": "clip",
+    "mode": "light",
+    "enter": "fade",
+    "a": {
+     "still": "s35449813de",
+     "z": [
+      1.02,
+      1.12
+     ],
+     "origin": "55% 40%"
+    },
+    "on": "When he got out"
+   }
+  ],
+  "B04": [
+   {
+    "do": "clip",
+    "mode": "light",
+    "a": {
+     "still": "sa4b4595f34",
+     "z": [
+      1.0,
+      1.08
+     ],
+     "origin": "70% 60%",
+     "framed": 1
+    }
+   },
+   {
+    "do": "clutter",
+    "on": "He tried",
+    "mode": "light",
+    "enter": "zoom",
+    "a": {
+     "at": "with a normal"
+    }
+   }
+  ],
+  "B05": [
+   {
+    "do": "clip",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "still": "s5db55169e4",
+     "framed": 1,
+     "z": [
+      1.0,
+      1.08
+     ]
+    }
+   },
+   {
+    "do": "invoice",
+    "mode": "dark",
+    "enter": "push",
+    "a": {
+     "label": "Software for|the Scouts",
+     "labelAt": 0.15,
+     "head": "Agency quote",
+     "items": [
+      "",
+      "",
+      "",
+      ""
+     ],
+     "v": "≈ $1,000,000",
+     "at": "million"
+    },
+    "on": "The agencies"
+   }
+  ],
+  "B06": [
+   {
+    "do": "say",
+    "mode": "accent",
+    "enter": "iris",
+    "a": {
+     "text": "An AI should be able|to build this.",
+     "hot": ""
+    }
+   }
+  ],
+  "C01": [
+   {
+    "do": "ledger",
+    "mode": "light",
+    "enter": "up",
+    "a": {
+     "items": [
+      {
+       "k": "He starts",
+       "v": "Early 2025",
+       "at": "early"
+      },
+      {
+       "k": "Investors",
+       "v": "None",
+       "at": "investors"
+      },
+      {
+       "k": "His own money",
+       "v": "≈ $8,000",
+       "at": "eight thousand",
+       "hot": 1
+      }
+     ]
+    }
+   }
+  ],
+  "C02": [
+   {
+    "do": "build",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "ask": "A website for my paintings, with a small shop",
+     "typeAt": 0.1,
+     "at": "normal words"
+    }
+   }
+  ],
+  "C03": [
+   {
+    "do": "calendar",
+    "on": "He finds",
+    "mode": "light",
+    "enter": "up",
+    "a": {
+     "people": 3,
+     "peopleLabel": "close friends",
+     "peopleAt": "three close",
+     "label": "Every other day",
+     "labelAt": "every other",
+     "at": "every other"
+    }
+   }
+  ],
+  "C04": [
+   {
+    "do": "breakfix",
+    "mode": "alt",
+    "enter": "zoom",
+    "a": {
+     "breakAt": "breaks",
+     "zoomAt": "watches",
+     "fixAt": "fixes",
+     "piece": 9
+    }
+   }
+  ],
+  "C05": [
+   {
+    "do": "clip",
+    "mode": "light",
+    "enter": "fade",
+    "a": {
+     "clip": "sc473757ec9",
+     "rate": 16
+    }
+   },
+   {
+    "do": "say",
+    "on": "You stop",
+    "mode": "dark",
+    "a": {
+     "text": "You stop guessing.|You've seen it.",
+     "hot": "seen",
+     "strike": "guessing",
+     "strikeAt": "want"
+    }
+   }
+  ],
+  "C06": [
+   {
+    "do": "layers",
+    "mode": "light",
+    "enter": "fade",
+    "a": {
+     "at": "behind them",
+     "items": [
+      {
+       "s": "Logins",
+       "at": "logins"
+      },
+      {
+       "s": "A database",
+       "at": "database"
+      },
+      {
+       "s": "Emails",
+       "at": "emails"
+      }
+     ]
+    }
+   }
+  ],
+  "C07": [
+   {
+    "do": "layers",
+    "mode": "light",
+    "a": {
+     "close": 1,
+     "at": 0.1,
+     "items": [
+      {
+       "s": "Logins"
+      },
+      {
+       "s": "A database"
+      },
+      {
+       "s": "Emails"
+      }
+     ]
+    }
+   },
+   {
+    "do": "page",
+    "mode": "light",
+    "enter": "up",
+    "a": {
+     "page": "c09ed97b32",
+     "at": 0.35,
+     "box": [
+      0.304,
+      0.374,
+      0.465,
+      0.068
+     ],
+     "rows": 2,
+     "widths": [
+      0.965,
+      1.0
+     ]
+    },
+    "on": "You never see it"
+   }
+  ],
+  "D01": [
+   {
+    "do": "team",
+    "mode": "accent",
+    "enter": "push",
+    "a": {
+     "n": 1,
+     "of": 8,
+     "label": "One person. A whole team's work.",
+     "at": "one person",
+     "labelAt": "work"
+    }
+   }
+  ],
+  "D02": [
+   {
+    "do": "code",
+    "mode": "dark",
+    "enter": "rise",
+    "a": {
+     "stamp": "3 months, none by hand",
+     "at": "three months"
+    }
+   }
+  ],
+  "D03": [
+   {
+    "do": "say",
+    "mode": "light",
+    "enter": "up",
+    "a": {
+     "text": "Not one AI|for everything.",
+     "hot": "one"
+    }
+   },
+   {
+    "do": "assign",
+    "on": "He gave",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "label": "Each AI got the job it was best at",
+     "labelAt": 0.2,
+     "items": [
+      {
+       "who": "Claude",
+       "job": "the screens",
+       "at": "Claude",
+       "jobAt": "screens"
+      },
+      {
+       "who": "Gemini",
+       "job": "the logic",
+       "at": "Gemini",
+       "jobAt": "logic"
+      }
+     ]
+    }
+   }
+  ],
+  "D04": [
+   {
+    "do": "stack",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "label": "Everything else: boring",
+     "labelAt": "boring",
+     "items": [
+      {
+       "s": "Python",
+       "at": "Python"
+      },
+      {
+       "s": "One database",
+       "at": "One database"
+      },
+      {
+       "s": "One place for all the code",
+       "at": "One place"
+      }
+     ]
+    }
+   },
+   {
+    "do": "say",
+    "on": "Boring is good",
+    "mode": "dark",
+    "enter": "up",
+    "a": {
+     "text": "Boring is good.|The AI reads it too.",
+     "hot": "AI"
+    }
+   }
+  ],
+  "D05": [
+   {
+    "do": "steps",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "items": [
+      {
+       "s": "Describe it",
+       "at": 0.6
+      },
+      {
+       "s": "Check the plan",
+       "at": "check the plan"
+      },
+      {
+       "s": "See your app",
+       "at": "app"
+      }
+     ]
+    }
+   }
+  ],
+  "D06": [
+   {
+    "do": "steps",
+    "mode": "light",
+    "a": {
+     "shown": 1,
+     "cut": 1,
+     "at": "took it out",
+     "hotAt": "sooner",
+     "items": [
+      {
+       "s": "Describe it"
+      },
+      {
+       "s": "Check the plan"
+      },
+      {
+       "s": "See your app"
+      }
+     ]
+    }
+   },
+   {
+    "do": "page",
+    "mode": "light",
+    "enter": "rise",
+    "a": {
+     "page": "e296c70317",
+     "at": 0.4,
+     "box": [
+      0.183,
+      0.296,
+      0.404,
+      0.07
+     ],
+     "rows": 2,
+     "widths": [
+      1.0,
+      0.22
+     ]
+    },
+    "on": "And that was"
+   }
+  ],
+  "E01": [
+   {
+    "do": "press",
+    "mode": "dark",
+    "enter": "rise",
+    "a": {
+     "text": "Launch",
+     "at": "launches",
+     "label": "on Product Hunt",
+     "labelAt": "Product Hunt"
+    }
+   }
+  ],
+  "E02": [
+   {
+    "do": "crowd",
+    "on": -0.35,
+    "mode": "dark",
+    "a": {
+     "n": 15,
+     "label": "people",
+     "hold": 1,
+     "at": 0.0
+    }
+   }
+  ],
+  "E03": [
+   {
+    "do": "attempts",
+    "mode": "dark",
+    "enter": "push",
+    "a": {
+     "items": [
+      {
+       "s": "Influencers",
+       "got": "nothing",
+       "at": "influencers",
+       "gotAt": "nothing"
+      },
+      {
+       "s": "Ads",
+       "got": "nothing",
+       "at": "ads",
+       "gotAt": "nothing#2"
+      }
+     ],
+     "total": "A few thousand dollars, gone.",
+     "totalAt": "few thousand"
+    }
+   }
+  ],
+  "E04": [
+   {
+    "do": "clip",
+    "mode": "dark",
+    "enter": "fade",
+    "a": {
+     "clip": "s9c91bdf231",
+     "rate": 18,
+     "z": [
+      1.0,
+      1.12
+     ],
+     "origin": "68% 45%",
+     "amb": "night"
+    }
+   }
+  ],
+  "E05": [
+   {
+    "do": "spread",
+    "mode": "light",
+    "enter": "iris",
+    "a": {
+     "from": 3,
+     "n": 46,
+     "at": "showing"
+    }
+   }
+  ],
+  "F01": [
+   {
+    "do": "say",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "text": "Buying attention.|Talking.",
+     "strike": "buying attention",
+     "strikeAt": "attention",
+     "hot": "talking"
+    },
+    "on": "And what worked"
+   }
+  ],
+  "F02": [
+   {
+    "do": "page",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "page": "e296c70317",
+     "at": 0.3,
+     "box": [
+      0.183,
+      0.372,
+      0.418,
+      0.033
+     ],
+     "rows": 1,
+     "close": 1
+    }
+   },
+   {
+    "do": "posts",
+    "mode": "light",
+    "enter": "up",
+    "a": {
+     "label": "In public",
+     "labelAt": 0.1,
+     "items": [
+      {
+       "s": "What failed",
+       "at": "what failed"
+      },
+      {
+       "s": "What he learned",
+       "at": "what he"
+      },
+      {
+       "s": "The real numbers",
+       "at": "real numbers"
+      }
+     ]
+    },
+    "on": "What failed"
+   }
+  ],
+  "F03": [
+   {
+    "do": "loop",
+    "mode": "light",
+    "enter": "zoom",
+    "a": {
+     "items": [
+      {
+       "s": "Make an app",
+       "at": 0.5
+      },
+      {
+       "s": "Post it",
+       "at": "Post"
+      },
+      {
+       "s": "Get free credits",
+       "at": "free credits",
+       "hot": 1
+      }
+     ],
+     "mid": "The users|are the ads",
+     "midAt": "users are"
+    }
+   }
+  ],
   "F04": [],
-  "F05": [{"do": "votes", "mode": "light", "enter": "up", "a": {"at": "so many", "robotAt": "robots", "robot": "Are you a robot?"}}],
-  "F06": [{"do": "crowd", "mode": "dark", "enter": "fade", "a": {"n": 10000, "label": "users in three weeks", "at": "Ten", "labelAt": "users"}}],
-  "F07": [{"do": "race", "mode": "light", "enter": "push", "a": {"planLabel": "The bet: $1.5 million a year by the end of 2025", "plan": "12 months", "at": "by the end", "realAt": "four weeks", "realLabel": "What it took", "real": "4 weeks", "frac": 0.083}}],
+  "F05": [
+   {
+    "do": "votes",
+    "mode": "alt",
+    "enter": "up",
+    "a": {
+     "at": "so many",
+     "robotAt": "robots",
+     "robot": "Are you a robot?"
+    }
+   }
+  ],
+  "F06": [
+   {
+    "do": "crowd",
+    "mode": "dark",
+    "enter": "fade",
+    "a": {
+     "n": 10000,
+     "label": "users in three weeks",
+     "at": 0.35,
+     "labelAt": "users"
+    }
+   }
+  ],
+  "F07": [
+   {
+    "do": "clip",
+    "mode": "light",
+    "enter": "fade",
+    "a": {
+     "still": "s23247c00f8",
+     "z": [
+      1.0,
+      1.08
+     ],
+     "origin": "70% 45%"
+    }
+   },
+   {
+    "do": "race",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "planLabel": "The bet: $1.5 million a year by the end of 2025",
+     "plan": "12 months",
+     "at": "by the end",
+     "realAt": "four weeks",
+     "realLabel": "What it took",
+     "real": "4 weeks",
+     "frac": 0.083
+    },
+    "on": "If the company"
+   }
+  ],
   "F08": [],
-  "G01": [{"do": "meter", "mode": "dark", "enter": "rise", "a": {"at": "types", "items": ["Someone types", "He pays", "The AI company"]}}],
-  "G02": [{"do": "lines", "mode": "dark", "enter": "push", "a": {"at": "more money", "bAt": "bigger bill", "gapAt": "growing", "a": "They pay", "b": "They cost"}}],
-  "G03": [{"do": "say", "mode": "light", "enter": "iris", "a": {"text": "May 2025", "sub": "after paying for all of that", "subAt": "after paying"}}, {"do": "number", "on": "he still", "mode": "light", "enter": "up", "a": {"pre": "$", "n": 189000, "at": "dollars", "over": "Left over", "under": "in one month", "underAt": "one month"}}],
-  "G04": [{"do": "team", "mode": "light", "enter": "up", "a": {"n": 6, "of": 6, "label": "No investors. Six employees.", "labelAt": "no investors", "at": "Six employees"}}],
-  "H01": [{"do": "crowd", "mode": "dark", "enter": "fade", "a": {"n": 250000, "unit": 25, "label": "people using it", "at": "Two hundred", "labelAt": "using"}}],
-  "H02": [{"do": "fork", "mode": "dark", "enter": "push", "a": {"items": [{"s": "Stay small", "at": "stay small"}, {"s": "Raise a mountain of money", "at": "raise"}, {"s": "Join somebody with a crowd", "at": "join"}], "pick": 2, "pickAt": "crowd"}}],
-  "H03": [{"do": "clip", "mode": "dark", "enter": "fade", "a": {"clip": "sa341c9edca", "rate": 17}}],
-  "H04": [{"do": "clip", "mode": "dark", "enter": "fade", "a": {"still": "s20c650c733", "z": [1.12, 1.02], "origin": "35% 60%", "amb": "night"}}],
-  "H05": [{"do": "page", "mode": "light", "enter": "rise", "a": {"page": "19b7ad3222", "at": "Eighty", "box": [0.497, 0.365, 0.365, 0.146], "rows": 3, "widths": [0.975, 0.93, 0.29], "close": 1, "onDark": 1, "zoom": 2.55}}],
-  "H06": [{"do": "split", "mode": "light", "enter": "push", "a": {"total": 80, "part": 25, "totalLabel": "$80M", "partLabel": "$25M", "at": "set aside", "under": "for six people", "underAt": "Six people"}}],
-  "I01": [{"do": "say", "mode": "light", "enter": "up", "a": {"text": "Did he sell|too early?", "hot": "early"}}],
-  "I02": [{"do": "bars", "mode": "light", "enter": "push", "a": {"label": "Base44's yearly pace, 2026", "items": [{"k": "March", "n": 100, "v": "$100M", "at": "hundred"}, {"k": "May", "n": 150, "v": "$150M", "at": 5.6}, {"k": "August", "n": 200, "v": "$200M", "at": 6.3}, {"k": "November", "n": 245, "v": "≈ $250M", "at": "quarter"}]}}],
-  "I03": [{"do": "cents", "mode": "dark", "enter": "rise", "a": {"keep": 2, "big": "≈ 0¢", "bigAt": "straight", "under": "left of each dollar, early 2026", "at": "almost"}}],
-  "I04": [{"do": "cents", "mode": "light", "enter": "push", "a": {"keep": 58, "big": "58¢", "bigAt": "fifty", "at": 0.35, "under": "kept of every dollar, autumn 2026"}}, {"do": "page", "on": "That's a big", "mode": "light", "enter": "up", "a": {"page": "5302a6464f", "at": 0.7, "box": [0.2205, 0.367, 0.334, 0.064], "rows": 2, "widths": [1.0, 0.53]}}],
-  "I05": [{"do": "race", "mode": "light", "enter": "up", "a": {"planLabel": "Paid in June 2025", "plan": "$80M", "planFrac": 0.286, "at": 0.3, "realAt": "two hundred", "realLabel": "If Base44 keeps hitting its targets", "real": "up to $280M", "frac": 1.0}}],
-  "I06": [{"do": "clip", "mode": "light", "enter": "fade", "a": {"clip": "sf02b1b7f79", "rate": 14, "z": [1.02, 1.1], "origin": "62% 40%"}}],
-  "I07": [{"do": "clip", "mode": "light", "a": {"still": "sa4b4595f34", "z": [1.16, 1.06], "origin": "30% 60%", "framed": 1}}, {"do": "clip", "on": "Three friends", "mode": "light", "a": {"still": "s2623a1f626", "z": [1.02, 1.09], "framed": 1}}],
-  "I08": [{"do": "crowd", "mode": "dark", "enter": "fade", "a": {"n": 15, "label": "people", "hold": 1, "at": "fifteen", "labelAt": "people"}}]
+  "G01": [
+   {
+    "do": "meter",
+    "mode": "dark",
+    "enter": "rise",
+    "a": {
+     "at": "types",
+     "items": [
+      "Someone types",
+      "He pays",
+      "The AI company"
+     ]
+    }
+   }
+  ],
+  "G02": [
+   {
+    "do": "lines",
+    "mode": "dark",
+    "enter": "push",
+    "a": {
+     "at": "more money",
+     "bAt": "bigger bill",
+     "gapAt": "growing",
+     "a": "They pay",
+     "b": "They cost"
+    }
+   }
+  ],
+  "G03": [
+   {
+    "do": "say",
+    "mode": "light",
+    "enter": "iris",
+    "a": {
+     "text": "May 2025",
+     "sub": "after paying for all of that",
+     "subAt": "after paying",
+     "deco": 0
+    }
+   },
+   {
+    "do": "number",
+    "on": "he still",
+    "mode": "alt",
+    "enter": "up",
+    "a": {
+     "pre": "$",
+     "n": 189000,
+     "at": "dollars",
+     "over": "Left over",
+     "under": "in one month",
+     "underAt": "one month"
+    }
+   }
+  ],
+  "G04": [
+   {
+    "do": "team",
+    "mode": "light",
+    "enter": "up",
+    "a": {
+     "n": 6,
+     "of": 6,
+     "label": "No investors. Six employees.",
+     "labelAt": "no investors",
+     "at": "Six employees"
+    }
+   }
+  ],
+  "H01": [
+   {
+    "do": "say",
+    "mode": "dark",
+    "enter": "fade",
+    "a": {
+     "text": "April 2025.|Talking to Wix.",
+     "hot": "Wix"
+    }
+   },
+   {
+    "do": "crowd",
+    "mode": "dark",
+    "enter": "zoom",
+    "a": {
+     "n": 250000,
+     "unit": 25,
+     "label": "people using it",
+     "at": "Two hundred",
+     "labelAt": "using"
+    },
+    "on": "Two hundred"
+   }
+  ],
+  "H02": [
+   {
+    "do": "fork",
+    "mode": "dark",
+    "enter": "push",
+    "a": {
+     "items": [
+      {
+       "s": "Stay small",
+       "at": "stay small"
+      },
+      {
+       "s": "Raise a mountain of money",
+       "at": "raise"
+      },
+      {
+       "s": "Join somebody with a crowd",
+       "at": "join"
+      }
+     ],
+     "pick": 2,
+     "pickAt": "crowd"
+    }
+   }
+  ],
+  "H03": [
+   {
+    "do": "clip",
+    "mode": "dark",
+    "enter": "fade",
+    "a": {
+     "clip": "sa341c9edca",
+     "rate": 17
+    }
+   }
+  ],
+  "H04": [
+   {
+    "do": "clip",
+    "mode": "dark",
+    "enter": "fade",
+    "a": {
+     "still": "s20c650c733",
+     "z": [
+      1.12,
+      1.02
+     ],
+     "origin": "35% 60%",
+     "amb": "night"
+    }
+   }
+  ],
+  "H05": [
+   {
+    "do": "page",
+    "mode": "light",
+    "enter": "rise",
+    "a": {
+     "page": "19b7ad3222",
+     "at": "Eighty",
+     "box": [
+      0.497,
+      0.365,
+      0.365,
+      0.146
+     ],
+     "rows": 3,
+     "widths": [
+      0.975,
+      0.93,
+      0.29
+     ],
+     "close": 1,
+     "onDark": 1,
+     "zoom": 2.55
+    }
+   }
+  ],
+  "H06": [
+   {
+    "do": "split",
+    "mode": "dark",
+    "enter": "push",
+    "a": {
+     "total": 80,
+     "part": 25,
+     "totalLabel": "$80M",
+     "partLabel": "$25M",
+     "at": "set aside",
+     "under": "for six people",
+     "underAt": "Six people"
+    }
+   }
+  ],
+  "I01": [
+   {
+    "do": "say",
+    "mode": "dark",
+    "enter": "up",
+    "a": {
+     "text": "Did he sell|too early?",
+     "hot": "early"
+    }
+   }
+  ],
+  "I02": [
+   {
+    "do": "page",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "page": "ba4d0b7f6a",
+     "at": 0.5,
+     "box": [
+      0.101,
+      0.167,
+      0.788,
+      0.122
+     ],
+     "rows": 1
+    }
+   },
+   {
+    "do": "bars",
+    "mode": "light",
+    "enter": "up",
+    "a": {
+     "label": "Base44's yearly pace, 2026",
+     "items": [
+      {
+       "k": "March",
+       "n": 100,
+       "v": "$100M",
+       "at": "hundred"
+      },
+      {
+       "k": "May",
+       "n": 150,
+       "v": "$150M",
+       "at": 5.6
+      },
+      {
+       "k": "August",
+       "n": 200,
+       "v": "$200M",
+       "at": 6.3
+      },
+      {
+       "k": "November",
+       "n": 245,
+       "v": "≈ $250M",
+       "at": "quarter"
+      }
+     ]
+    },
+    "on": "In March"
+   }
+  ],
+  "I03": [
+   {
+    "do": "cents",
+    "mode": "dark",
+    "enter": "rise",
+    "a": {
+     "keep": 2,
+     "big": "≈ 0¢",
+     "bigAt": "straight",
+     "under": "left of each dollar, early 2026",
+     "at": "almost"
+    }
+   }
+  ],
+  "I04": [
+   {
+    "do": "cents",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "keep": 58,
+     "big": "58¢",
+     "bigAt": "fifty",
+     "at": 0.35,
+     "under": "kept of every dollar, autumn 2026"
+    }
+   },
+   {
+    "do": "page",
+    "on": "That's a big",
+    "mode": "light",
+    "enter": "up",
+    "a": {
+     "page": "5302a6464f",
+     "at": 0.7,
+     "box": [
+      0.2205,
+      0.367,
+      0.334,
+      0.064
+     ],
+     "rows": 2,
+     "widths": [
+      1.0,
+      0.53
+     ]
+    }
+   }
+  ],
+  "I05": [
+   {
+    "do": "race",
+    "mode": "light",
+    "enter": "up",
+    "a": {
+     "planLabel": "Paid in June 2025",
+     "plan": "$80M",
+     "planFrac": 0.286,
+     "at": 0.3,
+     "realAt": "two hundred",
+     "realLabel": "If Base44 keeps hitting its targets",
+     "real": "up to $280M",
+     "frac": 1.0
+    }
+   }
+  ],
+  "I06": [
+   {
+    "do": "clip",
+    "mode": "light",
+    "enter": "fade",
+    "a": {
+     "clip": "sf02b1b7f79",
+     "rate": 14,
+     "z": [
+      1.02,
+      1.1
+     ],
+     "origin": "62% 40%"
+    }
+   }
+  ],
+  "I07": [
+   {
+    "do": "clip",
+    "mode": "light",
+    "a": {
+     "still": "sa4b4595f34",
+     "z": [
+      1.16,
+      1.06
+     ],
+     "origin": "30% 60%",
+     "framed": 1
+    }
+   },
+   {
+    "do": "clip",
+    "on": "Three friends",
+    "mode": "light",
+    "a": {
+     "still": "s2623a1f626",
+     "z": [
+      1.02,
+      1.09
+     ],
+     "framed": 1
+    }
+   }
+  ],
+  "I08": [
+   {
+    "do": "crowd",
+    "mode": "dark",
+    "enter": "fade",
+    "a": {
+     "n": 15,
+     "label": "people",
+     "hold": 1,
+     "at": "fifteen",
+     "labelAt": "people"
+    }
+   }
+  ]
  }
 }

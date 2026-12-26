@@ -3,6 +3,7 @@ name: Film (story engine)
 # episodes/REEL: line 1 = episode slug; line 2 = "ai" (a free AI directs), "plan" (use the plan that is there) or "ai trial"
 # (the AI's plan is kept beside the existing one, as a test). Needs episodes/<slug>/doc.json and a release docassets-<slug>-N
 # (narrator and pages, doc_prepare.yml). Pictures from kaggle-doc-<slug>-N are used where the plan asks for them; none are needed.
+# line 3 = "film" makes the releases the conductor waits for (film-<slug>-N, thumbs-<slug>-N); otherwise it is only a try-out.
 #   -> releases reel-<slug>-N (film, Short, thumbnails, plan, report) and episodes/<slug>/reel/
 on:
   workflow_dispatch:
@@ -23,6 +24,7 @@ jobs:
       - run: |
           EP=$(sed -n 1p episodes/REEL | tr -d '[:space:]'); echo "EP=$EP" >> $GITHUB_ENV
           echo "HOW=$(sed -n 2p episodes/REEL | tr -d '\r')" >> $GITHUB_ENV
+          echo "REAL=$(sed -n 3p episodes/REEL | tr -d '[:space:]')" >> $GITHUB_ENV
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: |
@@ -47,11 +49,17 @@ jobs:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
           CF_AI_ACCOUNT_ID: ${{ secrets.CF_AI_ACCOUNT_ID }}
-        run: python reel/make.py "$EP" a k out --how "$HOW"
+        run: python reel/make.py "$EP" a k out --how "$HOW" $([ "$REAL" = film ] && echo --real)
       - name: Publish
         if: always()
         run: |
           ls -la out || exit 0
+          if [ "$REAL" = film ]; then
+            [ -f out/report.json ] || exit 0  # (not finished: the conductor tries again)
+            gh release create "film-$EP-r${{ github.run_number }}" out/*.mp4 out/*.txt out/timeline.json out/short_timeline.json --prerelease --repo ${{ github.repository }} --title "Film $EP (story engine)" --notes "How: $HOW"
+            gh release create "thumbs-$EP-r${{ github.run_number }}" out/thumbnail* --prerelease --repo ${{ github.repository }} --title "Thumbnails $EP" --notes "Story engine"
+            exit 0
+          fi
           gh release create "reel-$EP-${{ github.run_number }}" $(ls out/*.mp4 out/*.jpg out/*.json out/*.txt 2>/dev/null) --prerelease --target "${{ github.ref_name }}" --repo ${{ github.repository }} --title "Film $EP (story engine) ${{ github.run_number }}" --notes "How: $HOW"
       - name: Save the plan and the report
         if: always()
