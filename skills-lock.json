@@ -1,0 +1,29 @@
+{
+  "skills": {
+    "fact-check": {
+      "computedHash": "3b04c70a210da4c2216b0ba2c6584ea0aeacc077b8412b066d9cec02d54c6338",
+      "installMode": "copy",
+      "source": "../conorbronsdon/fact-check",
+      "sourceType": "local"
+    },
+    "soundexpert": {
+      "computedHash": "1d3c50382fe6fa527096427d4796adceb438bcd7d022aa5d4e943815e54970d6",
+      "installMode": "copy",
+      "source": "../atomcut/soundexpert",
+      "sourceType": "local"
+    },
+    "yt-package": {
+      "computedHash": "e8218b0026cf97d5e822d2a6f136b228a626773a3525c59cb8a4d000bd63c203",
+      "installMode": "copy",
+      "source": "../jakeschincariol/youtube-agent-skill",
+      "sourceType": "local"
+    },
+    "yt-retention": {
+      "computedHash": "86753b8ad02e72c47d35cc0d67de767d8359aa21b1a64051f9751ad2548335f5",
+      "installMode": "copy",
+      "source": "../jakeschincariol/youtube-agent-skill",
+      "sourceType": "local"
+    }
+  },
+  "version": 2
+}

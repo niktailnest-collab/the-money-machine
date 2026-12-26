@@ -37,4 +37,4 @@ Checked by reading the code, the run history of this week, the data files and th
 
 ## Switch-over (26 Dec 2026, owner's yes)
 New long films use the story engine (`data/settings.json`: `"look": "story"`). Film 1 (base44), already under way, keeps the earlier look.
-Back to how it was: set `"look": "documentary"`. Everything as before the merge: tag `before-story-engine`.
+Back to how it was: set `"look": "documentary"`. Everything as before the merge: commit `24aa9176`.

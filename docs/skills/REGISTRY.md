@@ -6,20 +6,18 @@ the build machine, so the list came from the skills.sh pages, web search, and re
 **Important:** a skill only works while Claude Code is used. The studio has to run without it. So a skill can help a person who
 works on the studio; what the studio itself needs has to be written into its own code and guides.
 
-## Chosen, waiting for the owner's OK to install
-Claude's safety check stops outside skills from being installed without the owner's own yes. The command, one line each:
-
-| Skill | Revision read | Licence | Why this one | Scripts: what they touch | Test |
+## Installed (owner's yes, 26 Dec 2026), in `.claude/skills/`
+| Skill | Revision | Licence | Why this one | Scripts: what they touch | Tested on our own film |
 |---|---|---|---|---|---|
-| fact-check (conorbronsdon/fact-check) | 57356a7 | MIT | tries to *refute* each claim, tells "self-reported" from "verified"; the others only confirm | plain Python, no network, no keys | not installed yet |
-| soundexpert (atomcut/soundexpert) | f08dfeb | MIT | sound for what is seen, with its own physical sounds and loudness check; no paid service needed | Python and ffmpeg, no network, no keys | not installed yet |
-| yt-package, yt-retention (Jakeschincariol/youtube-agent-skill) | a2feb21 | MIT | small, exact tools: title and thumbnail judged as a pair; reads a retention export | plain Python, no network, no keys | not installed yet |
+| fact-check (conorbronsdon/fact-check) | 57356a7a73b0 | MIT | tries to *refute* each claim, tells "self-reported" from "verified" | plain Python, no network, no keys | own 153 tests pass. Its claim finder found only 6 sentences in the Base44 script: it misses amounts written as words, as our narrator's scripts have them. Use its method, not that list |
+| soundexpert (atomcut/soundexpert) | f08dfeb1cb01 | MIT | sound for what is seen, own physical sounds, loudness check | Python and ffmpeg, no network, no keys | own 34 tests pass. Film -14.2 LUFS, Short -14.0, peaks -1.3 dB: inside YouTube's target |
+| yt-package (Jakeschincariol/youtube-agent-skill) | a2feb2104981 | MIT | judges title and thumbnail as a pair | plain Python, no network, no keys | thumbnail 1 repeats the title (80/100); "He built it alone" adds to it (98/100). Its score is a rule of thumb, not a forecast of clicks |
+| yt-retention (same) | a2feb2104981 | MIT | reads a retention export, names the drops | plain Python, no network, no keys | starts; not used yet, there is no retention export with enough views |
 
-    npx skills@1.12.2 add conorbronsdon/fact-check#57356a7 -s fact-check -a claude-code --copy -p
-    npx skills@1.12.2 add atomcut/soundexpert#f08dfeb -s soundexpert -a claude-code --copy -p
-    npx skills@1.12.2 add Jakeschincariol/youtube-agent-skill#a2feb21 -s yt-package -s yt-retention -a claude-code --copy -p
-
-Take out again: `npx skills remove <name>`. Versions: `skills-lock.json`, written by the first command.
+How: the installer can't fetch one exact revision by itself, so each repository was checked out at the revision above and installed
+from there: `npx skills@1.12.2 add <checked-out folder> -s <name> -a claude-code --copy -p -y`. `skills-lock.json` therefore names local
+folders; the revisions in this table are the ones that count. Never update without reading the difference first.
+Take out again: `npx skills remove <name>`. Licences: `docs/skills/licences/`.
 
 ## Read and not taken
 | Candidate | Why not |
