@@ -415,14 +415,15 @@
     "2026-12-26T07:28:18Z doc_prepare",
     "2026-12-26T07:36:40Z waiting_retry",
     "2026-12-26T08:07:01Z doc_prepare",
-    "2026-12-26T08:13:22Z doc_paint"
+    "2026-12-26T08:13:22Z doc_paint",
+    "2026-12-26T15:28:49Z doc_cut"
    ],
    "topic_urls": [
     "https://afternoonkid.kr/solo-developer-ai-saas-success-stories"
    ],
-   "step": "doc_paint",
-   "since": "2026-12-26T08:13:22Z",
-   "run": 51920245562,
+   "step": "doc_cut",
+   "since": "2026-12-26T15:28:49Z",
+   "run": 51968281380,
    "waiting": null,
    "deepened": true,
    "note": "sources too weak: a dated money series (revenue / MRR / sales at several points in time); where they are now (2025-2026), dated, from their own words or a reputable source",
@@ -431,7 +432,6 @@
     "",
     ""
    ],
-   "fails": 0,
    "kaggle_tag": "kaggle-doc-base44-97",
    "kaggle_tags": [
     "kaggle-doc-base44-96",
@@ -441,7 +441,8 @@
    "thumbs_tag": "thumbs-base44-1",
    "doc_repaired": true,
    "doc_again": 1,
-   "doc_said": "71b5d143c987"
+   "doc_said": "71b5d143c987",
+   "look": "story"
   },
   "datafast-ai-powered-micro-apps": {
    "name": "Marc Lou",
@@ -502,7 +503,7 @@
  },
  "offset": 49724903,
  "paused": false,
- "current": "datafast-ai-powered-micro-apps",
+ "current": "base44",
  "topics": [
   {
    "name": "Kenshi Arasaki",
