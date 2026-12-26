@@ -505,10 +505,10 @@
     },
     {
      "id": "E05",
-     "say": "But his three friends were still using it. And then they did something he hadn't asked for. They showed it to other people.",
+     "say": "But then something happened that he hadn't asked for. People who used it started showing it to other people.",
      "act": "a small light coming back",
      "facts": [
-      "X09"
+      "X16"
      ],
      "show": {
       "do": "scene",
@@ -534,7 +534,7 @@
    "lines": [
     {
      "id": "F01",
-     "say": "That was the signal he'd been waiting for. So he stopped buying attention, and started talking.",
+     "say": "That was the signal he'd been waiting for. And what worked in the end wasn't buying attention. It was talking.",
      "act": "decisive, energy up",
      "facts": [
       "X16"
@@ -582,7 +582,7 @@
     },
     {
      "id": "F04",
-     "say": "Think about that. Every person who builds something now shows it to everyone they know. The users are the ads.",
+     "say": "Think about that. People build something, and then they show it around. The users are the ads.",
      "act": "excited, laying it out",
      "facts": [
       "X16"
@@ -1006,7 +1006,7 @@
    },
    {
     "id": "S03",
-    "say": "So he stopped buying ads, and changed one tiny rule. Post what you made with it, and you get free credits.",
+    "say": "What worked was one tiny rule. Post what you made with it, and you get free credits.",
     "act": "leaning in",
     "facts": [
      "X16"
@@ -1020,7 +1020,7 @@
    },
    {
     "id": "S04",
-    "say": "Suddenly every user was showing it to everyone they knew.",
+    "say": "Now the users were the ones showing it around.",
     "act": "speeding up",
     "facts": [
      "X16"

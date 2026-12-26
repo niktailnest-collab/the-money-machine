@@ -19,7 +19,7 @@ LINE = dict(source=(.75, .15), eyes=(.6, .25))  # at least this share found, at 
 def source():
     from studio import audit
     e = json.load(open(os.path.join(EX, "source_base44.json"), encoding="utf-8"))
-    v = audit.check(e["lines"], {f["id"]: f for f in e["facts"]})
+    v = audit.check(e["lines"], {f["id"]: f for f in e["facts"]}, film=e.get("film", ""))
     said = {x["id"]: x["say"] for x in e["lines"]}
     bad = {k for k, a in v.items() if not a["ok"]}
     wrong = set(e["wrong"])

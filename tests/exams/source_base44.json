@@ -1,5 +1,5 @@
 {
- "about": "Film 1's first script. 'wrong' = lines a person found to say more than their sources, 25 Dec 2026.",
+ "about": "Film 1's first script. 'wrong' = lines a person found to say more than their sources, 25 Dec 2026. E05, F01, F04, S03, S04 were found by the studio's own checker on 26 Dec 2026 and confirmed by hand.",
  "lines": [
   {
    "id": "A01",
@@ -701,6 +701,12 @@
   "G03": "counts it up in May",
   "H01": "knew what came next",
   "H04": "in the same days",
-  "I07": "kitchen"
- }
+  "I07": "kitchen",
+  "E05": "his three friends (the source: users)",
+  "F01": "he stopped buying (the source only says ads did not work)",
+  "F04": "everyone they know",
+  "S03": "he stopped buying ads",
+  "S04": "every user, everyone they knew"
+ },
+ "film": "The film is about Maor Shlomo and his company Base44."
 }

@@ -4,7 +4,7 @@
 
 Fifteen people. He'd built the whole thing by himself, he put it out into the world, and fifteen people signed up.  
 So he bought ads. A few thousand dollars. And he got back... nothing.  
-Some mornings he'd ask himself: is it really worth it, or not?  
+When you're alone, he said, you can wake up one day and ask: is it really worth it, or not?  
 Six months after he started, that same project was sold for eighty million dollars. In cash.  
 And until the last few weeks, the whole company was one man.  
 So what happened in between? Because it wasn't luck, and it wasn't the ads.  
@@ -20,10 +20,10 @@ Both times he had the same thought. Hang on. An AI should be able to build this.
 
 ## 3. Three friends
 
-So in early twenty twenty-five he starts. No office, no investors. About eight thousand dollars of his own money.  
+So in early twenty twenty-five he starts. No investors. About eight thousand dollars of his own money.  
 The idea fits in one sentence. You describe the app you want, in normal words, and it builds it.  
 But he doesn't launch it. He finds three close friends. Three. And every other day, he sits down with them while they try to make something.  
-They build. It breaks. He watches exactly where it breaks, and he fixes that, right there, before he goes home.  
+They build. It breaks. He watches exactly where it breaks, and he fixes it right there, on the spot.  
 Do that every other day and something funny happens. You stop guessing what people want. You've seen it.  
 Here's one thing he saw. The hard part was never the screens. It was everything behind them. Logins. A database. Emails.  
 So he built all of that in. You never see it. You just get an app that works.  
@@ -43,14 +43,14 @@ So he launches. Product Hunt, the place where new software gets discovered. And 
 Fifteen people.  
 He pays influencers. Nothing. He pays for ads. Nothing. A few thousand dollars, gone.  
 And when you're on your own, there's nobody at the next desk to tell you it's fine.  
-But his three friends were still using it. And then they did something he hadn't asked for. They showed it to other people.  
+But then something happened that he hadn't asked for. People who used it started showing it to other people.  
 
 ## 6. The loop
 
-That was the signal he'd been waiting for. So he stopped buying attention, and started talking.  
-On LinkedIn, almost every day. What he built. What broke. The real numbers.  
+That was the signal he'd been waiting for. And what worked in the end wasn't buying attention. It was talking.  
+On LinkedIn, in public. What failed. What he learned. The real numbers.  
 Then he adds one tiny thing. Post the app you made, and you get free credits to make more.  
-Think about that. Every person who builds something now shows it to everyone they know. The users are the ads.  
+Think about that. People build something, and then they show it around. The users are the ads.  
 He tries Product Hunt again. This time so many people vote that the website decides they must be robots.  
 Three weeks. Ten THOUSAND users.  
 He'd made a bet with his girlfriend. If the company makes one and a half million dollars a year by the end of twenty twenty-five, they buy a nice car.  
@@ -60,15 +60,15 @@ It took four weeks.
 
 Now, there's a catch. Every time one of those people types something, he pays. Real money, to an AI company, for every single request.  
 So more users doesn't just mean more money. It means a bigger bill. And if each of them costs you more than they pay you, growing just makes it worse.  
-In May he counts it up. After paying for all of that, he still had a hundred and eighty-nine thousand dollars left. For ONE month.  
+But in May, after paying for all of that, he still had a hundred and eighty-nine thousand dollars left. For ONE month.  
 And he still had no investors. Six employees, and he'd only just hired them.  
 
 ## 8. Eighty million
 
-Back in April, he'd started talking to Wix. The website company. Two hundred and fifty thousand people were using his thing by now, and he knew what came next.  
+Back in April, he'd started talking to Wix. The website company. Two hundred and fifty thousand people were using his thing by now.  
 He could stay small. He could go and raise a mountain of money. Or he could join somebody who already had the crowd.  
 The way he put it, the scale they needed wasn't something they could grow into on their own.  
-The papers were signed in June, in the same days that war broke out between Israel and Iran.  
+They signed in June. The same day, war broke out between Israel and Iran.  
 Eighteenth of June, twenty twenty-five. Eighty million dollars, in cash.  
 And twenty-five million of that was set aside for the people who worked there. Six people, most of them hired weeks before.  
 
@@ -80,15 +80,15 @@ But that bill never went away. At the start of twenty twenty-six, almost everyth
 By the autumn, it kept fifty-eight cents of every dollar. That's a big turn, in half a year.  
 And he wasn't finished getting paid. If it keeps hitting its targets, the price could end up at two hundred and eighty million.  
 Maybe he'd have made more alone. Maybe the bill would have buried him. Nobody can tell you, and he can't either.  
-What we do know is how it started. A website for his girlfriend. Three friends at a kitchen table.  
+What we do know is how it started. A website for his girlfriend. Three friends around a table.  
 And fifteen people.  
 
 ## The Short
 
 Fifteen people. That's how many signed up when he launched the app he'd built alone.  
 He bought ads. A few thousand dollars. Nothing.  
-So he stopped buying ads, and changed one tiny rule. Post what you made with it, and you get free credits.  
-Suddenly every user was showing it to everyone they knew.  
+What worked was one tiny rule. Post what you made with it, and you get free credits.  
+Now the users were the ones showing it around.  
 Ten thousand people, in three weeks.  
 Six months after he started, Wix bought it. Eighty million dollars, in cash.  
 No investors. And until the last few weeks, the whole company was one man.  

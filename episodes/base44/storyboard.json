@@ -39,7 +39,7 @@
   {
    "id": "A03",
    "spk": "narr",
-   "text": "Some mornings he'd ask himself: is it really worth it, or not?",
+   "text": "When you're alone, he said, you can wake up one day and ask: is it really worth it, or not?",
    "facts": [
     "X03"
    ]
@@ -119,7 +119,7 @@
   {
    "id": "C01",
    "spk": "narr",
-   "text": "So in early twenty twenty-five he starts. No office, no investors. About eight thousand dollars of his own money.",
+   "text": "So in early twenty twenty-five he starts. No investors. About eight thousand dollars of his own money.",
    "facts": [
     "X20",
     "X22"
@@ -144,7 +144,7 @@
   {
    "id": "C04",
    "spk": "narr",
-   "text": "They build. It breaks. He watches exactly where it breaks, and he fixes that, right there, before he goes home.",
+   "text": "They build. It breaks. He watches exactly where it breaks, and he fixes it right there, on the spot.",
    "facts": [
     "X09",
     "X10"
@@ -257,15 +257,15 @@
   {
    "id": "E05",
    "spk": "narr",
-   "text": "But his three friends were still using it. And then they did something he hadn't asked for. They showed it to other people.",
+   "text": "But then something happened that he hadn't asked for. People who used it started showing it to other people.",
    "facts": [
-    "X09"
+    "X16"
    ]
   },
   {
    "id": "F01",
    "spk": "narr",
-   "text": "That was the signal he'd been waiting for. So he stopped buying attention, and started talking.",
+   "text": "That was the signal he'd been waiting for. And what worked in the end wasn't buying attention. It was talking.",
    "facts": [
     "X16"
    ]
@@ -273,7 +273,7 @@
   {
    "id": "F02",
    "spk": "narr",
-   "text": "On LinkedIn, almost every day. What he built. What broke. The real numbers.",
+   "text": "On LinkedIn, in public. What failed. What he learned. The real numbers.",
    "facts": [
     "X16"
    ]
@@ -289,7 +289,7 @@
   {
    "id": "F04",
    "spk": "narr",
-   "text": "Think about that. Every person who builds something now shows it to everyone they know. The users are the ads.",
+   "text": "Think about that. People build something, and then they show it around. The users are the ads.",
    "facts": [
     "X16"
    ]
@@ -345,7 +345,7 @@
   {
    "id": "G03",
    "spk": "narr",
-   "text": "In May he counts it up. After paying for all of that, he still had a hundred and eighty-nine thousand dollars left. For ONE month.",
+   "text": "But in May, after paying for all of that, he still had a hundred and eighty-nine thousand dollars left. For ONE month.",
    "facts": [
     "X21"
    ]
@@ -361,7 +361,7 @@
   {
    "id": "H01",
    "spk": "narr",
-   "text": "Back in April, he'd started talking to Wix. The website company. Two hundred and fifty thousand people were using his thing by now, and he knew what came next.",
+   "text": "Back in April, he'd started talking to Wix. The website company. Two hundred and fifty thousand people were using his thing by now.",
    "facts": [
     "X23",
     "X18"
@@ -386,10 +386,9 @@
   {
    "id": "H04",
    "spk": "narr",
-   "text": "The papers were signed in June, in the same days that war broke out between Israel and Iran.",
+   "text": "They signed in June. The same day, war broke out between Israel and Iran.",
    "facts": [
-    "X23",
-    "X24"
+    "X31"
    ]
   },
   {
@@ -461,7 +460,7 @@
   {
    "id": "I07",
    "spk": "narr",
-   "text": "What we do know is how it started. A website for his girlfriend. Three friends at a kitchen table.",
+   "text": "What we do know is how it started. A website for his girlfriend. Three friends around a table.",
    "facts": [
     "X06",
     "X09"
@@ -676,7 +675,7 @@
    },
    {
     "id": "S03",
-    "say": "So he stopped buying ads, and changed one tiny rule. Post what you made with it, and you get free credits.",
+    "say": "What worked was one tiny rule. Post what you made with it, and you get free credits.",
     "act": "leaning in",
     "facts": [
      "X16"
@@ -690,15 +689,17 @@
    },
    {
     "id": "S04",
-    "say": "Suddenly every user was showing it to everyone they knew.",
+    "say": "Now the users were the ones showing it around.",
     "act": "speeding up",
     "facts": [
      "X16"
     ],
     "show": {
-     "do": "crowd",
-     "n": 60,
-     "loose": true
+     "do": "scene",
+     "who": "two friends in their thirties",
+     "what": "one of them shows the other something on his phone at a cafe table",
+     "where": "a small cafe with a big window",
+     "move": "he tilts the phone and the other leans in"
     },
     "time": "morning"
    },

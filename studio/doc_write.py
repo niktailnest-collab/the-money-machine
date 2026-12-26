@@ -293,6 +293,7 @@ def main(slug, notes="", parts=""):
     ep = os.path.join(ROOT, "episodes", slug)
     R = json.load(open(os.path.join(ep, "research.json"), encoding="utf-8"))
     fx, F, les = D.facts_of(R), facts(R), learned()
+    about = f"The film is about {R['subject']} and {R['product']}."
     parts = [p for p in parts.split(",") if p]
     pp = os.path.join(ep, "doc_progress.json")
     old = D.load(slug) if os.path.exists(os.path.join(ep, "doc.json")) else None
@@ -305,7 +306,7 @@ def main(slug, notes="", parts=""):
         else:
             pack(R, F, old, pages, les, notes, parts, fx)
             if "short" in parts:
-                checked(slug, [old["short"]["lines"]], fx)
+                checked(slug, [old["short"]["lines"]], fx, film=about)
         finish(slug, old, R, None, les)
         return
     P = json.load(open(pp, encoding="utf-8")) if os.path.exists(pp) else {}
@@ -398,16 +399,16 @@ def main(slug, notes="", parts=""):
         for k in sorted(todo or {0: "make the opening more surprising and more human"}):
             if 0 <= k < len(O["chapters"]):
                 write(k, todo.get(k, "") or "make it livelier")
-    checked(slug, [c["lines"] for c in doc["chapters"]], fx, P, keep)  # (the lists in P["chapters"] are the same ones)
+    checked(slug, [c["lines"] for c in doc["chapters"]], fx, P, keep, about)  # (the lists in P["chapters"] are the same ones)
     pack(R, F, doc, pages, les, notes, ["short", "title", "thumb"], fx)
-    checked(slug, [doc["short"]["lines"]], fx, P, keep)
+    checked(slug, [doc["short"]["lines"]], fx, P, keep, about)
     finish(slug, doc, R, J, les)
 
 
-def checked(slug, groups, fx, P=None, keep=None):
+def checked(slug, groups, fx, P=None, keep=None, film=""):
     """The source check (studio/audit.py): every line against the exact words it is based on. What it changed is kept in audit.json."""
     done = [x for g in groups for x in g if x.get("checked") == D.key(x["say"])]
-    log = audit.clean(groups, fx)
+    log = audit.clean(groups, fx, film=film)
     for g in groups:  # the ids stay in order after a line was dropped
         for i, x in enumerate(g):
             x["id"] = f"{x['id'][0]}{i + 1:02d}"

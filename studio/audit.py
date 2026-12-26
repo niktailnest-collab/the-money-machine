@@ -72,9 +72,9 @@ THE SOURCES (all that is known):
 THE MARKED LINES:
 {json.dumps(items, ensure_ascii=False)}
 
-A mark is RIGHT only if the words state something specific about the real person, company or event (a place, an object, a habit, how often, when exactly, an order of events, a feeling or thought, somebody's words, a figure) AND no source says it, in any wording, AND it doesn't simply follow from a source.
+A mark is RIGHT only if the words state something specific about the real person, company or event (a place, an object, a habit, how often, when exactly, an order of events, a feeling or thought, somebody's words, a figure) AND no source says it, in any wording, AND it doesn't simply follow from the sources (dates may be subtracted: started in January, sold in June = about six months).
 A mark is WRONG when: a source says the same in other words; it follows from the sources; it is the narrator's question, joke, comment or opinion; it explains how something works in general; it only leads over to the next line; it describes possibilities ("maybe", "he could").
-Return JSON: {{"marks":[{{"id":"A01","n":0,"nearest_source":"id and its words, or none","right":true or false,"fix":"only if right: the WHOLE line again with just these words taken out or made true; everything else exactly as it was"}}]}}""",
+Return JSON: {{"marks":[{{"id":"A01","n":0,"nearest_source":"id and its words, or none","right":true or false,"fix":"only if right: the WHOLE line again, only these words made true or left out, as a natural spoken sentence with nothing broken"}}]}}""",
                     want_json=True, strong=True, max_tokens=2600, temperature=0, retries=3)
     out = {}
     for x in (r.get("marks") if isinstance(r, dict) else None) or []:
@@ -86,7 +86,7 @@ Return JSON: {{"marks":[{{"id":"A01","n":0,"nearest_source":"id and its words, o
     return out
 
 
-def check(lines, fx, around=None):
+def check(lines, fx, around=None, film=""):
     """Every line's verdict {id: {"ok", "extra", "fix", "by"}}. Raises when the AI leaves lines out twice: an unchecked line never
     counts as checked. around: the whole script, for the sources named nearby."""
     around = around or lines
@@ -96,7 +96,7 @@ def check(lines, fx, around=None):
         b = lines[i:i + BATCH]
         at = [where.get(x["id"], 0) for x in b]
         near = around[max(0, min(at) - 7):max(at) + 5]
-        facts = pool(b + near, fx)[:16]
+        facts = ([dict(id="FILM", says=film)] if film else []) + pool(b + near, fx)[:16]
         before = " ".join(x["say"] for x in around[max(0, min(at) - 3):min(at)])
         got = {}
         for _ in range(2):
@@ -121,9 +121,25 @@ def check(lines, fx, around=None):
     return res
 
 
+BROKEN = re.compile(r"\s[.,!?]|[.,!?]\s*[.,!?](?!\.)|\b(and|or|the|a|an|to|of|on|in|with|his|her|then|suddenly)\s*[.!?]?$", re.I)
+
+
+def reword(items, facts, film=""):
+    """New wordings for lines whose quick fix was clumsy: {id: line}. (Taking words out of a sentence is not the same as writing one.)"""
+    r = ai.generate(f"""{film}
+You write the narration of a documentary: one narrator telling a friend a true story, short spoken sentences, plain words, contractions.
+These lines say more than the sources do. Write each one again so that it is true, sounds just as good, keeps its job in the story and flows
+from the line before to the line after. About the same length. No new facts, numbers or names. Not a summary: a spoken line.
+
+THE SOURCES: {json.dumps(facts, ensure_ascii=False)}
+THE LINES ("not_supported" = what has to go): {json.dumps(items, ensure_ascii=False)}
+Return JSON: {{"lines":[{{"id":"A01","line":"..."}}]}}""", want_json=True, strong=True, max_tokens=2000, temperature=.4, retries=3)
+    return {str(x["id"]): str(x.get("line") or "").strip() for x in (r.get("lines") if isinstance(r, dict) else None) or [] if isinstance(x, dict) and x.get("id")}
+
+
 def usable(new, old, line, fx):
     """A proposed wording is only taken when it brings no new number and no worn-out phrase, and is still a line."""
-    if not 2 <= len(new.split()) <= 34 or D.BANNED.search(new) or D.ADVICE.search(new):
+    if not 2 <= len(new.split()) <= 34 or BROKEN.search(new) or len(new.split()) < .5 * len(old.split()) or D.BANNED.search(new) or D.ADVICE.search(new):
         return False
     have = D.numbers(old)
     for f in line.get("facts") or []:
@@ -132,7 +148,7 @@ def usable(new, old, line, fx):
     return all(D._near(v, have) for v in D.numbers(new))
 
 
-def clean(groups, fx, rounds=2, log=None):
+def clean(groups, fx, rounds=2, log=None, film=""):
     """groups: lists of lines (chapters, Short), changed in place. Returns what was changed or dropped, in plain words."""
     log = log if log is not None else []
     lines = [x for g in groups for x in g]
@@ -140,8 +156,17 @@ def clean(groups, fx, rounds=2, log=None):
     for r in range(rounds + 1):
         if not todo:
             break
-        v = check(todo, fx, around=lines)
+        v = check(todo, fx, around=lines, film=film)
         again = []
+        clumsy = [x for x in todo if not v[x["id"]]["ok"] and r < rounds]  # (every changed line is written, not patched)
+        for i in range(0, len(clumsy), BATCH):
+            b, at = clumsy[i:i + BATCH], {id(x): n for n, x in enumerate(lines)}
+            say = lambda n: lines[n]["say"] if 0 <= n < len(lines) else ""  # noqa: E731
+            facts = pool([y for x in b for y in lines[max(0, at[id(x)] - 4):at[id(x)] + 4]], fx)[:16]
+            got = reword([dict(id=x["id"], line=x["say"], not_supported=v[x["id"]]["extra"], before=say(at[id(x)] - 1), after=say(at[id(x)] + 1)) for x in b], facts, film)
+            for x in b:
+                if usable(got.get(x["id"], ""), x["say"], x, fx):
+                    v[x["id"]]["fix"] = got[x["id"]]
         for x in todo:
             a = v[x["id"]]
             if a["ok"]:

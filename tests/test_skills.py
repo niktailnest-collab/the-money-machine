@@ -21,6 +21,8 @@ def _judge(monkeypatch, marks, fixes=None, forget=()):
         if "THE MARKED LINES" in prompt:
             items = json.loads(prompt.split("THE MARKED LINES:\n")[1].split("\n\nA mark is RIGHT")[0])
             return {"marks": [dict(id=m["id"], n=m["n"], right=(fixes or {}).get(m["marked"]) is not None, fix=(fixes or {}).get(m["marked"]) or "") for m in items]}
+        if "not_supported" in prompt:
+            return {"lines": []}
         items = json.loads(prompt.split("counts as well):\n")[1].split("\n\nFor every line")[0])
         asked.append([x["id"] for x in items])
         return {"lines": [dict(id=x["id"], extra=[dict(words=w, kind=q) for w, q in marks.get(x["line"], [])]) for x in items if x["id"] not in forget]}
@@ -76,7 +78,7 @@ def test_only_faults_that_both_looks_see_count(monkeypatch):
         assert len(k["images"]) <= 3
         if "colleague" in prompt:
             return {"checked": [dict(shot=1, kind="body", real=True, sure=9, what="no head"), dict(shot=2, kind="odd", real=False, sure=9)]}
-        return {"shots": [dict(shot=1, seen="a man", faults=[dict(kind="body", what="no head", sure=8)]), dict(shot=2, seen="a page", faults=[dict(kind="odd", what="?", sure=6)])]}
+        return {"shots": [dict(shot=1, seen="a man", faults=[dict(kind="body", what="no head", sure=8)]) if '"shot": 1,' in prompt else dict(shot=2, seen="a page", faults=[dict(kind="odd", what="?", sure=6)])]}
     monkeypatch.setattr(ai, "generate", gen)
     r = watch.inspect(sh, {1: [pic(1), pic(2)], 2: [pic(3), pic(4)]})
     assert [(f["shot"], f["kind"]) for f in r["real"]] == [(1, "body")] and len(r["seen"]) == 2
@@ -146,3 +148,9 @@ def test_every_film_gets_its_own_look_and_the_first_one_keeps_its_pictures(tmp_p
         os.makedirs(tmp_path / "episodes" / k)
         json.dump(dict(slug=k, look=look, written=day), open(tmp_path / "episodes" / k / "doc.json", "w"))
     assert looks.recent(str(tmp_path)) == ["night", "oak"] and set(looks.choice(str(tmp_path))) == set(looks.LOOKS) - {"night", "oak"}
+
+
+def test_broken_sentences_are_never_taken():
+    ok = lambda t: audit.usable(t, "Suddenly every user was showing it to everyone.", dict(facts=[]), {})  # noqa: E731
+    assert not ok("Suddenly.") and not ok("So he stopped buying ads, and .") and not ok("But they were using it. . They showed it.") and not ok("On LinkedIn, . What he built.")
+    assert ok("Now the users were the ones showing it around.")

@@ -17,7 +17,7 @@ from studio import doc as D  # noqa: E402
 from studio.audit import guide  # noqa: E402
 
 KINDS = ("body", "count", "changed", "clash", "unreadable", "lettering", "label", "wrong", "odd")
-BATCH = 2  # shots at once: a sheet for each, and the end of the shot before them (Groq's vision AI takes three pictures)
+BATCH = 1  # shots at once: its sheet and, small, the end of the shot before it (Groq's free vision AI takes little per minute)
 STILL = .35  # mean change of brightness (0-255) between two moments of a shot; below this a picture stands completely still
 
 
@@ -68,6 +68,16 @@ def sheet(a, b):
     return o.getvalue()
 
 
+def small(p, wide=420):
+    import io
+    from PIL import Image
+    x = Image.open(io.BytesIO(p)).convert("RGB")
+    x.thumbnail((wide, wide))
+    o = io.BytesIO()
+    x.save(o, "JPEG", quality=85)
+    return o.getvalue()
+
+
 def look(batch, pics, doubt=None):
     first = batch[0]["shot"] - 1
     names = [f"shot {first}, its last moment (only to compare with; don't judge it)"] if first in pics else []
@@ -87,7 +97,7 @@ Return JSON: {{"checked":[{{"shot":n,"kind":"...","real":true or false,"sure":0-
         q += """
 Return JSON: {"shots":[{"shot":n,"seen":"what is really in the picture, max 25 words, with the number of people and every word of text you can read","faults":[{"kind":"one of the kinds","what":"max 20 words","sure":0-10}]}]}
 One entry for every shot, also when it has no fault."""
-    return ai.generate(q, want_json=True, images=([pics[first][1]] if first in pics else []) + [sheet(*pics[s["shot"]]) for s in batch], max_tokens=3000, temperature=0, retries=3, job=None if doubt else "bulk")
+    return ai.generate(q, want_json=True, images=([small(pics[first][1])] if first in pics else []) + [sheet(*pics[s["shot"]]) for s in batch], max_tokens=1800, temperature=0, retries=3, job=None if doubt else "bulk")
 
 
 def measure(sh, pics):
@@ -156,8 +166,8 @@ def inspect(sh, pics, second=True):
                 real += [f for f in doubtful if f["shot"] in ids[i:i + BATCH] and f["sure"] >= 8]
                 continue
             for x in (r.get("checked") if isinstance(r, dict) else None) or []:
-                f = next((f for f in doubtful if str(f["shot"]) == str(x.get("shot")) and f["kind"] == x.get("kind")), None)
-                if f and x.get("real") and float(x.get("sure") or 0) >= 6:
+                f = next((f for f in doubtful if f["shot"] in ids[i:i + BATCH] and str(f["shot"]) == str(x.get("shot")) and f["kind"] == x.get("kind")), None)
+                if f and f not in real and x.get("real") and float(x.get("sure") or 0) >= 6:
                     real.append(dict(f, what=str(x.get("what") or f["what"])[:200], sure=float(x["sure"])))
     return dict(real=sorted(real, key=lambda f: f["shot"]), first=doubtful, seen=seen, by=sorted(x for x in by if x), notes=notes)
 
