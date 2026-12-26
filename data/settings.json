@@ -5,5 +5,5 @@
  "films_autopilot": true,
  "look": "documentary",
  "zapier_tasks_month": 100,
- "youtube_direct_upload": false
+ "youtube_direct_upload": true
 }
