@@ -154,3 +154,18 @@ def test_broken_sentences_are_never_taken():
     ok = lambda t: audit.usable(t, "Suddenly every user was showing it to everyone.", dict(facts=[]), {})  # noqa: E731
     assert not ok("Suddenly.") and not ok("So he stopped buying ads, and .") and not ok("But they were using it. . They showed it.") and not ok("On LinkedIn, . What he built.")
     assert ok("Now the users were the ones showing it around.")
+
+
+def test_the_studios_own_brain_sees_thinks_and_falls_back(monkeypatch):
+    got = []
+
+    def post(url, body, headers, timeout=0):
+        got.append(body)
+        return {"message": {"content": "" if body["think"] else '{"a": 1}'}, "done_reason": "stop"}
+    monkeypatch.setattr(ai, "_post", post)
+    for k, v in dict(LOCAL_LLM_URL="http://x", LOCAL_LLM_MODEL="q", LOCAL_LLM_EYES="q", LOCAL_LLM_JUDGE="g", LOCAL_LLM_THINK="1").items():
+        monkeypatch.setenv(k, v)
+    assert ai.generate("look", want_json=True, images=[b"x"]) == {"a": 1} and got[-1]["messages"][0]["images"] and not got[-1]["think"]
+    assert ai.generate("decide", want_json=True, strong="best") == {"a": 1} and [b["think"] for b in got[-2:]] == [True, False]  # only thoughts came back
+    ai.generate("judge this", want_json=True, job="judge")
+    assert got[-1]["model"] == "g"

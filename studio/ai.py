@@ -137,22 +137,26 @@ def _gemini(model, prompt, want_json, search, images, max_tokens, temperature=0.
     return text
 
 
-def _ollama(model, prompt, want_json, max_tokens, temperature):
-    """Our own model on the Kaggle GPU (Ollama's native API). Thinking is switched off: in the 15 Dec 2026 test two
-    models spent the whole answer budget thinking and returned nothing."""
+def _ollama(model, prompt, want_json, max_tokens, temperature, images=None, think=False):
+    """Our own model on the Kaggle GPU (Ollama's native API). think: for the few hard questions (writing, final decisions); it gets
+    room of its own, and when nothing but thoughts comes back the question is asked again without (seen in the 15 Dec 2026 test)."""
     global last_finish
-    body = {"model": model, "stream": False, "think": False,
-            "messages": [{"role": "user", "content": prompt}],
+    msg = {"role": "user", "content": prompt}
+    if images:
+        msg["images"] = [base64.b64encode(i).decode() for i in images]
+    body = {"model": model, "stream": False, "think": think, "messages": [msg],
             "options": {"num_ctx": int(os.environ.get("LOCAL_LLM_CTX", "16384")), "temperature": temperature,
-                        "num_predict": max_tokens}}
-    if want_json:
+                        "num_predict": max_tokens + (9000 if think else 0)}}
+    if want_json and not think:  # (a forced format would also force the thoughts)
         body["format"] = "json"
     r = _post(os.environ["LOCAL_LLM_URL"].rstrip("/") + "/api/chat", body, {}, timeout=3600)
     last_finish = r.get("done_reason", "")
     if last_finish == "length":
         print(f"[ai] {model}: answer cut off at {max_tokens} tokens", flush=True)
-    text = r.get("message", {}).get("content", "")
-    return re.sub(r"<think>.*?</think>", "", text, flags=re.S).strip()
+    text = re.sub(r"<think>.*?</think>", "", r.get("message", {}).get("content", ""), flags=re.S).strip()
+    if think and (not text or last_finish == "length"):
+        return _ollama(model, prompt, want_json, max_tokens, temperature, images)
+    return text
 
 
 def _openai_style(url, key, model, prompt, want_json, max_tokens, images=None, temperature=0.7, effort=None):
@@ -269,6 +273,10 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
         m = os.environ.get("LOCAL_LLM_FAST") if job == "layout" and os.environ.get("LOCAL_LLM_FAST") else \
             os.environ.get("LOCAL_LLM_MODEL", "local")
         order = [("local", m)] + order
+    if os.environ.get("LOCAL_LLM_URL") and images and os.environ.get("LOCAL_LLM_EYES"):  # (a model that can see, too)
+        order = [("local", os.environ["LOCAL_LLM_EYES"])] + order
+    if os.environ.get("LOCAL_LLM_URL") and job == "judge" and os.environ.get("LOCAL_LLM_JUDGE"):  # another family than the writer
+        order = [("local", os.environ["LOCAL_LLM_JUDGE"])] + order
     order = [o for o in order if o not in _spent]
     order = [o for o in order if _rest.get(o, 0) < time.time()] or order
     effort = "low" if (job == "bulk" or want_json) else "medium"
@@ -282,7 +290,7 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
         for attempt in range(retries + 1):
             try:
                 if kind == "local":
-                    text = _ollama(model, prompt, want_json, max_tokens, temperature)
+                    text = _ollama(model, prompt, want_json, max_tokens, temperature, images, think=strong == "best" and bool(os.environ.get("LOCAL_LLM_THINK")))
                 elif kind == "gemini":
                     text = _gemini(model, prompt, want_json, search, images, max_tokens, temperature)
                 elif kind == "groq":

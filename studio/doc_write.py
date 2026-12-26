@@ -264,7 +264,7 @@ THE SCRIPT (spoken by one narrator):
 {text}
 
 Return JSON: {{"hook":0-10 (would a stranger stay after 15 seconds?),"story":0-10 (one person, wants, turns, stakes),"clarity":0-10 (could a 15-year-old retell it?),"how":0-10 (do we learn exactly how it was done?),"voice":0-10 (does it sound like a person talking, not a script?),
-"wrong":["claims that the facts don't support, with line ids"],"weak":[{{"chapter":number,"why":"what exactly to change, one or two sentences"}}] (at most 3, the worst first),"boring_lines":["ids"]}}""", best=False, temperature=.2)
+"wrong":["claims that the facts don't support, with line ids"],"weak":[{{"chapter":number,"why":"what exactly to change, one or two sentences"}}] (at most 3, the worst first),"boring_lines":["ids"]}}""", best=False, temperature=.2, job="judge")
     sc = {k: float(r.get(k) or 0) for k in ("hook", "story", "clarity", "how", "voice")}
     return dict(scores=sc, wrong=[str(x)[:200] for x in r.get("wrong") or []][:6], weak=[w for w in r.get("weak") or [] if isinstance(w, dict)][:3],
                 ok=min(sc.values()) >= 6 and sum(sc.values()) / 5 >= 7 and not r.get("wrong"), by=ai.last_model)
