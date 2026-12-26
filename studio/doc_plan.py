@@ -237,7 +237,8 @@ def main(slug, vdir, pages_json):
     doc = D.load(slug)
     fx = D.facts_of(json.load(open(os.path.join(ROOT, "episodes", slug, "research.json"), encoding="utf-8")))
     pages = json.load(open(pages_json)) if os.path.exists(pages_json) else {}
-    film, jobs = plan(doc, json.load(open(os.path.join(vdir, "voice.json"))), pages, fx)
+    alone = D.is_short(doc)
+    film, jobs = (dict(shots=[], total=0), {}) if alone else plan(doc, json.load(open(os.path.join(vdir, "voice.json"))), pages, fx)
     short, js = plan(doc, json.load(open(os.path.join(vdir, "short.json"))), pages, fx, tall=True)
     order = moving(film["shots"], jobs)
     for k, i in enumerate(order[:MOVING + 4]):

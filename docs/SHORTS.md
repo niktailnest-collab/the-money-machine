@@ -1,4 +1,16 @@
-# Shorts (current: 20 Dec 2026)
+# Shorts (current: 26 Dec 2026)
+
+**A Short is a product of its own** (owner, 26 Dec 2026): complete, under 60 seconds, never a trailer, a teaser or a piece of a film.
+Rules for the writer: `docs/skills/WRITE_A_SHORT.md`. Written from the facts, not from the film's script (`doc_write.make_short`); then a "stranger" AI
+that sees nothing else must find it clear, complete and worth watching, else it is written again (3 times). At most 140 words, and the recording itself is
+measured: over 59.5 seconds it is written shorter.
+- **With a film:** each film still gets one, with its own idea. It goes up a day after the film.
+- **Without a film** (`"own_shorts": true`): from stories the search marks as good for a Short, and from research that turned out too thin for a film.
+  Up to `shorts_per_week`, pauses while 2 wait for the owner. Steps: research, doc_write, doc_prepare, doc_cut, his OK, Shorts calendar (posted on Mon, Wed, Fri).
+  No graphics card needed.
+Nothing goes up without his Approve; Approve uploads and publishes (he confirmed this on 26 Dec 2026).
+
+## Before that (20 Dec 2026, drawn films)
 
 **Now:** each film gets ONE Short with its OWN ~45-second script, written for people who never saw the film
 (owner, 19 Dec 2026: clips cut from a film don't make sense on their own). `studio/short_plan.py write_story`

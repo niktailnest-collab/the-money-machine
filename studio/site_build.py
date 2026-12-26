@@ -37,7 +37,7 @@ def review_copy(src, dst, height):
 def film_review(slug, v, d, tmp):
     sb = json.load(open(os.path.join(ROOT, "episodes", slug, "storyboard.json"), encoding="utf-8"))
     e = {"shorts": []}
-    download(v["film_tag"], [f"{sb['film']}*.mp4", "description.txt"], tmp)
+    download(v["film_tag"], [f"{sb['film']}*.mp4", "description.txt", "*timeline.json"], tmp)
     for f in sorted(glob.glob(os.path.join(tmp, "*.mp4"))):
         name = os.path.basename(f)
         if name == f"{sb['film']}.mp4":
@@ -49,6 +49,14 @@ def film_review(slug, v, d, tmp):
             e["shorts"].append({"file": out, "label": "The Short" if "trailer" in out else "Extra Short"})
     if os.path.exists(os.path.join(tmp, "description.txt")):
         e["description"] = open(os.path.join(tmp, "description.txt"), encoding="utf-8").read()
+    tl = os.path.join(tmp, "short_timeline.json" if v.get("kind") == "doc_short" else "timeline.json")
+    if sb.get("style") == "documentary" and os.path.exists(tl):  # (the title or text may have been changed after the cut)
+        sys.path.insert(0, ROOT)
+        from studio import describe
+        try:
+            e["description"] = describe.build(slug, tl)
+        except (OSError, KeyError, ValueError) as ex:
+            print(f"[site] {slug}: the description as it was at the cut ({type(ex).__name__})", flush=True)
     if v.get("thumbs_tag"):
         download(v["thumbs_tag"], ["thumbnail_*.png"], tmp)
         ch_p = os.path.join(ROOT, "episodes", slug, "thumb_choice.json")

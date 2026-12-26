@@ -313,7 +313,9 @@ def main(slug, out, earlier=None):
     for n, model in enumerate(models):
         try:
             starts = {c["lines"][0]["id"] for c in doc["chapters"]}
-            ref = build(takes_of(doc), starts, model, out, earlier, NARRATOR_HZ, "voice")
+            ref = NARRATOR_HZ  # (a Short of its own has no film: it is held to the narrator's own pitch)
+            if not D.is_short(doc):
+                ref = build(takes_of(doc), starts, model, out, earlier, NARRATOR_HZ, "voice")
             build([doc["short"]["lines"]], set(), model, out, earlier, ref, "short")
             return
         except LookupError:  # this model is gone or refuses the request: the next kind

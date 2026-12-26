@@ -25,6 +25,22 @@ this person noticed, what exactly was changed, what happened then. Everything el
 
 **8. The doubt stays in.** What does nobody know? What went wrong and never got better? Say it plainly near the end. It is what makes the rest believable.
 
-**9. The end comes back to the beginning.** Same place or same number as the first line, but now it means something else. No lesson, no wish, no question to the viewer.
+**9. The end closes this story.** Often by coming back to something from the beginning that now means something else; sometimes with the bill, the
+consequence, or what nobody knows yet. Choose what fits, not what the last film did. No sermon, no wish, no question to the viewer.
 
 **10. Cut the first sentence of every paragraph and see if anything is lost.** Usually nothing is.
+
+**11. The viewer has never run a company and never written code.** They are clever, not trained. Before a word like "margin", "churn", "API" or
+"run rate" matters, show the thing itself: "Every time somebody used it, he paid the AI company a few cents." Then the word, if it is needed at all. Explain once, in
+half a line, inside the story. Never stop the film to teach.
+
+**12. Follow the money all the way.** Where the facts allow it, the viewer must be able to say afterwards: who pays, for what, how much, what it costs
+to deliver, and what is left. If a part of that is unknown, say that it is unknown. "It made a million" without the costs is half a sentence.
+
+**13. Say why, not only what.** After every important event: what made it happen, and what did it change? A list of events is a news item.
+
+**14. Let the story choose its shape.** An investigation that starts with a doubt, a bill taken apart, a rivalry, a failure followed back to its
+cause, a founder's year, one strange decision and its consequences. Chronological order is one possibility among many.
+
+**15. Length is a result.** Tell all of it, then take out what repeats or decorates. Never add to reach a number, never drop an explanation the
+viewer needs to save time.

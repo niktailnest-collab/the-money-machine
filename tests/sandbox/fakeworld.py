@@ -116,7 +116,7 @@ class FakeWorld:
         self.inspection = json.loads(json.dumps(INSPECTION))  # what the fake final check reports
         self.push_rejects = self.pull_conflicts = 0
         self.topic_n = 0
-        self.hour_gap, self.short_uploads, self.script_problems, self.reports, self.gaps = False, [], [], [], {}
+        self.hour_gap, self.short_uploads, self.script_problems, self.reports, self.gaps, self.claims, self.short_s = False, [], [], [], {}, {}, []
         if not real_git:
             self.populate(self.root)
         self._patch()
@@ -279,10 +279,10 @@ class FakeWorld:
             return {"write": "draft", "cast": "cast", "thumb": "thumb_paint", "inspect": "inspect", "doc": "doc_paint", "brain": "doc_watch"}.get(job, "paint"), slug
         f = {"film_pick.yml": "episodes/PICK", "film_cut.yml": "episodes/CUT", "thumb_make.yml": "episodes/THUMB",
              "film_upload.yml": "episodes/UPLOAD", "shorts_peak.yml": "ops/PEAK",
-             "doc_prepare.yml": "episodes/DOC", "doc_cut.yml": "episodes/DOCCUT"}.get(wf)
+             "doc_prepare.yml": "episodes/DOC", "doc_cut.yml": "episodes/DOCCUT", "reel.yml": "episodes/REEL"}.get(wf)
         step = {"film_pick.yml": "pick", "film_cut.yml": "cut", "thumb_make.yml": "thumb_make",
                 "film_upload.yml": "upload", "shorts_peak.yml": "clip", "doc_prepare.yml": "doc_prepare",
-                "doc_cut.yml": "doc_cut"}.get(wf, wf)
+                "doc_cut.yml": "doc_cut", "reel.yml": "doc_cut"}.get(wf, wf)
         return step, (lines(f)[0] if f else None)
 
     def _start(self, wf):
@@ -329,7 +329,7 @@ class FakeWorld:
         s, ep = r.slug, f"episodes/{r.slug}"
         bad = how == "crash"
         if r.step == "research":
-            self.file(f"{ep}/research.json", "{broken" if bad else {"version": 2, "gaps": self.gaps.get(s, []), "claims": []})
+            self.file(f"{ep}/research.json", "{broken" if bad else {"version": 2, "gaps": self.gaps.get(s, []), "claims": self.claims.get(s, [])})
         elif r.step == "draft":
             buf = io.BytesIO()
             with zipfile.ZipFile(buf, "w") as z:
@@ -393,7 +393,7 @@ class FakeWorld:
             if not bad:
                 job = {"id": "s1", "type": "scene", "prompt": "a desk", "tall": False, "seed": 0}
                 self.file(f"{ep}/jobs.json", {"jobs": [job]})
-                self.file(f"{ep}/cut.json", {"film": {"shots": [{"job": "s1"}]}, "short": {"shots": []}, "thumbs": []})
+                self.file(f"{ep}/cut.json", {"film": {"shots": [{"job": "s1"}]}, "short": {"shots": [], "total": self.short_s.pop(0) if self.short_s else 40}, "thumbs": []})
         elif r.step == "doc_paint":
             self._release(f"kaggle-doc-{s}")
         elif r.step == "doc_watch":

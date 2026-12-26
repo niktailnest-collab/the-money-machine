@@ -11,6 +11,10 @@ Checked by reading the code, the run history of this week, the data files and th
 | Research with sources | works, uneven | 299 facts for Base44, errors found and fixed by hand on 24-25 Dec; no rule yet that two independent sources are needed |
 | Story choice | half | now compares and marks stories; has not yet picked one that became a film |
 | Script writing by the free AIs | **not proven** | no documentary script by the studio alone has been accepted so far. The biggest open point |
+| Script judge | **fault fixed 26 Dec** | it saw only the oldest half of the facts (46 to 68 of up to 110) and could call true lines unsupported; now it gets every fact the script names. Effect on real scripts not seen yet |
+| Free length and shape of a film | new, tested, not seen on a real script yet | no fixed minutes or chapters (technical limit about 40 minutes); the last films' way of telling is shown to the writer so that he chooses another |
+| Beginner check | new, tested, not seen on a real script yet | a second AI that knows nothing hears only the script; what it doesn't understand is mended in its chapter |
+| Shorts of their own | new; making one without a film really rendered, writing one not seen yet | see `docs/SHORTS.md` |
 | Source check by AI | **not passed** | 7 of 13 planted mistakes found, 8 false alarms (its own exam, 26 Dec) |
 | Narrator (Gemini voice) | works | one voice through the whole film, read back and checked; 10 free requests a day |
 | Making the film: cartoon look | works, retired | two films published; owner not satisfied with the look |

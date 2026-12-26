@@ -147,12 +147,12 @@ function send(cmd) {
 function changeBox(slug, what, needNote) {
   // the owner's three choices: Approve (main button, added by the caller), Make it again, No.
   // For a film, "Make it again" first asks which parts he didn't like (owner, 18 Dec 2026).
-  const parts = what === "script" ? "" : `<div class="parts">What don't you like? (tick any)<br>
+  const parts = what === "script" || what === "own" ? "" : `<div class="parts">What don't you like? (tick any)<br>
       ${[["film", "🎬 Long film"], ["short", "📱 Short"], ["thumb", "🖼 Thumbnail"], ["title", "🔤 Title"],
          ["desc", "📝 Description"], ["all", "♻️ Everything, fresh"]].map(([k, label]) =>
         `<label><input type="checkbox" name="part-${slug}" value="${k}"> ${label}</label>`).join(" ")}</div>`;
   return `<div class="btns"><button onclick="document.getElementById('again-${slug}').open = true">Make it again</button>
-    <button onclick="sayNo('${slug}', '${what}')">No</button></div>
+    <button onclick="sayNo('${slug}', '${what === "own" ? "Short" : what}')">No</button></div>
     <details id="again-${slug}"><summary>Make it again</summary>${parts}
     <textarea id="chg-${slug}" name="change" autocomplete="off" aria-label="What should be different" placeholder="${needNote ? "What should be different? For example: the thumbnail text is too long…"
       : "Optional: what should be better? Leave empty for a fresh, better version."}"></textarea>
@@ -217,8 +217,8 @@ function reviewHtml(slug, v) {
         `</div><p class="sub">Tap a thumbnail to use it.</p>`;
     }
     if (r.description) h += `<details><summary>YouTube description</summary><pre class="desc">${esc(r.description)}</pre></details>`;
-    const what = v.kind === "tool_short" ? "Short" : "film";
-    h += `<div class="btns"><button class="main" onclick="send('/approve ${slug}')">Approve ${what}</button></div>${changeBox(slug, what, true)}`;
+    const what = v.kind === "tool_short" || v.kind === "doc_short" ? "Short" : "film";
+    h += `<div class="btns"><button class="main" onclick="send('/approve ${slug}')">Approve ${what}</button></div>${changeBox(slug, v.kind === "doc_short" ? "own" : what, true)}`;
   } else if (v.step === "clip_review") {
     if (!(r.shorts || []).length) h += `<p class="muted">Preparing the Short… (refresh in a few minutes)</p>`;
     h += `<div class="shorts">` + (r.shorts || []).map(s =>
@@ -251,7 +251,7 @@ function stateLine(v) {
 function videoCard(slug, v) {
   const [txt, cls] = stateLine(v);
   const need = !!v.waiting;
-  const kind = v.kind === "tool_short" ? "AI-tool Short" : "Long video";
+  const kind = v.kind === "tool_short" ? "AI-tool Short" : v.kind === "doc_short" ? "Short of its own" : "Long video";
   return `<div class="card ${need ? "need" : ""}"><p class="title">${esc(v.title || v.name || slug)}</p>
     <div class="sub">${kind}${v.since ? " · since " + ago(v.since) : ""}</div>
     <p class="state ${cls}">${esc(txt)}</p>${need || /_failed$/.test(v.step) ? reviewHtml(slug, v) : ""}</div>`;
@@ -289,7 +289,7 @@ async function load() {
   document.getElementById("shorts").innerHTML = (waiting.length || sent.length)
     ? waiting.map(i => `<div class="row"><span>${esc(i.title)}</span><span class="muted">waiting</span></div>`).join("") +
       sent.map(i => `<div class="row"><span>${esc(i.title)}</span><span class="muted">${esc(i.status)}${i.published ? " · " + esc(i.published) : ""}</span></div>`).join("")
-    : `<span class="muted">Nothing extra waiting. Each film's own Short goes up with it and turns public a day after the film.</span>`;
+    : `<span class="muted">Nothing extra waiting. Each film's own Short goes up with it and turns public a day after the film. Other Shorts you approve are posted on Shorts days.</span>`;
   const pill = document.getElementById("pill");
   pill.textContent = ST.paused ? "Paused" : need.length ? `${need.length} need${need.length > 1 ? "" : "s"} you` : "Running";
   pill.className = "pill " + (ST.paused ? "warn" : need.length ? "" : "ok");

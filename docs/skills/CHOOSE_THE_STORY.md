@@ -15,3 +15,9 @@ Give each a mark from 0 to 10 for:
 
 Be suspicious of: the person sells a course about it; the only source is the person's own advert; revenue screenshots nobody checked;
 huge numbers in tiny time with no named customers. Say so in "worry".
+
+**Which format?** Decide for each story, by what the evidence carries:
+- **film**: there is a whole development to understand (how it began, how it works, how the money comes and goes, what went wrong), with evidence for it.
+- **short**: one surprising thing that can be told to its end in under a minute (a decision, a business model, an experiment, a failure), but not enough for more.
+- **both**: a film, and besides it one side of the subject that is a complete story by itself.
+Never call something a film only to have one.

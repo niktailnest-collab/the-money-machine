@@ -179,3 +179,57 @@ def test_what_our_eyes_find_is_repaired_and_watched_again(eyes):
 def test_a_film_is_not_held_back_when_nobody_can_watch_it(eyes):
     v = finished(eyes, 600, Scenario(plan={"doc_watch": ["fail", "fail"]}))
     assert v["step"] == "done" and any("shot by shot" in m for m in eyes.owner_messages())
+
+
+# ---- 26 Dec 2026: Shorts of their own; approving uploads, as the owner wants it
+@pytest.fixture
+def mine(docs):
+    docs.file("data/settings.json", {**docs.settings(), "look": "story"})
+    return docs
+
+
+def test_nothing_goes_up_without_an_ok_and_approving_uploads(mine):
+    mine.simulate(400, Scenario(owner=lambda *a: []), until=step_is(SLUG, "film_review"))
+    mine.simulate(60)
+    assert mine.video(SLUG)["step"] == "film_review" and not mine.runs_of("upload")
+    mine.inbox.append(f"/approve {SLUG}")
+    mine.simulate(200, until=step_is(SLUG, "done"))
+    assert mine.video(SLUG)["step"] == "done" and len(mine.youtube_uploads) == 1 and len(mine.short_uploads) == 1
+
+
+def claims(n):
+    return [dict(id=f"C{i}", strong=True, claim=f"It made ${i + 1},000 in May 2026", phase="growth", source="primary", date="2026-05") for i in range(n)]
+
+
+def test_a_story_too_thin_for_a_film_becomes_a_short(world):
+    world.file("data/settings.json", {**world.settings(), "films_autopilot": True, "own_shorts": True, "look": "story"})
+    world.gaps, world.claims = {"app-b": ["no dated money", "x"]}, {"app-b": claims(25)}
+    world.simulate(300, None, until=step_is("app-b", "done", "stopped"))
+    v = world.video("app-b")
+    assert v["step"] == "done" and v["kind"] == "doc_short", v
+    s = world.steps_of("app-b")
+    assert s[s.index("doc_write"):] == ["doc_write", "doc_prepare", "doc_cut", "film_review", "done"]  # (no graphics card needed)
+    assert len(world.state()["videos"]) > 1  # the search for a film went on
+    q = json.loads(world.file("data/shorts_queue.json"))["items"]
+    assert [i["id"] for i in q] == ["app-b"] and q[0]["asset"].endswith("_trailer_short.mp4")  # approved: it goes up on the next Shorts day
+    assert any("Short of its own is ready" in m for m in world.owner_messages())
+
+
+def test_research_that_is_there_already_is_used_for_shorts_and_never_too_many(world):
+    world.file("data/settings.json", {**world.settings(), "own_shorts": True, "shorts_per_week": 2, "look": "story"})
+    st = {"videos": {f"old{i}": dict(name=f"P{i}", product=f"X{i}", kind="long", step="stopped", note="sources too weak: y", history=["2026-12-20T00:00:00Z research"], waiting=None) for i in range(4)},
+          "offset": 0, "paused": False, "current": None, "topics": [], "queue": []}
+    for i in range(4):
+        world.file(f"episodes/old{i}/research.json", dict(version=2, gaps=["y"], claims=claims(25 if i else 3)))
+    world.file("data/state.json", st)
+    world.simulate(100, Scenario(owner=lambda *a: []))
+    v = world.state()["videos"]
+    assert v["old0"]["step"] == "stopped" and sum(x["kind"] == "doc_short" for x in v.values()) == 2  # old0 is too thin; two a week
+    assert sum(x["step"] == "film_review" for x in v.values()) == 2
+
+
+def test_a_short_that_is_spoken_too_slowly_is_written_shorter(mine):
+    mine.short_s = [66.0, 48.0]
+    mine.simulate(400, None, until=step_is(SLUG, "film_review"))
+    s = mine.steps_of(SLUG)
+    assert s[:6] == ["research", "doc_write", "doc_prepare", "doc_write", "doc_prepare", "doc_paint"], s

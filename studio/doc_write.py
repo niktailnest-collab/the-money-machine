@@ -1,11 +1,14 @@
 """The writer of documentary films (studio/doc.py): from a researched story to a narrated script with a picture for every line.
 
 python studio/doc_write.py <slug> [owner's note] [parts]      parts: film,short,thumb,title,desc,all (only those are written again)
-Order: outline -> chapters one by one -> a different AI judges the whole script -> the weak chapters again -> Short, title, thumbnails.
+Order: outline -> chapters one by one -> a different AI judges the whole script and a newcomer reads it cold -> the weak chapters again ->
+title, thumbnails -> the Short, written on its own from the facts and read by a stranger who sees nothing else.
+A video that is only a Short (data/state.json kind "doc_short") gets just that last part.
 Everything is saved in episodes/<slug>/doc_progress.json after each step, so a run that ends (free allowance used up) goes on later.
 Leaves doc.json, storyboard.json (the copy the website, uploader and learners read), script.md and doc_log.json {"problems", "judge"}.
 """
 import datetime
+import glob
 import json
 import os
 import re
@@ -19,20 +22,23 @@ from studio import doc as D  # noqa: E402
 from studio import looks  # noqa: E402
 
 EX = os.path.join(ROOT, "studio", "examples", "doc_example.json")
-CHAPTERS = (6, 9)
+CHAPTERS = (2, 16)  # as many as the story has turns (owner, 26 Dec 2026: no fixed length, structure or number of chapters)
+LETTERS = "ABCDEFGHIJKLMNOP"  # (S is the Short)
 
 HOUSE = """HOW IT SOUNDS
 - One narrator telling a friend a true story about one real person. Short spoken sentences, uneven length, plain words a 15-year-old knows. Contractions. Dry humour where the story has it.
 - Story first: what the person wanted, tried, got wrong, noticed, decided. A figure only when it changes the story. Never a list of facts.
-- Every chapter turns something: it starts with a want or a problem and ends somewhere new, with a reason to stay for the next one.
+- Every chapter turns something: it ends somewhere new, with a reason to stay for the next one.
 - Be exact about HOW: what they did, in which order, with which tools, for how long, what it cost, what broke.
-- Honest: failures, costs and doubts are in. No praise, no lesson, no advice to viewers, no "you can do it too", no verdict on whether they did right.
+- Honest: failures, costs and doubts are in. No praise, no sermon, no advice to viewers, no "you can do it too", no verdict on whether they did right. What the facts show about business may be said plainly.
 - Never describe the picture or the room: no desk, lamp, window, light, camera, screen glow, "he smiles", "night falls". The viewer sees it; you tell what happened.
 - Only what the facts say. No invented tweets, objects, habits, thoughts or feelings. A line without a fact is a short link of at most 12 words ("And then it got worse.").
 - Round figures as people do when they talk: "about five thousand dollars a month", not "five thousand three hundred and thirty-eight". At most one figure per line, at most four in a chapter.
 - Numbers are written the way they are spoken ("eighty million dollars", "twenty twenty-five"). Money and users always with their date somewhere near.
 - An old figure is told as the past ("in March twenty twenty-six it was..."), never as if it were today.
-- Explain any technical word in the same breath, in everyday language. Never two technical words in one sentence.
+- The viewer knows nothing about AI, software, start-ups or business, and is clever. Explain any special word in the same breath, in everyday language, by what the thing does. Never two special words in one sentence, never a lecture.
+- When money is in the story: who pays, for what, what it costs to deliver, what is left. As far as the facts go; say so where nobody knows.
+- Say why things happened, not only that they did. Keep apart what is proven, what the person claims, what is an estimate and what nobody knows.
 - One line of explanation is worth more than three figures: what was the leak, how did he find it, what exactly did he change?
 - Forbidden: relentless, iteration, engine, traction, seamless, treadmill, safety net, game-changer, journey, unlock, harness, landscape, delve, revolution, "little did he know", "everything changed", "it's not just X, it's Y", questions to the viewer about their own life."""
 
@@ -81,6 +87,33 @@ def facts(research, limit=110, chars=21000):
     return "\n".join(out)
 
 
+def cited(F, lines, chars=30000):
+    """The facts a script names, first and complete, then the others as far as there is room. (26 Dec 2026: the judge used to see only
+    the first 9,000 characters, the oldest half of the facts, and called true lines from the other half unsupported.)"""
+    rows = F.split("\n")
+    used = {f for ln in lines for f in ln.get("facts") or []}
+    rows = [r for r in rows if r.split(" ", 1)[0] in used] + [r for r in rows if r.split(" ", 1)[0] not in used]
+    out, n = [], 0
+    for r in rows:
+        n += len(r) + 1
+        if n > chars:
+            break
+        out.append(r)
+    return "\n".join(out)
+
+
+def last_ones(slug="", n=6):
+    """How the last films and Shorts were told, so that the next one is told differently."""
+    out = []
+    for p in glob.glob(os.path.join(ROOT, "episodes", "*", "doc.json")):
+        d = json.load(open(p, encoding="utf-8"))
+        if d.get("slug") != slug:
+            first = lambda ls: " ".join(ls[0]["say"].split()[:12]) if ls else ""  # noqa: E731
+            out.append((str(d.get("written") or ""), dict(title=d.get("title"), told_as=d.get("approach") or "in order of time", opens=first(D.lines(d)),
+                                                          short_told_as=(d.get("short") or {}).get("approach") or "", short_opens=first((d.get("short") or {}).get("lines") or []))))
+    return [x for _, x in sorted(out, key=lambda x: x[0])][-n:]
+
+
 STAGE = re.compile(r"\b(oak desk|the desk|his desk|her desk|lamp|the camera|evening light|morning light|night (deepens|falls|ends|feels)|sunrise|the room feels|he smiles|she smiles|"
                    r"the window|flickers?|glows?|silence)\b", re.I)
 NO_PAGE = re.compile(r"youtube\.com|youtu\.be|podcasts\.apple|spotify|//(www\.)?(x|twitter|linkedin|facebook|instagram|reddit)\.com|\.pdf", re.I)
@@ -120,8 +153,8 @@ def learned():
         return dict(text="", short="", rules=[])
 
 
-def outline(R, F, notes, les, hosts):
-    return gen(f"""You write premium business documentaries for YouTube (modern, true stories from the AI era). Plan a 7 to 9 minute film about {R['subject']} and {R['product']}.
+def outline(R, F, notes, les, hosts, slug=""):
+    return gen(f"""You write premium business documentaries for YouTube (modern, true stories from the AI era). Plan a film about {R['subject']} and {R['product']}.
 
 VERIFIED FACTS (the only things you may state; cite ids):
 {F}
@@ -134,19 +167,24 @@ The product's site is one of: {', '.join(hosts)}
 
 {CRAFT}
 
-Find the real story: what did this person want, what went wrong, what did they notice, what did it cost, what is open? Open on the most human or surprising true moment (it may be from the middle), then tell it in order from before they started. {CHAPTERS[0]} to {CHAPTERS[1]} chapters, each with one turn. Prefer the last two years; say plainly when a figure is old.
+Find the real story: what did this person want, what went wrong, what did they notice, what did it cost, what is open? How exactly does the money come in, and what does it cost to earn it?
+THEN DECIDE HOW TO TELL IT. There is no fixed shape. An investigation, a business taken apart, a founder's journey, a rivalry, a failure followed back to its cause, one strange decision and its consequences, or something else: take what these facts carry best. Open wherever a stranger gets curious; go through time in the order that tells it best, always clear about when things happen.
+{f'HOW THE LAST ONES WERE TOLD (choose another way and another kind of opening, unless the story really demands the same): {json.dumps(last_ones(slug), ensure_ascii=False)}' if last_ones(slug) else ''}
+LENGTH: there is no target. Decide from the story: how much is there to understand, how much do the facts really support? A simple story may be done in three minutes, a complicated business may need twenty or more. Leave out nothing a beginner needs in order to understand it, and nothing important that the facts hold; add nothing to fill time. {CHAPTERS[0]} to {CHAPTERS[1]} chapters: one for each real turn, long or short as each needs (150 spoken words are about one minute).
+Prefer the last two years; say plainly when a figure is old.
 Return JSON:
-{{"story":"3 sentences","question":"what the viewer wants answered until the end","title":"YouTube title, max 65 characters, concrete, true, no clickbait","promise":"2 sentences for the description",
+{{"story":"3 sentences","approach":"how it is told and why that fits this story, max 15 words","length":"how long it should be and why, one sentence","question":"what the viewer wants answered until the end","title":"YouTube title, max 65 characters, concrete, true, no clickbait","promise":"2 sentences for the description",
  "recap":["3 plain sentences on what happened"],"home":"https address of the product's site","look":"one of: {'; '.join(f'{k} = {v}' for k, v in looks.choice(ROOT).items())}. The key that fits this story best",
  "founder":"the stand-in in 12 words: a man/woman of about that age, hair, plain modern clothes",
- "chapters":[{{"title":"2 to 4 words","time":"dawn (doubt) | morning (ideas, success) | evening (cost, pressure)","mood":"low | lift | reckon","turn":"from what to what","facts":["C001"],"words":number of spoken words, 90 to 170}}]}}""")
+ "chapters":[{{"title":"2 to 4 words","time":"dawn (doubt) | morning (ideas, success) | evening (cost, pressure)","mood":"low | lift | reckon","turn":"from what to what","facts":["C001"],"words":number of spoken words this chapter really needs, about 40 to 400}}]}}""")
 
 
 def chapter(R, F, O, k, so_far, pages, les, notes, trouble=""):
     c, n = O["chapters"][k], len(O["chapters"])
-    nxt = O["chapters"][k + 1]["turn"] if k + 1 < n else "the end: come back to an image from the opening; no moral, no summary"
+    nxt = O["chapters"][k + 1]["turn"] if k + 1 < n else "nothing, this is the end: close the story in the way that fits it; no moral, no summary"
     return gen(f"""You write premium business documentaries for YouTube. Write chapter {k + 1} of {n} of the film "{O['title']}" about {R['subject']} ({R['product']}).
 The film's question: {O['question']}
+How this film is told: {O.get('approach') or 'as the plan shows'}
 The whole plan: {json.dumps([dict(title=x['title'], turn=x['turn']) for x in O['chapters']], ensure_ascii=False)}
 THIS CHAPTER: {json.dumps(c, ensure_ascii=False)}. Next comes: {nxt}
 
@@ -168,7 +206,7 @@ REAL PAGES: {json.dumps(pages, ensure_ascii=False)}
 EXAMPLES of finished chapters (another film; copy their rhythm, plainness and care, never their content):
 {example()}
 {f'YOUR LAST VERSION HAD THESE PROBLEMS, fix all of them: {trouble}' if trouble else ''}
-"act" tells the narrator how to say the line (feeling and pace, 3 to 10 words), changing from line to line. Lines have 3 to 32 words; split long thoughts. About {c.get('words') or 130} words in total.
+"act" tells the narrator how to say the line (feeling and pace, 3 to 10 words), changing from line to line. Lines have 3 to 32 words; split long thoughts. The plan guessed about {c.get('words') or 130} words for this chapter: use fewer if it is said, more if a beginner would otherwise not understand it.
 Return JSON: {{"lines":[{{"say":"...","act":"...","facts":["C001"],"show":{{...}},"then":{{...}},"words":"...","time":"only if this line changes the time of day"}}]}}""")
 
 
@@ -253,40 +291,188 @@ def tidy(lines, prefix, pages, fx, keep_bad=False):
     return out, []
 
 
+def spoken(doc):
+    return "\n\n".join(f"{n}. {c['title']}\n" + "\n".join(f"[{ln['id']}] {ln['say']}" for ln in c["lines"]) for n, c in enumerate(doc["chapters"], 1))
+
+
+def marks(r, keys):
+    def num(x):
+        try:
+            return max(0.0, min(10.0, float(x)))
+        except (TypeError, ValueError):
+            return 0.0
+    return {k: num(r.get(k)) for k in keys}
+
+
 def judge(doc, F):
-    """A strict reader who didn't write it. {"scores", "pass", "weak": [{"chapter", "why"}]}"""
-    text = "\n\n".join(f"{n}. {c['title']}\n" + "\n".join(f"[{ln['id']}] {ln['say']}" for ln in c["lines"]) for n, c in enumerate(doc["chapters"], 1))
+    """A strict editor who didn't write it, then a newcomer who gets nothing but the words. Real problems with the place to mend, not only marks:
+    {"scores", "wrong", "weak": [{"chapter", "why"}], "newcomer", "ok"}"""
     r = gen(f"""You are the strictest commissioning editor for business documentaries on YouTube. You did not write this and you don't want to be nice. 5 is an average AI-written video, 7 a good human one, 9 the best on the platform.
-THE FACTS THE WRITER HAD:
-{F[:9000]}
+THE FACTS THE WRITER HAD (the ones he used come first):
+{cited(F, D.lines(doc))}
 
-THE SCRIPT (spoken by one narrator):
-{text}
+THE SCRIPT (spoken by one narrator; meant to be told as: {doc.get('approach') or 'the writer did not say'}):
+{spoken(doc)}
 
-Return JSON: {{"hook":0-10 (would a stranger stay after 15 seconds?),"story":0-10 (one person, wants, turns, stakes),"clarity":0-10 (could a 15-year-old retell it?),"how":0-10 (do we learn exactly how it was done?),"voice":0-10 (does it sound like a person talking, not a script?),
-"wrong":["claims that the facts don't support, with line ids"],"weak":[{{"chapter":number,"why":"what exactly to change, one or two sentences"}}] (at most 3, the worst first),"boring_lines":["ids"]}}""", best=False, temperature=.2, job="judge")
-    sc = {k: float(r.get(k) or 0) for k in ("hook", "story", "clarity", "how", "voice")}
-    return dict(scores=sc, wrong=[str(x)[:200] for x in r.get("wrong") or []][:6], weak=[w for w in r.get("weak") or [] if isinstance(w, dict)][:3],
-                ok=min(sc.values()) >= 6 and sum(sc.values()) / 5 >= 7 and not r.get("wrong"), by=ai.last_model)
+Return JSON: {{"hook":0-10 (would a stranger stay after 15 seconds?),"story":0-10 (does it develop, turn and pay off, or is it a list of events?),"clarity":0-10 (could a 15-year-old retell it?),"how":0-10 (do we learn exactly how it was done, and why things happened?),
+"business":0-10 (does the viewer understand how the money comes in, what it costs and what is left, as far as the facts allow?),"honesty":0-10 (are claims, estimates and unknowns told apart from proven facts?),"voice":0-10 (does it sound like a person talking, with changes of pace and feeling, not like an article read aloud?),
+"own":0-10 (is this told in its own way, with real investigation, or could it be any AI-made founder video?),
+"wrong":["claims that the facts don't support, with line ids"],"filler":["ids of lines that only take time or repeat"],"missing":["something important in the facts, or needed by a beginner, that is not told, and in which chapter it belongs"],
+"weak":[{{"chapter":number,"why":"the actual problem and exactly what to change, one or two sentences"}}] (at most 4, the worst first)}}""", best=False, temperature=.2, job="judge")
+    by, sc = ai.last_model, marks(r, ("hook", "story", "clarity", "how", "business", "honesty", "voice", "own"))
+    N = newcomer(doc)
+    weak = [w for w in r.get("weak") or [] if isinstance(w, dict)][:4]
+    lost = {}
+    for x in N["lost"]:  # (what a beginner didn't understand goes to the chapter it stands in)
+        for m in re.findall(r"\b([A-P])\d\d\b", x)[:1]:
+            lost.setdefault(LETTERS.index(m) + 1, []).append(x)
+    weak += [dict(chapter=k, why="A viewer without any previous knowledge got lost here; explain it inside the story: " + "; ".join(v[:4])) for k, v in lost.items()]
+    if r.get("filler"):
+        weak += [dict(chapter=LETTERS.index(m) + 1, why=f"Takes time without giving anything: {x}") for x in [str(q)[:80] for q in r["filler"]][:4] for m in re.findall(r"\b([A-P])\d\d\b", x)[:1]]
+    sc["beginner"] = N["score"]
+    return dict(scores=sc, wrong=[str(x)[:200] for x in r.get("wrong") or []][:6], weak=weak, missing=[str(x)[:200] for x in r.get("missing") or []][:4], newcomer=N,
+                ok=min(sc.values()) >= 6 and sum(sc.values()) / len(sc) >= 7 and not r.get("wrong") and len(N["lost"]) <= 2, by=by)
 
 
-def package(R, F, doc, pages, les, notes, want):
-    """The Short (its own little film for people who never saw the long one), title and thumbnails."""
-    script = "\n".join(ln["say"] for ln in D.lines(doc))
+def newcomer(doc):
+    """Someone clever who knows nothing about AI, software, start-ups or business, and sees no facts and no plan: only what is said."""
+    r = gen(f"""You are watching a documentary. You are clever and curious, but you have never worked with software, AI, start-ups or business, and you don't know these people. You only hear this:
+
+{spoken(doc)}
+
+Be honest about what you did not get. Don't guess from knowledge a normal viewer wouldn't have.
+Return JSON: {{"what_happened":"the story in two sentences, in your own words","how_the_money_works":"who pays for what and what is left, in your own words, or 'not clear'","lost":["line id: the word or thought that was not explained, or the jump you could not follow"],"bored":["line ids where you would have stopped watching"],"score":0-10 (how well could you follow it and tell it to a friend?)}}""", best=False, temperature=.2, max_tokens=2000, job="newcomer")
+    return dict(score=marks(r, ("score",))["score"], lost=[str(x)[:180] for x in r.get("lost") or []][:8], bored=[str(x)[:60] for x in r.get("bored") or []][:6],
+                retold=str(r.get("what_happened") or "")[:400], money=str(r.get("how_the_money_works") or "")[:300], by=ai.last_model)
+
+
+SHORT_CRAFT = audit.guide("WRITE_A_SHORT")
+
+
+def write_short(R, F, pages, les, notes, slug="", film=None, trouble=""):
+    """The Short, from the facts and not from the film's script: its own idea, its own shape."""
     e = json.load(open(EX, encoding="utf-8"))
-    return gen(f"""The documentary "{doc['title']}" about {R['subject']} ({R['product']}) is written. Now write: {', '.join(want)}.
-FACTS: {F[:9000]}
-THE FILM: {script[:7000]}
+    return gen(f"""You make standalone YouTube Shorts about people and businesses in the modern AI world. Make one about {R['subject']} ({R['product']}).
+
+{SHORT_CRAFT}
+
+FACTS (state nothing else; every line that states something names its facts):
+{F}
 
 {HOUSE}
 {SHOWS}
 REAL PAGES: {json.dumps(pages[:8], ensure_ascii=False)}
 WHAT OUR SHORTS TAUGHT US: {les['short'] or 'nothing yet'}
 {f'THE OWNER ASKS: {notes}' if notes else ''}
-SHORT: 30 to 40 seconds, 70 to 105 words, 6 to 9 lines, complete in itself for someone who never saw the film: the surprising moment first, then what happened and why it worked, last line lands the story (no "watch the film"). Vertical picture: prefer people, crowd, money, card, lost; at most 2 scenes, no bars. Example: {json.dumps(e['short']['lines'][:3], ensure_ascii=False)}
+{f'HOW THE LAST ONES WERE TOLD (choose another way): {json.dumps([dict(told_as=x["short_told_as"], opens=x["short_opens"]) for x in last_ones(slug) if x["short_opens"]], ensure_ascii=False)}' if last_ones(slug) else ''}
+{f'There is also a long film, "{film}". The Short is not about that film and never mentions it; it may take another side of the subject.' if film else ''}
+{f'YOUR LAST VERSION HAD THESE PROBLEMS, solve them really, not by a word here and there: {trouble}' if trouble else ''}
+First choose the one thing worth telling and the way to tell it. At most {D.SHORT_WORDS[1]} words in total (about 55 seconds); fewer when it is complete with fewer. Lines have 3 to 28 words. "act" tells the narrator how to say the line (feeling and pace), changing from line to line.
+The picture stands upright: prefer people, crowd, money, card, lost; at most 2 scenes, no bars. Form of the lines: {json.dumps(e['short']['lines'][:2], ensure_ascii=False)}
+Return JSON: {{"idea":"the one thing, in a sentence","approach":"how it is told, max 10 words","hook":"max 60 characters, the Short's title: true, concrete, answered in the Short","home":"https address of the product's site if known","founder":"an unnamed stand-in in 12 words: a man/woman of about that age, hair, plain modern clothes","lines":[...]}}""")
+
+
+def stranger(short):
+    """Somebody who sees only the Short: does it stand on its own? {"ok", "score", "problems"}"""
+    r = gen(f"""You scroll through YouTube Shorts and see this one. You know nothing about the subject and will not look at anything else. The title is "{short.get('hook')}". This is all that is said:
+
+{chr(10).join(x['say'] for x in short['lines'])}
+
+Return JSON: {{"who":"who or what is it about, in your words","what":"what happened or how it works, one sentence","learned":"the one concrete thing you could tell a friend","clear":0-10,"complete":0-10 (does it finish what it began? 10 = nothing is missing),"worth":0-10 (glad you watched it, even if you never see this channel again?),"told":0-10 (does it develop and land, with a natural rhythm?),
+"held_back":"something it made you curious about and then deliberately did not tell, or empty","sells":true if it feels like an advert or trailer for something else,"unexplained":["words or jumps you could not follow"],"fix":"the one change that would help most"}}""", best=False, temperature=.2, max_tokens=1500, job="short_check")
+    sc = marks(r, ("clear", "complete", "worth", "told"))
+    bad = [f"{k} only {v:g} of 10" for k, v in sc.items() if v < 7]
+    held = str(r.get("held_back") or "").strip()
+    if len(held) > 3 and held.lower() not in ("none", "nothing", "empty", "no", "n/a", "false"):
+        bad.append(f"it holds something back: {held[:160]}")
+    if r.get("sells") is True:
+        bad.append("it feels like an advert for something else")
+    if len(r.get("unexplained") or []) > 1:
+        bad.append(f"not explained: {'; '.join(str(x) for x in r['unexplained'][:4])[:200]}")
+    if bad and r.get("fix"):
+        bad.append(f"what would help most: {str(r['fix'])[:200]}")
+    return dict(ok=not bad, score=round(sum(sc.values()) / 4, 1), scores=sc, problems=bad, learned=str(r.get("learned") or "")[:200], by=ai.last_model)
+
+
+def make_short(slug, R, F, pages, les, notes, fx, about, film=None, trouble="", tries=3):
+    """Write, check against the facts, let a stranger judge, write again. The best version is kept with what is still wrong with it."""
+    best = None
+    for k in range(tries):
+        r = write_short(R, F, pages, les, notes, slug, film, trouble)
+        ls, bad = tidy(r.get("lines"), "S", pages, fx)
+        n = sum(len(x["say"].split()) for x in ls)
+        if not D.SHORT_WORDS[0] <= n <= D.SHORT_WORDS[1]:
+            bad.append(f"{n} words; at most {D.SHORT_WORDS[1]}, and enough to be complete")
+        if bad and k < tries - 1:
+            trouble = "; ".join(bad[:8])
+            print(f"[writer] Short, try {k + 1}: {trouble[:300]}", flush=True)
+            continue
+        if bad:
+            ls, _ = tidy(r.get("lines"), "S", pages, fx, keep_bad=True)
+        if not ls:
+            continue
+        short = dict(hook=str(r.get("hook") or R["subject"])[:80], idea=str(r.get("idea") or "")[:240], approach=str(r.get("approach") or "")[:80], lines=ls)
+        checked(slug, [ls], fx, film=about, name="audit_short.json")  # (the source check may drop a line: so the stranger judges what is left)
+        n = sum(len(x["say"].split()) for x in ls)
+        v = stranger(short) if n >= D.SHORT_WORDS[0] else dict(ok=False, score=0, scores={}, problems=[f"only {n} words are left after the source check"], learned="", by="")
+        if n > D.SHORT_WORDS[1]:
+            v = dict(v, ok=False, score=0, problems=[f"{n} words, too long"] + v["problems"])
+        short["stranger"] = v
+        print(f"[writer] Short, try {k + 1}: {n} words, stranger {v['score']} {v['problems'][:3]} ({v['by']})", flush=True)
+        if best is None or v["score"] > best[0]["stranger"]["score"] or v["ok"]:
+            best = (short, r)
+        if v["ok"]:
+            break
+        trouble = "; ".join(v["problems"])
+    if best is None:
+        raise SystemExit("[writer] no usable Short")
+    return best
+
+
+def package(R, F, doc, pages, les, notes, want):
+    """Title and thumbnails (the Short is written on its own: make_short)."""
+    script = "\n".join(ln["say"] for ln in D.lines(doc))
+    return gen(f"""The documentary "{doc['title']}" about {R['subject']} ({R['product']}) is written. Now write: {', '.join(want)}.
+FACTS: {cited(F, D.lines(doc), 9000)}
+THE FILM: {script[:7000]}
+
+{HOUSE}
+{SHOWS}
+{f'THE OWNER ASKS: {notes}' if notes else ''}
 TITLES: 3 options for the film, max 65 characters each: concrete, true, curious, with the most striking real contrast or number; no clickbait, no ALL CAPS words, no colon lists.
 THUMBNAILS: 3 different ideas, 1 to 4 words each ("|" = new line; not the title again), with one simple strong picture: a "show" as above (no bars, no page).
-Return JSON: {{"short":{{"hook":"max 60 characters, the Short's title","lines":[...]}},"titles":["..."],"best_title":0,"thumbs":[{{"words":"...","show":{{...}},"why":"..."}}]}}""")
+Return JSON: {{"titles":["..."],"best_title":0,"thumbs":[{{"words":"...","show":{{...}},"why":"..."}}]}}""")
+
+
+def kind_of(slug):
+    """What this video is (data/state.json): "doc_short" = only a Short, for its own sake; else a film with its Short."""
+    try:
+        return (json.load(open(os.path.join(ROOT, "data", "state.json"), encoding="utf-8"))["videos"].get(slug) or {}).get("kind", "long")
+    except (OSError, ValueError, KeyError):
+        return "long"
+
+
+def site_hosts(R):
+    """The subject's own sites, the most used first."""
+    hosts = {}
+    for c in R["claims"]:
+        m = re.match(r"https://([^/]+)", c.get("url") or "")
+        if m and c.get("source") == "primary":
+            hosts[m[1]] = hosts.get(m[1], 0) + 1
+    return [f"https://{h}/" for h, _ in sorted(hosts.items(), key=lambda x: -x[1])][:5] or ["https://www.google.com/"]
+
+
+def only_short(slug, R, F, les, notes, fx, hosts, about):
+    """A Short that belongs to no film."""
+    pages = page_list(R, hosts[0])
+    p = os.path.join(ROOT, "episodes", slug, "doc.json")
+    before = (D.load(slug).get("short") or {}).get("stranger") if os.path.exists(p) else None
+    short, r = make_short(slug, R, F, pages, les, notes, fx, about.replace("The film", "The Short"), trouble="; ".join((before or {}).get("problems") or []))
+    home = str(r.get("home") or "")
+    doc = dict(slug=slug, format="short", name=R["subject"], product=R["product"], product_url=hosts[0], home=home if home.startswith("https://") and not NO_PAGE.search(home) else hosts[0],
+               title=short["hook"], question="", promise=short["idea"], recap=[], approach=short["approach"], founder=str(r.get("founder") or "a person in plain modern clothes").strip().rstrip("."),
+               look=looks.OLD, chapters=[], short=short, thumbs=[])
+    finish(slug, doc, R, None, les)
 
 
 def main(slug, notes="", parts=""):
@@ -297,6 +483,9 @@ def main(slug, notes="", parts=""):
     parts = [p for p in parts.split(",") if p]
     pp = os.path.join(ep, "doc_progress.json")
     old = D.load(slug) if os.path.exists(os.path.join(ep, "doc.json")) else None
+    if kind_of(slug) == "doc_short":
+        only_short(slug, R, F, les, notes, fx, site_hosts(R), about)
+        return
     if parts and not {"film", "all"} & set(parts) and old:  # only the packaging again
         pages = page_list(R, old["home"])
         if "desc" in parts and len(parts) == 1:
@@ -304,26 +493,19 @@ def main(slug, notes="", parts=""):
                     'Return JSON {"promise":"2 or 3 sentences","recap":["3 sentences"]}')
             old.update(promise=str(r.get("promise") or old["promise"]), recap=[str(x) for x in r.get("recap") or old["recap"]][:4])
         else:
-            pack(R, F, old, pages, les, notes, parts, fx)
-            if "short" in parts:
-                checked(slug, [old["short"]["lines"]], fx, film=about)
+            pack(R, F, old, pages, les, notes, parts, fx, about)
         finish(slug, old, R, None, les)
         return
     P = json.load(open(pp, encoding="utf-8")) if os.path.exists(pp) else {}
     if parts:  # the film again, with the owner's note: a fresh plan
         P = {}
     keep = lambda: D.save(slug, "doc_progress.json", P)  # noqa: E731
-    hosts = {}
-    for c in R["claims"]:
-        m = re.match(r"https://([^/]+)", c.get("url") or "")
-        if m and c.get("source") == "primary":
-            hosts[m[1]] = hosts.get(m[1], 0) + 1
-    hosts = [f"https://{h}/" for h, _ in sorted(hosts.items(), key=lambda x: -x[1])][:5] or ["https://www.google.com/"]
+    hosts = site_hosts(R)
     if "outline" not in P:
         for k in range(3):
-            O = outline(R, F, notes, les, hosts)
+            O = outline(R, F, notes, les, hosts, slug)
             ch = [c for c in O.get("chapters") or [] if isinstance(c, dict) and c.get("title") and c.get("turn")]
-            if CHAPTERS[0] <= len(ch) <= CHAPTERS[1] + 1 and O.get("title") and O.get("founder"):
+            if CHAPTERS[0] <= len(ch) <= CHAPTERS[1] and O.get("title") and O.get("founder"):
                 break
         else:
             raise SystemExit("[writer] no usable outline")
@@ -331,10 +513,7 @@ def main(slug, notes="", parts=""):
             c["time"] = next((t for t in D.TIMES if t in str(c.get("time"))), "morning")
             c["mood"] = next((m for m in D.MOODS if m in str(c.get("mood"))), "lift")
             w = re.search(r"\d+", str(c.get("words")))
-            c["words"] = min(185, max(100, int(w.group(0)) if w else 130))
-        low = 980 / max(1, sum(c["words"] for c in ch))
-        for c in ch:
-            c["words"] = round(c["words"] * max(1, low))
+            c["words"] = min(450, max(30, int(w.group(0)) if w else 130))
         if not str(O.get("home") or "").startswith("https://") or NO_PAGE.search(O["home"]):
             O["home"] = hosts[0]
         O["chapters"] = ch
@@ -344,7 +523,7 @@ def main(slug, notes="", parts=""):
         keep()
     O = P["outline"]
     pages = page_list(R, O["home"])
-    letters = "ABCDEFGHIJKL"
+    letters = LETTERS
 
     def write(k, why=""):
         so_far = "\n".join(ln["say"] for i in range(k) for ln in P["chapters"].get(str(i), []))
@@ -353,9 +532,9 @@ def main(slug, notes="", parts=""):
             r = chapter(R, F, O, k, so_far, pages, les, notes, trouble)
             ls, bad = tidy(r.get("lines"), letters[k], pages, fx)
             n = sum(len(x["say"].split()) for x in ls)
-            if n < .6 * O["chapters"][k]["words"]:
-                bad.append(f"only {n} words; about {O['chapters'][k]['words']} are needed")
-            score = len(bad) + (20 if n < 45 else 0)
+            if n < 20:  # (no minimum length: only a chapter that came back all but empty is a fault)
+                bad.append(f"only {n} words: the chapter isn't told")
+            score = len(bad) + (20 if n < 20 else 0)
             if best is None or score < best[0]:
                 best = (score, r)
             if not bad:
@@ -370,7 +549,7 @@ def main(slug, notes="", parts=""):
         print(f"[writer] chapter {k + 1} \"{O['chapters'][k]['title']}\": {sum(len(x['say'].split()) for x in ls)} words ({ai.last_model})", flush=True)
 
     def draft():
-        return dict(slug=slug, name=R["subject"], product=R["product"], product_url=O["home"], home=O["home"], title=str(O["title"])[:95], question=O["question"], promise=str(O.get("promise") or ""),
+        return dict(slug=slug, name=R["subject"], product=R["product"], product_url=O["home"], home=O["home"], title=str(O["title"])[:95], question=O["question"], promise=str(O.get("promise") or ""), approach=str(O.get("approach") or "")[:120], length=str(O.get("length") or "")[:200],
                     recap=[str(x) for x in O.get("recap") or []][:4], founder=str(O["founder"]).strip().rstrip("."), look=O.get("look") or looks.OLD,
                     chapters=[dict(id=letters[i], title=str(c["title"])[:40], time=c["time"], mood=c["mood"], lines=P["chapters"][str(i)]) for i, c in enumerate(O["chapters"])])
     for k in range(len(O["chapters"])):
@@ -390,22 +569,25 @@ def main(slug, notes="", parts=""):
         todo = {}
         for w in J["weak"]:
             try:
-                todo[int(w["chapter"]) - 1] = str(w.get("why"))[:500]
+                k = int(w["chapter"]) - 1
+                todo[k] = " ".join(x for x in (todo.get(k), str(w.get("why"))) if x)[:900]
             except (KeyError, TypeError, ValueError):
                 pass
         for x in J["wrong"]:
-            for m in re.findall(r"\b([A-L])\d\d\b", x):
+            for m in re.findall(r"\b([A-P])\d\d\b", x):
                 todo[letters.index(m)] = (todo.get(letters.index(m), "") + f" Not supported by the facts: {x}")[:700]
+        if J.get("missing"):  # (each chapter's writer sees what is left out as a whole, and takes only what is his)
+            for k in todo:
+                todo[k] += " Not told anywhere yet, take it in only if it belongs in this chapter: " + "; ".join(J["missing"])
         for k in sorted(todo or {0: "make the opening more surprising and more human"}):
             if 0 <= k < len(O["chapters"]):
                 write(k, todo.get(k, "") or "make it livelier")
     checked(slug, [c["lines"] for c in doc["chapters"]], fx, P, keep, about)  # (the lists in P["chapters"] are the same ones)
-    pack(R, F, doc, pages, les, notes, ["short", "title", "thumb"], fx)
-    checked(slug, [doc["short"]["lines"]], fx, P, keep, about)
+    pack(R, F, doc, pages, les, notes, ["short", "title", "thumb"], fx, about)
     finish(slug, doc, R, J, les)
 
 
-def checked(slug, groups, fx, P=None, keep=None, film=""):
+def checked(slug, groups, fx, P=None, keep=None, film="", name="audit.json"):
     """The source check (studio/audit.py): every line against the exact words it is based on. What it changed is kept in audit.json."""
     done = [x for g in groups for x in g if x.get("checked") == D.key(x["say"])]
     log = audit.clean(groups, fx, film=film)
@@ -416,16 +598,18 @@ def checked(slug, groups, fx, P=None, keep=None, film=""):
         P["audit"] = (P.get("audit") or []) + log
         keep()
         log = P["audit"]
-    D.save(slug, "audit.json", log)
+    D.save(slug, name, log)
     print(f"[writer] source check: {sum(len(g) for g in groups) - len(done)} lines checked, {len(log)} changed or dropped", flush=True)
 
 
-def pack(R, F, doc, pages, les, notes, parts, fx):
-    want = [w for p, w in (("short", "the SHORT"), ("title", "3 TITLES"), ("thumb", "3 THUMBNAIL ideas")) if p in parts]
+def pack(R, F, doc, pages, les, notes, parts, fx, about=""):
+    if "short" in parts:
+        doc["short"], _ = make_short(doc["slug"], R, F, pages, les, notes, fx, about, film=doc["title"])
+    want = [w for p, w in (("title", "3 TITLES"), ("thumb", "3 THUMBNAIL ideas")) if p in parts]
+    if not want:
+        return
     for k in range(3):
         r = package(R, F, doc, pages, les, notes, want)
-        ls, bad = tidy((r.get("short") or {}).get("lines"), "S", pages, fx)
-        n = sum(len(x["say"].split()) for x in ls)
         thumbs = []
         for t in r.get("thumbs") or []:
             e = []
@@ -433,14 +617,9 @@ def pack(R, F, doc, pages, les, notes, parts, fx):
                 D.check_show(t["show"], "thumb", e)
                 if not e and t["show"]["do"] not in ("page", "bars") and 1 <= len(str(t.get("words") or "").replace("|", " ").split()) <= 5:
                     thumbs.append(dict(words=str(t["words"]).upper(), show=t["show"], why=str(t.get("why") or "")[:160]))
-        ok = ("short" not in parts or (not bad and 55 <= n <= 130)) and ("thumb" not in parts or len(thumbs) >= 2)
-        if ok or k == 2:
+        if "thumb" not in parts or len(thumbs) >= 2 or k == 2:
             break
-        print(f"[writer] packaging, try {k + 1}: {n} words, {bad[:4]}, {len(thumbs)} thumbnails", flush=True)
-    if "short" in parts:
-        if bad:
-            ls, _ = tidy((r.get("short") or {}).get("lines"), "S", pages, fx, keep_bad=True)
-        doc["short"] = dict(hook=str((r.get("short") or {}).get("hook") or doc["title"])[:80], lines=ls)
+        print(f"[writer] packaging, try {k + 1}: {len(thumbs)} thumbnails", flush=True)
     if "thumb" in parts and len(thumbs) >= 2:
         doc["thumbs"] = thumbs[:3]
         doc.pop("thumbnail_pick", None)
@@ -453,26 +632,29 @@ def pack(R, F, doc, pages, les, notes, parts, fx):
 
 def finish(slug, doc, R, J, les):
     fx = D.facts_of(R)
-    used = [fx[f]["url"] for ln in D.lines(doc) for f in ln.get("facts") or [] if f in fx and fx[f].get("url")]
+    used = [fx[f]["url"] for ln in D.lines(doc) or doc["short"]["lines"] for f in ln.get("facts") or [] if f in fx and fx[f].get("url")]
     doc["sources"] = list(dict.fromkeys(used))[:14] or doc.get("sources") or []
     doc["playbook_rules"] = les["rules"]
     doc["written"] = datetime.date.today().isoformat()
     bad = D.check(doc, R)
     if J and not J["ok"]:
-        avg = sum(J["scores"].values()) / 5
+        avg = sum(J["scores"].values()) / len(J["scores"])
         if avg < 6.4 or min(J["scores"].values()) < 5 or J["wrong"]:  # (a shade under the bar after 3 rounds is let through)
             bad.append(f"the judge isn't satisfied: {J['scores']}, unsupported: {J['wrong'][:2]}")
+    v = doc["short"].get("stranger") or {}
+    if D.is_short(doc) and v and not v["ok"]:  # (a film isn't held back by its Short: there the owner is told instead)
+        bad.append(f"the Short doesn't stand on its own yet: {'; '.join(v['problems'][:4])[:300]}")
     D.save(slug, "doc.json", doc)
     D.save(slug, "storyboard.json", D.storyboard(doc))
     open(os.path.join(ROOT, "episodes", slug, "script.md"), "w", encoding="utf-8").write(D.script_text(doc))
-    D.save(slug, "doc_log.json", dict(problems=bad, judge=J, words=sum(len(x["say"].split()) for x in D.lines(doc))))
+    D.save(slug, "doc_log.json", dict(problems=bad, judge=J, short=v, words=sum(len(x["say"].split()) for x in D.lines(doc) or doc["short"]["lines"])))
     if bad and J:  # the next run works on exactly this
         p = os.path.join(ROOT, "episodes", slug, "doc_progress.json")
         P = json.load(open(p, encoding="utf-8"))
         P["rounds"] = min(P.get("rounds", 0), 1)
         P.pop("judged", None)
-        for k in {b[0] for b in bad if re.match(r"[A-L]\d\d\b", b)}:
-            P["chapters"].pop(str("ABCDEFGHIJKL".index(k)), None)
+        for k in {b[0] for b in bad if re.match(r"[A-P]\d\d\b", b)}:
+            P["chapters"].pop(str(LETTERS.index(k)), None)
         json.dump(P, open(p, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(f"[writer] {doc['title']}: " + ("; ".join(bad[:8]) or "ready"), flush=True)
 

@@ -94,6 +94,8 @@ def one(slug, a, k, out, short, jobs):
     sound.mix(os.path.join(out, n + ".json"), os.path.join(out, n + "_cues.json"), os.path.join(a, "short.wav" if short else "voice.wav"), os.path.join(k, "music"), pic, end)
     m = measure(end, film)
     m.update(changed=changed, missing=film["missing"])
+    if short and m["seconds"] >= 60:
+        m["bad"].append(f"the Short is {m['seconds']} s long: it must be under 60")
     json.dump(timeline(film, json.load(open(os.path.join(a, "short.json" if short else "voice.json")))), open(os.path.join(out, f"{'short_' if short else ''}timeline.json"), "w"), indent=1)
     shutil.rmtree(pic + "_parts", ignore_errors=True)
     os.remove(pic)
@@ -112,6 +114,12 @@ def timeline(film, V):
         x["t1"] = y["t0"]
     out[-1]["t1"] = film["total"]
     return out
+
+
+def apart(title, words):
+    """Number of the thumbnail that repeats least of the title: the two are read together, so each should add something."""
+    w = lambda t: set(re.findall(r"[a-z0-9']+", str(t).lower())) - {"the", "a", "an", "of", "for", "to", "in", "on", "and", "it", "he", "she", "his", "her"}  # noqa: E731
+    return 1 + min(range(len(words)), key=lambda i: (len(w(words[i]) & w(title)) / max(1, len(w(words[i]))), i))
 
 
 def thumbs(slug, k, out, real=False):
@@ -143,10 +151,11 @@ def thumbs(slug, k, out, real=False):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(d, f), "-vf", "scale=1280:720:flags=lanczos", o[:-3] + "png"], check=True)
         names.append(o)
     shutil.rmtree(d)
+    first = apart(doc["title"], [t["words"] for t in T[:len(names)]])
     for x in ("jpg", "png"):
-        shutil.copy(os.path.join(out, "thumbnail_1." + x), os.path.join(out, "thumbnail." + x))
+        shutil.copy(os.path.join(out, f"thumbnail_{first}." + x), os.path.join(out, "thumbnail." + x))
     if real:
-        D.save(slug, "thumb_choice.json", dict(slug=slug, chosen=1, judge=dict(why="first idea; the daily test decides"), options=[dict(n=i, words=t["words"], why=t.get("why", "")) for i, t in enumerate(T, 1)]))
+        D.save(slug, "thumb_choice.json", dict(slug=slug, chosen=first, judge=dict(why="says something the title does not"), options=[dict(n=i, words=t["words"], why=t.get("why", "")) for i, t in enumerate(T, 1)]))
     return names
 
 
@@ -159,31 +168,35 @@ def main():
     os.makedirs(out, exist_ok=True)
     how, t0 = x.how.split(), time.time()
     trial = "trial" in how
+    alone = D.is_short(D.load(x.slug))  # a Short of its own: no film, no thumbnails
     keep = {}
     if trial:  # the plans that are there are put back afterwards
         keep = {n: open(EP(x.slug, n), encoding="utf-8").read() for n in ("plan.json", "short_plan.json") if os.path.exists(EP(x.slug, n))}
     try:
-        if "ai" in how or not os.path.exists(EP(x.slug, "plan.json")):
+        new = lambda tall, n: ("ai" in how and (trial or not direct.fits(x.slug, tall))) or not os.path.exists(EP(x.slug, n))  # noqa: E731
+        if not alone and new(False, "plan.json"):
             direct.direct(x.slug, a, k, wait=x.real)
-        if not x.no_short and ("ai" in how or not os.path.exists(EP(x.slug, "short_plan.json"))):
+        if not x.no_short and new(True, "short_plan.json"):
             direct.direct(x.slug, a, k, tall=True, wait=x.real)
-        rep = dict(how=x.how, film=one(x.slug, a, k, out, False, x.jobs))
+        rep = dict(how=x.how)
+        if not alone:
+            rep["film"] = one(x.slug, a, k, out, False, x.jobs)
         if not x.no_short:
             rep["short"] = one(x.slug, a, k, out, True, x.jobs)
-        rep["thumbs"] = [os.path.basename(f) for f in thumbs(x.slug, k, out, x.real)]
-        P = json.load(open(EP(x.slug, "plan.json"), encoding="utf-8"))
+        rep["thumbs"] = [] if alone else [os.path.basename(f) for f in thumbs(x.slug, k, out, x.real)]
+        P = json.load(open(EP(x.slug, "short_plan.json" if alone else "plan.json"), encoding="utf-8"))
         rep.update(idea=P.get("idea"), by=P.get("by", "hand"), ruled=P.get("ruled", []), minutes=round((time.time() - t0) / 60, 1))
         json.dump(rep, open(os.path.join(out, "report.json"), "w"), indent=1, ensure_ascii=False)
         json.dump(rep, open(EP(x.slug, "trial_report.json" if trial else "report.json"), "w"), indent=1, ensure_ascii=False)
         open(os.path.join(out, "short_source.txt"), "w").write("own\n")
         try:
             from studio import describe
-            describe.build(x.slug, os.path.join(out, "timeline.json"), os.path.join(out, "description.txt"))
+            describe.build(x.slug, os.path.join(out, "short_timeline.json" if alone else "timeline.json"), os.path.join(out, "description.txt"))
         except (OSError, KeyError) as e:
-            rep["film"]["bad"].append(f"no description ({type(e).__name__})")
+            rep["short" if alone else "film"]["bad"].append(f"no description ({type(e).__name__})")
         if not trial:
             direct.remember(x.slug)
-            r, q = rep["film"], rep.get("short") or {}  # what the conductor reads before it shows the film to the owner
+            r, q = rep["short" if alone else "film"], rep.get("short") or {}  # what the conductor reads before it shows the film to the owner
             if x.real:  # (a try-out never touches what the studio knows about the film it is making)
                 D.save(x.slug, "doc_report.json", dict(slug=x.slug, maker="story engine", seconds=round(r["seconds"]), short_seconds=round(q.get("seconds", 0)), shots=r["shots"], gate=r["bad"], short_gate=q.get("bad", []),
                                                     notes=[f"picture missing: {m}" for m in r["missing"]], redo=[], moving=0, meant_to_move=0))

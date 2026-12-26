@@ -5,6 +5,7 @@ episodes/<slug>/doc.json is the whole film in words: chapters of narrated lines,
      "founder": "how the unnamed stand-in looks", "home": "https://... (shown on the laptop)",
      "chapters": [{"id": "A", "title", "time": dawn|morning|evening, "mood": low|lift|reckon, "lines": [LINE]}],
      "short": {"hook", "lines": [LINE]}, "thumbs": [{"words", "show"}]}
+    A Short of its own has "format": "short", no chapters and no thumbs (YouTube takes a Short's cover from the video).
 LINE: {"id": "A01", "say", "act": "how to say it", "facts": ["C012"], "show": SHOW, "then": SHOW?, "words": "on screen"?, "time"?}
 SHOW (what is seen; everything happens in the one room or in rooms that share its light):
     {"do": "scene", "who": "founder|<anyone>|nobody", "what", "where": "desk|<place>", "move": "what moves"}   AI-made; never labelled on screen
@@ -33,7 +34,17 @@ DOS = ("scene", "people", "crowd", "money", "lost", "bars", "card", "page", "des
 TIMES = ("dawn", "morning", "evening")
 MOODS = ("low", "lift", "reckon")
 MIN_S, MAX_S = 2.4, 7.2
-WORDS = (820, 1500)  # narration of a long film: about 6 to 10 minutes
+# (owner, 26 Dec 2026: the story decides the length of a film, there is no target and no minimum. Only what the machines can make in one go
+# is a limit: about 40 minutes. A Short is always under 60 seconds: 140 words are about 55 s of our narrator, and the recording itself is measured.)
+MOST_WORDS = 7000
+SHORT_WORDS = (25, 140)
+SHORT_MAX_S = 59.5
+
+
+def is_short(doc):
+    """A Short made for its own sake, without a film (doc.json "format": "short", no chapters)."""
+    return doc.get("format") == "short"
+
 
 _ONES = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
                                     "fifteen sixteen seventeen eighteen nineteen".split())}
@@ -116,7 +127,7 @@ def numbers(text):
 
 
 def lines(doc):
-    return [ln for ch in doc["chapters"] for ln in ch["lines"]]
+    return [ln for ch in doc.get("chapters") or [] for ln in ch["lines"]]
 
 
 def facts_of(research):
@@ -171,14 +182,14 @@ def shown_text(s):
 
 def check(doc, research=None):
     """Plain-language problems with a film's script and pictures. Empty = it can be made."""
-    errs = [f"missing '{k}'" for k in ("slug", "name", "title", "founder", "home", "chapters", "short", "thumbs") if not doc.get(k)]
+    errs = [f"missing '{k}'" for k in ("slug", "name", "title", "founder", "home", "short") + (() if is_short(doc) else ("chapters", "thumbs")) if not doc.get(k)]
     if errs:
         return errs
     if doc.get("look") and doc["look"] not in looks.LOOKS:
         errs.append(f"unknown look '{doc['look']}'")
     fx = facts_of(research) if research else None
     ids, n_scene, run = set(), 0, 0
-    parts = [(c.get("title", "?"), c["lines"], False) for c in doc["chapters"]] + [("Short", doc["short"].get("lines") or [], True)]
+    parts = [(c.get("title", "?"), c["lines"], False) for c in doc.get("chapters") or []] + [("Short", doc["short"].get("lines") or [], True)]
     for title, lns, short in parts:
         for ln in lns:
             i = ln.get("id", "?")
@@ -213,17 +224,19 @@ def check(doc, research=None):
                 if run > 4:
                     errs.append(f"{i}: more than 4 AI scenes in a row; show a real page, people, money or a card")
                     run = 0
+    st = sum(len(x["say"].split()) for x in doc["short"].get("lines") or [])
+    if not SHORT_WORDS[0] <= st <= SHORT_WORDS[1]:
+        errs.append(f"the Short has {st} words ({SHORT_WORDS[0]} to {SHORT_WORDS[1]}: it must stay under 60 seconds)")
+    if is_short(doc):
+        return errs
     total = sum(len(x["say"].split()) for x in lines(doc))
-    if not WORDS[0] <= total <= WORDS[1]:
-        errs.append(f"{total} words of narration (allowed {WORDS[0]} to {WORDS[1]})")
-    if len(doc["chapters"]) < 5:
-        errs.append("fewer than 5 chapters")
+    if total > MOST_WORDS:
+        errs.append(f"{total} words of narration: more than one film can be made of ({MOST_WORDS})")
+    if len(doc["chapters"]) < 2:
+        errs.append("fewer than 2 chapters: that is a Short, not a film")
     for c in doc["chapters"]:
         if c.get("time") not in TIMES or c.get("mood") not in MOODS:
             errs.append(f"chapter {c.get('id')}: time must be {'/'.join(TIMES)} and mood {'/'.join(MOODS)}")
-    st = sum(len(x["say"].split()) for x in doc["short"].get("lines") or [])
-    if not 55 <= st <= 130:
-        errs.append(f"the Short has {st} words (55 to 130)")
     if not any((ln.get(k) or {}).get("do") == "page" for ln in lines(doc) for k in ("show", "then")):
         errs.append("no real page is shown anywhere: a documentary needs real evidence")
     if not 2 <= len(doc["thumbs"]) <= 4:
@@ -346,10 +359,10 @@ def storyboard(doc, recipe=None):
     """The same film in the shape the website, the uploader and the learners read (episodes/<slug>/storyboard.json)."""
     rows = [{"id": ln["id"], "spk": "narr", "text": ln["say"], "facts": ln.get("facts") or []} for ln in lines(doc)]
     beats = [{"chapter": [n, c["title"]], "lines": [x["id"] for x in c["lines"]], "shots": [], "mood": c["mood"]}
-             for n, c in enumerate(doc["chapters"], 1)]
+             for n, c in enumerate(doc.get("chapters") or [], 1)]
     fic = "Scenes with people are illustrations and never show the real people."
-    return {"slug": doc["slug"], "title": doc["title"], "film": doc["slug"], "subject": f"{doc['name']} / {doc['product']}", "kind": "long",
-            "style": "documentary", "recipe": recipe or {"structure": "documentary", "voice_of_story": "narrator", "look": "one_place_one_light",
+    return {"slug": doc["slug"], "title": doc["title"], "film": doc["slug"], "subject": f"{doc['name']} / {doc['product']}", "kind": "doc_short" if is_short(doc) else "long",
+            "style": "documentary", "recipe": recipe or {"structure": str(doc.get("approach") or "documentary")[:60], "voice_of_story": "narrator", "look": "one_place_one_light",
                                                           "chapter_style": "statement", "music": "one_score"},
             "chars": {"narr": {"name": "Narrator", "cast": False}}, "shots": {}, "lines": rows, "beats": beats, "promise": doc.get("promise", ""),
             "main_question": doc.get("question", ""), "label": "Real story, public sources", "recap": doc.get("recap") or [],
@@ -377,7 +390,7 @@ def reseed(slug, ids, root=None):
 
 def script_text(doc):
     out = [f"# {doc['title']}", ""]
-    for n, c in enumerate(doc["chapters"], 1):
+    for n, c in enumerate(doc.get("chapters") or [], 1):
         out += [f"## {n}. {c['title']}", ""] + [f"{ln['say']}  " for ln in c["lines"]] + [""]
     return "\n".join(out + ["## The Short", ""] + [f"{ln['say']}  " for ln in doc["short"]["lines"]])
 
@@ -387,5 +400,6 @@ if __name__ == "__main__":
     d = load(sys.argv[1])
     rp = os.path.join(ROOT, "episodes", sys.argv[1], "research.json")
     bad = check(d, json.load(open(rp)) if os.path.exists(rp) else None)
-    print("\n".join(bad) or f"OK: {sum(len(x['say'].split()) for x in lines(d))} words, {len(lines(d))} lines")
+    said = lines(d) or d["short"]["lines"]
+    print("\n".join(bad) or f"OK: {sum(len(x['say'].split()) for x in said)} words, {len(said)} lines")
     sys.exit(bool(bad))

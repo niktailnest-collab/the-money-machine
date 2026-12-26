@@ -116,7 +116,7 @@ THE STORIES (what the search really found about each):
 {json.dumps([{k: t.get(k) for k in ("name", "product", "hook", "pages")} for t in tl], ensure_ascii=False)}
 
 Compare them with each other; use the whole scale; the same mark for everybody helps nobody.
-Return JSON: {{"stories":[{{"name":"...","evidence":0-10,"how":0-10,"arc":0-10,"money":0-10,"fresh":0-10,"curiosity":0-10,"why":"one sentence: what makes it the best or not","worry":"the biggest risk, one sentence"}}]}}""",
+Return JSON: {{"stories":[{{"name":"...","evidence":0-10,"how":0-10,"arc":0-10,"money":0-10,"fresh":0-10,"curiosity":0-10,"format":"film|short|both","why":"one sentence: what makes it the best or not","worry":"the biggest risk, one sentence"}}]}}""",
                         want_json=True, strong=True, max_tokens=4000, temperature=0)
         marks = {squash(x.get("name", "")): x for x in r.get("stories") or [] if isinstance(x, dict)}
     except Exception as e:  # noqa: BLE001 (no good AI free: the order stays, nobody gets a mark)
@@ -130,7 +130,7 @@ Return JSON: {{"stories":[{{"name":"...","evidence":0-10,"how":0-10,"arc":0-10,"
             continue
         m = {k: max(0.0, min(10.0, float(x.get(k) or 0))) for k in WEIGHTS}
         m["evidence"] = min(m["evidence"], {0: 1, 1: 4, 2: 7}.get(t["sites"], 10))  # (one site alone never proves a story)
-        t.update(marks=m, score=round(sum(m[k] * w for k, w in WEIGHTS.items()) / sum(WEIGHTS.values()), 1), verdict=str(x.get("why") or "")[:240], worry=str(x.get("worry") or "")[:240])
+        t.update(marks=m, format=str(x.get("format")) if x.get("format") in ("film", "short", "both") else "both", score=round(sum(m[k] * w for k, w in WEIGHTS.items()) / sum(WEIGHTS.values()), 1), verdict=str(x.get("why") or "")[:240], worry=str(x.get("worry") or "")[:240])
         print(f"[research] {t['name']}: {t['score']} from {t['sites']} site(s). {t['verdict']} Worry: {t['worry']}", flush=True)
     return sorted(tl, key=lambda t: -t.get("score", PASS_MARK))
 
@@ -595,6 +595,12 @@ def coverage(res):
     if sum(1 for c in res["claims"] if c["source"] == "primary") < 15:
         gaps.append("too few facts from their own words (fewer than 15 primary facts)")
     return gaps
+
+
+def short_ok(res):
+    """Is there enough for a Short of its own? One thing told to its end: solid facts, something with figures, something about how."""
+    cl = [c for c in res.get("claims") or [] if c.get("strong")]
+    return len(cl) >= 20 and any(MONEY.search(c["claim"]) for c in cl) and sum(bool(c.get("tool")) or c.get("kind") in ("step", "setback", "decision", "event") or c.get("phase") in ("build", "launch", "first_product", "setback", "growth") for c in cl) >= 4
 
 
 SOFT = ("who they were before", "at least one real setback", "where they are now")

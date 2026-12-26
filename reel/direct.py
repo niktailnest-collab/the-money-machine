@@ -79,7 +79,7 @@ def too_alike(w, past):
 
 
 def own_world(ask, doc, past):
-    say = " ".join(x["say"] for x in D.lines(doc))[:2600]
+    say = " ".join(x["say"] for x in D.lines(doc) or doc["short"]["lines"])[:2600]
     q = f"""You are the art director of a documentary series about real people who make money with AI. Every film gets its OWN look, taken from its own story: what is this business made of, what does it feel like to use it?
 FILM: {doc['title']} ({doc['name']}, {doc['product']})
 STORY: {say}
@@ -431,7 +431,7 @@ def direct(slug, assets, pics_dir, tall=False, ask=None, rounds=3, wait=False):
         raise SystemExit(f"[director] {len(ruled)} of {len(lines)} lines could only be planned by rule: too plain to show")
     if os.path.exists(pg):
         os.remove(pg)
-    out = dict(idea=idea, by="rules" if len(ruled) == len(lines) else "ai", ruled=ruled, world={k: v for k, v in W.items() if k != "idea"}, score={c["id"]: score.get(c["id"]) if score.get(c["id"]) in ("low", "lift", "reckon") else c.get("mood", "lift") for c in doc["chapters"]}, lines=plan)
+    out = dict(said=D.key([x["say"] for x in lines]), idea=idea, by="rules" if len(ruled) == len(lines) else "ai", ruled=ruled, world={k: v for k, v in W.items() if k != "idea"}, score={c["id"]: score.get(c["id"]) if score.get(c["id"]) in ("low", "lift", "reckon") else c.get("mood", "lift") for c in doc["chapters"]}, lines=plan)
     json.dump(out, open(os.path.join(d, "short_plan.json" if tall else "plan.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     n = collections.Counter(s["do"] for v in plan.values() for s in v)
     print(f"[director] {len(plan)} lines, {sum(n.values())} pictures of {len(n)} kinds; {len(ruled)} lines planned by rule {ruled}\n[director] idea: {idea}\n[director] {dict(n)}")
@@ -461,8 +461,20 @@ def unproven(slug, tall=False):
     return sorted(set(out))
 
 
+def said(slug, tall=False):
+    doc = D.load(slug)
+    return D.key([x["say"] for x in (doc["short"]["lines"] if tall else D.lines(doc))])
+
+
+def fits(slug, tall=False):
+    """Is there a plan made for exactly the words that are spoken now? Then a new thumbnail or title never changes a film the owner liked."""
+    p = os.path.join(ROOT, "episodes", slug, "reel", "short_plan.json" if tall else "plan.json")
+    return os.path.exists(p) and json.load(open(p, encoding="utf-8")).get("said") == said(slug, tall)
+
+
 def remember(slug):
-    P = json.load(open(os.path.join(ROOT, "episodes", slug, "reel", "plan.json")))
+    d = os.path.join(ROOT, "episodes", slug, "reel")
+    P = json.load(open(os.path.join(d, "plan.json" if os.path.exists(os.path.join(d, "plan.json")) else "short_plan.json")))
     w = [x for x in recent() if x.get("slug") != slug] + [dict({k: P["world"].get(k) for k in ("accent", "ground", "texture", "motif", "radius")}, slug=slug, idea=P.get("idea", ""))]
     json.dump(w[-12:], open(WORLDS, "w"), indent=1, ensure_ascii=False)
 

@@ -8,6 +8,8 @@ Each run (GitHub Actions, every 10 minutes):
 
 A long video goes: research -> write -> (owner approves script) -> cast (owner picks faces/voices if new people)
 -> paint -> pick -> cut -> (owner approves film) -> upload (Stage 8) -> done.
+A Short of its own (kind "doc_short"): research -> doc_write -> doc_prepare -> doc_cut -> (owner approves) -> Shorts calendar -> done.
+Approve uploads and publishes (owner, 26 Dec 2026, asked again: "I want it to upload, not me"); nothing goes up without it.
 
 Owner commands (Telegram):
   /help                       this list
@@ -275,6 +277,9 @@ def todays_look():
 def documentary(v):
     """Is this film made as a documentary (identity/README.md, studio/doc.py)? The look new films get is data/settings.json
     "look" (owner, 25 Dec 2026: the next 2-3 long films in the new look, then their results decide); a film keeps its own."""
+    if v.get("kind") == "doc_short":  # (a Short of its own is drawn by the story engine only)
+        v["look"] = "story"
+        return True
     if v.get("kind", "long") != "long":
         return False
     if "look" not in v:
@@ -337,11 +342,13 @@ def doc_done(st, slug):
             if v["auto_rewrites"] < 3:  # (it keeps its best version and works on the weak chapters)
                 start_doc(st, slug, "doc_write")
                 return
-            say(f"⚠️ {v['title']}: after 3 rewrites the script still doesn't meet the quality bar, so I've stopped it rather "
-                "than make a weak film. The studio goes on with the next story.")
+            if v.get("kind") != "doc_short":
+                say(f"⚠️ {v['title']}: after 3 rewrites the script still doesn't meet the quality bar, so I've stopped it rather "
+                    "than make a weak film. The studio goes on with the next story.")
             v["note"] = "script quality bar not met after 3 rewrites: " + "; ".join(log["problems"])[:150]
             set_step(v, "stopped")
-            next_story(st)
+            if v.get("kind") != "doc_short":
+                next_story(st)
             return
         rd = v.pop("doc_redo", None) or {}
         if rd.get("parts") and set(rd["parts"]) <= {"title", "desc"}:
@@ -352,7 +359,14 @@ def doc_done(st, slug):
     elif v["step"] == "doc_prepare":
         if not os.path.exists(os.path.join(d, "jobs.json")):
             raise RuntimeError("the prepare step left no jobs.json")
-        start_doc(st, slug, "doc_paint")
+        long = short_too_long(d)
+        if long and v.get("short_cuts", 0) < 2:  # (measured on the recording itself: a Short is always under 60 seconds)
+            v["short_cuts"] = v.get("short_cuts", 0) + 1
+            v["notes"], v["doc_redo"] = f"The Short is {long:.0f} seconds long when spoken. It must be under 60: tell the same thing in at most {int(135 * 52 / long)} words.", {"parts": ["short"]}
+            start_doc(st, slug, "doc_write")
+            return
+        # (a Short of its own is drawn by the story engine alone: nothing to paint)
+        start_doc(st, slug, "doc_cut" if v.get("kind") == "doc_short" else "doc_paint")
     elif v["step"] == "doc_paint":
         tag = latest_release(f"kaggle-doc-{slug}", v.get("since"))
         if not tag:
@@ -369,12 +383,15 @@ def doc_done(st, slug):
         start_doc(st, slug, "doc_cut")
     elif v["step"] == "doc_cut":
         tag, thumbs = latest_release(f"film-{slug}", v.get("since")), latest_release(f"thumbs-{slug}", v.get("since"))
-        if not tag or not thumbs:
+        alone = v.get("kind") == "doc_short"  # (no thumbnails: YouTube takes a Short's cover from the video)
+        if not tag or not (thumbs or alone):
             v.pop("_succeeded", None)
             count_failure(v, slug)
             return
-        v["film_tag"], v["thumbs_tag"] = tag, thumbs
-        if own_eyes():  # every shot is watched on the Kaggle GPU by our own vision AI (no daily limit), then it is decided
+        v["film_tag"] = tag
+        if thumbs:
+            v["thumbs_tag"] = thumbs
+        if own_eyes() and not alone:  # every shot is watched on the Kaggle GPU by our own vision AI (no daily limit), then it is decided
             start_doc(st, slug, "doc_watch")
             return
         after_cut(st, slug)
@@ -405,6 +422,16 @@ def doc_done(st, slug):
         if new:  # (the cutting room takes these texts off, or puts them on a darker strip)
             json.dump(old + new, open(hp, "w"), indent=1)
         after_cut(st, slug, texts=bool(new))
+
+
+def short_too_long(d):
+    """Seconds of the recorded Short if it is over the limit, else 0."""
+    from studio import doc
+    try:
+        s = float((json.load(open(os.path.join(d, "cut.json"))).get("short") or {}).get("total") or 0)
+    except (OSError, ValueError):
+        return 0
+    return s if s > doc.SHORT_MAX_S else 0
 
 
 def own_eyes():
@@ -446,7 +473,14 @@ def after_cut(st, slug, texts=False):
         v["doc_recut"] = v.get("doc_recut", 0) + 1
         start_doc(st, slug, "doc_cut")
         return
-    left = [f"• {x}" for x in (rep.get("gate") or []) + (rep.get("notes") or [])][:8]
+    alone = v.get("kind") == "doc_short"
+    left = [f"• {x}" for x in (rep.get("gate") or []) + ([] if alone else [f"the Short: {y}" for y in rep.get("short_gate") or []]) + (rep.get("notes") or [])][:8]
+    try:
+        x = (json.load(open(os.path.join(d, "doc.json"), encoding="utf-8")).get("short") or {}).get("stranger") or {}
+        if x and not x.get("ok"):  # (said openly instead of hidden)
+            left.append(f"• the Short: a viewer who sees nothing else wasn't fully satisfied ({'; '.join(x.get('problems') or [])[:220]})")
+    except (OSError, ValueError):
+        pass
     send_review(v, slug, "\n".join(left))
 
 
@@ -555,19 +589,26 @@ def send_review(v, slug, note=""):
         return
     d = os.path.join(ROOT, "episodes", slug)
     tag = v["film_tag"]
+    try:  # (the title it will have, not the working title)
+        v["title"] = json.load(open(os.path.join(d, "storyboard.json"), encoding="utf-8")).get("title") or v.get("title", slug)
+    except (OSError, ValueError):
+        pass
     try:
-        ch = json.load(open(os.path.join(d, "thumb_choice.json")))
-        say(f"🖼 Thumbnails ready (AI pick: {ch['chosen']} - {ch['judge'].get('why', '')}):\n"
+        ch = json.load(open(os.path.join(d, "thumb_choice.json"))) if v.get("kind") != "doc_short" else {}
+        if ch:
+            say(f"🖼 Thumbnails ready (AI pick: {ch['chosen']} - {ch['judge'].get('why', '')}):\n"
             f"https://github.com/{REPO}/releases/tag/{v.get('thumbs_tag')}\n"
-            + "\n".join(f"{o['n']}. {o['layout']}: {o.get('words') or '(no text)'}" for o in ch["options"]))
+            + "\n".join(f"{o['n']}. {o.get('layout') or 'idea'}: {o.get('words') or '(no text)'}" for o in ch["options"]))
     except Exception as e:
         print(f"[conductor] thumbnail summary: {e}", flush=True)
-    say(f"🎬 {v.get('title', slug)} is ready to watch: the film, its Short, thumbnails and description.\n"
+    say((f"📱 {v.get('title', slug)}: a Short of its own is ready to watch.\n" if v.get("kind") == "doc_short" else
+         f"🎬 {v.get('title', slug)} is ready to watch: the film, its Short, thumbnails and description.\n")
+        +
         f"👉 Watch and approve it here (ready in a few minutes): {SITE}\n"
         f"(originals: https://github.com/{REPO}/releases/tag/{tag})"
         + (f"\n\n🔎 The final check noticed (it couldn't fix these by itself):\n{note}\nYou decide: Approve, "
            "Make it again, or No." if note else "\n🔎 The final check found nothing to fix."))
-    set_step(v, "film_review", waiting="your OK on the film")
+    set_step(v, "film_review", waiting="your OK on the Short" if v.get("kind") == "doc_short" else "your OK on the film")
 
 
 def start_pick(st, slug, tag):
@@ -881,12 +922,27 @@ def advance(st, slug):
     if v["step"] in DOC_STEPS:
         doc_done(st, slug)
     elif v["step"] == "research":
+        from studio import research
         r = json.load(open(os.path.join(d, "research.json")))
         if r.get("version") == 2:  # coverage check: can this research carry an exact "how they did it" film?
             gaps = r.get("gaps", [])
+            if v.get("kind") == "doc_short":  # (one thing told to its end needs far less than a whole life in business)
+                if research.short_ok(r):
+                    start_write(st, slug)
+                else:
+                    v["note"] = "sources too weak even for a Short"
+                    set_step(v, "stopped")
+                return
             if gaps and not v.get("deepened"):
                 v["deepened"] = True
                 start_research(st, slug, deepen=True)
+                return
+            if gaps and not research_ok(r) and own_shorts_on() and research.short_ok(r):  # (nothing good is thrown away)
+                v["kind"] = "doc_short"
+                v["note"] = ("not enough for a film, made as a Short: " + "; ".join(gaps))[:200]
+                say(f"ℹ️ {v['name']}'s story doesn't carry a whole film, but there is a good Short in it. Making that, and looking for the next film.")
+                start_write(st, slug)
+                next_story(st)
                 return
             if gaps and not research_ok(r):
                 say(f"ℹ️ {v['name']}'s story isn't documented well enough for a detailed film ({'; '.join(gaps)}). "
@@ -1206,10 +1262,12 @@ def start_video(st, item):
         say(f"👍 Making an honest Short about {item['name']}: research, then the script for your OK.")
     else:
         slug = item.get("slug") or slugify(item["product"]) or slugify(item["name"])
-        st["videos"][slug] = {"name": item["name"], "product": item["product"], "kind": "long",
+        if kind == "doc_short" and slug in st["videos"]:
+            slug = f"{slug}-short"
+        st["videos"][slug] = {"name": item["name"], "product": item["product"], "kind": kind,
                               "title": f"{item['name']} ({item['product']})", "history": [],
                               **({"topic_urls": item["urls"][:8]} if item.get("urls") else {})}
-        say(f"👍 Starting a video about {item['name']} ({item['product']}): research (1-2 hours), then the script.")
+        say(f"👍 Starting a {'Short of its own' if kind == 'doc_short' else 'video'} about {item['name']} ({item['product']}): research (1-2 hours), then the script.")
     st["current"] = slug
     start_research(st, slug)
     return slug
@@ -1394,6 +1452,17 @@ def _cmd(st, text):
     elif c == "/approve":
         if not v or not v.get("waiting"):
             say("Nothing is waiting for approval right now. /status to see where things are.")
+        elif v["step"] == "film_review" and v.get("kind") == "doc_short":  # (as other Shorts: into the calendar, uploaded on its day)
+            from studio import shorts_queue
+            sb = json.load(open(os.path.join(ROOT, "episodes", slug, "storyboard.json")))
+            q = shorts_queue.load()
+            if slug not in {i["id"] for i in q["items"]}:
+                q["items"].append({"id": slug, "kind": "own", "film": None, "tag": v["film_tag"], "asset": f"{sb['film']}_trailer_short.mp4", "title": sb.get("title", slug),
+                                   "hook": sb.get("title", ""), "disclaimer": sb.get("disclaimer", ""), "recipe": sb.get("recipe", {}), "status": "queued", "added": NOW[:10]})
+                shorts_queue.save(q)
+            commit_push(f"Conductor: {slug} into the Shorts calendar")
+            say(f"✅ Approved. It's uploaded and published on the next Shorts day ({sum(i['status'] == 'queued' for i in q['items'])} waiting).")
+            set_step(v, "done")
         elif v["step"] == "clip_review":
             from studio import shorts_queue
             shorts_queue.enqueue_film(slug, v["clip_tag"])
@@ -1465,6 +1534,9 @@ def _cmd(st, text):
                     "docs/YOUTUBE_SETUP.md). Add it, then approve again and I'll upload it.")
         elif v["step"] == "cast_review":
             say("Pick voices first, e.g. /cast tony 2" if is_cartoon(slug) else "Pick faces and voices first, e.g. /cast tony 2 1")
+    elif c == "/change" and v and v["step"] == "film_review" and v.get("kind") == "doc_short":
+        from studio import remake
+        start_remake(st, slug, ["short"], remake.parse(arg)[1])
     elif c == "/change" and v and v["step"] == "film_review" and v.get("kind", "long") == "long":
         from studio import remake
         parts, note = remake.parse(arg)
@@ -1797,14 +1869,57 @@ def research_ok(r):
     return bool(research.good_enough(r)) and json.load(open(os.path.join(ROOT, "data", "settings.json"))).get("look") != "cartoon"
 
 
-def pick_story(st, topics):
+def own_shorts_on():
+    """Shorts made for their own sake (data/settings.json "own_shorts")."""
+    try:
+        return bool(json.load(open(os.path.join(ROOT, "data", "settings.json"))).get("own_shorts"))
+    except (OSError, ValueError):
+        return False
+
+
+def keep_shorts_coming(st):
+    """Shorts of their own, up to shorts_per_week, beside the films and never in their way: first what was researched already and
+    turned out too thin for a film, then stories the search marked as good for a Short. Pauses while 2 wait for the owner."""
+    if not own_shorts_on() or st.get("queue"):
+        return
+    own = {s_: v for s_, v in st["videos"].items() if v.get("kind") == "doc_short"}
+    if any(v.get("step") not in ("done", "stopped", "film_review", *POSTING) for v in own.values()) or sum(v.get("step") == "film_review" for v in own.values()) >= 2:
+        return
+    week = (datetime.date.fromisoformat(NOW[:10]) - datetime.timedelta(days=7)).isoformat()
+    begun = lambda v: max((h[:10] for h in v.get("history", []) if h.endswith(" doc_write")), default="")  # noqa: E731
+    if sum(begun(v) >= week for v in own.values()) >= int(json.load(open(os.path.join(ROOT, "data", "settings.json"))).get("shorts_per_week", 3)):
+        return
+    b = busy(st)
+    if b and (st["videos"][b].get("step") in (*AI_STEPS, "doc_prepare", "doc_cut", "waiting_retry")):  # (the film needs the free AI itself)
+        return
+    from studio import research
+    for s_, v in st["videos"].items():
+        p = os.path.join(ROOT, "episodes", s_, "research.json")
+        if v.get("step") == "stopped" and v.get("kind", "long") == "long" and "too weak" in str(v.get("note")) and not v.get("tried_short") and os.path.exists(p) \
+                and not os.path.exists(os.path.join(ROOT, "episodes", s_, "upload.json")):
+            v["tried_short"] = True
+            if research.short_ok(json.load(open(p, encoding="utf-8"))):
+                v.update(kind="doc_short", note="too thin for a film, made as a Short of its own")
+                for k in ("fails", "auto_rewrites", "retry_step", "retry_at", "waiting"):
+                    v.pop(k, None)
+                print(f"[conductor] {s_}: a Short of its own from research that is there", flush=True)
+                start_write(st, s_)
+                return
+    if b:
+        return
+    pick = pick_story(st, [t for t in st.get("topics") or [] if t.get("format") == "short"], least=4.5)
+    if pick:
+        start_video(st, {"kind": "doc_short", "name": pick["name"], "product": pick["product"], "urls": pick.get("urls") or []})
+
+
+def pick_story(st, topics, least=5.5):
     """The first story of a list that was never tried before (however the name is written), or None."""
     key = lambda n: re.sub(r"[^a-z]", "", (n or "").lower())
     tried = {key(v.get("name")) for v in st["videos"].values()}
     from studio import people  # (20 Dec 2026: never the same person or product twice)
     reg = people_sync(st)
     # (26 Dec 2026: the stories come compared, best first; one with a weak mark is never started by itself)
-    return next((x for x in topics if key(x.get("name")) not in tried and x.get("score", 5.5 if len(x.get("urls") or []) != 1 else 0) >= 5.5
+    return next((x for x in topics if key(x.get("name")) not in tried and x.get("score", 5.5 if len(x.get("urls") or []) != 1 else 0) >= least
                  and people.check(x["name"], x.get("product", ""), urls=x.get("urls") or (), reg=reg)[0]), None)
 
 
@@ -1818,7 +1933,7 @@ def next_story(st):
     st["stories_failed"] += 1
     if st["stories_failed"] >= STORIES_PER_DAY:
         return
-    pick = pick_story(st, st.get("topics") or [])
+    pick = pick_story(st, [x for x in st.get("topics") or [] if x.get("format") != "short"])
     if pick:
         queue_or_start(st, {"kind": "long", "name": pick["name"], "product": pick["product"],
                             "urls": pick.get("urls") or []})
@@ -1843,7 +1958,7 @@ def topics_done(st):
         t = []  # the search failed: don't treat yesterday's list as new
     st["topics"] = t
     if st.pop("topics_auto", False):  # the studio looked by itself: start the first story not tried before
-        pick = pick_story(st, t)
+        pick = pick_story(st, [x for x in t if x.get("format") != "short"])
         if pick:
             queue_or_start(st, {"kind": "long", "name": pick["name"], "product": pick["product"],
                                 "urls": pick.get("urls") or []})
@@ -2206,6 +2321,8 @@ def _adopt_one(st, x):
                           "qa_repainted", "music_tried", "need_music", "cast_picks", "cast_tag", "fetch_kernel"):
                     v.pop(k, None)
                 v["since"] = NOW
+            if x.get("look"):  # {"look": "story"} -> from here on in another look (only when the owner asked for it)
+                v["look"] = x["look"]
             st["current"] = x["restart"]
             step = x.get("step", "write")
             if step in ("research", "write"):
@@ -2276,6 +2393,7 @@ def main():
         if not st["paused"]:
             keep_shorts_fed(st)
             keep_films_coming(st)
+            keep_shorts_coming(st)
             check_peaks(st)
     except Exception as e:
         print(f"[conductor] shorts feed: {e}", flush=True)

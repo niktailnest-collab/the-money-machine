@@ -44,7 +44,7 @@ def default_template(sb):
     return "\n".join([
         "TITLE", sb["title"], "",
         "DESCRIPTION", (sb.get("promise") or "").strip(), "", recap, "",
-        "CHAPTERS", "{chapters}", "",
+        *([] if sb.get("kind") == "doc_short" else ["CHAPTERS", "{chapters}", ""]),
         "SOURCES", sources or "- public interviews and the founder's own posts", "",
         "ABOUT THIS VIDEO", f"{sb.get('label', '')}. {sb.get('disclaimer', '')}".strip(". "),
         "Made with AI tools (pictures, voices, music); the story and figures come from the public sources above.",
@@ -56,7 +56,7 @@ def build(slug, timeline_path, out=None):
     tl = json.load(open(timeline_path))
     p = os.path.join(ROOT, "episodes", slug, "description.md")
     tpl = open(p, encoding="utf-8").read() if os.path.exists(p) else default_template(sb)
-    text = tpl.replace("{chapters}", chapters(sb, tl))
+    text = tpl.replace("{chapters}", chapters(sb, tl) if "{chapters}" in tpl else "")
     if out:
         open(out, "w", encoding="utf-8").write(text)
     return text
