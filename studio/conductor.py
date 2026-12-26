@@ -360,9 +360,9 @@ def doc_done(st, slug):
         rep = json.load(open(os.path.join(d, "doc_report.json")))
         still = rep.get("moving", 0) < min(3, rep.get("meant_to_move", sum(bool(j.get("animate")) for j in json.load(
             open(os.path.join(d, "jobs.json")))["jobs"])))  # (hardly any scene moves: that part of the picture job failed)
-        if (rep.get("redo") or still) and not v.get("doc_repaired"):  # once: what the reviewer objected to is painted
+        if rep.get("redo") and int(v.get("doc_repaired") or 0) < 2 or still and not v.get("doc_repaired"):  # twice: what the watcher objected to is painted
             from studio import doc                                    # again and what didn't move is tried again
-            v["doc_repaired"] = True
+            v["doc_repaired"] = int(v.get("doc_repaired") or 0) + 1
             again = doc.reseed(slug, rep["redo"], ROOT) if rep.get("redo") else 0
             if again or still:
                 print(f"[conductor] {slug}: repair round ({len(rep.get('redo') or [])} scene(s) again"
@@ -778,11 +778,8 @@ def advance(st, slug):
             v["quota_waits"] = v.get("quota_waits", 0) + 1
         if quota and v["quota_waits"] <= 6:  # (more than 6 waits in a row: something else is wrong - count it)
             # the free AIs' daily allowance ran out: not a failure. Saved progress is kept; continue after the reset
-            # (Groq and Gemini reset at midnight UTC, OpenRouter daily). Retried without counting as a failure.
-            now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
-            nxt = (now + datetime.timedelta(days=1)).replace(hour=0, minute=20, second=0, microsecond=0)
-            if (nxt - now).total_seconds() > 6 * 3600:
-                nxt = now + datetime.timedelta(hours=6)  # some limits are rolling: also try in 6 hours
+            # (next_free knows when that is). Retried without counting as a failure.
+            nxt = next_free(ex.get("tried") or [])
             v["retry_at"] = nxt.isoformat() + "Z"
             v["retry_step"] = v["step"]
             if not v.get("quota_told"):
@@ -1693,6 +1690,19 @@ def keep_films_coming(st):
 
 
 STORIES_PER_DAY = 5  # (25 Dec 2026: one rejected story used to end the day - five days passed without a film)
+
+
+def next_free(tried, now=None):
+    """When it is worth trying again after a free allowance ran out. Google's daily allowance comes back at midnight in
+    California (8:00 UTC in winter, 7:00 in summer), the others at midnight UTC or on a rolling clock."""
+    from zoneinfo import ZoneInfo
+    now = now or datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+    la = now.replace(tzinfo=datetime.timezone.utc).astimezone(ZoneInfo("America/Los_Angeles"))
+    google = ((la + datetime.timedelta(days=1)).replace(hour=0, minute=6, second=0, microsecond=0)).astimezone(datetime.timezone.utc).replace(tzinfo=None)
+    if tried and all(re.search(r"voice|tts", t) for t in tried):  # the narrator is Google's alone: nothing before that helps
+        return google
+    midnight = (now + datetime.timedelta(days=1)).replace(hour=0, minute=20, second=0, microsecond=0)
+    return min(google, midnight, now + datetime.timedelta(hours=6))
 
 
 def research_ok(r):

@@ -108,3 +108,15 @@ def test_the_exam_papers_are_complete():
     assert all(os.path.exists(os.path.join(exam.EX, "eyes", f"{s['shot']:03d}{k}.jpg")) for s in y["shots"] for k in "ab")
     guide = open(audit.GUIDE, encoding="utf-8").read().lower()  # the rule book must not give the exam's answers away
     assert not [w for w in e["wrong"].values() if w in guide]
+
+
+def test_the_wait_for_free_allowances_ends_when_they_really_come_back():
+    import datetime as dt
+    from studio import conductor as C
+    t = lambda *a: dt.datetime(2026, *a)  # noqa: E731
+    assert C.next_free(["voice gemini-3.8-flash-tts: free allowance used up"], t(12, 26, 1, 27)) == t(12, 26, 8, 6)
+    assert C.next_free(["voice x"], t(12, 26, 8, 30)) == t(12, 27, 8, 6)
+    assert C.next_free(["voice x"], t(7, 2, 1, 0)) == t(7, 2, 7, 6)  # summer time
+    assert C.next_free(["gemini:a HTTP 429", "groq:b HTTP 429"], t(12, 26, 7, 0)) == t(12, 26, 8, 6)
+    assert C.next_free(["gemini:a HTTP 429"], t(12, 26, 23, 0)) == t(12, 27, 0, 20)
+    assert C.next_free([], t(12, 26, 10, 0)) == t(12, 26, 16, 0)
