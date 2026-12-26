@@ -220,6 +220,24 @@
    "playbook_rules": [],
    "published": "2026-12-26",
    "publish_at": "2026-12-26T16:06:37Z"
+  },
+  {
+   "slug": "base44-trailer",
+   "kind": "short",
+   "film": "base44",
+   "title": "He launched it. 15 people signed up. #shorts",
+   "made": "2026-12-26",
+   "youtube_id": "0F_E5inGeDw",
+   "published": "2026-12-26",
+   "publish_at": "2026-12-27T16:06:37Z",
+   "recipe": {
+    "structure": "documentary",
+    "voice_of_story": "narrator",
+    "look": "one_place_one_light",
+    "chapter_style": "statement",
+    "music": "one_score"
+   },
+   "results": {}
   }
  ],
  "lessons": []
