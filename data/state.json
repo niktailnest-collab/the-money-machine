@@ -433,14 +433,15 @@
     "2026-12-26T15:28:49Z doc_cut",
     "2026-12-26T15:53:23Z film_review",
     "2026-12-26T16:06:01Z upload",
-    "2026-12-26T16:14:39Z short_wait"
+    "2026-12-26T16:14:39Z short_wait",
+    "2026-12-26T17:22:57Z short_upload"
    ],
    "topic_urls": [
     "https://afternoonkid.kr/solo-developer-ai-saas-success-stories"
    ],
-   "step": "short_wait",
-   "since": "2026-12-26T16:14:39Z",
-   "run": null,
+   "step": "short_upload",
+   "since": "2026-12-26T17:22:57Z",
+   "run": 51982000170,
    "waiting": null,
    "deepened": true,
    "note": "sources too weak: a dated money series (revenue / MRR / sales at several points in time); where they are now (2025-2026), dated, from their own words or a reputable source",
