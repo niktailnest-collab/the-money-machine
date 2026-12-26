@@ -1,24 +1,4 @@
-Sat Dec 26 08:17:25 UTC 2026
-exam: all 
+Sat Dec 26 16:39:11 UTC 2026
+exam: judge 
 [ai] nvidia catalog: 21 chat models, e.g. ['fastino/gliner2-pii', 'google/gemma-3-12b-it', 'google/gemma-3-4b-it', 'minimaxai/minimax-m3.1-flash', 'moonshotai/kimi-k3.1-pro', 'nvidia/ai-synthetic-video-detector', 'nvidia/cosmos-reason2-8b', 'nvidia/ising-calibration-1.5-31b', 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning', 'nvidia/nemotron-3-ultra-550b-a55b', 'nvidia/nemotron-3.5-bolt-e4b', 'nvidia/nemotron-3.5-decision-8b']
-[ai] gemini-3.8-flash: answer cut off at 2600 tokens
-[ai] gemini-3.6-flash: answer cut off at 2600 tokens
-[ai] gemini-3.6-flash: answer cut off at 2600 tokens
-[ai] gemini-3.6-flash: answer cut off at 2600 tokens
-[ai] gemini-3.6-flash: answer cut off at 2600 tokens
-[ai] gemini-3.5-flash: answer cut off at 2600 tokens
-[ai] gemini-3.5-flash: answer cut off at 2600 tokens
-[ai] gemini-3.5-flash: answer cut off at 2600 tokens
-[ai] gemini-3.5-flash: answer cut off at 2600 tokens
-[ai] gemini-3.8-flash: answer cut off at 2600 tokens
-[ai] gemini-3.8-flash: answer cut off at 2600 tokens
-[ai] gemini-3.8-flash: answer cut off at 2600 tokens
-[ai] gemini-3.6-flash: answer cut off at 2600 tokens
-[ai] gemini-3.6-flash: answer cut off at 2600 tokens
-[ai] gemini-3.5-flash: answer cut off at 2600 tokens
-[ai] gemini-3.5-flash: answer cut off at 2600 tokens
-[ai] gemini-3.5-flash: answer cut off at 2600 tokens
-[ai] gemini-3.5-flash: answer cut off at 2600 tokens
-[ai] gemini-3.6-flash: answer cut off at 6000 tokens
-source could not be held: 2026-12-26: AIUnavailable: no free AI answered: gemini:gemini-3.6-flash HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.; gemini:gemini-3.6-flash bad ans
-eyes could not be held: 2026-12-26: only 5 of 28 pictures could be looked at: ['shots 5-5 could not be looked at (no free AI answered: groq:qwen/qwen3.8-27b HTTP 429 Request too large for model )']
+judge: found 1 of 3 known mistakes, 0 false alarm(s) on 1 good ones -> FAIL (cloudflare:@cf/openai/gpt-oss-120b, groq:qwen/qwen3.8-27b)

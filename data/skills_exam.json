@@ -339,5 +339,119 @@
     "8": "Laptop screen showing Base44 website. Headline: 'Every builder needs a base'. Subtext: 'Build your own apps...'. Footer: 'base44.com, as seen Dec 2026'. No people."
    }
   }
+ },
+ "judge": {
+  "found": 1,
+  "of": 3,
+  "false": 0,
+  "clean": 1,
+  "by": [
+   "cloudflare:@cf/openai/gpt-oss-120b",
+   "groq:qwen/qwen3.8-27b"
+  ],
+  "good": 5.0,
+  "weak": 5.1,
+  "marks": {
+   "good": {
+    "hook": 4.0,
+    "story": 4.0,
+    "clarity": 5.0,
+    "how": 5.0,
+    "business": 5.0,
+    "honesty": 6.0,
+    "voice": 5.0,
+    "own": 4.0,
+    "beginner": 7.0
+   },
+   "weak": {
+    "hook": 4.0,
+    "story": 6.0,
+    "clarity": 7.0,
+    "how": 5.0,
+    "business": 6.0,
+    "honesty": 3.0,
+    "voice": 5.0,
+    "own": 2.0,
+    "beginner": 8.0
+   }
+  },
+  "said": {
+   "good": {
+    "wrong": [
+     "A01: \"He'd built the whole thing by himself\" – the facts (X09, X10) show he built it with three close friends and early users, not solo."
+    ],
+    "weak": [
+     {
+      "chapter": 1,
+      "why": "The opening line about \"fifteen people\" is bland and doesn’t create urgency; a stronger hook (e.g., a shocking metric or conflict) is needed."
+     },
+     {
+      "chapter": 5,
+      "why": "Repeats earlier points about failed ads without adding new insight; condense or replace with a concrete turning‑point moment."
+     },
+     {
+      "chapter": 8,
+      "why": "The acquisition narrative is shallow – it glosses over negotiation, valuation rationale, and the strategic fit with Wix."
+     }
+    ],
+    "newcomer": {
+     "score": 7.0,
+     "lost": [
+      "A01: \"Fifteen people\" – unclear why that number matters",
+      "A04: \"Six months after he started, that same project was sold for eighty million dollars\" – seems impossible without more context",
+      "E05: \"you know this part\" – assumes viewer knows Product Hunt dynamics",
+      "F06: \"Ten THOUSAND users\" – jump from few to thousands not explained",
+      "H04/H05: war breaking out and the exact date of the $80 M cash deal are abrupt"
+     ],
+     "bored": [
+      "A01",
+      "A04",
+      "E05",
+      "F06",
+      "H04"
+     ],
+     "retold": "A solo founder built an AI‑driven app‑builder that lets users describe an app in plain language and instantly gets a working product, which went viral and was sold for $80 million; the sale funded a small team and rapid growth.",
+     "money": "Users pay nothing directly; the founder pays per‑AI request to the AI provider, while revenue comes from a freemium model (credits for more builds) and eventually a large acquisition; after expenses he still had about $189 k left for a month before the sale.",
+     "by": "groq:openai/gpt-oss-120b"
+    }
+   },
+   "weak": {
+    "wrong": [
+     "A01: 'tiny analytics tool' - The facts state VirallyBot was a 'gamified marketing tool for escape rooms', not an analytics tool. DataFast is the analytics tool, but it didn't exist in 2020.",
+     "A06: 'launched the service again' - The facts state he created a new info-product in 2021 (C034), not that he relaunched VirallyBot. VirallyBot's revenue went to zero and was not mentioned as being re",
+     "B03: 'AI tool for escape rooms' - The facts state VirallyBot was a 'gamified marketing tool'. The AI startup in Seoul (C030) was separate and distinct from VirallyBot (C031). The script conflates the ",
+     "D01: 'ShipFast’s $200 k tally' - The facts state ShipFast made $200k by end of 2023 (C039). DataFast was started 'a year before' the Dec 2026 post (C007), implying a 2025 launch. The timeline in Chapt",
+     "E04: 'It took one hundred twenty-four days of relentless iteration to hit his first one thousand dollars in monthly recurring revenue.' - The facts (C009) state 'It took me 124 days to reach the first",
+     "G04: 'MailCheap sent over one million emails and generated seven thousand seven hundred seventy-three dollars.' - The facts (C022) state 'MailCheap has sent over 1,000,000 emails and made $7,773.' Thi"
+    ],
+    "weak": [
+     {
+      "chapter": 1,
+      "why": "The opening is weak because it misidentifies the product (VirallyBot is not an analytics tool) and invents a relaunch that didn't happen. It also uses vague, atmospheric filler ('ocean waved', 'cramped apartment') instead of concrete business stakes."
+     },
+     {
+      "chapter": 2,
+      "why": "The script conflates the Seoul AI startup with VirallyBot. The facts clearly separate the $100k raise in Seoul (C030) from the VirallyBot SaaS (C031). The script says they built an 'AI tool for escape rooms' in Seoul, which is a factual error based on the provided data."
+     },
+     {
+      "chapter": 4,
+      "why": "The timeline is muddled. It jumps from ShipFast's 2023 success to DataFast's 'first days' without clarifying the 2024-2025 gap. It also uses excessive atmospheric filler ('lamp flickers', 'sticky notes') that adds no business value."
+     }
+    ],
+    "newcomer": {
+     "score": 8.0,
+     "lost": [
+      "F07: \"MCP\" is mentioned without explanation",
+      "F08: \"the API keys sit on the desk like fresh coins\" is metaphorical but unclear what tangible value they represent"
+     ],
+     "bored": [],
+     "retold": "A founder repeatedly loses and rebuilds SaaS products, moving from a pandemic crash to solo bootstrapped ventures that eventually generate steady revenue, and he keeps iterating, opening APIs, and launching side tools to grow his income.",
+     "money": "Customers pay subscription fees for tools like DataFast, MailCheap, and habit‑tracking apps; revenue from each product covers operating costs (e.g., Stripe fees, minimal server costs) and leaves most as profit, which the founder reinvests into more code rather than salaries or investors.",
+     "by": "groq:openai/gpt-oss-120b"
+    }
+   }
+  },
+  "passed": false,
+  "on": "2026-12-26"
  }
 }
