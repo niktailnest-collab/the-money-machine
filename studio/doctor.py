@@ -191,6 +191,8 @@ def main(run_id, slug="", step=""):
     if m and os.path.exists(os.path.join(ROOT, m.group(0))):
         wf = m.group(0)
     rules = open(os.path.join(ROOT, "docs", "DOCTOR_RULES.md"), encoding="utf-8").read()
+    known = os.path.join(ROOT, "docs", "skills", "KNOWN_FAILURES.md")  # (what really happened before, and what helped)
+    rules += "\n\n" + open(known, encoding="utf-8").read() if os.path.exists(known) else ""
     about = f" (video {slug}, step {step})" if slug else ""
     try:
         r = ai.generate(PROMPT.format(rules=rules, run_id=run_id, about=about, log=text,
