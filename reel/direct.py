@@ -1,0 +1,421 @@
+"""The director: reads the finished script line by line and decides how every line is shown, in this film's own look.
+
+python reel/direct.py <slug> ASSETS_DIR PICTURES_DIR [--short]     ->  episodes/<slug>/reel/plan.json (short_plan.json)
+A free AI chooses; code checks every choice (figures must be in the line, cues must be words that are spoken, no picture
+twice in a row, nothing empty while the narrator talks) and hands the faults back up to three times. A chapter that still
+fails is planned by plain rules, so a film never waits for a good mood of an AI.
+"""
+import collections
+import glob
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, ROOT)
+from reel.film import find, norm  # noqa: E402
+from studio import doc as D  # noqa: E402
+
+VOC = json.load(open(os.path.join(HERE, "vocabulary.json"), encoding="utf-8"))
+WORLDS = os.path.join(ROOT, "data", "reel_worlds.json")
+TEXTURES, MOTIFS, GROUNDS = ("dots", "grid", "lines", "none"), ("handles", "crop", "marker", "scan", "slab", "none"), ("warm", "cool", "neutral", "green", "rose")
+MODES, ENTER = ("light", "dark", "accent"), ("cut", "push", "up", "zoom", "rise", "iris", "wipe", "fade")
+CUES = ("at", "labelAt", "underAt", "strikeAt", "subAt", "typeAt", "breakAt", "fixAt", "gotAt", "jobAt", "midAt", "textAt", "pickAt", "realAt", "backAt", "totalAt", "bigAt", "bAt", "gapAt", "robotAt", "peopleAt", "zoomAt", "hotAt")
+WORDY = re.compile(r"^text:(\d+)$")
+
+
+# ---- the film's own look: a few choices by the AI, the colours worked out here so that everything stays readable
+def _rgb(h):
+    return [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+
+
+def _lum(h):
+    return sum(k * (c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4) for k, c in zip((.2126, .7152, .0722), _rgb(h)))
+
+
+def contrast(a, b):
+    x, y = sorted((_lum(a), _lum(b)), reverse=True)
+    return (x + .05) / (y + .05)
+
+
+def world(accent, ground="warm", texture="dots", motif="handles", radius=22, second=None):
+    import colorsys
+    if not re.fullmatch(r"#[0-9a-fA-F]{6}", str(accent or "")):
+        accent = "#ff5b1f"
+    h, l, s = colorsys.rgb_to_hls(*_rgb(accent))
+    s = max(s, .62)
+    if .11 < h < .19:  # yellow can't carry white words: it becomes amber
+        h = .085
+    hexa = lambda h, l, s: "#%02x%02x%02x" % tuple(round(255 * c) for c in colorsys.hls_to_rgb(h % 1, l, s))
+    l = min(max(l, .36), .62)
+    while contrast(hexa(h, l, s), "#ffffff") < 3.0 and l > .25:  # white words must be readable on it
+        l -= .01
+    while contrast(hexa(h, l, s), "#12110f") < 3.4 and l < .7:  # and it must glow on the dark ground
+        l += .01
+    acc = hexa(h, l, s)
+    light = dict(warm=("#efece5", "#fffdf8"), cool=("#e6ebf0", "#fbfdff"), neutral=("#ececec", "#ffffff"), green=("#e6ece4", "#fbfef9"), rose=("#f1e7e6", "#fffaf9"))[ground if ground in GROUNDS else "warm"]
+    dark = dict(warm=("#11100e", "#2a251f"), cool=("#0c1118", "#1d2836"), neutral=("#101010", "#292929"), green=("#0c1310", "#1e2b24"), rose=("#160e10", "#2e2023"))[ground if ground in GROUNDS else "warm"]
+    return dict(accent=acc, accent2=second if re.fullmatch(r"#[0-9a-fA-F]{6}", str(second or "")) and contrast(second, "#ffffff") > 3 else hexa(h + .48, .42, .7),
+                texture=texture if texture in TEXTURES else "none", motif=motif if motif in MOTIFS else "none", radius=min(40, max(0, int(radius or 0))), ground=ground,
+                light=dict(bg=light[0], bg2=light[1], ink="#191714", dim="#756f65", line="rgba(20,20,24,.13)", card="#ffffff"),
+                dark=dict(bg=dark[0], bg2=dark[1], ink="#f5f2ec", dim="#a09a90", line="rgba(255,255,255,.15)", card=hexa(colorsys.rgb_to_hls(*_rgb(dark[1]))[0], .135, .16 if ground != "neutral" else 0)))
+
+
+def recent():
+    return json.load(open(WORLDS)) if os.path.exists(WORLDS) else []
+
+
+def too_alike(w, past):
+    """A film must not look like one of the last two: another accent and at least two other choices of ground, texture, motif, corners."""
+    import colorsys
+    for p in past[-2:]:
+        a, b = (colorsys.rgb_to_hls(*_rgb(x["accent"]))[0] for x in (w, p))
+        same = sum(w.get(k) == p.get(k) for k in ("ground", "texture", "motif")) + (abs(w["radius"] - p["radius"]) < 6)
+        if min(abs(a - b), 1 - abs(a - b)) < .09 or same > 2:
+            return p.get("slug", "the last film")
+    return None
+
+
+def own_world(ask, doc, past):
+    say = " ".join(x["say"] for x in D.lines(doc))[:2600]
+    q = f"""You are the art director of a documentary series about real people who make money with AI. Every film gets its OWN look, taken from its own story: what is this business made of, what does it feel like to use it?
+FILM: {doc['title']} ({doc['name']}, {doc['product']})
+STORY: {say}
+THE LAST FILMS LOOKED LIKE THIS, so choose something clearly different: {json.dumps([{k: p[k] for k in ('accent', 'ground', 'texture', 'motif', 'radius')} for p in past[-3:]])}
+Return JSON: {{"idea": "one sentence: the picture world of this film and why it fits", "accent": "#hex, one strong colour from this story's world (not yellow)", "ground": one of {list(GROUNDS)}, "texture": one of {list(TEXTURES)} (dots = a canvas, grid = a plan, lines = a notebook), "motif": one of {list(MOTIFS)} (what marks the important thing: selection handles, crop marks, a marker stroke, a scan line, a solid slab), "radius": 0 to 40 (hard or soft corners), "score": {{"<chapter id>": "low|lift|reckon"}}}}
+CHAPTERS: {[(c['id'], c['title'], c.get('mood')) for c in doc['chapters']]}"""
+    r = {}
+    for _ in range(2):
+        try:
+            r = ask(q) or {}
+        except Exception as e:
+            print("[director] no AI for the look:", type(e).__name__, str(e)[:100])
+            break
+        w = world(r.get("accent"), r.get("ground"), r.get("texture"), r.get("motif"), r.get("radius"))
+        who = too_alike(w, past)
+        if not who:
+            return r.get("idea", ""), w, r.get("score") or {}
+        q += f"\nThat is too close to {who}. Choose another colour family and other marks."
+    import colorsys
+    k = sum(map(ord, doc["slug"]))
+    for i in range(40):  # by rule: the first look that is unlike the last ones
+        c = colorsys.hls_to_rgb(((k * 37 + i * 61) % 360) / 360, .47, .85)
+        w = world("#%02x%02x%02x" % tuple(round(255 * x) for x in c), GROUNDS[(k + i) % 5], TEXTURES[(k + i * 3) % 4], MOTIFS[(k + i * 5) % 6], (k * 7 + i * 11) % 40)
+        if not too_alike(w, past):
+            break
+    return "", w, {}
+
+
+# ---- checks
+def spoken_numbers(text):
+    return D.numbers(text) | {float(x.replace(",", "")) for x in re.findall(r"\d[\d,]*(?:\.\d+)?", D.digits(text)) if x.strip(",")}
+
+
+def shown_numbers(v):
+    """Figures in what a picture shows. Years, small counts and percent of a hundred are figures too: everything is checked."""
+    out = set()
+    for cur, n, k in re.findall(r"([$€£]?)(\d[\d,]*(?:\.\d+)?)\s?([KMB]|k|million|billion|thousand)?", str(v)):
+        out.add(float(n.replace(",", "")) * {"k": 1e3, "thousand": 1e3, "m": 1e6, "million": 1e6, "b": 1e9, "billion": 1e9}.get(k.lower(), 1))
+    return out
+
+
+def check_shot(s, line, near, ws, dur, pics, pages, facts=""):
+    """What is wrong with one shot, in words the AI can act on. Small slips are put right here."""
+    bad, do, a = [], s.get("do"), s.setdefault("a", {})
+    if do not in VOC:
+        return [f"unknown picture '{do}'"]
+    spec = VOC[do]["a"]
+    s["mode"] = s.get("mode") if s.get("mode") in MODES else "light"
+    s["enter"] = s.get("enter") if s.get("enter") in ENTER else "cut"
+    if do in ("crowd",) and s["mode"] == "light":
+        s["mode"] = "dark"
+    for k in list(a):
+        if k not in spec:
+            a.pop(k)
+    bad += [f"{do} needs '{k}'" for k in VOC[do]["need"] if a.get(k) in (None, "", [])]
+    have = spoken_numbers(line) | spoken_numbers(near) | shown_numbers(facts)  # (said, or in the very sources this line rests on)
+    known = lambda n: any(abs(n - h) <= .021 * max(n, h) for h in have)
+
+    def text(v, n, where):
+        w = str(v).replace("|", " ").split()
+        if len(w) > n + 1:
+            bad.append(f"{do}.{where}: {len(w)} words, at most {n}")
+        for x in shown_numbers(v):
+            if not known(x):
+                bad.append(f"{do}.{where} shows {x:g}, which isn't said here")
+
+    def cue(v, where):
+        if isinstance(v, (int, float)):
+            return min(max(0, v), max(0, dur - .6))
+        if find(ws, v, 0) is None:
+            bad.append(f"{do}.{where}: \"{v}\" isn't spoken in this line; use exact words of the line")
+        return v
+    for k, v in list(a.items()):
+        t = spec[k]
+        if v is None:
+            a.pop(k)
+        elif t == "cue":
+            a[k] = cue(v, k)
+        elif WORDY.match(t):
+            text(v, int(WORDY.match(t)[1]), k)
+        elif t in ("number", "int", "0-1", "0-100"):
+            try:
+                a[k] = float(str(v).replace(",", "").strip("$%"))
+            except ValueError:
+                bad.append(f"{do}.{k} must be a number")
+                continue
+            if t in ("0-1", "0-100"):
+                a[k] = min(max(0, a[k]), 100 if t == "0-100" else 1)
+            if t != "0-1" and k in ("n", "keep") and do not in ("spread",) and not known(a[k]):
+                bad.append(f"{do}.{k} = {a[k]:g} isn't said here")
+            a[k] = int(a[k]) if a[k] == int(a[k]) else a[k]
+        elif t.startswith("words"):
+            lo, hi = map(int, t.split()[1].split("-"))
+            a[k] = [str(x)[:26] for x in v] if isinstance(v, list) else []
+            if not lo <= len(a[k]) <= hi:
+                bad.append(f"{do}.{k}: {lo} to {hi} short names")
+        elif t.startswith("items"):
+            lo, hi = map(int, t.rsplit(" ", 1)[1].split("-"))
+            f = dict(x.strip().split(":", 1) for x in t[t.index("{") + 1:t.index("}")].split(", "))
+            if not isinstance(v, list) or not lo <= len(v) <= hi:
+                bad.append(f"{do}.items: {lo} to {hi} entries")
+                continue
+            for i, x in enumerate(v):
+                if not isinstance(x, dict):
+                    v[i] = x = {"s": str(x)}
+                for q, y in list(x.items()):
+                    if q not in f:
+                        x.pop(q)
+                    elif f[q] == "cue":
+                        x[q] = cue(y, f"items.{q}")
+                    elif f[q] == "number":
+                        try:
+                            x[q] = float(str(y).replace(",", "").strip("$"))
+                        except ValueError:
+                            bad.append(f"{do}.items.{q} must be a plain number")
+                    else:
+                        text(y, int(f[q][5:]), f"items.{q}")
+                bad += [f"{do}.items[{i}] needs '{q}'" for q in f if q not in CUES and x.get(q) in (None, "")]
+        elif t.startswith("one of"):
+            if v not in t[7:].split("|"):
+                a.pop(k)
+    if do == "quote" and norm(a.get("text", "")) not in norm(line) and norm(a.get("text", "")) not in norm(near):
+        bad.append("quote: these are not the exact words of the line")
+    if do == "page" and a.get("page") not in pages:
+        bad.append(f"page: not in the list of real pages ({', '.join(pages) or 'none'})")
+    if do == "clip" and (a.get("clip") or a.get("still")) not in pics:
+        bad.append("clip: not in the list of pictures")
+    if do == "crowd" and a.get("n", 0) / (a.get("unit") or 1) > 12000:
+        a["unit"] = int(-(-a["n"] // 10000))
+    first = [v for v in [a.get("at")] + [x.get("at") for x in a.get("items", []) if isinstance(x, dict)][:1] if v is not None]
+    if first and do not in ("clip", "page", "say", "team", "drain", "press", "title", "build", "breakfix", "meter", "lines", "votes", "crowd", "org", "steps", "clutter", "spread", "calendar", "cents", "months"):
+        t0 = min((x if isinstance(x, (int, float)) else (find(ws, x, 0) or 0) - ws[0][1]) for x in first)
+        t0 -= max(0, (find(ws, s["on"], 0) or ws[0][1]) - ws[0][1]) if s.get("on") else 0
+        if t0 > 2.4 and not a.get("label"):
+            s["_late"] = round(t0, 1)
+    return bad
+
+
+def check_part(P, lines, times, prev, pics, pages, used, facts=None):
+    bad, last = {}, list(prev)
+    every = " ".join(x["say"] for x in lines)
+    for i, x in enumerate(lines):
+        shots = P.get(x["id"])
+        ws, dur = times[x["id"]]
+        b = []
+        if shots is None or not isinstance(shots, list) or len(shots) > 3:
+            bad[x["id"]] = ["needs a list of 1 or 2 pictures ([] = the picture before goes on)"]
+            continue
+        if not shots:
+            if i == 0 and not prev or dur > 5.5:
+                b.append("this line is too long to go without a new picture")
+        elif dur / len(shots) < 1.7:
+            b.append(f"{len(shots)} pictures in {dur:.1f} s: too many")
+        elif dur / len(shots) > 9.5:
+            b.append(f"one picture for {dur:.1f} s: too long, use two")
+        for k, s in enumerate(shots):
+            b += check_shot(s, x["say"], every, ws, dur / len(shots), pics, pages, (facts or {}).get(x["id"], ""))
+            if s.pop("_late", None):
+                b.append(f"{s['do']}: nothing on screen for the first seconds; start with another picture and bring this one in with \"on\"")
+            if k and find(ws, s.get("on", ""), 0) is None:
+                b.append(f"picture {k + 1} needs \"on\": exact words of the line at which it comes in")
+            if s.get("do") in last[-2:] and s.get("do") not in ("clip",):
+                b.append(f"'{s['do']}' was just used; choose another picture")
+            pic = (s.get("a") or {}).get("clip") or (s.get("a") or {}).get("still")
+            if pic and pic in used:
+                b.append(f"picture {pic} was used already")
+            if pic:
+                used.add(pic)
+            last.append(s.get("do"))
+        if b:
+            bad[x["id"]] = b
+    return bad, last
+
+
+# ---- by rule, when no AI is good enough
+def by_rule(x, ws, dur, prev, pics, pages, used):
+    """A plain, correct picture for a line: its figure if it has one, else its strongest words."""
+    say, s = x["say"], x.get("show") or {}
+    nums = [n for n in sorted(spoken_numbers(say), reverse=True) if n >= 13 and not 1990 <= n <= 2035]
+    money = re.search(r"\b(dollars?|revenue|profit)\b|\$", say, re.I)
+    opts = []
+    if s.get("do") == "page":
+        opts += [dict(do="page", a=dict(page=p)) for p, u in pages.items() if u == s.get("url")]
+    if s.get("do") == "bars" and all(k in i for i in s.get("items", []) for k in ("v", "label", "show")):
+        opts.append(dict(do="bars", a=dict(items=[dict(k=i["label"], n=i["v"], v=i["show"]) for i in s["items"]][:6])))
+    if nums and money:
+        opts.append(dict(do="number", a=dict(pre="$", n=nums[0])))
+    elif nums and re.search(r"\b(people|users|customers|subscribers|sign)", say, re.I):
+        opts.append(dict(do="crowd", mode="dark", a=dict(n=nums[0], label=(re.search(r"\b(people|users|customers|subscribers|sign\w*)", say, re.I)[1]))))
+    ss = [t.strip() for t in re.split(r"(?<=[.!?:;])\s+", say) if t.strip()]
+    best = min(ss, key=lambda t: (abs(len(t.split()) - 6), t)) if ss else say
+    w = best.split()[:9]
+    half = len(w) // 2 + len(w) % 2
+    opts.append(dict(do="say", a=dict(text=" ".join(w[:half]) + ("|" + " ".join(w[half:]) if len(w) > 4 else ""))))
+    free = [p for p in pics if p not in used]
+    if free and prev[-1:] == ["say"]:
+        used.add(free[0])
+        opts.insert(0, dict(do="clip", a={pics[free[0]]["kind"]: free[0]}))
+    for o in opts:
+        if o["do"] not in prev[-1:] or o is opts[-1]:
+            o.setdefault("mode", "dark" if x.get("time") == "dawn" else "light")
+            o.setdefault("enter", "push")
+            return [o]
+
+
+def prompt(doc, chap, lines, times, W, before, pics, pages, used, tall, facts=None):
+    voc = "\n".join(f"- {k}: {v['when']}. {json.dumps(v['a'])} e.g. {json.dumps(v['ex'], ensure_ascii=False)}" for k, v in VOC.items() if not (tall and k in ("org", "calendar", "posts", "page")))
+    good = json.load(open(os.path.join(HERE, "example_plan.json"), encoding="utf-8"))
+    L = "\n".join(f"{x['id']} ({times[x['id']][1]:.1f} s): {x['say']}" + (f"   [FACTS: {facts[x['id']][:260]}]" if facts and facts.get(x['id']) else "") for x in lines)
+    return f"""You direct one chapter of a documentary. For EVERY narrated line you decide what is SEEN. Do not decorate and do not repeat the narration as text: make the idea HAPPEN on screen, so that someone watching without sound would still understand the story.
+
+THIS FILM'S LOOK: {W['idea'] or 'clean and modern'}
+PICTURES YOU CAN ORDER (name: when to use it. what it takes, with an example)
+{voc}
+
+HOW TO WRITE IT
+- Return JSON: {{"lines": {{"<line id>": [picture, ...]}}}} with every line id. One picture per line, two if the line is longer than about 6 seconds or turns in the middle. [] = the picture before simply goes on (only short lines).
+- picture = {{"do": name, "a": {{...}}, "mode": "light"|"dark"|"accent", "enter": "push"|"up"|"zoom"|"rise"|"iris"|"wipe"|"fade"|"cut", "on": "words"}}. "on" only for the second picture of a line: the exact words at which it comes in.
+- A cue ("at", "labelAt", "jobAt" ...) is one to three EXACT words of that line, copied letter for letter, at which this part appears; or a number of seconds after the line starts. Use cues everywhere: things must appear when they are named. "word#2" = the second time it is said.
+- Only figures and names from the line itself (or its FACTS). Never invent one. Write figures short: $80M, 10,000.
+- mode: dark for doubt, loss, cost and night; light for making and explaining; accent (a full colour screen) at most once or twice in the whole chapter, for the one line that matters most.
+- Never the same picture twice within three pictures. Prefer a picture that shows HOW something works over "say". "say" at most once in four lines.
+- enter "fade" when the mood changes, "zoom" when going into a detail, "rise" for a new part, "push"/"up" for the next thought.
+
+REAL PAGES (proof; use one where the fact comes from it): {json.dumps(pages) if pages and not tall else 'none'}
+MADE AND LICENSED PICTURES still free (for human moments; at most one per three lines): {json.dumps({k: v['what'] for k, v in pics.items() if k not in used}, ensure_ascii=False) if pics else 'none'}
+
+A CHAPTER FROM ANOTHER FILM, DONE WELL:
+{json.dumps(good, ensure_ascii=False)}
+
+THE FILM: {doc['title']}. The pictures just before this chapter were: {before or 'none, this is the opening: start with something striking'}
+CHAPTER "{chap}":
+{L}"""
+
+
+def direct(slug, assets, pics_dir, tall=False, ask=None, rounds=3):
+    if ask is None:
+        from studio import ai
+
+        def ask(q):
+            r = ai.generate(q, want_json=True, strong=True, max_tokens=9000, temperature=.6)
+            print("[director] asked", ai.last_model)
+            return r
+    doc = D.load(slug)
+    V = json.load(open(os.path.join(assets, "short.json" if tall else "voice.json")))
+    from studio.doc_plan import every_word
+    lines = doc["short"]["lines"] if tall else D.lines(doc)
+    by = {x["id"]: x for x in lines}
+    T = [every_word(t, by[t["id"]]["say"]) for t in V["lines"] if t["id"] in by]
+    times = {t["id"]: ([[w, x] for w, x in t["words"]], (T[i + 1]["t0"] if i + 1 < len(T) else t["t1"] + 1.2) - t["t0"]) for i, t in enumerate(T)}
+    pp = os.path.join(assets, "pages", "pages.json")
+    pages = {k: v["url"] for k, v in (json.load(open(pp)) if os.path.exists(pp) else {}).items() if v.get("ok") and not v.get("blocked") and v.get("box")}
+    boxes = {k: v for k, v in (json.load(open(pp)) if os.path.exists(pp) else {}).items()}
+    pics = pictures(slug, pics_dir)
+    rf = os.path.join(ROOT, "episodes", slug, "research.json")
+    fx = D.facts_of(json.load(open(rf, encoding="utf-8"))) if os.path.exists(rf) else {}
+    facts = {x["id"]: " ; ".join([doc["product"], doc["name"]] + [str(fx[f].get(k) or "") for f in x.get("facts", []) if f in fx for k in ("claim", "quote", "date", "page_date")]) for x in lines}
+    d = os.path.join(ROOT, "episodes", slug, "reel")
+    os.makedirs(d, exist_ok=True)
+    past = [p for p in recent() if p.get("slug") != slug]
+    if tall and os.path.exists(os.path.join(d, "plan.json")):  # the Short belongs to its film
+        P = json.load(open(os.path.join(d, "plan.json")))
+        idea, W, score = P.get("idea", ""), P["world"], {}
+    else:
+        idea, W, score = own_world(ask, doc, past)
+    W = dict(W, idea=idea)
+    plan, prev, used, ruled = {}, [], set(), []
+    parts = [("the whole Short", lines)] if tall else [(c["title"], c["lines"]) for c in doc["chapters"]]
+    for title, ls in parts:
+        got, want, extra = {}, list(ls), ""
+        for r in range(rounds):
+            try:
+                p = (ask(prompt(doc, title, ls, times, W, prev[-3:], pics, pages, used, tall, facts) + extra) or {}).get("lines") or {}
+            except Exception as e:
+                print(f"[director] {title}: no AI answer ({type(e).__name__} {str(e)[:90]})")
+                break
+            p = {**got, **{k: v for k, v in p.items() if k in {x["id"] for x in want}}} if r else p
+            u = set(used)
+            bad, last = check_part(p, ls, times, prev, pics, pages, u, facts)
+            print(f"[director] {title}: round {r + 1}, {len(bad)} of {len(ls)} lines to correct", list(bad.items())[:3])
+            got = p
+            if not bad:
+                break
+            want = [x for x in ls if x["id"] in bad]
+            extra = "\n\nYOUR LAST PLAN:\n" + json.dumps({"lines": p}, ensure_ascii=False)[:7000] + "\nCORRECT ONLY THESE LINES and return just them, in the same form:\n" + "\n".join(f"- {k}: " + "; ".join(v[:4]) for k, v in bad.items())
+        for x in ls:  # what is still wrong is replaced by a plain, correct picture
+            ws, dur = times[x["id"]]
+            u = set(used)
+            shots = got.get(x["id"])
+            b, last = check_part({x["id"]: shots}, [x], times, prev or ["-"], pics, pages, u, facts) if shots is not None else ({x["id"]: 1}, prev)
+            if b:
+                keep = [s for s in (shots or []) if isinstance(s, dict) and s.get("do") in VOC and s["do"] not in prev[-1:] and not check_shot(json.loads(json.dumps(s)), x["say"], x["say"], ws, dur, pics, pages, facts[x["id"]])]
+                shots = keep[:1] or by_rule(x, ws, dur, prev, pics, pages, used)
+                if not keep:
+                    ruled.append(x["id"])
+                last = prev + [s["do"] for s in shots]
+            for s in shots:
+                q = s["a"].get("clip") or s["a"].get("still")
+                if q:
+                    used.add(q)
+                if s["do"] == "page":
+                    v = boxes[s["a"]["page"]]
+                    s["a"].update(box=v["box"], rows=max(1, min(4, round(v["box"][3] / .034))))
+            plan[x["id"]], prev = shots, last
+    out = dict(idea=idea, by="rules" if len(ruled) == len(lines) else "ai", ruled=ruled, world={k: v for k, v in W.items() if k != "idea"}, score={c["id"]: score.get(c["id"]) if score.get(c["id"]) in ("low", "lift", "reckon") else c.get("mood", "lift") for c in doc["chapters"]}, lines=plan)
+    json.dump(out, open(os.path.join(d, "short_plan.json" if tall else "plan.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    n = collections.Counter(s["do"] for v in plan.values() for s in v)
+    print(f"[director] {len(plan)} lines, {sum(n.values())} pictures of {len(n)} kinds; {len(ruled)} lines planned by rule {ruled}\n[director] idea: {idea}\n[director] {dict(n)}")
+    return out
+
+
+def remember(slug):
+    P = json.load(open(os.path.join(ROOT, "episodes", slug, "reel", "plan.json")))
+    w = [x for x in recent() if x.get("slug") != slug] + [dict({k: P["world"].get(k) for k in ("accent", "ground", "texture", "motif", "radius")}, slug=slug, idea=P.get("idea", ""))]
+    json.dump(w[-12:], open(WORLDS, "w"), indent=1, ensure_ascii=False)
+
+
+def pictures(slug, d):
+    """What there is to show of human moments: moving scenes and stills of this film, licensed clips. {id: {kind, what}}"""
+    out = {}
+    jf = os.path.join(ROOT, "episodes", slug, "jobs.json")
+    what = {j["id"]: j.get("what", "") for j in (json.load(open(jf)).get("jobs", []) if os.path.exists(jf) else []) if not j.get("tall")}
+    lic = os.path.join(d or "", "clips", "licences.json")
+    for k, v in (json.load(open(lic)) if os.path.exists(lic) else {}).items():
+        if os.path.exists(os.path.join(d, "clips", k + ".mp4")):
+            out[k] = dict(kind="clip", what=v.get("what") or v.get("title") or "licensed footage")
+    for i, w in what.items():
+        if os.path.exists(os.path.join(d or "", "moves", i + ".mp4")):
+            out[i] = dict(kind="clip", what=w + " (moves)")
+        elif os.path.exists(os.path.join(d or "", "scenes", i + ".png")):
+            out[i] = dict(kind="still", what=w)
+    return out
+
+
+if __name__ == "__main__":
+    a = [x for x in sys.argv[1:] if not x.startswith("--")]
+    direct(a[0], a[1], a[2], "--short" in sys.argv)
+    if "--short" not in sys.argv:
+        remember(a[0])

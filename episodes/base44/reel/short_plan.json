@@ -1,0 +1,155 @@
+{
+ "idea": "",
+ "lines": {
+  "S01": [
+   {
+    "do": "crowd",
+    "mode": "dark",
+    "a": {
+     "n": 15,
+     "label": "people signed up",
+     "labelAt": "signed up",
+     "hold": 1
+    }
+   }
+  ],
+  "S02": [
+   {
+    "do": "drain",
+    "mode": "dark",
+    "enter": "push",
+    "a": {
+     "in": "A few thousand dollars",
+     "inLabel": "Spent on ads",
+     "outLabel": "Came back",
+     "out": "nothing",
+     "at": "bought ads",
+     "backAt": "nothing"
+    }
+   }
+  ],
+  "S03": [
+   {
+    "do": "steps",
+    "mode": "light",
+    "enter": "zoom",
+    "a": {
+     "label": "One tiny rule",
+     "labelAt": "one tiny",
+     "items": [
+      {
+       "s": "Make an app",
+       "at": 0.5
+      },
+      {
+       "s": "Post it",
+       "at": "Post"
+      },
+      {
+       "s": "Get free credits",
+       "at": "free credits"
+      }
+     ]
+    }
+   }
+  ],
+  "S04": [
+   {
+    "do": "spread",
+    "mode": "light",
+    "enter": "up",
+    "a": {
+     "from": 3,
+     "n": 40,
+     "at": "showing",
+     "text": "",
+     "textAt": 9
+    }
+   }
+  ],
+  "S05": [
+   {
+    "do": "crowd",
+    "mode": "dark",
+    "enter": "fade",
+    "a": {
+     "n": 10000,
+     "label": "in three weeks",
+     "at": "Ten",
+     "labelAt": "three"
+    }
+   }
+  ],
+  "S06": [
+   {
+    "do": "months",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "label": "Six months later",
+     "labelAt": "Six",
+     "items": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+     ],
+     "end": "sold",
+     "until": 0.36
+    }
+   },
+   {
+    "do": "number",
+    "on": "Eighty",
+    "mode": "accent",
+    "enter": "zoom",
+    "a": {
+     "pre": "$",
+     "n": 80000000,
+     "at": "dollars",
+     "under": "in cash",
+     "underAt": "cash"
+    }
+   }
+  ],
+  "S07": [
+   {
+    "do": "team",
+    "mode": "light",
+    "enter": "up",
+    "a": {
+     "n": 1,
+     "of": 6,
+     "label": "The whole company",
+     "at": "one man",
+     "labelAt": "whole"
+    }
+   }
+  ]
+ },
+ "world": {
+  "accent": "#ff5b1f",
+  "accent2": "#3a56f0",
+  "texture": "dots",
+  "motif": "handles",
+  "radius": 22,
+  "light": {
+   "bg": "#efece5",
+   "bg2": "#fffdf8",
+   "ink": "#191714",
+   "dim": "#7d776c",
+   "line": "rgba(25,23,20,.13)",
+   "card": "#ffffff"
+  },
+  "dark": {
+   "bg": "#11100e",
+   "bg2": "#2a251f",
+   "ink": "#f5f0e7",
+   "dim": "#9b9386",
+   "line": "rgba(255,255,255,.15)",
+   "card": "#25211c"
+  }
+ }
+}
