@@ -1895,8 +1895,8 @@ def keep_shorts_coming(st):
     from studio import research
     for s_, v in st["videos"].items():
         p = os.path.join(ROOT, "episodes", s_, "research.json")
-        if v.get("step") == "stopped" and v.get("kind", "long") == "long" and "too weak" in str(v.get("note")) and not v.get("tried_short") and os.path.exists(p) \
-                and not os.path.exists(os.path.join(ROOT, "episodes", s_, "upload.json")):
+        early = {h.split()[-1] for h in v.get("history", [])} <= {"research", "doc_write", "waiting_retry", "stopped"}  # (never got as far as the owner)
+        if v.get("step") == "stopped" and v.get("kind", "long") == "long" and early and "owner" not in str(v.get("note")) and not v.get("tried_short") and os.path.exists(p):
             v["tried_short"] = True
             if research.short_ok(json.load(open(p, encoding="utf-8"))):
                 v.update(kind="doc_short", note="too thin for a film, made as a Short of its own")
