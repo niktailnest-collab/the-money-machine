@@ -228,7 +228,7 @@ def test_research_that_is_there_already_is_used_for_shorts_and_never_too_many(wo
     v = world.state()["videos"]
     assert v["refused"]["kind"] == "long"  # what he said no to never comes back in another shape
     assert v["old0"]["step"] == "stopped" and sum(x["kind"] == "doc_short" for x in v.values()) == 2  # old0 is too thin; two a week
-    assert sum(x["step"] == "film_review" for x in v.values()) == 2
+    assert sum(x["step"] == "film_review" and x["kind"] == "doc_short" for x in v.values()) == 2
 
 
 def test_a_short_that_is_spoken_too_slowly_is_written_shorter(mine):
