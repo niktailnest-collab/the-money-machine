@@ -116,12 +116,6 @@ def timeline(film, V):
     return out
 
 
-def apart(title, words):
-    """Number of the thumbnail that repeats least of the title: the two are read together, so each should add something."""
-    w = lambda t: set(re.findall(r"[a-z0-9']+", str(t).lower())) - {"the", "a", "an", "of", "for", "to", "in", "on", "and", "it", "he", "she", "his", "her"}  # noqa: E731
-    return 1 + min(range(len(words)), key=lambda i: (len(w(words[i]) & w(title)) / max(1, len(w(words[i]))), i))
-
-
 def thumbs(slug, k, out, real=False):
     """Three thumbnails in the film's own look, from the script's ideas: figures against each other, people, a human moment."""
     doc, P = D.load(slug), json.load(open(EP(slug, "plan.json"), encoding="utf-8"))
@@ -151,7 +145,7 @@ def thumbs(slug, k, out, real=False):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(d, f), "-vf", "scale=1280:720:flags=lanczos", o[:-3] + "png"], check=True)
         names.append(o)
     shutil.rmtree(d)
-    first = apart(doc["title"], [t["words"] for t in T[:len(names)]])
+    first = direct.apart(doc["title"], [t["words"] for t in T[:len(names)]])
     for x in ("jpg", "png"):
         shutil.copy(os.path.join(out, f"thumbnail_{first}." + x), os.path.join(out, "thumbnail." + x))
     if real:

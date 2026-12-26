@@ -461,6 +461,12 @@ def unproven(slug, tall=False):
     return sorted(set(out))
 
 
+def apart(title, words):
+    """Number of the thumbnail that repeats least of the title: the two are read together, so each should add something."""
+    w = lambda t: set(re.findall(r"[a-z0-9']+", str(t).lower())) - {"the", "a", "an", "of", "for", "to", "in", "on", "and", "it", "he", "she", "his", "her"}  # noqa: E731
+    return 1 + min(range(len(words)), key=lambda i: (len(w(words[i]) & w(title)) / max(1, len(w(words[i]))), i))
+
+
 def said(slug, tall=False):
     doc = D.load(slug)
     return D.key([x["say"] for x in (doc["short"]["lines"] if tall else D.lines(doc))])

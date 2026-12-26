@@ -133,5 +133,5 @@ def test_a_short_without_a_film_gets_its_own_shot_plan(tmp_path, monkeypatch):
 
 def test_the_thumbnail_adds_to_the_title():
     sys.path.insert(0, os.path.join(ROOT, "reel"))
-    import make
-    assert make.apart("15 Signups, Then $80 Million: The One-Man App", ["15 USERS|$80 MILLION", "HE BUILT IT|ALONE", "NO INVESTORS|$80 MILLION"]) == 2
+    import direct
+    assert direct.apart("15 Signups, Then $80 Million: The One-Man App", ["15 USERS|$80 MILLION", "HE BUILT IT|ALONE", "NO INVESTORS|$80 MILLION"]) == 2
