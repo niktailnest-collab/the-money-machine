@@ -23,50 +23,101 @@ def guide(name):
     return open(p, encoding="utf-8").read() if os.path.exists(p) else ""
 
 
-def evidence(line, fx):
-    out = []
-    for f in line.get("facts") or []:
-        c = fx.get(f)
-        if c:
-            out.append(dict(id=f, date=c.get("date") or c.get("page_date") or "unknown", source=c.get("source"), says=c["claim"], exact_words=str(c.get("quote") or "")[:500]))
+HARD = ("place", "time", "often", "feeling", "quote", "figure", "name", "event", "cause")  # statements about the real world that need a source
+SOFT = ("question", "comment", "explanation", "link", "said_before")                       # a storyteller's own words
+
+
+def pool(lines, fx):
+    """Everything the lines around may be based on: a line often tells what the line before it already named the source for."""
+    out, seen = [], set()
+    for x in lines:
+        for f in x.get("facts") or []:
+            c = fx.get(f)
+            if c and f not in seen:
+                seen.add(f)
+                out.append(dict(id=f, date=c.get("date") or c.get("page_date") or "unknown", source=c.get("source"), says=c["claim"], exact_words=str(c.get("quote") or "")[:450]))
     return out
 
 
-def ask(lines, fx, before=""):
-    """One batch -> {line id: {"ok", "extra", "fix"}}. A line the AI forgot is missing from the answer."""
-    items = [dict(id=x["id"], line=x["say"], sources=evidence(x, fx)) for x in lines]
+def ask(lines, facts, before=""):
+    """The first look. {line id: [{"words", "kind", "why"}]}; a line the AI forgot is missing from the answer."""
+    items = [dict(id=x["id"], line=x["say"], names=x.get("facts") or []) for x in lines]
     r = ai.generate(f"""{guide('SOURCE_CHECK')}
 
-THE LINES JUST BEFORE (context only): {before or 'none'}
+THE SOURCES (all that is known):
+{json.dumps(facts, ensure_ascii=False)}
 
-LINES TO CHECK, each with its sources:
-{json.dumps(items, ensure_ascii=False, indent=0)}
+THE LINES JUST BEFORE (already checked): {before or 'none'}
 
-For EVERY line, first list each separate thing it states (who, what, when, how often, how many, where, in which order, why), then look for each one in that line's sources.
-Return JSON: {{"lines":[{{"id":"A01","states":["..."],"extra":["each stated thing that no source of this line says; empty if none"],"ok":true or false,"fix":"only if not ok: the line reworded so that it says only what the sources say, same length or shorter, same spoken tone"}}]}}""",
-                    want_json=True, strong=True, max_tokens=3600, temperature=0, retries=3)
+LINES TO CHECK ("names" = the sources the writer says it is from; any other source above counts as well):
+{json.dumps(items, ensure_ascii=False)}
+
+For every line, list each thing it says that is in NO source above, with its kind. Copy the exact words from the line.
+Return JSON: {{"lines":[{{"id":"A01","extra":[{{"words":"exact words from the line","kind":"one of: {', '.join(HARD + SOFT)}","why":"max 12 words"}}]}}]}} - one entry for every line, "extra" empty when nothing is added.""",
+                    want_json=True, strong=True, max_tokens=2600, temperature=0, retries=3)
     out = {}
     for x in (r.get("lines") if isinstance(r, dict) else None) or []:
         if isinstance(x, dict) and x.get("id"):
-            extra = [str(e)[:200] for e in x.get("extra") or [] if str(e).strip()]
-            out[str(x["id"])] = dict(ok=bool(x.get("ok")) and not extra, extra=extra, fix=str(x.get("fix") or "").strip(), by=ai.last_model)
+            out[str(x["id"])] = [dict(words=str(e.get("words") or "")[:160], kind=str(e.get("kind") or "").strip().lower(), why=str(e.get("why") or "")[:120]) for e in x.get("extra") or [] if isinstance(e, dict)]
     return out
 
 
-def check(lines, fx):
-    """Every line's verdict. Raises when the AI leaves lines out twice: an unchecked line never counts as checked."""
+def confirm(items, facts):
+    """The second look at what was reported, told that the first reader is overcautious. {(id, n): {"false", "fix"}}"""
+    r = ai.generate(f"""You are the senior fact checker of a documentary studio. A junior checker, who is far too literal, marked words in a finished script. Decide about each mark.
+
+THE SOURCES (all that is known):
+{json.dumps(facts, ensure_ascii=False)}
+
+THE MARKED LINES:
+{json.dumps(items, ensure_ascii=False)}
+
+A mark is RIGHT only if the words state something specific about the real person, company or event (a place, an object, a habit, how often, when exactly, an order of events, a feeling or thought, somebody's words, a figure) AND no source says it, in any wording, AND it doesn't simply follow from a source.
+A mark is WRONG when: a source says the same in other words; it follows from the sources; it is the narrator's question, joke, comment or opinion; it explains how something works in general; it only leads over to the next line; it describes possibilities ("maybe", "he could").
+Return JSON: {{"marks":[{{"id":"A01","n":0,"nearest_source":"id and its words, or none","right":true or false,"fix":"only if right: the WHOLE line again with just these words taken out or made true; everything else exactly as it was"}}]}}""",
+                    want_json=True, strong=True, max_tokens=2600, temperature=0, retries=3)
+    out = {}
+    for x in (r.get("marks") if isinstance(r, dict) else None) or []:
+        if isinstance(x, dict) and x.get("id") is not None:
+            try:
+                out[(str(x["id"]), int(x.get("n") or 0))] = dict(right=bool(x.get("right")), fix=str(x.get("fix") or "").strip())
+            except (TypeError, ValueError):
+                continue
+    return out
+
+
+def check(lines, fx, around=None):
+    """Every line's verdict {id: {"ok", "extra", "fix", "by"}}. Raises when the AI leaves lines out twice: an unchecked line never
+    counts as checked. around: the whole script, for the sources named nearby."""
+    around = around or lines
+    where = {x["id"]: i for i, x in enumerate(around)}
     res = {}
     for i in range(0, len(lines), BATCH):
         b = lines[i:i + BATCH]
-        before = " ".join(x["say"] for x in lines[max(0, i - 3):i])
+        at = [where.get(x["id"], 0) for x in b]
+        near = around[max(0, min(at) - 7):max(at) + 5]
+        facts = pool(b + near, fx)[:16]
+        before = " ".join(x["say"] for x in around[max(0, min(at) - 3):min(at)])
+        got = {}
         for _ in range(2):
-            todo = [x for x in b if x["id"] not in res]
+            todo = [x for x in b if x["id"] not in got]
             if not todo:
                 break
-            res.update({k: v for k, v in ask(todo, fx, before).items() if k in {x["id"] for x in todo}})
-        left = [x["id"] for x in b if x["id"] not in res]
+            got.update({k: v for k, v in ask(todo, facts, before).items() if k in {x["id"] for x in todo}})
+        left = [x["id"] for x in b if x["id"] not in got]
         if left:
             raise RuntimeError(f"source check: no answer for {', '.join(left)}")
+        by = {ai.last_model}
+        marks = [dict(id=x["id"], n=n, line=x["say"], marked=e["words"], as_=e["kind"]) for x in b for n, e in enumerate(got[x["id"]]) if e["kind"] not in SOFT]
+        sure = confirm(marks, facts) if marks else {}
+        by.add(ai.last_model)
+        for x in b:
+            mine = [(m, sure.get((x["id"], m["n"]))) for m in marks if m["id"] == x["id"]]
+            if any(v is None for _, v in mine):
+                raise RuntimeError(f"source check: no decision about {x['id']}")
+            bad = [(m, v) for m, v in mine if v["right"]]
+            fixes = [v["fix"] for _, v in bad if v["fix"]]
+            res[x["id"]] = dict(ok=not bad, extra=[m["marked"] for m, _ in bad], fix=min(fixes, key=lambda f: len(f.split())) if fixes else "", by="+".join(sorted(y for y in by if y)), first=[e["words"] for e in got[x["id"]]])
     return res
 
 
@@ -89,7 +140,7 @@ def clean(groups, fx, rounds=2, log=None):
     for r in range(rounds + 1):
         if not todo:
             break
-        v = check(todo, fx)
+        v = check(todo, fx, around=lines)
         again = []
         for x in todo:
             a = v[x["id"]]

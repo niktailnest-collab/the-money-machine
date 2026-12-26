@@ -67,7 +67,7 @@ def main():
                 try:
                     ai.generate, keep = (lambda p, **k: ai.parse_json(ai._openai_style(base, key, n, p, False, 6000, temperature=0))), ai.generate
                     try:
-                        v = audit.ask(pick, fx)
+                        v = audit.check(pick, fx)
                     finally:
                         ai.generate = keep
                     bad = sorted(k for k, x in v.items() if not x["ok"])

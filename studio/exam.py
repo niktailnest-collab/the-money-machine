@@ -23,9 +23,9 @@ def source():
     said = {x["id"]: x["say"] for x in e["lines"]}
     bad = {k for k, a in v.items() if not a["ok"]}
     wrong = set(e["wrong"])
-    show = lambda k: dict(id=k, line=said[k], extra=v[k]["extra"], fix=v[k]["fix"])  # noqa: E731
+    show = lambda k: dict(id=k, line=said[k], extra=v[k]["extra"], fix=v[k]["fix"], first=v[k].get("first"))  # noqa: E731
     return dict(found=len(bad & wrong), of=len(wrong), false=len(bad - wrong), clean=len(said) - len(wrong), by=sorted({a["by"] for a in v.values() if a.get("by")}),
-                missed=sorted(wrong - bad), caught=[show(k) for k in sorted(bad & wrong)], alarms=[show(k) for k in sorted(bad - wrong)])
+                missed=[show(k) for k in sorted(wrong - bad)], caught=[show(k) for k in sorted(bad & wrong)], alarms=[show(k) for k in sorted(bad - wrong)])
 
 
 def eyes():

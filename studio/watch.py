@@ -17,7 +17,7 @@ from studio import doc as D  # noqa: E402
 from studio.audit import guide  # noqa: E402
 
 KINDS = ("body", "count", "changed", "clash", "unreadable", "lettering", "label", "wrong", "odd")
-BATCH = 2  # shots at once: four pictures and the one before them (Groq's vision AI takes five)
+BATCH = 2  # shots at once: a sheet for each, and the end of the shot before them (Groq's vision AI takes three pictures)
 STILL = .35  # mean change of brightness (0-255) between two moments of a shot; below this a picture stands completely still
 
 
@@ -54,11 +54,24 @@ def shots(part, says):
     return out
 
 
+def sheet(a, b):
+    """Two moments of a shot on one sheet, the earlier one on top (the free vision AIs take only a few pictures at once)."""
+    import io
+    from PIL import Image
+    x, y = (Image.open(io.BytesIO(p)).convert("RGB") for p in (a, b))
+    side = x.height > x.width  # (a Short's tall pictures stand next to each other)
+    s = Image.new("RGB", (x.width + y.width + 16, x.height) if side else (x.width, x.height + y.height + 16), (255, 0, 255))
+    s.paste(x, (0, 0))
+    s.paste(y, (x.width + 16, 0) if side else (0, x.height + 16))
+    o = io.BytesIO()
+    s.save(o, "JPEG", quality=88)
+    return o.getvalue()
+
+
 def look(batch, pics, doubt=None):
     first = batch[0]["shot"] - 1
-    names = [f"shot {first}, near its end (only to compare with; don't judge it)"] if first in pics else []
-    for s in batch:
-        names += [f"shot {s['shot']}, near its start", f"shot {s['shot']}, near its end"]
+    names = [f"shot {first}, its last moment (only to compare with; don't judge it)"] if first in pics else []
+    names += [f"shot {s['shot']}: near its start and, across the pink line, near its end" for s in batch]
     info = [{k: s[k] for k in ("shot", "said", "plan", "our_text", "source_note")} for s in batch]
     q = f"""{guide('WATCH_THE_FILM')}
 
@@ -74,7 +87,7 @@ Return JSON: {{"checked":[{{"shot":n,"kind":"...","real":true or false,"sure":0-
         q += """
 Return JSON: {"shots":[{"shot":n,"seen":"what is really in the picture, max 25 words, with the number of people and every word of text you can read","faults":[{"kind":"one of the kinds","what":"max 20 words","sure":0-10}]}]}
 One entry for every shot, also when it has no fault."""
-    return ai.generate(q, want_json=True, images=([pics[first][1]] if first in pics else []) + [p for s in batch for p in pics[s["shot"]]], max_tokens=3000, temperature=0, retries=3, job=None if doubt else "bulk")
+    return ai.generate(q, want_json=True, images=([pics[first][1]] if first in pics else []) + [sheet(*pics[s["shot"]]) for s in batch], max_tokens=3000, temperature=0, retries=3, job=None if doubt else "bulk")
 
 
 def measure(sh, pics):

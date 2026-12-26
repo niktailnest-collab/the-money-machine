@@ -25,5 +25,9 @@ mistake this studio can make. You are also not silly: a storyteller may use plai
 - Line: "They sold the company in the month the shop burned down." Source: "sold on 4 May"; "the fire was on 4 May". → fails: "in the month" is looser than the truth. Fix: "They sold the company on the very day the shop burned down."
 - Line: "Six hundred dollars. That was all she spent." Source: "I spent about $600 before launch". → passes.
 
-## The fix
-Change as little as possible. Keep the tone and rhythm. Never add a new fact, number or name. If nothing true is left, return an empty fix.
+## Kinds
+Say what kind of statement each addition is, honestly:
+- `place` where, which room, which object · `time` when, how long, which day · `often` how often, always, every · `feeling` what somebody felt, knew or thought · `quote` somebody's words or a changed meaning of them · `figure` a number · `name` who, which company · `event` something that happened or was done · `cause` why, or in which order
+- `question` the narrator asks something · `comment` the narrator's opinion, joke or summary · `explanation` how something works in general, true for everybody · `link` leads over to the next line · `said_before` already told a moment ago
+
+Do not report a line merely because the wording is different from the source, because it is short, or because it is lively.

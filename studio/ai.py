@@ -249,8 +249,8 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
         else:
             order += extra
     elif images and not search:  # pictures: Groq's Qwen saw best of all backups (tried side by side on 26 Dec 2026,
-        # studio/try_models.py), at most 5 pictures at once; then OpenRouter's and Cloudflare's free vision models
-        if len(images) <= 5:
+        # studio/try_models.py), at most 3 pictures at once; then OpenRouter's and Cloudflare's free vision models
+        if len(images) <= 3:
             order += [("groq", m) for m in models("groq") if re.search(r"qwen3\.[6-9]|qwen[4-9]|vl|vision|llama-4", m)]
         order += [("openrouter", m) for m in models("openrouter") if re.search(r"vl|vision|gemma|llama-4", m)]
         order += [("cloudflare", m) for m in models("cloudflare") if re.search(r"qwen3\.[6-9]|gemma-[4-9]|vision|llama-4|mistral-small-3", m)]
@@ -316,7 +316,7 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
                 try:
                     raw = e.read().decode("utf-8", "replace")
                     why = json.loads(raw).get("error", {})
-                    why = (why.get("message") if isinstance(why, dict) else str(why))[:120]
+                    why = (why.get("message") if isinstance(why, dict) else str(why))[:200]
                 except Exception:
                     why = ""
                 tried.append(f"{kind}:{model} HTTP {e.code} {why}")

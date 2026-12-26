@@ -13,34 +13,44 @@ FX = {"C1": dict(id="C1", claim="They were three friends around one table", quot
       "C2": dict(id="C2", claim="He put in about $8,000", quote="I invested around $8,000", date="2025")}
 
 
-def _judge(monkeypatch, answers):
+def _judge(monkeypatch, marks, fixes=None, forget=()):
+    """marks: {line text: [(words, kind)]}; fixes: {words: new line, or None = the second look says the mark is wrong}"""
     asked = []
 
     def gen(prompt, **k):
-        ids = [x["id"] for x in json.loads(prompt.split("each with its sources:\n")[1].split("\n\nFor EVERY line")[0])]
-        asked.append(ids)
-        return {"lines": [dict(id=i, **(answers[i].pop(0) if len(answers[i]) > 1 else answers[i][0])) for i in ids if answers.get(i)]}
+        if "THE MARKED LINES" in prompt:
+            items = json.loads(prompt.split("THE MARKED LINES:\n")[1].split("\n\nA mark is RIGHT")[0])
+            return {"marks": [dict(id=m["id"], n=m["n"], right=(fixes or {}).get(m["marked"]) is not None, fix=(fixes or {}).get(m["marked"]) or "") for m in items]}
+        items = json.loads(prompt.split("counts as well):\n")[1].split("\n\nFor every line")[0])
+        asked.append([x["id"] for x in items])
+        return {"lines": [dict(id=x["id"], extra=[dict(words=w, kind=q) for w, q in marks.get(x["line"], [])]) for x in items if x["id"] not in forget]}
     monkeypatch.setattr(ai, "generate", gen)
     return asked
 
 
 def test_a_line_that_says_too_much_is_reworded_and_checked_again(monkeypatch):
     lines = [dict(id="A01", say="Three friends at a kitchen table.", facts=["C1"]), dict(id="A02", say="Eight thousand dollars. That was it.", facts=["C2"])]
-    asked = _judge(monkeypatch, {"A01": [dict(ok=False, extra=["kitchen"], fix="Three friends around one table."), dict(ok=True, extra=[])], "A02": [dict(ok=True, extra=[])]})
+    asked = _judge(monkeypatch, {"Three friends at a kitchen table.": [("kitchen", "place")], "Eight thousand dollars. That was it.": [("That was it", "comment")]}, {"kitchen": "Three friends around one table."})
     log = audit.clean([lines], FX)
     assert [x["say"] for x in lines] == ["Three friends around one table.", "Eight thousand dollars. That was it."]
     assert asked == [["A01", "A02"], ["A01"]] and log[0]["why"] == ["kitchen"]
     assert audit.clean([lines], FX) == [] and len(asked) == 2  # nothing is asked twice
 
 
+def test_the_second_look_protects_a_good_line(monkeypatch):
+    lines = [dict(id="A01", say="Three friends. One table.", facts=["C1"])]
+    _judge(monkeypatch, {"Three friends. One table.": [("One table", "place")]}, {"One table": None})
+    assert audit.clean([lines], FX) == [] and lines[0]["say"] == "Three friends. One table."
+
+
 def test_a_line_that_cannot_be_saved_is_dropped_and_no_new_number_gets_in(monkeypatch):
     lines = [dict(id="A01", say="He put in all his savings.", facts=["C2"])]
-    _judge(monkeypatch, {"A01": [dict(ok=False, extra=["all his savings"], fix="He put in ninety thousand dollars.")]})
+    _judge(monkeypatch, {"He put in all his savings.": [("all his savings", "figure")]}, {"all his savings": "He put in ninety thousand dollars."})
     assert audit.clean([lines], FX)[0]["now"] == "" and lines == []
 
 
 def test_a_forgotten_line_never_counts_as_checked(monkeypatch):
-    _judge(monkeypatch, {"A01": [dict(ok=True, extra=[])], "A02": []})
+    _judge(monkeypatch, {}, forget=("A02",))
     with pytest.raises(RuntimeError, match="A02"):
         audit.check([dict(id="A01", say="x"), dict(id="A02", say="y")], FX)
 
@@ -63,7 +73,7 @@ def test_only_faults_that_both_looks_see_count(monkeypatch):
     assert sh[1]["source_note"] == ["page.com"]
 
     def gen(prompt, **k):
-        assert len(k["images"]) == 4
+        assert len(k["images"]) <= 3
         if "colleague" in prompt:
             return {"checked": [dict(shot=1, kind="body", real=True, sure=9, what="no head"), dict(shot=2, kind="odd", real=False, sure=9)]}
         return {"shots": [dict(shot=1, seen="a man", faults=[dict(kind="body", what="no head", sure=8)]), dict(shot=2, seen="a page", faults=[dict(kind="odd", what="?", sure=6)])]}
