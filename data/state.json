@@ -549,7 +549,8 @@
    "title": "Claire Vo (ChatPRD)",
    "history": [
     "2026-12-26T16:54:22Z research",
-    "2026-12-26T19:34:54Z research"
+    "2026-12-26T19:34:54Z research",
+    "2026-12-26T20:47:38Z waiting_retry"
    ],
    "topic_urls": [
     "https://podcasts.apple.com/us/podcast/how-i-fight-token-fraud-as-a-solo-founder/id1809663079?i=1000802264251",
@@ -559,12 +560,15 @@
     "https://theempiremagazine.com/chatprd-claire-vo-ai-agents",
     "https://solofounders.com/people/claire-vo"
    ],
-   "step": "research",
-   "since": "2026-12-26T19:34:54Z",
-   "run": 51997925008,
+   "step": "waiting_retry",
+   "since": "2026-12-26T20:47:38Z",
+   "run": null,
    "waiting": null,
    "deepened": true,
-   "fails": 0
+   "fails": 0,
+   "dug_again": true,
+   "retry_step": "research_again",
+   "retry_at": "2026-12-27T08:06:00Z"
   }
  },
  "offset": 49724904,
