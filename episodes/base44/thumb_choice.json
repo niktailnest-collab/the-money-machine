@@ -2,23 +2,41 @@
  "slug": "base44",
  "chosen": 1,
  "judge": {
-  "why": "first idea; the daily test decides"
+  "why": "AI judge unavailable (AIUnavailable); first idea"
  },
  "options": [
   {
    "n": 1,
-   "words": "15 USERS|$80 MILLION",
-   "why": "the contrast is the story"
+   "layout": "one_place_one_light",
+   "emotion": "",
+   "text": "big",
+   "light": "house",
+   "accent": "orange",
+   "words": "15 USERS $80 MILLION",
+   "why": "the contrast is the story",
+   "problems": []
   },
   {
    "n": 2,
-   "words": "HE BUILT IT|ALONE",
-   "why": "one person"
+   "layout": "one_place_one_light",
+   "emotion": "",
+   "text": "big",
+   "light": "house",
+   "accent": "orange",
+   "words": "HE BUILT IT ALONE",
+   "why": "one person",
+   "problems": []
   },
   {
    "n": 3,
-   "words": "NO INVESTORS|$80 MILLION",
-   "why": "the money, counted"
+   "layout": "one_place_one_light",
+   "emotion": "",
+   "text": "big",
+   "light": "house",
+   "accent": "orange",
+   "words": "NO INVESTORS $80 MILLION",
+   "why": "the money, counted",
+   "problems": []
   }
  ]
 }

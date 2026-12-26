@@ -114,7 +114,7 @@ def timeline(film, V):
     return out
 
 
-def thumbs(slug, k, out):
+def thumbs(slug, k, out, real=False):
     """Three thumbnails in the film's own look, from the script's ideas: figures against each other, people, a human moment."""
     doc, P = D.load(slug), json.load(open(EP(slug, "plan.json"), encoding="utf-8"))
     T = (doc.get("thumbs") or [])[:3]
@@ -145,7 +145,8 @@ def thumbs(slug, k, out):
     shutil.rmtree(d)
     for x in ("jpg", "png"):
         shutil.copy(os.path.join(out, "thumbnail_1." + x), os.path.join(out, "thumbnail." + x))
-    D.save(slug, "thumb_choice.json", dict(slug=slug, chosen=1, judge=dict(why="first idea; the daily test decides"), options=[dict(n=i, words=t["words"], why=t.get("why", "")) for i, t in enumerate(T, 1)]))
+    if real:
+        D.save(slug, "thumb_choice.json", dict(slug=slug, chosen=1, judge=dict(why="first idea; the daily test decides"), options=[dict(n=i, words=t["words"], why=t.get("why", "")) for i, t in enumerate(T, 1)]))
     return names
 
 
@@ -169,7 +170,7 @@ def main():
         rep = dict(how=x.how, film=one(x.slug, a, k, out, False, x.jobs))
         if not x.no_short:
             rep["short"] = one(x.slug, a, k, out, True, x.jobs)
-        rep["thumbs"] = [os.path.basename(f) for f in thumbs(x.slug, k, out)]
+        rep["thumbs"] = [os.path.basename(f) for f in thumbs(x.slug, k, out, x.real)]
         P = json.load(open(EP(x.slug, "plan.json"), encoding="utf-8"))
         rep.update(idea=P.get("idea"), by=P.get("by", "hand"), ruled=P.get("ruled", []), minutes=round((time.time() - t0) / 60, 1))
         json.dump(rep, open(os.path.join(out, "report.json"), "w"), indent=1, ensure_ascii=False)
@@ -183,7 +184,8 @@ def main():
         if not trial:
             direct.remember(x.slug)
             r, q = rep["film"], rep.get("short") or {}  # what the conductor reads before it shows the film to the owner
-            D.save(x.slug, "doc_report.json", dict(slug=x.slug, maker="story engine", seconds=round(r["seconds"]), short_seconds=round(q.get("seconds", 0)), shots=r["shots"], gate=r["bad"], short_gate=q.get("bad", []),
+            if x.real:  # (a try-out never touches what the studio knows about the film it is making)
+                D.save(x.slug, "doc_report.json", dict(slug=x.slug, maker="story engine", seconds=round(r["seconds"]), short_seconds=round(q.get("seconds", 0)), shots=r["shots"], gate=r["bad"], short_gate=q.get("bad", []),
                                                     notes=[f"picture missing: {m}" for m in r["missing"]], redo=[], moving=0, meant_to_move=0))
     except direct.Waiting as e:  # the conductor sees this note and starts again when the allowance is back
         import datetime
