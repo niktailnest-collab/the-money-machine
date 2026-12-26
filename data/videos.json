@@ -186,6 +186,38 @@
     "_screenwriter": true
    },
    "results": {}
+  },
+  {
+   "slug": "base44",
+   "kind": "long",
+   "title": "15 Signups, Then $80 Million: The One-Man App",
+   "subject": "Maor Shlomo",
+   "made": "2026-12-26",
+   "youtube_id": null,
+   "recipe": {
+    "structure": "documentary",
+    "voice_of_story": "narrator",
+    "look": "one_place_one_light",
+    "chapter_style": "statement",
+    "music": "one_score"
+   },
+   "features": {
+    "call_share": 0.0,
+    "narrator_share": 1.0,
+    "chapters": 9,
+    "lines": 56,
+    "has_recap": true,
+    "cast": []
+   },
+   "results": {},
+   "thumb": {
+    "layout": null,
+    "emotion": null,
+    "text": null,
+    "light": null,
+    "accent": null
+   },
+   "playbook_rules": []
   }
  ],
  "lessons": []
