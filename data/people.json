@@ -175,6 +175,28 @@
      "reason": "sources too weak: who they were before (job, situation, money) - at least 3 solid facts; a dated money series (revenue / MRR / sales at several points in time); the build: at least 4 concrete steps an"
     }
    }
+  },
+  {
+   "key": "claire-vo",
+   "name": "Claire Vo",
+   "aliases": [],
+   "products": [
+    "ChatPRD"
+   ],
+   "attempts": {
+    "chatprd": {
+     "status": "in_progress",
+     "day": "2026-12-26",
+     "urls": [
+      "https://podcasts.apple.com/us/podcast/how-a-solo-founder-used-codex-and-chatgpt-to/id1809663079?i=1000783850948",
+      "https://podcasts.apple.com/us/podcast/how-i-fight-token-fraud-as-a-solo-founder/id1809663079?i=1000802264251",
+      "https://podcasts.apple.com/us/podcast/she-staffed-her-100k-user-startup-with-ai-agents/id1881721449?i=1000776941527",
+      "https://poddtoppen.se/podcast/1719789201/ai-i/she-built-an-ai-product-manager-bringing-in-six-figures-as-a-side-hustle-ep-24-with-claire-vo",
+      "https://solofounders.com/people/claire-vo",
+      "https://theempiremagazine.com/chatprd-claire-vo-ai-agents"
+     ]
+    }
+   }
   }
  ]
 }

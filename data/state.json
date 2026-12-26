@@ -539,11 +539,32 @@
    "deepened": true,
    "fails": 0,
    "note": "sources too weak: who they were before (job, situation, money) - at least 3 solid facts; a dated money series (revenue / MRR / sales at several points in time); the build: at least 4 concrete steps an"
+  },
+  "chatprd": {
+   "name": "Claire Vo",
+   "product": "ChatPRD",
+   "kind": "long",
+   "title": "Claire Vo (ChatPRD)",
+   "history": [
+    "2026-12-26T16:54:22Z research"
+   ],
+   "topic_urls": [
+    "https://podcasts.apple.com/us/podcast/how-i-fight-token-fraud-as-a-solo-founder/id1809663079?i=1000802264251",
+    "https://podcasts.apple.com/us/podcast/how-a-solo-founder-used-codex-and-chatgpt-to/id1809663079?i=1000783850948",
+    "https://podcasts.apple.com/us/podcast/she-staffed-her-100k-user-startup-with-ai-agents/id1881721449?i=1000776941527",
+    "https://poddtoppen.se/podcast/1719789201/ai-i/she-built-an-ai-product-manager-bringing-in-six-figures-as-a-side-hustle-ep-24-with-claire-vo",
+    "https://theempiremagazine.com/chatprd-claire-vo-ai-agents",
+    "https://solofounders.com/people/claire-vo"
+   ],
+   "step": "research",
+   "since": "2026-12-26T16:54:22Z",
+   "run": 51978526206,
+   "waiting": null
   }
  },
  "offset": 49724904,
  "paused": false,
- "current": "listmint",
+ "current": "chatprd",
  "topics": [
   {
    "name": "Claire Vo",
@@ -764,21 +785,7 @@
    "worry": "Insufficient independent evidence and zero documented revenue metrics."
   }
  ],
- "queue": [
-  {
-   "kind": "long",
-   "name": "Claire Vo",
-   "product": "ChatPRD",
-   "urls": [
-    "https://podcasts.apple.com/us/podcast/how-i-fight-token-fraud-as-a-solo-founder/id1809663079?i=1000802264251",
-    "https://podcasts.apple.com/us/podcast/how-a-solo-founder-used-codex-and-chatgpt-to/id1809663079?i=1000783850948",
-    "https://podcasts.apple.com/us/podcast/she-staffed-her-100k-user-startup-with-ai-agents/id1881721449?i=1000776941527",
-    "https://poddtoppen.se/podcast/1719789201/ai-i/she-built-an-ai-product-manager-bringing-in-six-figures-as-a-side-hustle-ep-24-with-claire-vo",
-    "https://theempiremagazine.com/chatprd-claire-vo-ai-agents",
-    "https://solofounders.com/people/claire-vo"
-   ]
-  }
- ],
+ "queue": [],
  "bot": "moneymachinestudio_bot",
  "tools_auto_day": "2026-12-15",
  "tools_run": null,
