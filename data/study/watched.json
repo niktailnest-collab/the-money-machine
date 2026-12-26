@@ -1,0 +1,106 @@
+{
+ "9nLdsJxp3Kw": {
+  "camera_changes_per_min": 24.0,
+  "graphics_per_min": 14.0,
+  "sfx_per_min": 8.0,
+  "camera_moves_share": 0.25,
+  "shot_sizes": {
+   "wide": 0.15,
+   "medium": 0.75,
+   "close": 0.1
+  },
+  "graphics_kinds": [
+   "animated text badges",
+   "captions",
+   "website screenshots",
+   "episode roadmap sequence",
+   "title card"
+  ],
+  "sfx_on": [
+   "text pop-ups",
+   "graphic reveals",
+   "transitions",
+   "stat callouts"
+  ],
+  "on_screen_text": "captions + key words",
+  "silences": "brief pause right before the podcast intro title card and transition into the interview",
+  "voice_pace": "fast",
+  "first_10_seconds": "Rapid dialogue clips between the host and guest with bouncing captions and bold stat tags highlighting $200/mo AI replacement and 88 hires.",
+  "standout": "The fast-paced teaser intro that condenses an entire business transformation story into a high-energy 50-second hook before the podcast starts.",
+  "delivery": "Energetic, punchy, and highly analytical, delivering high-stakes startup figures with journalistic curiosity.",
+  "reveals": "Key metrics like revenue, zero employee count, and roadmap agenda items are teased in rapid succession before diving deep into the interview.",
+  "pattern_interrupts": "Abrupt cuts to solo speaker framing, zoom-ins on faces, pop-up text tags, and a stylized title card sequence.",
+  "music": {
+   "changes_per_min": 1.2,
+   "drops_before_reveals": true,
+   "under_voice_level": "medium",
+   "energy": "driving"
+  },
+  "watched": "2026-12-26"
+ },
+ "rZ6lk7hcbCc": {
+  "camera_changes_per_min": 7.4,
+  "graphics_per_min": 3.2,
+  "sfx_per_min": 6.3,
+  "camera_moves_share": 0.0,
+  "shot_sizes": {
+   "wide": 0.0,
+   "medium": 0.86,
+   "close": 0.14
+  },
+  "graphics_kinds": [
+   "charts",
+   "counters",
+   "text cards"
+  ],
+  "sfx_on": [
+   "chart reveals",
+   "data points popping in",
+   "digital counter ticking up",
+   "success chime"
+  ],
+  "on_screen_text": "captions + key words",
+  "silences": "none",
+  "voice_pace": "medium",
+  "first_10_seconds": "An animated avatar in a car introduces Ben Cera's background alongside bold dynamic captions highlighting his education and career.",
+  "standout": "Clean 2D character animation paired with snappy data-visualization cutaways that clearly break down startup mechanics in seconds.",
+  "delivery": "Crisp and engaging business storytelling that alternates between a third-person narrator and direct dialogue from the solo founder.",
+  "reveals": "Key metrics like development costs, message limits, and subscription price are held back briefly then visualized with animated graphics.",
+  "pattern_interrupts": "Switching from the cartoon narrator directly to fullscreen graphic cutaways like a line chart and an animated price counter.",
+  "music": {
+   "changes_per_min": 1.05,
+   "drops_before_reveals": false,
+   "under_voice_level": "low",
+   "energy": "steady"
+  },
+  "watched": "2026-12-26"
+ },
+ "1BcrHQ56m88": {
+  "camera_changes_per_min": 0.0,
+  "graphics_per_min": 0.0,
+  "sfx_per_min": 0.0,
+  "camera_moves_share": 0.0,
+  "shot_sizes": {
+   "wide": 0.0,
+   "medium": 1.0,
+   "close": 0.0
+  },
+  "graphics_kinds": [],
+  "sfx_on": [],
+  "on_screen_text": "captions + key words",
+  "silences": "none",
+  "voice_pace": "fast",
+  "first_10_seconds": "A speaker on stage with a microphone introduces Matthew Gallagher as the first person to build a one-person billion-dollar company.",
+  "standout": "Continuous energetic speech combined with snappy word-by-word captions overlaid on a single live stage shot.",
+  "delivery": "High-energy, engaging speaker presenting an inspiring story about a solo founder building a billion-dollar AI company.",
+  "reveals": "Builds curiosity about how a single person built a billion-dollar company using AI tools.",
+  "pattern_interrupts": "Dynamic animated captions highlighting key terms word-by-word.",
+  "music": {
+   "changes_per_min": 0.0,
+   "drops_before_reveals": false,
+   "under_voice_level": "medium",
+   "energy": "driving"
+  },
+  "watched": "2026-12-26"
+ }
+}
