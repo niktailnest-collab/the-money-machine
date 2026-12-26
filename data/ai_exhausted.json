@@ -1,6 +1,6 @@
 {
- "at": "2026-12-26T07:34:36Z",
+ "at": "2026-12-26T13:08:42Z",
  "tried": [
-  "voice gemini-3.8-flash-tts: free allowance used up"
+  "gemini:gemini-3.5-flash HTTP 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h"
  ]
 }

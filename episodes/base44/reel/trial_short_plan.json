@@ -1,0 +1,122 @@
+{
+ "idea": "A stripped-down prompt-to-code workspace aesthetic built around raw terminal minimalism, invisible architecture, and rapid feedback loops.",
+ "by": "rules",
+ "ruled": [
+  "S01",
+  "S02",
+  "S03",
+  "S04",
+  "S05",
+  "S06",
+  "S07"
+ ],
+ "world": {
+  "accent": "#2563eb",
+  "accent2": "#b67520",
+  "texture": "grid",
+  "motif": "scan",
+  "radius": 4,
+  "ground": "cool",
+  "light": {
+   "bg": "#e6ebf0",
+   "bg2": "#fbfdff",
+   "ink": "#191714",
+   "dim": "#756f65",
+   "line": "rgba(20,20,24,.13)",
+   "card": "#ffffff"
+  },
+  "dark": {
+   "bg": "#0c1118",
+   "bg2": "#1d2836",
+   "ink": "#f5f2ec",
+   "dim": "#a09a90",
+   "line": "rgba(255,255,255,.15)",
+   "card": "#1d2228"
+  }
+ },
+ "score": {
+  "A": "low",
+  "B": "reckon",
+  "C": "lift",
+  "D": "lift",
+  "E": "low",
+  "F": "lift",
+  "G": "reckon",
+  "H": "reckon",
+  "I": "lift"
+ },
+ "lines": {
+  "S01": [
+   {
+    "do": "crowd",
+    "mode": "dark",
+    "a": {
+     "n": 15.0,
+     "label": "people"
+    },
+    "enter": "push"
+   }
+  ],
+  "S02": [
+   {
+    "do": "say",
+    "a": {
+     "text": "A few"
+    },
+    "mode": "dark",
+    "enter": "push"
+   }
+  ],
+  "S03": [
+   {
+    "do": "clip",
+    "a": {
+     "still": "s468ed213b2"
+    },
+    "mode": "light",
+    "enter": "push"
+   }
+  ],
+  "S04": [
+   {
+    "do": "say",
+    "a": {
+     "text": "Now the users were the|ones showing it around."
+    },
+    "mode": "light",
+    "enter": "push"
+   }
+  ],
+  "S05": [
+   {
+    "do": "clip",
+    "a": {
+     "clip": "s9c91bdf231"
+    },
+    "mode": "light",
+    "enter": "push"
+   }
+  ],
+  "S06": [
+   {
+    "do": "number",
+    "a": {
+     "pre": "$",
+     "n": 80000000.0
+    },
+    "mode": "light",
+    "enter": "push"
+   }
+  ],
+  "S07": [
+   {
+    "do": "say",
+    "a": {
+     "text": "No"
+    },
+    "mode": "light",
+    "enter": "push"
+   }
+  ]
+ }
+}
