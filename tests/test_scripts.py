@@ -176,7 +176,10 @@ def test_the_judge_is_another_ai_than_the_writer(monkeypatch):
     ai._spent.clear(), ai._rest.clear()
     ai.generate("mark this", want_json=True, strong=True, job="judge")
     ai.generate("write this", want_json=True, strong="best")
-    assert "gemini" not in used[0] and used[1] == "gemini-3.8-flash"
+    assert used == ["z-ai/glm-5.3:free", "gemini-3.8-flash"]
+    monkeypatch.setattr(ai, "models", lambda k: {"gemini": ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite"], "groq": ["openai/gpt-oss-120b"]}.get(k, []))
+    ai.generate("mark this", want_json=True, strong=True, job="judge")
+    assert used[-1] == "gemini-3.5-flash"  # never the model that can't tell good from bad, nor the one that writes
 
 
 def test_the_judges_doubts_are_settled_by_the_fact_checker(monkeypatch):

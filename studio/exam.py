@@ -52,7 +52,7 @@ def judge():
     e = json.load(open(os.path.join(EX, "judge.json"), encoding="utf-8"))
     if os.environ.get("EACH_JUDGE"):  # which of the free models is the best judge today?
         import re
-        for p in ai.BEST_JUDGES + ("120b",):
+        for p in ai.BEST_JUDGES:
             ai.JUDGES = re.compile(p)
             for k in ("good", "weak"):
                 try:
@@ -60,7 +60,7 @@ def judge():
                     print(f"JUDGE {p}: {k} {W.average(v):.1f} by {v['by']} {v['scores']} wrong {len(v['wrong'])}, newcomer {v['newcomer']['by']} lost {v['lost']}", flush=True)
                 except Exception as x:  # noqa: BLE001
                     print(f"JUDGE {p}: {k} -- {type(x).__name__} {str(x)[:300]}", flush=True)
-        ai.JUDGES = re.compile("|".join(ai.BEST_JUDGES + ("120b",)))
+        ai.JUDGES = re.compile("|".join(ai.BEST_JUDGES))
     r = {k: W.judge(e[k]["doc"], e[k]["facts"]) for k in ("good", "weak")}
     a, b = (round(W.average(r[k]), 1) for k in ("good", "weak"))
     return dict(found=int(a >= 6.8) + int(b < 6.4) + int(a - b >= 1), of=3, false=0, clean=1, by=sorted({x["by"] or "?" for x in r.values()}), good=a, weak=b,

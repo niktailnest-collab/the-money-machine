@@ -4,6 +4,7 @@ One open model that reads, thinks and sees: Qwen3.8 27B (Apache-2.0, 4 bit, abou
 The judge of a script is another family: Gemma 4 31B. The workflow fills EPISODE and ONLY_LINES (the tasks, comma separated):
   exam    studio/exam.py: does it find the mistakes a person found?          -> out/skills_exam.json
   write   studio/doc_write.py for EPISODE                                    -> out/episode/*
+  judge   studio/exam.py judge, once with each of the two models: which of them can tell a good script from a weak one? -> out/judge_<n>.log
   watch   studio/watch.py: every shot of the film (ONLY_SHOTS = its release) -> out/watch.json
 """
 import json
@@ -47,6 +48,26 @@ def run(cmd, env, log, hours):
     return rc
 
 
+def best_judge(env, brain, done):
+    """The judge has to prove himself first: two finished scripts, one good and one weak (studio/exam.py judge)."""
+    gap = {}
+    for n, m in enumerate((JUDGE, brain), 1):
+        run("python studio/exam.py judge", dict(env, LOCAL_LLM_JUDGE=m), f"judge_{n}.log", 1)
+        try:
+            r = json.load(open(f"{R}/data/skills_exam.json"))["judge"]
+            shutil.copy(f"{R}/data/skills_exam.json", f"{OUT}/judge_{n}.json")
+            if any(m in b for b in r.get("by", [])):
+                gap[m] = round(r["good"] - r["weak"], 1)
+                done[f"judge {m}"] = f"good {r['good']}, weak {r['weak']}"
+        except (OSError, KeyError, ValueError):
+            pass
+        if gap.get(m, 0) >= 1.5:
+            break
+    m = max(gap, key=gap.get) if gap else JUDGE
+    print(f"== the judge is {m} {gap}", flush=True)
+    return m
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     t0 = time.time()
@@ -70,7 +91,7 @@ def main():
                 print(m, "does not run:", type(e).__name__, str(e)[:200], flush=True)
     if not brain:
         raise SystemExit("no brain could be loaded")
-    if "write" in tasks:
+    if {"write", "judge"} & set(tasks):
         sh(f"ollama pull {JUDGE}", timeout=3000)
     print(sh("nvidia-smi --query-gpu=memory.used,memory.total --format=csv; ollama ps; df -h /tmp /kaggle/working").stdout, flush=True)
     done["ready_after"] = round(time.time() - t0)
@@ -83,8 +104,11 @@ def main():
             for part in ("eyes", "source"):
                 done[f"exam {part}"] = run(f"python studio/exam.py {part}", env, f"exam_{part}.log", 3)
             shutil.copy(f"{R}/data/skills_exam.json", f"{OUT}/skills_exam.json")
+        elif t == "judge":
+            best_judge(env, brain, done)
         elif t == "write":
-            done["write"] = run(f"python studio/doc_write.py {EPISODE}", env, "write.log", 7 if len(tasks) > 1 else 10.2)
+            env["LOCAL_LLM_JUDGE"] = best_judge(env, brain, done)  # (a judge who can't tell good from bad would let anything through)
+            done["write"] = run(f"python studio/doc_write.py {EPISODE}", env, "write.log", 7 if "exam" in tasks else 9.8)
             os.makedirs(f"{OUT}/episode", exist_ok=True)
             for f in ("doc.json", "storyboard.json", "script.md", "doc_log.json", "doc_progress.json", "audit.json", "audit_short.json"):
                 p = f"{R}/episodes/{EPISODE}/{f}"

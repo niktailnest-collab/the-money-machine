@@ -20,7 +20,9 @@ PREFS = json.load(open(os.path.join(ROOT, "studio", "models.json")))
 _live = {}
 # Second opinions (the judge, the newcomer, the stranger): able models of another family than the writer. Until 26 Dec 2026 Google's Gemini
 # judged what Gemini had written, and spent on it the few good questions a day that the writing needs.
-JUDGES = re.compile(r"120b|glm-[5-9]|kimi-k[2-9]|deepseek-v[4-9]|gemma-4-31b|qwen3\.8|intellect-[4-9]")
+# gpt-oss-120b is no judge: in the exam of 26 Dec 2026 it gave the good script 6.9 and the bad one 7.1. Gemini tells them apart (its older models are
+# asked first, so that the newest is left for writing).
+JUDGES = re.compile(r"glm-[5-9]|kimi-k[2-9]|deepseek-v[4-9]|gemma-4-31b|qwen3\.8")
 BEST_JUDGES = (r"qwen3\.8", r"glm-[5-9]", r"kimi", r"deepseek", r"gemma")  # in this order (studio/exam.py judge)
 OPINIONS = ("judge", "newcomer", "short_check")
 UA = {"User-Agent": "money-machines/1.0", "Content-Type": "application/json"}
@@ -269,10 +271,9 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
     if strong == "best":  # the documentary writer: only the full Gemini models; none left today = wait for the reset
         order = [o for o in order if o[0] == "gemini" and "lite" not in o[1]]
     elif strong and job in OPINIONS and not images:
-        extra = [(k, m) for k in ("nvidia", "cloudflare") for m in models(k)]
-        able = [o for o in order + extra if o[0] != "gemini" and JUDGES.search(o[1])]
+        able = [o for o in order + [("cloudflare", m) for m in models("cloudflare")] if o[0] in ("openrouter", "cloudflare", "groq") and JUDGES.search(o[1])]
         able.sort(key=lambda o: next((i for i, p in enumerate(BEST_JUDGES) if re.search(p, o[1])), 9))
-        order = list(dict.fromkeys(able + [o for o in order if o[0] == "gemini" and "lite" not in o[1]]))
+        order = list(dict.fromkeys(able + [o for o in order if o[0] == "gemini" and "lite" not in o[1]][::-1]))
     elif strong:
         order = [o for o in order if o[0] == "gemini" or "120b" in o[1]]
     if job == "bulk" and not search:  # Flash-Lite first, full Flash last (it's the scarce one)
