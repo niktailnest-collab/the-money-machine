@@ -1,5 +1,10 @@
 # What the studio has, and what really works (26 Dec 2026)
 
+**Changed in the night of 26-27 Dec 2026** (see the sections below for the state before): the reasons why the studio's own scripts failed were found and
+fixed (years read as false figures, cartoon lessons, a judge that couldn't judge, no interviews, no writer once the free AIs were used up). The proof, one film
+made by the studio alone (`chatprd`), is under way; until it is finished, "script writing" stays **not proven**. New: `studio/craft.py` (learning from its own
+scripts), `tools/yt_agent/`, podcasts in the research, step `doc_draft`. A whole film was uploaded directly to YouTube on 26 Dec: works.
+
 Checked by reading the code, the run history of this week, the data files and the finished films, not by trusting green tests.
 "Works" means: seen doing its job on a real film or a real upload.
 
