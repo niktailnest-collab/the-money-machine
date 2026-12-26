@@ -1,0 +1,75 @@
+"""The studio's own exam: can the free AIs still do the checking work? Mistakes a person once found, and the studio must find again.
+
+python studio/exam.py source|eyes|all          -> data/skills_exam.json
+Free models change without notice; when one gets worse, nothing breaks - the films just quietly get worse. So this runs by itself
+every month (.github/workflows/skills_exam.yml) and says so when a mark falls under the line.
+"""
+import datetime
+import json
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+EX = os.path.join(ROOT, "tests", "exams")
+OUT = os.path.join(ROOT, "data", "skills_exam.json")
+LINE = dict(source=(.75, .15), eyes=(.6, .25))  # at least this share found, at most this share of false alarms
+
+
+def source():
+    from studio import audit
+    e = json.load(open(os.path.join(EX, "source_base44.json"), encoding="utf-8"))
+    v = audit.check(e["lines"], {f["id"]: f for f in e["facts"]})
+    said = {x["id"]: x["say"] for x in e["lines"]}
+    bad = {k for k, a in v.items() if not a["ok"]}
+    wrong = set(e["wrong"])
+    show = lambda k: dict(id=k, line=said[k], extra=v[k]["extra"], fix=v[k]["fix"])  # noqa: E731
+    return dict(found=len(bad & wrong), of=len(wrong), false=len(bad - wrong), clean=len(said) - len(wrong), by=sorted({a["by"] for a in v.values() if a.get("by")}),
+                missed=sorted(wrong - bad), caught=[show(k) for k in sorted(bad & wrong)], alarms=[show(k) for k in sorted(bad - wrong)])
+
+
+def eyes():
+    from studio import watch
+    e = json.load(open(os.path.join(EX, "eyes_base44.json"), encoding="utf-8"))
+    pics = {s["shot"]: [open(os.path.join(EX, "eyes", f"{s['shot']:03d}{k}.jpg"), "rb").read() for k in "ab"] for s in e["shots"]}
+    r = watch.inspect(e["shots"], pics)
+    got = {}
+    for f in r["real"]:
+        if f["kind"] != "label":
+            got.setdefault(f["shot"], []).append(f)
+    truth = {int(k): v for k, v in e["truth"].items()}
+    ai_shots = {s["shot"] for s in e["shots"] if s["ai"]}
+    clean = [s["shot"] for s in e["shots"] if s["shot"] not in truth and s["shot"] not in e.get("either", [])]
+    show = lambda n: [f"{f['kind']}: {f['what']}" for f in got.get(n, [])]  # noqa: E731
+    return dict(found=sum(n in got for n in truth), of=len(truth), false=sum(n in got for n in clean), clean=len(clean), by=r["by"], looked_at=len(r["seen"]), shots=len(e["shots"]),
+                labels_found=len({f["shot"] for f in r["real"] if f["kind"] == "label"}), labels=len(ai_shots), first_look=sorted({(f["shot"], f["kind"]) for f in r["first"] if f["kind"] != "label"}),
+                missed={n: truth[n] for n in truth if n not in got}, caught={n: show(n) for n in truth if n in got}, alarms={n: show(n) for n in clean if n in got}, notes=r["notes"], seen=r["seen"])
+
+
+def main(which="all"):
+    old = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {}
+    low = []
+    for k, f in (("source", source), ("eyes", eyes)):
+        if which not in (k, "all"):
+            continue
+        try:
+            r = f()
+        except Exception as e:  # noqa: BLE001 (no free AI right now is not a bad mark)
+            old.setdefault(k, {})["last_try"] = f"{datetime.date.today()}: {type(e).__name__}: {str(e)[:200]}"
+            print(k, "could not be held:", old[k]["last_try"], flush=True)
+            continue
+        ok = r["found"] / r["of"] >= LINE[k][0] and r["false"] / max(1, r["clean"]) <= LINE[k][1]
+        old[k] = dict(r, passed=ok, on=str(datetime.date.today()))
+        print(f"{k}: found {r['found']} of {r['of']} known mistakes, {r['false']} false alarm(s) on {r['clean']} good ones -> {'PASS' if ok else 'FAIL'} ({', '.join(r['by'])})", flush=True)
+        if not ok:
+            low.append(k)
+    json.dump(old, open(OUT, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    return low
+
+
+if __name__ == "__main__":
+    bad = main(*sys.argv[1:2])
+    if bad and "--tell" in sys.argv:
+        from studio import notify
+        notify.telegram("⚠️ The studio's monthly self-test: " + " and ".join({"source": "checking scripts against their sources", "eyes": "spotting picture mistakes"}[b] for b in bad)
+                        + " got worse (a free AI model probably changed). Watch the next films a little more closely before you approve them.")

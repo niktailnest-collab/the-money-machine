@@ -259,14 +259,50 @@ def critic(film_mp4, script, wk):
         return []
 
 
-def answer(reviews, film, jobs):
+def watched(slug, which, mp4, voice, cut, doc, J, assets, pics, wd):
+    """Every shot looked at. Our own texts that get in the way are taken off (or put on a darker strip) and the cut is joined
+    again right here; scenes that are wrong are returned to be painted again. Returns (redo, notes, report)."""
+    from studio import watch
+    try:
+        w = watch.watch(slug, which, mp4, cut=cut, doc=doc)
+    except Exception as e:  # noqa: BLE001 (it never holds a film up, but it is said)
+        n = len(cut[which]["shots"])
+        w = dict(which=which, shots=n, looked_at=0, by=[], faults=[], notes=[f"{type(e).__name__}: {str(e)[:120]}"])
+    redo, hide, told = watch.meaning(w)
+    if take_off(cut[which], hide):
+        assemble(cut[which], J, voice, assets, pics, mp4, os.path.join(wd, which), tall=which == "short")
+        fixed = {(h["line"], h["kind"]) for h in hide}
+        w["fixed"] = [f for f in w["faults"] if (f["line"], f["kind"]) in fixed]
+        told = watch.meaning(dict(w, faults=[f for f in w["faults"] if f not in w["fixed"]]))[2]
+    print(f"[cut] {which}: {w['looked_at']} of {w['shots']} shots looked at by {', '.join(w['by']) or 'nobody'}; {len(w['faults'])} fault(s)", flush=True)
+    return {j for j in redo if J.get(j, {}).get("type") == "scene"}, told, {k: w.get(k) for k in ("which", "shots", "looked_at", "by", "faults", "fixed", "notes")}
+
+
+def take_off(part, hide):
+    """Changes the cut's own texts over the shots named in hide. Returns how many were changed."""
+    n = 0
+    for h in hide:
+        for s in [s for s in part["shots"] if s["line"] == h["line"]]:
+            for k in ("notes", "words"):
+                for x in list(part.get(k) or []):
+                    if min(x["t1"], s["t1"]) - max(x["t0"], s["t0"]) <= .4 or x.get("shade") == 1 and h["kind"] == "unreadable":
+                        continue
+                    n += 1
+                    if h["kind"] == "unreadable":
+                        x["shade"] = 1
+                    else:
+                        part[k].remove(x)
+    return n
+
+
+def answer(reviews, film, jobs, pictures=True):
     """What the reviewer's words mean for us: AI scenes to paint again, and what to tell the owner."""
     redo, notes = set(), []
     if not reviews:
         return redo, ["the reviewer model wasn't available, so only the measurements and my own checks were done"]
     r = reviews[0]["review"]
     at = lambda t: next((s for s in film["shots"] if s["t0"] - .3 <= float(t or 0) < s["t1"]), None)  # noqa: E731
-    for k in ("visible_defects", "shots_that_do_not_belong"):
+    for k in ("visible_defects", "shots_that_do_not_belong") if pictures else ():
         for x in r.get(k) or []:
             s = at(x.get("t"))
             what = str(x.get("what") or x.get("why") or "")
@@ -378,7 +414,14 @@ def main(slug, assets, pics, out, use_critic=True):
     bad, notes, _ = assemble(cut["film"], J, "voice.wav", assets, pics, film_mp4, os.path.join(wd, "film"))
     sbad, snotes, _ = assemble(cut["short"], J, "short.wav", assets, pics, short_mp4, os.path.join(wd, "short"), tall=True)
     reviews = critic(film_mp4, " ".join(x["say"] for x in D.lines(doc)), os.path.join(wd, "film")) if use_critic else []
-    redo, told = answer(reviews, cut["film"], J) if use_critic else (set(), [])
+    redo, told, seen = set(), [], []
+    if use_critic:  # every single shot is looked at (studio/watch.py); the reviewer above is there for the sound and the whole
+        for which, mp4, voice in (("film", film_mp4, "voice.wav"), ("short", short_mp4, "short.wav")):
+            r, t, w = watched(slug, which, mp4, voice, cut, doc, J, assets, pics, wd)
+            redo, told, seen = redo | r, told + t, seen + [w]
+        blind = any(w["looked_at"] < .6 * w["shots"] for w in seen)
+        r2, t2 = answer(reviews, cut["film"], J, pictures=blind)
+        redo, told = redo | r2, told + t2
     rp = os.path.join(pics, "report.json")
     flawed = json.load(open(rp)).get("flawed", {}) if os.path.exists(rp) else {}
     used = {s["job"] for s in cut["film"]["shots"] + cut["short"]["shots"]}
@@ -396,7 +439,7 @@ def main(slug, assets, pics, out, use_critic=True):
     dur = lambda f: float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout or 0)  # noqa: E731
     rep = dict(slug=slug, seconds=round(dur(film_mp4)), short_seconds=round(dur(short_mp4)), shots=len(cut["film"]["shots"]), gate=bad, short_gate=sbad, voice=V.get("notes") or [],
                critic=[dict(model=r["model"], **{k: r["review"].get(k) for k in ("voice_emotion_0_10", "one_production_0_10", "polish_0_10", "three_most_important_fixes", "dull_moments", "works_best")},
-                            not_heard=r.get("words_not_heard")) for r in reviews], notes=notes + snotes + told, redo=sorted(redo), moving=len(moving), meant_to_move=len(planned))
+                            not_heard=r.get("words_not_heard")) for r in reviews], notes=notes + snotes + told, watched=seen, redo=sorted(redo), moving=len(moving), meant_to_move=len(planned))
     D.save(slug, "doc_report.json", rep)
     print(json.dumps(rep, indent=1, ensure_ascii=False), flush=True)
     if not 240 <= rep["seconds"] <= 1500:

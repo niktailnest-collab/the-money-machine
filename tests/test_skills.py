@@ -1,0 +1,110 @@
+"""The checking skills handed over on 26 Dec 2026: source check, watching every shot, comparing stories, the exam."""
+import json
+import os
+import sys
+
+import pytest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from studio import ai, audit, doc_cut, exam, research, search, watch  # noqa: E402
+
+FX = {"C1": dict(id="C1", claim="They were three friends around one table", quote="we were three friends around one table", date="2025"),
+      "C2": dict(id="C2", claim="He put in about $8,000", quote="I invested around $8,000", date="2025")}
+
+
+def _judge(monkeypatch, answers):
+    asked = []
+
+    def gen(prompt, **k):
+        ids = [x["id"] for x in json.loads(prompt.split("each with its sources:\n")[1].split("\n\nFor EVERY line")[0])]
+        asked.append(ids)
+        return {"lines": [dict(id=i, **(answers[i].pop(0) if len(answers[i]) > 1 else answers[i][0])) for i in ids if answers.get(i)]}
+    monkeypatch.setattr(ai, "generate", gen)
+    return asked
+
+
+def test_a_line_that_says_too_much_is_reworded_and_checked_again(monkeypatch):
+    lines = [dict(id="A01", say="Three friends at a kitchen table.", facts=["C1"]), dict(id="A02", say="Eight thousand dollars. That was it.", facts=["C2"])]
+    asked = _judge(monkeypatch, {"A01": [dict(ok=False, extra=["kitchen"], fix="Three friends around one table."), dict(ok=True, extra=[])], "A02": [dict(ok=True, extra=[])]})
+    log = audit.clean([lines], FX)
+    assert [x["say"] for x in lines] == ["Three friends around one table.", "Eight thousand dollars. That was it."]
+    assert asked == [["A01", "A02"], ["A01"]] and log[0]["why"] == ["kitchen"]
+    assert audit.clean([lines], FX) == [] and len(asked) == 2  # nothing is asked twice
+
+
+def test_a_line_that_cannot_be_saved_is_dropped_and_no_new_number_gets_in(monkeypatch):
+    lines = [dict(id="A01", say="He put in all his savings.", facts=["C2"])]
+    _judge(monkeypatch, {"A01": [dict(ok=False, extra=["all his savings"], fix="He put in ninety thousand dollars.")]})
+    assert audit.clean([lines], FX)[0]["now"] == "" and lines == []
+
+
+def test_a_forgotten_line_never_counts_as_checked(monkeypatch):
+    _judge(monkeypatch, {"A01": [dict(ok=True, extra=[])], "A02": []})
+    with pytest.raises(RuntimeError, match="A02"):
+        audit.check([dict(id="A01", say="x"), dict(id="A02", say="y")], FX)
+
+
+def _cut():
+    s = lambda i, line, t, ai_: dict(line=line, t0=t, t1=t + 3.0, show=dict(do="scene", who="founder", what="w") if ai_ else dict(do="page"), kind="ai" if ai_ else "3d", do="x", job=f"j{i}")  # noqa: E731
+    return dict(shots=[s(1, "A01", 0, True), s(2, "A02", 3, False)], notes=[dict(s="Source: X", t0=0, t1=2.9), dict(s="page.com", t0=3.0, t1=6.0)], words=[])
+
+
+def test_only_faults_that_both_looks_see_count(monkeypatch):
+    import io
+    import numpy as np
+    from PIL import Image
+
+    def pic(seed):
+        b = io.BytesIO()
+        Image.fromarray(np.random.default_rng(seed).integers(0, 255, (90, 160, 3), dtype="uint8")).save(b, "JPEG")
+        return b.getvalue()
+    sh = watch.shots(_cut(), {"A01": "one", "A02": "two"})
+    assert sh[1]["source_note"] == ["page.com"]
+
+    def gen(prompt, **k):
+        assert len(k["images"]) == 4
+        if "colleague" in prompt:
+            return {"checked": [dict(shot=1, kind="body", real=True, sure=9, what="no head"), dict(shot=2, kind="odd", real=False, sure=9)]}
+        return {"shots": [dict(shot=1, seen="a man", faults=[dict(kind="body", what="no head", sure=8)]), dict(shot=2, seen="a page", faults=[dict(kind="odd", what="?", sure=6)])]}
+    monkeypatch.setattr(ai, "generate", gen)
+    r = watch.inspect(sh, {1: [pic(1), pic(2)], 2: [pic(3), pic(4)]})
+    assert [(f["shot"], f["kind"]) for f in r["real"]] == [(1, "body")] and len(r["seen"]) == 2
+    still = watch.inspect(sh, {1: [pic(1), pic(1)], 2: [pic(3), pic(3)]}, second=False)
+    assert (1, "still") in [(f["shot"], f["kind"]) for f in still["real"]] and (2, "still") not in [(f["shot"], f["kind"]) for f in still["real"]]
+
+
+def test_what_faults_mean_for_the_cut():
+    base = dict(sure=9, t=3.0, what="w")
+    redo, hide, told = watch.meaning(dict(which="film", shots=2, looked_at=1, faults=[dict(base, line="A01", kind="body", job="j1", ai=True), dict(base, line="A02", kind="clash", job="j2", ai=False)]))
+    assert redo == {"j1"} and hide == [dict(which="film", line="A02", kind="clash")] and "could not be looked at" in told[-1]
+    c = _cut()
+    assert doc_cut.take_off(c, hide) == 1 and [x["s"] for x in c["notes"]] == ["Source: X"]
+    assert doc_cut.take_off(c, [dict(line="A01", kind="unreadable")]) == 1 and c["notes"][0]["shade"] == 1
+    assert doc_cut.take_off(c, [dict(line="A01", kind="unreadable")]) == 0
+
+
+def test_one_softer_gap_is_fine_only_when_the_rest_is_rich():
+    cl = [dict(strong=True)] * 70
+    assert research.good_enough(dict(gaps=["who they were before (job)"], claims=cl))
+    assert not research.good_enough(dict(gaps=["who they were before (job)"], claims=cl[:40]))
+    assert not research.good_enough(dict(gaps=["a dated money series (x)"], claims=cl))
+
+
+def test_stories_are_compared_and_the_best_comes_first(monkeypatch):
+    monkeypatch.setattr(search, "search", lambda q, n: [dict(title=f"{q.split()[0]} Lee talks", url=f"https://{s}.com/a", snippet="") for s in (("one",) if q.startswith("Ann") else ("one", "two", "three"))])
+    monkeypatch.setattr(research.time, "sleep", lambda s: None)
+    m = lambda n, v: dict(name=n, evidence=9, how=v, arc=v, money=v, fresh=v, curiosity=v, why="w", worry="o")  # noqa: E731
+    monkeypatch.setattr(ai, "generate", lambda p, **k: {"stories": [m("Ann Lee", 6), m("Bob Lee", 8)]})
+    t = research.compare([dict(name="Ann Lee", product="A", hook="", urls=["https://x.com/1"]), dict(name="Bob Lee", product="B", hook="", urls=[])], [])
+    assert [x["name"] for x in t] == ["Bob Lee", "Ann Lee"] and t[1]["marks"]["evidence"] == 4 and len(t[0]["urls"]) == 3
+
+
+def test_the_exam_papers_are_complete():
+    e = json.load(open(os.path.join(exam.EX, "source_base44.json"), encoding="utf-8"))
+    have = {f["id"] for f in e["facts"]}
+    assert set(e["wrong"]) <= {x["id"] for x in e["lines"]} and all(set(x.get("facts") or []) <= have for x in e["lines"])
+    y = json.load(open(os.path.join(exam.EX, "eyes_base44.json"), encoding="utf-8"))
+    assert all(os.path.exists(os.path.join(exam.EX, "eyes", f"{s['shot']:03d}{k}.jpg")) for s in y["shots"] for k in "ab")
+    guide = open(audit.GUIDE, encoding="utf-8").read().lower()  # the rule book must not give the exam's answers away
+    assert not [w for w in e["wrong"].values() if w in guide]

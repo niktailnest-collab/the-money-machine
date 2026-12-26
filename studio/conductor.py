@@ -805,7 +805,7 @@ def advance(st, slug):
                 v["deepened"] = True
                 start_research(st, slug, deepen=True)
                 return
-            if gaps:
+            if gaps and not research_ok(r):
                 say(f"ℹ️ {v['name']}'s story isn't documented well enough for a detailed film ({'; '.join(gaps)}). "
                     "Skipping it; the studio will pick another story.")
                 v["note"] = ("sources too weak: " + "; ".join(gaps))[:200]
@@ -1695,13 +1695,20 @@ def keep_films_coming(st):
 STORIES_PER_DAY = 5  # (25 Dec 2026: one rejected story used to end the day - five days passed without a film)
 
 
+def research_ok(r):
+    """One softer gap is fine for a documentary when the rest is rich (studio/research.py)."""
+    from studio import research
+    return bool(research.good_enough(r)) and json.load(open(os.path.join(ROOT, "data", "settings.json"))).get("look") != "cartoon"
+
+
 def pick_story(st, topics):
     """The first story of a list that was never tried before (however the name is written), or None."""
     key = lambda n: re.sub(r"[^a-z]", "", (n or "").lower())
     tried = {key(v.get("name")) for v in st["videos"].values()}
     from studio import people  # (20 Dec 2026: never the same person or product twice)
     reg = people_sync(st)
-    return next((x for x in topics if key(x.get("name")) not in tried
+    # (26 Dec 2026: the stories come compared, best first; one with a weak mark is never started by itself)
+    return next((x for x in topics if key(x.get("name")) not in tried and x.get("score", 5.5 if len(x.get("urls") or []) != 1 else 0) >= 5.5
                  and people.check(x["name"], x.get("product", ""), urls=x.get("urls") or (), reg=reg)[0]), None)
 
 

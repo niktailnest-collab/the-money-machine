@@ -1,0 +1,57 @@
+name: The studio's own exam
+
+# Can the free AIs still find the mistakes a person once found? (studio/exam.py) By itself on the 3rd of each month at 09:23 UTC,
+# or when ops/SKILLS_EXAM changes (line 1: source, eyes, all, or "write <slug>" = the writer alone on research that exists,
+# on a copy that is never made into a film) -> data/skills_exam.json, ops/SKILLS_EXAM_RESULT
+on:
+  workflow_dispatch:
+  schedule: [{ cron: "23 9 3 * *" }]
+  push:
+    branches: [main]
+    paths: ["ops/SKILLS_EXAM"]
+
+permissions: { contents: write }
+concurrency: { group: skills-exam, cancel-in-progress: false }
+
+jobs:
+  exam:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null; pip install -q numpy pillow
+      - name: Exam
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
+          CF_AI_ACCOUNT_ID: ${{ secrets.CF_AI_ACCOUNT_ID }}
+          COHERE_API_KEY: ${{ secrets.COHERE_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          GITHUB_MODELS_TOKEN: ${{ github.token }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          read -r W S < ops/SKILLS_EXAM || true
+          if [ "${{ github.event_name }}" = "schedule" ]; then W=all; TELL=--tell; fi
+          (date -u; echo "exam: $W $S") > ops/SKILLS_EXAM_RESULT
+          if [ "$W" = "write" ]; then
+            mkdir -p "episodes/exam-$S" && cp "episodes/$S/research.json" "episodes/exam-$S/"
+            (timeout 9000 python studio/doc_write.py "exam-$S" 2>&1 || true) | tail -60 >> ops/SKILLS_EXAM_RESULT
+            rm -rf "ops/exam_$S" && mkdir -p "ops/exam_$S" && (cp episodes/exam-$S/{doc.json,script.md,doc_log.json,audit.json,doc_progress.json} "ops/exam_$S/" 2>/dev/null || true)
+          else
+            (python studio/exam.py "${W:-all}" $TELL 2>&1 || true) | tail -40 >> ops/SKILLS_EXAM_RESULT
+          fi
+          cat ops/SKILLS_EXAM_RESULT
+      - if: always()
+        run: |
+          git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
+          git add ops data/skills_exam.json 2>/dev/null || git add ops
+          bash .github/push.sh "The studio's own exam"

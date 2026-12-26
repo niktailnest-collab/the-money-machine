@@ -165,6 +165,8 @@ def test_research_topics_skip_covered_people_and_duplicates(monkeypatch, tmp_pat
     seen = {}
 
     def gen(prompt, **k):
+        if "choosing the next story" in prompt:  # (the comparison that follows)
+            return {"stories": [{"name": "Danny Postma", "evidence": 9, "how": 8, "arc": 8, "money": 8, "fresh": 8, "curiosity": 8}]}
         seen["prompt"] = prompt
         u = "https://u/sol"
         return {"topics": [{"name": "Tony Dinh (TypingMind)", "product": "TypingMind", "urls": [u]},
@@ -174,6 +176,7 @@ def test_research_topics_skip_covered_people_and_duplicates(monkeypatch, tmp_pat
     monkeypatch.setattr(ai, "generate", gen)
     out = research.topics()
     assert [t["name"] for t in out["topics"]] == ["Danny Postma"]
+    assert out["topics"][0]["marks"]["evidence"] == 4 and out["topics"][0]["score"] < 8  # one site alone never counts as proof
     assert "Ben Cera" in seen["prompt"] and "Jake Van Clief" in seen["prompt"]
 
 

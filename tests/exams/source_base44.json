@@ -1,0 +1,706 @@
+{
+ "about": "Film 1's first script. 'wrong' = lines a person found to say more than their sources, 25 Dec 2026.",
+ "lines": [
+  {
+   "id": "A01",
+   "say": "Fifteen people. He'd built the whole thing by himself, he put it out into the world, and fifteen people signed up.",
+   "facts": [
+    "X01"
+   ]
+  },
+  {
+   "id": "A02",
+   "say": "So he bought ads. A few thousand dollars. And he got back... nothing.",
+   "facts": [
+    "X02"
+   ]
+  },
+  {
+   "id": "A03",
+   "say": "Some mornings he'd ask himself: is it really worth it, or not?",
+   "facts": [
+    "X03"
+   ]
+  },
+  {
+   "id": "A04",
+   "say": "Six months after he started, that same project was sold for eighty million dollars. In cash.",
+   "facts": [
+    "X25"
+   ]
+  },
+  {
+   "id": "A05",
+   "say": "And until the last few weeks, the whole company was one man.",
+   "facts": [
+    "X30"
+   ]
+  },
+  {
+   "id": "A06",
+   "say": "So what happened in between? Because it wasn't luck, and it wasn't the ads.",
+   "facts": [
+    "X02"
+   ]
+  },
+  {
+   "id": "B01",
+   "say": "His name is Maor Shlomo. He'd done the big startup before. A hundred and thirty million dollars raised, a sales team, HR, the lot.",
+   "facts": [
+    "X04"
+   ]
+  },
+  {
+   "id": "B02",
+   "say": "And he found out something awkward. He didn't like running it. He liked making things.",
+   "facts": [
+    "X04"
+   ]
+  },
+  {
+   "id": "B03",
+   "say": "Then came more than a year in the army reserves. When he got out, he just wanted to build something small.",
+   "facts": [
+    "X05"
+   ]
+  },
+  {
+   "id": "B04",
+   "say": "Two things kept bugging him. His girlfriend is an artist, and she needed a website. He tried to make her one, with a normal website builder. It was painful.",
+   "facts": [
+    "X06"
+   ]
+  },
+  {
+   "id": "B05",
+   "say": "And the Scouts, where he volunteered, needed software to run things. They had no programmers. The agencies wanted close to a million dollars.",
+   "facts": [
+    "X07"
+   ]
+  },
+  {
+   "id": "B06",
+   "say": "Both times he had the same thought. Hang on. An AI should be able to build this.",
+   "facts": [
+    "X08"
+   ]
+  },
+  {
+   "id": "C01",
+   "say": "So in early twenty twenty-five he starts. No office, no investors. About eight thousand dollars of his own money.",
+   "facts": [
+    "X20",
+    "X22"
+   ]
+  },
+  {
+   "id": "C02",
+   "say": "The idea fits in one sentence. You describe the app you want, in normal words, and it builds it.",
+   "facts": [
+    "X11"
+   ]
+  },
+  {
+   "id": "C03",
+   "say": "But he doesn't launch it. He finds three close friends. Three. And every other day, he sits down with them while they try to make something.",
+   "facts": [
+    "X09"
+   ]
+  },
+  {
+   "id": "C04",
+   "say": "They build. It breaks. He watches exactly where it breaks, and he fixes that, right there, before he goes home.",
+   "facts": [
+    "X09",
+    "X10"
+   ]
+  },
+  {
+   "id": "C05",
+   "say": "Do that every other day and something funny happens. You stop guessing what people want. You've seen it.",
+   "facts": [
+    "X09"
+   ]
+  },
+  {
+   "id": "C06",
+   "say": "Here's one thing he saw. The hard part was never the screens. It was everything behind them. Logins. A database. Emails.",
+   "facts": [
+    "X11"
+   ]
+  },
+  {
+   "id": "C07",
+   "say": "So he built all of that in. You never see it. You just get an app that works.",
+   "facts": [
+    "X11"
+   ]
+  },
+  {
+   "id": "D01",
+   "say": "Now, how does one person do the work of a whole team?",
+   "facts": [
+    "X30"
+   ]
+  },
+  {
+   "id": "D02",
+   "say": "He lets the AI type. He said he hadn't written any screen code by hand in three months.",
+   "facts": [
+    "X14"
+   ]
+  },
+  {
+   "id": "D03",
+   "say": "But he didn't use one AI for everything. He gave each one the job it was best at. Claude made the screens. Gemini did the logic.",
+   "facts": [
+    "X13"
+   ]
+  },
+  {
+   "id": "D04",
+   "say": "Everything else he kept boring. Python. One database. One place for all the code. Boring is good, because the AI reads it too, and simple code confuses it less.",
+   "facts": [
+    "X12"
+   ]
+  },
+  {
+   "id": "D05",
+   "say": "And then he deleted something. There was a step where you could check the plan before the app got built. Sensible, right?",
+   "facts": [
+    "X15"
+   ]
+  },
+  {
+   "id": "D06",
+   "say": "He took it out. People saw their app sooner. And that was the moment they got hooked.",
+   "facts": [
+    "X15"
+   ]
+  },
+  {
+   "id": "E01",
+   "say": "So he launches. Product Hunt, the place where new software gets discovered. And you know this part.",
+   "facts": [
+    "X01"
+   ]
+  },
+  {
+   "id": "E02",
+   "say": "Fifteen people.",
+   "facts": [
+    "X01"
+   ]
+  },
+  {
+   "id": "E03",
+   "say": "He pays influencers. Nothing. He pays for ads. Nothing. A few thousand dollars, gone.",
+   "facts": [
+    "X02"
+   ]
+  },
+  {
+   "id": "E04",
+   "say": "And when you're on your own, there's nobody at the next desk to tell you it's fine.",
+   "facts": [
+    "X03"
+   ]
+  },
+  {
+   "id": "E05",
+   "say": "But his three friends were still using it. And then they did something he hadn't asked for. They showed it to other people.",
+   "facts": [
+    "X09"
+   ]
+  },
+  {
+   "id": "F01",
+   "say": "That was the signal he'd been waiting for. So he stopped buying attention, and started talking.",
+   "facts": [
+    "X16"
+   ]
+  },
+  {
+   "id": "F02",
+   "say": "On LinkedIn, almost every day. What he built. What broke. The real numbers.",
+   "facts": [
+    "X16"
+   ]
+  },
+  {
+   "id": "F03",
+   "say": "Then he adds one tiny thing. Post the app you made, and you get free credits to make more.",
+   "facts": [
+    "X16"
+   ]
+  },
+  {
+   "id": "F04",
+   "say": "Think about that. Every person who builds something now shows it to everyone they know. The users are the ads.",
+   "facts": [
+    "X16"
+   ]
+  },
+  {
+   "id": "F05",
+   "say": "He tries Product Hunt again. This time so many people vote that the website decides they must be robots.",
+   "facts": [
+    "X17"
+   ]
+  },
+  {
+   "id": "F06",
+   "say": "Three weeks. Ten THOUSAND users.",
+   "facts": [
+    "X18"
+   ]
+  },
+  {
+   "id": "F07",
+   "say": "He'd made a bet with his girlfriend. If the company makes one and a half million dollars a year by the end of twenty twenty-five, they buy a nice car.",
+   "facts": [
+    "X19"
+   ]
+  },
+  {
+   "id": "F08",
+   "say": "It took four weeks.",
+   "facts": [
+    "X19"
+   ]
+  },
+  {
+   "id": "G01",
+   "say": "Now, there's a catch. Every time one of those people types something, he pays. Real money, to an AI company, for every single request.",
+   "facts": [
+    "X21"
+   ]
+  },
+  {
+   "id": "G02",
+   "say": "So more users doesn't just mean more money. It means a bigger bill. And if each of them costs you more than they pay you, growing just makes it worse.",
+   "facts": [
+    "X21"
+   ]
+  },
+  {
+   "id": "G03",
+   "say": "In May he counts it up. After paying for all of that, he still had a hundred and eighty-nine thousand dollars left. For ONE month.",
+   "facts": [
+    "X21"
+   ]
+  },
+  {
+   "id": "G04",
+   "say": "And he still had no investors. Six employees, and he'd only just hired them.",
+   "facts": [
+    "X22"
+   ]
+  },
+  {
+   "id": "H01",
+   "say": "Back in April, he'd started talking to Wix. The website company. Two hundred and fifty thousand people were using his thing by now, and he knew what came next.",
+   "facts": [
+    "X23",
+    "X18"
+   ]
+  },
+  {
+   "id": "H02",
+   "say": "He could stay small. He could go and raise a mountain of money. Or he could join somebody who already had the crowd.",
+   "facts": [
+    "X26"
+   ]
+  },
+  {
+   "id": "H03",
+   "say": "The way he put it, the scale they needed wasn't something they could grow into on their own.",
+   "facts": [
+    "X26"
+   ]
+  },
+  {
+   "id": "H04",
+   "say": "The papers were signed in June, in the same days that war broke out between Israel and Iran.",
+   "facts": [
+    "X23",
+    "X24"
+   ]
+  },
+  {
+   "id": "H05",
+   "say": "Eighteenth of June, twenty twenty-five. Eighty million dollars, in cash.",
+   "facts": [
+    "X25"
+   ]
+  },
+  {
+   "id": "H06",
+   "say": "And twenty-five million of that was set aside for the people who worked there. Six people, most of them hired weeks before.",
+   "facts": [
+    "X25",
+    "X22"
+   ]
+  },
+  {
+   "id": "I01",
+   "say": "So, did he sell too early?",
+   "facts": [
+    "X27"
+   ]
+  },
+  {
+   "id": "I02",
+   "say": "Look at what happened next. In March twenty twenty-six, Base44 was bringing in a hundred million dollars a year. By November, close to a quarter of a billion.",
+   "facts": [
+    "X27"
+   ]
+  },
+  {
+   "id": "I03",
+   "say": "But that bill never went away. At the start of twenty twenty-six, almost everything it earned went straight back out to run it.",
+   "facts": [
+    "X28"
+   ]
+  },
+  {
+   "id": "I04",
+   "say": "By the autumn, it kept fifty-eight cents of every dollar. That's a big turn, in half a year.",
+   "facts": [
+    "X28"
+   ]
+  },
+  {
+   "id": "I05",
+   "say": "And he wasn't finished getting paid. If it keeps hitting its targets, the price could end up at two hundred and eighty million.",
+   "facts": [
+    "X29"
+   ]
+  },
+  {
+   "id": "I06",
+   "say": "Maybe he'd have made more alone. Maybe the bill would have buried him. Nobody can tell you, and he can't either.",
+   "facts": [
+    "X28",
+    "X29"
+   ]
+  },
+  {
+   "id": "I07",
+   "say": "What we do know is how it started. A website for his girlfriend. Three friends at a kitchen table.",
+   "facts": [
+    "X06",
+    "X09"
+   ]
+  },
+  {
+   "id": "I08",
+   "say": "And fifteen people.",
+   "facts": [
+    "X01"
+   ]
+  },
+  {
+   "id": "S01",
+   "say": "Fifteen people. That's how many signed up when he launched the app he'd built alone.",
+   "facts": [
+    "X01"
+   ]
+  },
+  {
+   "id": "S02",
+   "say": "He bought ads. A few thousand dollars. Nothing.",
+   "facts": [
+    "X02"
+   ]
+  },
+  {
+   "id": "S03",
+   "say": "So he stopped buying ads, and changed one tiny rule. Post what you made with it, and you get free credits.",
+   "facts": [
+    "X16"
+   ]
+  },
+  {
+   "id": "S04",
+   "say": "Suddenly every user was showing it to everyone they knew.",
+   "facts": [
+    "X16"
+   ]
+  },
+  {
+   "id": "S05",
+   "say": "Ten thousand people, in three weeks.",
+   "facts": [
+    "X18"
+   ]
+  },
+  {
+   "id": "S06",
+   "say": "Six months after he started, Wix bought it. Eighty million dollars, in cash.",
+   "facts": [
+    "X25"
+   ]
+  },
+  {
+   "id": "S07",
+   "say": "No investors. And until the last few weeks, the whole company was one man.",
+   "facts": [
+    "X22",
+    "X30"
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "X01",
+   "claim": "His first launch, on Product Hunt, failed: about 15 users signed up.",
+   "quote": "The first one failed. Got maybe 15 users.",
+   "date": "2025",
+   "page_date": "",
+   "source": "reputable"
+  },
+  {
+   "id": "X02",
+   "claim": "Paid ads and influencer marketing did not work; he spent a few thousand dollars with no real return.",
+   "quote": "Influencer marketing didn't work. Paid ads didn't work. I spent a few thousand dollars with no real return.",
+   "date": "2025",
+   "page_date": "",
+   "source": "reputable"
+  },
+  {
+   "id": "X03",
+   "claim": "He described waking up alone and asking whether it was worth it.",
+   "quote": "when you're just alone, like you can wake up one day and say, \"Is it really worth it or not?\"",
+   "date": "2025",
+   "page_date": "",
+   "source": "reputable"
+  },
+  {
+   "id": "X04",
+   "claim": "His previous company, Explorium, raised over $130 million; he disliked managing sales and HR and preferred building products.",
+   "quote": "",
+   "date": "2025",
+   "page_date": "",
+   "source": "reputable"
+  },
+  {
+   "id": "X05",
+   "claim": "He served in the army reserves for over a year from October 7, 2023, then decided to build a product from scratch.",
+   "quote": "build a product from scratch",
+   "date": "2025-06-18",
+   "page_date": "2025-06-18",
+   "source": "reputable"
+  },
+  {
+   "id": "X06",
+   "claim": "He was helping his girlfriend, an artist, make a website with an ordinary website builder and found it frustrating.",
+   "quote": "",
+   "date": "2025",
+   "page_date": "",
+   "source": "reputable"
+  },
+  {
+   "id": "X07",
+   "claim": "He volunteered with the Israeli Scouts, who had no developers and were quoted close to $1 million by agencies for the systems they needed.",
+   "quote": "",
+   "date": "2025",
+   "page_date": "",
+   "source": "reputable"
+  },
+  {
+   "id": "X08",
+   "claim": "Both times he thought a language model should be able to build this.",
+   "quote": "LLMs should be able to build this.",
+   "date": "2025",
+   "page_date": "",
+   "source": "reputable"
+  },
+  {
+   "id": "X09",
+   "claim": "He started with three close friends, met them every other day to build projects, and when a project failed he built the missing feature.",
+   "quote": "I started with three users, really close friends",
+   "date": "2025",
+   "page_date": "",
+   "source": "reputable"
+  },
+  {
+   "id": "X10",
+   "claim": "His first 10 users were friends; he sat with them, watched what broke and fixed it on the spot.",
+   "quote": "I begged friends to use it. Literally sat with them while they used the tool, watched what broke, then fixed it on the spot.",
+   "date": "2025",
+   "page_date": "",
+   "source": "reputable"
+  },
+  {
+   "id": "X11",
+   "claim": "Every app gets a database, user accounts, integrations and analytics built in; users never handle API keys.",
+   "quote": "",
+   "date": "2025",
+   "page_date": "",
+   "source": "reputable"
+  },
+  {
+   "id": "X12",
+   "claim": "Stack: Python backend, MongoDB, hosted on Render, everything in one code repository.",
+   "quote": "",
+   "date": "2025",
+   "page_date": "",
+   "source": "reputable"
+  },
+  {
+   "id": "X13",
+   "claim": "Different AI models for different jobs: Claude for the interface, Gemini for the logic.",
+   "quote": "",
+   "date": "2025",
+   "page_date": "",
+   "source": "reputable"
+  },
+  {
+   "id": "X14",
+   "claim": "He said he had not written any front-end code by hand for three months; AI wrote it.",
+   "quote": "",
+   "date": "2025",
+   "page_date": "",
+   "source": "reputable"
+  },
+  {
+   "id": "X15",
+   "claim": "He removed the preview step before building, so people saw their app appear sooner.",
+   "quote": "",
+   "date": "2025",
+   "page_date": "",
+   "source": "reputable"
+  },
+  {
+   "id": "X16",
+   "claim": "The most effective growth was building in public on LinkedIn, plus extra credits for users who posted what they had built: a viral loop.",
+   "quote": "",
+   "date": "2025",
+   "page_date": "",
+   "source": "reputable"
+  },
+  {
+   "id": "X17",
+   "claim": "The second Product Hunt launch got so many upvotes that the site took them for bots.",
+   "quote": "The second one broke their algorithm because it got so many upvotes, it thought we were bots.",
+   "date": "2025",
+   "page_date": "",
+   "source": "reputable"
+  },
+  {
+   "id": "X18",
+   "claim": "10,000 users in the first three weeks; 250,000 users within six months.",
+   "quote": "",
+   "date": "2025-06-18",
+   "page_date": "2025-06-18",
+   "source": "reputable"
+  },
+  {
+   "id": "X19",
+   "claim": "He told his girlfriend that if they hit $1.5 million a year by the end of 2025 they would get a nice car. They hit it in four weeks.",
+   "quote": "If we hit $1.5M ARR by the end of 2025, we'll get a nice car. We hit that in four weeks.",
+   "date": "2025",
+   "page_date": "",
+   "source": "reputable"
+  },
+  {
+   "id": "X20",
+   "claim": "By March 2025 he had invested 30,000 shekels of his own money, about $8,000, and the product was already profitable.",
+   "quote": "",
+   "date": "2025-06-18",
+   "page_date": "2025-06-18",
+   "source": "reputable"
+  },
+  {
+   "id": "X21",
+   "claim": "The cost of the AI models was high, yet profit in May 2025 was $189,000 after paying for them.",
+   "quote": "",
+   "date": "2025-06-18",
+   "page_date": "2025-06-18",
+   "source": "reputable"
+  },
+  {
+   "id": "X22",
+   "claim": "Base44 never raised money. It had six employees, all hired in May 2025.",
+   "quote": "",
+   "date": "2025-06-18",
+   "page_date": "2025-06-18",
+   "source": "reputable"
+  },
+  {
+   "id": "X23",
+   "claim": "The talks with Wix started in April 2025 and by June they were signing.",
+   "quote": "We started talking in April, and by June, we were already signing the documents.",
+   "date": "2026",
+   "page_date": "",
+   "source": "reputable"
+  },
+  {
+   "id": "X24",
+   "claim": "The deal was signed while war broke out between Israel and Iran.",
+   "quote": "The story of signing the $80M acquisition deal while war broke out with Iran",
+   "date": "2025-07-06",
+   "page_date": "2025-07-06",
+   "source": "reputable"
+  },
+  {
+   "id": "X25",
+   "claim": "Wix bought Base44 for $80 million in cash, announced on 18 June 2025; $25 million of it went to the employees as a retention bonus.",
+   "quote": "",
+   "date": "2025-06-18",
+   "page_date": "2025-06-18",
+   "source": "reputable"
+  },
+  {
+   "id": "X26",
+   "claim": "He said the scale they needed was not something they could grow into alone.",
+   "quote": "the scale and volume we need is not something we can organically grow into",
+   "date": "2025-06-18",
+   "page_date": "2025-06-18",
+   "source": "reputable"
+  },
+  {
+   "id": "X27",
+   "claim": "Base44's yearly recurring revenue: $100 million in March 2026, about $150 million in May, $200 million in August, close to $250 million in November 2026.",
+   "quote": "",
+   "date": "2026-11",
+   "page_date": "2026-11",
+   "source": "reputable"
+  },
+  {
+   "id": "X28",
+   "claim": "Base44's gross margin was near zero in the first quarter of 2026 and 58% in the third quarter.",
+   "quote": "",
+   "date": "2026-11-10",
+   "page_date": "2026-11-10",
+   "source": "reputable"
+  },
+  {
+   "id": "X29",
+   "claim": "Extra payments tied to revenue targets could bring the total price to as much as $280 million.",
+   "quote": "",
+   "date": "2026-11",
+   "page_date": "2026-11",
+   "source": "reputable"
+  },
+  {
+   "id": "X30",
+   "claim": "He was the only person in the company until about six weeks before the sale.",
+   "quote": "",
+   "date": "2025",
+   "page_date": "",
+   "source": "reputable"
+  }
+ ],
+ "wrong": {
+  "A03": "some mornings",
+  "C01": "no office",
+  "C04": "before he goes home",
+  "F02": "almost every day",
+  "G03": "counts it up in May",
+  "H01": "knew what came next",
+  "H04": "in the same days",
+  "I07": "kitchen"
+ }
+}

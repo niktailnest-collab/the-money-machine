@@ -89,6 +89,52 @@ FALLBACK_SEARCHES = ["solo founder AI app revenue interview", "AI startup bootst
 FALLBACK_HN = ["AI revenue solo", "Show HN AI made", "my AI SaaS MRR"]
 
 
+WEIGHTS = dict(evidence=3, how=2, arc=2, money=2, fresh=1, curiosity=2)
+PASS_MARK = 5.5
+
+
+def compare(tl, items):
+    """The stories side by side (docs/skills/CHOOSE_THE_STORY.md): the AI gives marks with reasons, the sums and the evidence count
+    are ours. Best first; what stays under PASS_MARK is kept with its mark but never started by itself."""
+    from studio.audit import guide
+    if not tl:
+        return tl
+    for t in tl:  # who else writes about this person? (independent pages, content farms don't count)
+        try:
+            more = search.search(f"{t['name']} {t.get('product', '')} interview revenue", 8)
+        except Exception:  # noqa: BLE001
+            more = []
+        hits = [m for m in more + items if any(squash(p) in squash(f"{m['title']} {m.get('snippet', '')}") for p in person_names(t["name"]))
+                and not FARMS.search(m["url"])]
+        t["pages"] = list({m["url"]: f"{m['title'][:110]} | {m['url']} | {m.get('snippet', '')[:240]}" for m in hits}.values())[:8]
+        t["sites"] = len({re.sub(r"^(www|m|blog)\.", "", re.sub(r"^https?://([^/]+).*", r"\1", m["url"])) for m in hits})
+        time.sleep(1)
+    try:
+        r = ai.generate(f"""{guide('CHOOSE_THE_STORY')}
+
+THE STORIES (what the search really found about each):
+{json.dumps([{k: t.get(k) for k in ("name", "product", "hook", "pages")} for t in tl], ensure_ascii=False)}
+
+Compare them with each other; use the whole scale; the same mark for everybody helps nobody.
+Return JSON: {{"stories":[{{"name":"...","evidence":0-10,"how":0-10,"arc":0-10,"money":0-10,"fresh":0-10,"curiosity":0-10,"why":"one sentence: what makes it the best or not","worry":"the biggest risk, one sentence"}}]}}""",
+                        want_json=True, strong=True, max_tokens=4000, temperature=0)
+        marks = {squash(x.get("name", "")): x for x in r.get("stories") or [] if isinstance(x, dict)}
+    except Exception as e:  # noqa: BLE001 (no good AI free: the order stays, nobody gets a mark)
+        print(f"[research] the stories weren't compared ({type(e).__name__})", flush=True)
+        marks = {}
+    for t in tl:
+        x = marks.get(squash(t["name"]))
+        pages = t.pop("pages")
+        t["urls"] = list(dict.fromkeys(t["urls"] + [p.split(" | ")[1] for p in pages if " | http" in p]))[:6]
+        if not x:
+            continue
+        m = {k: max(0.0, min(10.0, float(x.get(k) or 0))) for k in WEIGHTS}
+        m["evidence"] = min(m["evidence"], {0: 1, 1: 4, 2: 7}.get(t["sites"], 10))  # (one site alone never proves a story)
+        t.update(marks=m, score=round(sum(m[k] * w for k, w in WEIGHTS.items()) / sum(WEIGHTS.values()), 1), verdict=str(x.get("why") or "")[:240], worry=str(x.get("worry") or "")[:240])
+        print(f"[research] {t['name']}: {t['score']} from {t['sites']} site(s). {t['verdict']} Worry: {t['worry']}", flush=True)
+    return sorted(tl, key=lambda t: -t.get("score", PASS_MARK))
+
+
 def topics(n=8):
     from studio import people
     # (20 Dec 2026) everyone already told, being made, said no to, or stopped and still cooling down - matched
@@ -153,7 +199,7 @@ def topics(n=8):
             keep.append(t)
         elif not ok:
             print(f"[research] skipped {t['name']}: {why}", flush=True)
-    tl = keep
+    tl = compare(keep, items)
     data = {"made": datetime.date.today().isoformat(), "ai": ai.last_model, "topics": tl}
     os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
     json.dump(data, open(os.path.join(ROOT, "data", "topics.json"), "w"), indent=1, ensure_ascii=False)
@@ -549,6 +595,17 @@ def coverage(res):
     if sum(1 for c in res["claims"] if c["source"] == "primary") < 15:
         gaps.append("too few facts from their own words (fewer than 15 primary facts)")
     return gaps
+
+
+SOFT = ("who they were before", "at least one real setback", "where they are now")
+
+
+def good_enough(res):
+    """A 6-9 minute documentary doesn't need everything: one softer gap is fine when the rest is rich (the writer then simply
+    doesn't tell that part, or says that a figure is old). The money and how it was built are never optional."""
+    gaps = res.get("gaps") or []
+    strong = sum(1 for c in res.get("claims") or [] if c.get("strong"))
+    return not gaps or (len(gaps) == 1 and gaps[0].startswith(SOFT) and strong >= 60)
 
 
 GAP_QUERIES = {

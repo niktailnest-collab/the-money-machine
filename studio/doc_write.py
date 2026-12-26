@@ -14,6 +14,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from studio import ai  # noqa: E402
+from studio import audit  # noqa: E402
 from studio import doc as D  # noqa: E402
 
 EX = os.path.join(ROOT, "studio", "examples", "doc_example.json")
@@ -294,6 +295,8 @@ def main(slug, notes="", parts=""):
             old.update(promise=str(r.get("promise") or old["promise"]), recap=[str(x) for x in r.get("recap") or old["recap"]][:4])
         else:
             pack(R, F, old, pages, les, notes, parts, fx)
+            if "short" in parts:
+                checked(slug, [old["short"]["lines"]], fx)
         finish(slug, old, R, None, les)
         return
     P = json.load(open(pp, encoding="utf-8")) if os.path.exists(pp) else {}
@@ -384,8 +387,25 @@ def main(slug, notes="", parts=""):
         for k in sorted(todo or {0: "make the opening more surprising and more human"}):
             if 0 <= k < len(O["chapters"]):
                 write(k, todo.get(k, "") or "make it livelier")
+    checked(slug, [c["lines"] for c in doc["chapters"]], fx, P, keep)  # (the lists in P["chapters"] are the same ones)
     pack(R, F, doc, pages, les, notes, ["short", "title", "thumb"], fx)
+    checked(slug, [doc["short"]["lines"]], fx, P, keep)
     finish(slug, doc, R, J, les)
+
+
+def checked(slug, groups, fx, P=None, keep=None):
+    """The source check (studio/audit.py): every line against the exact words it is based on. What it changed is kept in audit.json."""
+    done = [x for g in groups for x in g if x.get("checked") == D.key(x["say"])]
+    log = audit.clean(groups, fx)
+    for g in groups:  # the ids stay in order after a line was dropped
+        for i, x in enumerate(g):
+            x["id"] = f"{x['id'][0]}{i + 1:02d}"
+    if P is not None:
+        P["audit"] = (P.get("audit") or []) + log
+        keep()
+        log = P["audit"]
+    D.save(slug, "audit.json", log)
+    print(f"[writer] source check: {sum(len(g) for g in groups) - len(done)} lines checked, {len(log)} changed or dropped", flush=True)
 
 
 def pack(R, F, doc, pages, les, notes, parts, fx):

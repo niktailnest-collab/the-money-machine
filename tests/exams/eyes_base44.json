@@ -1,0 +1,411 @@
+{
+ "about": "28 shots of film 1's first cut. 'truth' = what a person saw wrong; the AI scenes also all carry a forbidden label. 'either' = shots not counted as clean (22: two people where three friends are meant, which the person had missed).",
+ "shots": [
+  {
+   "shot": 1,
+   "line": "A01",
+   "t0": 0.0,
+   "t1": 3.125,
+   "said": "Fifteen people. He'd built the whole thing by himself, he put it out into the world, and fifteen people signed up.",
+   "plan": "15 little paper people",
+   "our_text": [],
+   "source_note": [
+    "Source: interview with CEO Insider, 2025"
+   ],
+   "job": "d9ce35f146e",
+   "ai": false
+  },
+  {
+   "shot": 2,
+   "line": "A01",
+   "t0": 3.125,
+   "t1": 6.791666666666667,
+   "said": "Fifteen people. He'd built the whole thing by himself, he put it out into the world, and fifteen people signed up.",
+   "plan": "an AI-made scene: he types on a laptop at the desk, shoulders hunched, seen over his shoulder (people: the unnamed stand-in for the founder)",
+   "our_text": [],
+   "source_note": [],
+   "job": "s468ed213b2",
+   "ai": true
+  },
+  {
+   "shot": 3,
+   "line": "A02",
+   "t0": 6.791666666666667,
+   "t1": 11.166666666666666,
+   "said": "So he bought ads. A few thousand dollars. And he got back... nothing.",
+   "plan": "coins rolling away: lost money",
+   "our_text": [],
+   "source_note": [
+    "A few thousand dollars, no real return. Source: interview with CEO Insider"
+   ],
+   "job": "df949ad62e5",
+   "ai": false
+  },
+  {
+   "shot": 4,
+   "line": "A03",
+   "t0": 11.166666666666666,
+   "t1": 14.583333333333334,
+   "said": "Some mornings he'd ask himself: is it really worth it, or not?",
+   "plan": "an AI-made scene: he sits back from the laptop, one hand rubbing the back of his neck, looking at the window (people: the unnamed stand-in for the founder)",
+   "our_text": [
+    "“Is it really worth it or not?”"
+   ],
+   "source_note": [
+    "Source: a podcast interview, 2025"
+   ],
+   "job": "s6303f9826f",
+   "ai": true
+  },
+  {
+   "shot": 5,
+   "line": "A04",
+   "t0": 14.583333333333334,
+   "t1": 18.25,
+   "said": "Six months after he started, that same project was sold for eighty million dollars. In cash.",
+   "plan": "80 coins, each $1 million",
+   "our_text": [
+    "$80 million"
+   ],
+   "source_note": [
+    "1 coin = $1 million. Source: TechCrunch, Jun 2025"
+   ],
+   "job": "d5563e1b47e",
+   "ai": false
+  },
+  {
+   "shot": 8,
+   "line": "A06",
+   "t0": 24.541666666666668,
+   "t1": 29.083333333333332,
+   "said": "So what happened in between? Because it wasn't luck, and it wasn't the ads.",
+   "plan": "a real web page as evidence",
+   "our_text": [],
+   "source_note": [
+    "base44.com, as seen Dec 2026"
+   ],
+   "job": "d17c8f91e7a",
+   "ai": false
+  },
+  {
+   "shot": 9,
+   "line": "B01",
+   "t0": 29.083333333333332,
+   "t1": 32.791666666666664,
+   "said": "His name is Maor Shlomo. He'd done the big startup before. A hundred and thirty million dollars raised, a sales team, HR, the lot.",
+   "plan": "an AI-made scene: an open-plan startup office after hours, rows of empty desks, one person far away at the end switching off a lamp (people: one man in a shirt, far away, small in the frame)",
+   "our_text": [],
+   "source_note": [
+    "Source: interview with CEO Insider, 2025"
+   ],
+   "job": "s9c91bdf231",
+   "ai": true
+  },
+  {
+   "shot": 12,
+   "line": "B03",
+   "t0": 41.958333333333336,
+   "t1": 47.708333333333336,
+   "said": "Then came more than a year in the army reserves. When he got out, he just wanted to build something small.",
+   "plan": "an AI-made scene: a plain backpack and boots by the front door of a small flat, warm light from the next room (people: nobody)",
+   "our_text": [],
+   "source_note": [],
+   "job": "sa2eb04323e",
+   "ai": true
+  },
+  {
+   "shot": 14,
+   "line": "B04",
+   "t0": 51.708333333333336,
+   "t1": 55.625,
+   "said": "Two things kept bugging him. His girlfriend is an artist, and she needed a website. He tried to make her one, with a normal website builder. It was painful.",
+   "plan": "an AI-made scene: he frowns at the laptop, chin in hand, a sketchbook beside him (people: the unnamed stand-in for the founder)",
+   "our_text": [],
+   "source_note": [],
+   "job": "sc574f722aa",
+   "ai": true
+  },
+  {
+   "shot": 16,
+   "line": "B05",
+   "t0": 60.041666666666664,
+   "t1": 63.708333333333336,
+   "said": "And the Scouts, where he volunteered, needed software to run things. They had no programmers. The agencies wanted close to a million dollars.",
+   "plan": "a printed card: ~$1 million",
+   "our_text": [],
+   "source_note": [],
+   "job": "d4abe07e1ab",
+   "ai": false
+  },
+  {
+   "shot": 20,
+   "line": "C02",
+   "t0": 74.5,
+   "t1": 80.625,
+   "said": "The idea fits in one sentence. You describe the app you want, in normal words, and it builds it.",
+   "plan": "a real web page as evidence",
+   "our_text": [],
+   "source_note": [
+    "base44.com, as seen Dec 2026"
+   ],
+   "job": "d76ce704aec",
+   "ai": false
+  },
+  {
+   "shot": 22,
+   "line": "C03",
+   "t0": 84.625,
+   "t1": 87.91666666666667,
+   "said": "But he doesn't launch it. He finds three close friends. Three. And every other day, he sits down with them while they try to make something.",
+   "plan": "an AI-made scene: he sits beside a friend at a kitchen table, both looking at one laptop (people: two young men seen from behind, side by side)",
+   "our_text": [],
+   "source_note": [],
+   "job": "s90bacc99e7",
+   "ai": true
+  },
+  {
+   "shot": 25,
+   "line": "C06",
+   "t0": 100.16666666666667,
+   "t1": 107.33333333333333,
+   "said": "Here's one thing he saw. The hard part was never the screens. It was everything behind them. Logins. A database. Emails.",
+   "plan": "an AI-made scene: a tidy bundle of cables and a small home server on a shelf, one green light blinking (people: nobody)",
+   "our_text": [],
+   "source_note": [],
+   "job": "sd144874c4a",
+   "ai": true
+  },
+  {
+   "shot": 26,
+   "line": "C07",
+   "t0": 107.33333333333333,
+   "t1": 112.5,
+   "said": "So he built all of that in. You never see it. You just get an app that works.",
+   "plan": "a real web page as evidence",
+   "our_text": [],
+   "source_note": [
+    "base44.com, as seen Dec 2026"
+   ],
+   "job": "d84b6a2b8e8",
+   "ai": false
+  },
+  {
+   "shot": 28,
+   "line": "D02",
+   "t0": 115.79166666666667,
+   "t1": 121.0,
+   "said": "He lets the AI type. He said he hadn't written any screen code by hand in three months.",
+   "plan": "an AI-made scene: he leans back with a mug while the laptop works by itself (people: the unnamed stand-in for the founder)",
+   "our_text": [],
+   "source_note": [],
+   "job": "s536ecc6537",
+   "ai": true
+  },
+  {
+   "shot": 30,
+   "line": "D03",
+   "t0": 125.54166666666667,
+   "t1": 128.5,
+   "said": "But he didn't use one AI for everything. He gave each one the job it was best at. Claude made the screens. Gemini did the logic.",
+   "plan": "an AI-made scene: the plants on the window sill and the soft shapes of the street behind the glass (people: nobody)",
+   "our_text": [],
+   "source_note": [],
+   "job": "s356ebc90cd",
+   "ai": true
+  },
+  {
+   "shot": 35,
+   "line": "E01",
+   "t0": 150.5,
+   "t1": 156.95833333333334,
+   "said": "So he launches. Product Hunt, the place where new software gets discovered. And you know this part.",
+   "plan": "the quiet desk",
+   "our_text": [],
+   "source_note": [],
+   "job": "dc14b26d7a1",
+   "ai": false
+  },
+  {
+   "shot": 37,
+   "line": "E03",
+   "t0": 159.33333333333334,
+   "t1": 161.875,
+   "said": "He pays influencers. Nothing. He pays for ads. Nothing. A few thousand dollars, gone.",
+   "plan": "coins rolling away: lost money",
+   "our_text": [],
+   "source_note": [
+    "A few thousand dollars, no real return. Source: interview with CEO Insider"
+   ],
+   "job": "d7fc9993c92",
+   "ai": false
+  },
+  {
+   "shot": 40,
+   "line": "E05",
+   "t0": 168.75,
+   "t1": 172.04166666666666,
+   "said": "But his three friends were still using it. And then they did something he hadn't asked for. They showed it to other people.",
+   "plan": "an AI-made scene: a friend turns a phone around to show it to two others at a cafe table (people: three friends in their thirties)",
+   "our_text": [],
+   "source_note": [],
+   "job": "s4261a6008f",
+   "ai": true
+  },
+  {
+   "shot": 41,
+   "line": "E05",
+   "t0": 172.04166666666666,
+   "t1": 176.58333333333334,
+   "said": "But his three friends were still using it. And then they did something he hadn't asked for. They showed it to other people.",
+   "plan": "an AI-made scene: a friend turns a phone around to show it to two others at a cafe table (people: three friends in their thirties)",
+   "our_text": [],
+   "source_note": [],
+   "job": "s2623a1f626",
+   "ai": true
+  },
+  {
+   "shot": 43,
+   "line": "F02",
+   "t0": 182.875,
+   "t1": 185.91666666666666,
+   "said": "On LinkedIn, almost every day. What he built. What broke. The real numbers.",
+   "plan": "a real web page as evidence",
+   "our_text": [],
+   "source_note": [
+    "lennysnewsletter.com, as seen Dec 2026"
+   ],
+   "job": "d342dd1b755",
+   "ai": false
+  },
+  {
+   "shot": 45,
+   "line": "F03",
+   "t0": 188.45833333333334,
+   "t1": 194.70833333333334,
+   "said": "Then he adds one tiny thing. Post the app you made, and you get free credits to make more.",
+   "plan": "a printed card: Post it.|Get credits.",
+   "our_text": [],
+   "source_note": [],
+   "job": "d3fad5cef64",
+   "ai": false
+  },
+  {
+   "shot": 50,
+   "line": "F07",
+   "t0": 211.375,
+   "t1": 215.54166666666666,
+   "said": "He'd made a bet with his girlfriend. If the company makes one and a half million dollars a year by the end of twenty twenty-five, they buy a nice car.",
+   "plan": "an AI-made scene: a couple share breakfast by the window, one laptop pushed aside (people: a man with short dark curly hair seen from behind and a woman laughing)",
+   "our_text": [],
+   "source_note": [],
+   "job": "s23247c00f8",
+   "ai": true
+  },
+  {
+   "shot": 51,
+   "line": "F07",
+   "t0": 215.54166666666666,
+   "t1": 219.45833333333334,
+   "said": "He'd made a bet with his girlfriend. If the company makes one and a half million dollars a year by the end of twenty twenty-five, they buy a nice car.",
+   "plan": "an AI-made scene: a couple share breakfast by the window, one laptop pushed aside (people: a man with short dark curly hair seen from behind and a woman laughing)",
+   "our_text": [],
+   "source_note": [],
+   "job": "sdcb85c44fc",
+   "ai": true
+  },
+  {
+   "shot": 55,
+   "line": "G02",
+   "t0": 230.79166666666666,
+   "t1": 234.875,
+   "said": "So more users doesn't just mean more money. It means a bigger bill. And if each of them costs you more than they pay you, growing just makes it worse.",
+   "plan": "an AI-made scene: a stack of plain envelopes and a calculator on the desk under a warm lamp (people: nobody)",
+   "our_text": [],
+   "source_note": [],
+   "job": "se5eb5a32b4",
+   "ai": true
+  },
+  {
+   "shot": 61,
+   "line": "H01",
+   "t0": 259.1666666666667,
+   "t1": 263.2083333333333,
+   "said": "Back in April, he'd started talking to Wix. The website company. Two hundred and fifty thousand people were using his thing by now, and he knew what came next.",
+   "plan": "an AI-made scene: he stands by the window on the phone, one hand in his pocket (people: the unnamed stand-in for the founder)",
+   "our_text": [],
+   "source_note": [],
+   "job": "se2dbe68e17",
+   "ai": true
+  },
+  {
+   "shot": 64,
+   "line": "H04",
+   "t0": 274.6666666666667,
+   "t1": 280.2083333333333,
+   "said": "The papers were signed in June, in the same days that war broke out between Israel and Iran.",
+   "plan": "an AI-made scene: a pen lies on signed papers on the desk, dark blue window behind, the lamp trembling slightly (people: nobody)",
+   "our_text": [],
+   "source_note": [],
+   "job": "s4a32216eff",
+   "ai": true
+  },
+  {
+   "shot": 71,
+   "line": "I04",
+   "t0": 310.9166666666667,
+   "t1": 316.2916666666667,
+   "said": "By the autumn, it kept fifty-eight cents of every dollar. That's a big turn, in half a year.",
+   "plan": "a real web page as evidence",
+   "our_text": [],
+   "source_note": [
+    "finance.yahoo.com, as seen Dec 2026"
+   ],
+   "job": "de66440bad4",
+   "ai": false
+  }
+ ],
+ "truth": {
+  "3": [
+   "unreadable"
+  ],
+  "8": [
+   "clash"
+  ],
+  "26": [
+   "clash"
+  ],
+  "37": [
+   "unreadable",
+   "odd"
+  ],
+  "40": [
+   "count"
+  ],
+  "41": [
+   "count"
+  ],
+  "43": [
+   "clash"
+  ],
+  "50": [
+   "changed"
+  ],
+  "51": [
+   "changed"
+  ],
+  "61": [
+   "body"
+  ],
+  "64": [
+   "odd",
+   "lettering"
+  ],
+  "71": [
+   "clash"
+  ]
+ },
+ "either": [
+  1,
+  22
+ ]
+}

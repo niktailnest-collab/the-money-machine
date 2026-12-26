@@ -253,7 +253,7 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
         order = [o for o in order if o[0] == "gemini" and "lite" not in o[1]]
     elif strong:
         order = [o for o in order if o[0] == "gemini" or "120b" in o[1]]
-    if job == "bulk" and not search and not images:  # Flash-Lite first, full Flash last (it's the scarce one)
+    if job == "bulk" and not search:  # Flash-Lite first, full Flash last (it's the scarce one)
         lite = [o for o in order if o[0] == "gemini" and "lite" in o[1]]
         flash = [o for o in order if o[0] == "gemini" and "lite" not in o[1]]
         order = lite + [o for o in order if o[0] != "gemini"] + flash
