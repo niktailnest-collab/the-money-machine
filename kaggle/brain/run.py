@@ -113,7 +113,9 @@ def main():
             for f in ("doc.json", "storyboard.json", "script.md", "doc_log.json", "doc_progress.json", "audit.json", "audit_short.json"):
                 p = f"{R}/episodes/{EPISODE}/{f}"
                 if os.path.exists(p) and os.path.getmtime(p) > t1:  # (only what was written now: an old script never comes back as a new one)
-                    shutil.copy(f"{R}/episodes/{EPISODE}/{f}", f"{OUT}/episode/{f}")
+                    shutil.copy(p, f"{OUT}/episode/{f}")
+            if os.path.exists(f"{R}/data/craft.json"):  # (what it learned while writing)
+                shutil.copy(f"{R}/data/craft.json", f"{OUT}/episode/craft.json")
         elif t == "watch":
             res = {}
             film = json.load(open(f"{R}/episodes/{EPISODE}/storyboard.json"))["film"]

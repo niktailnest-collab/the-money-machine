@@ -481,6 +481,10 @@ def take_draft(st, slug):
                         os.makedirs(os.path.join(ROOT, "episodes", slug), exist_ok=True)
                         open(os.path.join(ROOT, "episodes", slug, f), "wb").write(data)
                         got.append(f)
+                if "out/episode/craft.json" in names and "doc_log.json" in got:
+                    data = z.read("out/episode/craft.json")
+                    json.loads(data)
+                    open(os.path.join(ROOT, "data", "craft.json"), "wb").write(data)
         except (OSError, KeyError, ValueError, TypeError, zipfile.BadZipFile, subprocess.SubprocessError, RuntimeError) as e:
             print(f"[conductor] {slug}: the draft from {tag} couldn't be read ({type(e).__name__})", flush=True)
     if got:

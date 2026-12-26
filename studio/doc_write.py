@@ -19,6 +19,7 @@ sys.path.insert(0, ROOT)
 from studio import ai  # noqa: E402
 from studio import audit  # noqa: E402
 from studio import doc as D  # noqa: E402
+from studio import craft  # noqa: E402
 from studio import looks  # noqa: E402
 
 STORY = False  # films of the story engine (reel/): its director chooses the pictures from the finished words. The writer only marks evidence and human moments
@@ -188,8 +189,25 @@ def evidence(doc, pages, most=7):
     return have
 
 
-def example():
+def best_chapters(slug="", n=3):
+    """Finished chapters to learn the sound from: from the films the owner published, the last ones first, each time others. Until there are
+    enough of them, the house example fills up."""
+    out = []
+    for p in glob.glob(os.path.join(ROOT, "episodes", "*", "upload.json")):
+        q = os.path.join(os.path.dirname(p), "doc.json")
+        if os.path.exists(q) and json.load(open(p, encoding="utf-8")).get("film_id"):
+            d = json.load(open(q, encoding="utf-8"))
+            if d.get("slug") != slug and len(d.get("chapters") or []) > 2:
+                out.append((str(d.get("written") or ""), d["chapters"]))
+    out = [c for _, c in sorted(out, key=lambda x: x[0], reverse=True)][:3]
+    k = sum(map(ord, slug))
+    return [c[0] if i == 0 else c[1 + (k + i) % (len(c) - 1)] for i, c in enumerate(out)][:n] if len(out) >= 3 else []
+
+
+def example(slug=""):
     e = json.load(open(EX, encoding="utf-8"))
+    own = best_chapters(slug) if STORY else []
+    e["chapters"] = own + e["chapters"][:3 - len(own)]
     keep = lambda ln: {k: v for k, v in ln.items() if k in ("say", "act", "facts")} if STORY else {k: v for k, v in ln.items() if k != "id"}  # noqa: E731
     return "\n".join(json.dumps({"title": ch["title"], "time": ch["time"], "mood": ch["mood"], "lines": [keep(ln) for ln in ch["lines"]]},
                                 ensure_ascii=False) for ch in e["chapters"][:3])
@@ -204,7 +222,7 @@ def learned():
             rule = " ".join(x for x in (strategist.notes("writer"), strategist.notes("title")) if x)
             p = os.path.join(ROOT, "data", "short_lessons.json")
             own = " | ".join(str(x) for x in json.load(open(p, encoding="utf-8"))[-6:]) if os.path.exists(p) else ""
-            return dict(text=" ".join(x for x in (seen, rule) if x)[:2600], short=" ".join(x for x in (own, strategist.notes("short")) if x)[:1200], rules=strategist.shown_ids())
+            return dict(text=" ".join(x for x in (craft.notes(), seen, rule) if x)[:3400], short=" ".join(x for x in (own, strategist.notes("short")) if x)[:1200], rules=strategist.shown_ids())
         except Exception as e:
             print(f"[writer] nothing learned could be read ({type(e).__name__})", flush=True)
             return dict(text="", short="", rules=[])
@@ -228,7 +246,7 @@ NOT KNOWN (never fill these with guesses; where it matters, the film says that n
 
 {HOUSE}
 
-WHAT OUR VIEWERS TAUGHT US: {les['text'] or 'nothing yet'}
+WHAT WE LEARNED: {les['text'] or 'nothing yet'}
 {f'THE OWNER ASKS: {notes}' if notes else ''}
 The product's site is one of: {', '.join(hosts)}
 
@@ -271,10 +289,10 @@ WHAT HAS BEEN SAID SO FAR (don't repeat facts, jokes or phrases):
 {pictures()}
 REAL PAGES: {json.dumps([{k: p[k] for k in ("ref", "url", "about")} for p in pages], ensure_ascii=False)}
 
-{f'WHAT OUR VIEWERS TAUGHT US: {les["text"][:900]}' if les['text'] else ''}
+{f'WHAT WE LEARNED: {les["text"][:2400]}' if les['text'] else ''}
 {f'THE OWNER ASKS: {notes}' if notes else ''}
 EXAMPLES of finished chapters (another film; copy their rhythm, plainness and care, never their content):
-{example()}
+{example(O.get('slug', ''))}
 {f'YOUR LAST VERSION HAD THESE PROBLEMS, fix all of them: {trouble}' if trouble else ''}
 "act" tells the narrator how to say the line (feeling and pace, 3 to 10 words), changing from line to line. Lines have 3 to 32 words; split long thoughts. The plan guessed about {c.get('words') or 130} words for this chapter: use fewer if it is said, more if a beginner would otherwise not understand it.
 Return JSON: {{"lines":[{form()}]}}""")
@@ -651,6 +669,7 @@ def main(slug, notes="", parts=""):
         O["chapters"] = ch
         can = looks.choice(ROOT, slug)
         O["look"] = next((k for k in can if str(O.get("look") or "").strip().lower().startswith(k)), next(iter(can)))
+        O["slug"] = slug
         P.update(outline=O, chapters={}, rounds=0)
         keep()
     O = P["outline"]
@@ -700,6 +719,8 @@ def main(slug, notes="", parts=""):
         if not J:
             J = settle(judge(doc, F), doc, fx)
             J["ok"] = passes(J)
+            P.setdefault("first", J)
+            P["objections"] = ((P.get("objections") or []) + [str(w.get("why")) for w in J["weak"]] + [f"unsupported: {x}" for x in J["wrong"]] + [f"left out: {x}" for x in J["missing"]])[-24:]
             P.update(judge=J, judged=D.key([ln["say"] for ln in D.lines(doc)]))
             if average(J) - len(J["wrong"]) > (P.get("best") or {}).get("mark", -99):  # (a new version isn't always a better one)
                 P["best"] = dict(mark=average(J) - len(J["wrong"]), chapters=json.loads(json.dumps(P["chapters"])), judge=J)
@@ -734,6 +755,19 @@ def main(slug, notes="", parts=""):
         evidence(doc, pages)
     pack(R, F, doc, pages, les, notes, ["short", "title", "thumb"], fx, about)
     finish(slug, doc, R, J, les)
+    study(slug, P, J, notes, O)
+
+
+def study(slug, P, J, notes, O):
+    """What this script teaches the next ones (studio/craft.py). Never stops a script that is done."""
+    if slug.startswith("exam-"):
+        return
+    try:
+        changed = [f"the fact checker had to change: {x['was']} -> {x['now'] or 'dropped'}" for x in P.get("audit") or [] if x.get("was")]
+        craft.record(slug, P.get("first") or J, J, (P.get("objections") or []) + changed[:5], owner=notes, approach=str(O.get("approach") or ""))
+        craft.learn(lambda q: gen(q, best=False, temperature=.3, max_tokens=2000, job="judge"))
+    except Exception as e:  # noqa: BLE001
+        print(f"[writer] nothing learned this time ({type(e).__name__}: {str(e)[:120]})", flush=True)
 
 
 def checked(slug, groups, fx, P=None, keep=None, film="", name="audit.json"):
