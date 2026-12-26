@@ -501,11 +501,27 @@
    "deepened": true,
    "fails": 0,
    "note": "sources too weak: who they were before (job, situation, money) - at least 3 solid facts; a dated money series (revenue / MRR / sales at several points in time); the build: at least 4 concrete steps an"
+  },
+  "listmint": {
+   "name": "Liam Dunne",
+   "product": "ListMint",
+   "kind": "long",
+   "title": "Liam Dunne (ListMint)",
+   "history": [
+    "2026-12-26T15:55:36Z research"
+   ],
+   "topic_urls": [
+    "https://smartlink.ausha.co/discovered-labs/0-to-100-000s-saas-revenue-in-6-months-interview-with-listmint-founder"
+   ],
+   "step": "research",
+   "since": "2026-12-26T15:55:36Z",
+   "run": 51971432762,
+   "waiting": null
   }
  },
  "offset": 49724903,
  "paused": false,
- "current": "base44",
+ "current": "listmint",
  "topics": [
   {
    "name": "Kenshi Arasaki",
@@ -545,16 +561,7 @@
    ]
   }
  ],
- "queue": [
-  {
-   "kind": "long",
-   "name": "Liam Dunne",
-   "product": "ListMint",
-   "urls": [
-    "https://smartlink.ausha.co/discovered-labs/0-to-100-000s-saas-revenue-in-6-months-interview-with-listmint-founder"
-   ]
-  }
- ],
+ "queue": [],
  "bot": "moneymachinestudio_bot",
  "tools_auto_day": "2026-12-15",
  "tools_run": null,
