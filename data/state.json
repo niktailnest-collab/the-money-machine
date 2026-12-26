@@ -243,19 +243,23 @@
   "icm-architect-folder-ace-surfaces-brand-": {
    "name": "Jake Van Clief",
    "product": "ICM Architect Folder / Ace Surfaces Brand Agent",
-   "kind": "long",
+   "kind": "doc_short",
    "title": "Jake Van Clief (ICM Architect Folder / Ace Surfaces Brand Agent)",
    "history": [
     "2026-12-19T17:31:16Z research",
     "2026-12-19T17:43:39Z research",
-    "2026-12-19T17:45:50Z stopped"
+    "2026-12-19T17:45:50Z stopped",
+    "2026-12-26T16:39:15Z doc_write"
    ],
-   "step": "stopped",
-   "since": "2026-12-19T17:45:50Z",
-   "run": null,
-   "waiting": null,
+   "step": "doc_write",
+   "since": "2026-12-26T16:39:15Z",
+   "run": 51976724960,
    "deepened": true,
-   "fails": 0
+   "tried_short": true,
+   "note": "too thin for a film, made as a Short of its own",
+   "notes": "",
+   "look": "story",
+   "waiting": null
   },
   "polsia": {
    "name": "Ben Cera",
@@ -604,12 +608,13 @@
  "watch_day": "2026-12-26",
  "doctored": [],
  "menu_set": true,
- "films_auto_day": "2026-12-25",
- "topics_run": null,
+ "films_auto_day": "2026-12-26",
+ "topics_run": 51976707945,
  "search_tries": 1,
- "search_next": "2026-12-26T17:37:03Z",
+ "search_next": "2026-12-26T19:39:15Z",
  "archive_day": "2026-12-26",
  "awaiting": "suggest",
  "stories_day": "2026-12-26",
- "stories_failed": 1
+ "stories_failed": 1,
+ "topics_auto": true
 }
