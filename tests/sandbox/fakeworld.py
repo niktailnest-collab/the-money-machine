@@ -276,7 +276,7 @@ class FakeWorld:
             return "tools", None
         if wf == "kaggle_run.yml":
             job, slug = lines("kaggle/RUN")[:2]
-            return {"write": "draft", "cast": "cast", "thumb": "thumb_paint", "inspect": "inspect", "doc": "doc_paint"}.get(job, "paint"), slug
+            return {"write": "draft", "cast": "cast", "thumb": "thumb_paint", "inspect": "inspect", "doc": "doc_paint", "brain": "doc_watch"}.get(job, "paint"), slug
         f = {"film_pick.yml": "episodes/PICK", "film_cut.yml": "episodes/CUT", "thumb_make.yml": "episodes/THUMB",
              "film_upload.yml": "episodes/UPLOAD", "shorts_peak.yml": "ops/PEAK",
              "doc_prepare.yml": "episodes/DOC", "doc_cut.yml": "episodes/DOCCUT"}.get(wf)
@@ -396,6 +396,8 @@ class FakeWorld:
                 self.file(f"{ep}/cut.json", {"film": {"shots": [{"job": "s1"}]}, "short": {"shots": []}, "thumbs": []})
         elif r.step == "doc_paint":
             self._release(f"kaggle-doc-{s}")
+        elif r.step == "doc_watch":
+            self._release(f"kaggle-brain-{s}")
         elif r.step == "doc_cut":
             self._release(f"film-{s}")
             self._release(f"thumbs-{s}")

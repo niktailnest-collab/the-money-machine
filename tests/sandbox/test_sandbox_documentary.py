@@ -147,3 +147,35 @@ def test_films_made_in_the_earlier_look_keep_it(world):
     st = world.state()
     st["videos"][SLUG].pop("look", None)
     assert not C.documentary(st["videos"][SLUG])
+
+
+def _watched(faults=()):
+    f = [dict(shot=1, line="A01", kind=k, what="w", sure=9, job="s1", ai=True, t=1.0) for k in faults]
+    return {"film": dict(which="film", shots=1, looked_at=1, by=["local:q"], faults=f, notes=[]), "short": dict(which="short", shots=1, looked_at=1, by=[], faults=[], notes=[])}
+
+
+@pytest.fixture
+def eyes(docs, monkeypatch):
+    docs.file("data/settings.json", {**docs.settings(), "own_eyes": True})
+    docs.seen = []
+    monkeypatch.setattr(C, "read_release_json", lambda tag, name: docs.seen.pop(0) if docs.seen else _watched())
+    return docs
+
+
+def test_every_film_is_watched_by_our_own_eyes_before_the_owner_sees_it(eyes):
+    finished(eyes)
+    s = eyes.steps_of(SLUG)
+    assert s[s.index("doc_cut"):s.index("film_review") + 1] == ["doc_cut", "doc_watch", "film_review"]
+
+
+def test_what_our_eyes_find_is_repaired_and_watched_again(eyes):
+    eyes.seen = [_watched(["body"]), _watched(["clash"]), _watched()]
+    finished(eyes)
+    s = eyes.steps_of(SLUG)
+    assert s[s.index("doc_paint"):s.index("film_review")] == ["doc_paint", "doc_cut", "doc_watch", "doc_paint", "doc_cut", "doc_watch", "doc_cut", "doc_watch"]
+    assert json.loads(eyes.file(f"episodes/{SLUG}/hide.json"))[0]["kind"] == "clash"
+
+
+def test_a_film_is_not_held_back_when_nobody_can_watch_it(eyes):
+    v = finished(eyes, 600, Scenario(plan={"doc_watch": ["fail", "fail"]}))
+    assert v["step"] == "done" and any("shot by shot" in m for m in eyes.owner_messages())

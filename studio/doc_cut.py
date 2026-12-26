@@ -410,18 +410,25 @@ def main(slug, assets, pics, out, use_critic=True):
     lost = [s for s in cut["film"]["shots"] if not have(s)]
     if len(lost) > .12 * len(cut["film"]["shots"]):
         raise SystemExit(f"[cut] {len(lost)} of {len(cut['film']['shots'])} pictures are missing: the picture job has to run again")
+    hp = os.path.join(ep, "hide.json")  # texts the watcher found in the way (studio/conductor.py, doc_watch)
+    for h in json.load(open(hp)) if os.path.exists(hp) else []:
+        take_off(cut[h["which"]], [h])
+    sp = os.path.join(ROOT, "data", "settings.json")
+    online = use_critic and not (os.path.exists(sp) and json.load(open(sp)).get("own_eyes"))  # (else it is watched on Kaggle, next step)
     film_mp4, short_mp4 = os.path.join(out, f"{slug}.mp4"), os.path.join(out, f"{slug}_trailer_short.mp4")
     bad, notes, _ = assemble(cut["film"], J, "voice.wav", assets, pics, film_mp4, os.path.join(wd, "film"))
     sbad, snotes, _ = assemble(cut["short"], J, "short.wav", assets, pics, short_mp4, os.path.join(wd, "short"), tall=True)
     reviews = critic(film_mp4, " ".join(x["say"] for x in D.lines(doc)), os.path.join(wd, "film")) if use_critic else []
     redo, told, seen = set(), [], []
-    if use_critic:  # every single shot is looked at (studio/watch.py); the reviewer above is there for the sound and the whole
+    if online:  # every single shot is looked at (studio/watch.py); the reviewer above is there for the sound and the whole
         for which, mp4, voice in (("film", film_mp4, "voice.wav"), ("short", short_mp4, "short.wav")):
             r, t, w = watched(slug, which, mp4, voice, cut, doc, J, assets, pics, wd)
             redo, told, seen = redo | r, told + t, seen + [w]
         blind = any(w["looked_at"] < .6 * w["shots"] for w in seen)
         r2, t2 = answer(reviews, cut["film"], J, pictures=blind)
         redo, told = redo | r2, told + t2
+    elif use_critic:
+        redo, told = answer(reviews, cut["film"], J, pictures=False)
     rp = os.path.join(pics, "report.json")
     flawed = json.load(open(rp)).get("flawed", {}) if os.path.exists(rp) else {}
     used = {s["job"] for s in cut["film"]["shots"] + cut["short"]["shots"]}
