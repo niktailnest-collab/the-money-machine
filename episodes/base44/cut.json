@@ -5,26 +5,26 @@
    1080
   ],
   "lead": 0.45,
-  "total": 337.75,
+  "total": 339.75,
   "shots": [
    {
     "line": "A01",
     "t0": 0.0,
-    "t1": 3.125,
+    "t1": 4.083333333333333,
     "show": {
      "do": "people",
      "n": 15
     },
     "time": "dawn",
     "close": false,
-    "job": "d9ce35f146e",
+    "job": "dbd3594cb78",
     "kind": "3d",
     "do": "people"
    },
    {
     "line": "A01",
-    "t0": 3.125,
-    "t1": 6.791666666666667,
+    "t0": 4.083333333333333,
+    "t1": 8.375,
     "show": {
      "do": "scene",
      "who": "founder",
@@ -40,38 +40,38 @@
    },
    {
     "line": "A02",
-    "t0": 6.791666666666667,
-    "t1": 11.166666666666666,
+    "t0": 8.375,
+    "t1": 13.208333333333334,
     "show": {
      "do": "lost"
     },
     "time": "dawn",
     "close": false,
-    "job": "df949ad62e5",
+    "job": "db1dc5d5168",
     "kind": "3d",
     "do": "lost"
    },
    {
     "line": "A03",
-    "t0": 11.166666666666666,
-    "t1": 14.583333333333334,
+    "t0": 13.208333333333334,
+    "t1": 18.583333333333332,
     "show": {
      "do": "scene",
-     "who": "founder",
-     "what": "he sits back from the laptop, one hand rubbing the back of his neck, looking at the window",
+     "who": "nobody",
+     "what": "an empty chair pushed back from the desk, the laptop open, a cold cup of coffee next to it",
      "where": "desk",
-     "move": "he slowly lowers his hand and looks up at the window, breathing out"
+     "move": "the curtain moves slightly"
     },
     "time": "dawn",
     "close": false,
-    "job": "s6303f9826f",
+    "job": "s8784adec41",
     "kind": "ai",
     "do": "scene"
    },
    {
     "line": "A04",
-    "t0": 14.583333333333334,
-    "t1": 18.25,
+    "t0": 18.583333333333332,
+    "t1": 25.25,
     "show": {
      "do": "money",
      "n": 80,
@@ -79,45 +79,28 @@
     },
     "time": "morning",
     "close": false,
-    "job": "d5563e1b47e",
+    "job": "d0996c58d19",
     "kind": "3d",
     "do": "money"
    },
    {
-    "line": "A04",
-    "t0": 18.25,
-    "t1": 21.916666666666668,
-    "show": {
-     "do": "scene",
-     "who": "only a pair of hands",
-     "what": "hands typing on the laptop keys, the mug beside them",
-     "where": "desk",
-     "move": "the fingers type calmly"
-    },
-    "time": "morning",
-    "close": false,
-    "job": "s9f3b7ea92b",
-    "kind": "ai",
-    "do": "scene"
-   },
-   {
     "line": "A05",
-    "t0": 21.916666666666668,
-    "t1": 24.541666666666668,
+    "t0": 25.25,
+    "t1": 29.166666666666668,
     "show": {
      "do": "people",
      "n": 1
     },
     "time": "morning",
     "close": false,
-    "job": "d00bcbe4903",
+    "job": "d9409bdc037",
     "kind": "3d",
     "do": "people"
    },
    {
     "line": "A06",
-    "t0": 24.541666666666668,
-    "t1": 29.083333333333332,
+    "t0": 29.166666666666668,
+    "t1": 34.708333333333336,
     "show": {
      "do": "page",
      "url": "https://base44.com/",
@@ -125,14 +108,14 @@
     },
     "time": "morning",
     "close": false,
-    "job": "d17c8f91e7a",
+    "job": "def16511607",
     "kind": "3d",
     "do": "page"
    },
    {
     "line": "B01",
-    "t0": 29.083333333333332,
-    "t1": 32.791666666666664,
+    "t0": 34.708333333333336,
+    "t1": 37.75,
     "show": {
      "do": "scene",
      "who": "one man in a shirt, far away, small in the frame",
@@ -148,8 +131,8 @@
    },
    {
     "line": "B01",
-    "t0": 32.791666666666664,
-    "t1": 36.583333333333336,
+    "t0": 37.75,
+    "t1": 42.583333333333336,
     "show": {
      "do": "card",
      "text": "$130 million",
@@ -157,27 +140,27 @@
     },
     "time": "evening",
     "close": false,
-    "job": "d2770cdde89",
+    "job": "db46797f61c",
     "kind": "3d",
     "do": "card"
    },
    {
     "line": "B02",
-    "t0": 36.583333333333336,
-    "t1": 41.958333333333336,
+    "t0": 42.583333333333336,
+    "t1": 47.083333333333336,
     "show": {
      "do": "desk"
     },
     "time": "evening",
     "close": false,
-    "job": "d79927f230d",
+    "job": "d497dc8ae97",
     "kind": "3d",
     "do": "desk"
    },
    {
     "line": "B03",
-    "t0": 41.958333333333336,
-    "t1": 47.708333333333336,
+    "t0": 47.083333333333336,
+    "t1": 52.75,
     "show": {
      "do": "scene",
      "who": "nobody",
@@ -193,8 +176,8 @@
    },
    {
     "line": "B04",
-    "t0": 47.708333333333336,
-    "t1": 51.708333333333336,
+    "t0": 52.75,
+    "t1": 57.625,
     "show": {
      "do": "scene",
      "who": "a woman in her thirties with paint on her sleeves",
@@ -210,8 +193,8 @@
    },
    {
     "line": "B04",
-    "t0": 51.708333333333336,
-    "t1": 55.625,
+    "t0": 57.625,
+    "t1": 61.791666666666664,
     "show": {
      "do": "scene",
      "who": "founder",
@@ -227,8 +210,8 @@
    },
    {
     "line": "B05",
-    "t0": 55.625,
-    "t1": 60.041666666666664,
+    "t0": 61.791666666666664,
+    "t1": 65.45833333333333,
     "show": {
      "do": "scene",
      "who": "four young volunteers",
@@ -244,8 +227,8 @@
    },
    {
     "line": "B05",
-    "t0": 60.041666666666664,
-    "t1": 63.708333333333336,
+    "t0": 65.45833333333333,
+    "t1": 69.54166666666667,
     "show": {
      "do": "card",
      "text": "~$1 million",
@@ -253,27 +236,27 @@
     },
     "time": "evening",
     "close": false,
-    "job": "d4abe07e1ab",
+    "job": "d43305d07f1",
     "kind": "3d",
     "do": "card"
    },
    {
     "line": "B06",
-    "t0": 63.708333333333336,
-    "t1": 68.41666666666667,
+    "t0": 69.54166666666667,
+    "t1": 75.29166666666667,
     "show": {
      "do": "desk"
     },
     "time": "evening",
     "close": false,
-    "job": "d4b7bb0763c",
+    "job": "dc42ebbb948",
     "kind": "3d",
     "do": "desk"
    },
    {
     "line": "C01",
-    "t0": 68.41666666666667,
-    "t1": 71.45833333333333,
+    "t0": 75.29166666666667,
+    "t1": 80.29166666666667,
     "show": {
      "do": "money",
      "n": 8,
@@ -281,31 +264,14 @@
     },
     "time": "morning",
     "close": false,
-    "job": "d3e01f4ebb4",
+    "job": "d2789706ee4",
     "kind": "3d",
     "do": "money"
    },
    {
-    "line": "C01",
-    "t0": 71.45833333333333,
-    "t1": 74.5,
-    "show": {
-     "do": "scene",
-     "who": "founder",
-     "what": "he opens the laptop on a tidy desk, morning light on the wood",
-     "where": "desk",
-     "move": "he opens the laptop lid and pulls the chair closer"
-    },
-    "time": "morning",
-    "close": false,
-    "job": "sc697695aee",
-    "kind": "ai",
-    "do": "scene"
-   },
-   {
     "line": "C02",
-    "t0": 74.5,
-    "t1": 80.625,
+    "t0": 80.29166666666667,
+    "t1": 85.54166666666667,
     "show": {
      "do": "page",
      "url": "https://base44.com/",
@@ -313,28 +279,28 @@
     },
     "time": "morning",
     "close": false,
-    "job": "d76ce704aec",
+    "job": "d835fa97eca",
     "kind": "3d",
     "do": "page"
    },
    {
     "line": "C03",
-    "t0": 80.625,
-    "t1": 84.625,
+    "t0": 85.54166666666667,
+    "t1": 89.5,
     "show": {
      "do": "people",
      "n": 3
     },
     "time": "morning",
     "close": false,
-    "job": "d0d5333e74e",
+    "job": "dfec49bd3c1",
     "kind": "3d",
     "do": "people"
    },
    {
     "line": "C03",
-    "t0": 84.625,
-    "t1": 87.91666666666667,
+    "t0": 89.5,
+    "t1": 92.75,
     "show": {
      "do": "scene",
      "who": "two young men seen from behind, side by side",
@@ -350,8 +316,8 @@
    },
    {
     "line": "C04",
-    "t0": 87.91666666666667,
-    "t1": 94.29166666666667,
+    "t0": 92.75,
+    "t1": 98.83333333333333,
     "show": {
      "do": "scene",
      "who": "two people, only their hands",
@@ -367,8 +333,8 @@
    },
    {
     "line": "C05",
-    "t0": 94.29166666666667,
-    "t1": 100.16666666666667,
+    "t0": 98.83333333333333,
+    "t1": 104.5,
     "show": {
      "do": "scene",
      "who": "founder",
@@ -384,8 +350,8 @@
    },
    {
     "line": "C06",
-    "t0": 100.16666666666667,
-    "t1": 107.33333333333333,
+    "t0": 104.5,
+    "t1": 108.0,
     "show": {
      "do": "scene",
      "who": "nobody",
@@ -400,9 +366,26 @@
     "do": "scene"
    },
    {
+    "line": "C06",
+    "t0": 108.0,
+    "t1": 113.08333333333333,
+    "show": {
+     "do": "scene",
+     "who": "only a pair of hands",
+     "what": "hands typing on the laptop keys, the mug beside them",
+     "where": "desk",
+     "move": "the fingers type calmly"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "s9f3b7ea92b",
+    "kind": "ai",
+    "do": "scene"
+   },
+   {
     "line": "C07",
-    "t0": 107.33333333333333,
-    "t1": 112.5,
+    "t0": 113.08333333333333,
+    "t1": 118.29166666666667,
     "show": {
      "do": "page",
      "url": "https://base44.com/blog/what-is-base44",
@@ -410,28 +393,28 @@
     },
     "time": "morning",
     "close": false,
-    "job": "d84b6a2b8e8",
+    "job": "da485e86984",
     "kind": "3d",
     "do": "page"
    },
    {
     "line": "D01",
-    "t0": 112.5,
-    "t1": 115.79166666666667,
+    "t0": 118.29166666666667,
+    "t1": 121.66666666666667,
     "show": {
      "do": "people",
      "n": 1
     },
     "time": "morning",
     "close": false,
-    "job": "dda3f7fe5eb",
+    "job": "dfc9f1be44b",
     "kind": "3d",
     "do": "people"
    },
    {
     "line": "D02",
-    "t0": 115.79166666666667,
-    "t1": 121.0,
+    "t0": 121.66666666666667,
+    "t1": 126.70833333333333,
     "show": {
      "do": "scene",
      "who": "founder",
@@ -447,8 +430,8 @@
    },
    {
     "line": "D03",
-    "t0": 121.0,
-    "t1": 125.54166666666667,
+    "t0": 126.70833333333333,
+    "t1": 130.58333333333334,
     "show": {
      "do": "card",
      "text": "Claude: screens|Gemini: logic",
@@ -456,14 +439,14 @@
     },
     "time": "morning",
     "close": false,
-    "job": "d64f2a42161",
+    "job": "dcff35a477d",
     "kind": "3d",
     "do": "card"
    },
    {
     "line": "D03",
-    "t0": 125.54166666666667,
-    "t1": 128.5,
+    "t0": 130.58333333333334,
+    "t1": 134.41666666666666,
     "show": {
      "do": "scene",
      "who": "nobody",
@@ -479,8 +462,8 @@
    },
    {
     "line": "D04",
-    "t0": 128.5,
-    "t1": 134.16666666666666,
+    "t0": 134.41666666666666,
+    "t1": 139.41666666666666,
     "show": {
      "do": "card",
      "text": "Python|MongoDB|Render",
@@ -488,14 +471,14 @@
     },
     "time": "morning",
     "close": false,
-    "job": "d3a2edabfcf",
+    "job": "dbabfbf6038",
     "kind": "3d",
     "do": "card"
    },
    {
     "line": "D04",
-    "t0": 134.16666666666666,
-    "t1": 139.08333333333334,
+    "t0": 139.41666666666666,
+    "t1": 144.20833333333334,
     "show": {
      "do": "scene",
      "who": "only one hand",
@@ -511,8 +494,8 @@
    },
    {
     "line": "D05",
-    "t0": 139.08333333333334,
-    "t1": 145.20833333333334,
+    "t0": 144.20833333333334,
+    "t1": 150.08333333333334,
     "show": {
      "do": "scene",
      "who": "founder",
@@ -528,8 +511,8 @@
    },
    {
     "line": "D06",
-    "t0": 145.20833333333334,
-    "t1": 150.5,
+    "t0": 150.08333333333334,
+    "t1": 155.33333333333334,
     "show": {
      "do": "scene",
      "who": "a woman in her forties in a green jumper",
@@ -545,48 +528,48 @@
    },
    {
     "line": "E01",
-    "t0": 150.5,
-    "t1": 156.95833333333334,
+    "t0": 155.33333333333334,
+    "t1": 161.375,
     "show": {
      "do": "desk"
     },
     "time": "dawn",
     "close": false,
-    "job": "dc14b26d7a1",
+    "job": "dc155134b5e",
     "kind": "3d",
     "do": "desk"
    },
    {
     "line": "E02",
-    "t0": 156.95833333333334,
-    "t1": 159.33333333333334,
+    "t0": 161.375,
+    "t1": 163.79166666666666,
     "show": {
      "do": "people",
      "n": 15
     },
     "time": "dawn",
     "close": false,
-    "job": "d132d85a52b",
+    "job": "d816a5a578c",
     "kind": "3d",
     "do": "people"
    },
    {
     "line": "E03",
-    "t0": 159.33333333333334,
-    "t1": 161.875,
+    "t0": 163.79166666666666,
+    "t1": 166.375,
     "show": {
      "do": "lost"
     },
     "time": "dawn",
     "close": false,
-    "job": "d7fc9993c92",
+    "job": "d650450c2ac",
     "kind": "3d",
     "do": "lost"
    },
    {
     "line": "E03",
-    "t0": 161.875,
-    "t1": 164.58333333333334,
+    "t0": 166.375,
+    "t1": 169.5,
     "show": {
      "do": "scene",
      "who": "founder",
@@ -602,8 +585,8 @@
    },
    {
     "line": "E04",
-    "t0": 164.58333333333334,
-    "t1": 168.75,
+    "t0": 169.5,
+    "t1": 174.16666666666666,
     "show": {
      "do": "scene",
      "who": "nobody",
@@ -619,42 +602,40 @@
    },
    {
     "line": "E05",
-    "t0": 168.75,
-    "t1": 172.04166666666666,
+    "t0": 174.16666666666666,
+    "t1": 177.79166666666666,
     "show": {
      "do": "scene",
-     "who": "three friends in their thirties",
-     "what": "a friend turns a phone around to show it to two others at a cafe table",
+     "who": "two friends in their thirties",
+     "what": "one of them shows the other something on his phone at a cafe table",
      "where": "a small cafe with a big window",
-     "move": "he turns the phone and the others lean in"
+     "move": "he tilts the phone and the other leans in"
     },
     "time": "morning",
     "close": false,
-    "job": "s4261a6008f",
+    "job": "s218575488f",
     "kind": "ai",
     "do": "scene"
    },
    {
     "line": "E05",
-    "t0": 172.04166666666666,
-    "t1": 176.58333333333334,
+    "t0": 177.79166666666666,
+    "t1": 182.125,
     "show": {
-     "do": "scene",
-     "who": "three friends in their thirties",
-     "what": "a friend turns a phone around to show it to two others at a cafe table",
-     "where": "a small cafe with a big window",
-     "move": "he turns the phone and the others lean in"
+     "do": "people",
+     "n": 9,
+     "loose": true
     },
     "time": "morning",
-    "close": true,
-    "job": "s2623a1f626",
-    "kind": "ai",
-    "do": "scene"
+    "close": false,
+    "job": "dcacbcc22fb",
+    "kind": "3d",
+    "do": "people"
    },
    {
     "line": "F01",
-    "t0": 176.58333333333334,
-    "t1": 182.875,
+    "t0": 182.125,
+    "t1": 188.83333333333334,
     "show": {
      "do": "scene",
      "who": "founder",
@@ -670,8 +651,8 @@
    },
    {
     "line": "F02",
-    "t0": 182.875,
-    "t1": 185.91666666666666,
+    "t0": 188.83333333333334,
+    "t1": 191.375,
     "show": {
      "do": "page",
      "url": "https://www.lennysnewsletter.com/p/the-base44-bootstrapped-startup-success-story-maor-shlomo",
@@ -679,14 +660,14 @@
     },
     "time": "morning",
     "close": false,
-    "job": "d342dd1b755",
+    "job": "dbc6c885d66",
     "kind": "3d",
     "do": "page"
    },
    {
     "line": "F02",
-    "t0": 185.91666666666666,
-    "t1": 188.45833333333334,
+    "t0": 191.375,
+    "t1": 194.08333333333334,
     "show": {
      "do": "scene",
      "who": "nobody",
@@ -702,8 +683,8 @@
    },
    {
     "line": "F03",
-    "t0": 188.45833333333334,
-    "t1": 194.70833333333334,
+    "t0": 194.08333333333334,
+    "t1": 200.66666666666666,
     "show": {
      "do": "card",
      "text": "Post it.|Get credits.",
@@ -711,14 +692,14 @@
     },
     "time": "morning",
     "close": false,
-    "job": "d3fad5cef64",
+    "job": "db2b1a57f3d",
     "kind": "3d",
     "do": "card"
    },
    {
     "line": "F04",
-    "t0": 194.70833333333334,
-    "t1": 198.45833333333334,
+    "t0": 200.66666666666666,
+    "t1": 207.375,
     "show": {
      "do": "crowd",
      "n": 60,
@@ -726,31 +707,14 @@
     },
     "time": "morning",
     "close": false,
-    "job": "da1fc3c0507",
+    "job": "df045155118",
     "kind": "3d",
     "do": "crowd"
    },
    {
-    "line": "F04",
-    "t0": 198.45833333333334,
-    "t1": 202.20833333333334,
-    "show": {
-     "do": "scene",
-     "who": "only one hand",
-     "what": "a hand writes in a small notebook next to the laptop",
-     "where": "desk",
-     "move": "the pen moves along a line"
-    },
-    "time": "morning",
-    "close": false,
-    "job": "sa3433dad99",
-    "kind": "ai",
-    "do": "scene"
-   },
-   {
     "line": "F05",
-    "t0": 202.20833333333334,
-    "t1": 208.54166666666666,
+    "t0": 207.375,
+    "t1": 214.125,
     "show": {
      "do": "scene",
      "who": "a man with short dark curly hair in a grey sweatshirt, seen from the side",
@@ -766,8 +730,8 @@
    },
    {
     "line": "F06",
-    "t0": 208.54166666666666,
-    "t1": 211.375,
+    "t0": 214.125,
+    "t1": 218.0,
     "show": {
      "do": "crowd",
      "n": 10000,
@@ -775,14 +739,14 @@
     },
     "time": "morning",
     "close": false,
-    "job": "d0580dfca05",
+    "job": "d396618857c",
     "kind": "3d",
     "do": "crowd"
    },
    {
     "line": "F07",
-    "t0": 211.375,
-    "t1": 215.54166666666666,
+    "t0": 218.0,
+    "t1": 221.66666666666666,
     "show": {
      "do": "scene",
      "who": "a man with short dark curly hair seen from behind and a woman laughing",
@@ -798,25 +762,25 @@
    },
    {
     "line": "F07",
-    "t0": 215.54166666666666,
-    "t1": 219.45833333333334,
+    "t0": 221.66666666666666,
+    "t1": 225.58333333333334,
     "show": {
      "do": "scene",
-     "who": "a man with short dark curly hair seen from behind and a woman laughing",
-     "what": "a couple share breakfast by the window, one laptop pushed aside",
+     "who": "nobody",
+     "what": "two breakfast plates and two glasses on a small table, a closed laptop pushed to the edge",
      "where": "a small kitchen by the window",
-     "move": "she laughs and he shakes his head"
+     "move": "sunlight shifts slightly"
     },
     "time": "morning",
-    "close": true,
-    "job": "sdcb85c44fc",
+    "close": false,
+    "job": "sf1d9682fe6",
     "kind": "ai",
     "do": "scene"
    },
    {
     "line": "F08",
-    "t0": 219.45833333333334,
-    "t1": 221.875,
+    "t0": 225.58333333333334,
+    "t1": 228.20833333333334,
     "show": {
      "do": "card",
      "text": "4 weeks",
@@ -824,14 +788,14 @@
     },
     "time": "morning",
     "close": false,
-    "job": "df8cf545ca1",
+    "job": "d8e466c8529",
     "kind": "3d",
     "do": "card"
    },
    {
     "line": "G01",
-    "t0": 221.875,
-    "t1": 226.33333333333334,
+    "t0": 228.20833333333334,
+    "t1": 232.91666666666666,
     "show": {
      "do": "money",
      "n": 40,
@@ -840,14 +804,14 @@
     },
     "time": "evening",
     "close": false,
-    "job": "d16995bce68",
+    "job": "d069f17b10a",
     "kind": "3d",
     "do": "money"
    },
    {
     "line": "G01",
-    "t0": 226.33333333333334,
-    "t1": 230.79166666666666,
+    "t0": 232.91666666666666,
+    "t1": 236.58333333333334,
     "show": {
      "do": "scene",
      "who": "founder",
@@ -863,8 +827,8 @@
    },
    {
     "line": "G02",
-    "t0": 230.79166666666666,
-    "t1": 234.875,
+    "t0": 236.58333333333334,
+    "t1": 240.75,
     "show": {
      "do": "scene",
      "who": "nobody",
@@ -880,8 +844,40 @@
    },
    {
     "line": "G02",
-    "t0": 234.875,
-    "t1": 239.125,
+    "t0": 240.75,
+    "t1": 244.95833333333334,
+    "show": {
+     "do": "scene",
+     "who": "only one hand",
+     "what": "a hand writes in a small notebook next to the laptop",
+     "where": "desk",
+     "move": "the pen moves along a line"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "sa8f19a6197",
+    "kind": "ai",
+    "do": "scene"
+   },
+   {
+    "line": "G03",
+    "t0": 244.95833333333334,
+    "t1": 249.58333333333334,
+    "show": {
+     "do": "money",
+     "n": 19,
+     "each": "about $10,000"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "d4958af0e78",
+    "kind": "3d",
+    "do": "money"
+   },
+   {
+    "line": "G03",
+    "t0": 249.58333333333334,
+    "t1": 254.125,
     "show": {
      "do": "scene",
      "who": "nobody",
@@ -896,55 +892,23 @@
     "do": "scene"
    },
    {
-    "line": "G03",
-    "t0": 239.125,
-    "t1": 243.16666666666666,
-    "show": {
-     "do": "money",
-     "n": 19,
-     "each": "about $10,000"
-    },
-    "time": "evening",
-    "close": false,
-    "job": "d367a6ff4a4",
-    "kind": "3d",
-    "do": "money"
-   },
-   {
-    "line": "G03",
-    "t0": 243.16666666666666,
-    "t1": 248.41666666666666,
-    "show": {
-     "do": "scene",
-     "who": "nobody",
-     "what": "the desk chair pushed back, the laptop open, the room empty",
-     "where": "desk",
-     "move": "the curtain moves slightly"
-    },
-    "time": "evening",
-    "close": false,
-    "job": "s0dbd9e2764",
-    "kind": "ai",
-    "do": "scene"
-   },
-   {
     "line": "G04",
-    "t0": 248.41666666666666,
-    "t1": 253.33333333333334,
+    "t0": 254.125,
+    "t1": 258.4166666666667,
     "show": {
      "do": "people",
      "n": 6
     },
     "time": "evening",
     "close": false,
-    "job": "d00f7fa3e78",
+    "job": "d15e1ab40e4",
     "kind": "3d",
     "do": "people"
    },
    {
     "line": "H01",
-    "t0": 253.33333333333334,
-    "t1": 259.1666666666667,
+    "t0": 258.4166666666667,
+    "t1": 261.75,
     "show": {
      "do": "scene",
      "who": "founder",
@@ -960,25 +924,25 @@
    },
    {
     "line": "H01",
-    "t0": 259.1666666666667,
-    "t1": 263.2083333333333,
+    "t0": 261.75,
+    "t1": 265.625,
     "show": {
      "do": "scene",
-     "who": "founder",
-     "what": "he stands by the window on the phone, one hand in his pocket",
+     "who": "nobody",
+     "what": "a phone lies next to an open notebook with a pen on the desk",
      "where": "desk",
-     "move": "he turns slowly towards the window while listening"
+     "move": "the phone screen lights up"
     },
     "time": "dawn",
-    "close": true,
-    "job": "se2dbe68e17",
+    "close": false,
+    "job": "se0cba0a3fb",
     "kind": "ai",
     "do": "scene"
    },
    {
     "line": "H02",
-    "t0": 263.2083333333333,
-    "t1": 270.125,
+    "t0": 265.625,
+    "t1": 269.5,
     "show": {
      "do": "scene",
      "who": "founder",
@@ -993,9 +957,26 @@
     "do": "scene"
    },
    {
+    "line": "H02",
+    "t0": 269.5,
+    "t1": 273.0416666666667,
+    "show": {
+     "do": "scene",
+     "who": "nobody",
+     "what": "the desk chair pushed back, the laptop open, the room empty",
+     "where": "desk",
+     "move": "the curtain moves slightly"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "sc404bb0613",
+    "kind": "ai",
+    "do": "scene"
+   },
+   {
     "line": "H03",
-    "t0": 270.125,
-    "t1": 274.6666666666667,
+    "t0": 273.0416666666667,
+    "t1": 277.875,
     "show": {
      "do": "page",
      "url": "https://techcrunch.com/2025/06/18/6-month-old-solo-owned-vibe-coder-base44-sells-to-wix-for-80m-cash/",
@@ -1003,31 +984,31 @@
     },
     "time": "dawn",
     "close": false,
-    "job": "de725a7338c",
+    "job": "df321871c36",
     "kind": "3d",
     "do": "page"
    },
    {
     "line": "H04",
-    "t0": 274.6666666666667,
-    "t1": 280.2083333333333,
+    "t0": 277.875,
+    "t1": 282.9166666666667,
     "show": {
      "do": "scene",
      "who": "nobody",
-     "what": "a pen lies on signed papers on the desk, dark blue window behind, the lamp trembling slightly",
-     "where": "desk",
-     "move": "the lamp light flickers once, slow push in"
+     "what": "a few papers and a pen in the light of a desk lamp, dark blue night window behind",
+     "where": "a plain wooden table by a window at night",
+     "move": "the lamp light flickers once"
     },
     "time": "dawn",
     "close": false,
-    "job": "s4a32216eff",
+    "job": "s41558b6542",
     "kind": "ai",
     "do": "scene"
    },
    {
     "line": "H05",
-    "t0": 280.2083333333333,
-    "t1": 285.5833333333333,
+    "t0": 282.9166666666667,
+    "t1": 287.75,
     "show": {
      "do": "card",
      "text": "$80 million",
@@ -1035,14 +1016,14 @@
     },
     "time": "morning",
     "close": false,
-    "job": "db399b4f0c4",
+    "job": "d773110f452",
     "kind": "3d",
     "do": "card"
    },
    {
     "line": "H06",
-    "t0": 285.5833333333333,
-    "t1": 289.2083333333333,
+    "t0": 287.75,
+    "t1": 291.75,
     "show": {
      "do": "money",
      "n": 80,
@@ -1051,14 +1032,14 @@
     },
     "time": "morning",
     "close": false,
-    "job": "d8684d14d44",
+    "job": "d9b6b770567",
     "kind": "3d",
     "do": "money"
    },
    {
     "line": "H06",
-    "t0": 289.2083333333333,
-    "t1": 292.875,
+    "t0": 291.75,
+    "t1": 295.2916666666667,
     "show": {
      "do": "scene",
      "who": "only a pair of hands",
@@ -1074,8 +1055,8 @@
    },
    {
     "line": "I01",
-    "t0": 292.875,
-    "t1": 295.25,
+    "t0": 295.2916666666667,
+    "t1": 297.7083333333333,
     "show": {
      "do": "scene",
      "who": "founder",
@@ -1091,8 +1072,8 @@
    },
    {
     "line": "I02",
-    "t0": 295.25,
-    "t1": 304.4583333333333,
+    "t0": 297.7083333333333,
+    "t1": 307.0416666666667,
     "show": {
      "do": "bars",
      "unit": "$10 million",
@@ -1121,15 +1102,15 @@
     },
     "time": "morning",
     "close": false,
-    "job": "d256db5085a",
+    "job": "d4d36cdadf1",
     "kind": "3d",
     "do": "bars",
     "why": "a chart is read, not glanced at"
    },
    {
     "line": "I03",
-    "t0": 304.4583333333333,
-    "t1": 310.9166666666667,
+    "t0": 307.0416666666667,
+    "t1": 313.8333333333333,
     "show": {
      "do": "money",
      "n": 50,
@@ -1138,14 +1119,14 @@
     },
     "time": "morning",
     "close": false,
-    "job": "d9841fa5ce6",
+    "job": "d537bd725ce",
     "kind": "3d",
     "do": "money"
    },
    {
     "line": "I04",
-    "t0": 310.9166666666667,
-    "t1": 316.2916666666667,
+    "t0": 313.8333333333333,
+    "t1": 319.0416666666667,
     "show": {
      "do": "page",
      "url": "https://finance.yahoo.com/markets/stocks/articles/wix-reports-third-quarter-2026-060000846.html",
@@ -1153,14 +1134,14 @@
     },
     "time": "morning",
     "close": false,
-    "job": "d82e7a47d7f",
+    "job": "d049eb7c29a",
     "kind": "3d",
     "do": "page"
    },
    {
     "line": "I05",
-    "t0": 316.2916666666667,
-    "t1": 322.4583333333333,
+    "t0": 319.0416666666667,
+    "t1": 325.375,
     "show": {
      "do": "money",
      "n": 28,
@@ -1168,14 +1149,14 @@
     },
     "time": "morning",
     "close": false,
-    "job": "d12e0bd8b20",
+    "job": "d9275ded990",
     "kind": "3d",
     "do": "money"
    },
    {
     "line": "I06",
-    "t0": 322.4583333333333,
-    "t1": 327.9583333333333,
+    "t0": 325.375,
+    "t1": 331.0416666666667,
     "show": {
      "do": "scene",
      "who": "founder",
@@ -1191,29 +1172,29 @@
    },
    {
     "line": "I07",
-    "t0": 327.9583333333333,
-    "t1": 334.2083333333333,
+    "t0": 331.0416666666667,
+    "t1": 336.5833333333333,
     "show": {
      "do": "people",
      "n": 3
     },
     "time": "morning",
     "close": false,
-    "job": "deb15b73796",
+    "job": "da5270e0a2f",
     "kind": "3d",
     "do": "people"
    },
    {
     "line": "I08",
-    "t0": 334.2083333333333,
-    "t1": 337.75,
+    "t0": 336.5833333333333,
+    "t1": 339.75,
     "show": {
      "do": "people",
      "n": 15
     },
     "time": "morning",
     "close": false,
-    "job": "d5fb7fa1fd2",
+    "job": "d880c907887",
     "kind": "3d",
     "do": "people"
    }
@@ -1221,196 +1202,186 @@
   "words": [
    {
     "s": "“Is it really|worth it or not?”",
-    "t0": 12.379999999999999,
-    "t1": 14.583333333333334
+    "t0": 16.65,
+    "t1": 18.583333333333332
    },
    {
     "s": "$80 million",
-    "t0": 14.983333333333334,
-    "t1": 18.25
+    "t0": 18.98333333333333,
+    "t1": 25.25
    },
    {
     "s": "“LLMs should be able|to build this”",
-    "t0": 66.4,
-    "t1": 68.41666666666667
+    "t0": 73.07000000000001,
+    "t1": 75.29166666666667
    },
    {
     "s": "15 users",
-    "t0": 157.35833333333335,
-    "t1": 159.33333333333334
+    "t0": 161.525,
+    "t1": 163.79166666666666
    },
    {
     "s": "10,000 users",
-    "t0": 209.875,
-    "t1": 211.375
+    "t0": 216.5,
+    "t1": 218.0
    },
    {
     "s": "$189,000 profit",
-    "t0": 239.525,
-    "t1": 243.16666666666666
+    "t0": 245.35833333333335,
+    "t1": 249.58333333333334
    },
    {
     "s": "up to $280 million",
-    "t0": 320.32,
-    "t1": 322.4583333333333
+    "t0": 323.2,
+    "t1": 325.375
    }
   ],
   "notes": [
    {
     "s": "Source: interview with CEO Insider, 2025",
     "t0": 0.0,
-    "t1": 3.125
+    "t1": 4.083333333333333
    },
    {
-    "s": "Source: interview with CEO Insider",
-    "t0": 6.791666666666667,
-    "t1": 11.166666666666666
-   },
-   {
-    "s": "Source: a podcast interview, 2025",
-    "t0": 11.166666666666666,
-    "t1": 14.583333333333334
+    "s": "Source: his podcast interview, 2025",
+    "t0": 13.208333333333334,
+    "t1": 18.583333333333332
    },
    {
     "s": "1 coin = $1 million. Source: TechCrunch, Jun 2025",
-    "t0": 14.583333333333334,
-    "t1": 18.25
+    "t0": 18.583333333333332,
+    "t1": 25.25
    },
    {
     "s": "Source: Lenny's Podcast, 2025",
-    "t0": 21.916666666666668,
-    "t1": 24.541666666666668
+    "t0": 25.25,
+    "t1": 29.166666666666668
    },
    {
     "s": "Source: base44.com",
-    "t0": 27.357499999999998,
-    "t1": 29.083333333333332,
+    "t0": 32.6025,
+    "t1": 34.708333333333336,
     "plate": true
    },
    {
     "s": "Source: interview with CEO Insider, 2025",
-    "t0": 29.083333333333332,
-    "t1": 32.791666666666664
+    "t0": 34.708333333333336,
+    "t1": 37.75
    },
    {
     "s": "Source: Lenny's Podcast, 2025",
-    "t0": 55.625,
-    "t1": 60.041666666666664
+    "t0": 61.791666666666664,
+    "t1": 65.45833333333333
    },
    {
     "s": "Source: interview with CEO Insider, 2025",
-    "t0": 63.708333333333336,
-    "t1": 68.41666666666667
+    "t0": 69.54166666666667,
+    "t1": 75.29166666666667
    },
    {
     "s": "1 coin = $1,000 of his own money. Source: Globes, Jun 2025",
-    "t0": 68.41666666666667,
-    "t1": 71.45833333333333
+    "t0": 75.29166666666667,
+    "t1": 80.29166666666667
    },
    {
     "s": "Source: base44.com",
-    "t0": 78.2975,
-    "t1": 80.625,
+    "t0": 83.54666666666667,
+    "t1": 85.54166666666667,
     "plate": true
    },
    {
     "s": "Source: Lenny's Podcast, 2025",
-    "t0": 80.625,
-    "t1": 84.625
+    "t0": 85.54166666666667,
+    "t1": 89.5
    },
    {
     "s": "Source: base44.com",
-    "t0": 110.53666666666666,
-    "t1": 112.5,
+    "t0": 116.3125,
+    "t1": 118.29166666666667,
     "plate": true
    },
    {
     "s": "Source: Lenny's Podcast, 2025",
-    "t0": 112.5,
-    "t1": 115.79166666666667
+    "t0": 118.29166666666667,
+    "t1": 121.66666666666667
    },
    {
     "s": "Source: interview with CEO Insider, 2025",
-    "t0": 156.95833333333334,
-    "t1": 159.33333333333334
-   },
-   {
-    "s": "Source: interview with CEO Insider",
-    "t0": 159.33333333333334,
-    "t1": 161.875
+    "t0": 161.375,
+    "t1": 163.79166666666666
    },
    {
     "s": "Source: Lenny's Podcast",
-    "t0": 184.76083333333332,
-    "t1": 185.91666666666666,
+    "t0": 190.40916666666666,
+    "t1": 191.375,
     "plate": true
    },
    {
     "s": "1 figure = 20 people. Source: TechCrunch, Jun 2025",
-    "t0": 208.54166666666666,
-    "t1": 211.375
+    "t0": 214.125,
+    "t1": 218.0
    },
    {
     "s": "1 coin = about $10,000. Source: TechCrunch, Jun 2025",
-    "t0": 239.125,
-    "t1": 243.16666666666666
+    "t0": 244.95833333333334,
+    "t1": 249.58333333333334
    },
    {
     "s": "Source: Globes, Jun 2025",
-    "t0": 248.41666666666666,
-    "t1": 253.33333333333334
+    "t0": 254.125,
+    "t1": 258.4166666666667
    },
    {
     "s": "Source: his talk in Japan, 2026",
-    "t0": 253.33333333333334,
-    "t1": 259.1666666666667
+    "t0": 258.4166666666667,
+    "t1": 261.75
    },
    {
     "s": "Source: TechCrunch",
-    "t0": 272.94083333333333,
-    "t1": 274.6666666666667,
+    "t0": 276.03833333333336,
+    "t1": 277.875,
     "plate": true
    },
    {
     "s": "Source: TechCrunch, Jun 2025",
-    "t0": 280.2083333333333,
-    "t1": 285.5833333333333
+    "t0": 282.9166666666667,
+    "t1": 287.75
    },
    {
     "s": "1 coin = $1 million. Source: TechCrunch, Jun 2025",
-    "t0": 285.5833333333333,
-    "t1": 289.2083333333333
+    "t0": 287.75,
+    "t1": 291.75
    },
    {
     "s": "1 coin = $10 million. Source: Wix results, Nov 2026",
-    "t0": 295.25,
-    "t1": 304.4583333333333
+    "t0": 297.7083333333333,
+    "t1": 307.0416666666667
    },
    {
     "s": "Source: Wix earnings call, Nov 2026",
-    "t0": 304.4583333333333,
-    "t1": 310.9166666666667
+    "t0": 307.0416666666667,
+    "t1": 313.8333333333333
    },
    {
     "s": "Source: Wix results",
-    "t0": 314.24916666666667,
-    "t1": 316.2916666666667,
+    "t0": 317.0625,
+    "t1": 319.0416666666667,
     "plate": true
    },
    {
     "s": "1 coin = $10 million. Source: CTech, Nov 2026",
-    "t0": 316.2916666666667,
-    "t1": 322.4583333333333
+    "t0": 319.0416666666667,
+    "t1": 325.375
    },
    {
     "s": "Source: Lenny's Podcast, 2025",
-    "t0": 327.9583333333333,
-    "t1": 334.2083333333333
+    "t0": 331.0416666666667,
+    "t1": 336.5833333333333
    },
    {
     "s": "Source: interview with CEO Insider, 2025",
-    "t0": 334.2083333333333,
-    "t1": 337.75
+    "t0": 336.5833333333333,
+    "t1": 339.75
    }
   ],
   "chapters": [
@@ -1421,49 +1392,49 @@
     "time": "dawn"
    },
    {
-    "t": 29.083333333333332,
+    "t": 34.708333333333336,
     "title": "Two broken things",
     "mood": "reckon",
     "time": "evening"
    },
    {
-    "t": 68.41666666666667,
+    "t": 75.29166666666667,
     "title": "Three friends",
     "mood": "lift",
     "time": "morning"
    },
    {
-    "t": 112.5,
+    "t": 118.29166666666667,
     "title": "How one man did it",
     "mood": "lift",
     "time": "morning"
    },
    {
-    "t": 150.5,
+    "t": 155.33333333333334,
     "title": "Nothing",
     "mood": "low",
     "time": "dawn"
    },
    {
-    "t": 176.58333333333334,
+    "t": 182.125,
     "title": "The loop",
     "mood": "lift",
     "time": "morning"
    },
    {
-    "t": 221.875,
+    "t": 228.20833333333334,
     "title": "The bill",
     "mood": "reckon",
     "time": "evening"
    },
    {
-    "t": 253.33333333333334,
+    "t": 258.4166666666667,
     "title": "Eighty million",
     "mood": "reckon",
     "time": "dawn"
    },
    {
-    "t": 292.875,
+    "t": 295.2916666666667,
     "title": "What it became",
     "mood": "lift",
     "time": "morning"
@@ -1476,39 +1447,39 @@
    1920
   ],
   "lead": 0.45,
-  "total": 33.083333333333336,
+  "total": 33.708333333333336,
   "shots": [
    {
     "line": "S01",
     "t0": 0.0,
-    "t1": 5.333333333333333,
+    "t1": 5.625,
     "show": {
      "do": "people",
      "n": 15
     },
     "time": "dawn",
     "close": false,
-    "job": "d8585ad50ce",
+    "job": "d5b03689b4a",
     "kind": "3d",
     "do": "people"
    },
    {
     "line": "S02",
-    "t0": 5.333333333333333,
-    "t1": 8.416666666666666,
+    "t0": 5.625,
+    "t1": 9.583333333333334,
     "show": {
      "do": "lost"
     },
     "time": "dawn",
     "close": false,
-    "job": "d7b92c71076",
+    "job": "d227e55a834",
     "kind": "3d",
     "do": "lost"
    },
    {
     "line": "S03",
-    "t0": 8.416666666666666,
-    "t1": 14.833333333333334,
+    "t0": 9.583333333333334,
+    "t1": 15.916666666666666,
     "show": {
      "do": "card",
      "text": "Post it.|Get credits.",
@@ -1516,29 +1487,31 @@
     },
     "time": "morning",
     "close": false,
-    "job": "ddbc323d393",
+    "job": "d6bc7382ada",
     "kind": "3d",
     "do": "card"
    },
    {
     "line": "S04",
-    "t0": 14.833333333333334,
-    "t1": 17.583333333333332,
+    "t0": 15.916666666666666,
+    "t1": 18.375,
     "show": {
-     "do": "crowd",
-     "n": 60,
-     "loose": true
+     "do": "scene",
+     "who": "two friends in their thirties",
+     "what": "one of them shows the other something on his phone at a cafe table",
+     "where": "a small cafe with a big window",
+     "move": "he tilts the phone and the other leans in"
     },
     "time": "morning",
     "close": false,
-    "job": "dbf6f44d166",
-    "kind": "3d",
-    "do": "crowd"
+    "job": "s22d9dccf60",
+    "kind": "ai",
+    "do": "scene"
    },
    {
     "line": "S05",
-    "t0": 17.583333333333332,
-    "t1": 20.083333333333332,
+    "t0": 18.375,
+    "t1": 21.708333333333332,
     "show": {
      "do": "crowd",
      "n": 10000,
@@ -1546,14 +1519,14 @@
     },
     "time": "morning",
     "close": false,
-    "job": "da0e3cf1fff",
+    "job": "d80a2abcfc6",
     "kind": "3d",
     "do": "crowd"
    },
    {
     "line": "S06",
-    "t0": 20.083333333333332,
-    "t1": 26.625,
+    "t0": 21.708333333333332,
+    "t1": 27.375,
     "show": {
      "do": "money",
      "n": 80,
@@ -1561,21 +1534,21 @@
     },
     "time": "morning",
     "close": false,
-    "job": "d558af26b62",
+    "job": "da8d618f7dc",
     "kind": "3d",
     "do": "money"
    },
    {
     "line": "S07",
-    "t0": 26.625,
-    "t1": 33.083333333333336,
+    "t0": 27.375,
+    "t1": 33.708333333333336,
     "show": {
      "do": "people",
      "n": 1
     },
     "time": "morning",
     "close": false,
-    "job": "d55f6807b1f",
+    "job": "d57faef415f",
     "kind": "3d",
     "do": "people"
    }
@@ -1584,112 +1557,107 @@
    {
     "s": "Fifteen people.",
     "t0": 0.42000000000000004,
-    "t1": 2.1700000000000004
+    "t1": 1.89
    },
    {
     "s": "That's how many|signed up when",
-    "t0": 2.1700000000000004,
-    "t1": 3.3600000000000003
+    "t0": 1.89,
+    "t1": 3.0300000000000002
    },
    {
     "s": "he launched the|app he'd built",
-    "t0": 3.3600000000000003,
-    "t1": 4.66
+    "t0": 3.0300000000000002,
+    "t1": 4.61
    },
    {
     "s": "alone.",
-    "t0": 4.66,
-    "t1": 5.41
+    "t0": 4.61,
+    "t1": 5.680000000000001
    },
    {
     "s": "He bought ads.",
-    "t0": 5.41,
-    "t1": 6.640000000000001
+    "t0": 5.680000000000001,
+    "t1": 7.11
    },
    {
     "s": "A few thousand|dollars.",
-    "t0": 6.640000000000001,
-    "t1": 7.800000000000001
+    "t0": 7.11,
+    "t1": 8.839999999999998
    },
    {
     "s": "Nothing.",
-    "t0": 7.800000000000001,
-    "t1": 8.59
+    "t0": 8.839999999999998,
+    "t1": 9.739999999999998
    },
    {
-    "s": "So he stopped|buying ads,",
-    "t0": 8.61,
-    "t1": 9.929999999999998
-   },
-   {
-    "s": "and changed|one tiny rule.",
-    "t0": 9.929999999999998,
-    "t1": 12.239999999999998
+    "s": "What worked was|one tiny rule.",
+    "t0": 9.979999999999999,
+    "t1": 13.069999999999999
    },
    {
     "s": "Post what you|made with it,",
-    "t0": 12.239999999999998,
-    "t1": 13.559999999999999
+    "t0": 13.069999999999999,
+    "t1": 14.45
    },
    {
     "s": "and you get|free credits.",
-    "t0": 13.559999999999999,
-    "t1": 15.009999999999998
+    "t0": 14.45,
+    "t1": 15.98
    },
    {
-    "s": "Suddenly every|user was showing",
-    "t0": 15.009999999999998,
-    "t1": 16.169999999999998
+    "s": "Now the users|were the ones",
+    "t0": 15.98,
+    "t1": 17.22
    },
    {
-    "s": "it to everyone|they knew.",
-    "t0": 16.169999999999998,
-    "t1": 17.669999999999998
+    "s": "showing it|around.",
+    "t0": 17.22,
+    "t1": 18.45
    },
    {
     "s": "Ten thousand|people,",
-    "t0": 17.669999999999998,
-    "t1": 19.02
+    "t0": 18.45,
+    "t1": 19.61
    },
    {
     "s": "in three weeks.",
-    "t0": 19.02,
-    "t1": 20.25
+    "t0": 19.61,
+    "t1": 21.77
    },
    {
     "s": "Six months after|he started,",
-    "t0": 20.56,
-    "t1": 22.529999999999998
+    "t0": 21.77,
+    "t1": 23.729999999999997
    },
    {
     "s": "Wix bought it.",
-    "t0": 22.529999999999998,
-    "t1": 23.38
+    "t0": 23.729999999999997,
+    "t1": 24.56
    },
    {
     "s": "Eighty million|dollars,",
-    "t0": 23.38,
-    "t1": 24.99
+    "t0": 24.56,
+    "t1": 26.15
    },
    {
     "s": "in cash.",
-    "t0": 24.99,
-    "t1": 26.68
+    "t0": 26.15,
+    "t1": 27.54
    },
    {
     "s": "No investors.",
-    "t0": 26.68,
-    "t1": 27.41
+    "t0": 27.54,
+    "t1": 28.86
    },
    {
     "s": "And until the|last few weeks,",
-    "t0": 27.41,
-    "t1": 29.209999999999997
+    "t0": 28.86,
+    "t1": 30.06
    },
    {
     "s": "the whole company|was one man.",
-    "t0": 29.209999999999997,
-    "t1": 31.68
+    "t0": 30.06,
+    "t1": 32.29
    }
   ],
   "notes": [],
