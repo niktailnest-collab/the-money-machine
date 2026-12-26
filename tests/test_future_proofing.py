@@ -154,6 +154,7 @@ def test_people_sync_from_state_and_ledger(tmp_path):
 def test_research_topics_skip_covered_people_and_duplicates(monkeypatch, tmp_path):
     from studio import research, people, search, ai, trends, variety
     path = str(tmp_path / "people.json")
+    monkeypatch.setattr("studio.search.podcasts", lambda *a, **k: [])
     monkeypatch.setattr(people, "FILE", path)
     people.save(_reg(), path)
     monkeypatch.setattr(variety, "LEDGER", str(tmp_path / "videos.json"))
