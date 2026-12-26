@@ -1,0 +1,32 @@
+{
+ "how": "plan",
+ "film": {
+  "seconds": 340.5,
+  "lufs": -14.2,
+  "shots": 72,
+  "kinds": 34,
+  "longest": 13.3,
+  "bad": [],
+  "changed": [],
+  "missing": []
+ },
+ "short": {
+  "seconds": 32.4,
+  "lufs": -14.0,
+  "shots": 8,
+  "kinds": 7,
+  "longest": 6.3,
+  "bad": [],
+  "changed": [],
+  "missing": []
+ },
+ "thumbs": [
+  "thumbnail_1.jpg",
+  "thumbnail_2.jpg",
+  "thumbnail_3.jpg"
+ ],
+ "idea": "The film happens on a builder's canvas: things get put together, break, and get mended in front of you. The first fifteen people stay orange all the way through, also when ten thousand stand around them. Dark when he doubts or pays, light when he builds.",
+ "by": "hand",
+ "ruled": [],
+ "minutes": 14.0
+}

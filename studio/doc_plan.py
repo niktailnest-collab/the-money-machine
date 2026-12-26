@@ -216,6 +216,21 @@ MUSIC = {"low": "sparse and reflective, a single soft felt piano over a low warm
          "reckon": "tense but restrained, low pulsing synth and muted piano, quiet ticking rhythm, unresolved, 88 bpm"}
 
 
+STORY_SCENES, STORY_MOVES = 12, 5  # about two GPU hours instead of six to ten
+
+
+def look_of(slug):
+    """The look this film was started with (data/state.json), else the one new films get."""
+    for p, get in (("state.json", lambda d: (d.get("videos", {}).get(slug) or {}).get("look")), ("settings.json", lambda d: d.get("look"))):
+        try:
+            r = get(json.load(open(os.path.join(ROOT, "data", p), encoding="utf-8")))
+        except (OSError, ValueError):
+            r = None
+        if r:
+            return r
+    return "documentary"
+
+
 def main(slug, vdir, pages_json):
     doc = D.load(slug)
     fx = D.facts_of(json.load(open(os.path.join(ROOT, "episodes", slug, "research.json"), encoding="utf-8")))
@@ -236,6 +251,15 @@ def main(slug, vdir, pages_json):
         j = D.plate_job(doc)
         jobs[j["id"]] = j
     seed = sum(ord(c) for c in slug)
+    if look_of(slug) == "story":  # the story engine (reel/) draws nearly everything itself: only a few human moments are painted
+        pick = [s["job"] for s in film["shots"] if jobs[s["job"]]["type"] == "scene"]
+        pick = list(dict.fromkeys([i for i in order if i in pick][:STORY_MOVES] + pick))[:STORY_SCENES]
+        jobs = {i: jobs[i] for i in pick}
+        for k, i in enumerate(pick):
+            jobs[i].pop("animate", None)
+            if k < STORY_MOVES and i in order:
+                jobs[i]["animate"] = k + 1
+        thumbs = []
     D.save(slug, "cut.json", dict(film=film, short=short, thumbs=thumbs))
     D.save(slug, "jobs.json", dict(slug=slug, assets=os.environ.get("ASSETS_TAG", ""), home=D.key({"u": doc["home"], "f": ""}), jobs=list(jobs.values()), music=dict(seed=seed, cues=MUSIC)))
     n3 = sum(j["len"] for j in jobs.values() if j["type"] == "desk" and not j["still"])

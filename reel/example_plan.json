@@ -1,0 +1,272 @@
+{
+ "script": {
+  "E01": "So he launches. Product Hunt, the place where new software gets discovered. And you know this part.",
+  "E02": "Fifteen people.",
+  "E03": "He pays influencers. Nothing. He pays for ads. Nothing. A few thousand dollars, gone.",
+  "E04": "And when you're on your own, there's nobody at the next desk to tell you it's fine.",
+  "E05": "But then something happened that he hadn't asked for. People who used it started showing it to other people.",
+  "F01": "That was the signal he'd been waiting for. And what worked in the end wasn't buying attention. It was talking.",
+  "F02": "On LinkedIn, in public. What failed. What he learned. The real numbers.",
+  "F03": "Then he adds one tiny thing. Post the app you made, and you get free credits to make more.",
+  "F04": "Think about that. People build something, and then they show it around. The users are the ads.",
+  "F05": "He tries Product Hunt again. This time so many people vote that the website decides they must be robots.",
+  "F06": "Three weeks. Ten THOUSAND users.",
+  "F07": "He'd made a bet with his girlfriend. If the company makes one and a half million dollars a year by the end of twenty twenty-five, they buy a nice car.",
+  "F08": "It took four weeks.",
+  "G01": "Now, there's a catch. Every time one of those people types something, he pays. Real money, to an AI company, for every single request.",
+  "G02": "So more users doesn't just mean more money. It means a bigger bill. And if each of them costs you more than they pay you, growing just makes it worse.",
+  "G03": "But in May, after paying for all of that, he still had a hundred and eighty-nine thousand dollars left. For ONE month.",
+  "G04": "And he still had no investors. Six employees, and he'd only just hired them."
+ },
+ "plan": {
+  "lines": {
+   "E01": [
+    {
+     "do": "press",
+     "mode": "dark",
+     "enter": "rise",
+     "a": {
+      "text": "Launch",
+      "at": "launches",
+      "label": "on Product Hunt",
+      "labelAt": "Product Hunt"
+     }
+    }
+   ],
+   "E02": [
+    {
+     "do": "crowd",
+     "mode": "dark",
+     "a": {
+      "n": 15,
+      "label": "people",
+      "at": 0.0
+     }
+    }
+   ],
+   "E03": [
+    {
+     "do": "attempts",
+     "mode": "dark",
+     "enter": "push",
+     "a": {
+      "items": [
+       {
+        "s": "Influencers",
+        "got": "nothing",
+        "at": "influencers",
+        "gotAt": "nothing"
+       },
+       {
+        "s": "Ads",
+        "got": "nothing",
+        "at": "ads",
+        "gotAt": "nothing#2"
+       }
+      ],
+      "total": "A few thousand dollars, gone.",
+      "totalAt": "few thousand"
+     }
+    }
+   ],
+   "E04": [
+    {
+     "do": "clip",
+     "mode": "dark",
+     "enter": "fade",
+     "a": {
+      "clip": "s9c91bdf231"
+     }
+    }
+   ],
+   "E05": [
+    {
+     "do": "spread",
+     "mode": "light",
+     "enter": "iris",
+     "a": {
+      "from": 3,
+      "n": 46,
+      "at": "showing"
+     }
+    }
+   ],
+   "F01": [
+    {
+     "do": "say",
+     "mode": "light",
+     "enter": "push",
+     "a": {
+      "text": "Buying attention.|Talking.",
+      "strike": "buying attention",
+      "strikeAt": "attention",
+      "hot": "talking"
+     }
+    }
+   ],
+   "F02": [
+    {
+     "do": "posts",
+     "mode": "light",
+     "enter": "up",
+     "a": {
+      "label": "In|public",
+      "labelAt": "public",
+      "items": [
+       {
+        "s": "What failed",
+        "at": "what failed"
+       },
+       {
+        "s": "What he learned",
+        "at": "what he"
+       },
+       {
+        "s": "The real numbers",
+        "at": "real numbers"
+       }
+      ]
+     }
+    }
+   ],
+   "F03": [
+    {
+     "do": "loop",
+     "mode": "light",
+     "enter": "zoom",
+     "a": {
+      "items": [
+       {
+        "s": "Make an app",
+        "at": 0.5
+       },
+       {
+        "s": "Post it",
+        "at": "Post"
+       },
+       {
+        "s": "Get free credits",
+        "at": "free credits",
+        "hot": 1
+       }
+      ],
+      "mid": "The users|are the ads",
+      "midAt": "users are"
+     }
+    }
+   ],
+   "F04": [],
+   "F05": [
+    {
+     "do": "votes",
+     "mode": "light",
+     "enter": "up",
+     "a": {
+      "at": "so many",
+      "robotAt": "robots",
+      "robot": "Are you a robot?"
+     }
+    }
+   ],
+   "F06": [
+    {
+     "do": "crowd",
+     "mode": "dark",
+     "enter": "fade",
+     "a": {
+      "n": 10000,
+      "label": "users in three weeks",
+      "at": "Ten",
+      "labelAt": "users"
+     }
+    }
+   ],
+   "F07": [
+    {
+     "do": "race",
+     "mode": "light",
+     "enter": "push",
+     "a": {
+      "planLabel": "The bet: $1.5 million a year by the end of 2025",
+      "plan": "12 months",
+      "at": "by the end",
+      "realAt": "four weeks",
+      "realLabel": "What it took",
+      "real": "4 weeks",
+      "frac": 0.083
+     }
+    }
+   ],
+   "F08": [],
+   "G01": [
+    {
+     "do": "meter",
+     "mode": "dark",
+     "enter": "rise",
+     "a": {
+      "at": "types",
+      "items": [
+       "Someone types",
+       "He pays",
+       "The AI company"
+      ]
+     }
+    }
+   ],
+   "G02": [
+    {
+     "do": "lines",
+     "mode": "dark",
+     "enter": "push",
+     "a": {
+      "at": "more money",
+      "bAt": "bigger bill",
+      "gapAt": "growing",
+      "a": "They pay",
+      "b": "They cost"
+     }
+    }
+   ],
+   "G03": [
+    {
+     "do": "say",
+     "mode": "light",
+     "enter": "iris",
+     "a": {
+      "text": "May 2025",
+      "sub": "after paying for all of that",
+      "subAt": "after paying"
+     }
+    },
+    {
+     "do": "number",
+     "on": "he still",
+     "mode": "light",
+     "enter": "up",
+     "a": {
+      "pre": "$",
+      "n": 189000,
+      "at": "dollars",
+      "over": "Left over",
+      "under": "in one month",
+      "underAt": "one month"
+     }
+    }
+   ],
+   "G04": [
+    {
+     "do": "team",
+     "mode": "light",
+     "enter": "up",
+     "a": {
+      "n": 6,
+      "of": 6,
+      "label": "No investors. Six employees.",
+      "labelAt": "no investors",
+      "at": "Six employees"
+     }
+    }
+   ]
+  }
+ }
+}

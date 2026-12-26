@@ -1,0 +1,40 @@
+# What the studio has, and what really works (26 Dec 2026)
+
+Checked by reading the code, the run history of this week, the data files and the finished films, not by trusting green tests.
+"Works" means: seen doing its job on a real film or a real upload.
+
+| Part | State | What was seen |
+|---|---|---|
+| Schedule, restarts, retries (`conductor.py`) | works | runs all day by itself, carries on after failures; watchdog clean on 25 Dec |
+| Approval by phone, website, Telegram | works | two films approved and published that way |
+| Upload to YouTube, direct | works for a test clip | 26 Dec, unlisted clip up and removed; a whole film with thumbnail and planned publishing not yet seen. Zapier is only the spare (20 of 100 tasks used in December) |
+| Research with sources | works, uneven | 299 facts for Base44, errors found and fixed by hand on 24-25 Dec; no rule yet that two independent sources are needed |
+| Story choice | half | now compares and marks stories; has not yet picked one that became a film |
+| Script writing by the free AIs | **not proven** | no documentary script by the studio alone has been accepted so far. The biggest open point |
+| Source check by AI | **not passed** | 7 of 13 planted mistakes found, 8 false alarms (its own exam, 26 Dec) |
+| Narrator (Gemini voice) | works | one voice through the whole film, read back and checked; 10 free requests a day |
+| Making the film: cartoon look | works, retired | two films published; owner not satisfied with the look |
+| Making the film: desk room (`identity/`) | works, limited | one room, eight kinds of picture, 6 to 10 GPU hours a film |
+| Making the film: **story engine (`reel/`)** | **new, works** | whole film, Short and thumbnails drawn on GitHub in under 20 minutes without a GPU; 35 kinds of picture; a look per film |
+| Directing by a free AI | half | first chapter right after one correction; then the day's free questions were used up. A real film now waits and carries on the next day, with 4 questions instead of 9 |
+| Layout, emptiness, loudness, length checks | works | measured on the drawing itself, so no false alarms seen |
+| Watching a film with a vision AI | not passed | the outside AIs are too scarce, our own on Kaggle was still being examined on 26 Dec |
+| Learning from viewers | runs, nothing to learn from yet | the films were shown to a few dozen people; far too little to judge a style or a title |
+| Self-repair ("doctor") | works for small code faults | one real fix that held (18 Dec) |
+| Cost | $0 | nothing paid, no card on file |
+
+## Kept, replaced, no longer needed
+- **Kept:** everything up to the recorded narrator, and everything after the finished film.
+- **Replaced (once the owner says yes):** the desk-room picture step, by the story engine.
+- **No longer needed for new films:** the cartoon engine (`engine/`, `studio/screenwriter.py`, `studio/film.py`, about 6,000 lines),
+  the lab workflows (`lab_*.yml`, `modern_*.yml`), AI-tool Shorts. Nothing has been removed: that is the owner's decision.
+
+## Biggest risks, in order
+1. Scripts: until the studio writes one that passes, no new film starts without a person.
+2. Free AI allowances: one busy day (exams, tests) leaves nothing for the film.
+3. GitHub's terms: heavy use of free machines is tolerated, not promised.
+4. Reach: with so few views, the learning loops have nothing to work with for weeks.
+
+## Switch-over (26 Dec 2026, owner's yes)
+New long films use the story engine (`data/settings.json`: `"look": "story"`). Film 1 (base44), already under way, keeps the earlier look.
+Back to how it was: set `"look": "documentary"`. Everything as before the merge: tag `before-story-engine`.
