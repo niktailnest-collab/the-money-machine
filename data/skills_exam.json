@@ -452,6 +452,7 @@
    }
   },
   "passed": false,
-  "on": "2026-12-26"
+  "on": "2026-12-26",
+  "last_try": "2026-12-26: AIUnavailable: no free AI answered: groq:qwen/qwen3.8-27b HTTP 429 Request too large for model `qwen/qwen3.8-27b` in organization `org_01m64adzbrek5ts484kgxajyv5` service tier `on_demand` on output tokens per minute"
  }
 }

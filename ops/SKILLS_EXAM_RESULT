@@ -1,4 +1,33 @@
-Sat Dec 26 16:39:11 UTC 2026
+Sat Dec 26 16:54:07 UTC 2026
 exam: judge 
 [ai] nvidia catalog: 21 chat models, e.g. ['fastino/gliner2-pii', 'google/gemma-3-12b-it', 'google/gemma-3-4b-it', 'minimaxai/minimax-m3.1-flash', 'moonshotai/kimi-k3.1-pro', 'nvidia/ai-synthetic-video-detector', 'nvidia/cosmos-reason2-8b', 'nvidia/ising-calibration-1.5-31b', 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning', 'nvidia/nemotron-3-ultra-550b-a55b', 'nvidia/nemotron-3.5-bolt-e4b', 'nvidia/nemotron-3.5-decision-8b']
-judge: found 1 of 3 known mistakes, 0 false alarm(s) on 1 good ones -> FAIL (cloudflare:@cf/openai/gpt-oss-120b, groq:qwen/qwen3.8-27b)
+JUDGE qwen3\.8: good 8.8 by gemini:gemini-3.5-flash {'hook': 9.0, 'story': 9.0, 'clarity': 9.0, 'how': 8.0, 'business': 9.0, 'honesty': 9.0, 'voice': 9.0, 'own': 9.0, 'beginner': 8.0} wrong 0, newcomer groq:qwen/qwen3.8-27b lost 2
+[ai] @cf/qwen/qwen3.8-27b: answer cut off at 2000 tokens
+[ai] @cf/qwen/qwen3.8-27b: answer cut off at 2000 tokens
+[ai] @cf/qwen/qwen3.8-27b: answer cut off at 2000 tokens
+JUDGE qwen3\.8: weak -- AIUnavailable no free AI answered: groq:qwen/qwen3.8-27b HTTP 429 Request too large for model `qwen/qwen3.8-27b` in organization `org_01m64adzbrek5ts484kgxajyv5` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 2000. The request's e; cloudflare:@cf/qwen/qwen3.8-27b bad answer (Ke
+[ai] z-ai/glm-5.3-flash: answer cut off at 8000 tokens
+[ai] z-ai/glm-5.3-flash: answer cut off at 8000 tokens
+[ai] z-ai/glm-5.3-flash: answer cut off at 8000 tokens
+JUDGE glm-[5-9]: good -- AIUnavailable no free AI answered: openrouter:z-ai/glm-5.3:free HTTP 429 Provider returned error; openrouter:z-ai/glm-5.3:free HTTP 429 Provider returned error; openrouter:z-ai/glm-5.3:free HTTP 429 Provider returned error; nvidia:z-ai/glm-5.3-flash bad answer (KeyError); nvidia:z-ai/glm-5.3-flash bad answer (Key
+[ai] z-ai/glm-5.3-flash: answer cut off at 8000 tokens
+[ai] z-ai/glm-5.3-flash: answer cut off at 8000 tokens
+[ai] z-ai/glm-5.3-flash: answer cut off at 8000 tokens
+JUDGE glm-[5-9]: weak -- AIUnavailable no free AI answered: nvidia:z-ai/glm-5.3-flash bad answer (KeyError); nvidia:z-ai/glm-5.3-flash bad answer (KeyError); nvidia:z-ai/glm-5.3-flash bad answer (KeyError)
+JUDGE kimi: good -- AIUnavailable no free AI answered: nvidia:moonshotai/kimi-k3.1-pro TimeoutError
+JUDGE kimi: weak -- AIUnavailable no free AI answered: 
+JUDGE deepseek: good -- AIUnavailable no free AI answered: 
+JUDGE deepseek: weak -- AIUnavailable no free AI answered: 
+JUDGE gemma: good -- AIUnavailable no free AI answered: openrouter:google/gemma-4-31b-it:free HTTP 429 Provider returned error; openrouter:google/gemma-4-31b-it:free HTTP 429 Provider returned error; openrouter:google/gemma-4-31b-it:free HTTP 429 Provider returned error; openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider ret
+JUDGE gemma: weak -- AIUnavailable no free AI answered: openrouter:google/gemma-4-31b-it:free HTTP 429 Provider returned error; openrouter:google/gemma-4-31b-it:free HTTP 429 Provider returned error; openrouter:google/gemma-4-31b-it:free HTTP 429 Provider returned error; openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider ret
+JUDGE 120b: good 6.9 by cloudflare:@cf/openai/gpt-oss-120b {'hook': 9.0, 'story': 7.0, 'clarity': 6.0, 'how': 8.0, 'business': 7.0, 'honesty': 5.0, 'voice': 7.0, 'own': 6.0, 'beginner': 7.0} wrong 1, newcomer groq:openai/gpt-oss-120b lost 1
+[ai] @cf/openai/gpt-oss-120b: answer cut off at 4000 tokens
+[ai] @cf/openai/gpt-oss-120b: answer cut off at 4000 tokens
+JUDGE 120b: weak 7.1 by cloudflare:@cf/openai/gpt-oss-120b {'hook': 6.0, 'story': 8.0, 'clarity': 7.0, 'how': 8.0, 'business': 8.0, 'honesty': 5.0, 'voice': 7.0, 'own': 8.0, 'beginner': 7.0} wrong 6, newcomer groq:openai/gpt-oss-120b lost 2
+[ai] @cf/qwen/qwen3.8-27b: answer cut off at 4000 tokens
+[ai] @cf/qwen/qwen3.8-27b: answer cut off at 4000 tokens
+[ai] @cf/qwen/qwen3.8-27b: answer cut off at 4000 tokens
+[ai] z-ai/glm-5.3-flash: answer cut off at 8000 tokens
+[ai] z-ai/glm-5.3-flash: answer cut off at 8000 tokens
+[ai] z-ai/glm-5.3-flash: answer cut off at 8000 tokens
+judge could not be held: 2026-12-26: AIUnavailable: no free AI answered: groq:qwen/qwen3.8-27b HTTP 429 Request too large for model `qwen/qwen3.8-27b` in organization `org_01m64adzbrek5ts484kgxajyv5` service tier `on_demand` on output tokens per minute
