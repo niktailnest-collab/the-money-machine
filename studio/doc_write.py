@@ -298,6 +298,35 @@ EXAMPLES of finished chapters (another film; copy their rhythm, plainness and ca
 Return JSON: {{"lines":[{form()}]}}""")
 
 
+def whole(R, F, O, pages, les, notes):
+    """The first draft in one breath. Chapter by chapter it cost most of Google's free questions of a day and each chapter opened anew; written
+    in one go a film has one voice, and its end knows its beginning. What isn't right is then written again chapter by chapter."""
+    return gen(f"""You write premium business documentaries for YouTube. Write the whole film "{O['title']}" about {R['subject']} ({R['product']}), from the first word to the last.
+The film's question: {O['question']}
+How this film is told: {O.get('approach') or 'as the plan shows'}
+THE PLAN: {json.dumps(O['chapters'], ensure_ascii=False)}
+(The words per chapter are a guess: fewer if it is said, more if a beginner would otherwise not understand it. Never leave a needed explanation out, never fill.)
+
+{CRAFT}
+
+VERIFIED FACTS (state nothing else; every line that states something names its facts):
+{F}
+
+NOT KNOWN: {unknown(R, 1200) or 'nothing noted'}
+
+{HOUSE}
+
+{pictures()}
+REAL PAGES: {json.dumps([{k: p[k] for k in ("ref", "url", "about")} for p in pages], ensure_ascii=False)}
+
+{f'WHAT WE LEARNED: {les["text"][:2400]}' if les['text'] else ''}
+{f'THE OWNER ASKS: {notes}' if notes else ''}
+EXAMPLES of finished chapters (another film; copy their rhythm, plainness and care, never their content):
+{example(O.get('slug', ''))}
+The first sentence must make a stranger curious within 5 seconds. No fact, joke or phrase twice in the whole film. "act" tells the narrator how to say the line (feeling and pace, 3 to 10 words), changing from line to line. Lines have 3 to 32 words; split long thoughts.
+Return JSON with exactly {len(O['chapters'])} chapters in the order of the plan: {{"chapters":[{{"lines":[{form()}]}}]}}""", max_tokens=24000)
+
+
 def tidy(lines, prefix, pages, fx, keep_bad=False):
     """The model's lines made safe: known pages, known facts, sensible pictures. Returns (lines, problems)."""
     ref = {p["ref"]: p for p in pages}
@@ -703,9 +732,25 @@ def main(slug, notes="", parts=""):
         return dict(slug=slug, name=R["subject"], product=R["product"], product_url=O["home"], home=O["home"], title=str(O["title"])[:95], question=O["question"], promise=str(O.get("promise") or ""), approach=str(O.get("approach") or "")[:120], length=str(O.get("length") or "")[:200],
                     recap=[str(x) for x in O.get("recap") or []][:4], founder=str(O["founder"]).strip().rstrip("."), look=O.get("look") or looks.OLD,
                     chapters=[dict(id=letters[i], title=str(c["title"])[:40], time=c["time"], mood=c["mood"], lines=P["chapters"][str(i)]) for i, c in enumerate(O["chapters"])])
+    if not P["chapters"] and not os.environ.get("LOCAL_LLM_URL"):
+        w = whole(R, F, O, pages, les, notes)
+        w = w.get("chapters") if isinstance(w, dict) else None
+        if isinstance(w, list) and len(w) == len(O["chapters"]):
+            for k, c in enumerate(w):
+                ls, bad = tidy(c.get("lines") if isinstance(c, dict) else None, letters[k], pages, fx)
+                n = sum(len(x["say"].split()) for x in ls)
+                if n >= 20 and len(bad) <= 1:
+                    P["chapters"][str(k)] = tidy(c["lines"], letters[k], pages, fx, keep_bad=True)[0]
+                else:
+                    P.setdefault("mend", {})[str(k)] = "; ".join(bad[:8]) or f"only {n} words: the chapter isn't told"
+                    P["chapters"][str(k)] = tidy(c.get("lines") if isinstance(c, dict) else None, letters[k], pages, fx, keep_bad=True)[0]
+            keep()
+            print(f"[writer] whole draft: {sum(len(x['say'].split()) for ls in P['chapters'].values() for x in ls)} words in {len(w)} chapters ({ai.last_model}); to mend: {P.get('mend')}", flush=True)
     for k in range(len(O["chapters"])):
-        if str(k) not in P["chapters"]:
-            write(k)
+        if not P["chapters"].get(str(k)) or str(k) in P.get("mend", {}):
+            write(k, P.get("mend", {}).get(str(k), ""))
+            P.get("mend", {}).pop(str(k), None)
+            keep()
     while True:
         # first the sources, then the judge: he hears what will really be spoken (he used to judge lines that were corrected or dropped afterwards)
         checked(slug, [P["chapters"][str(i)] for i in range(len(O["chapters"]))], fx, P, keep, about)

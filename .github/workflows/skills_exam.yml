@@ -47,6 +47,8 @@ jobs:
             mkdir -p "episodes/exam-$S" && cp "episodes/$S/research.json" "episodes/exam-$S/"
             (timeout 9000 python studio/doc_write.py "exam-$S" 2>&1 || true) | tail -60 >> ops/SKILLS_EXAM_RESULT
             rm -rf "ops/exam_$S" && mkdir -p "ops/exam_$S" && (cp episodes/exam-$S/{doc.json,script.md,doc_log.json,audit.json,doc_progress.json} "ops/exam_$S/" 2>/dev/null || true)
+          elif [ "$W" = "hear" ]; then  # hear <product> <person>: can the podcasts about somebody be found and written down?
+            WHO="${S#* }" WHAT="${S%% *}" python -c "import os; from studio import research as R; p = {}; n = R.hear(os.environ['WHO'], os.environ['WHAT'], p, 1); print('heard', n); [print(u, len(v['text']), v['text'][:300]) for u, v in p.items()]" >> ops/SKILLS_EXAM_RESULT 2>&1 || true
           elif [ "$W" = "models" ]; then
             (timeout 6000 python studio/try_models.py 2>&1 || true) >> ops/SKILLS_EXAM_RESULT
           else

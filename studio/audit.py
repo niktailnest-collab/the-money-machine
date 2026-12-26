@@ -55,7 +55,7 @@ LINES TO CHECK ("names" = the sources the writer says it is from; any other sour
 
 For every line, list each thing it says that is in NO source above, with its kind. Copy the exact words from the line.
 Return JSON: {{"lines":[{{"id":"A01","extra":[{{"words":"exact words from the line","kind":"one of: {', '.join(HARD + SOFT)}","why":"max 12 words"}}]}}]}} - one entry for every line, "extra" empty when nothing is added.""",
-                    want_json=True, strong=True, max_tokens=2600, temperature=0, retries=3)
+                    want_json=True, strong=True, max_tokens=2600, temperature=0, retries=3, job="check")
     out = {}
     for x in (r.get("lines") if isinstance(r, dict) else None) or []:
         if isinstance(x, dict) and x.get("id"):

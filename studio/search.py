@@ -242,7 +242,7 @@ def listen(audio, minutes=100):
         return ""
     d = tempfile.mkdtemp()
     try:
-        with urllib.request.urlopen(urllib.request.Request(audio, headers=UA), timeout=120) as r, open(f"{d}/a", "wb") as f:
+        with urllib.request.urlopen(urllib.request.Request(audio, headers={"User-Agent": "MoneyMachinesPodcast/1.0 (podcast player; +https://github.com/niktailnest-collab/the-money-machine)", "Accept": "audio/*,*/*"}), timeout=120) as r, open(f"{d}/a", "wb") as f:
             left = 260_000_000
             while left > 0 and (b := r.read(1 << 20)):
                 f.write(b)
@@ -256,7 +256,7 @@ def listen(audio, minutes=100):
             out.append(t)
         return " ".join(out)
     except Exception as e:
-        print(f"[search] listen: {type(e).__name__}", flush=True)
+        print(f"[search] listen {audio.split('?')[0][:90]}: {type(e).__name__} {getattr(e, 'code', '')} {str(getattr(e, 'url', '') or '').split('?')[0][:90]}", flush=True)
         return ""
     finally:
         shutil.rmtree(d, ignore_errors=True)

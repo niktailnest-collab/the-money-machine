@@ -202,3 +202,35 @@ def test_real_pages_are_marked_where_the_script_rests_on_them():
     pages = [dict(ref="P1", url="https://a.com/", find="", about=""), dict(ref="P2", url="https://b.com/x", find="it made five", about="", fact="C2")]
     doc = dict(chapters=[dict(lines=[dict(id="A01", say="x", facts=["C1"], show=dict(do="desk")), dict(id="A02", say="y", facts=["C2"], show=dict(do="desk"))])])
     assert W.evidence(doc, pages) == 1 and doc["chapters"][0]["lines"][1]["show"] == dict(do="page", url="https://b.com/x", find="it made five")
+
+
+def test_the_first_draft_is_written_in_one_breath_and_only_bad_chapters_again(monkeypatch, tmp_path):
+    from studio import ai, audit
+    fx = {"C001": dict(id="C001", claim="He sold his app in June 2025 for 80 million dollars", quote="", date="2025-06", strong=True, url="https://a.com/x", phase="launch", source="reputable")}
+    O = dict(title="T", question="Q", home="https://a.com/", chapters=[dict(title=t, turn="x", time="dawn", mood="low", words=60) for t in ("One", "Two")])
+    asked = []
+    monkeypatch.setattr(W, "gen", lambda p, **k: asked.append(p) or dict(chapters=[]))
+    W.whole(dict(subject="Bo", product="App"), "facts", O, [dict(ref="P1", url="https://a.com/x", find="", about="")], dict(text="lesson one"), "")
+    assert "exactly 2 chapters" in asked[0] and "lesson one" in asked[0] and "NOT KNOWN" in asked[0]
+
+
+def test_a_free_model_whose_answers_are_always_cut_off_is_left_alone(monkeypatch):
+    """26 Dec 2026: the research asked one model 70 times and threw 70 half answers away: two hours."""
+    from studio import ai
+    monkeypatch.setattr(ai, "models", lambda k: {"nvidia": ["glm"], "cloudflare": ["good"]}.get(k, []))
+    monkeypatch.setattr(ai, "_cf", lambda: ("x", "y"))
+    for k in ("GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY", "LOCAL_LLM_URL"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("NVIDIA_API_KEY", "x")
+    used = []
+
+    def answer(url, key, m, *a, **k):
+        used.append(m)
+        ai.last_finish = "length" if m == "glm" else "stop"
+        return '{"a": ' if m == "glm" else '{"a": 1}'
+    monkeypatch.setattr(ai, "_openai_style", answer)
+    ai._cut.clear(), ai._rest.clear(), ai._spent.clear()
+    for _ in range(8):
+        assert ai.generate("x", want_json=True, job="bulk") == {"a": 1}
+    assert used.count("glm") <= 3
+    ai._cut.clear(), ai._rest.clear()

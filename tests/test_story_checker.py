@@ -117,3 +117,12 @@ def test_only_talks_about_this_person_and_this_business_are_heard(monkeypatch):
     monkeypatch.setattr(search, "podcasts", lambda q, n=10: [ep("Liam Dunne on hurling", "The Wexford manager looks back"), ep("Liam Dunne: zero to $100k", "How he built ListMint", 50), ep("ListMint review", "A tool")])
     monkeypatch.setattr(R.time, "sleep", lambda s: None)
     assert [e["title"] for e in R.spoken_interviews("Liam Dunne", "ListMint", "ListMint")] == ["Liam Dunne: zero to $100k"]
+
+
+def test_a_podcast_that_can_not_be_had_is_followed_by_the_next(monkeypatch):
+    from studio import research as R, search
+    eps = [dict(title=f"E{i}", show="S", about="", date="2026-01-01", minutes=50, url=f"https://p/{i}", audio=f"https://x/{i}.mp3") for i in range(6)]
+    monkeypatch.setattr(R, "spoken_interviews", lambda *a: eps)
+    monkeypatch.setattr(search, "listen", lambda a, m=1: "word " * 900 if a[-5] in "345" else "")
+    pages = {}
+    assert R.hear("Bo Li", "App", pages) == 2 and set(pages) == {"https://p/3", "https://p/4"}

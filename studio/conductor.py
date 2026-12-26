@@ -242,7 +242,7 @@ def start_research(st, slug, deepen=False):
     if v.get("kind") == "tool_short":
         step_cmd("tool_shorts.py", "research", v["name"], slug)
     else:
-        step_cmd("research.py", "dossier", v["name"], v["product"], slug, *(["deepen"] if deepen else []))
+        step_cmd("research.py", "dossier", v["name"], v["product"], slug, *(["again" if deepen == "again" else "deepen"] if deepen else []))
     commit_push(f"Conductor: research {slug}")
     set_step(v, "research", dispatch("studio_step.yml"))
 
@@ -337,10 +337,10 @@ def doc_done(st, slug):
     """A step of a documentary finished: on to the next."""
     v, d = st["videos"][slug], os.path.join(ROOT, "episodes", slug)
     if v["step"] == "doc_draft":
-        if not take_draft(st, slug):  # (not finished on the graphics card: the online writer goes on from what is there)
-            start_doc(st, slug, "doc_write")
-            return
-        v["step"] = "doc_write"
+        # our own model drafts, the better free AIs check: its source check found 3 of 13 known mistakes, so none of its lines counts as checked
+        take_draft(st, slug)
+        start_doc(st, slug, "doc_write")
+        return
     if v["step"] == "doc_write":
         log = json.load(open(os.path.join(d, "doc_log.json")))
         sb = json.load(open(os.path.join(d, "storyboard.json"), encoding="utf-8"))
@@ -463,7 +463,7 @@ def read_release_json(tag, name):
 
 
 def take_draft(st, slug):
-    """What the studio's own pen wrote on Kaggle, put in its place. True = a whole script with its marks, not only progress."""
+    """What the studio's own pen wrote on Kaggle, put in its place as a draft."""
     import tempfile
     import zipfile
     tag = latest_release(f"kaggle-brain-{slug}", st["videos"][slug].get("since"))
@@ -473,27 +473,42 @@ def take_draft(st, slug):
             gh("release", "download", tag, "--repo", REPO, "-p", "outputs.zip", "-D", t, "--clobber")
             with zipfile.ZipFile(os.path.join(t, "outputs.zip")) as z:
                 names = set(z.namelist())
-                for f in ("doc_progress.json", "audit.json", "audit_short.json", "script.md", "storyboard.json", "doc.json", "doc_log.json"):
+                for f in ("doc_progress.json",):
                     if f"out/episode/{f}" in names:
-                        data = z.read(f"out/episode/{f}")
-                        if f.endswith(".json"):
-                            json.loads(data)  # (half a file never replaces a whole one)
+                        P = json.loads(z.read(f"out/episode/{f}"))  # (half a file never replaces a whole one)
+                        for ls in (P.get("chapters") or {}).values():
+                            for ln in ls:
+                                ln.pop("checked", None)
+                        for k in ("judge", "judged", "best", "first"):
+                            P.pop(k, None)
+                        data = json.dumps(P, indent=1, ensure_ascii=False).encode()
                         os.makedirs(os.path.join(ROOT, "episodes", slug), exist_ok=True)
                         open(os.path.join(ROOT, "episodes", slug, f), "wb").write(data)
                         got.append(f)
-                if "out/episode/craft.json" in names and "doc_log.json" in got:
-                    data = z.read("out/episode/craft.json")
-                    json.loads(data)
-                    open(os.path.join(ROOT, "data", "craft.json"), "wb").write(data)
         except (OSError, KeyError, ValueError, TypeError, zipfile.BadZipFile, subprocess.SubprocessError, RuntimeError) as e:
             print(f"[conductor] {slug}: the draft from {tag} couldn't be read ({type(e).__name__})", flush=True)
     if got:
         commit_push(f"Conductor: script for {slug} written on Kaggle ({tag})")
-    return {"doc.json", "doc_log.json", "storyboard.json"} <= set(got)
+    return bool(got)
+
+
+def google_was_out(v):
+    """Had Google's free allowance run out while this was being researched?"""
+    p = os.path.join(ROOT, "data", "ai_exhausted.json")
+    try:
+        x = json.load(open(p, encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    return x.get("at", "") >= (v.get("history") or [""])[0][:20] and any(t.startswith("gemini") for t in x.get("tried") or [])
 
 
 def own_pen_free(v):
-    """May the script go on on Kaggle's graphics cards? Up to three times a story, and not while the week's hours are used up."""
+    """May the script go on on Kaggle's graphics cards? Only when Google's better writer had two fresh days and didn't finish: in its trial of
+    26 Dec 2026 our own model wrote too short, invented moments and found 3 of 13 known mistakes. Then up to three times a story, and not
+    while the week's graphics hours are used up."""
+    two_days = (datetime.datetime.strptime(NOW[:19], "%Y-%m-%dT%H:%M:%S") - datetime.timedelta(hours=44)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    if v.setdefault("script_since", NOW) > two_days:
+        return False
     p = os.path.join(ROOT, "data", "kaggle_quota.json")
     at = json.load(open(p)).get("at", "") if os.path.exists(p) else ""
     day = (datetime.datetime.strptime(NOW[:19], "%Y-%m-%dT%H:%M:%S") - datetime.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -715,7 +730,7 @@ def retry(st, slug):
     if step not in RETRYABLE:  # (lost or odd: take the last real step from the history)
         past = [h.split()[-1] for h in v.get("history", []) if h.split()[-1] in RETRYABLE]
         step = past[-1] if past else "research"
-    starts = {"research": lambda: start_research(st, slug), "write": lambda: start_write(st, slug, v.get("notes", "")),
+    starts = {"research": lambda: start_research(st, slug), "research_again": lambda: start_research(st, slug, deepen="again"), "write": lambda: start_write(st, slug, v.get("notes", "")),
      "draft": lambda: start_kaggle(st, slug, "write"),
      "judge": lambda: (step_cmd("screenwriter.py", slug, "--judge-only"),
                        commit_push(f"Conductor: judge {slug}"), set_step(v, "judge", dispatch("studio_step.yml"))),
@@ -736,7 +751,7 @@ def retry(st, slug):
     v.pop("retry_at", None)
 
 
-RETRYABLE = ("research", "write", "draft", "judge", "pick", "cut", "cast", "paint", "thumb_plan", "thumb_paint",
+RETRYABLE = ("research", "research_again", "write", "draft", "judge", "pick", "cut", "cast", "paint", "thumb_plan", "thumb_paint",
              "thumb_make", "inspect", "remake", "upload", "short_upload", "doc_write", "doc_prepare", "doc_paint", "doc_cut", "doc_watch", "doc_draft")
 DOC_STEPS = ("doc_write", "doc_prepare", "doc_paint", "doc_cut", "doc_watch", "doc_draft")
 
@@ -991,6 +1006,12 @@ def advance(st, slug):
             if gaps and not v.get("deepened"):
                 v["deepened"] = True
                 start_research(st, slug, deepen=True)
+                return
+            if gaps and not research_ok(r) and not v.get("dug_again") and research.short_ok(r) and google_was_out(v):
+                # a good story that was researched while Google's free AI was used up: it gets one more round with it, before it is given up
+                v["dug_again"], v["retry_step"] = True, "research_again"
+                v["retry_at"] = next_free(["voice"]).isoformat() + "Z"
+                set_step(v, "waiting_retry")
                 return
             if gaps and not research_ok(r) and own_shorts_on() and research.short_ok(r):  # (nothing good is thrown away)
                 v["kind"] = "doc_short"

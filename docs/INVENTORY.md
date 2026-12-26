@@ -3,7 +3,9 @@
 **Changed in the night of 26-27 Dec 2026** (see the sections below for the state before): the reasons why the studio's own scripts failed were found and
 fixed (years read as false figures, cartoon lessons, a judge that couldn't judge, no interviews, no writer once the free AIs were used up). The proof, one film
 made by the studio alone (`chatprd`), is under way; until it is finished, "script writing" stays **not proven**. New: `studio/craft.py` (learning from its own
-scripts), `tools/yt_agent/`, podcasts in the research, step `doc_draft`. A whole film was uploaded directly to YouTube on 26 Dec: works.
+scripts), `tools/yt_agent/`, podcasts in the research, step `doc_draft`. The studio's own model on
+Kaggle (Qwen3.8 27B) **failed** its first exam (3 of 13 script mistakes, 1 of 12 picture mistakes) and wrote a weak trial script: it only drafts when Google's
+writer had two days and didn't finish, and it does not watch films (`own_eyes` stays off). A whole film was uploaded directly to YouTube on 26 Dec: works.
 
 Checked by reading the code, the run history of this week, the data files and the finished films, not by trusting green tests.
 "Works" means: seen doing its job on a real film or a real upload.

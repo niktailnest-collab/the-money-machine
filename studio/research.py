@@ -314,6 +314,23 @@ def spoken_interviews(name, product, label=""):
     return sorted(out, key=lambda e: (-min(e["minutes"], 60), e["date"]))
 
 
+def hear(name, product, pages, want=2, tries=7):
+    """Podcasts listened to and written down, until two were heard: how, why and what went wrong, in their own words. Returns how many."""
+    label = (labels(product) or [""])[0]
+    got = 0
+    for e in spoken_interviews(person_names(name)[0], label, product)[:tries]:
+        if got >= want:
+            break
+        if e["url"] in pages and len(pages[e["url"]]["text"]) > 8000:
+            continue
+        t = search.listen(e["audio"], 75 if not got else 45)  # (Whisper's free allowance is two hours of sound an hour)
+        if len(t) > 3000:
+            pages[e["url"]] = {"text": f"{e['show']}: {e['title']} ({e['date']}). {t}"[:110000], "tier": "primary"}
+            got += 1
+            print(f"[research] heard: {e['title'][:80]} ({e['minutes']} min, {len(t.split())} words)", flush=True)
+    return got
+
+
 def gather(name, product, max_primary=18, max_reputable=8, max_other=3, given=()):
     """Pages to read, best sources first (given: the pages the story was found on). Returns {url: {"text", "tier"}}."""
     label, names = product, person_names(name)
@@ -391,12 +408,7 @@ def gather(name, product, max_primary=18, max_reputable=8, max_other=3, given=()
         if t and add(u, t[:60000], "primary"):
             n_primary += 1
     # 3b. podcasts, heard and written down: how, why and what went wrong, in their own words
-    for e, most in zip(spoken_interviews(names[0], product, label), (75, 45)):  # (Whisper's free allowance is two hours of sound an hour)
-        t = search.listen(e["audio"], most)
-        if len(t) > 3000 and e["url"] not in pages:
-            pages[e["url"]] = {"text": f"{e['show']}: {e['title']} ({e['date']}). {t}"[:110000], "tier": "primary"}  # (podcasts() made sure who and what it is about)
-            n_primary += 1
-            print(f"[research] heard: {e['title'][:80]} ({e['minutes']} min, {len(t.split())} words)", flush=True)
+    n_primary += hear(name, product, pages)
     # 4. everything else, tiered BEFORE reading: farms dropped, reputable first, a few others at most
     rest = [u for u in urls if u not in pages and not FARMS.search(u) and not SOCIAL.search(u)
             and not re.search(r"youtube\.com|youtu\.be", u)]
@@ -711,7 +723,16 @@ def dossier(name, product, slug, deepen_gaps=False):
         prog["pages"] = gather(name, product, given=story_pages(slug))
         json.dump(prog, open(prog_p, "w", encoding="utf-8"), ensure_ascii=False)
     pages = prog["pages"]
+    if deepen_gaps == "again" and not prog.get("again"):  # a last round with Google's search back: what the first ones had to do without
+        have = len(pages)
+        for u, p in gather(name, product, given=story_pages(slug)).items():
+            pages.setdefault(u, p)
+        hear(name, product, pages)
+        print(f"[research] once more, rested: {len(pages) - have} new pages", flush=True)
+        prog.update(again=True, deepened=False)
+        prog.pop("sheets", None)
     if deepen_gaps and not prog.get("deepened"):
+        hear(name, product, pages) and prog.pop("sheets", None)
         prev = json.load(open(os.path.join(d, "research.json"))) if os.path.exists(os.path.join(d, "research.json")) else {}
         if deepen(name, product, prev.get("gaps", []), pages):
             prog.pop("sheets", None)  # recompute with the new facts
@@ -768,4 +789,4 @@ if __name__ == "__main__":
         for t in r["topics"]:
             print(f"- {t['name']} ({t['product']}): {t['hook']}")
     else:
-        dossier(*sys.argv[2:5], deepen_gaps=len(sys.argv) > 5 and sys.argv[5] == "deepen")
+        dossier(*sys.argv[2:5], deepen_gaps=sys.argv[5] if len(sys.argv) > 5 and sys.argv[5] in ("deepen", "again") else False)

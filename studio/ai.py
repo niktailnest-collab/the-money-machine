@@ -28,6 +28,7 @@ OPINIONS = ("judge", "newcomer", "short_check")
 UA = {"User-Agent": "money-machines/1.0", "Content-Type": "application/json"}
 last_sources = []  # [{"title", "url"}] from the last search=True call
 _spent = set()  # models whose daily free quota ran out during this run: skipped from then on
+_cut = {}  # (service, model) -> answers that were cut off: a free model that can't finish this kind of answer is left alone (26 Dec 2026: two hours lost)
 _rest = {}  # (service, model) -> until when it is left alone: it was busy at every try a moment ago
 last_finish = ""
 last_model = None
@@ -153,7 +154,7 @@ def _ollama(model, prompt, want_json, max_tokens, temperature, images=None, thin
         msg["images"] = [base64.b64encode(i).decode() for i in images]
     body = {"model": model, "stream": False, "think": think, "messages": [msg],
             "options": {"num_ctx": int(os.environ.get("LOCAL_LLM_CTX", "16384")), "temperature": temperature,
-                        "num_predict": max_tokens + (9000 if think else 0)}}
+                        "num_predict": min(max_tokens, 3500) + 9000 if think else max_tokens}}  # (question, thoughts and answer share one memory: with 17,000 here it overflowed)
     if want_json and not think:  # (a forced format would also force the thoughts)
         body["format"] = "json"
     r = _post(os.environ["LOCAL_LLM_URL"].rstrip("/") + "/api/chat", body, {}, timeout=3600)
@@ -276,6 +277,8 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
         order = list(dict.fromkeys(able + [o for o in order if o[0] == "gemini" and "lite" not in o[1]][::-1]))
     elif strong:
         order = [o for o in order if o[0] == "gemini" or "120b" in o[1]]
+        if job == "check":  # the literal first look at the sources: gpt-oss is good at exactly that, and Google's few questions stay for the writing
+            order = [o for o in order if o[0] != "gemini"] + [o for o in order if o[0] == "gemini"]
     if job == "bulk" and not search:  # Flash-Lite first, full Flash last (it's the scarce one)
         lite = [o for o in order if o[0] == "gemini" and "lite" in o[1]]
         flash = [o for o in order if o[0] == "gemini" and "lite" not in o[1]]
@@ -357,6 +360,11 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
                 break
             except (json.JSONDecodeError, KeyError, IndexError) as e:
                 tried.append(f"{kind}:{model} bad answer ({type(e).__name__})")
+                if last_finish in ("length", "MAX_TOKENS") and kind not in ("local", "gemini"):
+                    _cut[(kind, model)] = _cut.get((kind, model), 0) + 1
+                    if _cut[(kind, model)] >= 3:
+                        _rest[(kind, model)] = time.time() + 5400
+                    break  # (the same question gets the same endless answer: next model)
                 if attempt < retries:
                     continue
                 break

@@ -238,17 +238,16 @@ def test_a_short_that_is_spoken_too_slowly_is_written_shorter(mine):
     assert s[:6] == ["research", "doc_write", "doc_prepare", "doc_write", "doc_prepare", "doc_paint"], s
 
 
-def test_the_script_goes_on_with_the_studios_own_ai_when_the_free_ones_are_used_up(docs):
-    """26 Dec 2026: the writer that has no daily limit was there, but nobody ever gave it the script."""
-    v = finished(docs, 600, Scenario(plan={"doc_write": ["quota"]}))
-    s = docs.steps_of(SLUG)
-    assert v["step"] == "done" and s[1:4] == ["doc_write", "doc_draft", "doc_prepare"], s
+def test_our_own_ai_drafts_only_after_two_fresh_days_and_the_better_ones_finish(docs):
+    """27 Dec 2026: Google's writer is clearly better than our own model on Kaggle, so it gets two fresh days first; and it finishes and checks what ours drafted."""
+    v = finished(docs, 2400, Scenario(plan={"doc_write": ["quota"]}))
+    assert v["step"] == "done" and "doc_draft" not in docs.steps_of(SLUG)
 
 
-def test_a_draft_that_breaks_off_is_finished_online_and_a_missing_graphics_card_is_no_failure(docs):
-    v = finished(docs, 900, Scenario(plan={"doc_write": ["quota", "quota"], "doc_draft": ["partial", "fail"]}))
+def test_a_script_that_never_gets_its_google_day_is_drafted_on_the_graphics_card(docs):
+    v = finished(docs, 4000, Scenario(plan={"doc_write": ["quota"] * 11, "doc_draft": ["fail", "partial"]}))
     s = docs.steps_of(SLUG)
-    assert v["step"] == "done" and s.count("doc_draft") == 2, s
+    assert v["step"] == "done" and "doc_draft" in s and s[s.index("doc_prepare") - 1] == "doc_write", s
     assert not any(m.startswith("❌") for m in docs.owner_messages())
 
 
