@@ -12,6 +12,7 @@ Compare the log with these cases first. They all really happened.
 | All research facts rejected, or facts about another person | a namesake, or a loose name match | code in studio/research.py (`really_theirs`, `is_about`); never loosen the match to get more facts |
 | The writer's script is refused three times | the story is too thin, not a bug | change nothing; the studio takes the next story |
 | JSONDecodeError on an AI answer | the answer was cut off or had chatter around it | code: ask for less at once, or read it with `ai.parse_json`; never accept half an answer |
+| "answer cut off at ... tokens" from a Gemini model | its thoughts used up the room meant for the answer | code: more room in `_gemini` (studio/ai.py), not a shorter question |
 | "no answer for A03, ..." from the source check | the AI skipped lines | transient |
 | Regular job "has not worked for a while" though it runs | it is a long job; the alarm limit was too short | config in studio/watchdog.py, only if the job's own log shows it is alive |
 | git push rejected, non-fast-forward | two jobs saved at once | transient: .github/push.sh tries again |

@@ -119,7 +119,7 @@ def _gemini(model, prompt, want_json, search, images, max_tokens, temperature=0.
     for img in images or []:
         parts.append({"inline_data": {"mime_type": "image/jpeg" if img[:2] == b"\xff\xd8" else "image/png",
                                       "data": base64.b64encode(img).decode()}})
-    body = {"contents": [{"parts": parts}], "generationConfig": {"maxOutputTokens": max_tokens, "temperature": temperature}}
+    body = {"contents": [{"parts": parts}], "generationConfig": {"maxOutputTokens": min(65000, max_tokens + 8000), "temperature": temperature}}  # (its thoughts count too: room of their own)
     if search:
         body["tools"] = [{"google_search": {}}]  # JSON mode can't be combined with search; parsed from text below
     elif want_json:
