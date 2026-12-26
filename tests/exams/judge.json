@@ -1,0 +1,880 @@
+{
+ "note": "Two finished scripts whose worth is known: the owner approved and published the first (Base44, 26 Dec 2026); the second (Marc Lou, 25 Dec 2026) is the studio's own first try: invented tweets, lamps and desks, no thread.",
+ "good": {
+  "doc": {
+   "title": "15 Signups, Then $80 Million: The One-Man App",
+   "approach": null,
+   "chapters": [
+    {
+     "title": "Fifteen people",
+     "lines": [
+      {
+       "id": "A01",
+       "say": "Fifteen people. He'd built the whole thing by himself, he put it out into the world, and fifteen people signed up.",
+       "facts": [
+        "X01"
+       ]
+      },
+      {
+       "id": "A02",
+       "say": "So he bought ads. A few thousand dollars. And he got back... nothing.",
+       "facts": [
+        "X02"
+       ]
+      },
+      {
+       "id": "A03",
+       "say": "When you're alone, he said, you can wake up one day and ask: is it really worth it, or not?",
+       "facts": [
+        "X03"
+       ]
+      },
+      {
+       "id": "A04",
+       "say": "Six months after he started, that same project was sold for eighty million dollars. In cash.",
+       "facts": [
+        "X25"
+       ]
+      },
+      {
+       "id": "A05",
+       "say": "And until the last few weeks, the whole company was one man.",
+       "facts": [
+        "X30"
+       ]
+      },
+      {
+       "id": "A06",
+       "say": "So what happened in between? Because it wasn't luck, and it wasn't the ads.",
+       "facts": [
+        "X02"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Two broken things",
+     "lines": [
+      {
+       "id": "B01",
+       "say": "His name is Maor Shlomo. He'd done the big startup before. A hundred and thirty million dollars raised, a sales team, HR, the lot.",
+       "facts": [
+        "X04"
+       ]
+      },
+      {
+       "id": "B02",
+       "say": "And he found out something awkward. He didn't like running it. He liked making things.",
+       "facts": [
+        "X04"
+       ]
+      },
+      {
+       "id": "B03",
+       "say": "Then came more than a year in the army reserves. When he got out, he just wanted to build something small.",
+       "facts": [
+        "X05"
+       ]
+      },
+      {
+       "id": "B04",
+       "say": "Two things kept bugging him. His girlfriend is an artist, and she needed a website. He tried to make her one, with a normal website builder. It was painful.",
+       "facts": [
+        "X06"
+       ]
+      },
+      {
+       "id": "B05",
+       "say": "And the Scouts, where he volunteered, needed software to run things. They had no programmers. The agencies wanted close to a million dollars.",
+       "facts": [
+        "X07"
+       ]
+      },
+      {
+       "id": "B06",
+       "say": "Both times he had the same thought. Hang on. An AI should be able to build this.",
+       "facts": [
+        "X08"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Three friends",
+     "lines": [
+      {
+       "id": "C01",
+       "say": "So in early twenty twenty-five he starts. No investors. About eight thousand dollars of his own money.",
+       "facts": [
+        "X20",
+        "X22"
+       ]
+      },
+      {
+       "id": "C02",
+       "say": "The idea fits in one sentence. You describe the app you want, in normal words, and it builds it.",
+       "facts": [
+        "X11"
+       ]
+      },
+      {
+       "id": "C03",
+       "say": "But he doesn't launch it. He finds three close friends. Three. And every other day, he sits down with them while they try to make something.",
+       "facts": [
+        "X09"
+       ]
+      },
+      {
+       "id": "C04",
+       "say": "They build. It breaks. He watches exactly where it breaks, and he fixes it right there, on the spot.",
+       "facts": [
+        "X09",
+        "X10"
+       ]
+      },
+      {
+       "id": "C05",
+       "say": "Do that every other day and something funny happens. You stop guessing what people want. You've seen it.",
+       "facts": [
+        "X09"
+       ]
+      },
+      {
+       "id": "C06",
+       "say": "Here's one thing he saw. The hard part was never the screens. It was everything behind them. Logins. A database. Emails.",
+       "facts": [
+        "X11"
+       ]
+      },
+      {
+       "id": "C07",
+       "say": "So he built all of that in. You never see it. You just get an app that works.",
+       "facts": [
+        "X11"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "How one man did it",
+     "lines": [
+      {
+       "id": "D01",
+       "say": "Now, how does one person do the work of a whole team?",
+       "facts": [
+        "X30"
+       ]
+      },
+      {
+       "id": "D02",
+       "say": "He lets the AI type. He said he hadn't written any screen code by hand in three months.",
+       "facts": [
+        "X14"
+       ]
+      },
+      {
+       "id": "D03",
+       "say": "But he didn't use one AI for everything. He gave each one the job it was best at. Claude made the screens. Gemini did the logic.",
+       "facts": [
+        "X13"
+       ]
+      },
+      {
+       "id": "D04",
+       "say": "Everything else he kept boring. Python. One database. One place for all the code. Boring is good, because the AI reads it too, and simple code confuses it less.",
+       "facts": [
+        "X12"
+       ]
+      },
+      {
+       "id": "D05",
+       "say": "And then he deleted something. There was a step where you could check the plan before the app got built. Sensible, right?",
+       "facts": [
+        "X15"
+       ]
+      },
+      {
+       "id": "D06",
+       "say": "He took it out. People saw their app sooner. And that was the moment they got hooked.",
+       "facts": [
+        "X15"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Nothing",
+     "lines": [
+      {
+       "id": "E01",
+       "say": "So he launches. Product Hunt, the place where new software gets discovered. And you know this part.",
+       "facts": [
+        "X01"
+       ]
+      },
+      {
+       "id": "E02",
+       "say": "Fifteen people.",
+       "facts": [
+        "X01"
+       ]
+      },
+      {
+       "id": "E03",
+       "say": "He pays influencers. Nothing. He pays for ads. Nothing. A few thousand dollars, gone.",
+       "facts": [
+        "X02"
+       ]
+      },
+      {
+       "id": "E04",
+       "say": "And when you're on your own, there's nobody at the next desk to tell you it's fine.",
+       "facts": [
+        "X03"
+       ]
+      },
+      {
+       "id": "E05",
+       "say": "But then something happened that he hadn't asked for. People who used it started showing it to other people.",
+       "facts": [
+        "X16"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "The loop",
+     "lines": [
+      {
+       "id": "F01",
+       "say": "That was the signal he'd been waiting for. And what worked in the end wasn't buying attention. It was talking.",
+       "facts": [
+        "X16"
+       ]
+      },
+      {
+       "id": "F02",
+       "say": "On LinkedIn, in public. What failed. What he learned. The real numbers.",
+       "facts": [
+        "X16"
+       ]
+      },
+      {
+       "id": "F03",
+       "say": "Then he adds one tiny thing. Post the app you made, and you get free credits to make more.",
+       "facts": [
+        "X16"
+       ]
+      },
+      {
+       "id": "F04",
+       "say": "Think about that. People build something, and then they show it around. The users are the ads.",
+       "facts": [
+        "X16"
+       ]
+      },
+      {
+       "id": "F05",
+       "say": "He tries Product Hunt again. This time so many people vote that the website decides they must be robots.",
+       "facts": [
+        "X17"
+       ]
+      },
+      {
+       "id": "F06",
+       "say": "Three weeks. Ten THOUSAND users.",
+       "facts": [
+        "X18"
+       ]
+      },
+      {
+       "id": "F07",
+       "say": "He'd made a bet with his girlfriend. If the company makes one and a half million dollars a year by the end of twenty twenty-five, they buy a nice car.",
+       "facts": [
+        "X19"
+       ]
+      },
+      {
+       "id": "F08",
+       "say": "It took four weeks.",
+       "facts": [
+        "X19"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "The bill",
+     "lines": [
+      {
+       "id": "G01",
+       "say": "Now, there's a catch. Every time one of those people types something, he pays. Real money, to an AI company, for every single request.",
+       "facts": [
+        "X21"
+       ]
+      },
+      {
+       "id": "G02",
+       "say": "So more users doesn't just mean more money. It means a bigger bill. And if each of them costs you more than they pay you, growing just makes it worse.",
+       "facts": [
+        "X21"
+       ]
+      },
+      {
+       "id": "G03",
+       "say": "But in May, after paying for all of that, he still had a hundred and eighty-nine thousand dollars left. For ONE month.",
+       "facts": [
+        "X21"
+       ]
+      },
+      {
+       "id": "G04",
+       "say": "And he still had no investors. Six employees, and he'd only just hired them.",
+       "facts": [
+        "X22"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Eighty million",
+     "lines": [
+      {
+       "id": "H01",
+       "say": "Back in April, he'd started talking to Wix. The website company. Two hundred and fifty thousand people were using his thing by now.",
+       "facts": [
+        "X23",
+        "X18"
+       ]
+      },
+      {
+       "id": "H02",
+       "say": "He could stay small. He could go and raise a mountain of money. Or he could join somebody who already had the crowd.",
+       "facts": [
+        "X26"
+       ]
+      },
+      {
+       "id": "H03",
+       "say": "The way he put it, the scale they needed wasn't something they could grow into on their own.",
+       "facts": [
+        "X26"
+       ]
+      },
+      {
+       "id": "H04",
+       "say": "They signed in June. The same day, war broke out between Israel and Iran.",
+       "facts": [
+        "X31"
+       ]
+      },
+      {
+       "id": "H05",
+       "say": "Eighteenth of June, twenty twenty-five. Eighty million dollars, in cash.",
+       "facts": [
+        "X25"
+       ]
+      },
+      {
+       "id": "H06",
+       "say": "And twenty-five million of that was set aside for the people who worked there. Six people, most of them hired weeks before.",
+       "facts": [
+        "X25",
+        "X22"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "What it became",
+     "lines": [
+      {
+       "id": "I01",
+       "say": "So, did he sell too early?",
+       "facts": [
+        "X27"
+       ]
+      },
+      {
+       "id": "I02",
+       "say": "Look at what happened next. In March twenty twenty-six, Base44 was bringing in a hundred million dollars a year. By November, close to a quarter of a billion.",
+       "facts": [
+        "X27"
+       ]
+      },
+      {
+       "id": "I03",
+       "say": "But that bill never went away. At the start of twenty twenty-six, almost everything it earned went straight back out to run it.",
+       "facts": [
+        "X28"
+       ]
+      },
+      {
+       "id": "I04",
+       "say": "By the autumn, it kept fifty-eight cents of every dollar. That's a big turn, in half a year.",
+       "facts": [
+        "X28"
+       ]
+      },
+      {
+       "id": "I05",
+       "say": "And he wasn't finished getting paid. If it keeps hitting its targets, the price could end up at two hundred and eighty million.",
+       "facts": [
+        "X29"
+       ]
+      },
+      {
+       "id": "I06",
+       "say": "Maybe he'd have made more alone. Maybe the bill would have buried him. Nobody can tell you, and he can't either.",
+       "facts": [
+        "X28",
+        "X29"
+       ]
+      },
+      {
+       "id": "I07",
+       "say": "What we do know is how it started. A website for his girlfriend. Three friends around a table.",
+       "facts": [
+        "X06",
+        "X09"
+       ]
+      },
+      {
+       "id": "I08",
+       "say": "And fifteen people.",
+       "facts": [
+        "X01"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "facts": "X01 [2025, launch, their own claim] His first launch, on Product Hunt, failed: about 15 users signed up. | own words: \"The first one failed. Got maybe 15 users.\"\nX02 [2025, setback, their own claim] Paid ads and influencer marketing did not work; he spent a few thousand dollars with no real return. | own words: \"Influencer marketing didn't work. Paid ads didn't work. I spent a few thousand dollars with no real return.\"\nX03 [2025, before, their own claim] He said that when you are alone you can wake up one day and ask whether it is really worth it. | own words: \"when you're just alone, like you can wake up one day and say, \"Is it really worth it or not?\"\"\nX04 [2025, before, their own claim] His previous company, Explorium, raised over $130 million; he disliked managing sales and HR and preferred building products.\nX06 [2025, before, their own claim] He was helping his girlfriend, an artist, make a website with an ordinary website builder and found it frustrating.\nX07 [2025, before, their own claim] He volunteered with the Israeli Scouts, who had no developers and were quoted close to $1 million by agencies for the systems they needed.\nX08 [2025, before, their own claim] Both times he thought a language model should be able to build this. | own words: \"LLMs should be able to build this.\"\nX09 [2025, build, their own claim] He started with three close friends, met them every other day to build projects, and when a project failed he built the missing feature. They sat around a table. | own words: \"sit down with me every other day around the table\"\nX10 [2025, build, their own claim] His first 10 users were friends; he sat with them, watched what broke and fixed it on the spot. | own words: \"I begged friends to use it. Literally sat with them while they used the tool, watched what broke, then fixed it on the spot.\"\nX11 [2025, build, their own claim] Every app gets a database, user accounts, integrations and analytics built in; users never handle API keys.\nX12 [2025, build, their own claim] Stack: Python backend, MongoDB, hosted on Render, everything in one code repository.\nX13 [2025, build, their own claim] Different AI models for different jobs: Claude for the interface, Gemini for the logic.\nX14 [2025, build, their own claim] He said he had not written any front-end code by hand for three months; AI wrote it.\nX15 [2025, build, their own claim] He removed the preview step before building, so people saw their app appear sooner. The step had slowed down the moment people got it.\nX16 [2025, growth, their own claim] The most effective growth was building in public on LinkedIn, plus extra credits for users who posted what they had built: a viral loop. He shared failures, lessons and numbers. The sign he waited for was users sharing it on their own.\nX17 [2025, growth, their own claim] The second Product Hunt launch got so many upvotes that the site took them for bots. | own words: \"The second one broke their algorithm because it got so many upvotes, it thought we were bots.\"\nX19 [2025, growth, their own claim] He told his girlfriend that if they hit $1.5 million a year by the end of 2025 they would get a nice car. They hit it in four weeks. | own words: \"If we hit $1.5M ARR by the end of 2025, we'll get a nice car. We hit that in four weeks.\"\nX30 [2025, growth, their own claim] He was the only person in the company until about six weeks before the sale.\nX05 [2025-06-18, before, their own claim] He served in the army reserves for over a year from October 7, 2023, then decided to build a product from scratch. | own words: \"build a product from scratch\"\nX18 [2025-06-18, growth, reported by techcrunch.com] 10,000 users in the first three weeks; 250,000 users within six months.\nX20 [2025-06-18, build, reported by en.globes.co.il] By March 2025 he had invested 30,000 shekels of his own money, about $8,000, and the product was already profitable.\nX21 [2025-06-18, growth, reported by techcrunch.com] The cost of the AI models was high, yet profit in May 2025 was $189,000 after paying for them.\nX22 [2025-06-18, growth, reported by en.globes.co.il] Base44 never raised money. It had six employees, all hired in May 2025.\nX25 [2025-06-18, growth, reported by techcrunch.com] Wix bought Base44 for $80 million in cash, announced on 18 June 2025; $25 million of it went to the employees as a retention bonus.\nX26 [2025-06-18, growth, their own claim] He said the scale they needed was not something they could grow into alone. | own words: \"the scale and volume we need is not something we can organically grow into\"\nX31 [2025-08, growth, their own claim] The day they signed the agreement to sell to Wix, the war with Iran broke out. | own words: \"The day we signed the agreement to sell to Wix, the war with Iran broke out.\"\nX23 [2026, growth, their own claim] The talks with Wix started in April 2025 and by June they were signing. | own words: \"We started talking in April, and by June, we were already signing the documents.\"\nX27 [2026-11, now, reported by finance.yahoo.com] Base44's yearly recurring revenue: $100 million in March 2026, about $150 million in May, $200 million in August, close to $250 million in November 2026.\nX29 [2026-11, now, reported by calcalistech.com] Extra payments tied to revenue targets could bring the total price to as much as $280 million.\nX28 [2026-11-10, now, reported by fool.com] Base44's gross margin was near zero in the first quarter of 2026 and 58% in the third quarter.\nC176 [2018, before, reported by podcasts.apple.com] Maor founded his first data‑science company Explo in 2018, raised $130 million and ran it for six and a half years.\nC046 [2023-11, growth, their own claim] About one‑third of Base44’s merged pull requests in early November originated from agent sessions that never touched a developer’s machine.\nC201 [2024-09, now, their own claim] Nine months after the acquisition, Maor believes the deal was the best decision and Base44 became a global phenomenon. | own words: \"Looking back now, nine months after the acquisition, I think it was the best decision I could have made. Because Base44 has actually become a global phenomenon.\"\nC180 [2025, before, reported by lennysnewsletter.com] Maor Shlomo founded Base44, an AI‑powered app builder, and bootstrapped it to an over $80 million acquisition by Wix in six months.\nC240 [2025, before, reported by en.globes.co.il] Base44 was founded in 2024 by CEO Maor Shlomo and emerged from stealth in March 2025.\nC256 [2025, now, reported by pod.wave.co] Base44 sold to Wix for $80M and later generated over $100M in revenue\nC017 [2025-06, now, their own claim, also on 1 other site] Wix acquired Base44 in June 2025 for about $80 million.\nC181 [2025-07-06, launch, reported by lennysnewsletter.com] He hit $1 million ARR three weeks after launch.\nC183 [2025-07-06, growth, reported by lennysnewsletter.com] Building in public on LinkedIn drove more growth than any paid channel.\nC184 [2025-07-06, now, reported by lennysnewsletter.com] The acquisition deal with Wix was signed while war broke out with Iran.\nC185 [2025-07-06, before, reported by lennysnewsletter.com] He never raised any outside funding.\nX24 [2025-07-06, growth, their own claim] The deal was signed while war broke out between Israel and Iran. | own words: \"The story of signing the $80M acquisition deal while war broke out with Iran\"\nC177 [2025-08-09, launch, reported by podcasts.apple.com, also on 1 other site] After leaving Explo, Maor launched Base44, an AI‑driven app‑building platform.\nC178 [2025-08-09, growth, reported by podcasts.apple.com] He stresses the importance of user experience and community‑driven growth for Base44.\nC179 [2025-08-09, now, reported by podcasts.apple.com] Under Wix, Maor plans more advanced AI app‑building features and a new app catalog for software distribution.\nC257 [2025-11-24, now, reported by pod.wave.co] Maor sold Base44 to Wix.\nC253 [2025-2026, growth, reported by calcalistech.com] Base44 approached $250 million in annual recurring revenue less than a year and a half after its sale to Wix.\nC203 [2026, growth, their own claim] Base44 was used to handle Supabase scaling to 800 users seamlessly. | own words: \"Base44 handled Supabase scaling to 800 users seamless.\"\nC206 [2026, growth, their own claim] NicheFinder has a churn rate of 8%. | own words: \"Churn 8%—Base44 analytics showed power users upgraded.\"\nC210 [2026, build, their own claim] Base44 builds apps in 15 minutes compared to 20 hours for Bubble. | own words: \"Base44: 15 mins vs Bubble 20 hours.\"\nC254 [2026, now, reported by calcalistech.com] Wix set aside an additional $32 million in potential performance‑based payments to Maor Shlomo, raising the estimated 2025 acquisition value to up to $280 million.\nC245 [2026-12-12, growth, their own claim] Founder Maor Shlomo said Base44 reached $1M in annual recurring revenue in three weeks.\nC248 [2026-12-12, before, reported by provenstartups.com] Base44’s clearest strength is reducing the distance between an idea and a testable web application.\nC001 [undated, before, their own claim] Base44 decided early on to build its own backend instead of using external infrastructure. | own words: \"When Base44 was just getting started, one of the early choices was to build our own backend.\"\nC002 [undated, growth, their own claim] The company aims to own the entire stack, including database, backend, model, and intelligence layer. | own words: \"Base44 is becoming a vertically integrated vibe coding platform, with its own database, its own backend, its own model, and the intelligence layer that connects all of it into one seamless building experience.\"\nC003 [undated, , their own claim] Base44 is an AI platform for building fully functioning apps in minutes\nC004 [undated, , their own claim] Describe what you need — a productivity tool, a back-office system, a customer portal, or a complete enterprise product — and Base44 builds it\nC006 [undated, before, their own claim] Base44 is an AI app builder that helps you turn any idea into a fully functional web app fast and easily.\nC007 [undated, build, their own claim] Base44 handles the heavy lifting so you can focus on building the features that matter.\nC008 [undated, now, their own claim] Paid plans start at $16 a month.\nC010 [undated, now, their own claim] All data transmitted between your app and Base44 is encrypted using TLS.\nC013 [undated, build, their own claim] Base44 includes its own managed backend out of the box: authentication, database, hosting, file storage, email and payments, without requiring you to connect external services like Supabase or Firebase.\nC014 [undated, launch, their own claim] Base44 offers a free plan that lets users start building without providing a credit card.\nC015 [undated, launch, their own claim] The free plan provides 25 message credits and 100 integration credits each month, sufficient for building and testing a first app.\nC016 [undated, growth, their own claim] Paid plans begin at $16 per month and unlock additional credits, custom domains, and team features.\nC018 [undated, now, their own claim] Base44 continues to operate as a standalone product with its own team, identity, and roadmap.\nC019 [undated, audience, their own claim] Base44 is designed for anyone regardless of technical background; users describe what they want in plain language and the AI handles code, database, authentication, and hosting.\nC021 [undated, build, their own claim] Base44 builds fully functional web applications, not just static websites; apps can include log‑ins, data interaction, forms, payments, and workflows.\nC022 [undated, audience, their own claim] Base44 publishes a library of use cases and templates at its website.\nC023 [undated, build, their own claim] The Base44 system undergoes continuous proactive monitoring for threats to detect and address issues before they affect applications.\nC025 [undated, before, their own claim] Base44 aims to make building software feel as natural as explaining what you need.\nC027 [undated, launch, their own claim] Base44 AI agent delivers a complete working product, not just a prototype.\nC029 [undated, before, their own claim] Base44, Lovable, Bolt, and Replit are prompt‑led builders that generate a working app from natural language instead of a drag‑and‑drop canvas.\nC031 [undated, before, their own claim] The Base44 team writes about building apps with AI — product updates, guides, and lessons from the people making the platform.\nC033 [undated, launch, their own claim] An online store is built by describing the site to Base44, after which products are added, payments are set up, SEO is optimized and the store goes live.\nC035 [undated, launch, their own claim] A booking website is created by defining services, describing the site to Base44, adding booking and payments, optimizing for local search and launching.\nC047 [undated, before, their own claim] Base44 was started to let anyone build, and the team decided to train its own model as the most direct way to achieve that.\nC048 [undated, growth, their own claim] Gift My Book turned a side project into a $1 M ARR business within three months using Base44.\nC049 [undated, growth, their own claim] Lunair AI reached $50 K in revenue in 30 days by building an AI video platform on Base44.\nC059 [undated, now, their own claim] Your Superagent can use Base44-managed connectors\nC063 [undated, now, their own claim] Your Superagent turns run for up to 20 minutes\nC071 [undated, now, their own claim] Base44 Payments UK\nC081 [undated, now, their own claim] One connection for the team: Anyone in the workspace can edit and publish synced apps without connecting GitHub themselves, and commits show Base44 as the author.\nC087 [undated, growth, their own claim] The Superagent can directly manage Base44 apps on behalf of the user.\nC088 [undated, launch, their own claim] Base44 uses a single callback URL for all apps in a workspace to simplify OAuth setup.\nC094 [undated, now, their own claim] Base44’s first in-house model, trained on real building patterns from across the platform\nC099 [undated, launch, their own claim] Users are limited to submitting one public app every thirty days.\nC107 [undated, growth, their own claim] Base44 apps inside ChatGPT\nC120 [undated, launch, their own claim] Base44 launched a fresh new look for the platform.\nC128 [undated, growth, their own claim] Base44 can be linked to over 6,000 external services via Zapier for automatic data movement without development.\nC131 [undated, before, their own claim] Base44 lets you create a website by describing what you want in plain language, handling design, hosting and security without coding.\nC132 [undated, first_product, their own claim] Base44 builds a full, working website – pages, layout and copy already in place – from a plain‑language description.\nC141 [undated, growth, their own claim] Base44 can turn site content into Google Ads campaigns and social posts for Instagram, LinkedIn, X and more.\nC144 [undated, growth, their own claim] Base44 can draft a week of social media posts and schedule them to LinkedIn, Instagram, Facebook and X.\nC150 [undated, launch, their own claim] Base44 has a built‑in connection that verifies the website and submits its sitemap automatically.\nC151 [undated, launch, their own claim] Base44 Payments can be turned on via chat to accept card and wallet payments at checkout.\nC152 [undated, growth, their own claim] Recurring subscriptions can be enabled in Base44 Payments, and member accounts keep members‑only pages behind a login.\nC153 [undated, launch, their own claim] You can request a contact, quote‑request or booking page in chat and Base44 will build it for lead generation.\nC165 [undated, launch, their own claim] Base44 can automatically scan an app against Apple and Google guidelines for free and generate submission files on a paid plan.\nC172 [undated, now, their own claim] Base44 handles hosting, database and deployment\nC173 [undated, before, reported by starterstory.com, also on 1 other site] Base44 is an AI-powered app builder that enables users to create fully functional software by describing their ideas in plain language without writing code\nC174 [undated, before, reported by starterstory.com] Researched profile\nC175 [undated, before, reported by starterstory.com] Automated research can misread or misattribute a source, so treat figures as best-effort\nC217 [undated, build, their own claim] Base44 includes built‑in database, integrations, user management and analytics for every app. | own words: \"for every app that you build in base 44 you already have builtin included a database integrations user management analytics\"\nC228 [undated, growth, their own claim] He claimed a one‑person team can be sold for $80 million, showing small teams can achieve big outcomes. | own words: \"If one person team can get sold for $80 million, without people, it means that you'll be able to do a lot more stuff with less people\"\nC241 [undated, before, reported by ceoinsider.io] Base44 was built as an AI‑powered app development platform that lets users build software with natural language.\nC242 [undated, before, reported by note.com] Maor Shlomo started Base44 to build a CRM for his wife.\nC255 [undated, now, reported by antoinebuteau.com] Maor Shlomo is described as a solo founder who achieved an $80 million exit in six months.\nC265 [undated, before, reported by tessl.io] Base44 is an AI app builder that generates functional, production‑ready web apps with built‑in user management, database, email, LLM connections, analytics, and logs.\nC268 [undated, now, their own claim] Base44’s own backend was built with tools like Cursor and Cloud Code, not with Base44 itself."
+ },
+ "weak": {
+  "doc": {
+   "title": "124 Days to $1K MRR: How a Solo Founder Fixed a Leak",
+   "approach": null,
+   "chapters": [
+    {
+     "title": "The Zero Week",
+     "lines": [
+      {
+       "id": "A01",
+       "say": "He was pulling fifteen hundred dollars a month from a tiny analytics tool while the ocean waved outside.",
+       "facts": [
+        "C033"
+       ]
+      },
+      {
+       "id": "A02",
+       "say": "Then March twenty twenty, the world shut down and his customers vanished overnight.",
+       "facts": [
+        "C032"
+       ]
+      },
+      {
+       "id": "A03",
+       "say": "In a week his SaaS went from steady cash to absolute zero.",
+       "facts": [
+        "C032"
+       ]
+      },
+      {
+       "id": "A04",
+       "say": "He’d already been kicked out of every job he tried, so he started counting startups instead of paychecks.",
+       "facts": [
+        "C002",
+        "C027"
+       ]
+      },
+      {
+       "id": "A05",
+       "say": "That habit of building alone would soon become his only safety net.",
+       "facts": []
+      },
+      {
+       "id": "A06",
+       "say": "He scraped together a few hundred dollars, bought a domain, and launched the service again from his cramped Bali apartment.",
+       "facts": []
+      },
+      {
+       "id": "A07",
+       "say": "He wrote a tweet about the crash, promising to rebuild with no investors.",
+       "facts": []
+      }
+     ]
+    },
+    {
+     "title": "Seoul to Bali",
+     "lines": [
+      {
+       "id": "B01",
+       "say": "He finished his CS degree in 2016 and packed a suitcase for Seoul.",
+       "facts": [
+        "C029"
+       ]
+      },
+      {
+       "id": "B02",
+       "say": "In 2017 he and a friend raised a hundred thousand dollars from angels and hired two devs.",
+       "facts": [
+        "C030"
+       ]
+      },
+      {
+       "id": "B03",
+       "say": "They built an AI tool for escape rooms, a gamified marketer they called VirallyBot.",
+       "facts": [
+        "C031"
+       ]
+      },
+      {
+       "id": "B04",
+       "say": "The service pulled in about a hundred thousand dollars before the world shut down.",
+       "facts": [
+        "C031"
+       ]
+      },
+      {
+       "id": "B05",
+       "say": "When the pandemic hit, he tried a cheap info‑product in early 2021, hoping for a win.",
+       "facts": [
+        "C034"
+       ]
+      },
+      {
+       "id": "B06",
+       "say": "It sold for four dollars in two months – a laugh and a lesson.",
+       "facts": [
+        "C034"
+       ]
+      },
+      {
+       "id": "B07",
+       "say": "That point pushed him off the venture‑capital treadmill and back to building alone, under a Bali sunrise.",
+       "facts": []
+      },
+      {
+       "id": "B08",
+       "say": "He scrapped the office lease, kept just his laptop, a notebook, and a Wi‑Fi plan.",
+       "facts": []
+      },
+      {
+       "id": "B09",
+       "say": "From that point, every dollar earned went back into code, not into salaries or investors.",
+       "facts": []
+      }
+     ]
+    },
+    {
+     "title": "Habits and Exits",
+     "lines": [
+      {
+       "id": "C01",
+       "say": "By August twenty twenty-two, Marc was running a gamified habit tracker called Habits Garden. It earned about two hundred dollars a month.",
+       "facts": [
+        "C035"
+       ]
+      },
+      {
+       "id": "C02",
+       "say": "That small trickle of revenue was all the signal he needed to go all-in.",
+       "facts": [
+        "C035"
+       ]
+      },
+      {
+       "id": "C03",
+       "say": "He teamed up with his friend Martin. In fourteen days, they pushed the app to iOS and Android, taking earnings to seven hundred dollars a month.",
+       "facts": [
+        "C037"
+       ]
+      },
+      {
+       "id": "C04",
+       "say": "He kept creating launch videos and building free side projects to pull in traffic.",
+       "facts": [
+        "C036"
+       ]
+      },
+      {
+       "id": "C05",
+       "say": "By January twenty twenty-three, Habits Garden reached ten thousand users.",
+       "facts": [
+        "C036"
+       ]
+      },
+      {
+       "id": "C06",
+       "say": "Then came the proof that building small tools could turn into real cash.",
+       "facts": [
+        "C038"
+       ]
+      },
+      {
+       "id": "C07",
+       "say": "In August twenty twenty-three, he sold an AI landing-page generator for thirty-five thousand dollars and his habit tracker for ten thousand dollars.",
+       "facts": [
+        "C038"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "The First Days",
+     "lines": [
+      {
+       "id": "D01",
+       "say": "It’s night, the lamp flickers, and he’s staring at the desk where ShipFast’s $200 k tally still glows.",
+       "facts": [
+        "C039"
+       ]
+      },
+      {
+       "id": "D02",
+       "say": "He bundled DataFast into his CodeFast course and the ShipFast boilerplate, hoping users would try the new analytics.",
+       "facts": [
+        "C011"
+       ]
+      },
+      {
+       "id": "D03",
+       "say": "The first handful signed up, their names scribbled on sticky notes, a small crowd of early adopters.",
+       "facts": []
+      },
+      {
+       "id": "D04",
+       "say": "But only six percent of those sign‑ups ever clicked ‘start free trial’, the funnel stalled.",
+       "facts": [
+        "C013"
+       ]
+      },
+      {
+       "id": "D05",
+       "say": "Within weeks, a third of the users churned, disappearing like coins slipping off the desk.",
+       "facts": [
+        "C008"
+       ]
+      },
+      {
+       "id": "D06",
+       "say": "He’d launched DataFast just a year earlier, fresh from the ShipFast success, now facing a harsh churn.",
+       "facts": [
+        "C007"
+       ]
+      },
+      {
+       "id": "D07",
+       "say": "The night ends with a spreadsheet of dwindling numbers, a reminder that the real fix is still ahead.",
+       "facts": []
+      },
+      {
+       "id": "D08",
+       "say": "He watches the dashboard, the green numbers flicker then fade, and wonders if the cross‑promotion was a bridge or a dead end. The night feels endless, silence deepens.",
+       "facts": []
+      }
+     ]
+    },
+    {
+     "title": "Fixing the Trial",
+     "lines": [
+      {
+       "id": "E01",
+       "say": "Marc did not sit back and wait for a miracle. For an entire year, he shared daily progress updates on Twitter, showing every experiment publicly.",
+       "facts": [
+        "C014"
+       ]
+      },
+      {
+       "id": "E02",
+       "say": "In May twenty twenty-five, he added a customer chat box to every page, talking directly to visitors the moment they ran into friction.",
+       "facts": [
+        "C012"
+       ]
+      },
+      {
+       "id": "E03",
+       "say": "Then he added a replay feature to DataFast so he could watch actual user session recordings and spot the exact button where people gave up.",
+       "facts": [
+        "C003",
+        "C026"
+       ]
+      },
+      {
+       "id": "E04",
+       "say": "Fixing those friction points paid off. It took one hundred twenty-four days of relentless iteration to hit his first one thousand dollars in monthly recurring revenue.",
+       "facts": [
+        "C009"
+       ]
+      },
+      {
+       "id": "E05",
+       "say": "Once trial activation took hold, DataFast reached five thousand three hundred thirty-eight dollars in monthly revenue, expanding twenty-two percent month over month.",
+       "facts": [
+        "C010"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Opening the APIs",
+     "lines": [
+      {
+       "id": "F01",
+       "say": "Morning light hits the desk, and he decides the dashboard isn’t enough.",
+       "facts": []
+      },
+      {
+       "id": "F02",
+       "say": "He tells himself the data should speak to other apps, not just to eyes.",
+       "facts": []
+      },
+      {
+       "id": "F03",
+       "say": "So he flips a switch and publishes every endpoint, every function, as a public API.",
+       "facts": [
+        "C040"
+       ]
+      },
+      {
+       "id": "F04",
+       "say": "He posts llms.txt and a markdown guide so anyone can read it.",
+       "facts": [
+        "C041"
+       ]
+      },
+      {
+       "id": "F05",
+       "say": "In the same tweet he announces DataFast is now AI‑first, with open docs.",
+       "facts": [
+        "C001"
+       ]
+      },
+      {
+       "id": "F06",
+       "say": "The docs are simple: curl a URL, get JSON, plug into a spreadsheet.",
+       "facts": []
+      },
+      {
+       "id": "F07",
+       "say": "He notes the big features—MCP, Generative UI, a paywall—are still pending.",
+       "facts": [
+        "C042"
+       ]
+      },
+      {
+       "id": "F08",
+       "say": "The room feels lighter; the API keys sit on the desk like fresh coins.",
+       "facts": []
+      },
+      {
+       "id": "F09",
+       "say": "Developers start pinging his inbox, asking for rate limits and sample data.",
+       "facts": []
+      },
+      {
+       "id": "F10",
+       "say": "He smiles, because the machine‑readable path finally turned a static chart into a conversation.",
+       "facts": []
+      }
+     ]
+    },
+    {
+     "title": "The Second Engine",
+     "lines": [
+      {
+       "id": "G01",
+       "say": "DataFast was not the only engine running on his desk. Marc bootstrapped a lightweight email platform called MailCheap, built entirely by himself and his autonomous agents.",
+       "facts": [
+        "C044"
+       ]
+      },
+      {
+       "id": "G02",
+       "say": "It started from zero, but in just two months, MailCheap climbed straight to five thousand dollars in monthly recurring revenue.",
+       "facts": [
+        "C004"
+       ]
+      },
+      {
+       "id": "G03",
+       "say": "Operating costs were almost non-existent. Running MailCheap cost about one hundred dollars per month, leaving a ninety-four percent profit margin after Stripe fees.",
+       "facts": [
+        "C047"
+       ]
+      },
+      {
+       "id": "G04",
+       "say": "The service delivered massive volume without breaking a sweat. MailCheap sent over one million emails and generated seven thousand seven hundred seventy-three dollars.",
+       "facts": [
+        "C022"
+       ]
+      },
+      {
+       "id": "G05",
+       "say": "Then the growth truly took off. MailCheap surged from three thousand five hundred dollars in monthly revenue to twenty-eight thousand dollars, outpacing DataFast completely.",
+       "facts": [
+        "C019"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Ten Years Solo",
+     "lines": [
+      {
+       "id": "H01",
+       "say": "Evening light slants across the oak desk, the same view from the first scene.",
+       "facts": []
+      },
+      {
+       "id": "H02",
+       "say": "He looks at a spreadsheet that shows $105,143 earned in November twenty twenty‑six.",
+       "facts": [
+        "C023",
+        "C006"
+       ]
+      },
+      {
+       "id": "H03",
+       "say": "TrustMRR alone contributed $40,023, while MailCheap outpaced DataFast.",
+       "facts": [
+        "C006"
+       ]
+      },
+      {
+       "id": "H04",
+       "say": "Six of his fifty ventures have each crossed the hundred‑thousand dollar mark.",
+       "facts": [
+        "C017"
+       ]
+      },
+      {
+       "id": "H05",
+       "say": "He scrolls back to the first notebook, the crumpled list of ideas that started it all.",
+       "facts": []
+      },
+      {
+       "id": "H06",
+       "say": "The camera pulls back, the window framing the same city skyline as at the opening.",
+       "facts": []
+      },
+      {
+       "id": "H07",
+       "say": "He smiles, knowing each loss turned into a tiny engine that never needed a payroll.",
+       "facts": []
+      },
+      {
+       "id": "H08",
+       "say": "Night deepens, numbers keep glowing still.",
+       "facts": []
+      }
+     ]
+    }
+   ]
+  },
+  "facts": "C029 [2016, before, their own claim] He graduated in Computer Science in 2016. | own words: \"I graduated in Computer Science in 2016.\"\nC030 [2017, first_product, their own claim] He raised $100,000 from angel investors for an AI startup with two employees in Seoul. | own words: \"My friend, Sacha, was waiting for me in Seoul, South Korea. We raised $100,000 from angel investors and built an AI startup with 2 employees.\"\nC031 [2018, build, their own claim] He built a gamified marketing tool for escape rooms called VirallyBot that earned about $100,000. | own words: \"That call started a SaaS business called VirallyBot. It made ~$100,000 ($30K in old PayPal account).\"\nC033 [2018-10, growth, their own claim] VirallyBot generated $1,500 per month while he was in Bali. | own words: \"the SaaS was making $1,500/month.\"\nC032 [2020-03, setback, their own claim] When COVID hit in March 2020, his escape‑room SaaS revenue dropped to zero in a week. | own words: \"When COVID hit in March 2020, all escape rooms closed. My revenue went to $0 in a week.\"\nC034 [2021, setback, their own claim] He created an info‑product in early 2021 that earned $4 in two months. | own words: \"I created an info‑product (2‑page PDF) and ran ads on adult websites. I made $4 in 2 months.\"\nC035 [2022-08, growth, their own claim] His Habits Garden project earned about $200 per month in August 2022 before he went all‑in. | own words: \"In August 2022, my gamified habit tracker, Habits Garden, was making ~$200/month, so I went all‑in.\"\nC036 [2023-01, growth, their own claim] Habits Garden reached 10,000 users in January 2023 after launch videos and side‑project marketing. | own words: \"Thanks to side-project marketing and launch videos, Habits Garden reached 10,000 users in January 2023.\"\nC038 [2023-08, now, their own claim] He sold an AI landing‑page generator for $35,000 and a habit‑tracker app for $10,000 in August 2023. | own words: \"I sold my AI landing page generator for $35,000 and my habit tracker for $10,000.\"\nC039 [2023-12, growth, their own claim] By the end of 2023 ShipFast had earned almost $200,000 in total revenue. | own words: \"By the end of 2023, ShipFast alone made almost $200,000 in total revenue.\"\nC012 [2025-05, growth, their own claim] A customer chat box was added to every page in May 2025. | own words: \"In May 2025, I added a customer chat box on every page\"\nC001 [2026-05-12, build, their own claim] Marc Lou announced that DataFast is being made AI‑first with open APIs and documentation. | own words: \"I'm making DataFast AI-first with open APIs and docs\"\nC002 [2026-05-12, before, their own claim] Marc Lou states he was fired everywhere and subsequently built 43 startups. | own words: \"I was fired everywhere, so I built 43 startups.\"\nC040 [2026-05-12, build, their own claim] He opened all API endpoints for the SaaS.\nC041 [2026-05-12, build, their own claim] He added llms.txt and markdown documentation for developers.\nC042 [2026-05-12, growth, their own claim] Features such as MCP, Generative UI, and onboarding with a paywall are still pending.\nC023 [2026-11, now, their own claim] Marc earned $105,143 in November 2026. | own words: \"I made $105,143 in November 2026\"\nC006 [2026-12-02, growth, their own claim] Marc Lou made $105,143 in November, while TrustMRR led at $40,023. | own words: \"I made $105,143 in NovemberTrustMRR led at $40,023, while MailCheap grew faster than DataFast.\"\nC003 [2026-12-23, build, their own claim] Marc Lou added replay functionality to DataFa.st so users can watch session recordings. | own words: \"I added replays to DataFa.st so you can watch user sessions\"\nC007 [2026-12-23, before, their own claim] Marc Lou started DataFast a year before the post. | own words: \"A year ago, I started DataFast.\"\nC008 [2026-12-23, first_product, their own claim] The first months of DataFast had a churn rate of 33%. | own words: \"The first months were rough. Churn was 33%.\"\nC009 [2026-12-23, first_product, their own claim] It took 124 days to reach the first $1,000 MRR. | own words: \"It took me 124 days to reach the first $1K MRR.\"\nC010 [2026-12-23, growth, their own claim] DataFast is generating $5,338 MRR and growing 22% month‑over‑month. | own words: \"$5,338 MRR growing 22% month-over-month\"\nC011 [2026-12-23, launch, their own claim] The first customers came from the CodeFast course and the ShipFast boilerplate. | own words: \"My first batch of DataFast customers came from my course CodeFast and my boilerplate ShipFast — where I upsold my analytics tool.\"\nC013 [2026-12-23, setback, their own claim] Onboarding conversion was low: only 6 % of sign‑ups started a free trial. | own words: \"Only 6% of users who signed up ever started a free trial.\"\nC014 [2026-12-23, growth, their own claim] Marc Lou posted daily progress updates on Twitter for a year. | own words: \"For a year, I shared daily progress on Twitter.\"\nC026 [2026-12-23, build, their own claim] Marc Lou added a replay feature to DataFa.st that lets users watch session recordings. | own words: \"I added replays to DataFa.st so you can watch user sessions\"\nC027 [2026-12-23, before, their own claim] Marc Lou says he was fired from many jobs and then created 43 startups. | own words: \"I was fired everywhere, so I built 43 startups.\"\nC037 [2026-12-23, launch, their own claim] Habits Garden was released on iOS and Android in 14 days with help from his friend Martin and earned $700 per month. | own words: \"After 14 days with the help of my friend Martin, Habits Garden was live on the App Store and the Play Store. It was making $700/month.\"\nC004 [undated, build, their own claim] Marc Lou grew MailCheap from zero to $5,000 monthly recurring revenue in two months. | own words: \"I grew MailCheap from 0 to $5K MRR in 2 months\"\nC017 [undated, background, their own claim] Six of Marc’s fifty startups each generated over $100,000 in revenue. | own words: \"6 of my 50 startups made $100,000+\"\nC019 [undated, growth, their own claim] MailCheap grew from $3,500 MRR to $28,000 MRR, outpacing DataFast. | own words: \"MailCheap grew faster than DataFast from $3,500 MRR to $28,000 MRR\"\nC022 [undated, growth, their own claim] MailCheap has sent over one million emails and earned $7,773. | own words: \"MailCheap has sent over 1,000,000 emails and made $7,773\"\nC044 [undated, build, their own claim] MailCheap was bootstrapped by Marc Lou and his agents.\nC047 [undated, growth, their own claim] Running MailCheap costs about $100 per month and yields a 94 % profit margin after Stripe fees.\nC028 [2026, before, their own claim] Marc Lou made $3 million from 36 bootstrapped startups over ten years. | own words: \"Today is a special day for me. I've made $3M with my 36 startups. Solo. 85% margin. Bootstrapped. It took 10 years, and I loved every second of it.\"\nC043 [2026-12-23, now, their own claim] A Cyprus creator with 100K Instagram followers earns $50K to $100K a month using AI tools.\nC005 [undated, launch, their own claim] The Hackathon was launched together with Higgsfield. | own words: \"I launched the $100K Hackathon with Higgsfield so builders could build a real business, not just an app.\"\nC015 [undated, build, their own claim] Marc added a replay feature to DataFast so users can watch session recordings. | own words: \"I added replays to DataFa.st so you can watch user sessions\"\nC016 [undated, first_product, their own claim] Marc built an RTS game with ants in just 31 minutes. | own words: \"I built an RTS game with ants in 31 minutes\"\nC018 [undated, growth, their own claim] The $150K Hackathon generated $904,130 in revenue. | own words: \"The $150K Hackathon ended with $904,130 in revenue\"\nC020 [undated, build, their own claim] Marc connected Stripe, GitHub, Escrow, IBKR, newsletter and WHOOP in a single workflow. | own words: \"I connected Stripe, GitHub, Escrow, IBKR, newsletter and WHOOP\"\nC021 [undated, growth, their own claim] SEO is identified as the top acquisition channel for startups earning $1k+ monthly. | own words: \"SEO is the top channel for $1k+ startups\"\nC024 [undated, now, their own claim] Marc announced the launch of his 43rd startup, MailCheap.AI, in Dubai. | own words: \"I’m launching my 43rd startup, MailCheap.AI, in Dubai\"\nC025 [undated, personal, their own claim] Marc quit smoking by deciding he was already healthy. | own words: \"I quit smoking by deciding I was already healthy\"\nC045 [undated, growth, their own claim] MailCheap raised $2.6 million and now has a team of three people.\nC046 [undated, launch, their own claim] The Hackathon went live with 3,492 builders."
+ }
+}

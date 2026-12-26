@@ -1,6 +1,6 @@
 """The studio's own exam: can the free AIs still do the checking work? Mistakes a person once found, and the studio must find again.
 
-python studio/exam.py source|eyes|all          -> data/skills_exam.json
+python studio/exam.py source|eyes|judge|all          -> data/skills_exam.json
 Free models change without notice; when one gets worse, nothing breaks - the films just quietly get worse. So this runs by itself
 every month (.github/workflows/skills_exam.yml) and says so when a mark falls under the line.
 """
@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 EX = os.path.join(ROOT, "tests", "exams")
 OUT = os.path.join(ROOT, "data", "skills_exam.json")
-LINE = dict(source=(.75, .15), eyes=(.6, .25))  # at least this share found, at most this share of false alarms
+LINE = dict(source=(.75, .15), eyes=(.6, .25), judge=(1, 1))  # at least this share found, at most this share of false alarms
 
 
 def source():
@@ -46,10 +46,20 @@ def eyes():
                 missed={n: truth[n] for n in truth if n not in got}, caught={n: show(n) for n in truth if n in got}, alarms={n: show(n) for n in clean if n in got}, notes=r["notes"], seen=r["seen"])
 
 
+def judge():
+    """Does the judge still tell a good script from a weak one? Both are real; the owner published the first."""
+    from studio import doc_write as W
+    e = json.load(open(os.path.join(EX, "judge.json"), encoding="utf-8"))
+    r = {k: W.judge(e[k]["doc"], e[k]["facts"]) for k in ("good", "weak")}
+    a, b = (round(W.average(r[k]), 1) for k in ("good", "weak"))
+    return dict(found=int(a >= 6.8) + int(b < 6.4) + int(a - b >= 1), of=3, false=0, clean=1, by=sorted({x["by"] or "?" for x in r.values()}), good=a, weak=b,
+                marks={k: v["scores"] for k, v in r.items()}, said={k: dict(wrong=v["wrong"], weak=v["weak"][:3], newcomer=v["newcomer"]) for k, v in r.items()})
+
+
 def main(which="all"):
     old = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {}
     low = []
-    for k, f in (("source", source), ("eyes", eyes)):
+    for k, f in (("source", source), ("judge", judge), ("eyes", eyes)):
         if which not in (k, "all"):
             continue
         try:
@@ -76,5 +86,5 @@ if __name__ == "__main__":
     bad = main(*sys.argv[1:2])
     if bad and "--tell" in sys.argv:
         from studio import notify
-        notify.telegram("⚠️ The studio's monthly self-test: " + " and ".join({"source": "checking scripts against their sources", "eyes": "spotting picture mistakes"}[b] for b in bad)
+        notify.telegram("⚠️ The studio's monthly self-test: " + " and ".join({"source": "checking scripts against their sources", "eyes": "spotting picture mistakes", "judge": "telling a good script from a weak one"}[b] for b in bad)
                         + " got worse (a free AI model probably changed). Watch the next films a little more closely before you approve them.")

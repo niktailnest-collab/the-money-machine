@@ -18,6 +18,8 @@
   "llama"
  ],
  "openrouter": [
+  "^z-ai/glm-[5-9].*:free$",
+  "gemma-4-31b.*:free$",
   "deepseek.*:free$",
   "qwen.*:free$",
   "llama.*:free$",
@@ -49,8 +51,9 @@
   "kimi"
  ],
  "cloudflare": [
-  "llama-4",
   "gpt-oss-120b",
+  "qwen3\\.8",
+  "llama-4",
   "qwen3",
   "llama-3\\.3-70b",
   "gpt-oss",

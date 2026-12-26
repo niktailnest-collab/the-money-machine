@@ -196,6 +196,7 @@ def test_short_rules_are_judged_by_shorts(monkeypatch):
 
 def test_rules_must_be_doable_by_the_engine(monkeypatch):
     from studio import strategist as S, ai
+    monkeypatch.setattr(S, "story_look", lambda: False)  # (the cartoon engine's own features)
     assert "versus" in S.capabilities() and "facepalm" in S.capabilities()
     pb = {"rules": [{"id": "R7", "area": "script", "rule": "pull the AI from a drawer", "status": "trial", "tried_in": []},
                     {"id": "R8", "area": "script", "rule": "animated receipt for money", "status": "trial", "tried_in": []},

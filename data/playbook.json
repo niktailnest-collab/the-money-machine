@@ -10,13 +10,14 @@
     "TbLJnf0Dsvw",
     "Sxj7gdjdmhE"
    ],
-   "status": "trial",
+   "status": "shelved",
    "added": "2026-12-16",
    "tried_in": [
     "typingmind",
     "polsia"
    ],
-   "note": "back on trial 20 Dec 2026: it was marked kept before any video using it had views to judge by"
+   "note": "made for the cartoon films (animated scenes, characters, props); not used for the documentaries",
+   "dropped": "2026-12-26"
   },
   {
    "id": "R002",
@@ -28,13 +29,14 @@
     "6-QC_XOCDws",
     "KLRIjQHptxo"
    ],
-   "status": "trial",
+   "status": "shelved",
    "added": "2026-12-16",
    "tried_in": [
     "typingmind",
     "polsia"
    ],
-   "note": "back on trial 20 Dec 2026: it was marked kept before any video using it had views to judge by"
+   "note": "made for the cartoon films (animated scenes, characters, props); not used for the documentaries",
+   "dropped": "2026-12-26"
   },
   {
    "id": "R003",
@@ -46,13 +48,14 @@
     "9nLdsJxp3Kw",
     "KLRIjQHptxo"
    ],
-   "status": "trial",
+   "status": "shelved",
    "added": "2026-12-16",
    "tried_in": [
     "typingmind",
     "polsia"
    ],
-   "note": "back on trial 20 Dec 2026: it was marked kept before any video using it had views to judge by"
+   "note": "made for the cartoon films (animated scenes, characters, props); not used for the documentaries",
+   "dropped": "2026-12-26"
   },
   {
    "id": "R004",
@@ -64,13 +67,15 @@
     "p8Mms9hCe3o",
     "IMSYKloMFrE"
    ],
-   "status": "trial",
+   "status": "shelved",
    "added": "2026-12-19",
    "tried_in": [
     "polsia"
    ],
    "fit": "fits",
-   "uses": []
+   "uses": [],
+   "dropped": "2026-12-26",
+   "note": "made for the cartoon films (animated scenes, characters, props); not used for the documentaries"
   },
   {
    "id": "R005",
@@ -82,7 +87,7 @@
     "9nLdsJxp3Kw",
     "Sxj7gdjdmhE"
    ],
-   "status": "trial",
+   "status": "shelved",
    "added": "2026-12-19",
    "tried_in": [
     "polsia"
@@ -93,7 +98,9 @@
     "number",
     "code",
     "chart"
-   ]
+   ],
+   "dropped": "2026-12-26",
+   "note": "made for the cartoon films (animated scenes, characters, props); not used for the documentaries"
   },
   {
    "id": "R006",
@@ -105,13 +112,15 @@
     "9nLdsJxp3Kw",
     "IMSYKloMFrE"
    ],
-   "status": "trial",
+   "status": "shelved",
    "added": "2026-12-19",
    "tried_in": [
     "polsia"
    ],
    "fit": "fits",
-   "uses": []
+   "uses": [],
+   "dropped": "2026-12-26",
+   "note": "made for the cartoon films (animated scenes, characters, props); not used for the documentaries"
   },
   {
    "id": "R007",
@@ -122,7 +131,7 @@
     "2RFRbROLYE8",
     "Sxj7gdjdmhE"
    ],
-   "status": "trial",
+   "status": "shelved",
    "added": "2026-12-20",
    "tried_in": [
     "polsia"
@@ -134,7 +143,9 @@
     "number",
     "chart_up",
     "icon"
-   ]
+   ],
+   "dropped": "2026-12-26",
+   "note": "made for the cartoon films (animated scenes, characters, props); not used for the documentaries"
   },
   {
    "id": "R008",
@@ -145,7 +156,7 @@
     "2RFRbROLYE8",
     "Sxj7gdjdmhE"
    ],
-   "status": "trial",
+   "status": "shelved",
    "added": "2026-12-20",
    "tried_in": [
     "polsia"
@@ -154,7 +165,9 @@
    "fit": "fits",
    "uses": [
     "text"
-   ]
+   ],
+   "dropped": "2026-12-26",
+   "note": "made for the cartoon films (animated scenes, characters, props); not used for the documentaries"
   },
   {
    "id": "R009",
@@ -165,7 +178,7 @@
     "2RFRbROLYE8",
     "Sxj7gdjdmhE"
    ],
-   "status": "trial",
+   "status": "shelved",
    "added": "2026-12-20",
    "tried_in": [
     "polsia"
@@ -173,7 +186,9 @@
    "fit": "built",
    "uses": [
     "toolbox_reveal"
-   ]
+   ],
+   "dropped": "2026-12-26",
+   "note": "made for the cartoon films (animated scenes, characters, props); not used for the documentaries"
   }
  ],
  "voice": {

@@ -40,6 +40,12 @@ IDENTITY = ("Our channel, Money & Machines: long, animated, character-driven ret
             "sources. Dramatised and labelled as such. Never advice, never 'copy this', never misleading titles or "
             "thumbnails, never another creator's words, characters or branding.")
 
+
+def identity():
+    from studio import strategist
+    return "Our channel, " + strategist.DOCUMENTARY if strategist.story_look() else IDENTITY
+
+
 PROMPT = """{identity}
 
 Below are this month's best-performing videos on similar topics (views relative to their channel's size).
@@ -207,7 +213,7 @@ def refresh():
         last_brief = json.load(open(OUT, encoding="utf-8")).get("story_brief", "") if os.path.exists(OUT) else ""
     except ValueError:
         last_brief = ""
-    r = ai.generate(PROMPT.format(identity=IDENTITY, videos=text, shorts=stext, audience=audience(tok) or "none yet",
+    r = ai.generate(PROMPT.format(identity=identity(), videos=text, shorts=stext, audience=audience(tok) or "none yet",
                                   today=datetime.date.today().isoformat(),
                                   last_brief=last_brief or "none"), want_json=True, max_tokens=3000, job="bulk")
     if not isinstance(r, dict):

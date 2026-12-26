@@ -276,6 +276,8 @@ class FakeWorld:
             return "tools", None
         if wf == "kaggle_run.yml":
             job, slug = lines("kaggle/RUN")[:2]
+            if job == "brain" and lines("kaggle/RUN")[2:3] == ["write"]:
+                return "doc_draft", slug
             return {"write": "draft", "cast": "cast", "thumb": "thumb_paint", "inspect": "inspect", "doc": "doc_paint", "brain": "doc_watch"}.get(job, "paint"), slug
         f = {"film_pick.yml": "episodes/PICK", "film_cut.yml": "episodes/CUT", "thumb_make.yml": "episodes/THUMB",
              "film_upload.yml": "episodes/UPLOAD", "shorts_peak.yml": "ops/PEAK",
@@ -389,6 +391,15 @@ class FakeWorld:
         elif r.step == "doc_write":
             self.file(f"{ep}/storyboard.json", {**STORYBOARD, "style": "documentary"})
             self.file(f"{ep}/doc_log.json", "{broken" if bad else {"problems": self.script_problems.pop(0) if self.script_problems else []})
+        elif r.step == "doc_draft":
+            buf = io.BytesIO()
+            with zipfile.ZipFile(buf, "w") as z:
+                z.writestr("out/episode/doc_progress.json", json.dumps({"chapters": {}}))
+                if how != "partial":
+                    z.writestr("out/episode/doc.json", json.dumps({"chapters": [], "short": {}}))
+                    z.writestr("out/episode/storyboard.json", json.dumps({**STORYBOARD, "style": "documentary"}))
+                    z.writestr("out/episode/doc_log.json", json.dumps({"problems": []}))
+            self._release(f"kaggle-brain-{s}", b"not a zip" if bad else buf.getvalue())
         elif r.step == "doc_prepare":
             if not bad:
                 job = {"id": "s1", "type": "scene", "prompt": "a desk", "tall": False, "seed": 0}

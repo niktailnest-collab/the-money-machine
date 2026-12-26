@@ -61,7 +61,7 @@ SITE_DIRTY = {"on": False}  # something new to review: rebuild the website at th
 # the longest a step's run may take (its workflow's own limits): past this + 1 h it is cancelled and retried
 STEP_TIMEOUT_H = {"inspect": 3, "draft": 13, "judge": 6, "write": 6, "thumb_plan": 6, "thumb_paint": 13, "thumb_make": 2,
                   "research": 6, "cast": 13, "paint": 13, "pick": 2, "cut": 6, "upload": 2, "short_upload": 2, "clip": 6,
-                  "doc_write": 6, "doc_prepare": 4, "doc_paint": 13, "doc_cut": 7, "doc_watch": 6}
+                  "doc_write": 6, "doc_prepare": 4, "doc_paint": 13, "doc_cut": 7, "doc_watch": 6, "doc_draft": 13}
 
 
 # ---------------------------------------------------------------- small helpers
@@ -308,6 +308,9 @@ def start_doc(st, slug, step):
     if step == "doc_watch":
         start_kaggle(st, slug, "brain", lines="watch", shots=v["film_tag"])
         return
+    if step == "doc_draft":  # the studio's own pen: the same writer on Kaggle's graphics cards, going on where the last one stopped
+        start_kaggle(st, slug, "brain", lines="write")
+        return
     documentary(v)  # (notes the look of a film that has none yet, so that a later change of settings never touches it)
     if step == "doc_paint":
         start_kaggle(st, slug, "doc")
@@ -333,6 +336,11 @@ def start_doc(st, slug, step):
 def doc_done(st, slug):
     """A step of a documentary finished: on to the next."""
     v, d = st["videos"][slug], os.path.join(ROOT, "episodes", slug)
+    if v["step"] == "doc_draft":
+        if not take_draft(st, slug):  # (not finished on the graphics card: the online writer goes on from what is there)
+            start_doc(st, slug, "doc_write")
+            return
+        v["step"] = "doc_write"
     if v["step"] == "doc_write":
         log = json.load(open(os.path.join(d, "doc_log.json")))
         sb = json.load(open(os.path.join(d, "storyboard.json"), encoding="utf-8"))
@@ -454,6 +462,40 @@ def read_release_json(tag, name):
             return None
 
 
+def take_draft(st, slug):
+    """What the studio's own pen wrote on Kaggle, put in its place. True = a whole script with its marks, not only progress."""
+    import tempfile
+    import zipfile
+    tag = latest_release(f"kaggle-brain-{slug}", st["videos"][slug].get("since"))
+    got = []
+    with tempfile.TemporaryDirectory() as t:
+        try:
+            gh("release", "download", tag, "--repo", REPO, "-p", "outputs.zip", "-D", t, "--clobber")
+            with zipfile.ZipFile(os.path.join(t, "outputs.zip")) as z:
+                names = set(z.namelist())
+                for f in ("doc_progress.json", "audit.json", "audit_short.json", "script.md", "storyboard.json", "doc.json", "doc_log.json"):
+                    if f"out/episode/{f}" in names:
+                        data = z.read(f"out/episode/{f}")
+                        if f.endswith(".json"):
+                            json.loads(data)  # (half a file never replaces a whole one)
+                        os.makedirs(os.path.join(ROOT, "episodes", slug), exist_ok=True)
+                        open(os.path.join(ROOT, "episodes", slug, f), "wb").write(data)
+                        got.append(f)
+        except (OSError, KeyError, ValueError, TypeError, zipfile.BadZipFile, subprocess.SubprocessError, RuntimeError) as e:
+            print(f"[conductor] {slug}: the draft from {tag} couldn't be read ({type(e).__name__})", flush=True)
+    if got:
+        commit_push(f"Conductor: script for {slug} written on Kaggle ({tag})")
+    return {"doc.json", "doc_log.json", "storyboard.json"} <= set(got)
+
+
+def own_pen_free(v):
+    """May the script go on on Kaggle's graphics cards? Up to three times a story, and not while the week's hours are used up."""
+    p = os.path.join(ROOT, "data", "kaggle_quota.json")
+    at = json.load(open(p)).get("at", "") if os.path.exists(p) else ""
+    day = (datetime.datetime.strptime(NOW[:19], "%Y-%m-%dT%H:%M:%S") - datetime.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return v.get("own_pen", 0) < 3 and at < day
+
+
 def after_cut(st, slug, texts=False):
     """The film is cut and watched: paint something again, cut once more, or show it to the owner."""
     v, d = st["videos"][slug], os.path.join(ROOT, "episodes", slug)
@@ -490,7 +532,7 @@ def start_kaggle(st, slug, job, lines="", shots="", fetch=False):
     write_file("kaggle/RUN", f"{job}\n{slug}\n{lines}\n{shots}\n{'fetch' if fetch else ''}\n")
     v["kaggle_args"] = [job, lines, shots]  # a retry repeats exactly this job (not a whole new film)
     commit_push(f"Conductor: Kaggle {job} for {slug}")
-    set_step(v, {"cast": "cast", "thumb": "thumb_paint", "write": "draft", "inspect": "inspect", "doc": "doc_paint", "brain": "doc_watch"}.get(job, "paint"),
+    set_step(v, {"cast": "cast", "thumb": "thumb_paint", "write": "draft", "inspect": "inspect", "doc": "doc_paint", "brain": "doc_draft" if lines == "write" else "doc_watch"}.get(job, "paint"),
              dispatch("kaggle_run.yml"))
 
 
@@ -691,8 +733,8 @@ def retry(st, slug):
 
 
 RETRYABLE = ("research", "write", "draft", "judge", "pick", "cut", "cast", "paint", "thumb_plan", "thumb_paint",
-             "thumb_make", "inspect", "remake", "upload", "short_upload", "doc_write", "doc_prepare", "doc_paint", "doc_cut", "doc_watch")
-DOC_STEPS = ("doc_write", "doc_prepare", "doc_paint", "doc_cut", "doc_watch")
+             "thumb_make", "inspect", "remake", "upload", "short_upload", "doc_write", "doc_prepare", "doc_paint", "doc_cut", "doc_watch", "doc_draft")
+DOC_STEPS = ("doc_write", "doc_prepare", "doc_paint", "doc_cut", "doc_watch", "doc_draft")
 
 
 def mark_rewrites(d, problems):
@@ -886,6 +928,10 @@ def advance(st, slug):
     if concl != "success":
         ex_p = os.path.join(ROOT, "data", "ai_exhausted.json")
         ex = json.load(open(ex_p)) if os.path.exists(ex_p) else {}
+        if v["step"] == "doc_draft":  # (no graphics card today, or it broke off: nothing is lost, the online writer goes on when its allowance is back)
+            v["retry_at"], v["retry_step"] = next_free(ex.get("tried") or []).isoformat() + "Z", "doc_write"
+            set_step(v, "waiting_retry")
+            return
         quota = v["step"] in AI_STEPS + ("draft", "cast", "thumb_make", "remake", "doc_prepare", "doc_cut") and \
             ex.get("at", "") >= v.get("since", "9")  # (a remake needs the free AI too: its quota is a wait)
         kq_p = os.path.join(ROOT, "data", "kaggle_quota.json")
@@ -901,6 +947,11 @@ def advance(st, slug):
                         "continues by itself when they refill (Kaggle resets them weekly).")
                 set_step(v, "waiting_retry")
                 return
+        if quota and v["step"] == "doc_write" and not v.get("doc_redo") and own_pen_free(v):
+            # the free AIs are used up for today: the script goes on at once with the studio's own AI, which has no daily limit
+            v["own_pen"] = v.get("own_pen", 0) + 1
+            start_doc(st, slug, "doc_draft")
+            return
         if quota:
             v["quota_waits"] = v.get("quota_waits", 0) + 1
         if quota and v["quota_waits"] <= 6:  # (more than 6 waits in a row: something else is wrong - count it)
@@ -1697,11 +1748,11 @@ STEP_WORDS = {"research": "researching the story", "write": "writing the script"
               "judge": "checking the script", "cast": "casting faces and voices", "paint": "painting the pictures "
               "and recording the voices", "pick": "choosing the best pictures", "cut": "editing the film",
               "thumb_plan": "planning thumbnails", "thumb_paint": "painting thumbnails", "thumb_make": "making "
-              "thumbnails", "upload": "uploading to YouTube", "doc_write": "writing the script", "doc_prepare": "recording the narrator and planning the shots", "doc_paint": "making the pictures", "doc_cut": "cutting and checking the film", "doc_watch": "watching every shot of the film", "short_wait": "film uploaded, its Short follows in about an hour", "short_upload": "uploading the Short", "film_review": "ready: waiting for your OK",
+              "thumbnails", "upload": "uploading to YouTube", "doc_write": "writing the script", "doc_prepare": "recording the narrator and planning the shots", "doc_paint": "making the pictures", "doc_cut": "cutting and checking the film", "doc_watch": "watching every shot of the film", "doc_draft": "writing the script (with its own AI)", "short_wait": "film uploaded, its Short follows in about an hour", "short_upload": "uploading the Short", "film_review": "ready: waiting for your OK",
               "clip": "checking the best moment for a Short", "clip_review": "a Short waiting for your OK"}
 HOURS_LEFT = {"research": 26, "write": 25, "draft": 25, "judge": 17, "cast": 16, "paint": 14, "pick": 7, "cut": 6.5,
               "thumb_plan": 3, "thumb_paint": 2.5, "thumb_make": 1, "upload": 0.5, "short_wait": 1, "short_upload": 0.5,
-              "doc_write": 16, "doc_prepare": 14, "doc_paint": 13, "doc_cut": 4, "doc_watch": 2}  # typical hours until review
+              "doc_write": 16, "doc_prepare": 14, "doc_paint": 13, "doc_cut": 4, "doc_watch": 2, "doc_draft": 24}  # typical hours until review
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 
 

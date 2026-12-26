@@ -57,6 +57,29 @@ IDENTITY = ("Money & Machines: long, animated, character-driven retellings of RE
             "titles or branding. Must stay within YouTube's monetization and AI-content rules.")
 
 
+DOCUMENTARY = ("Money & Machines: modern business documentaries about REAL people and companies of the present AI era - how the business works, exactly how "
+               "it was built, what it cost, what broke, what nobody knows - told by one narrator from public sources, drawn with motion graphics, real pages and a few painted "
+               "scenes, every film in its own look and its own way of telling. A clever viewer who knows nothing about AI or business understands everything. Shorts are complete "
+               "little films of their own, under 60 seconds. Never advice, never 'copy this', never income promises, never misleading titles or thumbnails, never another "
+               "creator's words, titles or branding. Must stay within YouTube's monetization and AI-content rules.")
+
+
+def story_look():
+    """Are new films made by the story engine (data/settings.json)? Then the lessons must fit those films, not the cartoons."""
+    try:
+        return json.load(open(os.path.join(ROOT, "data", "settings.json"), encoding="utf-8")).get("look") == "story"
+    except (OSError, ValueError):
+        return False
+
+
+def identity():
+    return DOCUMENTARY if story_look() else IDENTITY
+
+
+def vocabulary():
+    return json.load(open(os.path.join(ROOT, "reel", "vocabulary.json"), encoding="utf-8"))
+
+
 def load_playbook():
     if os.path.exists(PLAYBOOK):
         try:
@@ -399,7 +422,7 @@ def decide(transcripts):
     from engine import style
     from studio import watcher
     r = ai.generate(capabilities() + "\nEvery new rule must be doable with exactly these.\n\n" +
-                    DECIDE.format(identity=IDENTITY, max_new=MAX_TRIALS, areas=list(AREAS),
+                    DECIDE.format(identity=identity(), max_new=MAX_TRIALS, areas=list(AREAS),
                                   ours_style=json.dumps(watcher.ours_now()),
                                   style_bounds=json.dumps({k: [style.BOUNDS[k], style.DESCRIBE[k]] for k in style.BOUNDS}),
                                   theirs=json.dumps(theirs, ensure_ascii=False)[:14000],
@@ -487,6 +510,9 @@ def guard(rule):
 # ------------------------------------------------------------------ 4. use
 def capabilities():
     """What our films can actually show and do, read from the engine itself (so it grows as the engine grows)."""
+    if story_look():
+        return ("WHAT OUR FILMS CAN DO (one narrator, motion graphics drawn from the script): " + "; ".join(f"{k} = {v['when']}" for k, v in vocabulary().items()) +
+                "; captions in Shorts; music in three moods; cuts, pushes, zooms, wipes and fades. There are no characters, no dialogue, no props.")
     from engine.cartoon_spec import POSE_NAMES, INSERTS, MOOD_NAMES
     from engine import shows as SH, style, extras
     sfx = sorted(f for f in os.listdir(os.path.join(ROOT, "assets", "sfx")) if "." not in f)
@@ -505,6 +531,8 @@ def capabilities():
 
 def features():
     """Every feature name the engine has (a rule may only use these)."""
+    if story_look():
+        return set(vocabulary()) | {"narration", "music", "title", "thumbnail", "short", "caption", "hook text", "pause", "voice", "cut", "zoom", "fade", "wipe", "push"}
     from engine.cartoon_spec import POSE_NAMES, INSERTS, MOOD_NAMES
     from engine import shows as SH, style
     sfx = [f for f in os.listdir(os.path.join(ROOT, "assets", "sfx")) if "." not in f]

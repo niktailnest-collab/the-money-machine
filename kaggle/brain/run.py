@@ -84,10 +84,11 @@ def main():
                 done[f"exam {part}"] = run(f"python studio/exam.py {part}", env, f"exam_{part}.log", 3)
             shutil.copy(f"{R}/data/skills_exam.json", f"{OUT}/skills_exam.json")
         elif t == "write":
-            done["write"] = run(f"python studio/doc_write.py {EPISODE}", env, "write.log", 7)
+            done["write"] = run(f"python studio/doc_write.py {EPISODE}", env, "write.log", 7 if len(tasks) > 1 else 10.2)
             os.makedirs(f"{OUT}/episode", exist_ok=True)
-            for f in ("doc.json", "storyboard.json", "script.md", "doc_log.json", "doc_progress.json", "audit.json"):
-                if os.path.exists(f"{R}/episodes/{EPISODE}/{f}"):
+            for f in ("doc.json", "storyboard.json", "script.md", "doc_log.json", "doc_progress.json", "audit.json", "audit_short.json"):
+                p = f"{R}/episodes/{EPISODE}/{f}"
+                if os.path.exists(p) and os.path.getmtime(p) > t1:  # (only what was written now: an old script never comes back as a new one)
                     shutil.copy(f"{R}/episodes/{EPISODE}/{f}", f"{OUT}/episode/{f}")
         elif t == "watch":
             res = {}

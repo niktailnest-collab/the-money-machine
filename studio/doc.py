@@ -66,6 +66,12 @@ def digits(text):
     """Spoken numbers as figures: "a hundred and eighty-nine thousand dollars" -> "189000 dollars"."""
     text = re.sub(r"\btwenty[ -]twenty(?:[ -](one|two|three|four|five|six|seven|eight|nine))?\b",
                   lambda m: str(2020 + (_ONES[m.group(1).lower()] if m.group(1) else 0)), str(text or ""), flags=re.I)
+    # the other years: "twenty sixteen" was read as 20 + 16 = 36, so every line with a year from 2010 to 2019 looked like a false figure
+    # and was struck out of the studio's own scripts (found 26 Dec 2026)
+    text = re.sub(r"\b(nineteen|twenty)[ -]twenties\b", "the decade", text, flags=re.I)
+    text = re.sub(r"\btwenty[ -](ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen)\b", lambda m: str(2000 + _ONES.get(m.group(1).lower(), 10)), text, flags=re.I)
+    text = re.sub(r"\b(nineteen|twenty)[ -](thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[ -](one|two|three|four|five|six|seven|eight|nine))?\b",
+                  lambda m: str((1900 if m.group(1).lower() == "nineteen" else 2000) + _TENS[m.group(2).lower()] + (_ONES[m.group(3).lower()] if m.group(3) else 0)), text, flags=re.I)
     text = re.sub(r"\b(?:a )?quarter of a (million|billion)", lambda m: {"million": "250 thousand", "billion": "250 million"}[m.group(1).lower()], text, flags=re.I)
     text = re.sub(r"\bhalf a (million|billion)", lambda m: {"million": "500 thousand", "billion": "500 million"}[m.group(1).lower()], text, flags=re.I)
     out, cur, tot, on = [], 0, 0, False

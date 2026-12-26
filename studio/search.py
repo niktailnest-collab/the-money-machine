@@ -211,6 +211,75 @@ def hn_by(user, query="", n=60):
     return out
 
 
+def podcasts(query, n=10):
+    """Podcast episodes (Apple's free directory, no key): [{"title", "show", "about", "date", "minutes", "url", "audio"}]. An hour of somebody
+    explaining in his own words how he did it is the best source there is, and YouTube doesn't give its transcripts to GitHub's machines."""
+    try:
+        r = json.loads(_get("https://itunes.apple.com/search?" + urllib.parse.urlencode({"media": "podcast", "entity": "podcastEpisode", "limit": n, "term": query})))
+    except Exception as e:
+        print(f"[search] podcasts: {type(e).__name__}", flush=True)
+        return []
+    return [{"title": x.get("trackName") or "", "show": x.get("collectionName") or "", "about": _strip(x.get("description") or x.get("shortDescription") or "")[:3000],
+             "date": (x.get("releaseDate") or "")[:10], "minutes": round((x.get("trackTimeMillis") or 0) / 60000), "url": (x.get("trackViewUrl") or "").split("&uo=")[0], "audio": x.get("episodeUrl") or ""}
+            for x in r.get("results", []) if x.get("trackName")]
+
+
+def listen(audio, minutes=100):
+    """The spoken words of a podcast episode, written down by Whisper on Groq (free: 8 hours of sound a day). "" when it can't be had."""
+    import os
+    import shutil
+    import subprocess
+    import tempfile
+    key = os.environ.get("GROQ_API_KEY")
+    ff = shutil.which("ffmpeg")
+    if not ff:
+        try:
+            import imageio_ffmpeg
+            ff = imageio_ffmpeg.get_ffmpeg_exe()
+        except Exception:
+            ff = None
+    if not key or not ff or not str(audio).startswith("http"):
+        return ""
+    d = tempfile.mkdtemp()
+    try:
+        with urllib.request.urlopen(urllib.request.Request(audio, headers=UA), timeout=120) as r, open(f"{d}/a", "wb") as f:
+            left = 260_000_000
+            while left > 0 and (b := r.read(1 << 20)):
+                f.write(b)
+                left -= len(b)
+        subprocess.run([ff, "-v", "error", "-i", f"{d}/a", "-t", str(minutes * 60), "-ac", "1", "-ar", "16000", "-b:a", "32k", "-f", "segment", "-segment_time", "1200", f"{d}/p%02d.mp3"], timeout=1200, check=True)
+        out = []
+        for p in sorted(x for x in os.listdir(d) if x.endswith(".mp3")):
+            t = _whisper(open(f"{d}/{p}", "rb").read(), key)
+            if not t:
+                break  # (what was heard so far is still worth reading)
+            out.append(t)
+        return " ".join(out)
+    except Exception as e:
+        print(f"[search] listen: {type(e).__name__}", flush=True)
+        return ""
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
+def _whisper(sound, key):
+    line = "----moneymachines"
+    body = b"".join(f'--{line}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode() for k, v in (("model", "whisper-large-v3-turbo"), ("response_format", "json"), ("temperature", "0")))
+    body += f'--{line}\r\nContent-Disposition: form-data; name="file"; filename="a.mp3"\r\nContent-Type: audio/mpeg\r\n\r\n'.encode() + sound + f"\r\n--{line}--\r\n".encode()
+    for k in range(4):
+        try:
+            req = urllib.request.Request("https://api.groq.com/openai/v1/audio/transcriptions", data=body,
+                                         headers={"Authorization": f"Bearer {key}", "Content-Type": f"multipart/form-data; boundary={line}", "User-Agent": "money-machines/1.0"})
+            return json.loads(urllib.request.urlopen(req, timeout=300).read()).get("text", "").strip()
+        except Exception as e:
+            code = getattr(e, "code", 0)
+            print(f"[search] whisper: {type(e).__name__} {code}", flush=True)
+            if code != 429 and code < 500 and code:
+                return ""
+            time.sleep(min(300, float((getattr(e, "headers", None) or {}).get("retry-after") or 30 * (k + 1))))
+    return ""
+
+
 def yt_transcript(url):
     """Spoken words of a YouTube interview (needs the youtube-transcript-api package; '' if unavailable)."""
     m = re.search(r"(?:v=|youtu\.be/|/shorts/)([\w-]{11})", url)

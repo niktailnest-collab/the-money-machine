@@ -236,3 +236,17 @@ def test_a_short_that_is_spoken_too_slowly_is_written_shorter(mine):
     mine.simulate(400, None, until=step_is(SLUG, "film_review"))
     s = mine.steps_of(SLUG)
     assert s[:6] == ["research", "doc_write", "doc_prepare", "doc_write", "doc_prepare", "doc_paint"], s
+
+
+def test_the_script_goes_on_with_the_studios_own_ai_when_the_free_ones_are_used_up(docs):
+    """26 Dec 2026: the writer that has no daily limit was there, but nobody ever gave it the script."""
+    v = finished(docs, 600, Scenario(plan={"doc_write": ["quota"]}))
+    s = docs.steps_of(SLUG)
+    assert v["step"] == "done" and s[1:4] == ["doc_write", "doc_draft", "doc_prepare"], s
+
+
+def test_a_draft_that_breaks_off_is_finished_online_and_a_missing_graphics_card_is_no_failure(docs):
+    v = finished(docs, 900, Scenario(plan={"doc_write": ["quota", "quota"], "doc_draft": ["partial", "fail"]}))
+    s = docs.steps_of(SLUG)
+    assert v["step"] == "done" and s.count("doc_draft") == 2, s
+    assert not any(m.startswith("❌") for m in docs.owner_messages())

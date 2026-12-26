@@ -18,6 +18,10 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PREFS = json.load(open(os.path.join(ROOT, "studio", "models.json")))
 _live = {}
+# Second opinions (the judge, the newcomer, the stranger): able models of another family than the writer. Until 26 Dec 2026 Google's Gemini
+# judged what Gemini had written, and spent on it the few good questions a day that the writing needs.
+JUDGES = re.compile(r"120b|glm-[5-9]|kimi-k[2-9]|deepseek-v[4-9]|gemma-4-31b|qwen3\.8|intellect-[4-9]")
+OPINIONS = ("judge", "newcomer", "short_check")
 UA = {"User-Agent": "money-machines/1.0", "Content-Type": "application/json"}
 last_sources = []  # [{"title", "url"}] from the last search=True call
 _spent = set()  # models whose daily free quota ran out during this run: skipped from then on
@@ -159,6 +163,9 @@ def _ollama(model, prompt, want_json, max_tokens, temperature, images=None, thin
     return text
 
 
+SLOW = 300  # seconds: the able free models think before they answer (at 180 several were given up on in the middle of a good answer)
+
+
 def _openai_style(url, key, model, prompt, want_json, max_tokens, images=None, temperature=0.7, effort=None):
     global last_finish
     content = prompt
@@ -172,7 +179,7 @@ def _openai_style(url, key, model, prompt, want_json, max_tokens, images=None, t
         body["reasoning_effort"] = effort
     if want_json:
         body["response_format"] = {"type": "json_object"}
-    r = _post(url, body, {"Authorization": f"Bearer {key}"}, timeout=3600 if key == "local" else 180)
+    r = _post(url, body, {"Authorization": f"Bearer {key}"}, timeout=3600 if key == "local" else SLOW)
     last_finish = r["choices"][0].get("finish_reason", "")
     if last_finish == "length":
         print(f"[ai] {model}: answer cut off at {max_tokens} tokens", flush=True)
@@ -260,13 +267,16 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
         order += [("cloudflare", m) for m in models("cloudflare") if re.search(r"qwen3\.[6-9]|gemma-[4-9]|vision|llama-4|mistral-small-3", m)]
     if strong == "best":  # the documentary writer: only the full Gemini models; none left today = wait for the reset
         order = [o for o in order if o[0] == "gemini" and "lite" not in o[1]]
+    elif strong and job in OPINIONS and not images:
+        extra = [(k, m) for k in ("nvidia", "cloudflare") for m in models(k)]
+        order = list(dict.fromkeys([o for o in order + extra if o[0] != "gemini" and JUDGES.search(o[1])] + [o for o in order if o[0] == "gemini" and "lite" not in o[1]]))
     elif strong:
         order = [o for o in order if o[0] == "gemini" or "120b" in o[1]]
     if job == "bulk" and not search:  # Flash-Lite first, full Flash last (it's the scarce one)
         lite = [o for o in order if o[0] == "gemini" and "lite" in o[1]]
         flash = [o for o in order if o[0] == "gemini" and "lite" not in o[1]]
         order = lite + [o for o in order if o[0] != "gemini"] + flash
-    if os.environ.get("LOCAL_LLM_URL") and not images and not search and job != "judge":
+    if os.environ.get("LOCAL_LLM_URL") and not images and not search and job not in OPINIONS:
         # on Kaggle: our own open models on the GPU (no daily limit). Judging stays with a different model family.
         # Writing: LOCAL_LLM_MODEL (Gemma 4 31B, best in the 15 Dec 2026 test); structured layout work:
         # LOCAL_LLM_FAST (Qwen3 30B-A3B, 7x faster).
@@ -275,7 +285,7 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
         order = [("local", m)] + order
     if os.environ.get("LOCAL_LLM_URL") and images and os.environ.get("LOCAL_LLM_EYES"):  # (a model that can see, too)
         order = [("local", os.environ["LOCAL_LLM_EYES"])] + order
-    if os.environ.get("LOCAL_LLM_URL") and job == "judge" and os.environ.get("LOCAL_LLM_JUDGE"):  # another family than the writer
+    if os.environ.get("LOCAL_LLM_URL") and job in OPINIONS and os.environ.get("LOCAL_LLM_JUDGE"):  # another family than the writer
         order = [("local", os.environ["LOCAL_LLM_JUDGE"])] + order
     order = [o for o in order if o not in _spent]
     order = [o for o in order if _rest.get(o, 0) < time.time()] or order

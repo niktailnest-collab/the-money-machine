@@ -109,3 +109,11 @@ def test_a_name_in_no_result_is_dropped_and_real_pages_come_first(monkeypatch, t
         {"name": "Made Up", "product": "Nothing", "hook": "", "urls": ["https://a.com/1"]}]})
     got = R.topics()["topics"]
     assert [t["name"] for t in got] == ["Liam Dunne"] and got[0]["urls"][0] == "https://b.com/2"
+
+
+def test_only_talks_about_this_person_and_this_business_are_heard(monkeypatch):
+    from studio import research as R, search
+    ep = lambda t, a, m=60: dict(title=t, show="Founders", about=a, date="2026-08-01", minutes=m, url="https://podcasts.apple.com/" + R.squash(t), audio="https://x/a.mp3")  # noqa: E731
+    monkeypatch.setattr(search, "podcasts", lambda q, n=10: [ep("Liam Dunne on hurling", "The Wexford manager looks back"), ep("Liam Dunne: zero to $100k", "How he built ListMint", 50), ep("ListMint review", "A tool")])
+    monkeypatch.setattr(R.time, "sleep", lambda s: None)
+    assert [e["title"] for e in R.spoken_interviews("Liam Dunne", "ListMint", "ListMint")] == ["Liam Dunne: zero to $100k"]

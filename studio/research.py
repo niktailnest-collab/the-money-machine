@@ -106,6 +106,9 @@ def compare(tl, items):
             more = []
         hits = [m for m in more + items if any(squash(p) in squash(f"{m['title']} {m.get('snippet', '')}") for p in person_names(t["name"]))
                 and not FARMS.search(m["url"])]
+        talk = spoken_interviews(person_names(t["name"])[0], (labels(t.get("product", "")) or [""])[0], t.get("product", ""))
+        hits += [dict(title=f"LONG INTERVIEW, can be heard: {e['title']}, {e['minutes']} min, {e['date']}", url=e["url"], snippet=e["about"]) for e in talk[:3]]
+        t["talks"] = len(talk)
         t["pages"] = list({m["url"]: f"{m['title'][:110]} | {m['url']} | {m.get('snippet', '')[:240]}" for m in hits}.values())[:8]
         t["sites"] = len({re.sub(r"^(www|m|blog)\.", "", re.sub(r"^https?://([^/]+).*", r"\1", m["url"])) for m in hits})
         time.sleep(1)
@@ -159,6 +162,13 @@ def topics(n=8):
     for q in hn_q:
         for h in search.hn(q, 12):
             found.append({"title": h["title"], "url": h["url"], "snippet": f"Hacker News, {h.get('points')} points"})
+    # people who sat down for a long talk about how they did it can be told exactly; so they are looked for first
+    talks = []
+    for q in list(dict.fromkeys([re.sub(r"\b20\d\d\b", "", s).strip() for s in fresh[:3]] + ["bootstrapped AI startup founder", "solo founder AI app revenue", "built AI company founder interview"])):
+        talks += [e for e in search.podcasts(q, 25) if e["minutes"] >= 25 and e["date"] >= (datetime.date.today() - datetime.timedelta(days=400)).isoformat()]
+        time.sleep(3)
+    talks.sort(key=lambda e: e["date"], reverse=True)
+    found = [{"title": f"{e['title']} | {e['show']} podcast, {e['minutes']} min, {e['date']}", "url": e["url"], "snippet": e["about"]} for e in talks[:36]] + found
     seen, items = set(), []
     for f in found:
         if f["url"] not in seen:
@@ -180,7 +190,7 @@ def topics(n=8):
         % (n, f"This week's brief: {trends.notes('brief')} " if trends.notes("brief") else "",
            f"Getting attention on similar channels this month (prefer them when well documented): {hot}. " if hot
            else "", ", ".join(sorted(done)) or "none",
-           "\n".join(f"- {i['title']} | {i['url']} | {i.get('snippet', '')[:200]}" for i in items[:80])))
+           "\n".join(f"- {i['title']} | {i['url']} | {i.get('snippet', '')[:240]}" for i in items[:110])))
     out = ai.generate(prompt, want_json=True, max_tokens=4000)
     tl = [t for t in (out.get("topics", []) if isinstance(out, dict) else [])
           if isinstance(t, dict) and t.get("name")]
@@ -288,6 +298,22 @@ def crawl_own(root, name, product, limit=16):
     return [u for u, _ in ranked if score((u, cands[u])) > 0][:limit]
 
 
+def spoken_interviews(name, product, label=""):
+    """Podcast episodes in which this person talks about this business: he must be named, and so must the product (or, when the label names
+    none, a business), so that a namesake never gets in. The long ones first."""
+    out, seen = [], set()
+    for q in dict.fromkeys([f"{name} {product}".strip(), name]):
+        for e in search.podcasts(q, 20):
+            t = f"{e['title']} {e['about']}"
+            if e["url"] in seen or not e["audio"] or e["minutes"] < 12 or not any(squash(n) in squash(t) for n in person_names(name)):
+                continue
+            seen.add(e["url"])
+            if is_about(f"{t} {e['show']}", name, label or product):
+                out.append(e)
+        time.sleep(3)
+    return sorted(out, key=lambda e: (-min(e["minutes"], 60), e["date"]))
+
+
 def gather(name, product, max_primary=18, max_reputable=8, max_other=3, given=()):
     """Pages to read, best sources first (given: the pages the story was found on). Returns {url: {"text", "tier"}}."""
     label, names = product, person_names(name)
@@ -320,6 +346,7 @@ def gather(name, product, max_primary=18, max_reputable=8, max_other=3, given=()
         print(f"[research] same name, not shown to be {name}'s: {', '.join(sorted(strangers))}", flush=True)
     roots = [r for r in roots if r not in strangers]
     primary_urls = [u for u in found["own"] if root_of(u) in roots]
+    primary_urls += [r + "/pricing" for r in roots[:3] if product and squash(product) in squash(urlparse(r).netloc)]  # (who pays, for what, how much)
     for r in roots[:4]:
         primary_urls += crawl_own(r, name, product)
     n_primary = 0
@@ -350,6 +377,8 @@ def gather(name, product, max_primary=18, max_reputable=8, max_other=3, given=()
     # 3. interviews and podcasts (their words), incl. YouTube transcripts
     queries = [f"{name} interview", f"{name} podcast {product}", f'"{name}" {product} transcript',
                f"{name} {product} indie hackers", f"{name} {product} starter story", f"{product} founder {name} story"]
+    if product:  # the business around the person: a film that knows only the founder's side is an advert
+        queries += [f"{product} competitors alternative founder", f"{product} criticism problems lawsuit OR outage OR churn", f"{product} pricing costs margin"]
     queries = [re.sub(r"\s+", " ", q).strip() for q in queries]
     results = []
     for q in queries:
@@ -361,6 +390,13 @@ def gather(name, product, max_primary=18, max_reputable=8, max_other=3, given=()
         t = search.yt_transcript(u)
         if t and add(u, t[:60000], "primary"):
             n_primary += 1
+    # 3b. podcasts, heard and written down: how, why and what went wrong, in their own words
+    for e, most in zip(spoken_interviews(names[0], product, label), (75, 45)):  # (Whisper's free allowance is two hours of sound an hour)
+        t = search.listen(e["audio"], most)
+        if len(t) > 3000 and e["url"] not in pages:
+            pages[e["url"]] = {"text": f"{e['show']}: {e['title']} ({e['date']}). {t}"[:110000], "tier": "primary"}  # (podcasts() made sure who and what it is about)
+            n_primary += 1
+            print(f"[research] heard: {e['title'][:80]} ({e['minutes']} min, {len(t.split())} words)", flush=True)
     # 4. everything else, tiered BEFORE reading: farms dropped, reputable first, a few others at most
     rest = [u for u in urls if u not in pages and not FARMS.search(u) and not SOCIAL.search(u)
             and not re.search(r"youtube\.com|youtu\.be", u)]
@@ -400,6 +436,8 @@ Rules:
 - "speaker": "subject" if {name} wrote or said it (their post, their comment, them speaking in an interview),
   "writer" if a journalist/site states it, "other" if someone else said it.
 - "first_person": true only if the quote is {name}'s own words ("I", "we") - these are gold.
+- In a transcript nobody's name stands beside the words: the host asks and praises, the guest answers and says "I" and "we" about the
+  business. Mark "subject" only what is clearly the guest speaking; when unsure, "other".
 - One fact per claim, but keep the link between a tool and what it was used for, and between an action and its result.
 - Write "claim" in plain English (translate if the page isn't English; then copy the quote in its language).
 Return JSON {{"page_date": "YYYY-MM-DD or YYYY-MM or YYYY of the page itself, or empty",
