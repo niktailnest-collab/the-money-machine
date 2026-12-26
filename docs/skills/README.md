@@ -7,9 +7,10 @@ Each guide is given word for word to the free AI that does the job; the code aro
 |---|---|---|---|
 | Choose the strongest story | CHOOSE_THE_STORY.md | studio/research.py `compare` | with every story search |
 | Decide whether the evidence is enough | (in code) | studio/research.py `coverage`, `good_enough` | after research |
-| Write the script | studio/doc_write.py `HOUSE`, studio/examples/doc_example.json | studio/doc_write.py | per film |
+| Write the script | WRITE_THE_SCRIPT.md, studio/doc_write.py `HOUSE`, studio/examples/doc_example.json | studio/doc_write.py | per film |
 | Check every line against its source | SOURCE_CHECK.md | studio/audit.py | before a script is accepted |
 | Plan the pictures | studio/doc_write.py `SHOWS`, identity/README.md | studio/doc_plan.py | per film |
+| Give the film its own look | studio/looks.py | studio/doc_write.py chooses, never one of the last two | per film |
 | Watch every shot of the film and Short | WATCH_THE_FILM.md | studio/watch.py | after every cut; repairs by itself, up to two rounds |
 | Measure light, text, sound and pace | identity/identity.json | identity/gate.py | with every cut |
 | Wait for free allowances | (in code) | studio/conductor.py `next_free` | when one is used up |

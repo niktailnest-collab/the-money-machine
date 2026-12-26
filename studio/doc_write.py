@@ -53,6 +53,9 @@ Never the same kind three lines in a row, never more than 3 scenes in a row. The
 "words" (optional, at most 5 times in the film): up to 7 words that appear over the picture while they are spoken: a key figure or a quote ("quote":true if it is the person's own words)."""
 
 
+CRAFT = audit.guide("WRITE_THE_SCRIPT")  # what an editor changes in almost every first draft
+
+
 def gen(prompt, best=True, **k):
     """best: the writing itself (owner, 14 Dec 2026: no rush, results must be good - so it waits for the good model instead of
     writing with a weaker one). The judge is deliberately another kind of AI."""
@@ -129,6 +132,8 @@ WHAT OUR VIEWERS TAUGHT US: {les['text'] or 'nothing yet'}
 {f'THE OWNER ASKS: {notes}' if notes else ''}
 The product's site is one of: {', '.join(hosts)}
 
+{CRAFT}
+
 Find the real story: what did this person want, what went wrong, what did they notice, what did it cost, what is open? Open on the most human or surprising true moment (it may be from the middle), then tell it in order from before they started. {CHAPTERS[0]} to {CHAPTERS[1]} chapters, each with one turn. Prefer the last two years; say plainly when a figure is old.
 Return JSON:
 {{"story":"3 sentences","question":"what the viewer wants answered until the end","title":"YouTube title, max 65 characters, concrete, true, no clickbait","promise":"2 sentences for the description",
@@ -144,6 +149,8 @@ def chapter(R, F, O, k, so_far, pages, les, notes, trouble=""):
 The film's question: {O['question']}
 The whole plan: {json.dumps([dict(title=x['title'], turn=x['turn']) for x in O['chapters']], ensure_ascii=False)}
 THIS CHAPTER: {json.dumps(c, ensure_ascii=False)}. Next comes: {nxt}
+
+{CRAFT}
 
 VERIFIED FACTS (state nothing else; every line that states something names its facts):
 {F}
