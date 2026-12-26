@@ -1,133 +1,76 @@
-"""The channel's picture and banner, drawn in the films' own style (flat colours, thick dark outlines, gold accent).
+"""The channel's own logo and banner (owner's choice, 26 Dec 2026: the yellow version).
 
-    python studio/branding.py <out dir> [background set picture]
-        -> channel_picture.png (800x800, reads as a circle) and channel_banner.png (2560x1440; the text stays inside
-           YouTube's 1546x423 safe area, so it shows on phones, computers and TVs)
+    python studio/branding.py <out dir>
+        -> channel_picture.png (800x800, reads as a circle), channel_logo.svg (no background) and channel_banner.png (2560x1440; the words
+           stay inside YouTube's safe area, 1546x423 in the middle, so they show on phones, computers and TVs)
+The mark: a solid M (the machine) with a coin going into its slot (the money); together a person with a head and shoulders. In the banner
+the same figures stand side by side as the bars of a chart, some high and some low, and one coin is still in the air.
+Yellow belongs to the channel: films never take it as their own colour (reel/direct.py). Never write the name as two letters with an "and"
+between them: that is a well-known sweets brand. The earlier cartoon logo is in the git history (before 26 Dec 2026).
 """
-import math
+import asyncio
+import base64
 import os
 import sys
 
-import cairocffi as cairo
-
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from engine import puppet as P  # noqa: E402
-
-NAVY = (0.07, 0.10, 0.20)
-GOLD = (0.99, 0.72, 0.16)
-TEAL = (0.16, 0.72, 0.70)
-INK = (0.08, 0.06, 0.10)
-FONT = "Poppins"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FONT = os.path.join(ROOT, "reel", "vendor", "mona.woff2")
+GROUND, INK, COIN = "#FFC512", "#16130E", "#FFFFFF"
+BODY = "M20.500 20H30.800a19.200 19.200 0 0 0 38.400 0H79.500a2.500 2.500 0 0 1 2.500 2.500V81.500a2.500 2.500 0 0 1-2.500 2.500H67.500a2.500 2.500 0 0 1-2.500-2.500V57.500L50 69.500 35 57.500V81.500a2.500 2.500 0 0 1-2.500 2.500H20.500a2.500 2.500 0 0 1-2.500-2.500V22.500A2.500 2.500 0 0 1 20.500 20Z"
 
 
-def text(ctx, s, x, y, size, col, align="center", stroke=0.0):
-    ctx.select_font_face(FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
-    ctx.set_font_size(size)
-    xb, yb, w, h, xa, ya = ctx.text_extents(s)
-    x0 = x - (w / 2 + xb if align == "center" else 0)
-    ctx.move_to(x0, y)
-    ctx.text_path(s)
-    if stroke:
-        ctx.set_source_rgb(*INK)
-        ctx.set_line_width(stroke)
-        ctx.set_line_join(1)
-        ctx.stroke_preserve()
-    ctx.set_source_rgb(*col)
-    ctx.fill()
-    return w
+def picture(ground=True):
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="800" height="800">' + (f'<rect width="100" height="100" fill="{GROUND}"/>' if ground else "")
+            + f'<g transform="translate(50 50) scale(.92) translate(-50 -46)"><path fill="{INK}" d="{BODY}"/><circle cx="50" cy="19.5" r="14" fill="{COIN}"/></g></svg>')
 
 
-def coin_gear(ctx, cx, cy, r, teeth=12):
-    """A gold coin whose rim is a gear: money and machines in one shape."""
-    ctx.save()
-    ctx.translate(cx, cy)
-    ctx.new_path()
-    for i in range(teeth * 2):
-        a0 = i * math.pi / teeth
-        rr = r if i % 2 == 0 else r * 0.88
-        ctx.arc(0, 0, rr, a0, a0 + math.pi / teeth)
-    ctx.close_path()
-    ctx.set_source_rgb(*INK)
-    ctx.set_line_width(r * 0.10)
-    ctx.set_line_join(1)
-    ctx.stroke_preserve()
-    ctx.set_source_rgb(*GOLD)
-    ctx.fill()
-    ctx.arc(0, 0, r * 0.72, 0, 2 * math.pi)
-    ctx.set_source_rgb(0.96, 0.60, 0.10)
-    ctx.fill_preserve()
-    ctx.set_source_rgb(*INK)
-    ctx.set_line_width(r * 0.05)
-    ctx.stroke()
-    ctx.arc(0, 0, r * 0.62, math.pi * 1.1, math.pi * 1.55)  # a shine
-    ctx.set_source_rgba(1, 1, 1, 0.55)
-    ctx.set_line_width(r * 0.06)
-    ctx.set_line_cap(1)
-    ctx.stroke()
-    ctx.restore()
+W, H = 2560, 1440
+SAFE = (507, 508.5, 2053, 931.5)  # what every phone shows (YouTube: 1235 x 338 at 2048 wide)
+PITCH, X0 = 154, -95  # so that both edges of the phone's cut fall between two figures
+#        far left (computers, TV)   under the name (TV only)                right of the name (phones too)      far right
+TOPS = [618, 716, 668, 806,        1022, 976, 1058, 1106, 1040, 1002,        966, 806, 858, 714,        606, 652, 574, 640]
+AIR = 13  # this one is still waiting: its coin is in the air
 
 
-def picture(out):
-    S = 800
-    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, S, S)
-    ctx = cairo.Context(surf)
-    g = cairo.RadialGradient(S * 0.5, S * 0.42, 40, S * 0.5, S * 0.5, S * 0.62)
-    g.add_color_stop_rgb(0, 0.13, 0.20, 0.38)
-    g.add_color_stop_rgb(1, *NAVY)
-    ctx.set_source(g)
-    ctx.paint()
-    coin_gear(ctx, S / 2, S * 0.47, S * 0.33)
-    text(ctx, "M&M", S / 2, S * 0.53, S * 0.20, (1, 1, 1), stroke=S * 0.022)
-    surf.write_to_png(os.path.join(out, "channel_picture.png"))
+def person(x, top):
+    """The mark with legs as long as the bar is high. top = top of the shoulders."""
+    k = 128 / 64  # the mark's body is 64 wide
+    long = (H + 60 - top) / k
+    b = (f"M20.500 20H30.800a19.200 19.200 0 0 0 38.400 0H79.500a2.500 2.500 0 0 1 2.500 2.500V{20 + long:.1f}H65V57.500L50 69.500 35 57.500V{20 + long:.1f}H18V22.500A2.500 2.500 0 0 1 20.500 20Z")
+    return x, f'<g transform="translate({x - 18 * k:.1f} {top - 20 * k:.1f}) scale({k})"><path d="{b}" fill="{INK}"/>'
 
 
-def banner(out, bg=None):
-    W, H = 2560, 1440
-    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
-    ctx = cairo.Context(surf)
-    ctx.set_source_rgb(*NAVY)
-    ctx.paint()
-    if bg and os.path.exists(bg):  # one of the films' own painted sets, darkened so the words read
-        img = cairo.ImageSurface.create_from_png(bg)
-        k = max(W / img.get_width(), H / img.get_height())
-        ctx.save()
-        ctx.scale(k, k)
-        ctx.set_source_surface(img, (W / k - img.get_width()) / 2, (H / k - img.get_height()) / 2)
-        ctx.paint()
-        ctx.restore()
-        ctx.set_source_rgba(*NAVY, 0.62)
-        ctx.paint()
-    # the middle band (what phones and computers show) gets a soft dark strip behind the words
-    g = cairo.LinearGradient(0, H / 2 - 260, 0, H / 2 + 260)
-    g.add_color_stop_rgba(0, *NAVY, 0)
-    g.add_color_stop_rgba(0.5, *NAVY, 0.75)
-    g.add_color_stop_rgba(1, *NAVY, 0)
-    ctx.rectangle(0, H / 2 - 260, W, 520)
-    ctx.set_source(g)
-    ctx.fill()
-    # safe area: 1546 x 423, centred
-    sx, sy = (W - 1546) / 2, (H - 423) / 2
-    coin_gear(ctx, sx + 150, H / 2, 135)
-    text(ctx, "M&M", sx + 150, H / 2 + 30, 82, (1, 1, 1), stroke=9)
-    tx = sx + 330
-    text(ctx, "MONEY & MACHINES", tx, sy + 205, 112, (1, 1, 1), align="left", stroke=10)
-    text(ctx, "Real people. Real numbers. How they built it with AI.", tx, sy + 290, 44, GOLD, align="left")
-    # two original drawn characters at the sides of the band (nobody real)
-    for x, face, d in ((sx - 190, 1, P.Design(hair="curly", hair_color=(0.45, 0.22, 0.1), top="hoodie",
-                                                 top_color=(0.88, 0.47, 0.2), skin=(0.72, 0.52, 0.37))),
-                       (sx + 1546 + 190, -1, P.Design(hair="ponytail", hair_color=(0.15, 0.1, 0.25), top="blazer",
-                                                      top_color=(0.2, 0.3, 0.45), feminine=True, width=0.9,
-                                                      skin=(0.95, 0.80, 0.66)))):
-        st = P.State(pose=dict(P.POSES["celebrate" if face == 1 else "wave"]), emotion="excited" if face == 1
-                     else "happy", facing=face, legs=True, mouth="C")
-        P._ellipse(ctx, x, 1150, 120, 18)  # standing on the room's floor (feet below the phone/computer band)
-        ctx.set_source_rgba(0, 0, 0, 0.35)
-        ctx.fill()
-        P.draw(ctx, d, x, 1150 - 470 * 1.05, 1.05, 0, st)
-    surf.write_to_png(os.path.join(out, "channel_banner.png"))
+def banner():
+    out = []
+    for i, top in enumerate(TOPS):
+        x, g = person(X0 + i * PITCH, top)
+        dy = -50 if i == AIR else 0
+        out.append(g + f'<circle cx="50" cy="{19.5 + dy}" r="14" fill="{COIN}"/></g>')
+    f = base64.b64encode(open(FONT, "rb").read()).decode()
+    css = f'@font-face{{font-family:Mona;src:url(data:font/woff2;base64,{f}) format("woff2");font-weight:200 900;font-stretch:75% 125%}}'
+    x0 = 562
+    t = 'font:800 156px Mona;font-stretch:112%;letter-spacing:-5.500px'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"><style>{css}</style><rect width="{W}" height="{H}" fill="{GROUND}"/>' + "".join(out) +
+            f'<text x="{x0 - 9}" y="660" fill="{INK}" style="{t}">Money &amp;</text><text x="{x0 - 9}" y="811" fill="{INK}" style="{t}">Machines</text>'
+            f'<text x="{x0}" y="880" fill="{INK}" style="font:600 38px Mona;letter-spacing:-.3px">True stories of people building businesses with AI</text></svg>')
+
+
+async def shoot(items):
+    from playwright.async_api import async_playwright
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        for svg, w, h, path in items:
+            pg = await b.new_page(viewport=dict(width=w, height=h))
+            await pg.set_content(f'<style>body{{margin:0}}svg{{display:block}}</style>{svg}')
+            await pg.evaluate("document.fonts.ready")
+            await pg.wait_for_timeout(250)
+            await pg.screenshot(path=path)
+            await pg.close()
+        await b.close()
 
 
 if __name__ == "__main__":
-    os.makedirs(sys.argv[1], exist_ok=True)
-    picture(sys.argv[1])
-    banner(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)
+    out = sys.argv[1]
+    os.makedirs(out, exist_ok=True)
+    open(os.path.join(out, "channel_logo.svg"), "w").write(picture(False).replace(COIN, GROUND))
+    asyncio.run(shoot([(picture(), 800, 800, os.path.join(out, "channel_picture.png")), (banner(), W, H, os.path.join(out, "channel_banner.png"))]))
