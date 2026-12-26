@@ -4,6 +4,7 @@ import json, os, subprocess, sys, numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 H_ = os.path.dirname(os.path.abspath(__file__)); I = json.load(open(H_ + "/identity.json")); Q = json.load(open(sys.argv[1])); OUT = sys.argv[2]; WK = os.path.splitext(OUT)[0] + "_work"; os.makedirs(WK, exist_ok=True); FPS = 24; W, H = Q.get("size", [1920, 1080]); F = H_ + "/mona-bold.ttf"; T = I["type"] if W > H else I["type"] | I["type_tall"]
 sh = lambda *a: subprocess.run([str(x) for x in a], check=True); S = Q["shots"]
+for w in Q.get("words", []) + Q.get("notes", []): w["s"] = w["s"].replace("...", "…").replace("'", "’")  # printed like print, not like a typewriter
 for w in S + Q.get("words", []) + Q.get("notes", []): w["t0"], w["t1"] = round(w["t0"] * 24) / 24, round(w["t1"] * 24) / 24  # everything starts and ends on a whole frame: no label leaks over a cut
 N = round(S[-1]["t1"] * FPS); fr = lambda t: round(t * FPS)
 def make(a):

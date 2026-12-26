@@ -15,6 +15,7 @@ Each guide is given word for word to the free AI that does the job; the code aro
 | Measure light, text, sound and pace | identity/identity.json | identity/gate.py | with every cut |
 | Wait for free allowances | (in code) | studio/conductor.py `next_free` | when one is used up |
 | Find out why something failed | KNOWN_FAILURES.md + ../DOCTOR_RULES.md | studio/doctor.py | when a step fails twice |
+| Keep the owner's review page clear | REVIEW_PAGE.md | tests/test_site.py | with every change |
 | Test itself | tests/exams | studio/exam.py | on the 3rd of each month |
 
 ## Changing a guide

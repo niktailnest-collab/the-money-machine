@@ -166,6 +166,13 @@ def plan(doc, V, pages, fx, tall=False):
                 words=words, notes=notes, chapters=chapters), jobs
 
 
+def clumsy(a, b):
+    """How bad a line break between two words looks: a number parted from its unit, a little word left hanging at the end."""
+    unit = re.match(r"(dollars?|percent|million|billion|thousand|hundred|users?|people|months?|weeks?|days?|years?|hours?)\b", b, re.I)
+    number = re.search(r"\d$", a) or re.match(r"(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion)$", a, re.I)
+    return 5 * bool(unit and number) + 5 * bool(re.fullmatch(r"(a|an|the|to|of|in|on|at|for|and|or|but|his|her|he|she|it|was|is|with|when)", a, re.I))
+
+
 def captions(T, total, longest=16):
     out = []
     for t in T:
@@ -184,7 +191,7 @@ def captions(T, total, longest=16):
     for text, a, b in out:
         w, half = text.split(), len(text) / 2
         if len(text) > longest and len(w) > 1:
-            k = min(range(1, len(w)), key=lambda i: abs(len(" ".join(w[:i])) - half))
+            k = min(range(1, len(w)), key=lambda i: abs(len(" ".join(w[:i])) - half) + clumsy(w[i - 1], w[i]))
             text = " ".join(w[:k]) + "|" + " ".join(w[k:])
         if b - a > .12:
             res.append(dict(s=text, t0=a, t1=b))
