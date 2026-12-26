@@ -14,6 +14,15 @@ works on the studio; what the studio itself needs has to be written into its own
 | yt-package (Jakeschincariol/youtube-agent-skill) | a2feb2104981 | MIT | judges title and thumbnail as a pair | plain Python, no network, no keys | thumbnail 1 repeats the title (80/100); "He built it alone" adds to it (98/100). Its score is a rule of thumb, not a forecast of clicks |
 | yt-retention (same) | a2feb2104981 | MIT | reads a retention export, names the drops | plain Python, no network, no keys | starts; not used yet, there is no retention export with enough views |
 
+### Built into the studio itself (26 Dec 2026, owner's wish): `tools/yt_agent/`
+The same youtube-agent-skill (revision a2feb2104981, MIT), but as plain Python that needs no Claude: six tools, eight prompt templates for any
+OpenAI-compatible service, and a test (`python -m tools.yt_agent.pipeline test`, also run on every push).
+Tried on our own scripts before it was given any say:
+- **used**: `title` (title and thumbnail as a pair; every film), YouTube's chapter rules (built into `studio/describe.py`)
+- **callable, not used for decisions**: `hook` gave our strongest opening and a weak one the same 34 points and clickbait 75; `retention` and `swipe`
+  wait for enough views (the studio's own `analytics.py` and `trends.py` do that work today); `deadair` (our narrator is read back already), `chapters`
+- **left out**: yt-audit, yt-plan, yt-comment: they interview a person or need one to answer
+
 How: the installer can't fetch one exact revision by itself, so each repository was checked out at the revision above and installed
 from there: `npx skills@1.12.2 add <checked-out folder> -s <name> -a claude-code --copy -p -y`. `skills-lock.json` therefore names local
 folders; the revisions in this table are the ones that count. Never update without reading the difference first.

@@ -779,6 +779,31 @@ def pack(R, F, doc, pages, les, notes, parts, fx, about=""):
         if t:
             b = int(r.get("best_title") or 0) if str(r.get("best_title") or 0).isdigit() else 0
             doc["title"], doc["other_titles"] = t[b if b < len(t) else 0], t
+    paired(doc, "title" in parts, "thumb" in parts)
+
+
+REAL_FAULTS = ("duplicate", "length", "shouting", "vague", "front-load")  # (the rest are matters of taste)
+
+
+def paired(doc, title_free=True, thumbs_free=True):
+    """Title and thumbnail are read together: the checker (tools/yt_agent, no AI) points out what they do to each other. Another title is taken
+    only when the chosen one has a real fault more; a thumbnail that repeats the title goes when two others are left."""
+    try:
+        from tools.yt_agent import pipeline
+        bad = lambda t, w: [i for i in pipeline.title(t, w)["issues"] if i[0] in REAL_FAULTS]  # noqa: E731
+        words = [t["words"] for t in doc.get("thumbs") or []]
+        if title_free and words:
+            n = {t: sum(len(bad(t, w)) for w in words) / len(words) for t in dict.fromkeys([doc["title"], *(doc.get("other_titles") or [])])}
+            best = min(n, key=n.get)
+            if n[doc["title"]] - n[best] >= 1:
+                print(f"[writer] title: \"{best}\" instead of \"{doc['title']}\" ({bad(doc['title'], words[0])[:2]})", flush=True)
+                doc["title"] = best
+        if thumbs_free:
+            good = [t for t in doc.get("thumbs") or [] if not any(i[0] == "duplicate" for i in bad(doc["title"], t["words"]))]
+            if len(good) >= 2:
+                doc["thumbs"] = good
+    except Exception as e:  # noqa: BLE001 (a help, never a hurdle)
+        print(f"[writer] title check left out ({type(e).__name__})", flush=True)
 
 
 def finish(slug, doc, R, J, les):

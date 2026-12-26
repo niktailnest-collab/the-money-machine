@@ -21,7 +21,7 @@ def mmss(t):
 
 def chapters(sb, timeline):
     first = {b["lines"][0][0]: b["t0"] for b in timeline if b["lines"]}
-    out = ["0:00 Cold open"]
+    out, last = ["0:00 Cold open"], 0.0
     for b in sb["beats"]:
         if "chapter" in b and b.get("lines") and b["lines"][0] in first:
             num, title = b["chapter"]
@@ -31,8 +31,11 @@ def chapters(sb, timeline):
             if t < 10:  # YouTube: chapters start at 0:00 and are at least 10 s long
                 out = ["0:00 " + name]
                 continue
+            if t - last < 10:  # (a chapter under 10 s, or fewer than 3 of them, and YouTube shows none at all)
+                continue
+            last = t
             out.append(f"{mmss(t)} {name}")
-    return "\n".join(out)
+    return "\n".join(out) if len(out) >= 3 else ""
 
 
 def default_template(sb):
@@ -56,7 +59,8 @@ def build(slug, timeline_path, out=None):
     tl = json.load(open(timeline_path))
     p = os.path.join(ROOT, "episodes", slug, "description.md")
     tpl = open(p, encoding="utf-8").read() if os.path.exists(p) else default_template(sb)
-    text = tpl.replace("{chapters}", chapters(sb, tl) if "{chapters}" in tpl else "")
+    c = chapters(sb, tl) if "{chapters}" in tpl else ""
+    text = (tpl if c else tpl.replace("CHAPTERS\n{chapters}\n\n", "")).replace("{chapters}", c)
     if out:
         open(out, "w", encoding="utf-8").write(text)
     return text
