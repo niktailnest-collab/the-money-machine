@@ -58,6 +58,10 @@ def main(which="all"):
             old.setdefault(k, {})["last_try"] = f"{datetime.date.today()}: {type(e).__name__}: {str(e)[:200]}"
             print(k, "could not be held:", old[k]["last_try"], flush=True)
             continue
+        if k == "eyes" and r["looked_at"] < .8 * r["shots"]:
+            old.setdefault(k, {})["last_try"] = f"{datetime.date.today()}: only {r['looked_at']} of {r['shots']} pictures could be looked at: {r['notes'][:1]}"
+            print(k, "could not be held:", old[k]["last_try"], flush=True)
+            continue
         ok = r["found"] / r["of"] >= LINE[k][0] and r["false"] / max(1, r["clean"]) <= LINE[k][1]
         old[k] = dict(r, passed=ok, on=str(datetime.date.today()))
         print(f"{k}: found {r['found']} of {r['of']} known mistakes, {r['false']} false alarm(s) on {r['clean']} good ones -> {'PASS' if ok else 'FAIL'} ({', '.join(r['by'])})", flush=True)

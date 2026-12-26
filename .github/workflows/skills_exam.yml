@@ -1,7 +1,7 @@
 name: The studio's own exam
 
 # Can the free AIs still find the mistakes a person once found? (studio/exam.py) By itself on the 3rd of each month at 09:23 UTC,
-# or when ops/SKILLS_EXAM changes (line 1: source, eyes, all, or "write <slug>" = the writer alone on research that exists,
+# or when ops/SKILLS_EXAM changes (line 1: source, eyes, all, or "models" = which free models can do the checking today, or "write <slug>" = the writer alone on research that exists,
 # on a copy that is never made into a film) -> data/skills_exam.json, ops/SKILLS_EXAM_RESULT
 on:
   workflow_dispatch:
@@ -46,6 +46,8 @@ jobs:
             mkdir -p "episodes/exam-$S" && cp "episodes/$S/research.json" "episodes/exam-$S/"
             (timeout 9000 python studio/doc_write.py "exam-$S" 2>&1 || true) | tail -60 >> ops/SKILLS_EXAM_RESULT
             rm -rf "ops/exam_$S" && mkdir -p "ops/exam_$S" && (cp episodes/exam-$S/{doc.json,script.md,doc_log.json,audit.json,doc_progress.json} "ops/exam_$S/" 2>/dev/null || true)
+          elif [ "$W" = "models" ]; then
+            (timeout 6000 python studio/try_models.py 2>&1 || true) >> ops/SKILLS_EXAM_RESULT
           else
             (python studio/exam.py "${W:-all}" $TELL 2>&1 || true) | tail -40 >> ops/SKILLS_EXAM_RESULT
           fi
