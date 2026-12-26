@@ -5,9 +5,185 @@
  "made": "2026-12-26",
  "ai": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
  "pages": {
-  "https://smartlink.ausha.co/discovered-labs/0-to-100-000s-saas-revenue-in-6-months-interview-with-listmint-founder": "other"
+  "https://smartlink.ausha.co/discovered-labs/0-to-100-000s-saas-revenue-in-6-months-interview-with-listmint-founder": "other",
+  "https://discoveredlabs.com/podcast/0-to-100-000s-saas-revenue-in-6-months-interview-with-listmint-founder": "other",
+  "https://www.deezer.com/ar/show/1002779941": "other",
+  "https://www.deezer.com/show/1002779941": "other",
+  "https://listmint.app/blog/what-is-listmint-ai-marketplace-crosslisting-engine": "other",
+  "https://listmint.app/investors": "other",
+  "https://razoraz.com/portfolio/listmint": "other",
+  "https://play.google.com/store/apps/details?id=app.listmint.twa": "other",
+  "https://resources.listmint.io/blog/common-email-marketing-mistakes": "other",
+  "https://resources.listmint.io/email-verification/marketing-automation-lists": "other",
+  "https://resources.listmint.io/blog/lead-verification-services": "other",
+  "https://feed.ausha.co/NqYwrHrpE3V8": "other"
  },
  "claims": [
+  {
+   "claim": "ListMint's founder emphasizes technical integrity",
+   "quote": "“We engineered ListMint around uncompromised technical integrity: 100% automated regression coverage across 2,000+ tests, deterministic payment ledger reconciliation via Stripe Connect, and instant cross-delisting so merchants never face double-sale suspensions.”",
+   "date": "",
+   "kind": "quote",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://listmint.app/investors",
+   "source": "other",
+   "strong": false,
+   "id": "C001"
+  },
+  {
+   "claim": "Liam Dunne helps $10m - $50m ARR companies get more customers from AI and traditional search",
+   "quote": "Lessons and strategies shared from my experience helping $10m - $50m ARR companies get more customers from AI and traditional search.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-20",
+   "url": "https://feed.ausha.co/NqYwrHrpE3V8",
+   "source": "other",
+   "strong": false,
+   "id": "C002"
+  },
+  {
+   "claim": "Liam Dunne offers tools for AI search optimization",
+   "quote": "Reddit threads finder for AI search: https://discoveredlabs.com/tools/reddit-threads-finder AEO content evaluator for AI search: https://discoveredlabs.com/tools/aeo-content-evaluator",
+   "date": "",
+   "kind": "tool",
+   "phase": "",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Reddit threads finder, AEO content evaluator",
+   "purpose": "AI search optimization",
+   "result": "",
+   "page_date": "2026-12-20",
+   "url": "https://feed.ausha.co/NqYwrHrpE3V8",
+   "source": "other",
+   "strong": false,
+   "id": "C003"
+  },
+  {
+   "claim": "Liam Dunne provides a guide on how to rank a B2B SaaS #1 in ChatGPT",
+   "quote": "AI SEO Guide: How We Ranked a B2B SaaS #1 in ChatGPT (2026 case study): https://youtu.be/eSBmFv7jb9Q",
+   "date": "",
+   "kind": "step",
+   "phase": "",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-20",
+   "url": "https://feed.ausha.co/NqYwrHrpE3V8",
+   "source": "other",
+   "also": [
+    "https://feed.ausha.co/NqYwrHrpE3V8"
+   ],
+   "strong": false,
+   "id": "C004"
+  },
+  {
+   "claim": "Liam Dunne discusses the differences between SEO and AEO",
+   "quote": "SEO Is Not AEO - Here's Why (Differences Explained): https://www.youtube.com/watch?v=YEhddcoUfeI",
+   "date": "",
+   "kind": "quote",
+   "phase": "",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-20",
+   "url": "https://feed.ausha.co/NqYwrHrpE3V8",
+   "source": "other",
+   "strong": false,
+   "id": "C005"
+  },
+  {
+   "claim": "Liam Dunne explains how AI search optimization is replacing old-school ranking strategies",
+   "quote": "I show how ai search optimization is replacing old-school ranking strategies and why answer engine optimization is now critical.",
+   "date": "",
+   "kind": "event",
+   "phase": "",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-20",
+   "url": "https://feed.ausha.co/NqYwrHrpE3V8",
+   "source": "other",
+   "strong": false,
+   "id": "C006"
+  },
+  {
+   "claim": "Liam Dunne discusses the importance of answer engine optimization",
+   "quote": "why answer engine optimization is now critical",
+   "date": "",
+   "kind": "background",
+   "phase": "",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-20",
+   "url": "https://feed.ausha.co/NqYwrHrpE3V8",
+   "source": "other",
+   "strong": false,
+   "id": "C007"
+  },
+  {
+   "claim": "Liam Dunne provides a practical AEO strategy",
+   "quote": "I walk through a practical aeo strategy that helps brands win visibility inside AI-powered results",
+   "date": "",
+   "kind": "step",
+   "phase": "",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-20",
+   "url": "https://feed.ausha.co/NqYwrHrpE3V8",
+   "source": "other",
+   "strong": false,
+   "id": "C008"
+  },
+  {
+   "claim": "Liam Dunne's video on SaaS websites",
+   "quote": "In this video, I cover 5 winning SaaS websites and the 5 common characteristics they share.",
+   "date": "",
+   "kind": "event",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-20",
+   "url": "https://feed.ausha.co/NqYwrHrpE3V8",
+   "source": "other",
+   "strong": false,
+   "id": "C009"
+  },
   {
    "claim": "ListMint reached $100,000s SaaS revenue in 6 months",
    "quote": "$0 to $100,000s SaaS revenue in 6 months",
@@ -24,19 +200,1974 @@
    "url": "https://smartlink.ausha.co/discovered-labs/0-to-100-000s-saas-revenue-in-6-months-interview-with-listmint-founder",
    "source": "other",
    "strong": false,
-   "id": "C001"
+   "id": "C010"
+  },
+  {
+   "claim": "Liam Dunne's SaaS revenue journey",
+   "quote": "$0 to $100,000s SaaS revenue in 6 months",
+   "date": "",
+   "kind": "event",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.deezer.com/ar/show/1002779941",
+   "source": "other",
+   "strong": false,
+   "id": "C011"
+  },
+  {
+   "claim": "ListMint founder interview",
+   "quote": "$0 to $100,000s SaaS revenue in 6 months | Interview with ListMint founder",
+   "date": "",
+   "kind": "event",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.deezer.com/ar/show/1002779941",
+   "source": "other",
+   "also": [
+    "https://www.deezer.com/show/1002779941"
+   ],
+   "strong": false,
+   "id": "C012"
+  },
+  {
+   "claim": "ListMint revenue growth",
+   "quote": "$0 to $100,000s SaaS revenue in 6 months",
+   "date": "",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.deezer.com/show/1002779941",
+   "source": "other",
+   "strong": false,
+   "id": "C013"
+  },
+  {
+   "claim": "ListMint is an AI-powered marketplace crosslisting, inventory synchronization, and resale operations platform",
+   "quote": "ListMint (listmint.app) is the official AI-powered marketplace crosslisting, inventory synchronization, and resale operations platform for professional secondhand and vintage sellers across 15 marketplaces.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-11-19",
+   "url": "https://listmint.app/blog/what-is-listmint-ai-marketplace-crosslisting-engine",
+   "source": "other",
+   "strong": false,
+   "id": "C014"
+  },
+  {
+   "claim": "ListMint was conceived as a modern operating system for commerce",
+   "quote": "ListMint was conceived from the ground up as a modern operating system for commerce:",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-11-19",
+   "url": "https://listmint.app/blog/what-is-listmint-ai-marketplace-crosslisting-engine",
+   "source": "other",
+   "strong": false,
+   "id": "C015"
+  },
+  {
+   "claim": "ListMint uses mobile-first multimodal AI for photo cataloging",
+   "quote": "Mobile-First Multimodal AI: Snap 4 photos in our web application or mobile browser, and ListMint AI instantly outputs an SEO-optimized title, item specifics, dimensions, category taxonomy, and pricing recommendations in under 3 seconds.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "ListMint AI",
+   "purpose": "photo cataloging",
+   "result": "",
+   "page_date": "2026-11-19",
+   "url": "https://listmint.app/blog/what-is-listmint-ai-marketplace-crosslisting-engine",
+   "source": "other",
+   "strong": false,
+   "id": "C016"
+  },
+  {
+   "claim": "ListMint offers pay-as-you-go credits with 50 free credits upon signup",
+   "quote": "ListMint uses pay-as-you-go credits with 50 free credits upon signup.",
+   "date": "",
+   "kind": "cost",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-11-19",
+   "url": "https://listmint.app/blog/what-is-listmint-ai-marketplace-crosslisting-engine",
+   "source": "other",
+   "also": [
+    "https://listmint.app/blog/what-is-listmint-ai-marketplace-crosslisting-engine"
+   ],
+   "strong": false,
+   "id": "C017"
+  },
+  {
+   "claim": "ListMint supports crosslisting to 15 sales channels",
+   "quote": "ListMint supports up to 15 sales channels including eBay, Poshmark, Mercari, Depop, Facebook Marketplace, Shopify, WooCommerce, TikTok Shop, Whatnot, Grailed, Curtsy, Kidizen, Etsy, Amazon Handmade, and ListMint Local.",
+   "date": "",
+   "kind": "channel",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-11-19",
+   "url": "https://listmint.app/blog/what-is-listmint-ai-marketplace-crosslisting-engine",
+   "source": "other",
+   "strong": false,
+   "id": "C018"
+  },
+  {
+   "claim": "ListMint AI extracts fabric composition, care instructions, and physical tape-measure dimensions",
+   "quote": "ListMint AI extracts exact fabric composition, care instructions, and physical tape-measure dimensions without manual data entry.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "ListMint AI",
+   "purpose": "data extraction",
+   "result": "",
+   "page_date": "2026-11-19",
+   "url": "https://listmint.app/blog/what-is-listmint-ai-marketplace-crosslisting-engine",
+   "source": "other",
+   "strong": false,
+   "id": "C019"
+  },
+  {
+   "claim": "ListMint is built for modern resellers",
+   "quote": "ListMint is built for modern resellers",
+   "date": "",
+   "kind": "background",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-11-19",
+   "url": "https://listmint.app/blog/what-is-listmint-ai-marketplace-crosslisting-engine",
+   "source": "other",
+   "also": [
+    "https://listmint.app/investors"
+   ],
+   "strong": false,
+   "id": "C020"
+  },
+  {
+   "claim": "Snap photos to generate complete AI listings with 1-click studio cutouts",
+   "quote": "Snap photos to generate complete AI listings with 1-click studio cutouts",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "AI Studio",
+   "purpose": "generate complete AI listings",
+   "result": "",
+   "page_date": "2026-11-19",
+   "url": "https://listmint.app/blog/what-is-listmint-ai-marketplace-crosslisting-engine",
+   "source": "other",
+   "also": [
+    "https://listmint.app/investors"
+   ],
+   "strong": false,
+   "id": "C021"
+  },
+  {
+   "claim": "cross-post across 15 marketplaces with instant 2-way stock sync",
+   "quote": "cross-post across 15 marketplaces with instant 2-way stock sync",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "15-Marketplace Cross-Posting",
+   "purpose": "cross-post across marketplaces",
+   "result": "",
+   "page_date": "2026-11-19",
+   "url": "https://listmint.app/blog/what-is-listmint-ai-marketplace-crosslisting-engine",
+   "source": "other",
+   "also": [
+    "https://listmint.app/investors"
+   ],
+   "strong": false,
+   "id": "C022"
+  },
+  {
+   "claim": "protect your sales with verified local safe meetup zones and bank-grade in-app payments",
+   "quote": "protect your sales with verified local safe meetup zones and bank-grade in-app payments",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "In-App Marketplace & Safe Payments",
+   "purpose": "protect sales",
+   "result": "",
+   "page_date": "2026-11-19",
+   "url": "https://listmint.app/blog/what-is-listmint-ai-marketplace-crosslisting-engine",
+   "source": "other",
+   "also": [
+    "https://listmint.app/investors"
+   ],
+   "strong": false,
+   "id": "C023"
+  },
+  {
+   "claim": "Post your items to eBay, Depop, Mercari, Facebook Marketplace, Poshmark, and 10 more sites with one click",
+   "quote": "Post your items to eBay, Depop, Mercari, Facebook Marketplace, Poshmark, and 10 more sites with one click",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "15-Marketplace Cross-Posting",
+   "purpose": "post items to multiple marketplaces",
+   "result": "",
+   "page_date": "2026-11-19",
+   "url": "https://listmint.app/blog/what-is-listmint-ai-marketplace-crosslisting-engine",
+   "source": "other",
+   "also": [
+    "https://listmint.app/investors"
+   ],
+   "strong": false,
+   "id": "C024"
+  },
+  {
+   "claim": "Automated peak-hour relisting timed to peak buyer browsing traffic",
+   "quote": "Automated peak-hour relisting timed to peak buyer browsing traffic",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Automated peak-hour relisting",
+   "purpose": "boost search rank",
+   "result": "",
+   "page_date": "2026-11-19",
+   "url": "https://listmint.app/blog/what-is-listmint-ai-marketplace-crosslisting-engine",
+   "source": "other",
+   "also": [
+    "https://listmint.app/investors"
+   ],
+   "strong": false,
+   "id": "C025"
+  },
+  {
+   "claim": "Get paid safely inside the app with built-in buyer and seller fraud protection",
+   "quote": "Get paid safely inside the app with built-in buyer and seller fraud protection",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "In-App Marketplace & Safe Payments",
+   "purpose": "safe payments",
+   "result": "",
+   "page_date": "2026-11-19",
+   "url": "https://listmint.app/blog/what-is-listmint-ai-marketplace-crosslisting-engine",
+   "source": "other",
+   "also": [
+    "https://listmint.app/investors"
+   ],
+   "strong": false,
+   "id": "C026"
+  },
+  {
+   "claim": "See your daily profits, total sales, and fee breakdowns with visual charts and 1-click CSV/Excel export",
+   "quote": "See your daily profits, total sales, and fee breakdowns with visual charts and 1-click CSV/Excel export",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Central Profit & Inventory Ledger",
+   "purpose": "track profits and sales",
+   "result": "",
+   "page_date": "2026-11-19",
+   "url": "https://listmint.app/blog/what-is-listmint-ai-marketplace-crosslisting-engine",
+   "source": "other",
+   "also": [
+    "https://listmint.app/investors"
+   ],
+   "strong": false,
+   "id": "C027"
+  },
+  {
+   "claim": "ListMint replaces fragmented reseller tools with an intelligent, unified commerce platform",
+   "quote": "ListMint replaces fragmented reseller tools with an intelligent, unified commerce platform: multimodal AI photo listings, real-time 14-channel inventory delisting, official WordPress SVN companion integration, and Google Play Store native mobile distribution.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://listmint.app/investors",
+   "source": "other",
+   "strong": false,
+   "id": "C028"
+  },
+  {
+   "claim": "Resellers spend 70% of their working hours on manual clerical toil",
+   "quote": "Resellers spend 70% of their working hours on manual clerical toil.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://listmint.app/investors",
+   "source": "other",
+   "strong": false,
+   "id": "C029"
+  },
+  {
+   "claim": "ListMint's listing generation time is ~15 seconds",
+   "quote": "Listing Generation Time~15 sec (vs 12 min legacy)",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "ListMint",
+   "purpose": "listing generation",
+   "result": "",
+   "page_date": "",
+   "url": "https://listmint.app/investors",
+   "source": "other",
+   "strong": false,
+   "id": "C030"
+  },
+  {
+   "claim": "ListMint has a 100% automated regression passing rate",
+   "quote": "100% automated regression passing rate",
+   "date": "",
+   "kind": "status",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://listmint.app/investors",
+   "source": "other",
+   "strong": false,
+   "id": "C031"
+  },
+  {
+   "claim": "ListMint uses Stripe Connect for escrow payment security",
+   "quote": "Escrow Payment Security Stripe Connect Custom",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Stripe Connect",
+   "purpose": "escrow payment security",
+   "result": "",
+   "page_date": "",
+   "url": "https://listmint.app/investors",
+   "source": "other",
+   "strong": false,
+   "id": "C032"
+  },
+  {
+   "claim": "ListMint has a native mobile distribution on Google Play Store",
+   "quote": "Mobile Distribution Google Play Store (Phones & Tablets)",
+   "date": "",
+   "kind": "tool",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Google Play Store",
+   "purpose": "native mobile distribution",
+   "result": "",
+   "page_date": "",
+   "url": "https://listmint.app/investors",
+   "source": "other",
+   "strong": false,
+   "id": "C033"
+  },
+  {
+   "claim": "ListMint has an official WordPress SVN companion integration",
+   "quote": "Official WordPress & WooCommerce Companion Plugin Published directly to the official WordPress.org plugin repository via SVN (`listmint-companion`).",
+   "date": "",
+   "kind": "tool",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "WordPress SVN",
+   "purpose": "companion integration",
+   "result": "",
+   "page_date": "",
+   "url": "https://listmint.app/investors",
+   "source": "other",
+   "strong": false,
+   "id": "C034"
+  },
+  {
+   "claim": "ListMint's platform commission is 10.0% standard / 5.0% pioneer",
+   "quote": "10.0% Standard / 5.0% Pioneer",
+   "date": "",
+   "kind": "cost",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://listmint.app/investors",
+   "source": "other",
+   "strong": false,
+   "id": "C035"
+  },
+  {
+   "claim": "ListMint offers AI vision & listing credit packs",
+   "quote": "AI Vision & Listing Credit Packs High-gross-margin consumable credits used by high-velocity sellers for background cutout, studio lighting generation, and cross-channel sync.",
+   "date": "",
+   "kind": "tool",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "AI Vision & Listing Credit Packs",
+   "purpose": "high-gross-margin consumable credits",
+   "result": "",
+   "page_date": "",
+   "url": "https://listmint.app/investors",
+   "source": "other",
+   "strong": false,
+   "id": "C036"
+  },
+  {
+   "claim": "ListMint is an AI-powered local marketplace",
+   "quote": "ListMint is an AI-powered local marketplace where sellers snap photos of items and multimodal Gemini 2.0 Flash handles the rest — extracting attributes, creating studio white cutouts, generating optimized listings, and staging cross-posts across 11 external marketplaces with automated relisting cadences.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://razoraz.com/portfolio/listmint",
+   "source": "other",
+   "strong": false,
+   "id": "C037"
+  },
+  {
+   "claim": "Selling secondhand items online is time-consuming and fragmented",
+   "quote": "Selling secondhand items online is time-consuming and fragmented. Sellers must manually write descriptions, research pricing, pick categories, and then repeat the process across multiple platforms to maximize reach.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://razoraz.com/portfolio/listmint",
+   "source": "other",
+   "strong": false,
+   "id": "C038"
+  },
+  {
+   "claim": "The goal was to build a platform that eliminates the friction of listing creation",
+   "quote": "The goal was to build a platform that eliminates the friction of listing creation entirely, handles multi-platform distribution automatically, and fosters a trusted, community-driven marketplace experience — all from a single, mobile-first interface.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://razoraz.com/portfolio/listmint",
+   "source": "other",
+   "strong": false,
+   "id": "C039"
+  },
+  {
+   "claim": "ListMint's core innovation is the AI pipeline",
+   "quote": "The AI pipeline is ListMint's core innovation. A seller uploads 1–10 photos and Gemini 2.0 Flash analyzes all of them simultaneously to produce a complete, market-ready listing in seconds.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Gemini 2.0 Flash",
+   "purpose": "analyzing photos to produce a complete listing",
+   "result": "",
+   "page_date": "",
+   "url": "https://razoraz.com/portfolio/listmint",
+   "source": "other",
+   "strong": false,
+   "id": "C040"
+  },
+  {
+   "claim": "ListMint uses Next.js 16, React 19, and Firebase",
+   "quote": "Next.js 16 (App Router + Server Components)\nReact 19 + ShadCN UI (Radix primitives)\nFirebase Auth (Email/Password + Google OAuth)\nFirebase Cloud Storage (WebP images)\nFirebase Genkit — Gemini 2.0 Flash",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Next.js 16, React 19, Firebase",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://razoraz.com/portfolio/listmint",
+   "source": "other",
+   "strong": false,
+   "id": "C041"
+  },
+  {
+   "claim": "ListMint was designed with security as a first-class concern",
+   "quote": "ListMint was designed with security as a first-class concern, not an afterthought.",
+   "date": "",
+   "kind": "background",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://razoraz.com/portfolio/listmint",
+   "source": "other",
+   "strong": false,
+   "id": "C042"
+  },
+  {
+   "claim": "ListMint connects 14 major resale channels and e-commerce platforms",
+   "quote": "ListMint connects 14 major resale channels and e-commerce platforms with automated 2-way sync for API-connected channels, 1-click guided delist tools for closed marketplaces, instant AI photo studio cleanup, and double-sale inventory protection.",
+   "date": "",
+   "kind": "tool",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "ListMint",
+   "purpose": "connecting resale channels and e-commerce platforms",
+   "result": "",
+   "page_date": "2023-09-29",
+   "url": "https://play.google.com/store/apps/details?id=app.listmint.twa",
+   "source": "other",
+   "strong": false,
+   "id": "C043"
+  },
+  {
+   "claim": "ListMint offers automated 2-way API sync for connected channels",
+   "quote": "automated 2-way sync for API-connected channels",
+   "date": "",
+   "kind": "tool",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "ListMint",
+   "purpose": "syncing listings across channels",
+   "result": "",
+   "page_date": "2023-09-29",
+   "url": "https://play.google.com/store/apps/details?id=app.listmint.twa",
+   "source": "other",
+   "strong": false,
+   "id": "C044"
+  },
+  {
+   "claim": "ListMint supports 14 sales channels",
+   "quote": "CONNECT ACROSS 14 SALES CHANNELS",
+   "date": "",
+   "kind": "tool",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "ListMint",
+   "purpose": "",
+   "result": "",
+   "page_date": "2023-09-29",
+   "url": "https://play.google.com/store/apps/details?id=app.listmint.twa",
+   "source": "other",
+   "strong": false,
+   "id": "C045"
+  },
+  {
+   "claim": "ListMint offers AI photo studio cleanup",
+   "quote": "instant AI photo studio cleanup",
+   "date": "",
+   "kind": "tool",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "ListMint",
+   "purpose": "photo editing",
+   "result": "",
+   "page_date": "2023-09-29",
+   "url": "https://play.google.com/store/apps/details?id=app.listmint.twa",
+   "source": "other",
+   "strong": false,
+   "id": "C046"
+  },
+  {
+   "claim": "ListMint provides double-sale inventory protection",
+   "quote": "double-sale inventory protection",
+   "date": "",
+   "kind": "tool",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "ListMint",
+   "purpose": "preventing double sales",
+   "result": "",
+   "page_date": "2023-09-29",
+   "url": "https://play.google.com/store/apps/details?id=app.listmint.twa",
+   "source": "other",
+   "strong": false,
+   "id": "C047"
+  },
+  {
+   "claim": "ListMint offers 1-click guided delist tools for closed marketplaces",
+   "quote": "1-click guided delist tools for closed marketplaces",
+   "date": "",
+   "kind": "tool",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "ListMint",
+   "purpose": "delisting items from closed marketplaces",
+   "result": "",
+   "page_date": "2023-09-29",
+   "url": "https://play.google.com/store/apps/details?id=app.listmint.twa",
+   "source": "other",
+   "strong": false,
+   "id": "C048"
+  },
+  {
+   "claim": "ListMint has a curated buyer marketplace",
+   "quote": "Curated Buyer Marketplace",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2023-09-29",
+   "url": "https://play.google.com/store/apps/details?id=app.listmint.twa",
+   "source": "other",
+   "strong": false,
+   "id": "C049"
+  },
+  {
+   "claim": "ListMint provides local meetup and nationwide shipping options",
+   "quote": "LOCAL MEETUP OR NATIONWIDE SHIPPING",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2023-09-29",
+   "url": "https://play.google.com/store/apps/details?id=app.listmint.twa",
+   "source": "other",
+   "strong": false,
+   "id": "C050"
+  },
+  {
+   "claim": "ListMint offers escrowed buyer protection",
+   "quote": "Escrowed Buyer Protection: Payments held securely via Stripe Connect until inspection and delivery confirmation.",
+   "date": "",
+   "kind": "feature",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2023-09-29",
+   "url": "https://play.google.com/store/apps/details?id=app.listmint.twa",
+   "source": "other",
+   "strong": false,
+   "id": "C051"
+  },
+  {
+   "claim": "ListMint encrypts data in transit",
+   "quote": "Data is encrypted in transit",
+   "date": "",
+   "kind": "background",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2023-09-29",
+   "url": "https://play.google.com/store/apps/details?id=app.listmint.twa",
+   "source": "other",
+   "strong": false,
+   "id": "C052"
+  },
+  {
+   "claim": "Email marketing generates an average return of $36 for every $1 spent",
+   "quote": "email marketing continues to deliver one of the highest returns in digital marketing, generating an average return of $36 for every $1 spent, according to Litmus.",
+   "date": "",
+   "kind": "quote",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://resources.listmint.io/blog/common-email-marketing-mistakes",
+   "source": "other",
+   "strong": false,
+   "id": "C053"
+  },
+  {
+   "claim": "Listmint helps businesses verify standard and catch-all email addresses",
+   "quote": "Listmint helps businesses verify standard and catch-all email addresses, reduce bounce risk, and identify more valid contacts before sending campaigns.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Listmint",
+   "purpose": "verify standard and catch-all email addresses",
+   "result": "",
+   "page_date": "",
+   "url": "https://resources.listmint.io/blog/common-email-marketing-mistakes",
+   "source": "other",
+   "strong": false,
+   "id": "C054"
+  },
+  {
+   "claim": "Inbox providers recommend keeping spam complaint rates below 0.1%",
+   "quote": "They recommend keeping spam complaint rates below 0.1% and warn that rates above 0.3% can trigger delivery problems and increased filtering.",
+   "date": "",
+   "kind": "quote",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://resources.listmint.io/blog/common-email-marketing-mistakes",
+   "source": "other",
+   "strong": false,
+   "id": "C055"
+  },
+  {
+   "claim": "Sending emails without verifying the list increases bounce rates",
+   "quote": "Sending emails to invalid addresses increases bounce rates and puts your sender reputation at risk.",
+   "date": "",
+   "kind": "event",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "increased bounce rates and risk to sender reputation",
+   "page_date": "",
+   "url": "https://resources.listmint.io/blog/common-email-marketing-mistakes",
+   "source": "other",
+   "strong": false,
+   "id": "C056"
+  },
+  {
+   "claim": "Buying email lists can damage email deliverability",
+   "quote": "Bought databases can also contain outdated addresses, inactive accounts, and spam traps. These contacts can damage email deliverability and signal poor list practices to inbox providers.",
+   "date": "",
+   "kind": "setback",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "damage email deliverability",
+   "page_date": "",
+   "url": "https://resources.listmint.io/blog/common-email-marketing-mistakes",
+   "source": "other",
+   "strong": false,
+   "id": "C057"
+  },
+  {
+   "claim": "Regular email verification helps identify invalid addresses",
+   "quote": "Regular email verification helps identify invalid, risky, and outdated addresses before they affect campaign performance.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "identify invalid addresses",
+   "page_date": "",
+   "url": "https://resources.listmint.io/blog/common-email-marketing-mistakes",
+   "source": "other",
+   "strong": false,
+   "id": "C058"
+  },
+  {
+   "claim": "Listmint performs deeper catch-all email verification",
+   "quote": "In addition to standard email verification, Listmint performs deeper catch-all email verification to help marketers make more informed decisions about addresses that other tools often classify as unknown.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Listmint",
+   "purpose": "deeper catch-all email verification",
+   "result": "",
+   "page_date": "",
+   "url": "https://resources.listmint.io/blog/common-email-marketing-mistakes",
+   "source": "other",
+   "strong": false,
+   "id": "C059"
+  },
+  {
+   "claim": "Listmint combines standard email verification with real-time catch-all email verification",
+   "quote": "Listmint combines standard email verification with real-time catch-all email verification, helping businesses identify which addresses are safe to contact and which should be removed.",
+   "date": "",
+   "kind": "tool",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Listmint",
+   "purpose": "email verification",
+   "result": "",
+   "page_date": "",
+   "url": "https://resources.listmint.io/blog/common-email-marketing-mistakes",
+   "source": "other",
+   "strong": false,
+   "id": "C060"
+  },
+  {
+   "claim": "Listmint has verified more than 1 billion emails",
+   "quote": "Listmint has verified more than 1 billion emails and reports over 99% SMTP verification accuracy and 99% catch-all verification accuracy.",
+   "date": "",
+   "kind": "number",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Listmint",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://resources.listmint.io/blog/common-email-marketing-mistakes",
+   "source": "other",
+   "strong": false,
+   "id": "C061"
+  },
+  {
+   "claim": "Listmint reports over 99% SMTP verification accuracy",
+   "quote": "Listmint has verified more than 1 billion emails and reports over 99% SMTP verification accuracy and 99% catch-all verification accuracy.",
+   "date": "",
+   "kind": "number",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Listmint",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://resources.listmint.io/blog/common-email-marketing-mistakes",
+   "source": "other",
+   "also": [
+    "https://resources.listmint.io/blog/common-email-marketing-mistakes"
+   ],
+   "strong": false,
+   "id": "C062"
+  },
+  {
+   "claim": "Users commonly recover 50%+ more valid leads from lists",
+   "quote": "Users commonly recover 50%+ more valid leads from lists that would otherwise contain large numbers of unverified catch-all addresses.",
+   "date": "",
+   "kind": "result",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Listmint",
+   "purpose": "",
+   "result": "recover 50%+ more valid leads",
+   "page_date": "",
+   "url": "https://resources.listmint.io/blog/common-email-marketing-mistakes",
+   "source": "other",
+   "strong": false,
+   "id": "C063"
+  },
+  {
+   "claim": "Listmint helps businesses verify email addresses",
+   "quote": "Listmint helps businesses verify email addresses, validate catch-all emails in real time, and identify valid contacts with greater confidence.",
+   "date": "",
+   "kind": "tool",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Listmint",
+   "purpose": "email verification",
+   "result": "",
+   "page_date": "",
+   "url": "https://resources.listmint.io/blog/common-email-marketing-mistakes",
+   "source": "other",
+   "strong": false,
+   "id": "C064"
+  },
+  {
+   "claim": "Listmint helps businesses validate catch-all emails in real time",
+   "quote": "Listmint helps businesses verify email addresses, validate catch-all emails in real time, and identify valid contacts with greater confidence.",
+   "date": "",
+   "kind": "tool",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Listmint",
+   "purpose": "email verification",
+   "result": "",
+   "page_date": "",
+   "url": "https://resources.listmint.io/blog/common-email-marketing-mistakes",
+   "source": "other",
+   "strong": false,
+   "id": "C065"
+  },
+  {
+   "claim": "Marketing automation only works as well as the data that powers it",
+   "quote": "Marketing automation only works as well as the data that powers it",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://resources.listmint.io/email-verification/marketing-automation-lists",
+   "source": "other",
+   "strong": false,
+   "id": "C066"
+  },
+  {
+   "claim": "Invalid or outdated emails in automation lists lead to wasted sends, lower engagement, and damaged deliverability",
+   "quote": "Invalid or outdated emails in your automation lists lead to wasted sends, lower engagement, and damaged deliverability",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://resources.listmint.io/email-verification/marketing-automation-lists",
+   "source": "other",
+   "strong": false,
+   "id": "C067"
+  },
+  {
+   "claim": "Listmint verifies catch-all domains in real time",
+   "quote": "Other verifiers discard catch-all domains, leaving gaps in your automations. Listmint verifies them in real time so you can reach more leads and customers automatically",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Listmint",
+   "purpose": "verify catch-all domains",
+   "result": "reach more leads and customers automatically",
+   "page_date": "",
+   "url": "https://resources.listmint.io/email-verification/marketing-automation-lists",
+   "source": "other",
+   "strong": false,
+   "id": "C068"
+  },
+  {
+   "claim": "Listmint has a 7-step verification process",
+   "quote": "7-Step Verification Process Includes SMTP, DNS, MX, and pattern analysis to ensure data accuracy",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Listmint",
+   "purpose": "ensure data accuracy",
+   "result": "",
+   "page_date": "",
+   "url": "https://resources.listmint.io/email-verification/marketing-automation-lists",
+   "source": "other",
+   "strong": false,
+   "id": "C069"
+  },
+  {
+   "claim": "Listmint customers see up to 84% valid results",
+   "quote": "Proof of Results: 84% Valid vs 55% Industry Average",
+   "date": "",
+   "kind": "result",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Listmint",
+   "purpose": "",
+   "result": "up to 84% valid results",
+   "page_date": "",
+   "url": "https://resources.listmint.io/email-verification/marketing-automation-lists",
+   "source": "other",
+   "strong": false,
+   "id": "C070"
+  },
+  {
+   "claim": "Listmint integrates with HubSpot, Marketo, Pardot, and ActiveCampaign",
+   "quote": "Yes. Listmint works with HubSpot, Marketo, Pardot, and ActiveCampaign to verify data before it triggers automations",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Listmint",
+   "purpose": "integrate with MAPs",
+   "result": "",
+   "page_date": "",
+   "url": "https://resources.listmint.io/email-verification/marketing-automation-lists",
+   "source": "other",
+   "strong": false,
+   "id": "C071"
+  },
+  {
+   "claim": "Listmint keeps bounce rates under 1%",
+   "quote": "By keeping bounces under 1%, Listmint makes sure your automation emails avoid spam filters and throttling",
+   "date": "",
+   "kind": "result",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Listmint",
+   "purpose": "",
+   "result": "bounce rates under 1%",
+   "page_date": "",
+   "url": "https://resources.listmint.io/email-verification/marketing-automation-lists",
+   "source": "other",
+   "strong": false,
+   "id": "C072"
+  },
+  {
+   "claim": "ListMint focuses on resolving the part of the file that comes back as risky, unknown, or accept-all",
+   "quote": "It handles standard verification and catch-all verification in real time so you get something more useful than a vague warning label.",
+   "date": "",
+   "kind": "tool",
+   "phase": "first_product",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "ListMint",
+   "purpose": "resolving risky, unknown, or accept-all email records",
+   "result": "",
+   "page_date": "",
+   "url": "https://resources.listmint.io/blog/lead-verification-services",
+   "source": "other",
+   "strong": false,
+   "id": "C073"
+  },
+  {
+   "claim": "ListMint offers real-time catch-all verification and standard email verification",
+   "quote": "Listmint is built for teams that are already past routine list cleaning.",
+   "date": "",
+   "kind": "tool",
+   "phase": "first_product",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "ListMint",
+   "purpose": "email verification",
+   "result": "",
+   "page_date": "",
+   "url": "https://resources.listmint.io/blog/lead-verification-services",
+   "source": "other",
+   "strong": false,
+   "id": "C074"
+  },
+  {
+   "claim": "ListMint pricing starts at $99/month for 20,000 standard credits and 5,000 catch-all credits",
+   "quote": "Starter: $99/month for 20,000 standard credits and 5,000 catch-all credits",
+   "date": "",
+   "kind": "cost",
+   "phase": "first_product",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "ListMint",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://resources.listmint.io/blog/lead-verification-services",
+   "source": "other",
+   "strong": false,
+   "id": "C075"
+  },
+  {
+   "claim": "ListMint is best for outbound teams, agencies, RevOps leaders, and product teams",
+   "quote": "Best for: Outbound teams, agencies, RevOps leaders, and product teams that need clearer decisions on catch-all email records.",
+   "date": "",
+   "kind": "status",
+   "phase": "first_product",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "ListMint",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://resources.listmint.io/blog/lead-verification-services",
+   "source": "other",
+   "strong": false,
+   "id": "C076"
+  },
+  {
+   "claim": "ListMint allows users to validate emails in a bulk file before launch",
+   "quote": "You can use Listmint to validate emails in a bulk file before launch, use the API inside a form or product flow, or bring verification into forms and CRMs so weaker records get filtered earlier, and the sales process starts with cleaner data.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "ListMint",
+   "purpose": "email validation",
+   "result": "cleaner data",
+   "page_date": "",
+   "url": "https://resources.listmint.io/blog/lead-verification-services",
+   "source": "other",
+   "strong": false,
+   "id": "C077"
+  },
+  {
+   "claim": "Apollo.io combines prospecting, enrichment, and engagement in one platform",
+   "quote": "Apollo.io combines prospecting, enrichment, and engagement in one platform.",
+   "date": "",
+   "kind": "tool",
+   "phase": "",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Apollo.io",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://resources.listmint.io/blog/lead-verification-services",
+   "source": "other",
+   "strong": false,
+   "id": "C078"
+  },
+  {
+   "claim": "Apollo.io Basic costs $65/user/month for 2,500 credits",
+   "quote": "Basic: $65/user/month for 2,500 credits",
+   "date": "",
+   "kind": "cost",
+   "phase": "",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Apollo.io",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://resources.listmint.io/blog/lead-verification-services",
+   "source": "other",
+   "strong": false,
+   "id": "C079"
+  },
+  {
+   "claim": "Hunter.io helps teams find and verify a likely work email",
+   "quote": "Once the company and person are known, Hunter.io helps the team find and verify a likely work email so the record can move into an outbound message framework with fewer manual steps.",
+   "date": "",
+   "kind": "tool",
+   "phase": "",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Hunter.io",
+   "purpose": "find and verify a likely work email",
+   "result": "",
+   "page_date": "",
+   "url": "https://resources.listmint.io/blog/lead-verification-services",
+   "source": "other",
+   "strong": false,
+   "id": "C080"
+  },
+  {
+   "claim": "Hunter.io Growth costs $149/month for 10,000 credits",
+   "quote": "Growth: $149/month for 10,000 credits",
+   "date": "",
+   "kind": "cost",
+   "phase": "",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Hunter.io",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://resources.listmint.io/blog/lead-verification-services",
+   "source": "other",
+   "strong": false,
+   "id": "C081"
+  },
+  {
+   "claim": "Evaboot is closely tied to Sales Navigator workflows",
+   "quote": "Evaboot is closely tied to Sales Navigator workflows.",
+   "date": "",
+   "kind": "tool",
+   "phase": "",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Evaboot",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://resources.listmint.io/blog/lead-verification-services",
+   "source": "other",
+   "strong": false,
+   "id": "C082"
+  },
+  {
+   "claim": "Evaboot offers a monthly subscription plan that ranges between $9 per month for 100 credits and $1,699 per month for 200,000 credits",
+   "quote": "Evaboot offers a monthly subscription plan that ranges between $9 per month for 100 credits and $1,699 per month for 200,000 credits.",
+   "date": "",
+   "kind": "cost",
+   "phase": "",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Evaboot",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://resources.listmint.io/blog/lead-verification-services",
+   "source": "other",
+   "strong": false,
+   "id": "C083"
+  },
+  {
+   "claim": "Teams usually switch verifiers because too much of the file still comes back unresolved",
+   "quote": "Teams usually switch verifiers because too much of the file still comes back unresolved.",
+   "date": "",
+   "kind": "background",
+   "phase": "",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://resources.listmint.io/blog/lead-verification-services",
+   "source": "other",
+   "strong": false,
+   "id": "C084"
+  },
+  {
+   "claim": "Listmint gives teams clearer outputs they can use before a launch window closes",
+   "quote": "Listmint is built for that problem. Instead of leaving a large catch-all segment in a vague risk bucket, it gives teams clearer outputs they can use before a launch window closes.",
+   "date": "",
+   "kind": "tool",
+   "phase": "",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Listmint",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://resources.listmint.io/blog/lead-verification-services",
+   "source": "other",
+   "strong": false,
+   "id": "C085"
+  },
+  {
+   "claim": "Listmint helps teams move past vague labels like risky, unknown, or accept-all",
+   "quote": "Listmint helps you move past that bottleneck. It verifies standard emails, gives you much clearer insight into catch-all records, and helps you keep more usable leads from the data you already paid for.",
+   "date": "",
+   "kind": "tool",
+   "phase": "",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Listmint",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://resources.listmint.io/blog/lead-verification-services",
+   "source": "other",
+   "strong": false,
+   "id": "C086"
+  },
+  {
+   "claim": "Liam Dunne helps B2B SaaS companies get recommended by AI assistants",
+   "quote": "Discovered Labs is an AI search optimization agency (AEO/GEO) that helps B2B SaaS companies get recommended by AI assistants.",
+   "date": "",
+   "kind": "background",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-20",
+   "url": "https://feed.ausha.co/NqYwrHrpE3V8",
+   "source": "other",
+   "also": [
+    "https://feed.ausha.co/NqYwrHrpE3V8"
+   ],
+   "strong": false,
+   "id": "C087"
+  },
+  {
+   "claim": "Liam Dunne ranked a B2B SaaS #1 in ChatGPT",
+   "quote": "Learn how we ranked a B2B SaaS #1 in ChatGPT, taking them from 575 to 3.5k+ trials/mo in 7 weeks.",
+   "date": "2026",
+   "kind": "result",
+   "phase": "growth",
+   "speaker": "speaker",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "ranked #1 in ChatGPT, 575 to 3.5k+ trials/mo in 7 weeks",
+   "page_date": "2026-12-20",
+   "url": "https://feed.ausha.co/NqYwrHrpE3V8",
+   "source": "other",
+   "strong": false,
+   "id": "C088"
+  },
+  {
+   "claim": "Liam Dunne's AI search optimization framework is called CITABLE",
+   "quote": "The CITABLE framework: https://discoveredlabs.com/blog/citable-the-aeo-content-framework-we-use-to-get-b2b-brands-cited-by-ai",
+   "date": "",
+   "kind": "tool",
+   "phase": "growth",
+   "speaker": "speaker",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "CITable framework",
+   "purpose": "AI search optimization",
+   "result": "",
+   "page_date": "2026-12-20",
+   "url": "https://feed.ausha.co/NqYwrHrpE3V8",
+   "source": "other",
+   "strong": false,
+   "id": "C089"
+  },
+  {
+   "claim": "Liam Dunne has a 4-pillar playbook for AI search optimization",
+   "quote": "Learn our 4-pillar playbook: * AI visibility auditing * High-volume content engineering * Third-party validation (Reddit, G2, Capterra) * Technical optimization with Organization/Product/FAQ schema markup",
+   "date": "",
+   "kind": "step",
+   "phase": "growth",
+   "speaker": "speaker",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-20",
+   "url": "https://feed.ausha.co/NqYwrHrpE3V8",
+   "source": "other",
+   "strong": false,
+   "id": "C090"
+  },
+  {
+   "claim": "Liam Dunne uses Clay for cold email outreach",
+   "quote": "This Clay Workflow Gets 10x Better Cold Email Results (Full Setup)",
+   "date": "",
+   "kind": "tool",
+   "phase": "growth",
+   "speaker": "speaker",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "Clay",
+   "purpose": "cold email outreach",
+   "result": "",
+   "page_date": "2026-12-20",
+   "url": "https://feed.ausha.co/NqYwrHrpE3V8",
+   "source": "other",
+   "strong": false,
+   "id": "C091"
+  },
+  {
+   "claim": "Liam Dunne discusses B2B marketing frameworks",
+   "quote": "If you want to learn B2B marketing frameworks: https://visualmarketers.beehiiv.com/",
+   "date": "",
+   "kind": "background",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-20",
+   "url": "https://feed.ausha.co/NqYwrHrpE3V8",
+   "source": "other",
+   "strong": false,
+   "id": "C092"
+  },
+  {
+   "claim": "Liam Dunne's conversation with Logan about product pages",
+   "quote": "In this conversation, Liam and Logan discuss the significance of product pages in B2B marketing, emphasizing that they are crucial for converting potential customers.",
+   "date": "",
+   "kind": "event",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-20",
+   "url": "https://feed.ausha.co/NqYwrHrpE3V8",
+   "source": "other",
+   "also": [
+    "https://feed.ausha.co/NqYwrHrpE3V8"
+   ],
+   "strong": false,
+   "id": "C093"
+  },
+  {
+   "claim": "Liam Dunne's discussion on automation and agents",
+   "quote": "In this conversation, Liam and Max delve into the world of automation and agents, particularly focusing on how Max has implemented these technologies at Trigify, his SaaS startup.",
+   "date": "",
+   "kind": "event",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-20",
+   "url": "https://feed.ausha.co/NqYwrHrpE3V8",
+   "source": "other",
+   "strong": false,
+   "id": "C094"
+  },
+  {
+   "claim": "Liam Dunne's discussion with Gab about message testing",
+   "quote": "Messaging is often an afterthought for startups.",
+   "date": "",
+   "kind": "quote",
+   "phase": "now",
+   "speaker": "other",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-20",
+   "url": "https://feed.ausha.co/NqYwrHrpE3V8",
+   "source": "other",
+   "strong": false,
+   "id": "C095"
   }
  ],
  "sheets": {
-  "growth": {
-   "phase": "growth",
-   "summary": "ListMint achieved significant revenue growth, reaching $100,000s in SaaS revenue within 6 months.",
+  "before": {
+   "phase": "before",
+   "summary": "ListMint was conceived as a modern operating system for commerce to help professional secondhand and vintage sellers. The platform aimed to eliminate the friction of listing creation and handle multi-platform distribution automatically. Liam Dunne was helping $10m - $50m ARR companies get more customers from AI and traditional search.",
    "timeline": [
     {
-     "date": "undated",
-     "what": "Reached $100,000s SaaS revenue",
+     "date": "2026-11-19",
+     "what": "ListMint was conceived as a modern operating system for commerce and described as an AI-powered marketplace crosslisting, inventory synchronization, and resale operations platform",
      "ids": [
-      "C001"
+      "C014",
+      "C015"
+     ]
+    },
+    {
+     "date": "2026-12-20",
+     "what": "Liam Dunne helps $10m - $50m ARR companies get more customers from AI and traditional search",
+     "ids": [
+      "C002"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Conceived ListMint as a modern operating system for commerce",
+     "tool": "",
+     "purpose": "To help professional secondhand and vintage sellers",
+     "time": "",
+     "cost": "",
+     "result": "",
+     "ids": [
+      "C015"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Developed ListMint's features",
+     "tool": "",
+     "purpose": "To eliminate the friction of listing creation and handle multi-platform distribution automatically",
+     "time": "",
+     "cost": "",
+     "result": "",
+     "ids": [
+      "C028",
+      "C037",
+      "C038",
+      "C039"
+     ]
+    }
+   ],
+   "numbers": [],
+   "setbacks": [],
+   "quotes": [
+    {
+     "text": "ListMint was conceived from the ground up as a modern operating system for commerce:",
+     "date": "2026-11-19",
+     "ids": [
+      "C015"
+     ]
+    },
+    {
+     "text": "Lessons and strategies shared from my experience helping $10m - $50m ARR companies get more customers from AI and traditional search.",
+     "date": "2026-12-20",
+     "ids": [
+      "C002"
+     ]
+    },
+    {
+     "text": "ListMint replaces fragmented reseller tools with an intelligent, unified commerce platform: multimodal AI photo listings, real-time 14-channel inventory delisting, official WordPress SVN companion integration, and Google Play Store native mobile distribution.",
+     "date": "",
+     "ids": [
+      "C028"
+     ]
+    },
+    {
+     "text": "The goal was to build a platform that eliminates the friction of listing creation entirely, handles multi-platform distribution automatically, and fosters a trusted, community-driven marketplace experience — all from a single, mobile-first interface.",
+     "date": "",
+     "ids": [
+      "C039"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "gaps": [
+    "What specific problems did ListMint aim to solve for professional secondhand and vintage sellers?",
+    "How did Liam Dunne's experience helping $10m - $50m ARR companies influence ListMint's development?",
+    "What were the key challenges faced by ListMint during its conception and development phases?"
+   ]
+  },
+  "first_product": {
+   "phase": "first_product",
+   "summary": "ListMint was developed to provide real-time email verification, focusing on resolving risky or unknown parts of email files. The product offers standard and catch-all verification, targeting teams beyond routine list cleaning. Pricing starts at $99/month for 20,000 standard credits and 5,000 catch-all credits. ListMint is suited for outbound teams, agencies, RevOps leaders, and product teams.",
+   "timeline": [
+    {
+     "date": "",
+     "what": "ListMint development focused on real-time email verification",
+     "ids": [
+      "C073"
+     ]
+    },
+    {
+     "date": "",
+     "what": "ListMint offered real-time catch-all and standard email verification",
+     "ids": [
+      "C074"
+     ]
+    },
+    {
+     "date": "",
+     "what": "ListMint pricing and target audience defined",
+     "ids": [
+      "C075",
+      "C076"
+     ]
+    }
+   ],
+   "steps": [],
+   "numbers": [
+    {
+     "metric": "Pricing",
+     "value": "$99/month",
+     "date": "",
+     "ids": [
+      "C075"
+     ]
+    },
+    {
+     "metric": "Credits",
+     "value": "20,000 standard and 5,000 catch-all",
+     "date": "",
+     "ids": [
+      "C075"
+     ]
+    }
+   ],
+   "setbacks": [],
+   "quotes": [
+    {
+     "text": "It handles standard verification and catch-all verification in real time so you get something more useful than a vague warning label.",
+     "date": "",
+     "ids": [
+      "C073"
+     ]
+    },
+    {
+     "text": "Listmint is built for teams that are already past routine list cleaning.",
+     "date": "",
+     "ids": [
+      "C074"
+     ]
+    },
+    {
+     "text": "Starter: $99/month for 20,000 standard credits and 5,000 catch-all credits",
+     "date": "",
+     "ids": [
+      "C075"
+     ]
+    },
+    {
+     "text": "Best for: Outbound teams, agencies, RevOps leaders, and product teams that need clearer decisions on catch-all email records.",
+     "date": "",
+     "ids": [
+      "C076"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "gaps": [
+    "Specific development timeline and milestones",
+    "Exact process of how ListMint resolves risky or unknown email parts",
+    "Marketing and sales strategies for ListMint",
+    "Customer reception and feedback on ListMint"
+   ]
+  },
+  "build": {
+   "phase": "build",
+   "summary": "Liam Dunne and ListMint developed an AI-powered platform for photo cataloging and email verification, utilizing cutting-edge technologies like multimodal AI, Stripe Connect, and Next.js.",
+   "timeline": [
+    {
+     "date": "2026-11-19",
+     "what": "ListMint launched its mobile-first multimodal AI for photo cataloging, pay-as-you-go credits, and AI-powered listing generation",
+     "ids": [
+      "C016",
+      "C017",
+      "C019"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Developed AI pipeline for photo cataloging",
+     "tool": "Gemini 2.0 Flash",
+     "purpose": "Instantly output SEO-optimized title, item specifics, dimensions, category taxonomy, and pricing recommendations",
+     "time": "",
+     "cost": "",
+     "result": "Listing generation time of ~15 seconds",
+     "ids": [
+      "C040",
+      "C030"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Implemented pay-as-you-go credits with 50 free credits upon signup",
+     "tool": "",
+     "purpose": "Flexible pricing for users",
+     "time": "",
+     "cost": "",
+     "result": "",
+     "ids": [
+      "C017"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Integrated Stripe Connect for escrow payment security",
+     "tool": "Stripe Connect",
+     "purpose": "Secure payment processing",
+     "time": "",
+     "cost": "",
+     "result": "",
+     "ids": [
+      "C032"
+     ]
+    },
+    {
+     "order": 4,
+     "what": "Developed email verification tools",
+     "tool": "",
+     "purpose": "Verify standard and catch-all email addresses",
+     "time": "",
+     "cost": "",
+     "result": "",
+     "ids": [
+      "C054"
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "metric": "Listing generation time",
+     "value": "~15 seconds",
+     "date": "",
+     "ids": [
+      "C030"
+     ]
+    },
+    {
+     "metric": "Automated regression passing rate",
+     "value": "100%",
+     "date": "",
+     "ids": [
+      "C031"
+     ]
+    }
+   ],
+   "setbacks": [],
+   "quotes": [
+    {
+     "text": "Mobile-First Multimodal AI: Snap 4 photos in our web application or mobile browser, and ListMint AI instantly outputs an SEO-optimized title, item specifics, dimensions, category taxonomy, and pricing recommendations in under 3 seconds.",
+     "date": "2026-11-19",
+     "ids": [
+      "C016"
+     ]
+    },
+    {
+     "text": "The AI pipeline is ListMint's core innovation. A seller uploads 1–10 photos and Gemini 2.0 Flash analyzes all of them simultaneously to produce a complete, market-ready listing in seconds.",
+     "date": "",
+     "ids": [
+      "C040"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "gaps": [
+    "The development timeline and milestones leading up to the November 19, 2026 launch",
+    "The specific challenges faced during the development of ListMint's AI pipeline and email verification tools",
+    "The impact of ListMint's technology on its users and customers"
+   ]
+  },
+  "launch": {
+   "phase": "launch",
+   "summary": "ListMint was launched with a focus on multi-channel listing and e-commerce integration, supporting up to 15 sales channels and offering a native mobile app on Google Play Store and a WordPress companion plugin.",
+   "timeline": [
+    {
+     "date": "2026-11",
+     "what": "ListMint supports crosslisting to 15 sales channels",
+     "ids": [
+      "C018"
+     ]
+    },
+    {
+     "date": "undated",
+     "what": "ListMint has a native mobile distribution on Google Play Store",
+     "ids": [
+      "C033"
+     ]
+    },
+    {
+     "date": "undated",
+     "what": "ListMint has an official WordPress SVN companion integration",
+     "ids": [
+      "C034"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Developed and published ListMint with multi-channel listing capabilities",
+     "tool": "",
+     "purpose": "To enable easy listing across multiple sales channels",
+     "time": "",
+     "cost": "",
+     "result": "ListMint supported up to 15 sales channels",
+     "ids": [
+      "C018"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Developed and published a native mobile app on Google Play Store",
+     "tool": "",
+     "purpose": "To reach users on mobile devices",
+     "time": "",
+     "cost": "",
+     "result": "ListMint app available on Google Play Store",
+     "ids": [
+      "C033"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Created an official WordPress SVN companion integration",
+     "tool": "",
+     "purpose": "To integrate ListMint with WordPress and WooCommerce users",
+     "time": "",
+     "cost": "",
+     "result": "ListMint companion plugin published on WordPress.org",
+     "ids": [
+      "C034"
+     ]
+    }
+   ],
+   "numbers": [],
+   "setbacks": [],
+   "quotes": [
+    {
+     "text": "ListMint supports up to 15 sales channels including eBay, Poshmark, Mercari, Depop, Facebook Marketplace, Shopify, WooCommerce, TikTok Shop, Whatnot, Grailed, Curtsy, Kidizen, Etsy, Amazon Handmade, and ListMint Local.",
+     "date": "2026-11-19",
+     "ids": [
+      "C018"
+     ]
+    },
+    {
+     "text": "Mobile Distribution Google Play Store (Phones & Tablets)",
+     "date": "",
+     "ids": [
+      "C033"
+     ]
+    },
+    {
+     "text": "Official WordPress & WooCommerce Companion Plugin Published directly to the official WordPress.org plugin repository via SVN (`listmint-companion`).",
+     "date": "",
+     "ids": [
+      "C034"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "gaps": [
+    "The exact launch date of ListMint",
+    "The development process and timeline of ListMint",
+    "The team behind ListMint and their roles",
+    "The marketing strategy and promotion of ListMint's launch",
+    "The initial user adoption and feedback"
+   ]
+  },
+  "growth": {
+   "phase": "growth",
+   "summary": "Liam Dunne and ListMint achieved significant growth, reaching $100,000s in SaaS revenue within 6 months. They developed a 4-pillar playbook for AI search optimization and used tools like Clay for cold email outreach. Their platform offered various features, including AI vision and listing credit packs. ListMint's customers saw impressive results, with up to 84% valid results and bounce rates under 1%.",
+   "timeline": [
+    {
+     "date": "2026",
+     "what": "Ranked a B2B SaaS #1 in ChatGPT, increasing trials from 575 to 3.5k+ per month in 7 weeks",
+     "ids": [
+      "C088"
+     ]
+    },
+    {
+     "date": "2026-12-20",
+     "what": "Developed the CITABLE framework and a 4-pillar playbook for AI search optimization",
+     "ids": [
+      "C089",
+      "C090"
      ]
     }
    ],
@@ -45,29 +2176,173 @@
     {
      "metric": "SaaS revenue",
      "value": "$100,000s",
-     "date": "6 months after launch",
+     "date": "6 months",
      "ids": [
-      "C001"
+      "C010",
+      "C013"
+     ]
+    },
+    {
+     "metric": "Valid results",
+     "value": "up to 84%",
+     "date": "",
+     "ids": [
+      "C070"
+     ]
+    },
+    {
+     "metric": "Bounce rates",
+     "value": "under 1%",
+     "date": "",
+     "ids": [
+      "C072"
      ]
     }
    ],
    "setbacks": [],
    "quotes": [
     {
-     "text": "$0 to $100,000s SaaS revenue in 6 months",
-     "date": "",
+     "text": "Learn how we ranked a B2B SaaS #1 in ChatGPT, taking them from 575 to 3.5k+ trials/mo in 7 weeks.",
+     "date": "2026",
      "ids": [
-      "C001"
+      "C088"
+     ]
+    },
+    {
+     "text": "The CITABLE framework: https://discoveredlabs.com/blog/citable-the-aeo-content-framework-we-use-to-get-b2b-brands-cited-by-ai",
+     "date": "2026-12-20",
+     "ids": [
+      "C089"
+     ]
+    },
+    {
+     "text": "Learn our 4-pillar playbook: * AI visibility auditing * High-volume content engineering * Third-party validation (Reddit, G2, Capterra) * Technical optimization with Organization/Product/FAQ schema markup",
+     "date": "2026-12-20",
+     "ids": [
+      "C090"
      ]
     }
    ],
    "conflicts": [],
    "gaps": [
-    "What specific strategies or tactics contributed to this rapid growth? What challenges did Liam Dunne and ListMint face during this period? How did they manage their growth and scaling? What was the team size and structure during this phase?"
+    "The exact timeline of when ListMint reached $100,000s in SaaS revenue",
+    "The specific costs associated with developing and implementing the CITABLE framework and 4-pillar playbook",
+    "The number of customers ListMint had during the 6 months of growth",
+    "The challenges faced by ListMint during the growth phase"
+   ]
+  },
+  "setback": {
+   "phase": "setback",
+   "summary": "Liam Dunne and ListMint faced a setback due to issues with email deliverability after purchasing email lists.",
+   "timeline": [
+    {
+     "date": "",
+     "what": "Realized buying email lists damaged email deliverability",
+     "ids": [
+      "C057"
+     ]
+    }
+   ],
+   "steps": [],
+   "numbers": [],
+   "setbacks": [
+    {
+     "what": "Damaged email deliverability",
+     "cost": "money/time/customers lost",
+     "date": "",
+     "ids": [
+      "C057"
+     ]
+    }
+   ],
+   "quotes": [
+    {
+     "text": "Bought databases can also contain outdated addresses, inactive accounts, and spam traps. These contacts can damage email deliverability and signal poor list practices to inbox providers.",
+     "date": "",
+     "ids": [
+      "C057"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "gaps": [
+    "When exactly did Liam Dunne and ListMint purchase the email lists?",
+    "How much did they spend on the email lists?",
+    "What was the immediate impact on their email deliverability and business?"
+   ]
+  },
+  "now": {
+   "phase": "now",
+   "summary": "ListMint is a platform that connects with 14 major resale channels and e-commerce platforms, offering features such as automated 2-way sync, AI photo studio cleanup, and double-sale inventory protection. The platform also provides a curated buyer marketplace, local meetup and nationwide shipping options, and escrowed buyer protection. Liam Dunne, the founder, emphasizes technical integrity and has achieved significant SaaS revenue growth.",
+   "timeline": [
+    {
+     "date": "2023-09-29",
+     "what": "ListMint connects 14 major resale channels and e-commerce platforms with automated features",
+     "ids": [
+      "C043",
+      "C044",
+      "C045",
+      "C046",
+      "C047",
+      "C048",
+      "C049",
+      "C050",
+      "C051",
+      "C052"
+     ]
+    },
+    {
+     "date": "2026-11-19",
+     "what": "ListMint is built for modern resellers with various features",
+     "ids": [
+      "C020",
+      "C021",
+      "C022",
+      "C023",
+      "C024",
+      "C025",
+      "C026",
+      "C027"
+     ]
+    }
+   ],
+   "steps": [],
+   "numbers": [],
+   "setbacks": [],
+   "quotes": [
+    {
+     "text": "“We engineered ListMint around uncompromised technical integrity: 100% automated regression coverage across 2,000+ tests, deterministic payment ledger reconciliation via Stripe Connect, and instant cross-delisting so merchants never face double-sale suspensions.”",
+     "date": "",
+     "ids": [
+      "C001"
+     ]
+    },
+    {
+     "text": "$0 to $100,000s SaaS revenue in 6 months",
+     "date": "",
+     "ids": [
+      "C011",
+      "C012"
+     ]
+    }
+   ],
+   "conflicts": [
+    {
+     "about": "Number of marketplaces supported",
+     "chosen": "14",
+     "rejected": "15",
+     "why": "The earlier date and multiple IDs (C045, C022) support 14 and 15 marketplaces respectively; 14 is chosen as it has more IDs and an earlier date"
+    }
+   ],
+   "gaps": [
+    "The exact date of ListMint's launch",
+    "The revenue growth journey details",
+    "The challenges faced by Liam Dunne and ListMint",
+    "The impact of ListMint on the resale industry"
    ]
   }
  },
- "rejected_unverified": 1,
+ "rejected_unverified": 15,
  "gaps": [
   "who they were before (job, situation, money) - at least 3 solid facts",
   "a dated money series (revenue / MRR / sales at several points in time)",
