@@ -59,7 +59,8 @@ def main(which="all"):
             print(k, "could not be held:", old[k]["last_try"], flush=True)
             continue
         if k == "eyes" and r["looked_at"] < .8 * r["shots"]:
-            old.setdefault(k, {})["last_try"] = f"{datetime.date.today()}: only {r['looked_at']} of {r['shots']} pictures could be looked at: {r['notes'][:1]}"
+            old.setdefault(k, {})["partly"] = r
+            old[k]["last_try"] = f"{datetime.date.today()}: only {r['looked_at']} of {r['shots']} pictures could be looked at: {r['notes'][:1]}"
             print(k, "could not be held:", old[k]["last_try"], flush=True)
             continue
         ok = r["found"] / r["of"] >= LINE[k][0] and r["false"] / max(1, r["clean"]) <= LINE[k][1]

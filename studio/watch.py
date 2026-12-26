@@ -64,6 +64,7 @@ def sheet(a, b):
     s.paste(x, (0, 0))
     s.paste(y, (x.width + 16, 0) if side else (0, x.height + 16))
     o = io.BytesIO()
+    s.thumbnail((1500, 760) if side else (760, 1500))  # (more is refused by the free backup; our smallest text can still be read)
     s.save(o, "JPEG", quality=88)
     return o.getvalue()
 
@@ -97,7 +98,7 @@ Return JSON: {{"checked":[{{"shot":n,"kind":"...","real":true or false,"sure":0-
         q += """
 Return JSON: {"shots":[{"shot":n,"seen":"what is really in the picture, max 25 words, with the number of people and every word of text you can read","faults":[{"kind":"one of the kinds","what":"max 20 words","sure":0-10}]}]}
 One entry for every shot, also when it has no fault."""
-    return ai.generate(q, want_json=True, images=([small(pics[first][1])] if first in pics else []) + [sheet(*pics[s["shot"]]) for s in batch], max_tokens=1800, temperature=0, retries=3, job=None if doubt else "bulk")
+    return ai.generate(q, want_json=True, images=([small(pics[first][1])] if first in pics else []) + [sheet(*pics[s["shot"]]) for s in batch], max_tokens=1500, temperature=0, retries=3, job=None if doubt else "bulk")
 
 
 def measure(sh, pics):

@@ -23,6 +23,7 @@ def guide(name):
     return open(p, encoding="utf-8").read() if os.path.exists(p) else ""
 
 
+DECIDE = 14  # marks decided at once: a whole film takes about four questions to the scarce strong model
 HARD = ("place", "time", "often", "feeling", "quote", "figure", "name", "event", "cause")  # statements about the real world that need a source
 SOFT = ("question", "comment", "explanation", "link", "said_before")                       # a storyteller's own words
 
@@ -75,7 +76,7 @@ THE MARKED LINES:
 A mark is RIGHT only if the words state something specific about the real person, company or event (a place, an object, a habit, how often, when exactly, an order of events, a feeling or thought, somebody's words, a figure) AND no source says it, in any wording, AND it doesn't simply follow from the sources (dates may be subtracted: started in January, sold in June = about six months).
 A mark is WRONG when: a source says the same in other words; it follows from the sources; it is the narrator's question, joke, comment or opinion; it explains how something works in general; it only leads over to the next line; it describes possibilities ("maybe", "he could").
 Return JSON: {{"marks":[{{"id":"A01","n":0,"nearest_source":"id and its words, or none","right":true or false,"fix":"only if right: the WHOLE line again, only these words made true or left out, as a natural spoken sentence with nothing broken"}}]}}""",
-                    want_json=True, strong=True, max_tokens=2600, temperature=0, retries=3)
+                    want_json=True, strong="best", max_tokens=6000, temperature=0, retries=3)
     out = {}
     for x in (r.get("marks") if isinstance(r, dict) else None) or []:
         if isinstance(x, dict) and x.get("id") is not None:
@@ -91,8 +92,8 @@ def check(lines, fx, around=None, film=""):
     counts as checked. around: the whole script, for the sources named nearby."""
     around = around or lines
     where = {x["id"]: i for i, x in enumerate(around)}
-    res = {}
-    for i in range(0, len(lines), BATCH):
+    res, marks = {}, []
+    for i in range(0, len(lines), BATCH):  # first look: any good free AI; it notices nearly everything, and far too much
         b = lines[i:i + BATCH]
         at = [where.get(x["id"], 0) for x in b]
         near = around[max(0, min(at) - 7):max(at) + 5]
@@ -107,17 +108,24 @@ def check(lines, fx, around=None, film=""):
         left = [x["id"] for x in b if x["id"] not in got]
         if left:
             raise RuntimeError(f"source check: no answer for {', '.join(left)}")
-        by = {ai.last_model}
-        marks = [dict(id=x["id"], n=n, line=x["say"], marked=e["words"], as_=e["kind"]) for x in b for n, e in enumerate(got[x["id"]]) if e["kind"] not in SOFT]
-        sure = confirm(marks, facts) if marks else {}
-        by.add(ai.last_model)
         for x in b:
-            mine = [(m, sure.get((x["id"], m["n"]))) for m in marks if m["id"] == x["id"]]
-            if any(v is None for _, v in mine):
-                raise RuntimeError(f"source check: no decision about {x['id']}")
-            bad = [(m, v) for m, v in mine if v["right"]]
-            fixes = [v["fix"] for _, v in bad if v["fix"]]
-            res[x["id"]] = dict(ok=not bad, extra=[m["marked"] for m, _ in bad], fix=min(fixes, key=lambda f: len(f.split())) if fixes else "", by="+".join(sorted(y for y in by if y)), first=[e["words"] for e in got[x["id"]]])
+            res[x["id"]] = dict(ok=True, extra=[], fix="", by=ai.last_model, first=[e["words"] for e in got[x["id"]]])
+            marks += [(dict(id=x["id"], n=n, line=x["say"], marked=e["words"], said_to_be=e["kind"]), facts) for n, e in enumerate(got[x["id"]]) if e["kind"] not in SOFT]
+    for i in range(0, len(marks), DECIDE):  # second look: the strongest model only. In the exam of 26 Dec 2026 a weaker one let half the
+        part = marks[i:i + DECIDE]          # mistakes through again; better to wait for tomorrow's allowance than to decide badly
+        facts = list({f["id"]: f for _, fs in part for f in fs}.values())
+        sure = confirm([m for m, _ in part], facts)
+        for m, _ in part:
+            v = sure.get((m["id"], m["n"]))
+            if v is None:
+                raise RuntimeError(f"source check: no decision about {m['id']}")
+            if v["right"]:
+                r = res[m["id"]]
+                r["ok"] = False
+                r["extra"].append(m["marked"])
+                if v["fix"] and (not r["fix"] or len(v["fix"].split()) < len(r["fix"].split())):
+                    r["fix"] = v["fix"]
+                r["by"] = f"{str(r['by'] or '').split('+')[0]}+{ai.last_model}"
     return res
 
 
@@ -133,7 +141,7 @@ from the line before to the line after. About the same length. No new facts, num
 
 THE SOURCES: {json.dumps(facts, ensure_ascii=False)}
 THE LINES ("not_supported" = what has to go): {json.dumps(items, ensure_ascii=False)}
-Return JSON: {{"lines":[{{"id":"A01","line":"..."}}]}}""", want_json=True, strong=True, max_tokens=2000, temperature=.4, retries=3)
+Return JSON: {{"lines":[{{"id":"A01","line":"..."}}]}}""", want_json=True, strong="best", max_tokens=4000, temperature=.5, retries=3)
     return {str(x["id"]): str(x.get("line") or "").strip() for x in (r.get("lines") if isinstance(r, dict) else None) or [] if isinstance(x, dict) and x.get("id")}
 
 
