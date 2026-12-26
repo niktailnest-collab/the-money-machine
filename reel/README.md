@@ -27,7 +27,7 @@ Run it on GitHub: `episodes/REEL`: line 1 the film's slug; line 2 `ai` (a free A
 The narrator, the typeface (Mona Sans), the source strip and its place, loudness, the accuracy rules.
 
 ## What the checks refuse
-- a figure that is neither spoken in the line nor in the line's own source
+- (in every plan, also one made by a person) a figure that is neither spoken in the line nor in the line's own source
 - a cue that isn't spoken; a quote that isn't word for word
 - a source strip under a made picture (it is no evidence)
 - the same kind of picture twice within three; a picture that stays empty for more than 2.4 s

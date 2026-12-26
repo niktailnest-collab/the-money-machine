@@ -84,6 +84,9 @@ def measure(path, film):
 
 
 def one(slug, a, k, out, short, jobs):
+    wrong = direct.unproven(slug, short)
+    if wrong:
+        raise SystemExit(f"[make] figures on screen that nobody said and no source has: {'; '.join(wrong)}")
     film, changed = lay_out(slug, a, k, out, short)
     n = "short" if short else "film"
     pic, end = os.path.join(out, f"_{n}.mp4"), os.path.join(out, f"{slug}{'_trailer_short' if short else ''}.mp4")

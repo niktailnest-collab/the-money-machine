@@ -116,7 +116,7 @@ def spoken_numbers(text):
 def shown_numbers(v):
     """Figures in what a picture shows. Years, small counts and percent of a hundred are figures too: everything is checked."""
     out = set()
-    for cur, n, k in re.findall(r"([$€£]?)(\d[\d,]*(?:\.\d+)?)\s?([KMB]|k|million|billion|thousand)?", str(v)):
+    for cur, n, k in re.findall(r"([$€£]?)(\d[\d,]*(?:\.\d+)?)\s?((?:[KMB]|k|million|billion|thousand)\b)?", str(v)):
         out.add(float(n.replace(",", "")) * {"k": 1e3, "thousand": 1e3, "m": 1e6, "million": 1e6, "b": 1e9, "billion": 1e9}.get(k.lower(), 1))
     return out
 
@@ -436,6 +436,29 @@ def direct(slug, assets, pics_dir, tall=False, ask=None, rounds=3, wait=False):
     n = collections.Counter(s["do"] for v in plan.values() for s in v)
     print(f"[director] {len(plan)} lines, {sum(n.values())} pictures of {len(n)} kinds; {len(ruled)} lines planned by rule {ruled}\n[director] idea: {idea}\n[director] {dict(n)}")
     return out
+
+
+def unproven(slug, tall=False):
+    """Every figure any plan puts on screen, whoever wrote the plan, that is neither spoken in its line nor in that line's sources."""
+    doc = D.load(slug)
+    P = json.load(open(os.path.join(ROOT, "episodes", slug, "reel", "short_plan.json" if tall else "plan.json"), encoding="utf-8"))
+    rf = os.path.join(ROOT, "episodes", slug, "research.json")
+    fx = D.facts_of(json.load(open(rf, encoding="utf-8"))) if os.path.exists(rf) else {}
+    L, out = doc["short"]["lines"] if tall else D.lines(doc), []
+    for i, x in enumerate(L):
+        near = L[i:i + 1 + sum(1 for y in L[i + 1:i + 2] if not P["lines"].get(y["id"]))]  # (a picture that goes on through the next line)
+        src = " ; ".join([doc["product"], doc["name"]] + [str(fx[f].get(k) or "") for y in near for f in y.get("facts", []) if f in fx for k in ("claim", "quote", "date", "page_date", "url")])
+        have = {0.} | shown_numbers(src) | set().union(*(spoken_numbers(y["say"]) for y in L[:i] + near))  # (or already told earlier in the film)
+        for s in P["lines"].get(x["id"], []):
+            a = s.get("a", {})
+            seen = [a.get(k) for k in ("text", "sub", "label", "over", "under", "stamp", "in", "out", "plan", "real", "planLabel", "realLabel", "totalLabel", "partLabel", "big", "v", "head", "left", "right", "total", "who", "where")]
+            seen += [y.get(k) for y in a.get("items", []) if isinstance(y, dict) for k in ("s", "k", "v", "got", "job", "who")]
+            seen += [f"{a['n']:.0f}"] if s["do"] in ("number", "crowd") else []
+            for v in seen:
+                for n in shown_numbers(v) if v not in (None, "") else []:
+                    if not any(abs(n - h) <= .021 * max(n, h) for h in have):
+                        out.append(f"{x['id']}: \"{v}\"")
+    return sorted(set(out))
 
 
 def remember(slug):

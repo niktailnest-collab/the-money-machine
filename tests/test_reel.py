@@ -152,3 +152,12 @@ def test_a_unit_behind_a_whole_number_is_taken_off():
     assert not bad and "post" not in s["a"]
     assert shot("number", dict(pre="$", n=80, post=" billion"), "It was sold for eighty million dollars.")[0]
     assert shot("team", dict(n=1, of=1, label="One man"), "One man did it.")[1]["a"]["of"] == 7
+
+
+def test_the_plans_that_are_there_show_only_proven_figures(monkeypatch):
+    assert X.unproven("base44") == [] and X.unproven("base44", True) == []
+    real = json.load
+    P = json.load(open(os.path.join(ROOT, "episodes", "base44", "reel", "plan.json"), encoding="utf-8"))
+    P["lines"]["F07"][-1]["a"]["plan"] = "12 months"  # (26 Dec 2026: a person's own slip, on screen for five seconds)
+    monkeypatch.setattr(X.json, "load", lambda f: P if f.name.endswith("plan.json") else real(f))
+    assert X.unproven("base44") == ['F07: "12 months"']

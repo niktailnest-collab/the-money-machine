@@ -829,8 +829,8 @@
     "mode": "light",
     "enter": "push",
     "a": {
-     "planLabel": "The bet: $1.5 million a year by the end of 2025",
-     "plan": "12 months",
+     "planLabel": "The bet: $1.5 million a year",
+     "plan": "by the end of 2025",
      "at": "by the end",
      "realAt": "four weeks",
      "realLabel": "What it took",
