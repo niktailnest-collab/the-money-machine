@@ -242,7 +242,7 @@ def start_research(st, slug, deepen=False):
     if v.get("kind") == "tool_short":
         step_cmd("tool_shorts.py", "research", v["name"], slug)
     else:
-        step_cmd("research.py", "dossier", v["name"], v["product"], slug, *(["again" if deepen == "again" else "deepen"] if deepen else []))
+        step_cmd("research.py", "dossier", v["name"], v["product"], slug, *([deepen if isinstance(deepen, str) else "deepen"] if deepen else []))
     commit_push(f"Conductor: research {slug}")
     set_step(v, "research", dispatch("studio_step.yml"))
 
@@ -1026,6 +1026,10 @@ def advance(st, slug):
                 v["note"] = ("sources too weak: " + "; ".join(gaps))[:200]
                 set_step(v, "stopped")
                 next_story(st)
+                return
+            if not v.get("listened") and not any("podcasts.apple.com" in u and "i=" in u for u in r.get("pages") or {}):
+                v["listened"] = True  # before a film is written, whoever talked about it for an hour somewhere has been heard (minutes, when there is nobody)
+                start_research(st, slug, deepen="hear")
                 return
             start_write(st, slug)
             return

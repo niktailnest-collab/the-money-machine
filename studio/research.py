@@ -731,7 +731,11 @@ def dossier(name, product, slug, deepen_gaps=False):
         print(f"[research] once more, rested: {len(pages) - have} new pages", flush=True)
         prog.update(again=True, deepened=False)
         prog.pop("sheets", None)
-    if deepen_gaps and not prog.get("deepened"):
+    if deepen_gaps == "hear":
+        if hear(name, product, pages):
+            prog.pop("sheets", None)
+            json.dump(prog, open(prog_p, "w", encoding="utf-8"), ensure_ascii=False)
+    elif deepen_gaps and not prog.get("deepened"):
         hear(name, product, pages) and prog.pop("sheets", None)
         prev = json.load(open(os.path.join(d, "research.json"))) if os.path.exists(os.path.join(d, "research.json")) else {}
         if deepen(name, product, prev.get("gaps", []), pages):
@@ -789,4 +793,4 @@ if __name__ == "__main__":
         for t in r["topics"]:
             print(f"- {t['name']} ({t['product']}): {t['hook']}")
     else:
-        dossier(*sys.argv[2:5], deepen_gaps=sys.argv[5] if len(sys.argv) > 5 and sys.argv[5] in ("deepen", "again") else False)
+        dossier(*sys.argv[2:5], deepen_gaps=sys.argv[5] if len(sys.argv) > 5 and sys.argv[5] in ("deepen", "again", "hear") else False)
