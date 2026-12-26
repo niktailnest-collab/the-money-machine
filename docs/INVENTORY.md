@@ -25,7 +25,7 @@ Checked by reading the code, the run history of this week, the data files and th
 
 ## Kept, replaced, no longer needed
 - **Kept:** everything up to the recorded narrator, and everything after the finished film.
-- **Replaced (once the owner says yes):** the desk-room picture step, by the story engine.
+- **Replaced for new films (26 Dec 2026, owner's yes):** the desk-room picture step, by the story engine. No film has gone through the live studio with it from start to finish yet.
 - **No longer needed for new films:** the cartoon engine (`engine/`, `studio/screenwriter.py`, `studio/film.py`, about 6,000 lines),
   the lab workflows (`lab_*.yml`, `modern_*.yml`), AI-tool Shorts. Nothing has been removed: that is the owner's decision.
 
