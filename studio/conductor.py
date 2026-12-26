@@ -61,7 +61,7 @@ SITE_DIRTY = {"on": False}  # something new to review: rebuild the website at th
 # the longest a step's run may take (its workflow's own limits): past this + 1 h it is cancelled and retried
 STEP_TIMEOUT_H = {"inspect": 3, "draft": 13, "judge": 6, "write": 6, "thumb_plan": 6, "thumb_paint": 13, "thumb_make": 2,
                   "research": 6, "cast": 13, "paint": 13, "pick": 2, "cut": 6, "upload": 2, "short_upload": 2, "clip": 6,
-                  "doc_write": 6, "doc_prepare": 4, "doc_paint": 13, "doc_cut": 7, "doc_watch": 6, "doc_draft": 13}
+                  "doc_write": 6, "doc_prepare": 4, "doc_paint": 13, "doc_cut": 7, "doc_watch": 6, "doc_draft": 17}
 
 
 # ---------------------------------------------------------------- small helpers
@@ -1359,6 +1359,8 @@ def busy(st):
     """The video the studio is actively making (not one that only waits for the owner), if any. One at a time keeps
     the free GPU and AI quotas for that video."""
     for s_, x in st["videos"].items():
+        if x.get("kind") == "doc_short":  # (a Short goes along beside a film and never keeps one waiting: 26 Dec 2026)
+            continue
         if x.get("step") not in ("done", "stopped", "script_review", "cast_review", "film_review", *POSTING) \
                 and not (x.get("step") == "waiting_retry" and x.get("retry_step") in POSTING) and not x.get("waiting"):
             return s_
@@ -1931,7 +1933,7 @@ def own_shorts_on():
 def keep_shorts_coming(st):
     """Shorts of their own, up to shorts_per_week, beside the films and never in their way: first what was researched already and
     turned out too thin for a film, then stories the search marked as good for a Short. Pauses while 2 wait for the owner."""
-    if not own_shorts_on() or st.get("queue"):
+    if not own_shorts_on() or st.get("queue") or st.get("topics_run"):  # (a search may be about to bring a film: it goes first)
         return
     own = {s_: v for s_, v in st["videos"].items() if v.get("kind") == "doc_short"}
     if any(v.get("step") not in ("done", "stopped", "film_review", *POSTING) for v in own.values()) or sum(v.get("step") == "film_review" for v in own.values()) >= 2:

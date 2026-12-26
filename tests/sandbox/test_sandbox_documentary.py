@@ -250,3 +250,12 @@ def test_a_draft_that_breaks_off_is_finished_online_and_a_missing_graphics_card_
     s = docs.steps_of(SLUG)
     assert v["step"] == "done" and s.count("doc_draft") == 2, s
     assert not any(m.startswith("❌") for m in docs.owner_messages())
+
+
+def test_a_short_never_keeps_a_film_waiting(world):
+    """26 Dec 2026: a Short waiting for the free AI held up the best story the studio had ever found."""
+    world.file("data/settings.json", {**world.settings(), "films_autopilot": True, "own_shorts": True, "look": "story"})
+    world.gaps, world.claims = {"app-b": ["no dated money", "x"]}, {"app-b": claims(25)}
+    world.simulate(300, Scenario(plan={"doc_write": ["quota"], "doc_draft": ["fail"]}), until=lambda w: any(v.get("kind", "long") == "long" and v["step"] not in ("stopped", "research") for v in w.state()["videos"].values()))
+    v = world.state()["videos"]
+    assert v["app-b"]["kind"] == "doc_short" and any(x.get("kind", "long") == "long" and x["step"].startswith("doc_") for x in v.values()), {k: x["step"] for k, x in v.items()}

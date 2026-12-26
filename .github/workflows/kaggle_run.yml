@@ -61,7 +61,14 @@ jobs:
           elif echo "$NOWST" | grep -qE 'has status "?(KernelWorkerStatus\.)?(RUNNING|QUEUED)'; then
             echo "This notebook is already running (a repeated start): waiting for it instead of starting it twice"
           else
-            if ! OUTP=$(kaggle kernels push -p push 2>&1); then
+            # two graphics jobs at once is all Kaggle allows: a third waits here for its turn (it used to give up after two minutes)
+            for i in $(seq 1 60); do
+              OUTP=$(kaggle kernels push -p push 2>&1) && RC=0 || RC=$?
+              echo "$OUTP" | grep -qi "session count" || break
+              echo "$(date +%H:%M) both places taken, waiting"; sleep 300
+            done
+            if echo "$OUTP" | grep -qi "push error"; then RC=1; fi
+            if [ "$RC" != 0 ]; then
               echo "$OUTP"
               if echo "$OUTP" | grep -qiE "quota|limit|exceed"; then  # the weekly free GPU hours are used up
                 printf '{"at": "%s"}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > data/kaggle_quota.json
@@ -71,11 +78,12 @@ jobs:
             fi
             echo "$OUTP"
           fi
+          echo "left=$((338 - SECONDS / 60))" >> $GITHUB_OUTPUT
           echo "slug=$SLUG" >> $GITHUB_OUTPUT
           echo "name=$NAME" >> $GITHUB_OUTPUT
       - name: Wait (stage 1)
         id: wait
-        run: bash .github/kaggle_wait.sh "${{ steps.push.outputs.slug }}" 320
+        run: bash .github/kaggle_wait.sh "${{ steps.push.outputs.slug }}" "${{ steps.push.outputs.left }}"
 
   wait_more:
     needs: start

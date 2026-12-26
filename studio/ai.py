@@ -21,6 +21,7 @@ _live = {}
 # Second opinions (the judge, the newcomer, the stranger): able models of another family than the writer. Until 26 Dec 2026 Google's Gemini
 # judged what Gemini had written, and spent on it the few good questions a day that the writing needs.
 JUDGES = re.compile(r"120b|glm-[5-9]|kimi-k[2-9]|deepseek-v[4-9]|gemma-4-31b|qwen3\.8|intellect-[4-9]")
+BEST_JUDGES = (r"qwen3\.8", r"glm-[5-9]", r"kimi", r"deepseek", r"gemma")  # in this order (studio/exam.py judge)
 OPINIONS = ("judge", "newcomer", "short_check")
 UA = {"User-Agent": "money-machines/1.0", "Content-Type": "application/json"}
 last_sources = []  # [{"title", "url"}] from the last search=True call
@@ -269,7 +270,9 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
         order = [o for o in order if o[0] == "gemini" and "lite" not in o[1]]
     elif strong and job in OPINIONS and not images:
         extra = [(k, m) for k in ("nvidia", "cloudflare") for m in models(k)]
-        order = list(dict.fromkeys([o for o in order + extra if o[0] != "gemini" and JUDGES.search(o[1])] + [o for o in order if o[0] == "gemini" and "lite" not in o[1]]))
+        able = [o for o in order + extra if o[0] != "gemini" and JUDGES.search(o[1])]
+        able.sort(key=lambda o: next((i for i, p in enumerate(BEST_JUDGES) if re.search(p, o[1])), 9))
+        order = list(dict.fromkeys(able + [o for o in order if o[0] == "gemini" and "lite" not in o[1]]))
     elif strong:
         order = [o for o in order if o[0] == "gemini" or "120b" in o[1]]
     if job == "bulk" and not search:  # Flash-Lite first, full Flash last (it's the scarce one)

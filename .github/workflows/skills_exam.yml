@@ -40,6 +40,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           read -r W S < ops/SKILLS_EXAM || true
+          if [ "$W" = "judges" ]; then W=judge; export EACH_JUDGE=1; fi
           if [ "${{ github.event_name }}" = "schedule" ]; then W=all; TELL=--tell; fi
           (date -u; echo "exam: $W $S") > ops/SKILLS_EXAM_RESULT
           if [ "$W" = "write" ]; then

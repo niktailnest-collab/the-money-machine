@@ -48,7 +48,7 @@ LOOPS = {
                            "shows as disabled"),
 }
 STEP_LIMIT_H = {"research": 8, "write": 8, "draft": 15, "judge": 8, "cast": 15, "paint": 15, "pick": 4, "cut": 8,
-                "thumb_plan": 8, "thumb_paint": 15, "thumb_make": 4, "inspect": 5, "upload": 6, "doc_write": 8, "doc_prepare": 6, "doc_paint": 15, "doc_cut": 9, "doc_watch": 8, "doc_draft": 16, "short_wait": 6, "short_upload": 6, "remake": 15}
+                "thumb_plan": 8, "thumb_paint": 15, "thumb_make": 4, "inspect": 5, "upload": 6, "doc_write": 8, "doc_prepare": 6, "doc_paint": 15, "doc_cut": 9, "doc_watch": 8, "doc_draft": 19, "short_wait": 6, "short_upload": 6, "remake": 15}
 YT_STEPS = ("1) On a computer, open console.cloud.google.com > Google Auth Platform > Audience and check the app "
             "is 'In production' (in 'Testing' Google cancels the key every 7 days). "
             "2) Open developers.google.com/oauthplayground, gear icon > 'Use your own OAuth credentials' (the "

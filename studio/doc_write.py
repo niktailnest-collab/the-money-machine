@@ -402,16 +402,23 @@ def marks(r, keys):
 def judge(doc, F):
     """A strict editor who didn't write it, then a newcomer who gets nothing but the words. Real problems with the place to mend, not only marks:
     {"scores", "wrong", "weak": [{"chapter", "why"}], "newcomer", "ok"}"""
-    r = gen(f"""You are the strictest commissioning editor for business documentaries on YouTube. You did not write this and you don't want to be nice. 5 is an average AI-written video, 7 a good human one, 9 the best on the platform.
+    r = gen(f"""You are the strictest commissioning editor for business documentaries on YouTube. You did not write this and you don't want to be nice, only right. 5 is an average AI-written video, 7 a good human one, 9 the best on the platform.
 THE FACTS THE WRITER HAD (the ones he used come first):
 {cited(F, D.lines(doc))}
 
 THE SCRIPT (spoken by one narrator; meant to be told as: {doc.get('approach') or 'the writer did not say'}):
 {spoken(doc)}
 
-Return JSON: {{"hook":0-10 (would a stranger stay after 15 seconds?),"story":0-10 (does it develop, turn and pay off, or is it a list of events?),"clarity":0-10 (could a 15-year-old retell it?),"how":0-10 (do we learn exactly how it was done, and why things happened?),
-"business":0-10 (does the viewer understand how the money comes in, what it costs and what is left, as far as the facts allow?),"honesty":0-10 (are claims, estimates and unknowns told apart from proven facts?),"voice":0-10 (does it sound like a person talking, with changes of pace and feeling, not like an article read aloud?),
-"own":0-10 (is this told in its own way, with real investigation, or could it be any AI-made founder video?),
+HOW TO MARK, 0 to 10. Read everything first. Use the whole scale; good and bad scripts must end up far apart. Short, plain, spoken sentences are a strength, not a weakness.
+- hook: 9 = a true, odd, concrete moment that makes a stranger ask "why?"; 5 = a general statement about a person or a market; 2 = weather, mood, praise or a definition.
+- story: 9 = somebody wants something, things go wrong, each chapter changes something because of the one before, and the end pays off the beginning; 5 = true events in order; 2 = figures and features next to each other.
+- clarity: 9 = a 15-year-old could retell it, who did what and when is never in doubt; 5 = one has to think; 2 = products, years or people get mixed up.
+- how: 9 = we learn exactly what was done, with what, and why it worked or didn't; 5 = we learn what happened; 2 = "he worked hard and it grew".
+- business: 9 = who pays for what, what it costs and what is left, as far as the facts go; 5 = only income; 2 = no idea where money comes from.
+- honesty: 9 = every line stands in the facts, own claims and unknowns are said to be that; 5 = small overstatements; 2 = invented scenes, objects, messages or feelings.
+- voice: 9 = you hear a person talking: contractions, changes of pace, dry humour, a short line after a long one; 5 = a correct report; 2 = scenery and literary mood, adjectives, slogans.
+- own: 9 = told in a way that belongs to this story, with something found out; 5 = the usual founder story, decently done; 2 = could be about anybody.
+Return JSON: {{"hook":0-10,"story":0-10,"clarity":0-10,"how":0-10,"business":0-10,"honesty":0-10,"voice":0-10,"own":0-10,
 "wrong":["A01: the exact words that the facts don't support"],"filler":["ids of lines that only take time or repeat"],"missing":["something important in the facts, or needed by a beginner, that is not told, and in which chapter it belongs"],
 "weak":[{{"chapter":number,"why":"the actual problem and exactly what to change, one or two sentences"}}] (at most 4, the worst first)}}""", best=False, temperature=.2, job="judge")
     by, sc = ai.last_model, marks(r, ("hook", "story", "clarity", "how", "business", "honesty", "voice", "own"))
@@ -462,7 +469,7 @@ def newcomer(doc):
 
 {spoken(doc)}
 
-Be honest about what you did not get. Don't guess from knowledge a normal viewer wouldn't have.
+Listen to the END before you answer. Be honest about what you still did not get then. A question the film itself answers later, or raises on purpose, is not something you were lost at. Don't guess from knowledge a normal viewer wouldn't have.
 Return JSON: {{"what_happened":"the story in two sentences, in your own words","how_the_money_works":"who pays for what and what is left, in your own words, or 'not clear'","lost":["line id: the word or thought that was not explained, or the jump you could not follow"],"bored":["line ids where you would have stopped watching"],"score":0-10 (how well could you follow it and tell it to a friend?)}}""", best=False, temperature=.2, max_tokens=2000, job="newcomer")
     return dict(score=marks(r, ("score",))["score"], lost=[str(x)[:180] for x in r.get("lost") or []][:8], bored=[str(x)[:60] for x in r.get("bored") or []][:6],
                 retold=str(r.get("what_happened") or "")[:400], money=str(r.get("how_the_money_works") or "")[:300], by=ai.last_model)
