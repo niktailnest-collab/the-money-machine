@@ -509,15 +509,18 @@
    "kind": "long",
    "title": "Liam Dunne (ListMint)",
    "history": [
-    "2026-12-26T15:55:36Z research"
+    "2026-12-26T15:55:36Z research",
+    "2026-12-26T16:08:22Z research"
    ],
    "topic_urls": [
     "https://smartlink.ausha.co/discovered-labs/0-to-100-000s-saas-revenue-in-6-months-interview-with-listmint-founder"
    ],
    "step": "research",
-   "since": "2026-12-26T15:55:36Z",
-   "run": 51971432762,
-   "waiting": null
+   "since": "2026-12-26T16:08:22Z",
+   "run": 51972960322,
+   "waiting": null,
+   "deepened": true,
+   "fails": 0
   }
  },
  "offset": 49724904,
