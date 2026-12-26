@@ -1,8 +1,5 @@
-Fri Dec 25 16:05:51 UTC 2026
-mode: check
-own key works; rights: ['youtube', 'yt-analytics.readonly']
-may upload and change videos: True
-belongs to Money & Machines: True
-long uploads: allowed
-videos readable: 5
-direct uploads switched on: False
+Sat Dec 26 11:16:42 UTC 2026
+mode: test
+status: unlisted processed succeeded
+RESULT: direct uploads WORK (the clip stayed unlisted)
+test clip deleted
