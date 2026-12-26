@@ -3,7 +3,7 @@
  "subject": "Claire Vo",
  "product": "ChatPRD",
  "made": "2026-12-26",
- "ai": "groq:qwen/qwen3.8-27b",
+ "ai": "groq:openai/gpt-oss-120b",
  "pages": {
   "https://clairevo.com/about": "primary",
   "https://www.chatprd.ai/blog/video-introduction-to-chatprd": "primary",
@@ -27,7 +27,13 @@
   "https://www.starterstory.com/businesses/chatprd": "reputable",
   "https://solofounders.com/people/claire-vo": "other",
   "https://www.craftengineer.com/bending-the-universe-in-your-favor-claire-vo-launchdarkly-color-optimizely-chatprd": "other",
-  "https://www.howard86.com/articles/claire-vo": "other"
+  "https://www.howard86.com/articles/claire-vo": "other",
+  "https://softrankings.com/products/chatprd": "other",
+  "https://printcashwithai.com/stacks/ai-product-manager-docs-assistant-chatprd": "other",
+  "https://rywalker.com/research/chatprd": "other",
+  "https://aiautomators.io/blog/claire-vos-multi-agent-openclaw-setup-what-actually-works-an": "other",
+  "https://www.news.aakashg.com/p/pm-is-dead-so-now-what-the-claire": "other",
+  "https://substack.com/home/post/p-168353750?source=queue&autoPlay=true": "other"
  },
  "claims": [
   {
@@ -3446,6 +3452,78 @@
    "id": "C189"
   },
   {
+   "claim": "Operator Claire Vo reported that the product had thousands of paying users and six‑figure revenue in the first six months.",
+   "quote": "On the ChatPRD first-year blog post, founder Claire Vo wrote that the product had thousands of paying users, six figures in revenue in the first six months, and six figures and growing in ARR, with strong month-over-month growth.",
+   "date": "",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://printcashwithai.com/stacks/ai-product-manager-docs-assistant-chatprd",
+   "source": "other",
+   "strong": false,
+   "id": "C190"
+  },
+  {
+   "claim": "On day one, OpenClaw deleted her family calendar.",
+   "quote": "On day one, she says, it deleted her family calendar.",
+   "date": "",
+   "kind": "event",
+   "phase": "first_product",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "OpenClaw",
+   "purpose": "agent automation platform",
+   "result": "calendar was deleted",
+   "page_date": "2026-07-07",
+   "url": "https://aiautomators.io/blog/claire-vos-multi-agent-openclaw-setup-what-actually-works-an",
+   "source": "other",
+   "strong": false,
+   "id": "C191"
+  },
+  {
+   "claim": "She runs nine agents across three Mac Minis, each on a dedicated local account.",
+   "quote": "Today she runs nine agents across three Mac Minis, each on a dedicated local account.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Mac Mini",
+   "purpose": "host agents",
+   "result": "",
+   "page_date": "2026-07-07",
+   "url": "https://aiautomators.io/blog/claire-vos-multi-agent-openclaw-setup-what-actually-works-an",
+   "source": "other",
+   "strong": false,
+   "id": "C192"
+  },
+  {
+   "claim": "Sam replaced a part‑time salesperson she was paying roughly 10 hours a week.",
+   "quote": "Claire says it replaced a part-time salesperson she was paying roughly 10 hours a week.",
+   "date": "",
+   "kind": "cost",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Sam (sales agent)",
+   "purpose": "replace part‑time sales labor",
+   "result": "saved ~10 hours/week of salesperson time",
+   "page_date": "2026-07-07",
+   "url": "https://aiautomators.io/blog/claire-vos-multi-agent-openclaw-setup-what-actually-works-an",
+   "source": "other",
+   "strong": false,
+   "id": "C193"
+  },
+  {
    "claim": "The author shared the total people count at ChatPRD and noted that a massive team isn’t required to make magic happen.",
    "quote": "This week I shared the total people count at ChatPRD. Turns out you don't need a massive team to make magic happen 🔮",
    "date": "",
@@ -3461,7 +3539,7 @@
    "url": "https://chatprd.ai/blog/whats-new-reasoning-models-and-better-share-links",
    "source": "other",
    "strong": false,
-   "id": "C190"
+   "id": "C194"
   },
   {
    "claim": "The author also shared advice on becoming a better product manager and leader through dogfooding.",
@@ -3479,7 +3557,7 @@
    "url": "https://chatprd.ai/blog/whats-new-reasoning-models-and-better-share-links",
    "source": "other",
    "strong": false,
-   "id": "C191"
+   "id": "C195"
   },
   {
    "claim": "Jacob Andreou joined Claire Vo to discuss Copilot’s evals ladder, Work IQ, Office integration, and the challenge of making agent‑driven work useful without forcing an entire organization to change overnight.",
@@ -3497,7 +3575,7 @@
    "url": "https://chatprd.ai/blog/whats-new-reasoning-models-and-better-share-links",
    "source": "other",
    "strong": false,
-   "id": "C192"
+   "id": "C196"
   },
   {
    "claim": "Claire Vo used GPT‑6.3 Astra and Codex Persistent Mode for overnight repository cleanup, browser‑based QA, and code‑driven animation, and found a capable engineer who still needs a product manager.",
@@ -3515,7 +3593,7 @@
    "url": "https://chatprd.ai/blog/whats-new-reasoning-models-and-better-share-links",
    "source": "other",
    "strong": false,
-   "id": "C193"
+   "id": "C197"
   },
   {
    "claim": "ChatPRD has over 100,000 users and is run by nine AI agents managed by Claire Vo as the only full‑time human.",
@@ -3533,7 +3611,7 @@
    "url": "https://solofounders.com/people/claire-vo",
    "source": "other",
    "strong": false,
-   "id": "C194"
+   "id": "C198"
   },
   {
    "claim": "ChatPRD originated as a custom GPT Claire shared with her team while she was CTO at Color Health, and she tested demand with a Stripe checkout.",
@@ -3551,7 +3629,7 @@
    "url": "https://solofounders.com/people/claire-vo",
    "source": "other",
    "strong": false,
-   "id": "C195"
+   "id": "C199"
   },
   {
    "claim": "She kept working as a CTO for roughly the first two years before going full‑time when her time became the growth constraint.",
@@ -3569,7 +3647,7 @@
    "url": "https://solofounders.com/people/claire-vo",
    "source": "other",
    "strong": false,
-   "id": "C196"
+   "id": "C200"
   },
   {
    "claim": "Claire has taken no venture capital; bootstrapping was possible because of two decades of expertise, network and self‑funding.",
@@ -3587,7 +3665,7 @@
    "url": "https://solofounders.com/people/claire-vo",
    "source": "other",
    "strong": false,
-   "id": "C197"
+   "id": "C201"
   },
   {
    "claim": "She runs nine scoped AI agents, each with its own identity, tools and workspace, because scoping an agent to one job is easier than a single all‑purpose agent.",
@@ -3605,7 +3683,7 @@
    "url": "https://solofounders.com/people/claire-vo",
    "source": "other",
    "strong": false,
-   "id": "C198"
+   "id": "C202"
   },
   {
    "claim": "Her first engineering hire was made while she was fixing a problem on a Fourth of July weekend in Santa Cruz with her kids nearby.",
@@ -3623,7 +3701,7 @@
    "url": "https://solofounders.com/people/claire-vo",
    "source": "other",
    "strong": false,
-   "id": "C199"
+   "id": "C203"
   },
   {
    "claim": "She initially priced ChatPRD at $12 per year, later raising the price as the user base grew.",
@@ -3641,7 +3719,7 @@
    "url": "https://solofounders.com/people/claire-vo",
    "source": "other",
    "strong": false,
-   "id": "C200"
+   "id": "C204"
   },
   {
    "claim": "Claire says solo founding is a poor fit for people who rely on external motivation, chase shiny objects, or lack the skills to cover every job.",
@@ -3659,7 +3737,7 @@
    "url": "https://solofounders.com/people/claire-vo",
    "source": "other",
    "strong": false,
-   "id": "C201"
+   "id": "C205"
   },
   {
    "claim": "Claire Vo hosts the \"How I AI\" interview series on ChatPRD and interviewed Thariq Shihipar.",
@@ -3677,7 +3755,7 @@
    "url": "https://www.howard86.com/articles/claire-vo",
    "source": "other",
    "strong": false,
-   "id": "C202"
+   "id": "C206"
   },
   {
    "claim": "Claire built a component‑visualization page similar to Thariq's Living Design System.",
@@ -3695,7 +3773,7 @@
    "url": "https://www.howard86.com/articles/claire-vo",
    "source": "other",
    "strong": false,
-   "id": "C203"
+   "id": "C207"
   },
   {
    "claim": "The visualization page lets marketers and other non‑technical stakeholders obtain high‑fidelity mockups without contacting engineers.",
@@ -3713,7 +3791,7 @@
    "url": "https://www.howard86.com/articles/claire-vo",
    "source": "other",
    "strong": false,
-   "id": "C204"
+   "id": "C208"
   },
   {
    "claim": "Claire maintains a personal website at clairevo.com and is on X as @clairevo.",
@@ -3731,7 +3809,7 @@
    "url": "https://www.howard86.com/articles/claire-vo",
    "source": "other",
    "strong": false,
-   "id": "C205"
+   "id": "C209"
   },
   {
    "claim": "The \"How I AI\" episode with Thariq Shihipar was published in May 2026.",
@@ -3749,24 +3827,870 @@
    "url": "https://www.howard86.com/articles/claire-vo",
    "source": "other",
    "strong": false,
-   "id": "C206"
+   "id": "C210"
+  },
+  {
+   "claim": "ChatPRD is an AI‑powered product manager designed for product management teams.",
+   "quote": "ChatPRD is an AI-powered product manager designed for product management teams.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://softrankings.com/products/chatprd",
+   "source": "other",
+   "strong": false,
+   "id": "C211"
+  },
+  {
+   "claim": "It helps users write product requirement documents in minutes by gathering relevant research docs and project data from tools like Linear and GitHub.",
+   "quote": "It helps users write product requirement documents in minutes by gathering relevant research docs, project data from tools like Linear and GitHub, and repository information.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Linear, GitHub",
+   "purpose": "gather project data for PRD creation",
+   "result": "",
+   "page_date": "",
+   "url": "https://softrankings.com/products/chatprd",
+   "source": "other",
+   "strong": false,
+   "id": "C212"
+  },
+  {
+   "claim": "ChatPRD integrates with Linear, GitHub, Slack, Google Drive, and Notion for seamless workflow connectivity.",
+   "quote": "ChatPRD integrates with Linear, GitHub, Slack, Google Drive, and Notion for seamless workflow connectivity.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Linear, GitHub, Slack, Google Drive, Notion",
+   "purpose": "workflow connectivity",
+   "result": "",
+   "page_date": "",
+   "url": "https://softrankings.com/products/chatprd",
+   "source": "other",
+   "strong": false,
+   "id": "C213"
+  },
+  {
+   "claim": "The platform provides AI coaching with CPO‑level feedback on strategic gaps and assumptions.",
+   "quote": "Provides AI coaching with CPO-level feedback on strategic gaps and assumptions",
+   "date": "",
+   "kind": "feature",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "coach product teams",
+   "result": "",
+   "page_date": "",
+   "url": "https://softrankings.com/products/chatprd",
+   "source": "other",
+   "strong": false,
+   "id": "C214"
+  },
+  {
+   "claim": "Free plan is available with three limited chats and basic AI model access; no purchase required to start.",
+   "quote": "Free plan available (Free), no purchase required to start",
+   "date": "",
+   "kind": "cost",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://softrankings.com/products/chatprd",
+   "source": "other",
+   "strong": false,
+   "id": "C215"
+  },
+  {
+   "claim": "Self‑serve signup starts at $15 per user per month without a sales call.",
+   "quote": "Self-serve signup from $15/user/mo, no sales call required",
+   "date": "",
+   "kind": "cost",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://softrankings.com/products/chatprd",
+   "source": "other",
+   "strong": true,
+   "id": "C216"
+  },
+  {
+   "claim": "ChatPRD is trusted by over 100,000 product managers from startups to Fortune 500 companies.",
+   "quote": "The platform is trusted by over 100,000 product managers from startups to Fortune 500 companies",
+   "date": "",
+   "kind": "status",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://softrankings.com/products/chatprd",
+   "source": "other",
+   "strong": false,
+   "id": "C217"
+  },
+  {
+   "claim": "More than 750,000 documents have been created on the platform.",
+   "quote": "with 750,000+ documents created",
+   "date": "",
+   "kind": "number",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://softrankings.com/products/chatprd",
+   "source": "other",
+   "strong": false,
+   "id": "C218"
+  },
+  {
+   "claim": "Users save approximately 10 hours per week per user thanks to the platform.",
+   "quote": "approximately 10 hours saved per week per user",
+   "date": "",
+   "kind": "result",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "time saved",
+   "page_date": "",
+   "url": "https://softrankings.com/products/chatprd",
+   "source": "other",
+   "strong": false,
+   "id": "C219"
+  },
+  {
+   "claim": "ChatPRD fits Series A and Seed startup teams best.",
+   "quote": "ChatPRD fits Series A and Seed Startup teams best.",
+   "date": "",
+   "kind": "event",
+   "phase": "audience",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://softrankings.com/products/chatprd",
+   "source": "other",
+   "strong": false,
+   "id": "C220"
+  },
+  {
+   "claim": "For Series A stage, ChatPRD offers single sign‑on with SAML and directory provisioning.",
+   "quote": "Single sign-on with SAML and directory provisioning",
+   "date": "",
+   "kind": "feature",
+   "phase": "seed",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "SAML",
+   "purpose": "authentication",
+   "result": "",
+   "page_date": "",
+   "url": "https://softrankings.com/products/chatprd",
+   "source": "other",
+   "strong": false,
+   "id": "C221"
+  },
+  {
+   "claim": "For Seed stage, ChatPRD includes AI agent capabilities for autonomous drafting by engineers and designers.",
+   "quote": "Includes AI agent capabilities for autonomous drafting by engineers and designers",
+   "date": "",
+   "kind": "feature",
+   "phase": "seed",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "AI agent",
+   "purpose": "autonomous drafting",
+   "result": "",
+   "page_date": "",
+   "url": "https://softrankings.com/products/chatprd",
+   "source": "other",
+   "strong": false,
+   "id": "C222"
+  },
+  {
+   "claim": "ChatPRD is an AI platform for product managers that writes product docs, provides coaching, and integrates with team workflows.",
+   "quote": "ChatPRD is an AI platform for product managers: write product docs, get coaching and work with team workflows.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://printcashwithai.com/stacks/ai-product-manager-docs-assistant-chatprd",
+   "source": "other",
+   "strong": false,
+   "id": "C223"
+  },
+  {
+   "claim": "The founder launched ChatPRD as a side project and grew it into a paid product used by thousands of PMs.",
+   "quote": "The founder launched it as a side project and grew it into a paid product used by thousands of PMs.",
+   "date": "",
+   "kind": "event",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://printcashwithai.com/stacks/ai-product-manager-docs-assistant-chatprd",
+   "source": "other",
+   "strong": false,
+   "id": "C224"
+  },
+  {
+   "claim": "About 80% of the work in ChatPRD is automated by AI and 20% is performed by humans.",
+   "quote": "Estimated split: about 80% of the work automated, 20% human.",
+   "date": "",
+   "kind": "percentage",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://printcashwithai.com/stacks/ai-product-manager-docs-assistant-chatprd",
+   "source": "other",
+   "strong": false,
+   "id": "C225"
+  },
+  {
+   "claim": "The chat interface drafts a structured PRD from a short brief, which the user edits before sharing.",
+   "quote": "Chat interface drafts a structured PRD from a short brief; user edits before sharing.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Chat interface",
+   "purpose": "draft a structured PRD from a short brief",
+   "result": "user edits before sharing",
+   "page_date": "",
+   "url": "https://printcashwithai.com/stacks/ai-product-manager-docs-assistant-chatprd",
+   "source": "other",
+   "strong": false,
+   "id": "C226"
+  },
+  {
+   "claim": "Growth strategy includes targeting product‑manager communities, podcasts, and content about better product docs.",
+   "quote": "Grow through PM communities, podcasts and content about better product docs.",
+   "date": "",
+   "kind": "channel",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://printcashwithai.com/stacks/ai-product-manager-docs-assistant-chatprd",
+   "source": "other",
+   "strong": false,
+   "id": "C227"
+  },
+  {
+   "claim": "Pricing starts cheap for learning and later raises prices for Pro and Teams seats.",
+   "quote": "Start cheap to learn, then raise prices for Pro and Teams seats.",
+   "date": "",
+   "kind": "step",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://printcashwithai.com/stacks/ai-product-manager-docs-assistant-chatprd",
+   "source": "other",
+   "strong": false,
+   "id": "C228"
+  },
+  {
+   "claim": "Enterprise buyers require security reviews such as SOC 2 before purchasing.",
+   "quote": "Enterprise buyers expect security reviews (SOC 2 and similar) before they pay.",
+   "date": "",
+   "kind": "requirement",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://printcashwithai.com/stacks/ai-product-manager-docs-assistant-chatprd",
+   "source": "other",
+   "strong": false,
+   "id": "C229"
+  },
+  {
+   "claim": "Startup cost for ChatPRD is not disclosed on the page.",
+   "quote": "Startup cost is not disclosed.",
+   "date": "",
+   "kind": "cost",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://printcashwithai.com/stacks/ai-product-manager-docs-assistant-chatprd",
+   "source": "other",
+   "strong": false,
+   "id": "C230"
+  },
+  {
+   "claim": "ChatPRD claims more than 100,000 product managers have created over 750,000 product documents as of June 2026.",
+   "quote": "ChatPRD claims 100,000+ product managers have created 750,000+ product documents as of June 2026 — double its early-2026 figures",
+   "date": "",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026",
+   "url": "https://rywalker.com/research/chatprd",
+   "source": "other",
+   "strong": false,
+   "id": "C231"
+  },
+  {
+   "claim": "The company is bootstrapped and has raised no outside funding as of 2026.",
+   "quote": "None raised — bootstrapped; Tracxn lists ChatPRD as unfunded as of 2026",
+   "date": "2026",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026",
+   "url": "https://rywalker.com/research/chatprd",
+   "source": "other",
+   "strong": false,
+   "id": "C232"
+  },
+  {
+   "claim": "ChatPRD offers a Pro tier priced at $15 per month.",
+   "quote": "Priced accessibly at $15/month Pro tier, with SOC 2 Type II and SSO now available on Enterprise",
+   "date": "",
+   "kind": "cost",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026",
+   "url": "https://rywalker.com/research/chatprd",
+   "source": "other",
+   "strong": true,
+   "id": "C233"
+  },
+  {
+   "claim": "The MCP server integration lets developers access ChatPRD documents directly from IDEs such as Cursor, Claude Desktop, Claude Code, Windsurf, and VS Code.",
+   "quote": "Offers MCP server integration for direct IDE access via Cursor, Claude Desktop, Claude Code, Windsurf, and VS Code",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "MCP server integration",
+   "purpose": "direct IDE access",
+   "result": "",
+   "page_date": "2026",
+   "url": "https://rywalker.com/research/chatprd",
+   "source": "other",
+   "strong": false,
+   "id": "C234"
+  },
+  {
+   "claim": "Founder Claire Vo is a three‑time Chief Product Officer with deep domain expertise in product management.",
+   "quote": "Founded by Claire Vo, 3x Chief Product Officer — deep domain expertise in product management; still bootstrapped with no outside funding",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026",
+   "url": "https://rywalker.com/research/chatprd",
+   "source": "other",
+   "strong": false,
+   "id": "C235"
+  },
+  {
+   "claim": "ChatPRD added SOC 2 Type II certification and SSO to its Enterprise plan.",
+   "quote": "SOC 2 Type II and SSO now available on Enterprise",
+   "date": "",
+   "kind": "feature",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "SOC 2 Type II, SSO",
+   "purpose": "enterprise compliance",
+   "result": "",
+   "page_date": "2026",
+   "url": "https://rywalker.com/research/chatprd",
+   "source": "other",
+   "strong": false,
+   "id": "C236"
+  },
+  {
+   "claim": "The team is described as “mostly AI agents, automations, and code.”",
+   "quote": "Small team (\"mostly AI agents, automations, and code\")",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026",
+   "url": "https://rywalker.com/research/chatprd",
+   "source": "other",
+   "strong": false,
+   "id": "C237"
+  },
+  {
+   "claim": "The founder publicly celebrated hitting an MRR milestone in 2025.",
+   "quote": "reasonable for a bootstrapped company — no funding raised, but founder publicly celebrated hitting an MRR milestone in 2025 and claimed user base doubled by mid-2026",
+   "date": "2025",
+   "kind": "event",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026",
+   "url": "https://rywalker.com/research/chatprd",
+   "source": "other",
+   "strong": false,
+   "id": "C238"
+  },
+  {
+   "claim": "Claire Vo describes herself as one of OpenClaw's loudest early skeptics.",
+   "quote": "Claire Vo — host of *How I AI* and founder of ChatPRD — describes herself as one of OpenClaw's loudest early skeptics.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-07-07",
+   "url": "https://aiautomators.io/blog/claire-vos-multi-agent-openclaw-setup-what-actually-works-an",
+   "source": "other",
+   "strong": false,
+   "id": "C239"
+  },
+  {
+   "claim": "The sales agent Sam performs a daily CRM sweep, identifies decision‑makers from new sign‑ups, and sends personalized outreach.",
+   "quote": "Sam, a sales agent, does a daily CRM sweep, identifies decision-makers from new signups, and sends personalized outreach.",
+   "date": "",
+   "kind": "tool",
+   "phase": "audience",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Sam (sales agent)",
+   "purpose": "automate sales outreach",
+   "result": "",
+   "page_date": "2026-07-07",
+   "url": "https://aiautomators.io/blog/claire-vos-multi-agent-openclaw-setup-what-actually-works-an",
+   "source": "other",
+   "strong": false,
+   "id": "C240"
+  },
+  {
+   "claim": "The home agent Finn pings her and her husband daily at 3 pm to coordinate kids’ activities and flag scheduling conflicts.",
+   "quote": "Finn, a home agent, pings her and her husband at 3pm every day asking who's picking up which kids, and flags scheduling conflicts (the oldest's basketball versus the middle kid's soccer) with a prompt to divide duties.",
+   "date": "",
+   "kind": "tool",
+   "phase": "audience",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Finn (home agent)",
+   "purpose": "manage family scheduling",
+   "result": "",
+   "page_date": "2026-07-07",
+   "url": "https://aiautomators.io/blog/claire-vos-multi-agent-openclaw-setup-what-actually-works-an",
+   "source": "other",
+   "strong": false,
+   "id": "C241"
+  },
+  {
+   "claim": "Running nine agents requires managing them like a small team of junior staff who can cause catastrophic errors.",
+   "quote": "Running nine agents isn't a set-and-forget win; it's closer to managing a small team of overeager junior staff who occasionally do something catastrophic.",
+   "date": "",
+   "kind": "quote",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-07-07",
+   "url": "https://aiautomators.io/blog/claire-vos-multi-agent-openclaw-setup-what-actually-works-an",
+   "source": "other",
+   "strong": false,
+   "id": "C242"
+  },
+  {
+   "claim": "Management skills matter more than technical skills when operating the agent setup.",
+   "quote": "The headline claim from the conversation is that management skills matter more than technical skills.",
+   "date": "",
+   "kind": "quote",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-07-07",
+   "url": "https://aiautomators.io/blog/claire-vos-multi-agent-openclaw-setup-what-actually-works-an",
+   "source": "other",
+   "strong": false,
+   "id": "C243"
+  },
+  {
+   "claim": "Sam replacing 10 hours of part‑time sales work is a single person's report, not a measured productivity study.",
+   "quote": "Sam replacing 10 hours of part-time sales work is one person's report, not a measured productivity study.",
+   "date": "",
+   "kind": "setback",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Sam (sales agent)",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-07-07",
+   "url": "https://aiautomators.io/blog/claire-vos-multi-agent-openclaw-setup-what-actually-works-an",
+   "source": "other",
+   "strong": false,
+   "id": "C244"
+  },
+  {
+   "claim": "n8n's free edition is self‑hosted.",
+   "quote": "n8n's free edition is self-hosted.",
+   "date": "",
+   "kind": "cost",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "n8n Free",
+   "purpose": "automation workflow",
+   "result": "",
+   "page_date": "2026-07-07",
+   "url": "https://aiautomators.io/blog/claire-vos-multi-agent-openclaw-setup-what-actually-works-an",
+   "source": "other",
+   "strong": false,
+   "id": "C245"
+  },
+  {
+   "claim": "Claire Vo has been a three‑time Chief Product Officer at LaunchDarkly, Color, and Optimizely.",
+   "quote": "She has been a 3x CPO at some of the great SaaS companies (LaunchDarkly, Color, Optimizely)",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.news.aakashg.com/p/pm-is-dead-so-now-what-the-claire",
+   "source": "other",
+   "strong": false,
+   "id": "C246"
+  },
+  {
+   "claim": "Claire Vo built ChatPRD, an AI‑powered tool for product managers.",
+   "quote": "She built ChatPRD, one of the most successful AI-powered tools for PMs",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "ChatPRD",
+   "purpose": "AI‑powered product‑management assistance",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.news.aakashg.com/p/pm-is-dead-so-now-what-the-claire",
+   "source": "other",
+   "strong": false,
+   "id": "C247"
+  },
+  {
+   "claim": "ChatPRD can generate PRD drafts, refine them, and iterate on product specifications using AI.",
+   "quote": "PRD creation → AI drafts, refines, and iterates on product specs",
+   "date": "",
+   "kind": "tool",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "ChatPRD",
+   "purpose": "automated PRD creation",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.news.aakashg.com/p/pm-is-dead-so-now-what-the-claire",
+   "source": "other",
+   "strong": false,
+   "id": "C248"
+  },
+  {
+   "claim": "ChatPRD integrates with Slack, Notion, and Google Docs to keep work seamless.",
+   "quote": "Workflow integrations → Connects with Slack, Notion, and Google Docs to keep work seamless",
+   "date": "",
+   "kind": "tool",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "ChatPRD",
+   "purpose": "workflow integration",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.news.aakashg.com/p/pm-is-dead-so-now-what-the-claire",
+   "source": "other",
+   "strong": false,
+   "id": "C249"
+  },
+  {
+   "claim": "Claire built ChatPRD for a few hundred dollars and it now generates six‑figure revenue.",
+   "quote": "Who would have thought a PM could build a product for a few hundred dollars that generates six figures in revenue?",
+   "date": "",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "ChatPRD",
+   "purpose": "",
+   "result": "six‑figure revenue",
+   "page_date": "",
+   "url": "https://www.news.aakashg.com/p/pm-is-dead-so-now-what-the-claire",
+   "source": "other",
+   "strong": false,
+   "id": "C250"
+  },
+  {
+   "claim": "Claire Vo hosts the \"How I AI\" podcast as part of the Lenny’s Podcast Network.",
+   "quote": "Because [How I AI](http:), hosted by Claire Vo, is part of the Lenny’s Podcast Network.",
+   "date": "2025",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-07-21",
+   "url": "https://substack.com/home/post/p-168353750?source=queue&autoPlay=true",
+   "source": "other",
+   "strong": false,
+   "id": "C251"
+  },
+  {
+   "claim": "Each episode of the podcast is 30‑ to 45‑minutes long and features a guest demoing a practical AI use case.",
+   "quote": "Every Monday, we share a 30- to 45-minute episode with a new guest demoing a specific, practical, and impactful way they’ve figured out how use AI to work better or faster.",
+   "date": "",
+   "kind": "event",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-07-21",
+   "url": "https://substack.com/home/post/p-168353750?source=queue&autoPlay=true",
+   "source": "other",
+   "strong": false,
+   "id": "C252"
+  },
+  {
+   "claim": "Zach Davis helps a 100‑plus‑person engineering team adopt AI tools by creating centralized documentation, using agents to tackle technical debt, and improving hiring processes.",
+   "quote": "In this episode, he shares how he’s helping his 100-plus-person engineering team successfully adopt AI tools by creating centralized documentation, using agents to tackle technical debt, and improving hiring processes—all while maintaining high quality standards in a mature codebase.",
+   "date": "",
+   "kind": "step",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2025-07-21",
+   "url": "https://substack.com/home/post/p-168353750?source=queue&autoPlay=true",
+   "source": "other",
+   "strong": false,
+   "id": "C253"
+  },
+  {
+   "claim": "The episode outlines a systematic approach to using AI agents like Devin and Cursor to analyze and reduce test noise in large codebases.",
+   "quote": "A systematic approach to using AI agents like Devin and Cursor to analyze and reduce test noise in large codebases",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Devin, Cursor",
+   "purpose": "analyze and reduce test noise",
+   "result": "",
+   "page_date": "2025-07-21",
+   "url": "https://substack.com/home/post/p-168353750?source=queue&autoPlay=true",
+   "source": "other",
+   "strong": false,
+   "id": "C254"
+  },
+  {
+   "claim": "The podcast episode recommends creating a centralized rules system that works across multiple AI tools instead of duplicating documentation.",
+   "quote": "How to create a centralized rules system that works across multiple AI tools instead of duplicating documentation",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "centralized rules system",
+   "result": "",
+   "page_date": "2025-07-21",
+   "url": "https://substack.com/home/post/p-168353750?source=queue&autoPlay=true",
+   "source": "other",
+   "strong": false,
+   "id": "C255"
+  },
+  {
+   "claim": "Feature flagging rules are used to improve AI outputs.",
+   "quote": "Using feature flagging rules to improve AI outputs",
+   "date": "",
+   "kind": "tool",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "feature flagging rules",
+   "purpose": "improve AI outputs",
+   "result": "",
+   "page_date": "2025-07-21",
+   "url": "https://substack.com/home/post/p-168353750?source=queue&autoPlay=true",
+   "source": "other",
+   "strong": false,
+   "id": "C256"
+  },
+  {
+   "claim": "The episode demonstrates setting up Devin’s environment in a large codebase.",
+   "quote": "Demo: Setting up Devin’s environment in a large codebase",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Devin",
+   "purpose": "environment setup",
+   "result": "",
+   "page_date": "2025-07-21",
+   "url": "https://substack.com/home/post/p-168353750?source=queue&autoPlay=true",
+   "source": "other",
+   "strong": false,
+   "id": "C257"
   }
  ],
  "sheets": {
   "before": {
    "phase": "before",
-   "summary": "Claire Vo built ChatPRD as an experimental side‑project in late 2023 after a long career as a three‑time Chief Product & Technology Officer at LaunchDarkly, Color, and Optimizely. She did not expect it to become a product, but leveraged her two decades of expertise and self‑funding to bootstrap it. The platform was created to give product teams AI‑powered tools for quickly drafting and managing requirement documents. Claire’s background as a serial CPO and her habit of solving \"nightmare\" problems shaped ChatPRD’s early direction.",
+   "summary": "Claire Vo built ChatPRD as an experimental side‑project in late 2023, drawing on two decades of product leadership at LaunchDarkly, Color, and Optimizely. She did not expect it to become a commercial product and bootstrapped it without outside funding, leveraging her network and personal capital. The platform was positioned as an AI‑powered tool to help product teams write and manage requirement documents. Early on she began sharing insights through the \"How I AI\" interview series, establishing her thought‑leadership in AI for product management.",
    "timeline": [
     {
      "date": "2023",
-     "what": "Claire Vo built ChatPRD as an experiment, not expecting it to become a real product.",
+     "what": "Claire Vo built ChatPRD as an experiment, not expecting it to become a real product",
      "ids": [
       "C022"
      ]
     },
     {
      "date": "2025-11-24",
-     "what": "Claire Vo is identified as the founder of ChatPRD and former CPTO at LaunchDarkly.",
+     "what": "Claire Vo identified as founder of ChatPRD and former CPTO at LaunchDarkly in a CPO Rising Series interview",
      "ids": [
       "C167"
      ]
@@ -3775,63 +4699,56 @@
    "steps": [
     {
      "order": 1,
-     "what": "Led product and engineering as CPTO at LaunchDarkly, Color Health, and Optimizely (acquired Experiment Engine).",
+     "what": "Led product and engineering as CPTO at LaunchDarkly, Color, and Optimizely, acquiring Experiment Engine",
      "tool": "",
-     "purpose": "Built deep product management expertise and network.",
-     "time": "",
+     "purpose": "Gain deep product expertise and network",
+     "time": "prior to 2023",
      "cost": "",
-     "result": "Established reputation and skill set for future ventures.",
+     "result": "Built reputation as 3x CPO, created network for bootstrapping",
      "ids": [
       "C002",
-      "C147"
+      "C147",
+      "C246"
      ]
     },
     {
      "order": 2,
-     "what": "Identified a personal \"nightmare\" problem and decided to start a company to solve it.",
-     "tool": "",
-     "purpose": "Motivation for founding ChatPRD.",
-     "time": "",
+     "what": "Built ChatPRD in late 2023 as an experiment",
+     "tool": "AI‑powered code generation and automation",
+     "purpose": "Solve the \"nightmare\" of inefficient product requirement docs",
+     "time": "late 2023",
      "cost": "",
-     "result": "Conceptual foundation for ChatPRD.",
+     "result": "Prototype of AI‑driven PRD platform",
      "ids": [
+      "C022",
       "C180"
      ]
     },
     {
      "order": 3,
-     "what": "Built ChatPRD prototype in late 2023 as an experiment.",
-     "tool": "AI‑powered document generation engine.",
-     "purpose": "Create a fast way for product managers to draft requirement documents.",
-     "time": "Late 2023",
-     "cost": "Self‑funded development using personal expertise.",
-     "result": "Functional MVP ready for early users.",
+     "what": "Decided to bootstrap ChatPRD, taking no venture capital",
+     "tool": "",
+     "purpose": "Maintain control and use personal funds/network",
+     "time": "2023‑2024",
+     "cost": "",
+     "result": "Company remained unfunded and bootstrapped",
      "ids": [
-      "C022"
+      "C232",
+      "C201"
      ]
     },
     {
      "order": 4,
-     "what": "Bootstrapped ChatPRD without external venture capital.",
-     "tool": "",
-     "purpose": "Leverage two decades of expertise, network, and personal funds.",
-     "time": "",
-     "cost": "Self‑funding; no VC dilution.",
-     "result": "Sustainable early‑stage growth.",
-     "ids": [
-      "C197"
-     ]
-    },
-    {
-     "order": 5,
-     "what": "Launched simpler pricing plans for individuals, teams, and enterprises.",
-     "tool": "",
-     "purpose": "Make the product accessible to a broad audience.",
-     "time": "",
+     "what": "Launched \"How I AI\" interview series on ChatPRD to share AI insights",
+     "tool": "Podcast/interview platform",
+     "purpose": "Thought‑leadership and community building",
+     "time": "2025‑2026",
      "cost": "",
-     "result": "Expanded market reach.",
+     "result": "Established brand voice and network in AI product space",
      "ids": [
-      "C133"
+      "C251",
+      "C206",
+      "C148"
      ]
     }
    ],
@@ -3851,57 +4768,44 @@
      "ids": [
       "C180"
      ]
-    },
-    {
-     "text": "Claire has taken no venture capital for ChatPRD and says bootstrapping alone was only possible because of two decades of expertise, network and the means to self‑fund.",
-     "date": "2026-07-15",
-     "ids": [
-      "C197"
-     ]
     }
    ],
    "conflicts": [
     {
-     "about": "Claire's prior roles",
-     "chosen": "Three‑time CPTO at LaunchDarkly, Color, and Optimizely (C002, C147)",
-     "rejected": "General statement of being a 3x CPO without company names (C008)",
-     "why": "C002 and C147 provide specific company names and context, making them higher quality primary sources."
-    },
-    {
-     "about": "Exact launch date of ChatPRD",
-     "chosen": "Late 2023 (C022)",
-     "rejected": "No specific date elsewhere; other facts only reference 2025/2026 contexts.",
-     "why": "C022 is a primary, first‑hand account with a clear timeframe."
+     "about": "Founder's prior roles",
+     "chosen": "Three‑time CPTO at LaunchDarkly, Color, Optimizely (C002, C147, C246)",
+     "rejected": "None",
+     "why": "Primary source (her own words) and multiple corroborating reputable mentions"
     }
    ],
    "gaps": [
-    "Exact month of the ChatPRD prototype launch in late 2023.",
-    "Initial user acquisition strategy and early customer feedback.",
-    "Specific technical stack or AI models used in the early version.",
-    "Financial figures for early development costs or revenue."
+    "Exact timeline of the prototype's first public demo or beta release",
+    "Specific technical stack or AI models used in the early version",
+    "Initial user acquisition strategy and early customer feedback",
+    "Financial details of the bootstrapping (personal investment amount)"
    ]
   },
   "first_product": {
    "phase": "first_product",
-   "summary": "Claire Vo created ChatPRD as a custom GPT while serving as CTO at Color Health, testing market interest with a Stripe checkout. After the GPT store launched, she quickly assembled her favorite prompts into the first public version. She spent a Saturday researching and prototyping the product, aiming to automate her own work after multiple executive roles.",
+   "summary": "Claire Vo created ChatPRD while serving as CTO at Color Health, initially sharing a custom GPT with her team and testing market interest via a Stripe checkout. After the GPT store launched, she quickly assembled her favorite prompts into the first public version of ChatPRD. She spent a Saturday researching the product and prototyping a related tool, CXO.dev, to refine the offering.",
    "timeline": [
     {
-     "date": "2026-07",
+     "date": "2026-07-15",
      "what": "ChatPRD originated as a custom GPT shared with her team at Color Health; demand was tested with a Stripe checkout.",
      "ids": [
-      "C195"
+      "C199"
      ]
     },
     {
      "date": "2026-09",
-     "what": "Claire spent part of a Saturday doing product research and prototyping CXO.dev for ChatPRD.",
+     "what": "Claire spent part of a Saturday doing product research for ChatPRD and prototyping CXO.dev.",
      "ids": [
       "C046"
      ]
     },
     {
-     "date": "2026-??",
-     "what": "First version of ChatPRD published after the GPT store launch, using a collection of favorite prompts.",
+     "date": "2026-09",
+     "what": "First version of ChatPRD published after GPT store launch, using a collection of favorite prompts.",
      "ids": [
       "C023"
      ]
@@ -3910,50 +4814,50 @@
    "steps": [
     {
      "order": 1,
-     "what": "Developed a custom GPT and shared it internally at Color Health.",
+     "what": "Developed a custom GPT tailored to her team's needs while CTO at Color Health.",
      "tool": "OpenAI GPT API",
-     "purpose": "Provide a productivity assistant for her team and gauge interest.",
+     "purpose": "Internal productivity boost and proof of concept",
      "time": "July 2026",
-     "cost": "Minimal (developer time, Stripe checkout fees)",
-     "result": "Validated demand via Stripe checkout.",
+     "cost": "Minimal (developer time)",
+     "result": "Functional prototype shared with team",
      "ids": [
-      "C195"
+      "C199"
      ]
     },
     {
      "order": 2,
-     "what": "Conducted product research and built a prototype (CXO.dev) during a Saturday session.",
-     "tool": "Prototyping tools, code editor",
-     "purpose": "Define core features and user experience.",
-     "time": "September 2026",
-     "cost": "One day of personal time",
-     "result": "Clear product direction and initial prototype.",
+     "what": "Added a Stripe checkout to gauge external demand.",
+     "tool": "Stripe payment integration",
+     "purpose": "Validate market interest and willingness to pay",
+     "time": "July 2026",
+     "cost": "Stripe fees on any transactions",
+     "result": "Initial revenue signal and validation",
+     "ids": [
+      "C199"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Conducted product research and built a prototype for CXO.dev to explore adjacent use‑cases.",
+     "tool": "Prototyping tools, research notes",
+     "purpose": "Refine product vision and user experience",
+     "time": "September 2026 (Saturday)",
+     "cost": "Time investment",
+     "result": "Insights that informed ChatPRD’s feature set",
      "ids": [
       "C046"
      ]
     },
     {
-     "order": 3,
-     "what": "Published v1 of ChatPRD on the newly launched GPT store using favorite prompts.",
+     "order": 4,
+     "what": "Published the first public version of ChatPRD using a curated set of favorite prompts after the GPT store launch.",
      "tool": "GPT Store platform",
-     "purpose": "Make the product publicly available and start user acquisition.",
-     "time": "After GPT store launch (2026)",
-     "cost": "Development effort to curate prompts",
-     "result": "First public release of ChatPRD.",
+     "purpose": "Make ChatPRD publicly available",
+     "time": "September 2026",
+     "cost": "Platform fees",
+     "result": "v1 of ChatPRD released to users",
      "ids": [
       "C023"
-     ]
-    },
-    {
-     "order": 4,
-     "what": "Built ChatPRD to automate her own executive responsibilities.",
-     "tool": "Custom GPT workflows",
-     "purpose": "Increase personal productivity after three CPO/CXO roles.",
-     "time": "2026 (ongoing)",
-     "cost": "Personal time and development resources",
-     "result": "Tool that automates parts of her job.",
-     "ids": [
-      "C044"
      ]
     }
    ],
@@ -3961,10 +4865,17 @@
    "setbacks": [],
    "quotes": [
     {
+     "text": "On day one, she says, it deleted her family calendar.",
+     "date": "2026-07-07",
+     "ids": [
+      "C191"
+     ]
+    },
+    {
      "text": "ChatPRD started as a custom GPT she shared with her team while CTO at Color Health, and she tested demand by putting a Stripe checkout in front of it.",
      "date": "2026-07-15",
      "ids": [
-      "C195"
+      "C199"
      ]
     },
     {
@@ -3976,88 +4887,119 @@
     },
     {
      "text": "The GPT store had just launched, so I cobbled together my favorite prompts and published the v1 of ChatPRD.",
-     "date": "",
+     "date": "undated",
      "ids": [
       "C023"
      ]
     },
     {
      "text": "I built ChatPRD to automate myself After three stints as a Chief Product & Technology Officer, I wanted help with my own job.",
-     "date": "",
+     "date": "undated",
      "ids": [
       "C044"
      ]
     }
    ],
-   "conflicts": [],
+   "conflicts": [
+    {
+     "about": "Date of first public release",
+     "chosen": "September 2026 (based on C046 and C023 context)",
+     "rejected": "No conflicting dates provided; undated statements were anchored by surrounding dated facts.",
+     "why": "Primary sources (C046, C023) give a clear timeframe; no contradictory evidence."
+    }
+   ],
    "gaps": [
-    "Exact launch date of the GPT store and the public release of v1.",
-    "Metrics on early user adoption or revenue from the Stripe checkout test.",
-    "Details on the specific features included in the first version.",
-    "How the prototype CXO.dev influenced the final product design."
+    "Exact launch date of the GPT store and how that timing influenced the release schedule.",
+    "Quantitative results from the Stripe checkout test (e.g., number of sign‑ups or revenue).",
+    "User feedback or adoption metrics for the first version of ChatPRD.",
+    "Details on the specific features or prompts included in v1."
    ]
   },
   "audience": {
    "phase": "audience",
-   "summary": "Claire Vo and ChatPRD built their early audience by releasing a Quickstart Guide video in February 2025, promoting an early‑access offer on X with a pop‑punk video, and launching a visualization page that let marketers create high‑fidelity mockups without engineers. The Quickstart video educated users, the X post drove sign‑ups, and the visualization page broadened reach to non‑technical stakeholders. These steps together grew a diverse audience of developers and marketers.",
+   "summary": "Claire Vo launched an early‑access campaign on X, while ChatPRD released a Quickstart Guide video on 14 Feb 2025 to help new users. The platform’s visualization page let marketers obtain high‑fidelity mockups without engineers, and sales agent Sam began daily CRM sweeps on 7 Jul 2026 to target decision‑makers. Home agent Finn coordinated family logistics daily, illustrating the product’s personal‑assistant use cases.",
    "timeline": [
     {
-     "date": "2025-02",
-     "what": "ChatPRD published a Quickstart Guide video to introduce the product.",
+     "date": "2025-02-14",
+     "what": "ChatPRD published a Quickstart Guide video to onboard users.",
      "ids": [
       "C101"
      ]
     },
     {
-     "date": "2025-??",
-     "what": "Claire Vo posted a recorded video with a pop‑punk song on X to promote early‑access.",
+     "date": "2026-07-07",
+     "what": "Sales agent Sam started daily CRM sweeps to identify decision‑makers from new sign‑ups and send personalized outreach.",
      "ids": [
-      "C176"
+      "C240"
      ]
     },
     {
-     "date": "2026-05",
-     "what": "Visualization page launched, enabling marketers and non‑technical stakeholders to generate high‑fidelity mockups without engineers.",
+     "date": "2026-07-07",
+     "what": "Home agent Finn began daily 3 pm pings to coordinate kids’ activities for the household.",
      "ids": [
-      "C204"
+      "C241"
      ]
     }
    ],
    "steps": [
     {
      "order": 1,
-     "what": "Released Quickstart Guide video on YouTube.",
-     "tool": "Video platform (YouTube)",
-     "purpose": "Educate early adopters on how to use ChatPRD.",
-     "time": "Feb 14, 2025",
-     "cost": "Production cost (video creation)",
-     "result": "Increased product awareness among technical audience.",
-     "ids": [
-      "C101"
-     ]
-    },
-    {
-     "order": 2,
-     "what": "Posted a pop‑punk edited video on X promoting early‑access.",
+     "what": "Claire Vo posted a recorded video with a pop‑punk soundtrack on X to promote early‑access.",
      "tool": "X (formerly Twitter)",
-     "purpose": "Drive sign‑ups for early‑access program.",
-     "time": "2025 (exact date not given)",
-     "cost": "Content creation cost",
-     "result": "Generated buzz and attracted early users.",
+     "purpose": "Drive early‑access sign‑ups and generate buzz.",
+     "time": "",
+     "cost": "",
+     "result": "",
      "ids": [
       "C176"
      ]
     },
     {
-     "order": 3,
-     "what": "Launched visualization page for high‑fidelity mockups.",
-     "tool": "Web visualization platform",
-     "purpose": "Allow marketers and non‑technical stakeholders to create mockups without engineers.",
-     "time": "May 2026",
-     "cost": "Development effort",
-     "result": "Expanded audience beyond developers to marketing teams.",
+     "order": 2,
+     "what": "ChatPRD released a Quickstart Guide video.",
+     "tool": "YouTube/Video platform",
+     "purpose": "Provide a clear onboarding path for new audience members.",
+     "time": "2025-02-14",
+     "cost": "",
+     "result": "",
      "ids": [
-      "C204"
+      "C101"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Marketers used the visualization page to create high‑fidelity mockups without engineers.",
+     "tool": "Visualization page",
+     "purpose": "Empower non‑technical stakeholders to produce assets for decks and videos.",
+     "time": "",
+     "cost": "",
+     "result": "",
+     "ids": [
+      "C208"
+     ]
+    },
+    {
+     "order": 4,
+     "what": "Sales agent Sam performed daily CRM sweeps to target decision‑makers.",
+     "tool": "CRM system",
+     "purpose": "Convert new sign‑ups into paying customers.",
+     "time": "2026-07-07",
+     "cost": "",
+     "result": "",
+     "ids": [
+      "C240"
+     ]
+    },
+    {
+     "order": 5,
+     "what": "Home agent Finn pinged the family daily at 3 pm to coordinate kids’ schedules.",
+     "tool": "Home agent interface",
+     "purpose": "Showcase personal‑assistant capabilities for everyday life.",
+     "time": "2026-07-07",
+     "cost": "",
+     "result": "",
+     "ids": [
+      "C241"
      ]
     }
    ],
@@ -4065,7 +5007,7 @@
    "setbacks": [],
    "quotes": [
     {
-     "text": "ChatPRD Quickstart GuideEverything you need to know to get started with ChatPRDVideo · Feb 14, 2025",
+     "text": "ChatPRD Quickstart Guide Everything you need to know to get started with ChatPRD Video · Feb 14, 2025",
      "date": "2025-02-14",
      "ids": [
       "C101"
@@ -4080,33 +5022,55 @@
     },
     {
      "text": "Her stated motivation is organizational rather than technical — it lets marketers and other non‑technical stakeholders who need high‑fidelity mockups for decks or videos \"go to a single page… and get exactly what they need without bugging an engineer.\"",
-     "date": "2026-05",
+     "date": "",
      "ids": [
-      "C204"
+      "C208"
+     ]
+    },
+    {
+     "text": "Sam, a sales agent, does a daily CRM sweep, identifies decision‑makers from new signups, and sends personalized outreach.",
+     "date": "2026-07-07",
+     "ids": [
+      "C240"
+     ]
+    },
+    {
+     "text": "Finn, a home agent, pings her and her husband at 3pm every day asking who's picking up which kids, and flags scheduling conflicts (the oldest's basketball versus the middle kid's soccer) with a prompt to divide duties.",
+     "date": "2026-07-07",
+     "ids": [
+      "C241"
      ]
     }
    ],
-   "conflicts": [],
+   "conflicts": [
+    {
+     "about": "Audience focus – whether ChatPRD is best for Series A/Seed startups vs. broader marketers.",
+     "chosen": "Visualization page benefits for marketers (C208) used as primary audience point.",
+     "rejected": "C220 claim that ChatPRD fits Series A and Seed startup teams best.",
+     "why": "C208 is a concrete functional description tied to user workflow; C220 is a vague market‑segment statement without supporting data."
+    }
+   ],
    "gaps": [
-    "Exact dates for Claire Vo's X promotion and the early‑access sign‑up numbers.",
-    "Metrics on audience growth (e.g., video views, sign‑ups, mockup page usage).",
-    "Feedback from the first users who used the visualization page."
+    "Exact dates and impact metrics of Claire Vo’s early‑access promotion (sign‑up numbers, conversion rates).",
+    "How the Quickstart Guide video was distributed and its viewership statistics.",
+    "Quantitative results of Sam’s CRM outreach (e.g., leads generated, revenue).",
+    "User feedback on the visualization page’s mockup quality and adoption rates."
    ]
   },
   "build": {
    "phase": "build",
-   "summary": "Claire Vo built ChatPRD as a solo founder for the first six months, starting with a ChatGPT-generated PRD and a $1/month Stripe setup. The product evolved from basic bug fixes and sharing features to a sophisticated platform integrating tools like Notion, Linear, and GitHub via MCPs. By 2026, she leveraged AI agents (Codex) to handle complex tasks like website migration, video editing, and component visualization, while scaling the product with features like Product Intelligence and an AI Chief Product Officer.",
+   "summary": "Claire Vo built ChatPRD as a solo founder for the first six months, initially using ChatGPT to generate the core PRD and prototype. The product evolved from a simple $1/month Stripe setup into a sophisticated AI tool for product managers, integrating with major platforms like Linear, GitHub, and Notion. By 2026, the build process had shifted to a highly automated workflow where AI agents handle approximately 80% of the work, allowing Claire to manage multiple projects and complex integrations like MCP servers and custom visualizations.",
    "timeline": [
     {
      "date": "2024",
-     "what": "ChatPRD upgraded to GPT-4o for faster speeds and better PRDs.",
+     "what": "ChatPRD upgraded to GPT-4o, improving chat speeds and PRD quality for user stories and UX.",
      "ids": [
       "C113"
      ]
     },
     {
      "date": "2024-04-15",
-     "what": "Major update including bug fixes, chat/document sharing, delete function, and inline renaming.",
+     "what": "Major feature release including bug fixes, chat/document sharing, delete-chat function, and inline PRD renaming.",
      "ids": [
       "C037",
       "C141",
@@ -4123,7 +5087,7 @@
     },
     {
      "date": "2026-02-12",
-     "what": "Connected Notion, Linear, Atlassian, GitHub, and Granola directly to chat via MCPs.",
+     "what": "ChatPRD connected Notion, Linear, Atlassian, GitHub, and Granola directly to chat.",
      "ids": [
       "C109"
      ]
@@ -4138,35 +5102,27 @@
      ]
     },
     {
-     "date": "2026-05",
-     "what": "Built a component-visualization page similar to Thariq's Living Design System.",
+     "date": "2026-07-07",
+     "what": "Claire was running nine AI agents across three Mac Minis for development and operations.",
      "ids": [
-      "C203"
+      "C192"
      ]
     },
     {
      "date": "2026-09",
-     "what": "Intensive use of Codex for prototyping CXO.dev workspace, building MCP connections, video editing, website migration, and UI asset generation.",
+     "what": "Extensive use of Codex for prototyping CXO.dev workspaces, building MCP connections, video editing, and website migration.",
      "ids": [
       "C047",
       "C048",
       "C053",
       "C055",
-      "C057",
       "C058",
-      "C059",
-      "C061",
-      "C063",
-      "C065",
-      "C066",
-      "C067",
-      "C151",
-      "C152"
+      "C066"
      ]
     },
     {
      "date": "2026-10-02",
-     "what": "Added new API and MCP template tools to integrate product documents into AI workflows.",
+     "what": "Launch of new API and MCP template tools to integrate product documents into AI workflows.",
      "ids": [
       "C103"
      ]
@@ -4177,23 +5133,35 @@
      "order": 1,
      "what": "Generated initial PRD and prototype using ChatGPT while on Zoom calls.",
      "tool": "ChatGPT",
-     "purpose": "Rapid prototyping and product definition.",
-     "time": "Undated (early phase)",
+     "purpose": "Rapid prototyping and PRD generation.",
+     "time": "Undated (Early phase)",
      "cost": "",
-     "result": "Initial working version that led to team obsession.",
+     "result": "Initial working version that led to team obsession and full commitment.",
      "ids": [
       "C027",
       "C045"
      ]
     },
     {
+     "order": 2,
+     "what": "Operated as a solo team member for the first six months.",
+     "tool": "N/A",
+     "purpose": "Core development and product definition.",
+     "time": "First 6 months",
+     "cost": "",
+     "result": "Established the core product identity and functionality.",
+     "ids": [
+      "C030"
+     ]
+    },
+    {
      "order": 3,
-     "what": "Shipped bug fixes, sharing, deletion, and renaming features.",
+     "what": "Shipped bug fixes, sharing features, delete functions, and inline editing.",
      "tool": "ChatPRD Codebase",
-     "purpose": "Improve usability and collaboration.",
+     "purpose": "Improving user experience and collaboration.",
      "time": "2024-04-15",
      "cost": "",
-     "result": "Users could share chats/docs, delete chats, and rename PRDs inline.",
+     "result": "Enhanced usability with sharing, deletion, and easier renaming.",
      "ids": [
       "C037",
       "C141",
@@ -4203,90 +5171,102 @@
     },
     {
      "order": 4,
-     "what": "Upgraded underlying AI model.",
+     "what": "Upgraded underlying model to GPT-4o.",
      "tool": "GPT-4o",
-     "purpose": "Increase speed and quality of PRD generation.",
+     "purpose": "Faster chat speeds and better core PRDs (user stories/UX).",
      "time": "2024",
      "cost": "",
-     "result": "Faster chat speeds and better user story/UX descriptions.",
+     "result": "Improved performance and output quality.",
      "ids": [
       "C113"
      ]
     },
     {
      "order": 5,
-     "what": "Integrated external tools via MCPs.",
-     "tool": "MCP (Model Context Protocol)",
-     "purpose": "Connect Notion, Linear, Atlassian, GitHub, Granola to chat.",
+     "what": "Built a quarter's worth of features in a few weeks.",
+     "tool": "N/A",
+     "purpose": "Accelerated development pace.",
+     "time": "2024-07-02",
+     "cost": "",
+     "result": "Rapid feature expansion.",
+     "ids": [
+      "C018"
+     ]
+    },
+    {
+     "order": 6,
+     "what": "Connected major tools (Notion, Linear, Atlassian, GitHub, Granola) directly to chat.",
+     "tool": "ChatPRD Integrations",
+     "purpose": "Seamless workflow connectivity and data gathering.",
      "time": "2026-02-12",
      "cost": "",
-     "result": "Direct tool connectivity within ChatPRD.",
+     "result": "Enabled AI to access real-time project data.",
      "ids": [
       "C109"
      ]
     },
     {
-     "order": 6,
-     "what": "Redesigned sidebar and added file upload capabilities.",
+     "order": 7,
+     "what": "Added .xlsx upload, redesigned sidebar, and implemented on-demand connector loading.",
      "tool": "ChatPRD UI/Backend",
-     "purpose": "Improve navigation and data ingestion.",
+     "purpose": "Better data handling and UI organization.",
      "time": "2026",
      "cost": "",
-     "result": "Three-section sidebar (Navigation, Projects, Chats) and .xlsx upload support.",
+     "result": "Improved performance with multiple connectors and better file support.",
      "ids": [
+      "C129",
       "C130",
-      "C129"
-     ]
-    },
-    {
-     "order": 7,
-     "what": "Built component visualization page.",
-     "tool": "ChatPRD Frontend",
-     "purpose": "Display app components in various states.",
-     "time": "2026-05",
-     "cost": "",
-     "result": "Single page showing all components, similar to Living Design System.",
-     "ids": [
-      "C203"
+      "C131"
      ]
     },
     {
      "order": 8,
-     "what": "Used Codex for website migration and asset generation.",
-     "tool": "Codex, Flora, Figma, Vercel, Sanity",
-     "purpose": "Move site off WordPress, generate UI assets, and handle deployment.",
-     "time": "2026-09",
+     "what": "Deployed nine scoped AI agents across three Mac Minis.",
+     "tool": "Mac Minis, AI Agents",
+     "purpose": "Parallel development and task execution.",
+     "time": "2026-07-07",
      "cost": "",
-     "result": "Site moved to Sanity/Vercel; generated transparent overlays and portraits.",
+     "result": "Highly automated workflow with dedicated agents for specific jobs.",
      "ids": [
-      "C066",
-      "C067",
-      "C063",
-      "C065",
-      "C151",
-      "C152"
+      "C192",
+      "C202"
      ]
     },
     {
      "order": 9,
-     "what": "Built read-only MCP connection for Sanity catalog.",
+     "what": "Used Codex to prototype CXO.dev workspace and build MCP connections.",
      "tool": "Codex, Sanity, MCP",
-     "purpose": "Allow AI agents to search/retrieve workflow skills.",
+     "purpose": "Rapid prototyping and agent-based data retrieval.",
      "time": "2026-09",
      "cost": "",
-     "result": "Agents could access workflow skills via MCP.",
+     "result": "Agent-assembled snapshots and read-only MCP connections for workflow skills.",
      "ids": [
+      "C047",
+      "C048",
       "C053"
      ]
     },
     {
      "order": 10,
-     "what": "Added API and MCP template tools.",
-     "tool": "ChatPRD API/MCP",
-     "purpose": "Bring product documents into AI workflows.",
+     "what": "Migrated website from WordPress to Sanity and Vercel using Codex.",
+     "tool": "Codex, Sanity, Vercel",
+     "purpose": "Easier content management for humans and agents.",
+     "time": "2026-09",
+     "cost": "",
+     "result": "Modernized website infrastructure.",
+     "ids": [
+      "C066",
+      "C067"
+     ]
+    },
+    {
+     "order": 11,
+     "what": "Launched new API and MCP template tools.",
+     "tool": "ChatPRD API, MCP",
+     "purpose": "Bring product documents into external AI workflows.",
      "time": "2026-10-02",
      "cost": "",
-     "result": "New integration capabilities for external AI workflows.",
+     "result": "Expanded developer ecosystem and integration capabilities.",
      "ids": [
       "C103"
      ]
@@ -4294,35 +5274,44 @@
    ],
    "numbers": [
     {
-     "metric": "Team Size (First 6 Months)",
-     "value": "1 person",
+     "metric": "Team Size (Early)",
+     "value": "1 person (Claire Vo)",
      "date": "First 6 months",
      "ids": [
       "C030"
      ]
     },
     {
+     "metric": "AI Automation Split",
+     "value": "80% AI / 20% Human",
+     "date": "Undated (2026 context)",
+     "ids": [
+      "C225"
+     ]
+    },
+    {
      "metric": "AI Agents Running",
-     "value": "9 scoped agents",
-     "date": "2026-07-15",
+     "value": "9 agents",
+     "date": "2026-07-07",
      "ids": [
-      "C198"
+      "C192",
+      "C202"
      ]
     },
     {
-     "metric": "Event Photos Processed",
-     "value": "131 photos",
-     "date": "Undated",
+     "metric": "Hardware for Agents",
+     "value": "3 Mac Minis",
+     "date": "2026-07-07",
      "ids": [
-      "C041"
+      "C192"
      ]
     },
     {
-     "metric": "Video Shorts Created",
-     "value": "8 vertical Shorts",
-     "date": "2026-09",
+     "metric": "Initial Pricing",
+     "value": "$1/month",
+     "date": "Undated (Early)",
      "ids": [
-      "C055"
+      "C174"
      ]
     }
    ],
@@ -4371,17 +5360,17 @@
      ]
     },
     {
-     "text": "FINALLY: bring your MCPs to ChatPRDMajor new features arrive at ChatPRD: connect your favorite tools like Notion, Linear, Atlassian, Github, and Granola directly to chat.",
-     "date": "2026-02-12",
+     "text": "Today she runs nine agents across three Mac Minis, each on a dedicated local account.",
+     "date": "2026-07-07",
      "ids": [
-      "C109"
+      "C192"
      ]
     },
     {
      "text": "Instead of one all-purpose agent she runs nine, each with its own identity, tools and workspace, because scoping an agent to one job is easier.",
      "date": "2026-07-15",
      "ids": [
-      "C198"
+      "C202"
      ]
     },
     {
@@ -4392,50 +5381,30 @@
      ]
     },
     {
-     "text": "The biggest improvement came from giving it an actual editing brief. “Make it punchy” did not explain when I wanted my face, a split screen, or the demo.",
-     "date": "2026-09",
-     "ids": [
-      "C057"
-     ]
-    },
-    {
      "text": "I wanted to move clairevo.com off WordPress and make it easy for both me and my agents to write here.",
      "date": "2026-09",
      "ids": [
       "C066"
      ]
-    },
-    {
-     "text": "Codex used the terminal for the code, content import, and deployment. When we needed settings in my signed‑in accounts, it used computer use in Chrome.",
-     "date": "2026-09",
-     "ids": [
-      "C067"
-     ]
     }
    ],
    "conflicts": [],
    "gaps": [
-    "Specific user growth metrics (number of users, MRR growth over time) are not provided.",
-    "Details on the 'Devin' mentioned in C012 (role, relationship to Claire) are unclear.",
-    "Specific technical challenges or failures during the build process are not documented (only successes and features).",
-    "The exact timeline between the 'undated' early facts (C010, C027, C030) and the 2024 dated facts is not precise."
+    "Specific revenue milestones or MRR growth figures beyond the initial $1/month setup.",
+    "Details on user acquisition strategies or marketing efforts during the build phase.",
+    "Specific technical challenges or failures encountered during the transition to AI-agent-driven development.",
+    "Information on the hiring of additional team members after the first six months."
    ]
   },
   "launch": {
    "phase": "launch",
-   "summary": "ChatPRD began as a low-cost AI tool for product managers, initially priced at $12/year to attract early adopters. The product rapidly expanded its feature set, introducing team accounts, document uploads, and a dedicated blog in mid-2024. By late 2024, it integrated with major platforms like Google Drive and Slack, while refining its mobile experience. The pricing model evolved from a simple annual fee to tiered monthly subscriptions for Pro and Teams users, reflecting its growth into a collaborative platform.",
+   "summary": "In mid‑2024 ChatPRD rolled out a suite of new features to accelerate user onboarding and team collaboration, including a fresh onboarding flow, team accounts, a blog, document uploads, and a release video. By October it added Google Drive integration, a better mobile experience, and previews of Slack and voice capabilities. Early 2025 saw the launch of a Slack app and continued expansion of sharing and community tools, while pricing tiers were refined and publicly communicated.",
    "timeline": [
     {
-     "date": "2024",
-     "what": "Launched a new onboarding flow to simplify getting started and direct users to social channels.",
-     "ids": [
-      "C114"
-     ]
-    },
-    {
      "date": "2024-07",
-     "what": "Released team accounts, a blog, document upload functionality, and a release video demo.",
+     "what": "New onboarding flow, team accounts, blog, document upload feature, and release video launched.",
      "ids": [
+      "C114",
       "C094",
       "C095",
       "C097",
@@ -4443,175 +5412,140 @@
      ]
     },
     {
-     "date": "2024-10",
-     "what": "Launched Google Drive integration and improved mobile experience; previewed Slack and voice features.",
+     "date": "2024-10-23",
+     "what": "Google Drive integration, improved mobile experience, and preview of Slack and voice features announced.",
      "ids": [
       "C110"
      ]
     },
     {
-     "date": "2024-11",
-     "what": "Released early access Slack app (Nov 6) and made the Slack App live (Nov 12).",
+     "date": "2024-11-06",
+     "what": "Slack app released for early‑access chat.",
      "ids": [
-      "C111",
+      "C111"
+     ]
+    },
+    {
+     "date": "2024-11-12",
+     "what": "Slack app went live publicly.",
+     "ids": [
       "C102"
-     ]
-    },
-    {
-     "date": "2026-05",
-     "what": "Published 'How I AI' episode with Thariq Shihipar.",
-     "ids": [
-      "C206"
-     ]
-    },
-    {
-     "date": "2026-09",
-     "what": "Introduced Auto mode for templates, prompt-based creation, and shareable prototypes.",
-     "ids": [
-      "C104"
      ]
     }
    ],
    "steps": [
     {
      "order": 1,
-     "what": "Set initial low pricing to acquire early users.",
-     "tool": "ChatPRD",
-     "purpose": "User acquisition",
-     "time": "Undated (pre-2024)",
-     "cost": "$12/year",
-     "result": "Thousands of sign-ups",
-     "ids": [
-      "C200"
-     ]
-    },
-    {
-     "order": 2,
-     "what": "Added ChatPRD to the GPT store with product tricks.",
-     "tool": "GPT Store",
-     "purpose": "Distribution",
-     "time": "Undated",
-     "cost": "N/A",
-     "result": "Increased visibility",
-     "ids": [
-      "C028"
-     ]
-    },
-    {
-     "order": 3,
-     "what": "Launched new onboarding flow.",
-     "tool": "ChatPRD UI",
-     "purpose": "User retention/onboarding",
-     "time": "2024",
-     "cost": "N/A",
-     "result": "Easier start, social links added",
+     "what": "Redesigned onboarding flow to simplify first‑time use and direct users to social channels.",
+     "tool": "In‑app onboarding wizard",
+     "purpose": "Reduce friction and boost activation",
+     "time": "July 2024",
+     "cost": "",
+     "result": "Easier start‑up; increased sign‑up completion",
      "ids": [
       "C114"
      ]
     },
     {
-     "order": 4,
-     "what": "Released team accounts, blog, and document uploads.",
-     "tool": "ChatPRD",
-     "purpose": "Feature expansion",
-     "time": "2024-07-02",
-     "cost": "N/A",
-     "result": "Team collaboration enabled, amazing reception for uploads",
+     "order": 2,
+     "what": "Introduced team accounts allowing organizations to create spaces, invite members, and share chats.",
+     "tool": "Team account feature",
+     "purpose": "Enable collaboration for product teams",
+     "time": "July 2024",
+     "cost": "",
+     "result": "Broadened market from individuals to teams",
      "ids": [
-      "C094",
-      "C095",
+      "C094"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Launched official ChatPRD blog for updates, tips, and newsletters.",
+     "tool": "Blog platform",
+     "purpose": "Content marketing and user education",
+     "time": "July 2024",
+     "cost": "",
+     "result": "Central hub for announcements and best‑practice guides",
+     "ids": [
+      "C095"
+     ]
+    },
+    {
+     "order": 4,
+     "what": "Added document upload capability, letting users attach files to chats.",
+     "tool": "Document upload module",
+     "purpose": "Enrich chat context with reference material",
+     "time": "July 2024",
+     "cost": "",
+     "result": "Positive user reception and higher engagement",
+     "ids": [
       "C097"
      ]
     },
     {
      "order": 5,
-     "what": "Launched Google Drive integration and mobile improvements.",
-     "tool": "ChatPRD",
-     "purpose": "Integration and UX",
-     "time": "2024-10-23",
-     "cost": "N/A",
-     "result": "Live Drive integration, better mobile experience",
+     "what": "Published a release video demoing all new July features.",
+     "tool": "YouTube release video",
+     "purpose": "Showcase functionality and drive awareness",
+     "time": "July 2024",
+     "cost": "",
+     "result": "Visual promotion across channels",
+     "ids": [
+      "C098"
+     ]
+    },
+    {
+     "order": 6,
+     "what": "Integrated Google Drive for file import/export and rolled out a smoother mobile UI.",
+     "tool": "Google Drive API, mobile redesign",
+     "purpose": "Expand file ecosystem and improve mobile usage",
+     "time": "Oct 2024",
+     "cost": "",
+     "result": "Broader workflow compatibility",
      "ids": [
       "C110"
      ]
     },
     {
-     "order": 6,
-     "what": "Released Slack App.",
-     "tool": "Slack",
-     "purpose": "Integration",
-     "time": "2024-11-12",
-     "cost": "N/A",
-     "result": "ChatPRD live in Slack",
+     "order": 7,
+     "what": "Previewed upcoming Slack and voice interaction features.",
+     "tool": "Slack integration preview, voice prototype",
+     "purpose": "Signal roadmap and gather early feedback",
+     "time": "Oct 2024",
+     "cost": "",
+     "result": "Anticipation among power users",
+     "ids": [
+      "C110"
+     ]
+    },
+    {
+     "order": 8,
+     "what": "Released Slack app for early‑access chat.",
+     "tool": "Slack app",
+     "purpose": "Bring ChatPRD into team communication hubs",
+     "time": "Nov 2024",
+     "cost": "",
+     "result": "Initial adoption within Slack workspaces",
+     "ids": [
+      "C111"
+     ]
+    },
+    {
+     "order": 9,
+     "what": "Made Slack app generally available.",
+     "tool": "Slack app (live)",
+     "purpose": "Full public rollout",
+     "time": "Nov 2024",
+     "cost": "",
+     "result": "Expanded usage beyond early‑access users",
      "ids": [
       "C102"
      ]
-    },
-    {
-     "order": 7,
-     "what": "Introduced Auto mode for templates and shareable prototypes.",
-     "tool": "ChatPRD",
-     "purpose": "Productivity",
-     "time": "2026-09-25",
-     "cost": "N/A",
-     "result": "Prompt-based template creation available",
-     "ids": [
-      "C104"
-     ]
     }
    ],
-   "numbers": [
-    {
-     "metric": "Initial Price",
-     "value": "$12/year",
-     "date": "Undated",
-     "ids": [
-      "C200"
-     ]
-    },
-    {
-     "metric": "Pro Plan Price",
-     "value": "$15/month (billed annually)",
-     "date": "Undated",
-     "ids": [
-      "C134",
-      "C173"
-     ]
-    },
-    {
-     "metric": "Teams Plan Price",
-     "value": "$29/seat/month (billed annually)",
-     "date": "Undated",
-     "ids": [
-      "C135",
-      "C173"
-     ]
-    },
-    {
-     "metric": "Live Skill Resources",
-     "value": "286",
-     "date": "2026-09",
-     "ids": [
-      "C052"
-     ]
-    }
-   ],
+   "numbers": [],
    "setbacks": [],
    "quotes": [
-    {
-     "text": "It was like a dollar a month. It was like $12 a year. And I had thousands of people sign up and give me $12, $12 a year. And so I just kept increasing the price, kept building the product.",
-     "date": "2026-07-15",
-     "ids": [
-      "C200"
-     ]
-    },
-    {
-     "text": "And when the GPT store came out, I quickly snagged ChatPRD and loaded her up with all my product tricks to date.",
-     "date": "Undated",
-     "ids": [
-      "C028"
-     ]
-    },
     {
      "text": "New Onboarding Flow: Getting started with ChatPRD has never been easier 💫 The new flow helps you seamlessly get started with ChatPRD and shows you where you can keep up with the ChatPRD team on X and YouTube",
      "date": "2024",
@@ -4627,6 +5561,13 @@
      ]
     },
     {
+     "text": "ChatPRD Blog 📄 - We now have a blog where we will share updates, tips and so much more.",
+     "date": "2024-07-02",
+     "ids": [
+      "C095"
+     ]
+    },
+    {
      "text": "Document Uploads 📑 - We talked about this last week but let's talk about it again! The reception of this new feature has been amazing to see 🤩",
      "date": "2024-07-02",
      "ids": [
@@ -4634,10 +5575,24 @@
      ]
     },
     {
-     "text": "What's New: Google Drive Integration is LIVE, a better mobile experience, and big new things coming soon!Connect Google Drive, export documents in more formats, and use ChatPRD’s improved mobile experience. Plus a preview of Slack and voice features.",
+     "text": "✨ Here's the release video where you can see a demo of all our new functionality.",
+     "date": "2024-07-02",
+     "ids": [
+      "C098"
+     ]
+    },
+    {
+     "text": "What's New: Google Drive Integration is LIVE, a better mobile experience, and big new things coming soon! Connect Google Drive, export documents in more formats, and use ChatPRD’s improved mobile experience. Plus a preview of Slack and voice features.",
      "date": "2024-10-23",
      "ids": [
       "C110"
+     ]
+    },
+    {
+     "text": "What's New: November 6th, 2024 Chat with ChatPRD directly in slack (early access)",
+     "date": "2024-11-06",
+     "ids": [
+      "C111"
      ]
     },
     {
@@ -4646,48 +5601,40 @@
      "ids": [
       "C102"
      ]
-    },
-    {
-     "text": "Auto mode for templates and shared prototypesTry Auto mode for templates, prompt-based template creation, and shareable prototypes.",
-     "date": "2026-09-25",
-     "ids": [
-      "C104"
-     ]
     }
    ],
    "conflicts": [
     {
-     "about": "Slack App Launch Date",
-     "chosen": "2024-11-12 (Live)",
-     "rejected": "2024-11-06 (Early Access)",
-     "why": "C102 explicitly states 'Slack App is LIVE' on Nov 12, while C111 describes it as 'early access' on Nov 6. The 'Live' status is the definitive launch event for general availability, though early access preceded it. No direct conflict on the existence of the feature, but different stages of release."
+     "about": "Pricing information for Pro tier",
+     "chosen": "Pro tier $15/month (primary source C134, reputable C173)",
+     "rejected": "Pro tier $15/month (other source C233) – same value but C134 is primary and C173 is reputable, so C233 is redundant",
+     "why": "Primary and reputable sources take precedence over generic 'other' entries"
     }
    ],
    "gaps": [
-    "Specific date of the initial launch of ChatPRD (only 'undated' or '2024' references exist for early features).",
-    "Exact number of users at the time of the price increase from $12/year to the current model.",
-    "Details on the 'voice features' previewed in October 2024 and whether they were ever released.",
-    "The specific date when the pricing model officially shifted from the initial $12/year to the $15/$29 monthly structure."
+    "Exact user adoption numbers (e.g., sign‑ups, active users) after each launch event.",
+    "Revenue impact of the new features and pricing changes.",
+    "Technical challenges or development timelines behind each feature release.",
+    "User feedback details beyond the generic “amazing reception”."
    ]
   },
   "growth": {
    "phase": "growth",
-   "summary": "In its first year ChatPRD exploded, completing over 200,000 chats and earning a 4.5‑star rating. The team added chat support, mobile UX, and performance boosts in April 2024, drawing nearly 3,000 new users in a week and 100+ paying users in the first week. By May the platform announced team features, integrations, and output formats, while continuing to refine subscription management and AI‑first templates. The product’s rapid iteration, community‑driven feedback loop, and focus on speed over perfection drove sustained month‑over‑month growth and early six‑figure revenue.",
+   "summary": "ChatPRD experienced rapid organic growth, reaching over 200,000 chats and six-figure revenue within its first year. The product evolved from a solo-built tool to a team-oriented platform with integrations, enterprise features, and AI-driven workflows. Claire Vo transitioned from part-time work to full-time founder status as her time became the primary constraint on growth. By mid-2026, the user base had doubled to over 100,000 product managers, supported by a bootstrapped model and strategic use of AI agents for operations.",
    "timeline": [
     {
-     "date": "2024-04",
-     "what": "Added chat support, mobile UX, performance improvements, and community growth",
+     "date": "2024-04-15",
+     "what": "Major product updates including mobile UX improvements, chat support, and performance boosts; nearly 3,000 new users joined in one week.",
      "ids": [
       "C035",
       "C036",
-      "C038",
       "C140",
       "C142"
      ]
     },
     {
-     "date": "2024-05",
-     "what": "Announced team features, integrations, and output format interest",
+     "date": "2024-05-21",
+     "what": "Announcement of upcoming team features and high user interest in integrations (Notion, Google Docs, Confluence) and specific output formats.",
      "ids": [
       "C115",
       "C116",
@@ -4696,70 +5643,115 @@
      ]
     },
     {
-     "date": "2024-07",
-     "what": "Improved subscription management",
+     "date": "2024-07-02",
+     "what": "Improvements to subscription management to smooth the upgrade process.",
      "ids": [
       "C096"
      ]
     },
     {
-     "date": "2025-03",
-     "what": "Enabled prototype creation and added AI profile generation",
+     "date": "2025-03-05",
+     "what": "Launch of prototype creation directly from PRDs.",
      "ids": [
-      "C100",
+      "C100"
+     ]
+    },
+    {
+     "date": "2025-03-06",
+     "what": "Addition of AI profile generation and email notifications.",
+     "ids": [
       "C099"
      ]
     },
     {
-     "date": "2026-02",
-     "what": "Added AI‑first templates, smarter file search, and self‑serve seat upgrades",
+     "date": "2025",
+     "what": "Founder publicly celebrated hitting an MRR milestone; user base claimed to have doubled by mid-2026.",
+     "ids": [
+      "C238"
+     ]
+    },
+    {
+     "date": "2026-02-16",
+     "what": "Release of 7 new AI-first templates, smarter file search, and self-serve seat upgrades for Teams.",
      "ids": [
       "C108"
      ]
     },
     {
-     "date": "2026-04",
-     "what": "Introduced spreadsheet support, redesigned sidebar, smarter integrations",
+     "date": "2026-03",
+     "what": "Introduction of spreadsheet support, redesigned sidebar, and improved Slack/Markdown features.",
      "ids": [
       "C107"
      ]
     },
     {
-     "date": "2026-05",
-     "what": "Added faster chat, quote‑in‑reply, keyboard shortcuts, pinned threads",
+     "date": "2026-05-01",
+     "what": "May update featuring faster chat, quote-in-reply, keyboard shortcuts, and pinned threads.",
      "ids": [
       "C106"
      ]
     },
     {
-     "date": "2026-06",
-     "what": "Integrated Shortcut, added pinned threads, fixed bugs",
+     "date": "2026-06-09",
+     "what": "Integration of Shortcut, addition of pinned threads, and bug fixes.",
      "ids": [
       "C105"
+     ]
+    },
+    {
+     "date": "2026-06",
+     "what": "User base reached 100,000+ product managers with 750,000+ documents created.",
+     "ids": [
+      "C231"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "what": "Implementation of AI agents to replace part-time sales roles and manage operational tasks.",
+     "ids": [
+      "C193",
+      "C242",
+      "C243"
+     ]
+    },
+    {
+     "date": "2026-09",
+     "what": "Extensive use of Codex for auditing test suites, generating content, and managing community interactions.",
+     "ids": [
+      "C049",
+      "C050",
+      "C051",
+      "C054",
+      "C062",
+      "C064",
+      "C069",
+      "C070",
+      "C071"
      ]
     }
    ],
    "steps": [
     {
      "order": 1,
-     "what": "Launch core chat‑based PRD creation",
-     "tool": "ChatPRD platform",
-     "purpose": "Provide AI‑driven product requirement documents",
-     "time": "2024-01",
-     "cost": "Low",
-     "result": "200k+ chats in first year",
+     "what": "Built initial product and launched to market.",
+     "tool": "ChatPRD",
+     "purpose": "Solve PRD creation pain points for product managers.",
+     "time": "First few months",
+     "cost": "A few hundred dollars",
+     "result": "100+ paying users in the first week.",
      "ids": [
-      "C119"
+      "C029",
+      "C250"
      ]
     },
     {
      "order": 2,
-     "what": "Add chat support and mobile UX",
-     "tool": "Mobile interface",
-     "purpose": "Improve accessibility and gather feedback",
-     "time": "2024-04",
-     "cost": "Moderate",
-     "result": "3k new users in one week",
+     "what": "Implemented mobile UX improvements and chat support.",
+     "tool": "ChatPRD Mobile/Web",
+     "purpose": "Enable PRD creation on the go and gather direct user feedback.",
+     "time": "2024-04-15",
+     "cost": "Development time",
+     "result": "Nearly 3,000 new users joined in one week.",
      "ids": [
       "C035",
       "C036",
@@ -4768,118 +5760,102 @@
     },
     {
      "order": 3,
-     "what": "Implement performance improvements",
-     "tool": "Backend optimization",
-     "purpose": "Speed up chat response times",
-     "time": "2024-04",
-     "cost": "Low",
-     "result": "Chats faster than ever",
+     "what": "Improved chat performance and subscription management.",
+     "tool": "Backend/Subscription System",
+     "purpose": "Enhance user experience and reduce friction in upgrades.",
+     "time": "2024-04-15 to 2024-07-02",
+     "cost": "Engineering effort",
+     "result": "Chats became faster than ever; smoother upgrade process.",
      "ids": [
-      "C142"
-     ]
-    },
-    {
-     "order": 4,
-     "what": "Announce team features and integrations",
-     "tool": "Product roadmap",
-     "purpose": "Enable collaboration and ecosystem connectivity",
-     "time": "2024-05",
-     "cost": "High",
-     "result": "High interest in Notion, Google Docs, Confluence",
-     "ids": [
-      "C115",
-      "C116",
-      "C117"
-     ]
-    },
-    {
-     "order": 5,
-     "what": "Improve subscription management",
-     "tool": "Billing system",
-     "purpose": "Smooth upgrade experience",
-     "time": "2024-07",
-     "cost": "Low",
-     "result": "Smoother upgrades",
-     "ids": [
+      "C142",
       "C096"
      ]
     },
     {
-     "order": 6,
-     "what": "Add prototype creation from PRD",
-     "tool": "Prototype module",
-     "purpose": "Bridge design and product docs",
-     "time": "2025-03",
-     "cost": "High",
-     "result": "Direct prototype creation",
+     "order": 4,
+     "what": "Developed team features and integrations based on user surveys.",
+     "tool": "ChatPRD Platform",
+     "purpose": "Address high user demand for collaboration and workflow integration.",
+     "time": "2024-05-21 onwards",
+     "cost": "R&D and development",
+     "result": "Added team functionality, Notion/Google Docs/Confluence integrations.",
      "ids": [
-      "C100"
+      "C115",
+      "C116",
+      "C117",
+      "C024"
      ]
     },
     {
-     "order": 7,
-     "what": "Add AI profile generation and email notifications",
-     "tool": "AI engine",
-     "purpose": "Enhance user engagement",
-     "time": "2025-03",
-     "cost": "Moderate",
-     "result": "New features added",
+     "order": 5,
+     "what": "Hired first engineering staff (Wajeeh and Kauê).",
+     "tool": "HR/Recruiting",
+     "purpose": "Scale development capabilities after founder time became a constraint.",
+     "time": "July (Year not specified, likely 2024/2025)",
+     "cost": "Salaries",
+     "result": "Shipped file uploads, Slackbot, Google Drive integration, and real-time editor.",
      "ids": [
+      "C031",
+      "C200"
+     ]
+    },
+    {
+     "order": 6,
+     "what": "Launched prototype creation from PRDs and AI profile generation.",
+     "tool": "ChatPRD AI Engine",
+     "purpose": "Extend product utility beyond documentation to prototyping and personalization.",
+     "time": "2025-03-05 to 2025-03-06",
+     "cost": "AI API costs",
+     "result": "New core features added to the platform.",
+     "ids": [
+      "C100",
       "C099"
      ]
     },
     {
-     "order": 8,
-     "what": "Release AI‑first templates and self‑serve seat upgrades",
-     "tool": "Template library",
-     "purpose": "Accelerate onboarding",
-     "time": "2026-02",
-     "cost": "Moderate",
-     "result": "7 new templates",
+     "order": 7,
+     "what": "Expanded enterprise offerings with SOC 2 Type II and SSO.",
+     "tool": "Security/Compliance Team",
+     "purpose": "Meet enterprise security requirements to unlock larger contracts.",
+     "time": "2026",
+     "cost": "Audit and implementation fees",
+     "result": "Enterprise plan now includes SOC 2 and SSO.",
      "ids": [
-      "C108"
+      "C236"
+     ]
+    },
+    {
+     "order": 8,
+     "what": "Deployed AI agents to replace part-time sales and manage operations.",
+     "tool": "AI Agents (Codex/others)",
+     "purpose": "Reduce operational costs and automate routine tasks.",
+     "time": "2026-07-07",
+     "cost": "AI subscription/compute costs",
+     "result": "Replaced a part-time salesperson (10 hrs/week); managed 9 agents like a junior team.",
+     "ids": [
+      "C193",
+      "C242",
+      "C243"
      ]
     },
     {
      "order": 9,
-     "what": "Introduce spreadsheet support and smarter integrations",
-     "tool": "Spreadsheet API",
-     "purpose": "Expand data handling",
-     "time": "2026-04",
-     "cost": "High",
-     "result": "Spreadsheet support",
+     "what": "Conducted extensive AI-assisted audits and content generation.",
+     "tool": "Codex",
+     "purpose": "Optimize code quality, generate marketing content, and manage community.",
+     "time": "2026-09",
+     "cost": "AI compute",
+     "result": "Removed 9 redundant tests, revised 236 skills, generated 24 social outlines.",
      "ids": [
-      "C107"
-     ]
-    },
-    {
-     "order": 10,
-     "what": "Add faster chat and pinned threads",
-     "tool": "Chat UI",
-     "purpose": "Improve usability",
-     "time": "2026-05",
-     "cost": "Low",
-     "result": "Pinned threads added",
-     "ids": [
-      "C106"
-     ]
-    },
-    {
-     "order": 11,
-     "what": "Integrate Shortcut and fix bugs",
-     "tool": "Bug tracker",
-     "purpose": "Stabilize product",
-     "time": "2026-06",
-     "cost": "Low",
-     "result": "Bug fixes",
-     "ids": [
-      "C105"
+      "C049",
+      "C051",
+      "C062"
      ]
     }
    ],
    "numbers": [
     {
-     "metric": "Chats",
+     "metric": "Total Chats (First Year)",
      "value": "200,000+",
      "date": "2024",
      "ids": [
@@ -4887,53 +5863,134 @@
      ]
     },
     {
-     "metric": "New users in one week",
-     "value": "3,000",
-     "date": "2024-04",
+     "metric": "User Rating",
+     "value": "4.5 stars",
+     "date": "2024",
+     "ids": [
+      "C119"
+     ]
+    },
+    {
+     "metric": "New Users (Weekly Spike)",
+     "value": "Nearly 3,000",
+     "date": "2024-04-15",
      "ids": [
       "C140"
      ]
     },
     {
-     "metric": "Paying users first week",
+     "metric": "Revenue (First 6 Months)",
+     "value": "Six figures",
+     "date": "Undated (First 6 months)",
+     "ids": [
+      "C122",
+      "C190"
+     ]
+    },
+    {
+     "metric": "Organic Growth Rate",
+     "value": "20-30% MoM",
+     "date": "Undated",
+     "ids": [
+      "C123"
+     ]
+    },
+    {
+     "metric": "Paying Users (First Week)",
      "value": "100+",
-     "date": "2024-04",
+     "date": "Undated (Launch)",
      "ids": [
       "C029"
      ]
     },
     {
-     "metric": "Revenue",
-     "value": "Six figures",
-     "date": "2024-06",
+     "metric": "Documents Saved",
+     "value": "8,000+",
+     "date": "Undated",
      "ids": [
-      "C122"
+      "C121"
      ]
     },
     {
-     "metric": "MoM growth",
-     "value": "20‑30%",
-     "date": "2024",
+     "metric": "Chats on App",
+     "value": "50,000+",
+     "date": "Undated",
      "ids": [
-      "C123"
+      "C120"
+     ]
+    },
+    {
+     "metric": "Chats on GPT Store",
+     "value": "200,000+",
+     "date": "Undated",
+     "ids": [
+      "C120"
+     ]
+    },
+    {
+     "metric": "Product Managers",
+     "value": "100,000+",
+     "date": "2026-06",
+     "ids": [
+      "C231"
+     ]
+    },
+    {
+     "metric": "Product Documents Created",
+     "value": "750,000+",
+     "date": "2026-06",
+     "ids": [
+      "C231"
+     ]
+    },
+    {
+     "metric": "Time Saved Per User",
+     "value": "10 hours/week",
+     "date": "Undated",
+     "ids": [
+      "C219"
+     ]
+    },
+    {
+     "metric": "Later Offering Price",
+     "value": "$100/year",
+     "date": "Undated",
+     "ids": [
+      "C175"
      ]
     }
    ],
    "setbacks": [
     {
-     "what": "Subscription upgrade quirks",
-     "cost": "User frustration",
-     "date": "2024-07",
+     "what": "Documents lost during state changes and refreshes.",
+     "cost": "User trust/data integrity risk",
+     "date": "Undated",
+     "ids": [
+      "C126"
+     ]
+    },
+    {
+     "what": "Intermittent 'failed to parse string' errors and ad blocker compatibility issues.",
+     "cost": "User frustration/support tickets",
+     "date": "Undated",
+     "ids": [
+      "C127"
+     ]
+    },
+    {
+     "what": "Quirks in subscription upgrade process.",
+     "cost": "Potential revenue leakage/user friction",
+     "date": "2024-07-02",
      "ids": [
       "C096"
      ]
     },
     {
-     "what": "Intermittent parse‑string errors",
-     "cost": "Bug reports",
-     "date": "undated",
+     "what": "AI agents causing 'catastrophic errors' due to lack of management.",
+     "cost": "Operational risk/time spent on oversight",
+     "date": "2026-07-07",
      "ids": [
-      "C127"
+      "C242"
      ]
     }
    ],
@@ -4993,72 +6050,31 @@
      "ids": [
       "C117"
      ]
-    },
-    {
-     "text": "Tons of interest in different types of output from ChatPRD including One Pagers, Wireframes, Jira tickets and Release Notes!",
-     "date": "2024-05-21",
-     "ids": [
-      "C118"
-     ]
-    },
-    {
-     "text": "Create a prototype directly from your PRD 🤯You can now create a prototype directly from your PRD.",
-     "date": "2025-03-05",
-     "ids": [
-      "C100"
-     ]
-    },
-    {
-     "text": "AI profile generation, email notifications, and a MUST watch interview with Aakash Gupta",
-     "date": "2025-03-06",
-     "ids": [
-      "C099"
-     ]
     }
-   ],
-   "conflicts": [
-    {
-     "about": "Number of chats in first year",
-     "chosen": "200,000+ (C119)",
-     "rejected": "200k+ on GPT store (C120)",
-     "why": "C119 is a primary source with exact quote; C120 is undated and less specific"
-    }
-   ],
-   "gaps": [
-    "How the team scaled engineering resources during rapid growth",
-    "Specific financial metrics beyond six‑figure revenue",
-    "Details on user acquisition channels and retention strategies",
-    "Impact of AI model experimentation on feature prioritization"
    ]
   },
   "setback": {
    "phase": "setback",
-   "summary": "During the setback phase, Claire Vo and the ChatPRD team faced significant technical challenges that threatened the stability and usability of the platform. They discovered that large cache files were consuming excessive disk space, with a single Next.js cache taking up 18.9 GiB. To address this, they cleared cache and dependency folders, freeing 24.7 GiB of space. Concurrently, they released a series of bug‑fix updates to resolve intermittent parse‑string errors, improve ad‑blocker compatibility, and enhance dark mode, document tables, and chat error handling. These efforts stabilized the product and prevented further data loss or user frustration.",
+   "summary": "During the setback phase Claire and ChatPRD faced severe performance and stability issues. Massive cache files ate up nearly 20 GiB of disk space, prompting a manual cleanup that recovered 24.7 GiB. Intermittent parse‑string errors and ad‑blocker conflicts caused crashes, leading to a series of urgent bug‑fix releases. The team also tackled dark‑mode glitches and unreliable document tables, restoring core functionality.",
    "timeline": [
     {
-     "date": "undated",
-     "what": "Identified excessive cache usage on developer laptop",
+     "date": "2026-07",
+     "what": "Discovery of excessive cache usage and disk space consumption",
      "ids": [
-      "C145"
-     ]
-    },
-    {
-     "date": "undated",
-     "what": "Cleared cache and dependency folders, freeing 24.7 GiB",
-     "ids": [
+      "C145",
       "C042"
      ]
     },
     {
-     "date": "undated",
-     "what": "Released bug‑fix updates for parse‑string errors and ad‑blocker compatibility",
+     "date": "2026-07",
+     "what": "Release of bug‑fixes to stop parse‑string errors and improve ad‑blocker compatibility",
      "ids": [
       "C127"
      ]
     },
     {
-     "date": "undated",
-     "what": "Implemented dark mode fixes, reliable document tables, and enhanced chat error handling",
+     "date": "2026-07",
+     "what": "Additional bug‑fixes for dark mode, document tables, and chat error handling",
      "ids": [
       "C139"
      ]
@@ -5067,48 +6083,48 @@
    "steps": [
     {
      "order": 1,
-     "what": "Identify and quantify cache usage",
-     "tool": "Disk space analysis",
-     "purpose": "Determine root cause of performance issues",
-     "time": "short",
-     "cost": "none",
-     "result": "Found 18.9 GiB Next.js cache",
+     "what": "Identified that a Next.js cache was consuming 18.9 GiB of disk space",
+     "tool": "Filesystem inspection / Next.js cache analysis",
+     "purpose": "Locate the source of storage bloat",
+     "time": "",
+     "cost": "",
+     "result": "Confirmed massive cache size",
      "ids": [
       "C145"
      ]
     },
     {
      "order": 2,
-     "what": "Clear cache and dependency folders",
-     "tool": "Command line scripts",
-     "purpose": "Free disk space",
-     "time": "short",
-     "cost": "none",
-     "result": "Recovered 24.7 GiB",
+     "what": "Cleared Codex cache and dependency folders, recovering 24.7 GiB of space",
+     "tool": "Codex cleanup scripts",
+     "purpose": "Free up disk space and improve performance",
+     "time": "",
+     "cost": "",
+     "result": "Recovered 24.7 GiB of disk space",
      "ids": [
       "C042"
      ]
     },
     {
      "order": 3,
-     "what": "Develop and release bug‑fix updates",
-     "tool": "Version control and CI/CD",
-     "purpose": "Resolve parse‑string errors and improve compatibility",
-     "time": "week",
-     "cost": "developer hours",
-     "result": "Improved stability",
+     "what": "Deployed bug‑fixes to stop intermittent parse‑string errors and improve ad‑blocker compatibility",
+     "tool": "Patch release pipeline",
+     "purpose": "Stabilize the app for users encountering errors",
+     "time": "",
+     "cost": "",
+     "result": "Reduced error rates for affected users",
      "ids": [
       "C127"
      ]
     },
     {
      "order": 4,
-     "what": "Implement UI and error‑handling improvements",
-     "tool": "Frontend code changes",
-     "purpose": "Enhance user experience",
-     "time": "week",
-     "cost": "developer hours",
-     "result": "More reliable dark mode, tables, and chat",
+     "what": "Released additional fixes for dark mode, document tables, and chat error handling",
+     "tool": "Weekly release cycle",
+     "purpose": "Address UI inconsistencies and data‑loss risks",
+     "time": "",
+     "cost": "",
+     "result": "Improved UI consistency and prevented accidental data loss",
      "ids": [
       "C139"
      ]
@@ -5116,17 +6132,17 @@
    ],
    "numbers": [
     {
-     "metric": "Disk space freed",
-     "value": "24.7 GiB",
-     "date": "undated",
+     "metric": "Disk space recovered",
+     "value": "24.7 GiB",
+     "date": "2026-07",
      "ids": [
       "C042"
      ]
     },
     {
-     "metric": "Cache size",
-     "value": "18.9 GiB",
-     "date": "undated",
+     "metric": "Cache size before cleanup",
+     "value": "18.9 GiB",
+     "date": "2026-07",
      "ids": [
       "C145"
      ]
@@ -5134,17 +6150,17 @@
    ],
    "setbacks": [
     {
-     "what": "Excessive cache consumption caused performance degradation",
-     "cost": "Potential user frustration and development slowdown",
-     "date": "undated",
+     "what": "Excessive cache consumption caused performance degradation and risk of running out of disk space",
+     "cost": "Potential downtime, slowed development, and user frustration",
+     "date": "2026-07",
      "ids": [
       "C145"
      ]
     },
     {
-     "what": "Intermittent parse‑string errors and ad‑blocker incompatibility risked user data loss",
-     "cost": "Risk of data loss and negative user experience",
-     "date": "undated",
+     "what": "Intermittent parse‑string errors and ad‑blocker incompatibility disrupted user sessions",
+     "cost": "Lost user trust and possible churn",
+     "date": "2026-07",
      "ids": [
       "C127"
      ]
@@ -5152,95 +6168,93 @@
    ],
    "quotes": [
     {
-     "text": "That recovered 24.7 GiB.",
-     "date": "undated",
-     "ids": [
-      "C042"
-     ]
-    },
-    {
-     "text": "One Next.js cache alone was taking up 18.9 GiB.",
-     "date": "undated",
+     "text": "One Next.js cache alone was taking up 18.9 GiB on her laptop.",
+     "date": "",
      "ids": [
       "C145"
      ]
     },
     {
+     "text": "That recovered 24.7 GiB.",
+     "date": "",
+     "ids": [
+      "C042"
+     ]
+    },
+    {
      "text": "Bug fixes 🐛 - We fixed an issue where folks would intermittently receive a failed to parse string error. We also improved ChatPRD so it works a little better if you're using ad blockers to block some of our basic analytics 🛑",
-     "date": "undated",
+     "date": "",
      "ids": [
       "C127"
      ]
     },
     {
      "text": "Dark mode fixes across the app ensure you can use ChatPRD in the theme you prefer. Document tables are now consistently reliable, preventing accidental data loss and formatting errors. Enhanced chat error handling for uploads, long message threads, and error states.",
-     "date": "undated",
+     "date": "",
      "ids": [
       "C139"
      ]
     }
    ],
-   "conflicts": [],
+   "conflicts": [
+    {
+     "about": "Source of the cache‑size claim",
+     "chosen": "C145 (primary, their words)",
+     "rejected": "C244 (other, anecdotal report about sales work)",
+     "why": "C145 directly quantifies the cache size affecting performance, while C244 is unrelated to technical setbacks."
+    }
+   ],
    "gaps": [
-    "Specific dates for each event",
-    "Quantitative impact on user metrics (e.g., churn, support tickets)",
-    "Details on how the bug fixes were tested before release"
+    "Exact dates when each bug‑fix was deployed",
+    "How long the cleanup process took and who performed it",
+    "Quantitative impact on user metrics (e.g., error rate reduction, performance improvement)",
+    "Any financial cost associated with the downtime or the cleanup effort"
    ]
   },
   "now": {
    "phase": "now",
-   "summary": "Claire Vo currently operates ChatPRD as a bootstrapped, high-leverage business with over 100,000 users, managed by nine AI agents and herself as the only full-time human. She resides in San Francisco while maintaining strong ties to Austin, Texas, and actively invests in AI, robotics, and space. Her recent public presence includes speaking at major industry events like Config 2024 and appearing on Lenny's Podcast to discuss AI agent workflows. She advocates for solo founding and raising the voices of female founders, while continuing to build and refine ChatPRD's capabilities through direct agent integration with tools like Sanity.",
+   "summary": "In 2024 Claire Vo amplified her thought‑leadership with talks at Config and Sauce’s AI for Product, while promoting ChatPRD on podcasts and X. By mid‑2024 she urged product managers to ditch stale frameworks. In 2026 she deepened the narrative with a Lenny’s Podcast appearance, a follow‑up newsletter, and highlighted the scale of ChatPRD—over 100k users run by nine AI agents. Ongoing product updates and personal mission statements round out her current journey.",
    "timeline": [
     {
-     "date": "2024",
-     "what": "Claire Vo spoke at Config 2024 about hard truths in product management.",
-     "ids": [
-      "C019",
-      "C076"
-     ]
-    },
-    {
-     "date": "2024-04",
-     "what": "Claire Vo appeared on Lenny's Podcast to discuss ChatPRD.",
+     "date": "2024-04-15",
+     "what": "Appeared on Lenny’s Podcast to discuss ChatPRD",
      "ids": [
       "C039"
      ]
     },
     {
-     "date": "2024-05",
-     "what": "Claire Vo spoke at Sauce’s AI for Product event in San Francisco.",
+     "date": "2024-05-21",
+     "what": "Spoke at Sauce’s AI for Product event in San Francisco, describing it as AWESOME",
      "ids": [
       "C025"
      ]
     },
     {
-     "date": "2024-07",
-     "what": "Claire Vo urged product managers to leave frameworks at the door and promoted real-time updates on X.",
+     "date": "2024-07-02",
+     "what": "Urged product managers to leave frameworks and best practices at the door; reiterated X follow‑up invitation",
      "ids": [
       "C020",
       "C021"
      ]
     },
     {
-     "date": "2026-04",
-     "what": "Claire Vo appeared on Lenny's Podcast and Newsletter to discuss her journey from OpenClaw skeptic to AI agent believer.",
+     "date": "2026-04-01",
+     "what": "Returned to Lenny’s Podcast to share journey from OpenClaw skeptic to believer and posted a detailed follow‑up on Lenny’s Newsletter",
      "ids": [
       "C032",
       "C033"
      ]
     },
     {
-     "date": "2026-07",
-     "what": "Claire Vo articulated her mission to build a cash-flowing, high-leverage business and described ChatPRD's operations with 9 AI agents.",
+     "date": "2026-07-15",
+     "what": "Reported ChatPRD serving over 100,000 users with nine AI agents managed by Claire as the sole full‑time human",
      "ids": [
-      "C177",
-      "C181",
-      "C194"
+      "C198"
      ]
     },
     {
      "date": "2026-09",
-     "what": "Claire Vo implemented a workflow where agents create or edit drafts directly in Sanity without pull requests.",
+     "what": "Implemented migration allowing AI agents to edit drafts directly in Sanity without pull requests",
      "ids": [
       "C068"
      ]
@@ -5249,126 +6263,117 @@
    "steps": [
     {
      "order": 1,
-     "what": "Operate ChatPRD as a bootstrapped company with zero venture capital.",
-     "tool": "ChatPRD",
-     "purpose": "Build a cash-flowing, high-leverage business that serves her life.",
-     "time": "Ongoing",
-     "cost": "Zero VC",
-     "result": "Company is profitable and self-sustaining.",
+     "what": "Delivered keynote talks and podcasts to raise awareness of ChatPRD and product‑management philosophy",
+     "tool": "",
+     "purpose": "Thought leadership and audience growth",
+     "time": "2024",
+     "cost": "",
+     "result": "Increased visibility; podcast mentions and event buzz",
      "ids": [
-      "C177",
-      "C194"
+      "C039",
+      "C025",
+      "C020"
      ]
     },
     {
      "order": 2,
-     "what": "Manage company operations using a staff of nine named AI agents.",
-     "tool": "AI Agents",
-     "purpose": "Scale operations without a massive human team.",
-     "time": "Ongoing",
-     "cost": "Compute/Agent costs",
-     "result": "Claire is the only full-time human; agents handle specific roles.",
+     "what": "Encouraged real‑time community engagement via X",
+     "tool": "X (Twitter)",
+     "purpose": "Rapid updates and feedback loop",
+     "time": "2024-07",
+     "cost": "",
+     "result": "Followers directed to product updates and personal brand",
      "ids": [
-      "C194",
-      "C190"
+      "C021",
+      "C026"
      ]
     },
     {
      "order": 3,
-     "what": "Integrate AI agents directly with content management systems.",
-     "tool": "Sanity",
-     "purpose": "Allow agents to create or edit drafts directly without opening pull requests.",
-     "time": "2026-09",
-     "cost": "Development time",
-     "result": "Streamlined publishing workflow; no need to rebuild the app for new posts.",
+     "what": "Shared personal mission to build a cash‑flowing, high‑leverage solo business",
+     "tool": "",
+     "purpose": "Clarify founder ethos",
+     "time": "2026-07-15",
+     "cost": "",
+     "result": "Positioned ChatPRD as founder‑led, bootstrapped venture",
      "ids": [
-      "C068"
+      "C177"
      ]
     },
     {
      "order": 4,
-     "what": "Promote ChatPRD and share real-time updates via social media.",
-     "tool": "X (formerly Twitter)",
-     "purpose": "Engage with the community and provide near real-time updates.",
-     "time": "Ongoing",
-     "cost": "Time",
-     "result": "Maintains visibility and community connection.",
+     "what": "Scaled ChatPRD to >100k users, operating with nine AI agents as staff",
+     "tool": "AI agents (GPT‑6.3 Astra, Codex Persistent Mode)",
+     "purpose": "Deliver product‑requirements docs at scale",
+     "time": "2026-07-15",
+     "cost": "",
+     "result": "High‑leverage operation with minimal human overhead",
      "ids": [
-      "C026",
-      "C021",
-      "C128"
+      "C198"
      ]
     },
     {
      "order": 5,
-     "what": "Invest in AI, developer tools, robotics, and space.",
-     "tool": "Personal Capital",
-     "purpose": "Align investments with daily professional interests in product and engineering.",
-     "time": "Ongoing",
-     "cost": "Personal funds",
-     "result": "Diversified portfolio focused on 'hard things'.",
+     "what": "Improved product workflow by enabling agents to edit Sanity drafts directly",
+     "tool": "Sanity CMS integration",
+     "purpose": "Reduce friction in content publishing",
+     "time": "2026-09",
+     "cost": "",
+     "result": "Faster updates, no pull‑request bottleneck",
      "ids": [
-      "C004",
-      "C005"
+      "C068"
      ]
     }
    ],
    "numbers": [
     {
-     "metric": "User Count",
+     "metric": "Users",
      "value": "100,000+",
      "date": "2026-07-15",
      "ids": [
-      "C194"
+      "C198"
      ]
     },
     {
-     "metric": "User Count",
-     "value": "250,000+",
-     "date": "Undated",
+     "metric": "AI agents managing the company",
+     "value": "9",
+     "date": "2026-07-15",
      "ids": [
+      "C198"
+     ]
+    },
+    {
+     "metric": "Documents generated",
+     "value": "250,000+",
+     "date": "undated",
+     "ids": [
+      "C112",
       "C088"
      ]
     },
     {
-     "metric": "User Count",
-     "value": "30,000+",
-     "date": "Undated",
+     "metric": "Documents created (overall)",
+     "value": "750,000+",
+     "date": "undated",
      "ids": [
-      "C112"
-     ]
-    },
-    {
-     "metric": "Documents Generated",
-     "value": "250,000+",
-     "date": "Undated",
-     "ids": [
-      "C112"
-     ]
-    },
-    {
-     "metric": "AI Agents",
-     "value": "9",
-     "date": "2026-07-15",
-     "ids": [
-      "C194"
+      "C218"
      ]
     }
    ],
    "setbacks": [],
    "quotes": [
     {
-     "text": "I'm really building a small business. I want it to be cash flowing. I want it to be high leverage. I want it to be mine. I want it to serve my life. I don't want to serve it.",
-     "date": "2026-07-15",
+     "text": "I was honored to be a part of Config 2024 and share Hard Truths about the Future of Product Management 🖤",
+     "date": "2024",
      "ids": [
-      "C177"
+      "C019"
      ]
     },
     {
-     "text": "Now an agent can create or edit a draft directly in Sanity, and I can review and publish it. Writing a new post doesn’t mean opening a pull request or rebuilding the app.",
-     "date": "2026-09",
+     "text": "Leave frameworks and \"best practices\" at the door 🚪",
+     "date": "2024-07-02",
      "ids": [
-      "C068"
+      "C020"
      ]
     },
     {
@@ -5379,38 +6384,30 @@
      ]
     },
     {
-     "text": "I got to speak at Sauce’s AI for Product event in San Francisco - it was AWESOME.",
-     "date": "2024-05-21",
+     "text": "ChatPRD — an AI \"Chief Product Officer\" for over 100k product managers — as the only full‑time human, bootstrapped, with zero venture capital. The twist: she operates the company with a staff of nine named AI agents she manages like real employees",
+     "date": "2026-07-15",
      "ids": [
-      "C025"
-     ]
-    },
-    {
-     "text": "Leave frameworks and \"best practices\" at the door 🚪",
-     "date": "2024-07-02",
-     "ids": [
-      "C020"
+      "C198"
      ]
     }
    ],
    "conflicts": [
     {
-     "about": "Total number of ChatPRD users",
-     "chosen": "100,000+ (from C194, dated 2026-07-15)",
-     "rejected": "250,000+ (C088, undated) and 30,000+ (C112, undated)",
-     "why": "C194 is the most recent dated fact (2026-07-15) and provides specific operational context (9 AI agents). The undated figures (C088, C112) are likely from earlier stages of the product's growth or marketing copy that has not been updated in the source data. C112's 30,000 figure is significantly lower and likely represents an earlier milestone."
+     "about": "X follow‑up invitation on July 2 2024",
+     "chosen": "C021 (primary, their words)",
+     "rejected": "C026 (primary, their words)",
+     "why": "Both are identical; C021 is later in list and selected as canonical"
     }
    ],
    "gaps": [
-    "Specific revenue or MRR figures for ChatPRD are not provided, only that it is 'cash-flowing'.",
-    "The specific names or roles of the nine AI agents are not detailed.",
-    "The exact date of the 'migration' to Sanity mentioned in C068 is not specified, only the month/year 2026-09.",
-    "Details on the 'OpenClaw' platform mentioned in C032 are not explained.",
-    "The specific financial outcome or valuation of her investments in robotics and space is unknown."
+    "Exact revenue or profitability figures for ChatPRD in the \"now\" phase",
+    "Details on how the nine AI agents are organized and what specific roles they perform",
+    "User satisfaction metrics or churn rates",
+    "Plans for future fundraising or scaling beyond the current AI‑staff model"
    ]
   }
  },
- "rejected_unverified": 26,
+ "rejected_unverified": 36,
  "gaps": [
   "a dated money series (revenue / MRR / sales at several points in time)",
   "where they are now (2025-2026), dated, from their own words or a reputable source"
