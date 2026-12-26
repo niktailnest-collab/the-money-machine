@@ -221,7 +221,9 @@ STORY_SCENES, STORY_MOVES = 12, 5  # about two GPU hours instead of six to ten
 
 def look_of(slug):
     """The look this film was started with (data/state.json), else the one new films get."""
-    for p, get in (("state.json", lambda d: (d.get("videos", {}).get(slug) or {}).get("look")), ("settings.json", lambda d: d.get("look"))):
+    def of(film):
+        return film.get("look") or ("documentary" if any(" doc_" in h for h in film.get("history", [])) else None)
+    for p, get in (("state.json", lambda d: of(d.get("videos", {}).get(slug) or {})), ("settings.json", lambda d: d.get("look"))):
         try:
             r = get(json.load(open(os.path.join(ROOT, "data", p), encoding="utf-8")))
         except (OSError, ValueError):

@@ -161,3 +161,20 @@ def test_the_plans_that_are_there_show_only_proven_figures(monkeypatch):
     P["lines"]["F07"][-1]["a"]["plan"] = "12 months"  # (26 Dec 2026: a person's own slip, on screen for five seconds)
     monkeypatch.setattr(X.json, "load", lambda f: P if f.name.endswith("plan.json") else real(f))
     assert X.unproven("base44") == ['F07: "12 months"']
+
+
+def test_a_film_keeps_the_look_it_began_with(tmp_path, monkeypatch):
+    """26 Dec 2026: film 1 had no look noted; a change of settings would have changed it half way."""
+    from studio import conductor as C, doc_plan as P
+    monkeypatch.setattr(C, "todays_look", lambda: "story")
+    v = dict(kind="long", step="doc_cut", film_tag="film-a-1", history=["2026-12-25T11:03:43Z doc_prepare"])
+    assert C.documentary(v) and v["look"] == "documentary"
+    v = dict(kind="long", step="research", history=["2026-12-27T00:00:00Z research"])
+    assert C.documentary(v) and v["look"] == "story"
+    v = dict(kind="long", step="done", film_tag="film-b-1", history=["2026-12-13T00:00:00Z write"])
+    assert not C.documentary(v) and v["look"] == "cartoon"
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "settings.json").write_text('{"look": "story"}')
+    (tmp_path / "data" / "state.json").write_text(json.dumps(dict(videos=dict(a=dict(history=["x doc_prepare"]), b=dict(history=["x research"])))))
+    monkeypatch.setattr(P, "ROOT", str(tmp_path))
+    assert P.look_of("a") == "documentary" and P.look_of("b") == "story"

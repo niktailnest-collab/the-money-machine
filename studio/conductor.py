@@ -266,17 +266,25 @@ def start_write(st, slug, notes=""):
     set_step(v, "write", dispatch("studio_step.yml"))
 
 
+def todays_look():
+    """The look a film gets that starts now (data/settings.json)."""
+    p = os.path.join(ROOT, "data", "settings.json")
+    return (json.load(open(p)).get("look") if os.path.exists(p) else None) or "cartoon"
+
+
 def documentary(v):
     """Is this film made as a documentary (identity/README.md, studio/doc.py)? The look new films get is data/settings.json
     "look" (owner, 25 Dec 2026: the next 2-3 long films in the new look, then their results decide); a film keeps its own."""
     if v.get("kind", "long") != "long":
         return False
     if "look" not in v:
-        if v.get("film_tag") or v.get("kaggle_tag") or v.get("cast_tag"):  # (a film already made in the earlier look)
+        if any(" doc_" in h for h in v.get("history", [])):  # (begun as a documentary before looks were noted: it stays what it was)
+            v["look"] = "documentary"
+        elif v.get("film_tag") or v.get("kaggle_tag") or v.get("cast_tag"):  # (a film already made in the earlier look)
             v["look"] = "cartoon"
             return False
-        p = os.path.join(ROOT, "data", "settings.json")
-        v["look"] = (json.load(open(p)).get("look") if os.path.exists(p) else None) or "cartoon"
+        else:
+            v["look"] = todays_look()
     return v["look"] in ("documentary", "story")
 
 
@@ -295,6 +303,7 @@ def start_doc(st, slug, step):
     if step == "doc_watch":
         start_kaggle(st, slug, "brain", lines="watch", shots=v["film_tag"])
         return
+    documentary(v)  # (notes the look of a film that has none yet, so that a later change of settings never touches it)
     if step == "doc_paint":
         start_kaggle(st, slug, "doc")
         return
@@ -2191,7 +2200,7 @@ def _adopt_one(st, x):
                       "revoiced", "redone", "pending_shots", "redo_lines", "errors", "error_told"):
                 v.pop(k, None)
             if x.get("fresh"):  # start the film over (e.g. a new drawing style): forget its old outputs
-                v.pop("look", None)  # (today's look)
+                v["look"] = todays_look()
                 for k in ("doc_repaired", "doc_redo", "kaggle_tags", "kaggle_tag", "kaggle_args", "film_tag", "thumbs_tag", "thumb_kaggle_tag",
                           "inspect_round", "inspect_note",
                           "qa_repainted", "music_tried", "need_music", "cast_picks", "cast_tag", "fetch_kernel"):
