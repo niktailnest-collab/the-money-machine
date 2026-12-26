@@ -1,43 +1,224 @@
 {
- "made": "2026-12-25",
+ "made": "2026-12-26",
  "ai": "gemini:gemini-3.6-flash",
  "topics": [
   {
-   "name": "Kenshi Arasaki",
-   "product": "AI-Agent Driven Org (Slack AI Workforce)",
-   "hook": "Kenshi Arasaki scaled a 3-person team to an estimated $80 million run rate in seven months by running nine AI-agent departments coordinated via Slack.",
-   "why": "Detailed in a recent interview with Greg Isenberg, Arasaki shares the exact organizational chart, token budgets, and memory architecture for running an autonomous AI workforce.",
+   "name": "Claire Vo",
+   "product": "ChatPRD",
+   "hook": "How a solo founder scaled an AI Chief Product Officer to over 100,000 users without VC while tackling thousands of dollars in token fraud.",
+   "why": "Vo openly documents running her entire bootstrapped SaaS with nine autonomous AI agents and transparently shares the operational and financial challenges of token abuse.",
    "urls": [
-    "https://moderncreator.app/2026-08-12-greg-isenberg-my-top-secrets-to-running-an-ai-agent-workforce",
-    "https://genaipm.com/wiki/people/greg-isenberg"
-   ]
+    "https://podcasts.apple.com/us/podcast/how-i-fight-token-fraud-as-a-solo-founder/id1809663079?i=1000802264251",
+    "https://podcasts.apple.com/us/podcast/how-a-solo-founder-used-codex-and-chatgpt-to/id1809663079?i=1000783850948",
+    "https://podcasts.apple.com/us/podcast/she-staffed-her-100k-user-startup-with-ai-agents/id1881721449?i=1000776941527",
+    "https://poddtoppen.se/podcast/1719789201/ai-i/she-built-an-ai-product-manager-bringing-in-six-figures-as-a-side-hustle-ep-24-with-claire-vo",
+    "https://theempiremagazine.com/chatprd-claire-vo-ai-agents",
+    "https://solofounders.com/people/claire-vo"
+   ],
+   "talks": 31,
+   "sites": 6,
+   "marks": {
+    "evidence": 9.0,
+    "how": 8.0,
+    "arc": 8.0,
+    "money": 8.0,
+    "fresh": 9.0,
+    "curiosity": 8.0
+   },
+   "format": "both",
+   "score": 8.3,
+   "verdict": "Rich, multi-layered narrative featuring a solo executive building an AI staff while actively battling expensive token fraud.",
+   "worry": "Her high-level executive background at LaunchDarkly may make her success feel unrepeatable to average viewers."
   },
   {
-   "name": "Liam Dunne",
-   "product": "ListMint",
-   "hook": "Liam Dunne built and scaled ListMint from $0 to hundreds of thousands of dollars in SaaS revenue within six months.",
-   "why": "In his podcast interview on Discovered Labs, Dunne walks through the early-stage building process, product validation, and monetization steps for B2B AI SaaS.",
+   "name": "Ryan Carson",
+   "product": "Untangle",
+   "hook": "What happened when a solo founder spent $20,000 in one month on the autonomous AI engineer Devin to build his legal tech SaaS.",
+   "why": "Carson provides an unusually transparent cost breakdown and realistic developer perspective on using frontier coding agents to ship software fast.",
    "urls": [
-    "https://smartlink.ausha.co/discovered-labs/0-to-100-000s-saas-revenue-in-6-months-interview-with-listmint-founder"
-   ]
+    "https://podcasts.apple.com/us/podcast/i-spent-%2420-000-on-devin-in-a-month-heres-what-i/id1809663079?i=1000785533030",
+    "AgenticArtists",
+    "https://pocketcasts.com/podcast/the-startup-ideas-podcast/0ee144c0-205a-013a-d5de-0acc26574db2/most-valuable-skill-of-2026-managing-ai-agents/bb8e484c-68e6-4a43-90de-d5e1f569bb6d",
+    "https://x.com/ryancarson/status/2097379625152201212",
+    "https://www.ai.joaoqueiros.com/blog/manage-ai-agent-teams-cloud-software-factory-ryan-carson",
+    "AI Engineer"
+   ],
+   "talks": 6,
+   "sites": 8,
+   "marks": {
+    "evidence": 8.0,
+    "how": 9.0,
+    "arc": 7.0,
+    "money": 7.0,
+    "fresh": 8.0,
+    "curiosity": 8.0
+   },
+   "format": "both",
+   "score": 7.8,
+   "verdict": "Extremely detailed technical execution on replacing traditional engineering teams with autonomous AI coders like Devin.",
+   "worry": "He has a polarizing public reputation and Untangle's actual software usage metrics remain undisclosed."
   },
   {
-   "name": "Harish Mandadi",
-   "product": "AiFA Labs",
-   "hook": "Harish Mandadi identified enterprise workflow inefficiencies during SAP implementations and built AiFA Labs into a $1.04M per year AI software business.",
-   "why": "Documented on Starter Story, Mandadi details how leveraging domain expertise and AI automation allowed him to build a bootstrapped, highly profitable enterprise SaaS.",
+   "name": "George Georgiadis",
+   "product": "Happierleads",
+   "hook": "From working on a Greek farm to bootstrapping a B2B SaaS to $2.1M ARR using AI agents.",
+   "why": "His story provides a concrete, bootstrapped roadmap of how a solo founder leveraged AI workflows to acquire over 4,000 paying B2B customers.",
    "urls": [
-    "https://www.starterstory.com/ideas/ai-saas-business/success-stories"
-   ]
+    "https://podcasts.apple.com/us/podcast/how-a-solo-founder-bootstrapped-a-b2b-saas-to-%242-1/id1277584354?i=1000804121227",
+    "Solo SaaS Founder, $2M ARR",
+    "https://www.youtube.com/watch?v=Gjho9pxTe-4",
+    "https://www.starterstory.com/businesses/happierleads/sources",
+    "AgenticArtists",
+    "B2B Website Visitor ID on Instagram: \"No team. No investors. No co-founder. $2M a year. 🤯 "
+   ],
+   "talks": 1,
+   "sites": 7,
+   "marks": {
+    "evidence": 7.0,
+    "how": 6.0,
+    "arc": 8.0,
+    "money": 8.0,
+    "fresh": 8.0,
+    "curiosity": 9.0
+   },
+   "format": "film",
+   "score": 7.6,
+   "verdict": "Compelling contrast from Greek farm hand stuck at $50k ARR for 5 years to $2M+ solo founder using AI agents.",
+   "worry": "Discrepancies in reported ARR across self-reported interviews signal potential metric inflation."
   },
   {
-   "name": "Kevin Rose",
-   "product": "Personal AI News Aggregator (Techmeme Clone)",
-   "hook": "Kevin Rose built an automated personal news curation app from scratch using RSS feeds, vector clusters, and AI tools.",
-   "why": "In a hands-on screen-sharing workflow breakdown with Greg Isenberg, Rose details every step of his pipeline and how solo founders can leverage modern AI tools to build complex personal applications.",
+   "name": "Daniel Quiroga",
+   "product": "Punku.ai",
+   "hook": "When new anti-spam rules killed his outbound AI startup, this founder pivoted to agentic workflows for tourism and retained every single client.",
+   "why": "It illustrates a relatable founder struggle, an agile product pivot, and practical pricing strategies around high-retention AI agent services.",
    "urls": [
-    "https://moderncreator.app/2026-06-15-greg-isenberg-how-a-tj-maxx-cashier-built-a-200k-app-with-ai"
-   ]
+    "https://podcasts.apple.com/us/podcast/inside-the-successful-pivot-that-revolutionized-his/id1673963894?i=1000800694665",
+    "https://podcasts.apple.com/us/podcast/how-to-improve-visibility-in-ai-search-with-ane-wiese/id1673963894?l=ko",
+    "https://podcasts.apple.com/us/podcast/saas-unbound/id1673963894?l=zh-Hans-CN",
+    "https://go.saas.group/saas.unbound.apple",
+    "Daniel Quiroga, Punku.ai · saas.group",
+    "Daniel Quiroga, Punku.ai"
+   ],
+   "talks": 1,
+   "sites": 6,
+   "marks": {
+    "evidence": 7.0,
+    "how": 7.0,
+    "arc": 9.0,
+    "money": 5.0,
+    "fresh": 8.0,
+    "curiosity": 7.0
+   },
+   "format": "film",
+   "score": 7.1,
+   "verdict": "A classic external-crisis story where anti-spam policy changes forced a complete pivot to museum and tourism AI agents.",
+   "worry": "Lacks specific, verifiable revenue milestones during and after the transition."
+  },
+  {
+   "name": "Yana Welinder",
+   "product": "Yana Bana",
+   "hook": "How a solo non-technical founder used ChatGPT and Codex as her technical co-founder to build a live, Stripe-enabled product.",
+   "why": "She breaks down the exact toolchain and prompts used to turn sketches and ideas into functional commerce workflows without hiring engineers.",
+   "urls": [
+    "https://podcasts.apple.com/us/podcast/how-a-solo-founder-used-codex-and-chatgpt-to/id1809663079?i=1000783850948",
+    "https://x.com/yanabana/status/2036635468419547568",
+    "SuperX",
+    "https://podcasters.spotify.com/pod/show/brett49/episodes/Yana-Welinder--CEO-and-Founder-of-Kraftful-Over-3-Million-Raised-to-Help-Product-Builders-Create-Better-Products-and-Communities-e3d65qu",
+    "How I AI",
+    "Yana Welinder"
+   ],
+   "talks": 1,
+   "sites": 6,
+   "marks": {
+    "evidence": 7.0,
+    "how": 9.0,
+    "arc": 7.0,
+    "money": 4.0,
+    "fresh": 8.0,
+    "curiosity": 8.0
+   },
+   "format": "both",
+   "score": 7.1,
+   "verdict": "Fascinating granular workflow showing how a non-technical founder used AI from raw sketches to 3D printing CAD and live sales.",
+   "worry": "It risks coming across as a viral side-project experiment rather than a durable commercial business."
+  },
+  {
+   "name": "Siva Surendra",
+   "product": "Lyzr",
+   "hook": "How an AI agent company went from $0 in revenue to $12M ARR in 18 months while maintaining 95% gross margins.",
+   "why": "Surendra shares hard revenue metrics, aggressive ARR expansion timelines, and the unit economics of enterprise-grade AI agents.",
+   "urls": [
+    "https://podcasts.apple.com/us/podcast/fastest-growing-ai-company-ever-ceo-reveals-revenue/id1023761733?i=1000799592913",
+    "https://podcasts.apple.com/us/podcast/how-to-build-a-$4-5m-revenue-company-with-0-full/id1023761733?l=ar",
+    "https://podcasts.apple.com/us/podcast/fastest-growing-ai-company-ever-ceo-reveals-revenue/id1023761733?i=1000799592913&l=ko",
+    "Wave AI Podcast Notes"
+   ],
+   "talks": 1,
+   "sites": 2,
+   "marks": {
+    "evidence": 5.0,
+    "how": 3.0,
+    "arc": 5.0,
+    "money": 6.0,
+    "fresh": 8.0,
+    "curiosity": 6.0
+   },
+   "format": "short",
+   "score": 5.2,
+   "verdict": "Extremely rapid $0 to $12M ARR growth trajectory makes a punchy short if true, but lacks film depth.",
+   "worry": "The claims of 95% gross margin and $12M ARR in 18 months rely entirely on a single podcast appearance."
+  },
+  {
+   "name": "Bryan McAnulty",
+   "product": "Heights Platform",
+   "hook": "How a bootstrapped platform serving over 10,000 creators offloaded critical operations to AI to outcompete venture-backed giants.",
+   "why": "McAnulty details how lean SaaS businesses can maintain profitability and compete against massive incumbents by systemizing AI execution.",
+   "urls": [
+    "https://podcasts.apple.com/us/podcast/bryan-mcanulty-competing-with-giants-without-their/id1340548096?i=1000807406087",
+    "https://www.heightsplatform.com/the-creators-adventure/11-the-art-of-interviewing-with-mixergy-founder-andrew-warner",
+    "https://aipressroom.com/bryan-mcanulty-heights-interview",
+    "https://www.heightsplatform.com/the-creators-adventure/171-how-sean-weisbrot-generated-100m-through-networking",
+    "https://bryanmcanulty.com",
+    "https://www.heightsplatform.com/the-creators-adventure/98-noah-kagan-s-secrets-to-a-1m-business-in-one-weekend"
+   ],
+   "talks": 17,
+   "sites": 4,
+   "marks": {
+    "evidence": 5.0,
+    "how": 4.0,
+    "arc": 4.0,
+    "money": 3.0,
+    "fresh": 6.0,
+    "curiosity": 3.0
+   },
+   "format": "short",
+   "score": 4.1,
+   "verdict": "Standard B2B SaaS update without strong narrative tension or clear concrete figures.",
+   "worry": "Nearly all available search results stem directly from his own company's podcast media machine."
+  },
+  {
+   "name": "Eva Kapitány",
+   "product": "FeedFrwd",
+   "hook": "How a tech veteran without a college degree bootstrapped an AI-driven feedback platform from scratch.",
+   "why": "Kapitány details the early-stage validation, personal career pivot, and technical bootstrapping steps required to launch an AI tool in today's market.",
+   "urls": [
+    "https://podcasts.apple.com/us/podcast/52-bootstrapping-your-startup-with-eva-kapit%C3%A1ny/id1883134972?i=1000808675655",
+    "https://www.linkedin.com/posts/formidable-inc_were-excited-to-welcome-eva-kapit%C3%A1ny-to-activity-7536104867195686912-NmBm"
+   ],
+   "talks": 1,
+   "sites": 2,
+   "marks": {
+    "evidence": 3.0,
+    "how": 3.0,
+    "arc": 5.0,
+    "money": 2.0,
+    "fresh": 7.0,
+    "curiosity": 4.0
+   },
+   "format": "short",
+   "score": 3.7,
+   "verdict": "Inspirational backstory of a non-degreed tech veteran, but lacks hard data and breakdown.",
+   "worry": "Insufficient independent evidence and zero documented revenue metrics."
   }
  ]
 }
