@@ -247,6 +247,108 @@
   "on": "2026-12-26"
  },
  "eyes": {
-  "last_try": "2026-12-26: only 21 of 28 pictures could be looked at: ['shots 9-9 could not be looked at (no free AI answered: groq:qwen/qwen3.8-27b HTTP 429 Request too large for model )']"
+  "last_try": "2026-12-26: only 7 of 28 pictures could be looked at: ['shots 12-12 could not be looked at (no free AI answered: groq:qwen/qwen3.8-27b HTTP 429 Rate limit reached for model)']",
+  "partly": {
+   "found": 0,
+   "of": 12,
+   "false": 1,
+   "clean": 14,
+   "by": [
+    "groq:qwen/qwen3.8-27b"
+   ],
+   "looked_at": 7,
+   "shots": 28,
+   "labels_found": 4,
+   "labels": 16,
+   "first_look": [
+    [
+     5,
+     "count"
+    ]
+   ],
+   "missed": {
+    "3": [
+     "unreadable"
+    ],
+    "8": [
+     "clash"
+    ],
+    "26": [
+     "clash"
+    ],
+    "37": [
+     "unreadable",
+     "odd"
+    ],
+    "40": [
+     "count"
+    ],
+    "41": [
+     "count"
+    ],
+    "43": [
+     "clash"
+    ],
+    "50": [
+     "changed"
+    ],
+    "51": [
+     "changed"
+    ],
+    "61": [
+     "body"
+    ],
+    "64": [
+     "odd",
+     "lettering"
+    ],
+    "71": [
+     "clash"
+    ]
+   },
+   "caught": {},
+   "alarms": {
+    "5": [
+     "count: Plan calls for 80 coins; visible stacks contain far fewer (approx. 40-50)."
+    ]
+   },
+   "notes": [
+    "shots 12-12 could not be looked at (no free AI answered: groq:qwen/qwen3.8-27b HTTP 429 Rate limit reached for model)",
+    "shots 14-14 could not be looked at (no free AI answered: gemini:gemini-3.5-flash HTTP 429 You exceeded your current )",
+    "shots 16-16 could not be looked at (no free AI answered: openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider)",
+    "shots 20-20 could not be looked at (no free AI answered: openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider)",
+    "shots 22-22 could not be looked at (no free AI answered: openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider)",
+    "shots 25-25 could not be looked at (no free AI answered: openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider)",
+    "shots 26-26 could not be looked at (no free AI answered: openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider)",
+    "shots 28-28 could not be looked at (no free AI answered: openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider)",
+    "shots 30-30 could not be looked at (no free AI answered: openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider)",
+    "shots 35-35 could not be looked at (no free AI answered: openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider)",
+    "shots 37-37 could not be looked at (no free AI answered: openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider)",
+    "shots 40-40 could not be looked at (no free AI answered: openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider)",
+    "shots 41-41 could not be looked at (no free AI answered: openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider)",
+    "shots 43-43 could not be looked at (no free AI answered: openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider)",
+    "shots 45-45 could not be looked at (no free AI answered: openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider)",
+    "shots 50-50 could not be looked at (no free AI answered: openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider)",
+    "shots 51-51 could not be looked at (no free AI answered: openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider)",
+    "shots 55-55 could not be looked at (no free AI answered: openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider)",
+    "shots 61-61 could not be looked at (no free AI answered: openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider)",
+    "shots 64-64 could not be looked at (no free AI answered: openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider)",
+    "shots 71-71 could not be looked at (no free AI answered: openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider)",
+    "no second look at shots [1] (no free AI answered: openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider)",
+    "no second look at shots [2] (no free AI answered: openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider)",
+    "no second look at shots [4] (no free AI answered: openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider)",
+    "no second look at shots [5] (no free AI answered: openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider)",
+    "no second look at shots [9] (no free AI answered: openrouter:google/gemma-4-26b-a4b-it:free HTTP 429 Provider)"
+   ],
+   "seen": {
+    "1": "15 paper figures on a desk. Screen reads 'Every builder needs a base'. Text: 'Source: Interview with CEO Insider, 2025', 'AI-made figures'.",
+    "2": "One man typing on a laptop at a desk, seen from behind. Text: 'AI-generated scene'.",
+    "3": "Orange coin rolling on a wooden table. Text: 'A few thousand dollars, no real return. Source: interview with CEO Insider'.",
+    "4": "Man in grey sweater rubbing neck, laptop, mug, plants. Text: 'Is it really worth it or not?', 'Source: a podcast interview, 2025', 'AI-generated scene, not Maor Shlomo'.",
+    "5": "Orange coin stacks on a desk in front of a laptop. Text: '$80 million', '1 coin = $1 million. Source: TechCrunch, Jun 2025'.",
+    "8": "Laptop screen showing Base44 website. Headline: 'Every builder needs a base'. Subtext: 'Build your own apps...'. Footer: 'base44.com, as seen Dec 2026'. No people.",
+    "9": "Open-plan office, one man in shirt at desk. Text: 'Source: interview with CEO Insider, 2025', 'AI-generated scene'."
+   }
+  }
  }
 }
