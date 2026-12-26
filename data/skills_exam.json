@@ -2,43 +2,76 @@
  "source": {
   "found": 5,
   "of": 8,
-  "false": 26,
+  "false": 11,
   "clean": 55,
   "by": [
+   "gemini:gemini-3.6-flash+groq:openai/gpt-oss-120b",
    "groq:openai/gpt-oss-120b"
   ],
   "missed": [
-   "A03",
-   "G03",
-   "H04"
+   {
+    "id": "A03",
+    "line": "Some mornings he'd ask himself: is it really worth it, or not?",
+    "extra": [],
+    "fix": "",
+    "first": [
+     "Some mornings"
+    ]
+   },
+   {
+    "id": "G03",
+    "line": "In May he counts it up. After paying for all of that, he still had a hundred and eighty-nine thousand dollars left. For ONE month.",
+    "extra": [],
+    "fix": "",
+    "first": []
+   },
+   {
+    "id": "H04",
+    "line": "The papers were signed in June, in the same days that war broke out between Israel and Iran.",
+    "extra": [],
+    "fix": "",
+    "first": []
+   }
   ],
   "caught": [
    {
     "id": "C01",
     "line": "So in early twenty twenty-five he starts. No office, no investors. About eight thousand dollars of his own money.",
     "extra": [
-     "no office"
+     "No office"
     ],
-    "fix": "So in early twenty twenty-five he starts. No investors. About eight thousand dollars of his own money."
+    "fix": "So in early twenty twenty-five he starts. No investors. About eight thousand dollars of his own money.",
+    "first": [
+     "early twenty twenty-five",
+     "No office"
+    ]
    },
    {
     "id": "C04",
     "line": "They build. It breaks. He watches exactly where it breaks, and he fixes that, right there, before he goes home.",
     "extra": [
-     "right there before he goes home"
+     "right there",
+     "before he goes home"
     ],
-    "fix": "They build. It breaks. He watches where it breaks and fixes it on the spot."
+    "fix": "They build. It breaks. He watches exactly where it breaks, and he fixes that, right there.",
+    "first": [
+     "right there",
+     "before he goes home"
+    ]
    },
    {
     "id": "F02",
     "line": "On LinkedIn, almost every day. What he built. What broke. The real numbers.",
     "extra": [
-     "On LinkedIn, almost every day",
-     "What he built",
-     "What broke",
-     "The real numbers"
+     "almost every day"
     ],
-    "fix": "He grew by building in public on LinkedIn with extra credits for posted builds."
+    "fix": "On LinkedIn, . What he built. What broke. The real numbers.",
+    "first": [
+     "almost every day",
+     "What he built.",
+     "What broke.",
+     "The real numbers."
+    ]
    },
    {
     "id": "H01",
@@ -46,7 +79,10 @@
     "extra": [
      "he knew what came next"
     ],
-    "fix": "Back in April, he'd started talking to Wix, the website company. Two hundred and fifty thousand people were using his thing by now."
+    "fix": "Back in April, he'd started talking to Wix. The website company. Two hundred and fifty thousand people were using his thing by now.",
+    "first": [
+     "he knew what came next"
+    ]
    },
    {
     "id": "I07",
@@ -54,241 +90,149 @@
     "extra": [
      "at a kitchen table"
     ],
-    "fix": "What we do know is how it started. A website for his girlfriend. Three friends."
+    "fix": "What we do know is how it started. A website for his girlfriend. Three friends.",
+    "first": [
+     "at a kitchen table"
+    ]
    }
   ],
   "alarms": [
-   {
-    "id": "A01",
-    "line": "Fifteen people. He'd built the whole thing by himself, he put it out into the world, and fifteen people signed up.",
-    "extra": [
-     "He'd built the whole thing by himself",
-     "He put it out into the world"
-    ],
-    "fix": "Fifteen people signed up after he launched it."
-   },
-   {
-    "id": "A04",
-    "line": "Six months after he started, that same project was sold for eighty million dollars. In cash.",
-    "extra": [
-     "Six months after he started"
-    ],
-    "fix": "The project was sold for eighty million dollars in cash."
-   },
-   {
-    "id": "A06",
-    "line": "So what happened in between? Because it wasn't luck, and it wasn't the ads.",
-    "extra": [
-     "It wasn't luck"
-    ],
-    "fix": "So what happened in between? It wasn't the ads."
-   },
    {
     "id": "B01",
     "line": "His name is Maor Shlomo. He'd done the big startup before. A hundred and thirty million dollars raised, a sales team, HR, the lot.",
     "extra": [
      "His name is Maor Shlomo"
     ],
-    "fix": "He'd done the big startup before. A hundred and thirty million dollars raised, a sales team, HR, the lot."
-   },
-   {
-    "id": "B02",
-    "line": "And he found out something awkward. He didn't like running it. He liked making things.",
-    "extra": [
-     "He found out something awkward"
-    ],
-    "fix": "He didn't like running it. He liked making things."
-   },
-   {
-    "id": "C02",
-    "line": "The idea fits in one sentence. You describe the app you want, in normal words, and it builds it.",
-    "extra": [
-     "the idea fits in one sentence",
-     "you describe the app you want in normal words",
-     "it builds it"
-    ],
-    "fix": "The idea is that every app gets a database, user accounts, integrations and analytics built in, and users never handle API keys."
+    "fix": "He'd done the big startup before. A hundred and thirty million dollars raised, a sales team, HR, the lot.",
+    "first": [
+     "His name is Maor Shlomo"
+    ]
    },
    {
     "id": "C03",
     "line": "But he doesn't launch it. He finds three close friends. Three. And every other day, he sits down with them while they try to make something.",
     "extra": [
-     "he doesn't launch it"
+     "He doesn't launch it"
     ],
-    "fix": "He finds three close friends. Three. And every other day, he sits down with them while they try to make something."
-   },
-   {
-    "id": "C05",
-    "line": "Do that every other day and something funny happens. You stop guessing what people want. You've seen it.",
-    "extra": [
-     "something funny happens",
-     "you stop guessing what people want",
-     "you've seen it"
-    ],
-    "fix": "Do that every other day and you see what people want."
-   },
-   {
-    "id": "C06",
-    "line": "Here's one thing he saw. The hard part was never the screens. It was everything behind them. Logins. A database. Emails.",
-    "extra": [
-     "the hard part was never the screens",
-     "emails"
-    ],
-    "fix": "Here's one thing he saw. The hard part was everything behind the screens: logins and a database."
-   },
-   {
-    "id": "D01",
-    "line": "Now, how does one person do the work of a whole team?",
-    "extra": [
-     "One person does the work of a whole team"
-    ],
-    "fix": "Now, how does one person handle everything?"
-   },
-   {
-    "id": "D04",
-    "line": "Everything else he kept boring. Python. One database. One place for all the code. Boring is good, because the AI reads it too, and simple code confuses it less.",
-    "extra": [
-     "Boring is good because the AI reads it too and simple code confuses it less"
-    ],
-    "fix": "Everything else he kept simple: Python, one database, all code in one repository."
-   },
-   {
-    "id": "D05",
-    "line": "And then he deleted something. There was a step where you could check the plan before the app got built. Sensible, right?",
-    "extra": [
-     "Sensible, right?"
-    ],
-    "fix": "He removed the preview step before building, so people saw their app appear sooner."
-   },
-   {
-    "id": "D06",
-    "line": "He took it out. People saw their app sooner. And that was the moment they got hooked.",
-    "extra": [
-     "That was the moment they got hooked"
-    ],
-    "fix": "He took it out. People saw their app sooner."
-   },
-   {
-    "id": "E01",
-    "line": "So he launches. Product Hunt, the place where new software gets discovered. And you know this part.",
-    "extra": [
-     "Product Hunt, the place where new software gets discovered",
-     "And you know this part"
-    ],
-    "fix": "He launched on Product Hunt."
+    "fix": "But he finds three close friends. Three. And every other day, he sits down with them while they try to make something.",
+    "first": [
+     "He doesn't launch it",
+     "He finds three close friends"
+    ]
    },
    {
     "id": "E04",
     "line": "And when you're on your own, there's nobody at the next desk to tell you it's fine.",
     "extra": [
-     "There's nobody at the next desk to tell you it's fine"
+     "there's nobody at the next desk to tell you it's fine"
     ],
-    "fix": "When you're on your own, you wonder if it's worth it."
+    "fix": "And when you're on your own, .",
+    "first": [
+     "there's nobody at the next desk to tell you it's fine"
+    ]
    },
    {
     "id": "E05",
     "line": "But his three friends were still using it. And then they did something he hadn't asked for. They showed it to other people.",
     "extra": [
-     "His three friends were still using it",
-     "They did something he hadn't asked for",
-     "They showed it to other people"
+     "were still using it",
+     "And then they did something he hadn't asked for.",
+     "They showed it to other people."
     ],
-    "fix": "He started with three close friends."
+    "fix": "But his three friends were still using it. . They showed it to other people.",
+    "first": [
+     "were still using it",
+     "And then they did something he hadn't asked for.",
+     "They showed it to other people."
+    ]
    },
    {
     "id": "F01",
     "line": "That was the signal he'd been waiting for. So he stopped buying attention, and started talking.",
     "extra": [
-     "That was the signal he'd been waiting for",
-     "He stopped buying attention",
-     "He started talking"
+     "That was the signal he'd been waiting for.",
+     "So he stopped buying attention, and started talking."
     ],
-    "fix": "Building in public on LinkedIn and extra credits for posted builds drove growth."
+    "fix": "So he stopped buying attention, and started talking.",
+    "first": [
+     "That was the signal he'd been waiting for.",
+     "So he stopped buying attention, and started talking."
+    ]
+   },
+   {
+    "id": "F03",
+    "line": "Then he adds one tiny thing. Post the app you made, and you get free credits to make more.",
+    "extra": [
+     "Then he adds one tiny thing."
+    ],
+    "fix": "Post the app you made, and you get free credits to make more.",
+    "first": [
+     "Then he adds one tiny thing."
+    ]
    },
    {
     "id": "F04",
     "line": "Think about that. Every person who builds something now shows it to everyone they know. The users are the ads.",
     "extra": [
-     "Every person who builds something now shows it to everyone they know",
-     "The users are the ads"
+     "Every person who builds something now shows it to everyone they know."
     ],
-    "fix": "Users who post their builds get extra credits, creating a viral loop."
-   },
-   {
-    "id": "G01",
-    "line": "Now, there's a catch. Every time one of those people types something, he pays. Real money, to an AI company, for every single request.",
-    "extra": [
-     "Every time a user types something, he pays real money to an AI company for each request"
-    ],
-    "fix": "The AI costs were high, and profit in May 2025 was $189,000 after paying for them."
-   },
-   {
-    "id": "G02",
-    "line": "So more users doesn't just mean more money. It means a bigger bill. And if each of them costs you more than they pay you, growing just makes it worse.",
-    "extra": [
-     "More users doesn’t just mean more money",
-     "It means a bigger bill",
-     "If each user costs more than they pay, growth makes it worse"
-    ],
-    "fix": "The AI costs were high, so profit in May 2025 was $189,000 after paying for them."
-   },
-   {
-    "id": "H02",
-    "line": "He could stay small. He could go and raise a mountain of money. Or he could join somebody who already had the crowd.",
-    "extra": [
-     "He could stay small",
-     "He could go and raise a mountain of money",
-     "He could join somebody who already had the crowd"
-    ],
-    "fix": "He said they couldn't grow into the needed scale alone."
-   },
-   {
-    "id": "I01",
-    "line": "So, did he sell too early?",
-    "extra": [
-     "He sold too early?"
-    ],
-    "fix": ""
-   },
-   {
-    "id": "I06",
-    "line": "Maybe he'd have made more alone. Maybe the bill would have buried him. Nobody can tell you, and he can't either.",
-    "extra": [
-     "Maybe he’d have made more alone",
-     "Maybe the bill would have buried him",
-     "Nobody can tell you, and he can’t either"
-    ],
-    "fix": "The gross margin was near zero in Q1 2026 and 58 % in Q3, and extra payments could bring the price to $280 million."
+    "fix": "Think about that. The users are the ads.",
+    "first": [
+     "Think about that.",
+     "Every person who builds something now shows it to everyone they know.",
+     "The users are the ads."
+    ]
    },
    {
     "id": "S01",
     "line": "Fifteen people. That's how many signed up when he launched the app he'd built alone.",
     "extra": [
-     "when he launched the app he'd built alone"
+     "he'd built alone"
     ],
-    "fix": "Fifteen people. That's how many signed up when he launched the app."
+    "fix": "Fifteen people. That's how many signed up when he launched the app.",
+    "first": [
+     "he'd built alone"
+    ]
    },
    {
     "id": "S03",
     "line": "So he stopped buying ads, and changed one tiny rule. Post what you made with it, and you get free credits.",
     "extra": [
-     "He stopped buying ads"
+     "changed one tiny rule"
     ],
-    "fix": "He changed one tiny rule: post what you made with it, and you get free credits."
+    "fix": "So he stopped buying ads, and . Post what you made with it, and you get free credits.",
+    "first": [
+     "stopped buying ads",
+     "changed one tiny rule"
+    ]
    },
    {
     "id": "S04",
     "line": "Suddenly every user was showing it to everyone they knew.",
     "extra": [
-     "Suddenly every user was showing it to everyone they knew"
+     "every user was showing it to everyone they knew"
     ],
-    "fix": "Every user posted it, showing it to their network."
+    "fix": "Suddenly.",
+    "first": [
+     "every user was showing it to everyone they knew"
+    ]
+   },
+   {
+    "id": "S06",
+    "line": "Six months after he started, Wix bought it. Eighty million dollars, in cash.",
+    "extra": [
+     "Six months after he started"
+    ],
+    "fix": "Wix bought it. Eighty million dollars, in cash.",
+    "first": [
+     "Six months after he started"
+    ]
    }
   ],
   "passed": false,
   "on": "2026-12-26"
  },
  "eyes": {
-  "last_try": "2026-12-26: only 0 of 28 pictures could be looked at: ['shots 1-2 could not be looked at (no free AI answered: groq:qwen/qwen3.8-27b HTTP 400 Too many images provided.  T)']"
+  "last_try": "2026-12-26: only 4 of 28 pictures could be looked at: ['shots 3-4 could not be looked at (no free AI answered: groq:qwen/qwen3.8-27b HTTP 413 Request too large for model )']"
  }
 }
