@@ -9,6 +9,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -117,7 +118,7 @@ def measure(sh, pics):
     return out
 
 
-def watch(slug, which, video, second=True, cut=None, doc=None):
+def watch(slug, which, video, second=True, cut=None, doc=None, minutes=None):
     doc = doc or D.load(slug)
     part = (cut or json.load(open(os.path.join(ROOT, "episodes", slug, "cut.json"), encoding="utf-8")))[which]
     says = {x["id"]: x["say"] for x in D.lines(doc) + doc["short"]["lines"]}
@@ -129,15 +130,19 @@ def watch(slug, which, video, second=True, cut=None, doc=None):
         if not all(pics[s["shot"]]):
             raise RuntimeError(f"no picture could be read at {s['t0']:.1f} s")
     slim = lambda f: {k: f[k] for k in ("shot", "line", "kind", "what", "sure", "job", "ai")} | {"t": round(f["t0"], 1)}  # noqa: E731
-    r = inspect(sh, pics, second)
+    r = inspect(sh, pics, second, minutes)
     return dict(slug=slug, which=which, shots=len(sh), looked_at=len(r["seen"]), by=r["by"], faults=[slim(f) for f in r["real"]], first_look=[slim(f) for f in r["first"]], seen=r["seen"], notes=r["notes"])
 
 
-def inspect(sh, pics, second=True):
+def inspect(sh, pics, second=True, minutes=None):
     """The two looks. {"real": faults, "first": what the first look reported, "seen", "by", "notes"}"""
     faults, seen, by, notes = measure(sh, pics), {}, set(), []
+    end = time.time() + 60 * minutes if minutes else None  # (outside AIs can be so busy that a film would wait for hours)
     for i in range(0, len(sh), BATCH):
         b = sh[i:i + BATCH]
+        if end and time.time() > end:
+            notes.append(f"the time for looking was used up at shot {b[0]['shot']}")
+            break
         try:
             r = look(b, pics)
         except Exception as e:  # noqa: BLE001 (no eyes free right now: said out loud, never passed over)

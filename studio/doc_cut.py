@@ -264,7 +264,7 @@ def watched(slug, which, mp4, voice, cut, doc, J, assets, pics, wd):
     again right here; scenes that are wrong are returned to be painted again. Returns (redo, notes, report)."""
     from studio import watch
     try:
-        w = watch.watch(slug, which, mp4, cut=cut, doc=doc)
+        w = watch.watch(slug, which, mp4, cut=cut, doc=doc, minutes=30 if which == "film" else 8)
     except Exception as e:  # noqa: BLE001 (it never holds a film up, but it is said)
         n = len(cut[which]["shots"])
         w = dict(which=which, shots=n, looked_at=0, by=[], faults=[], notes=[f"{type(e).__name__}: {str(e)[:120]}"])

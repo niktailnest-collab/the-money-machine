@@ -82,6 +82,8 @@ def test_only_faults_that_both_looks_see_count(monkeypatch):
     monkeypatch.setattr(ai, "generate", gen)
     r = watch.inspect(sh, {1: [pic(1), pic(2)], 2: [pic(3), pic(4)]})
     assert [(f["shot"], f["kind"]) for f in r["real"]] == [(1, "body")] and len(r["seen"]) == 2
+    late = watch.inspect(sh, {1: [pic(1), pic(2)], 2: [pic(3), pic(4)]}, minutes=1e-9)
+    assert not late["seen"] and "used up" in late["notes"][0]
     still = watch.inspect(sh, {1: [pic(1), pic(1)], 2: [pic(3), pic(3)]}, second=False)
     assert (1, "still") in [(f["shot"], f["kind"]) for f in still["real"]] and (2, "still") not in [(f["shot"], f["kind"]) for f in still["real"]]
 
