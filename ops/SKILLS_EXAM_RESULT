@@ -1,39 +1,5 @@
-Sat Dec 26 03:17:30 UTC 2026
-exam: models 
-== nvidia: 18 models: bigcode/starcoder2-15b, google/gemma-3-12b-it, google/gemma-3-4b-it, minimaxai/minimax-m3.1-flash, moonshotai/kimi-k3.1-pro, nvidia/nemotron-3-nano-omni-30b-a3b-reasoning, nvidia/nemotron-3-ultra-550b-a55b, nvidia/nemotron-3.5-bolt-e4b, nvidia/nemotron-3.5-decision-8b, nvidia/nemotron-3.5-lightning-30b-a3b, nvidia/nemotron-3.5-super-vl-120b-a12b, perplexity-ai/pplx-decider-v1.3, poolside/laguna-xs-2.1, qwen/qwen4-35b-a3b, stepfun-ai/step-5-preview, thinkingmachines/inkling-2-mini, thinkingmachines/inkling-2-small, z-ai/glm-5.3-flash
-EYES nvidia google/gemma-3-12b-it -- HTTPError 404
-EYES nvidia google/gemma-3-4b-it -- HTTPError 404
-EYES nvidia minimaxai/minimax-m3.1-flash -- TimeoutError 
-BRAIN nvidia minimaxai/minimax-m3.1-flash -- TimeoutError  The read operation timed out
-EYES nvidia moonshotai/kimi-k3.1-pro -- TimeoutError 
-BRAIN nvidia moonshotai/kimi-k3.1-pro -- TimeoutError  The read operation timed out
-EYES nvidia nvidia/nemotron-3-nano-omni-30b-a3b-reasoning -- TimeoutError 
-BRAIN nvidia nvidia/nemotron-3-ultra-550b-a55b -- HTTPError 404 HTTP Error 404: Not Found
-EYES nvidia nvidia/nemotron-3.5-super-vl-120b-a12b -- HTTPError 503
-[ai] nvidia/nemotron-3.5-super-vl-120b-a12b: answer cut off at 6000 tokens
-BRAIN nvidia nvidia/nemotron-3.5-super-vl-120b-a12b -- KeyError  'empty answer'
-BRAIN nvidia z-ai/glm-5.3-flash -- TimeoutError  The read operation timed out
-== groq: 6 models: qwen/qwen3.8-27b, canopylabs/orpheus-v1-english, openai/gpt-oss-20b, openai/gpt-oss-120b, allam-2-7b, canopylabs/orpheus-arabic-saudi
-EYES groq qwen/qwen3.8-27b 1s {   "people_in_1": 4,   "people_in_2": 1,   "anything_cut_off_or_missing_in_2": "Person's head is cut off at the top of the frame.",   "text_in_2": "AI-generated scene" }
-BRAIN groq openai/gpt-oss-120b 3s answered 6/6, says wrong: ['A03', 'C01', 'C02', 'F02', 'I07'] (right: A03 C01 F02 I07)
-== openrouter: 14 models: prime-intellect/intellect-4:free, ~recursive/flint-latest:free, recursive/flint-v1.1:free, scaledown/toolcall:free, liquid/lfm-3-1.7b:free, particle-ai/particle-1:free, nvidia/nemotron-3.5-super-vl:free, ~z-ai/glm-latest:free, z-ai/glm-5.3:free, nvidia/nemotron-3.5-lightning:free, nvidia/nemotron-3-ultra-550b-a55b:free, nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free, google/gemma-4-26b-a4b-it:free, google/gemma-4-31b-it:free
-EYES openrouter nvidia/nemotron-3.5-super-vl:free -- HTTPError 503
-[ai] nvidia/nemotron-3.5-super-vl:free: answer cut off at 6000 tokens
-BRAIN openrouter nvidia/nemotron-3.5-super-vl:free -- JSONDecodeError  Unterminated string starting at: line 1 column 534 (char 533
-BRAIN openrouter z-ai/glm-5.3:free -- HTTPError 429 HTTP Error 429: Too Many Requests
-BRAIN openrouter nvidia/nemotron-3-ultra-550b-a55b:free -- HTTPError 404 HTTP Error 404: Not Found
-EYES openrouter nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free -- KeyError 
-EYES openrouter google/gemma-4-26b-a4b-it:free -- HTTPError 429
-EYES openrouter google/gemma-4-31b-it:free -- HTTPError 429
-== cloudflare: 46 models: @cf/pipecat-ai/smart-turn-v2, @cf/thinkingmachines/inkling-2-small, @cf/openai/gpt-oss-120b, @cf/baai/bge-m3, @cf/huggingface/distilbert-sst-2-int8, @cf/black-forest-labs/flux-2-klein-9b, @cf/cloudflare/clairic-flash, @cf/deepgram/aura-2-es, @cf/deepseek-ai/deepseek-v4.1-flash-1214, @cf/zai-org/glm-5.3, @cf/utter-project/eurollm-9b-it, @cf/deepgram/flux, @cf/deepgram/nova-3, @cf/black-forest-labs/flux-1-schnell, @cf/cloudflare/clef, @cf/zai-org/glm-4.7-flash, @cf/microsoft/resnet-50, @cf/meta/llama-3.3-70b-instruct-fp8-fast, @cf/ibm-granite/granite-4.0-h-micro, @cf/leonardo/phoenix-1.0, @cf/cloudflare/clairic, @cf/meta/m2m100-1.2b, @cf/ai4bharat/indictrans2-en-indic-1B, @cf/black-forest-labs/flux-2-klein-4b, @cf/cloudflare/clef-2, @cf/baai/bge-small-en-v1.5, @cf/swiss-ai/apertus-v1.5-8b, @cf/cloudflare/clef-omni, @cf/qwen/qwen2.5-coder-32b-instruct, @cf/baai/bge-base-en-v1.5, @cf/aisingapore/gemma-sea-lion-v4-27b-it, @cf/black-forest-labs/flux-2-dev, @cf/google/gemma-4-26b-a4b-it, @cf/mistralai/mistral-small-3.1-24b-instruct, @cf/meta/llama-3.2-11b-vision-instruct, @cf/daily-co/phonellm-mini-alpha-2, @cf/qwen/qwen3.8-27b, @cf/deepseek-ai/deepseek-v4.1-flash-1017, @cf/deepgram/aura-1, @cf/openai/gpt-oss-20b, @cf/moondream/moondream3.1-9B-A2B, @cf/leonardo/lucid-origin, @cf/meta/llama-4-scout-17b-16e-instruct, @cf/cloudflare/clef-flash, @cf/baai/bge-large-en-v1.5, @cf/deepgram/aura-2-en
-BRAIN cloudflare @cf/openai/gpt-oss-120b -- HTTPError 429 HTTP Error 429: Too Many Requests
-BRAIN cloudflare @cf/deepseek-ai/deepseek-v4.1-flash-1214 -- HTTPError 403 HTTP Error 403: Forbidden
-BRAIN cloudflare @cf/zai-org/glm-5.3 -- HTTPError 403 HTTP Error 403: Forbidden
-BRAIN cloudflare @cf/zai-org/glm-4.7-flash -- HTTPError 429 HTTP Error 429: Too Many Requests
-EYES cloudflare @cf/cloudflare/clef-omni -- HTTPError 400
-EYES cloudflare @cf/google/gemma-4-26b-a4b-it -- HTTPError 429
-EYES cloudflare @cf/mistralai/mistral-small-3.1-24b-instruct -- HTTPError 429
-EYES cloudflare @cf/meta/llama-3.2-11b-vision-instruct -- HTTPError 403
-EYES cloudflare @cf/qwen/qwen3.8-27b -- HTTPError 429
-BRAIN cloudflare @cf/deepseek-ai/deepseek-v4.1-flash-1017 -- HTTPError 403 HTTP Error 403: Forbidden
-EYES cloudflare @cf/meta/llama-4-scout-17b-16e-instruct -- HTTPError 429
+Sat Dec 26 03:42:42 UTC 2026
+exam: all 
+[ai] nvidia catalog: 21 chat models, e.g. ['fastino/gliner2-pii', 'google/gemma-3-12b-it', 'google/gemma-3-4b-it', 'minimaxai/minimax-m3.1-flash', 'moonshotai/kimi-k3.1-pro', 'nvidia/ai-synthetic-video-detector', 'nvidia/cosmos-reason2-8b', 'nvidia/ising-calibration-1.5-31b', 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning', 'nvidia/nemotron-3-ultra-550b-a55b', 'nvidia/nemotron-3.5-bolt-e4b', 'nvidia/nemotron-3.5-decision-8b']
+source: found 5 of 8 known mistakes, 26 false alarm(s) on 55 good ones -> FAIL (groq:openai/gpt-oss-120b)
+eyes could not be held: 2026-12-26: only 0 of 28 pictures could be looked at: ['shots 1-2 could not be looked at (no free AI answered: groq:qwen/qwen3.8-27b HTTP 400 Too many images provided.  T)']
