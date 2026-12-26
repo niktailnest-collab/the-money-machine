@@ -10,6 +10,6 @@ Paused: no
 - **How Ben Cera Built an AI Co-Founder in 3 Years** (polsia): done since 2026-12-21T05:15:51Z
 - **Nick Saraev (Clairvo)** (clairvo): stopped since 2026-12-21T01:45:00Z
 - **Henry (Henry SaaS) (SaaS Scaling Playbook & Exit)** (saas-scaling-playbook-exit): stopped since 2026-12-22T00:22:43Z
-- **Maor Shlomo (Base44)** (base44): doc_prepare since 2026-12-26T07:28:18Z
+- **Maor Shlomo (Base44)** (base44): waiting_retry since 2026-12-26T07:36:40Z
 - **124 Days to $1K MRR: How a Solo Founder Fixed a Leak** (datafast-ai-powered-micro-apps): stopped since 2026-12-25T14:32:21Z
 - **Kenshi Arasaki (AI-Agent Driven Org (Slack AI Workforce))** (ai-agent-driven-org-slack-ai-workforce): stopped since 2026-12-25T00:25:28Z
