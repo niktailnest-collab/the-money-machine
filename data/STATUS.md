@@ -13,4 +13,4 @@ Paused: no
 - **15 Signups, Then $80 Million: The One-Man App** (base44): short_wait since 2026-12-26T16:14:39Z
 - **124 Days to $1K MRR: How a Solo Founder Fixed a Leak** (datafast-ai-powered-micro-apps): stopped since 2026-12-25T14:32:21Z
 - **Kenshi Arasaki (AI-Agent Driven Org (Slack AI Workforce))** (ai-agent-driven-org-slack-ai-workforce): stopped since 2026-12-25T00:25:28Z
-- **Liam Dunne (ListMint)** (listmint): research since 2026-12-26T16:08:22Z
+- **Liam Dunne (ListMint)** (listmint): stopped since 2026-12-26T16:37:03Z

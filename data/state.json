@@ -512,17 +512,19 @@
    "title": "Liam Dunne (ListMint)",
    "history": [
     "2026-12-26T15:55:36Z research",
-    "2026-12-26T16:08:22Z research"
+    "2026-12-26T16:08:22Z research",
+    "2026-12-26T16:37:03Z stopped"
    ],
    "topic_urls": [
     "https://smartlink.ausha.co/discovered-labs/0-to-100-000s-saas-revenue-in-6-months-interview-with-listmint-founder"
    ],
-   "step": "research",
-   "since": "2026-12-26T16:08:22Z",
-   "run": 51972960322,
+   "step": "stopped",
+   "since": "2026-12-26T16:37:03Z",
+   "run": null,
    "waiting": null,
    "deepened": true,
-   "fails": 0
+   "fails": 0,
+   "note": "sources too weak: who they were before (job, situation, money) - at least 3 solid facts; a dated money series (revenue / MRR / sales at several points in time); the build: at least 4 concrete steps an"
   }
  },
  "offset": 49724904,
@@ -604,10 +606,10 @@
  "menu_set": true,
  "films_auto_day": "2026-12-25",
  "topics_run": null,
- "search_tries": 99,
- "search_next": "2026-12-25T03:00:35Z",
+ "search_tries": 1,
+ "search_next": "2026-12-26T17:37:03Z",
  "archive_day": "2026-12-26",
  "awaiting": "suggest",
- "stories_day": "2026-12-25",
+ "stories_day": "2026-12-26",
  "stories_failed": 1
 }

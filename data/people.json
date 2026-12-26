@@ -167,11 +167,12 @@
    ],
    "attempts": {
     "listmint": {
-     "status": "in_progress",
+     "status": "stopped",
      "day": "2026-12-26",
      "urls": [
       "https://smartlink.ausha.co/discovered-labs/0-to-100-000s-saas-revenue-in-6-months-interview-with-listmint-founder"
-     ]
+     ],
+     "reason": "sources too weak: who they were before (job, situation, money) - at least 3 solid facts; a dated money series (revenue / MRR / sales at several points in time); the build: at least 4 concrete steps an"
     }
    }
   }
