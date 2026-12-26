@@ -1,63 +1,13 @@
 {
  "slug": "base44",
- "seconds": 338,
- "short_seconds": 33,
- "shots": 75,
- "gate": [
-  "cut 63->64: colour jumps 23"
- ],
+ "maker": "story engine",
+ "seconds": 340,
+ "short_seconds": 32,
+ "shots": 72,
+ "gate": [],
  "short_gate": [],
- "voice": [],
- "critic": [
-  {
-   "model": "gemini-3.5-flash-lite",
-   "voice_emotion_0_10": 7,
-   "one_production_0_10": 9,
-   "polish_0_10": 9,
-   "three_most_important_fixes": [
-    "Ensure seamless transitions between AI-generated b-roll and live interview clips.",
-    "Verify financial figures against public filings for absolute precision.",
-    "Maintain consistent audio levels across voiceover and ambient tracks."
-   ],
-   "dull_moments": [],
-   "works_best": [
-    {
-     "t": 3.4,
-     "what": "Nice visual metaphor using miniature figures to represent user growth."
-    }
-   ],
-   "not_heard": [
-    "he'd",
-    "he",
-    "he",
-    "eighty",
-    "dollars",
-    "a hundred and thirty",
-    "the",
-    "twenty twenty five",
-    "eight thousand dollars",
-    "three",
-    "confuses",
-    "one and a half",
-    "dollars",
-    "twenty twenty five",
-    "a hundred and eighty nine thousand dollars",
-    "two hundred and fifty thousand",
-    "eighteenth",
-    "twenty twenty five eighty",
-    "dollars",
-    "twenty five",
-    "twenty twenty six",
-    "a hundred",
-    "dollars",
-    "twenty twenty six",
-    "fifty eight",
-    "two hundred and eighty"
-   ]
-  }
- ],
- "notes": [
-  "words the reviewer didn't hear: a hundred and thirty; twenty twenty five; eight thousand dollars; one and a half"
- ],
- "redo": []
+ "notes": [],
+ "redo": [],
+ "moving": 0,
+ "meant_to_move": 0
 }
