@@ -1,0 +1,80 @@
+{
+ "version": 2,
+ "subject": "Liam Dunne",
+ "product": "ListMint",
+ "made": "2026-12-26",
+ "ai": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+ "pages": {
+  "https://smartlink.ausha.co/discovered-labs/0-to-100-000s-saas-revenue-in-6-months-interview-with-listmint-founder": "other"
+ },
+ "claims": [
+  {
+   "claim": "ListMint reached $100,000s SaaS revenue in 6 months",
+   "quote": "$0 to $100,000s SaaS revenue in 6 months",
+   "date": "",
+   "kind": "status",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://smartlink.ausha.co/discovered-labs/0-to-100-000s-saas-revenue-in-6-months-interview-with-listmint-founder",
+   "source": "other",
+   "strong": false,
+   "id": "C001"
+  }
+ ],
+ "sheets": {
+  "growth": {
+   "phase": "growth",
+   "summary": "ListMint achieved significant revenue growth, reaching $100,000s in SaaS revenue within 6 months.",
+   "timeline": [
+    {
+     "date": "undated",
+     "what": "Reached $100,000s SaaS revenue",
+     "ids": [
+      "C001"
+     ]
+    }
+   ],
+   "steps": [],
+   "numbers": [
+    {
+     "metric": "SaaS revenue",
+     "value": "$100,000s",
+     "date": "6 months after launch",
+     "ids": [
+      "C001"
+     ]
+    }
+   ],
+   "setbacks": [],
+   "quotes": [
+    {
+     "text": "$0 to $100,000s SaaS revenue in 6 months",
+     "date": "",
+     "ids": [
+      "C001"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "gaps": [
+    "What specific strategies or tactics contributed to this rapid growth? What challenges did Liam Dunne and ListMint face during this period? How did they manage their growth and scaling? What was the team size and structure during this phase?"
+   ]
+  }
+ },
+ "rejected_unverified": 1,
+ "gaps": [
+  "who they were before (job, situation, money) - at least 3 solid facts",
+  "a dated money series (revenue / MRR / sales at several points in time)",
+  "the build: at least 4 concrete steps and 2 named tools with what they were used for",
+  "at least one real setback and what it cost",
+  "at least 5 quotes in their own words (their posts, comments or interviews)",
+  "where they are now (2025-2026), dated, from their own words or a reputable source",
+  "too few facts from their own words (fewer than 15 primary facts)"
+ ]
+}
