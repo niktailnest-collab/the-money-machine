@@ -92,6 +92,8 @@ def score(film, mdir, n):
     y = np.zeros((n, 2), "f4"); cue = {}
     for c in ("low", "lift", "reckon"):
         p = os.path.join(mdir, c + ".wav")
+        if not os.path.exists(p):  # the film has no music of its own (Kaggle was busy): the house score, made by our own free model
+            p = os.path.join(ROOT, "reel", "music", c + ".ogg")
         if os.path.exists(p):
             x = load(p); cue[c] = x * (.1 / max(1e-4, float(np.sqrt((x ** 2).mean()))))
     if not cue:

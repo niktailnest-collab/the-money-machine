@@ -16,6 +16,7 @@ every *film* has its own colour, ground, texture, mark and corners.
 | `film.py` | plan + voice -> `film.json` (every shot with times, words, pictures) |
 | `render.py` | draws it with several browsers at once; `--stills all` for a quick look, `--check` for the layout check |
 | `sound.py` | narrator, score by chapter, a sound for what is seen to happen; -14 LUFS |
+| `try_all.py` | draws every picture in every mode, wide and tall, and looks it over: run it after changing a scene |
 | `make.py` | all of it with one command, measured at the end, `report.json` |
 
 Run it on GitHub: `episodes/REEL`: line 1 the film's slug; line 2 `ai` (a free AI directs), `plan` (use the plan that is there) or
@@ -31,7 +32,7 @@ The narrator, the typeface (Mona Sans), the source strip and its place, loudness
 - a source strip under a made picture (it is no evidence)
 - the same kind of picture twice within three; a picture that stays empty for more than 2.4 s
 - a look too close to one of the last two films (`data/reel_worlds.json`)
-- words cut off, on top of other words, or too small: that shot is made plainer and laid out again
+- words cut off, on top of other words, too small, or too pale to read; stretches of more than a second with nothing to see: that shot is made plainer and laid out again
 
 ## A new kind of picture
 Add `S.name = (cx, a) => {...}` to `scenes2.js` and its entry to `vocabulary.json`; `tests/test_reel.py` checks that they match.
@@ -41,3 +42,5 @@ Add `S.name = (cx, a) => {...}` to `scenes2.js` and its entry to `vocabulary.jso
 GSAP 3.15 (standard no-charge licence), Mona Sans and Geist Mono (OFL). Motion rules (arrive slowly, leave quickly, let a landed
 title stand still, 3 to 5 kinds of transition) learned from HeyGen's HyperFrames guides (Apache-2.0); "sounds are physical, never
 little tunes" from atomcut/soundexpert (MIT). Words and code here are our own.
+
+House score `music/*.ogg`: made with ACE-Step 1.5 (MIT) for the first film; used only when a film has none of its own.

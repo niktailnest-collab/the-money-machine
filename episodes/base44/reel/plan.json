@@ -279,13 +279,28 @@
   ],
   "B06": [
    {
+    "do": "clip",
+    "mode": "light",
+    "enter": "fade",
+    "a": {
+     "clip": "s536ecc6537",
+     "rate": 17,
+     "z": [
+      1.0,
+      1.08
+     ],
+     "origin": "72% 35%"
+    }
+   },
+   {
     "do": "say",
     "mode": "accent",
     "enter": "iris",
     "a": {
      "text": "An AI should be able|to build this.",
      "hot": ""
-    }
+    },
+    "on": "An AI should"
    }
   ],
   "C01": [

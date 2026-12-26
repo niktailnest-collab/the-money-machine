@@ -47,7 +47,7 @@ R.load = async (data) => {
 };
 function vars(root, s) {
   const w = F.world, dark = s.mode === "dark", flood = s.mode === "accent" || s.mode === "alt", fc = s.mode === "alt" ? w.accent2 : w.accent, p = flood ? { ...w.dark, bg: fc, bg2: fc, ink: w.onAccent || "#fff", dim: w.onAccent || "#fff", line: "rgba(255,255,255,.3)", card: "rgba(255,255,255,.16)" } : dark ? w.dark : w.light;
-  const v = { bg: p.bg, bg2: p.bg2, ink: p.ink, dim: p.dim, line: p.line, card: p.card, acc: flood ? p.ink : w.accent, acc2: w.accent2, bad: w.bad || "#e5484d", good: w.good || "#2f9e62", sh: dark ? .55 : .22, r: (w.radius ?? 22) + "px" };
+  const v = { on: flood ? fc : "#fff", bg: p.bg, bg2: p.bg2, ink: p.ink, dim: p.dim, line: p.line, card: p.card, acc: flood ? p.ink : w.accent, acc2: w.accent2, bad: w.bad || "#e5484d", good: w.good || "#2f9e62", sh: dark ? .55 : .22, r: (w.radius ?? 22) + "px" };
   for (const k in v) root.style.setProperty("--" + k, v[k]); return { ...v, dark: dark || flood, flood };
 }
 function build(i) {
@@ -117,6 +117,9 @@ R.inspect = async (i) => {
   const s = F.shots[i], bad = [], n = Math.round((s.t1 - .25) * F.fps); await R.frame(n); const o = built.get(i), bx = [], fw = document.createTreeWalker(o.root, NodeFilter.SHOW_TEXT);
   while (fw.nextNode()) { const nd = fw.currentNode, p = nd.parentElement; if (!nd.textContent.trim() || p.closest("[data-prop]")) continue; const cs = getComputedStyle(p); let op = 1; for (let q = p; q && q !== film; q = q.parentElement) op *= +getComputedStyle(q).opacity; if (op < .35 || cs.visibility === "hidden") continue; const r = document.createRange(); r.selectNodeContents(nd); const b = r.getBoundingClientRect(); if (b.width < 2) continue; bx.push({ b: { left: b.left, right: b.right, width: b.width, top: b.top + b.height * .16, bottom: b.bottom - b.height * .16, height: b.height * .68 }, t: nd.textContent.trim().slice(0, 30), px: b.height, p }); }
   for (const x of bx) { if (x.b.left < W * .02 || x.b.right > W * .98 || x.b.top < H * .02 || x.b.bottom > H * .98) bad.push(`"${x.t}" leaves the frame`); if (parseFloat(getComputedStyle(x.p).fontSize) < (TALL ? 26 : 24)) bad.push(`"${x.t}" is too small`); }
+  // can it be read? the words' colour against the nearest filled thing behind them
+  const rgb = c => { const m = c.match(/[\d.]+/g); return m ? m.map(Number) : [0, 0, 0, 0]; }, lum = c => [0, 1, 2].reduce((q, k) => { const x = c[k] / 255; return q + [.2126, .7152, .0722][k] * (x <= .04045 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4)); }, 0);
+  for (const x of bx) { const w = rgb(getComputedStyle(x.p).color); let g = null; const under = document.elementsFromPoint((x.b.left + x.b.right) / 2, (x.b.top + x.b.bottom) / 2); for (const q of under.slice(Math.max(0, under.indexOf(x.p)))) { if (g || !film.contains(q) || q === film || +getComputedStyle(q).opacity < .6) continue; const c = rgb(getComputedStyle(q).backgroundColor); if ((c[3] ?? 1) > .6 && c.length >= 3 && getComputedStyle(q).backgroundColor !== "rgba(0, 0, 0, 0)") g = c; } if (!g || x.p.closest(".shot")?.querySelector("img")) continue; const a = lum(w), b = lum(g), k = (Math.max(a, b) + .05) / (Math.min(a, b) + .05); if (k < 2.1) bad.push(`"${x.t}" can't be read (contrast ${k.toFixed(1)})`); }
   for (let a = 0; a < bx.length; a++) for (let b = a + 1; b < bx.length; b++) { const p = bx[a].b, q = bx[b].b, ox = Math.min(p.right, q.right) - Math.max(p.left, q.left), oy = Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top); if (ox > 8 && oy > Math.min(p.height, q.height) * .38 && !bx[a].p.contains(bx[b].p) && !bx[b].p.contains(bx[a].p)) bad.push(`"${bx[a].t}" lies over "${bx[b].t}"`); }
   return { i, do: s.do, line: s.line, bad: [...new Set(bad)] };
 };
