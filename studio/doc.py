@@ -22,6 +22,10 @@ import hashlib
 import json
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from studio import looks  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FPS = 24
@@ -170,6 +174,8 @@ def check(doc, research=None):
     errs = [f"missing '{k}'" for k in ("slug", "name", "title", "founder", "home", "chapters", "short", "thumbs") if not doc.get(k)]
     if errs:
         return errs
+    if doc.get("look") and doc["look"] not in looks.LOOKS:
+        errs.append(f"unknown look '{doc['look']}'")
     fx = facts_of(research) if research else None
     ids, n_scene, run = set(), 0, 0
     parts = [(c.get("title", "?"), c["lines"], False) for c in doc["chapters"]] + [("Short", doc["short"].get("lines") or [], True)]
@@ -233,20 +239,18 @@ def check(doc, research=None):
 LIGHT = {"dawn": "Blue early dawn before sunrise, cool window light from the left, one small warm desk lamp is on.",
          "morning": "Bright soft morning, clear window daylight from the left.",
          "evening": "Early evening, last amber light outside the window on the left, warm lamp on, long soft shadows."}
-ROOM = ("The room: small modern apartment, pale oak desk directly under one big window on the left, white wall, two green potted "
-        "plants on the sill, one matte black mug, one plain silver laptop with no logo.")
-ELSE = "Present-day interior with a large window on the left, pale wood, a few green plants, plain walls, calm and uncluttered."
 PHOTO = (" Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, "
          "shallow depth of field. Screens show no readable text. No logos, no captions, no letters.")
 DESK = {"people": "fifteen", "crowd": "crowd", "money": "money", "lost": "ads", "bars": "bars", "card": "card", "page": "page", "desk": "desk"}
 
 
-def prompt(s, time, founder, close=False):
+def prompt(s, time, founder, close=False, look=None):
+    look = look or looks.LOOKS[looks.OLD]
     who = str(s.get("who") or "nobody")
     subj = {"founder": f"{founder}, seen from behind or in profile, face turned away and not clearly visible. ", "nobody": "No people. "}.get(
         who, f"{who}. ")
     where = str(s.get("where") or "desk")
-    place = ROOM if where == "desk" else f"Place: {where}. {ELSE}"
+    place = look["room"] if where == "desk" else f"Place: {where}. {look['elsewhere']}"
     lead = "Close-up detail of hands and objects, very shallow focus, no face in the picture: " if close else ""
     return f"{LIGHT[time]} {lead}{subj}{s['what'].rstrip('.')}. {place}{PHOTO}"
 
@@ -259,7 +263,7 @@ def job(s, time, dur, doc, tall=False, close=False, still=False, seed=0, at=None
     """One picture as a job for the GPU: {"id", "type": scene|desk, ...}. The same job always gets the same id, so nothing
     is ever made twice (a second version of the same scene has another seed)."""
     if s["do"] == "scene":
-        j = dict(type="scene", prompt=prompt(s, time, doc["founder"], close), tall=tall, motion=str(s.get("move") or ""), seed=seed)
+        j = dict(type="scene", prompt=prompt(s, time, doc["founder"], close, looks.get(doc)), tall=tall, motion=str(s.get("move") or ""), seed=seed)
         return dict(j, id="s" + key({k: j[k] for k in ("prompt", "tall", "seed")}), what=s["what"], who=s.get("who") or "nobody", close=close)
     p = {}
     n = round(dur * FPS)
@@ -277,8 +281,18 @@ def job(s, time, dur, doc, tall=False, close=False, still=False, seed=0, at=None
         p = {"page": key({"u": s["url"], "f": s.get("find", "")})}
     if at is not None and s["do"] in ("crowd", "lost", "money"):
         p["at"] = round(min(.8, max(.12, at)), 2)
+    if looks.numbers(doc):  # (the first look adds nothing, so its pictures keep their names)
+        p["look"] = looks.numbers(doc)
     j = dict(type="desk", shot=DESK[s["do"]], time=time, len=n, params=p, tall=tall, still=still)
     return dict(j, id="d" + key(j))
+
+
+def plate_job(doc):
+    """The film's own empty room, painted once: it stands out of focus behind the 3D desk. None for the first look (it has a photo)."""
+    if not looks.numbers(doc):
+        return None
+    s = dict(do="scene", who="nobody", where="desk", what="the empty room seen straight on from the desk, the window on the left half, the plain wall on the right half, nothing in front")
+    return dict(job(s, "morning", 3, doc), plate=True)
 
 
 def bar_unit(s):

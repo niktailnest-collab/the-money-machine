@@ -232,12 +232,13 @@ def desk(J, home):
     pages = json.load(open(f"{TMP}/assets/pages/pages.json")) if os.path.exists(f"{TMP}/assets/pages/pages.json") else {}
     img = lambda k: f"{TMP}/assets/pages/{k}.png"  # noqa: E731
     base = img(home) if os.path.exists(img(home)) else f"{RP}/identity/room/screen.png"
+    plate = next((f"{OUT}/scenes/{j['id']}.png" for j in J if j.get("plate") and os.path.exists(f"{OUT}/scenes/{j['id']}.png")), "")
     for j in [j for j in J if j["type"] == "desk"]:
         ext = "png" if j["still"] else "mp4"
         if had(f"desk/{j['id']}.{ext}"):
             continue
         t = time.time()
-        p = dict(j["params"], img=base)
+        p = dict(j["params"], img=base, **({"plate": plate} if plate else {}))
         if j["shot"] == "page":
             k = p.pop("page")
             p.update(img=img(k) if os.path.exists(img(k)) else base, box=(pages.get(k) or {}).get("box") or [.2, .25, .6, .3])

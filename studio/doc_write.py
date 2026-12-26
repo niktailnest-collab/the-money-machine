@@ -16,6 +16,7 @@ sys.path.insert(0, ROOT)
 from studio import ai  # noqa: E402
 from studio import audit  # noqa: E402
 from studio import doc as D  # noqa: E402
+from studio import looks  # noqa: E402
 
 EX = os.path.join(ROOT, "studio", "examples", "doc_example.json")
 CHAPTERS = (6, 9)
@@ -131,7 +132,8 @@ The product's site is one of: {', '.join(hosts)}
 Find the real story: what did this person want, what went wrong, what did they notice, what did it cost, what is open? Open on the most human or surprising true moment (it may be from the middle), then tell it in order from before they started. {CHAPTERS[0]} to {CHAPTERS[1]} chapters, each with one turn. Prefer the last two years; say plainly when a figure is old.
 Return JSON:
 {{"story":"3 sentences","question":"what the viewer wants answered until the end","title":"YouTube title, max 65 characters, concrete, true, no clickbait","promise":"2 sentences for the description",
- "recap":["3 plain sentences on what happened"],"home":"https address of the product's site","founder":"the stand-in in 12 words: a man/woman of about that age, hair, plain modern clothes",
+ "recap":["3 plain sentences on what happened"],"home":"https address of the product's site","look":"one of: {'; '.join(f'{k} = {v}' for k, v in looks.choice(ROOT).items())}. The key that fits this story best",
+ "founder":"the stand-in in 12 words: a man/woman of about that age, hair, plain modern clothes",
  "chapters":[{{"title":"2 to 4 words","time":"dawn (doubt) | morning (ideas, success) | evening (cost, pressure)","mood":"low | lift | reckon","turn":"from what to what","facts":["C001"],"words":number of spoken words, 90 to 170}}]}}""")
 
 
@@ -328,6 +330,8 @@ def main(slug, notes="", parts=""):
         if not str(O.get("home") or "").startswith("https://") or NO_PAGE.search(O["home"]):
             O["home"] = hosts[0]
         O["chapters"] = ch
+        can = looks.choice(ROOT, slug)
+        O["look"] = next((k for k in can if str(O.get("look") or "").strip().lower().startswith(k)), next(iter(can)))
         P.update(outline=O, chapters={}, rounds=0)
         keep()
     O = P["outline"]
@@ -359,7 +363,7 @@ def main(slug, notes="", parts=""):
 
     def draft():
         return dict(slug=slug, name=R["subject"], product=R["product"], product_url=O["home"], home=O["home"], title=str(O["title"])[:95], question=O["question"], promise=str(O.get("promise") or ""),
-                    recap=[str(x) for x in O.get("recap") or []][:4], founder=str(O["founder"]).strip().rstrip("."),
+                    recap=[str(x) for x in O.get("recap") or []][:4], founder=str(O["founder"]).strip().rstrip("."), look=O.get("look") or looks.OLD,
                     chapters=[dict(id=letters[i], title=str(c["title"])[:40], time=c["time"], mood=c["mood"], lines=P["chapters"][str(i)]) for i, c in enumerate(O["chapters"])])
     for k in range(len(O["chapters"])):
         if str(k) not in P["chapters"]:

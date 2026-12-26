@@ -21,6 +21,7 @@ _live = {}
 UA = {"User-Agent": "money-machines/1.0", "Content-Type": "application/json"}
 last_sources = []  # [{"title", "url"}] from the last search=True call
 _spent = set()  # models whose daily free quota ran out during this run: skipped from then on
+_rest = {}  # (service, model) -> until when it is left alone: it was busy at every try a moment ago
 last_finish = ""
 last_model = None
 
@@ -269,6 +270,7 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
             os.environ.get("LOCAL_LLM_MODEL", "local")
         order = [("local", m)] + order
     order = [o for o in order if o not in _spent]
+    order = [o for o in order if _rest.get(o, 0) < time.time()] or order
     effort = "low" if (job == "bulk" or want_json) else "medium"
     for kind, model in order:
         key = {"gemini": "GEMINI_API_KEY", "groq": "GROQ_API_KEY", "openrouter": "OPENROUTER_API_KEY",
@@ -328,6 +330,8 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
                     # per-minute limit or busy: wait as long as the service asks (up to 70 s), then retry
                     time.sleep(min(70, wait or 15 * (attempt + 1)))
                     continue
+                if e.code in (429, 500, 503):
+                    _rest[(kind, model)] = time.time() + 600
                 break
             except (json.JSONDecodeError, KeyError, IndexError) as e:
                 tried.append(f"{kind}:{model} bad answer ({type(e).__name__})")

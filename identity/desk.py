@@ -9,6 +9,8 @@ from mathutils import Vector
 P = argparse.ArgumentParser(); P.add_argument("shot"); P.add_argument("out"); P.add_argument("--room", required=True); P.add_argument("--w", type=int, default=1920); P.add_argument("--h", type=int, default=1080); P.add_argument("--spp", type=int, default=110); P.add_argument("--f", default=""); P.add_argument("--gpu", action="store_true"); P.add_argument("--part", default="0/1"); P.add_argument("--len", type=int, default=0); P.add_argument("--time", default=""); P.add_argument("--params", default="{}"); A = P.parse_args(); import json; X = json.loads(open(A.params[1:]).read() if A.params.startswith("@") else A.params); TALL = A.h > A.w
 LEN = A.len or dict(faces=72, fifteen=70, ads=158, box=160, crowd=152).get(A.shot, 110); DAY = A.time or dict(faces="dawn", fifteen="dawn", ads="dawn").get(A.shot, "morning"); random.seed(3); RM = A.room
 bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; C = S.collection; S.render.fps = 24; S.frame_start = 1; S.frame_end = LEN
+LK = X.get("look") or {}  # the film's own look (studio/looks.py); empty = the first one, oak and orange
+WOOD, WALL, HOT, MUG = LK.get("wood") or (.5, 1., 1.), LK.get("wall") or (.70, .69, .67), LK.get("accent") or (1., .19, .018), LK.get("mug") or (.018, .018, .02)
 def mat(n, col=(.8, .8, .8), rough=.5, metal=0., trans=0., coat=0., emit=0., tex=None, img=None, scale=1.):
     m = bpy.data.materials.new(n); m.use_nodes = True; N = m.node_tree; b = N.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (*col, 1); b.inputs["Roughness"].default_value = rough; b.inputs["Metallic"].default_value = metal; b.inputs["Transmission Weight"].default_value = trans; b.inputs["Coat Weight"].default_value = coat
     if emit: b.inputs["Emission Color"].default_value = (*col, 1); b.inputs["Emission Strength"].default_value = emit
@@ -18,7 +20,7 @@ def mat(n, col=(.8, .8, .8), rough=.5, metal=0., trans=0., coat=0., emit=0., tex
             t = N.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(f"{RM}/h/{tex}/{f}.jpg", check_existing=True); t.projection = "BOX"; t.projection_blend = .1
             if data: t.image.colorspace_settings.name = "Non-Color"
             N.links.new(mp.outputs["Vector"], t.inputs["Vector"]); return t
-        d = im("Diffuse", False); hs = N.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = .95; hs.inputs["Value"].default_value = 1.75; N.links.new(d.outputs[0], hs.inputs["Color"]); N.links.new(hs.outputs[0], b.inputs["Base Color"]); N.links.new(im("Rough").outputs[0], b.inputs["Roughness"]); nm = N.nodes.new("ShaderNodeNormalMap"); nm.inputs["Strength"].default_value = .55; N.links.new(im("nor_gl").outputs[0], nm.inputs["Color"]); N.links.new(nm.outputs[0], b.inputs["Normal"])
+        d = im("Diffuse", False); hs = N.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Hue"].default_value = WOOD[0]; hs.inputs["Saturation"].default_value = .95 * WOOD[1]; hs.inputs["Value"].default_value = 1.75 * WOOD[2]; N.links.new(d.outputs[0], hs.inputs["Color"]); N.links.new(hs.outputs[0], b.inputs["Base Color"]); N.links.new(im("Rough").outputs[0], b.inputs["Roughness"]); nm = N.nodes.new("ShaderNodeNormalMap"); nm.inputs["Strength"].default_value = .55; N.links.new(im("nor_gl").outputs[0], nm.inputs["Color"]); N.links.new(nm.outputs[0], b.inputs["Normal"])
     return m
 def smooth(o):
     for p in o.data.polygons: p.use_smooth = True
@@ -45,18 +47,21 @@ if DAY == "morning":  # morning sun through the window bars
     for k in range(-3, 5): b = box(-11, k * 2.9 + .6, 6.2, .16, .34, 16, fr, 0); b.visible_camera = False
     for z in (2.2, 5.6, 9.0): b = box(-11, 1, z, .16, 26, .3, fr, 0); b.visible_camera = False
 OAK = mat("oak", tex="oak_veneer_01", scale=.11); box(0, 1.2, -.3, 17, 7.6, .6, OAK, .06)
-wall = mat("wall", (.70, .69, .67), .9); bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 13, 0)); o = bpy.context.object; o.scale = (80, 1, 60); o.rotation_euler = (math.pi / 2, 0, 0); o.scale = (80, 60, 1); o.data.materials.append(wall)
+wall = mat("wall", tuple(WALL), .9); bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 13, 0)); o = bpy.context.object; o.scale = (80, 1, 60); o.rotation_euler = (math.pi / 2, 0, 0); o.scale = (80, 60, 1); o.data.materials.append(wall)
 # the view behind the desk is the same window and plants as in the photographic scenes, far out of focus
-pm = bpy.data.materials.new("plate"); pm.use_nodes = True; n = pm.node_tree; n.nodes.clear(); t = n.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(f"{RM}/plate.jpg"); em = n.nodes.new("ShaderNodeEmission"); ou = n.nodes.new("ShaderNodeOutputMaterial"); mm = n.nodes.new("ShaderNodeMix"); mm.data_type = "RGBA"; mm.blend_type = "MULTIPLY"; mm.inputs[0].default_value = 1.; mm.inputs[7].default_value = (.10, .165, .33, 1) if dawn else (.20, .145, .135, 1) if eve else (.95, .92, .86, 1); n.links.new(t.outputs[0], mm.inputs[6]); n.links.new(mm.outputs[2], em.inputs[0]); em.inputs[1].default_value = 1.; n.links.new(em.outputs[0], ou.inputs[0])
+PLATE = f"{RM}/plate.jpg"
+if X.get("plate") and os.path.exists(X["plate"]):  # the film's own empty room, cut to the shape of the picture behind the desk and softened
+    im = cv2.imread(X["plate"]); hh = round(im.shape[1] * 750 / 1650); im = im[max(0, (im.shape[0] - hh) // 2):][:hh]; PLATE = f"{os.path.dirname(A.out.rstrip('/')) or '.'}/plate_{os.getpid()}.png"; cv2.imwrite(PLATE, cv2.GaussianBlur(im, (0, 0), im.shape[1] / 160))
+pm = bpy.data.materials.new("plate"); pm.use_nodes = True; n = pm.node_tree; n.nodes.clear(); t = n.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(PLATE); em = n.nodes.new("ShaderNodeEmission"); ou = n.nodes.new("ShaderNodeOutputMaterial"); mm = n.nodes.new("ShaderNodeMix"); mm.data_type = "RGBA"; mm.blend_type = "MULTIPLY"; mm.inputs[0].default_value = 1.; mm.inputs[7].default_value = (.10, .165, .33, 1) if dawn else (.20, .145, .135, 1) if eve else (.95, .92, .86, 1); n.links.new(t.outputs[0], mm.inputs[6]); n.links.new(mm.outputs[2], em.inputs[0]); em.inputs[1].default_value = 1.; n.links.new(em.outputs[0], ou.inputs[0])
 bpy.ops.mesh.primitive_plane_add(size=1, location=(7.0 if A.shot == "ads" else -2.0, 11.5, 6.6 if A.shot != "ads" else 4.6)); o = bpy.context.object; o.scale = (30, 13.6, 1); o.rotation_euler = (math.pi / 2, 0, 0); o.data.materials.append(pm); o.visible_shadow = False; o.visible_diffuse = False
 def gltf(name, loc, rz=0., sc=10.):
     b4 = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=f"{RM}/h/{name}/{name}.gltf"); new = [o for o in bpy.data.objects if o not in b4]; r = bpy.data.objects.new(name, None); C.objects.link(r)
     for o in new:
         if o.parent is None: o.parent = r
     r.location = loc; r.scale = (sc,) * 3; r.rotation_euler = (0, 0, rz); return r
-if A.shot not in ("ads",): gltf("potted_plant_04", (-5.2, 4.1, 0), .5, 9.)
+if A.shot not in ("ads",) and LK.get("plant", True): gltf("potted_plant_04", (-5.2, 4.1, 0), .5, 9.)
 # mug
-CER = mat("mug", (.018, .018, .02), .42, coat=.25); bpy.ops.mesh.primitive_cylinder_add(vertices=72, radius=.42, depth=.95, location=(4.0, 1.9, .475)); m_ = bpy.context.object; m_.data.materials.append(CER); bv = m_.modifiers.new("b", "BEVEL"); bv.width = .05; bv.segments = 5; bv.limit_method = "ANGLE"; smooth(m_); m_.modifiers.new("n", "WEIGHTED_NORMAL"); bpy.ops.mesh.primitive_torus_add(major_radius=.24, minor_radius=.055, major_segments=48, location=(4.45, 1.9, .5), rotation=(math.pi / 2, 0, 0)); h_ = bpy.context.object; h_.data.materials.append(CER); smooth(h_); bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=.36, depth=.01, location=(4.0, 1.9, .955)); bpy.context.object.data.materials.append(mat("coffee", (.02, .008, .003), .08))
+CER = mat("mug", tuple(MUG), .42, coat=.25); bpy.ops.mesh.primitive_cylinder_add(vertices=72, radius=.42, depth=.95, location=(4.0, 1.9, .475)); m_ = bpy.context.object; m_.data.materials.append(CER); bv = m_.modifiers.new("b", "BEVEL"); bv.width = .05; bv.segments = 5; bv.limit_method = "ANGLE"; smooth(m_); m_.modifiers.new("n", "WEIGHTED_NORMAL"); bpy.ops.mesh.primitive_torus_add(major_radius=.24, minor_radius=.055, major_segments=48, location=(4.45, 1.9, .5), rotation=(math.pi / 2, 0, 0)); h_ = bpy.context.object; h_.data.materials.append(CER); smooth(h_); bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=.36, depth=.01, location=(4.0, 1.9, .955)); bpy.context.object.data.materials.append(mat("coffee", (.02, .008, .003), .08))
 # lamp glow at dawn: small, warm, from the right
 if not DAY == "morning": area(6.2, -2.2, 3.6, .3, .2, .3, .7, .7, 330 if dawn else 400, (1., .60, .30))
 # laptop: plain, no maker's mark, showing the real page
@@ -120,7 +125,7 @@ elif A.shot in ("faces", "fifteen"):
     if A.shot == "faces": cam([(1, (-2.9, -5.2, .95), (-1.1, -.4, .72)), (LEN, (-1.7, -5.3, .98), (-.1, -.4, .72))], [(1, (-1.2, -.6, .7)), (LEN, (.1, -.6, .7))], 85, 1.3)
     else: cam([(1, (.6, -7.4, 1.7), (.1, 0, .62)), (LEN, (1.3, -12.2, 3.7), (.1, .7, .5))], [(1, (.1, -.5, .6)), (LEN, (.1, 0, .6))], 62, 1.6)
 elif A.shot == "ads":
-    TO = mat("orange", (1., .19, .018), .3, .25, coat=.5); bpy.ops.mesh.primitive_cylinder_add(vertices=72, radius=.36, depth=.075); o = bpy.context.object; b = o.modifiers.new("b", "BEVEL"); b.width = .016; b.segments = 3; b.limit_method = "ANGLE"; bpy.ops.object.modifier_apply(modifier="b"); smooth(o); TK = o.data; TK.materials.append(TO); bpy.data.objects.remove(o); R = .36; EDGE = 8.47
+    TO = mat("orange", tuple(HOT), .3, .25, coat=.5); bpy.ops.mesh.primitive_cylinder_add(vertices=72, radius=.36, depth=.075); o = bpy.context.object; b = o.modifiers.new("b", "BEVEL"); b.width = .016; b.segments = 3; b.limit_method = "ANGLE"; bpy.ops.object.modifier_apply(modifier="b"); smooth(o); TK = o.data; TK.materials.append(TO); bpy.data.objects.remove(o); R = .36; EDGE = 8.47
     for k in range(7):  # coins roll the length of the desk and drop off the end; the last goes on the word "nothing", then the desk is empty
         o = bpy.data.objects.new("c", TK); C.objects.link(o); o.rotation_mode = "XYZ"; y = random.uniform(-.55, .35); f0 = int(X.get("at", .595) * LEN) - 46 - k * 15; v = 6.2 / 46; x0 = EDGE - 6.2; tilt = random.uniform(-.05, .05)
         for f in range(max(-12, f0), min(LEN, f0 + 74) + 1):
@@ -131,7 +136,7 @@ elif A.shot == "ads":
     cam([(1, (4.6, -5.3, 1.75), (6.6, .1, .3)), (LEN, (7.0, -5.6, 2.05), (8.2, 0, .05))], [(1, (6.4, -.35, .35)), (LEN, (8.3, -.3, .3))], 62, 1.4)
 elif A.shot == "box": cam([(1, (2.3, -4.9, 2.65), (.15, 3.0, 1.0)), (100, (.02, 1.95, 1.42), (LX - .06, LY + 1.5, 1.27)), (LEN, (-.10, 2.15, 1.38), (LX - .10, LY + 1.5, 1.27))], [(1, (-.1, 3.7, 1.2)), (100, (-.1, 3.95, 1.3)), (LEN, (-.1, 3.95, 1.3))], 50, 2.4)
 elif A.shot in ("money", "bars"):  # every coin is a stated sum, and they are really counted
-    TO = mat("orange", (1., .19, .018), .3, .25, coat=.5); CR, CH = .30, .075; bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=CR, depth=CH); o = bpy.context.object; b = o.modifiers.new("b", "BEVEL"); b.width = .014; b.segments = 3; b.limit_method = "ANGLE"; bpy.ops.object.modifier_apply(modifier="b"); smooth(o); TK = o.data; TK.materials.append(TO); bpy.data.objects.remove(o)
+    TO = mat("orange", tuple(HOT), .3, .25, coat=.5); CR, CH = .30, .075; bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=CR, depth=CH); o = bpy.context.object; b = o.modifiers.new("b", "BEVEL"); b.width = .014; b.segments = 3; b.limit_method = "ANGLE"; bpy.ops.object.modifier_apply(modifier="b"); smooth(o); TK = o.data; TK.materials.append(TO); bpy.data.objects.remove(o)
     def coin(x, y, i, f0, drop=1.1):
         o = bpy.data.objects.new("c", TK); C.objects.link(o); z = CH * (i + .5) + .004; q = (x + random.uniform(-.022, .022), y + random.uniform(-.022, .022)); f0 = max(1, int(f0))
         o.rotation_euler = (0, 0, random.uniform(0, 6)); o.scale = (0, 0, 0); o.location = (*q, z + drop); o.keyframe_insert("scale", frame=max(0, f0 - 1)); o.scale = (1, 1, 1); o.keyframe_insert("scale", frame=f0); o.keyframe_insert("location", frame=f0); o.location = (*q, z); o.keyframe_insert("location", frame=f0 + 5)

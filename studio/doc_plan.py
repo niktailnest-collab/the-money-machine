@@ -225,6 +225,9 @@ def main(slug, vdir, pages_json):
         thumbs.append(dict(n=k, words=t["words"], job=j["id"], why=t.get("why", "")))
     for i, j in js.items():
         jobs.setdefault(i, j)
+    if D.plate_job(doc):
+        j = D.plate_job(doc)
+        jobs[j["id"]] = j
     seed = sum(ord(c) for c in slug)
     D.save(slug, "cut.json", dict(film=film, short=short, thumbs=thumbs))
     D.save(slug, "jobs.json", dict(slug=slug, assets=os.environ.get("ASSETS_TAG", ""), home=D.key({"u": doc["home"], "f": ""}), jobs=list(jobs.values()), music=dict(seed=seed, cues=MUSIC)))

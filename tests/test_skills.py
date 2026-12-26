@@ -120,3 +120,19 @@ def test_the_wait_for_free_allowances_ends_when_they_really_come_back():
     assert C.next_free(["gemini:a HTTP 429", "groq:b HTTP 429"], t(12, 26, 7, 0)) == t(12, 26, 8, 6)
     assert C.next_free(["gemini:a HTTP 429"], t(12, 26, 23, 0)) == t(12, 27, 0, 20)
     assert C.next_free([], t(12, 26, 10, 0)) == t(12, 26, 16, 0)
+
+
+def test_every_film_gets_its_own_look_and_the_first_one_keeps_its_pictures(tmp_path):
+    from studio import doc as D, looks
+    base = dict(founder="a man", slug="x")
+    m = dict(do="money", n=3, each="$1")
+    s = dict(do="scene", who="founder", what="he reads", where="desk")
+    assert "look" not in D.job(m, "dawn", 3, base)["params"] and D.plate_job(base) is None
+    assert D.job(m, "dawn", 3, dict(base, look="oak"))["id"] == D.job(m, "dawn", 3, base)["id"]
+    n = dict(base, look="night")
+    assert D.job(m, "dawn", 3, n)["params"]["look"]["name"] == "night" and "black stained wood" in D.job(s, "dawn", 3, n)["prompt"]
+    assert D.plate_job(n)["plate"] and "No people" in D.plate_job(n)["prompt"]
+    for k, look, day in (("a", "oak", "2026-12-25"), ("b", "night", "2026-12-28"), ("c", "clay", "2026-12-01")):
+        os.makedirs(tmp_path / "episodes" / k)
+        json.dump(dict(slug=k, look=look, written=day), open(tmp_path / "episodes" / k / "doc.json", "w"))
+    assert looks.recent(str(tmp_path)) == ["night", "oak"] and set(looks.choice(str(tmp_path))) == set(looks.LOOKS) - {"night", "oak"}
