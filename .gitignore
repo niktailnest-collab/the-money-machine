@@ -2,6 +2,8 @@ out/
 __pycache__/
 *.pyc
 .env
-tools/
+/tools/*
+!/tools/__init__.py
+!/tools/yt_agent/
 data/study/transcripts.json
 __pycache__/
