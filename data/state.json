@@ -260,11 +260,12 @@
     "2026-12-27T01:00:54Z waiting_retry",
     "2026-12-27T07:01:29Z doc_write",
     "2026-12-27T07:03:48Z waiting_retry",
-    "2026-12-27T08:06:16Z doc_write"
+    "2026-12-27T08:06:16Z doc_write",
+    "2026-12-27T08:14:46Z waiting_retry"
    ],
-   "step": "doc_write",
-   "since": "2026-12-27T08:06:16Z",
-   "run": 52079079583,
+   "step": "waiting_retry",
+   "since": "2026-12-27T08:14:46Z",
+   "run": null,
    "deepened": true,
    "tried_short": true,
    "note": "too thin for a film, made as a Short of its own",
@@ -280,7 +281,9 @@
    "script_since": "2026-12-26T22:52:34Z",
    "quota_waits": 3,
    "quota_told": true,
-   "fails": 1
+   "fails": 2,
+   "retry_at": "2026-12-27T09:44:48.088105Z",
+   "retry_step": "doc_write"
   },
   "polsia": {
    "name": "Ben Cera",
