@@ -867,7 +867,7 @@ def study(slug, P, J, notes, O):
 def checked(slug, groups, fx, P=None, keep=None, film="", name="audit.json"):
     """The source check (studio/audit.py): every line against the exact words it is based on. What it changed is kept in audit.json."""
     done = [x for g in groups for x in g if x.get("checked") == D.key(x["say"])]
-    log = audit.clean(groups, fx, film=film)
+    log = audit.clean(groups, fx, film=film, keep=keep)
     for g in groups:  # the ids stay in order after a line was dropped
         for i, x in enumerate(g):
             x["id"] = f"{x['id'][0]}{i + 1:02d}"

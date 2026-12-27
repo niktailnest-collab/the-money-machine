@@ -52,9 +52,35 @@ def test_a_line_that_cannot_be_saved_is_dropped_and_no_new_number_gets_in(monkey
 
 
 def test_a_forgotten_line_never_counts_as_checked(monkeypatch):
+    _judge(monkeypatch, {}, {"y": "z"}, forget=("A02",))
+    v = audit.check([dict(id="A01", say="x"), dict(id="A02", say="y")], FX)
+    assert v["A01"]["ok"] and not v["A02"]["ok"]  # the senior checker decided about the whole line
     _judge(monkeypatch, {}, forget=("A02",))
-    with pytest.raises(RuntimeError, match="A02"):
+    monkeypatch.setattr(audit, "confirm", lambda items, facts: {})
+    with pytest.raises(RuntimeError, match="A02"):  # and without his word it stays unchecked
         audit.check([dict(id="A01", say="x"), dict(id="A02", say="y")], FX)
+
+
+def test_a_check_that_stopped_goes_on_where_it_was(monkeypatch):
+    """27 Dec 2026: the free questions ran out at line 94 of 118 and the next run began at line 1 again."""
+    lines = [dict(id=f"A{i:02d}", say=f"Line {i} says something.") for i in range(1, 15)]
+    saved = []
+    asked = _judge(monkeypatch, {lines[0]["say"]: [("something", "place")]}, {"something": None})
+    real, n = audit.ai.generate, [0]
+
+    def tired(prompt, **k):
+        n[0] += 1
+        if n[0] == 2:
+            raise ai.AIUnavailable("used up")
+        return real(prompt, **k)
+    monkeypatch.setattr(ai, "generate", tired)
+    with pytest.raises(ai.AIUnavailable):
+        audit.clean([lines], FX, keep=lambda: saved.append(1))
+    first = [x for a in asked for x in a]
+    assert saved and first
+    audit.clean([lines], FX, keep=lambda: saved.append(1))
+    again = [x for a in asked for x in a][len(first):]
+    assert not set(first) & set(again) and all(x["checked"] and "look" not in x for x in lines)
 
 
 def _cut():

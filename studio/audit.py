@@ -87,9 +87,11 @@ Return JSON: {{"marks":[{{"id":"A01","n":0,"nearest_source":"id and its words, o
     return out
 
 
-def check(lines, fx, around=None, film=""):
+def check(lines, fx, around=None, film="", keep=None):
     """Every line's verdict {id: {"ok", "extra", "fix", "by"}}. Raises when the AI leaves lines out twice: an unchecked line never
-    counts as checked. around: the whole script, for the sources named nearby."""
+    counts as checked. around: the whole script, for the sources named nearby. keep: saves the work after every question: what an AI said is
+    noted on its line ("look"), so a check that stops when the free questions run out goes on where it was (until 27 Dec 2026 it began anew)."""
+    keep = keep or (lambda: None)
     around = around or lines
     where = {x["id"]: i for i, x in enumerate(around)}
     res, marks = {}, []
@@ -99,33 +101,46 @@ def check(lines, fx, around=None, film=""):
         near = around[max(0, min(at) - 7):max(at) + 5]
         facts = ([dict(id="FILM", says=film)] if film else []) + pool(b + near, fx)[:16]
         before = " ".join(x["say"] for x in around[max(0, min(at) - 3):min(at)])
-        got = {}
+        got = {x["id"]: x["look"]["extra"] for x in b if (x.get("look") or {}).get("key") == D.key(x["say"])}
         for size in (BATCH, 2, 1):  # (lines an AI forgot are asked for again in smaller portions)
             todo = [x for x in b if x["id"] not in got]
             for j in range(0, len(todo), size):
                 part = todo[j:j + size]
-                got.update({k: v for k, v in ask(part, facts, before).items() if k in {x["id"] for x in part}})
-        left = [x["id"] for x in b if x["id"] not in got]
-        if left:
-            raise RuntimeError(f"source check: no answer for {', '.join(left)}")
+                new = {k: v for k, v in ask(part, facts, before).items() if k in {x["id"] for x in part}}
+                if size == 1 and not new:  # the first reader has nothing to say about it even alone: the senior checker decides about the whole line
+                    new = {part[0]["id"]: [dict(words=part[0]["say"], kind="not looked at", why="no answer from the first reader")]}
+                got.update(new)
+                for x in part:
+                    if x["id"] in new:
+                        x["look"] = dict(key=D.key(x["say"]), extra=new[x["id"]])
+                keep()
         for x in b:
             res[x["id"]] = dict(ok=True, extra=[], fix="", by=ai.last_model, first=[e["words"] for e in got[x["id"]]])
-            marks += [(dict(id=x["id"], n=n, line=x["say"], marked=e["words"], said_to_be=e["kind"]), facts) for n, e in enumerate(got[x["id"]]) if e["kind"] not in SOFT]
+            marks += [(dict(id=x["id"], n=n, line=x["say"], marked=e["words"], said_to_be=e["kind"]), facts, e) for n, e in enumerate(got[x["id"]]) if e["kind"] not in SOFT]
+
+    def verdict(m, v):
+        if v["right"]:
+            r = res[m["id"]]
+            r["ok"] = False
+            r["extra"].append(m["marked"])
+            if v["fix"] and (not r["fix"] or len(v["fix"].split()) < len(r["fix"].split())):
+                r["fix"] = v["fix"]
+            r["by"] = f"{str(r['by'] or '').split('+')[0]}+{ai.last_model}"
+    for m, _, e in marks:  # (decided before the last stop)
+        if e.get("verdict"):
+            verdict(m, e["verdict"])
+    marks = [x for x in marks if not x[2].get("verdict")]
     for i in range(0, len(marks), DECIDE):  # second look: the strongest model only. In the exam of 26 Dec 2026 a weaker one let half the
         part = marks[i:i + DECIDE]          # mistakes through again; better to wait for tomorrow's allowance than to decide badly
-        facts = list({f["id"]: f for _, fs in part for f in fs}.values())
-        sure = confirm([m for m, _ in part], facts)
-        for m, _ in part:
+        facts = list({f["id"]: f for _, fs, _ in part for f in fs}.values())
+        sure = confirm([m for m, _, _ in part], facts)
+        for m, _, e in part:
             v = sure.get((m["id"], m["n"]))
             if v is None:
                 raise RuntimeError(f"source check: no decision about {m['id']}")
-            if v["right"]:
-                r = res[m["id"]]
-                r["ok"] = False
-                r["extra"].append(m["marked"])
-                if v["fix"] and (not r["fix"] or len(v["fix"].split()) < len(r["fix"].split())):
-                    r["fix"] = v["fix"]
-                r["by"] = f"{str(r['by'] or '').split('+')[0]}+{ai.last_model}"
+            e["verdict"] = v
+            verdict(m, v)
+        keep()
     return res
 
 
@@ -156,7 +171,7 @@ def usable(new, old, line, fx):
     return all(D._near(v, have) for v in D.numbers(new))
 
 
-def clean(groups, fx, rounds=2, log=None, film=""):
+def clean(groups, fx, rounds=2, log=None, film="", keep=None):
     """groups: lists of lines (chapters, Short), changed in place. Returns what was changed or dropped, in plain words."""
     log = log if log is not None else []
     lines = [x for g in groups for x in g]
@@ -164,7 +179,13 @@ def clean(groups, fx, rounds=2, log=None, film=""):
     for r in range(rounds + 1):
         if not todo:
             break
-        v = check(todo, fx, around=lines, film=film)
+        v = check(todo, fx, around=lines, film=film, keep=keep)
+        for x in todo:
+            if v[x["id"]]["ok"]:
+                x["checked"] = D.key(x["say"])
+                x.pop("look", None)
+        if keep:
+            keep()
         again = []
         clumsy = [x for x in todo if not v[x["id"]]["ok"] and r < rounds]  # (every changed line is written, not patched)
         for i in range(0, len(clumsy), BATCH):
@@ -182,6 +203,7 @@ def clean(groups, fx, rounds=2, log=None, film=""):
                 continue
             if r < rounds and usable(a["fix"], x["say"], x, fx) and a["fix"] != x["say"]:
                 log.append(dict(id=x["id"], was=x["say"], now=a["fix"], why=a["extra"][:3]))
+                x.pop("look", None)
                 x["say"] = a["fix"]
                 x.pop("words", None) if x.get("words") and not all(w in a["fix"].lower() for w in re.findall(r"[a-z]+", str(x["words"]).lower())) else None
                 again.append(x)
