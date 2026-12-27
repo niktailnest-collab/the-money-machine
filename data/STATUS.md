@@ -6,7 +6,7 @@ Paused: no
 - **NotebookLM: Read It, Don't Guess It** (short-notebooklm): stopped since 2026-12-14T20:33:19Z
 - **Tony Dinh: The 36-Hour Interface** (typingmind): done since 2026-12-18T15:07:42Z
 - **Pieter Levels (Photo AI)** (photo-ai): stopped since 2026-12-15T13:04:29Z
-- **Jake Van Clief (ICM Architect Folder / Ace Surfaces Brand Agent)** (icm-architect-folder-ace-surfaces-brand-): waiting_retry since 2026-12-27T07:03:48Z
+- **Jake Van Clief (ICM Architect Folder / Ace Surfaces Brand Agent)** (icm-architect-folder-ace-surfaces-brand-): doc_write since 2026-12-27T08:06:16Z
 - **How Ben Cera Built an AI Co-Founder in 3 Years** (polsia): done since 2026-12-21T05:15:51Z
 - **Nick Saraev (Clairvo)** (clairvo): stopped since 2026-12-21T01:45:00Z
 - **Henry (Henry SaaS) (SaaS Scaling Playbook & Exit)** (saas-scaling-playbook-exit): stopped since 2026-12-22T00:22:43Z
@@ -14,4 +14,4 @@ Paused: no
 - **124 Days to $1K MRR: How a Solo Founder Fixed a Leak** (datafast-ai-powered-micro-apps): stopped since 2026-12-25T14:32:21Z
 - **Kenshi Arasaki (AI-Agent Driven Org (Slack AI Workforce))** (ai-agent-driven-org-slack-ai-workforce): stopped since 2026-12-25T00:25:28Z
 - **Liam Dunne (ListMint)** (listmint): stopped since 2026-12-26T16:37:03Z
-- **Claire Vo (ChatPRD)** (chatprd): waiting_retry since 2026-12-26T20:47:38Z
+- **Claire Vo (ChatPRD)** (chatprd): research since 2026-12-27T08:06:16Z

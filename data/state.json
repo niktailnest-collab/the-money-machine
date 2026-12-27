@@ -259,11 +259,12 @@
     "2026-12-27T00:56:34Z doc_write",
     "2026-12-27T01:00:54Z waiting_retry",
     "2026-12-27T07:01:29Z doc_write",
-    "2026-12-27T07:03:48Z waiting_retry"
+    "2026-12-27T07:03:48Z waiting_retry",
+    "2026-12-27T08:06:16Z doc_write"
    ],
-   "step": "waiting_retry",
-   "since": "2026-12-27T07:03:48Z",
-   "run": null,
+   "step": "doc_write",
+   "since": "2026-12-27T08:06:16Z",
+   "run": 52079079583,
    "deepened": true,
    "tried_short": true,
    "note": "too thin for a film, made as a Short of its own",
@@ -279,9 +280,7 @@
    "script_since": "2026-12-26T22:52:34Z",
    "quota_waits": 3,
    "quota_told": true,
-   "fails": 1,
-   "retry_at": "2026-12-27T08:06:00Z",
-   "retry_step": "doc_write"
+   "fails": 1
   },
   "polsia": {
    "name": "Ben Cera",
@@ -562,7 +561,8 @@
    "history": [
     "2026-12-26T16:54:22Z research",
     "2026-12-26T19:34:54Z research",
-    "2026-12-26T20:47:38Z waiting_retry"
+    "2026-12-26T20:47:38Z waiting_retry",
+    "2026-12-27T08:06:16Z research"
    ],
    "topic_urls": [
     "https://podcasts.apple.com/us/podcast/how-i-fight-token-fraud-as-a-solo-founder/id1809663079?i=1000802264251",
@@ -572,15 +572,13 @@
     "https://theempiremagazine.com/chatprd-claire-vo-ai-agents",
     "https://solofounders.com/people/claire-vo"
    ],
-   "step": "waiting_retry",
-   "since": "2026-12-26T20:47:38Z",
-   "run": null,
+   "step": "research",
+   "since": "2026-12-27T08:06:16Z",
+   "run": 52079094682,
    "waiting": null,
    "deepened": true,
    "fails": 0,
-   "dug_again": true,
-   "retry_step": "research_again",
-   "retry_at": "2026-12-27T08:06:00Z"
+   "dug_again": true
   }
  },
  "offset": 49724904,
