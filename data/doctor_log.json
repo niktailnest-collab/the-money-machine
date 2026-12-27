@@ -36,6 +36,17 @@
    "id": "cbd8ce932f",
    "kind": "unavailable",
    "diagnosis": "the free AI couldn't be reached (AIUnavailable)"
+  },
+  {
+   "at": "2026-12-27T08:15:13",
+   "run": "52079079583",
+   "slug": "icm-architect-folder-ace-surfaces-brand-",
+   "step": "doc_write",
+   "sig": "1444947c3a78",
+   "id": "4d73765af9",
+   "kind": "transient",
+   "diagnosis": "Gemini returned HTTP 503 high demand errors across all attempts, which is a temporary service outage that resolves on retry.",
+   "confidence": 1.0
   }
  ]
 }
