@@ -26,6 +26,16 @@
     "studio/thumb_plan.py"
    ],
    "commit": "2d9181a0cd0d8293a2922ca48432b0087bab8f8d"
+  },
+  {
+   "at": "2026-12-27T00:02:02",
+   "run": "51935200042",
+   "slug": "",
+   "step": "strategist",
+   "sig": "5c55a9b48291",
+   "id": "cbd8ce932f",
+   "kind": "unavailable",
+   "diagnosis": "the free AI couldn't be reached (AIUnavailable)"
   }
  ]
 }
