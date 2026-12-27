@@ -69,6 +69,19 @@ def google():
                 break
 
 
+def allowance():
+    """What exactly does Google say when it refuses? One tiny question to each of our models, its whole answer printed."""
+    import urllib.error
+    from studio import ai
+    for m in ai.models("gemini"):
+        try:
+            print("ALLOWANCE", m, "answers:", ai._gemini(m, "Say ok.", False, False, None, 200)[:20], flush=True)
+        except urllib.error.HTTPError as e:
+            print("ALLOWANCE", m, e.code, " ".join(e.read().decode("utf-8", "replace").split())[:1500], flush=True)
+        except Exception as e:  # noqa: BLE001
+            print("ALLOWANCE", m, type(e).__name__, flush=True)
+
+
 def pens(slug):
     """Which free Google models can write? Each plans and writes a whole draft about a story researched long ago; a person reads them side by side."""
     from studio import ai, doc as D, doc_write as W
@@ -113,6 +126,8 @@ def judge():
 def main(which="all"):
     if which == "google":
         return google() or []
+    if which == "allowance":
+        return allowance() or []
     if which.startswith("pens"):
         return pens(which.split()[1]) or []
     old = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {}
