@@ -27,9 +27,11 @@ JUDGES = re.compile(r"glm-[5-9]|kimi-k[2-9]|deepseek-v[4-9]|gemma-4-31b|qwen3\.8
 BEST_JUDGES = (r"qwen3\.8", r"glm-[5-9]", r"kimi", r"deepseek", r"gemma")  # in this order (studio/exam.py judge)
 OPINIONS = ("judge", "newcomer", "short_check")
 # Google's bigger free models of the 4 family, each with a small daily allowance of its own. In the exam of 27 Dec 2026 Hydrogen told a good script (6.8)
-# from a bad one (3.4) better than any other free AI and named the invented lines: it judges first, and writes only when the Flash models are used up.
+# from a bad one (3.4) better than any other free AI and named the invented lines: it judges first. Helium wrote the best drafts any free AI has given us
+# (exam "pens", same day: it compared the maker's own claims with each other and said what nobody can check): it writes first, the Flash models after it.
 BIG = re.compile(r"^gemini-([4-9]-)?(hydrogen|helium)")
 FIRST_JUDGE = "hydrogen"
+TOP_PEN = re.compile(r"helium")
 UA = {"User-Agent": "money-machines/1.0", "Content-Type": "application/json"}
 last_sources = []  # [{"title", "url"}] from the last search=True call
 _spent = set()  # models whose daily free quota ran out during this run: skipped from then on
@@ -150,7 +152,7 @@ def _gemini(model, prompt, want_json, search, images, max_tokens, temperature=0.
     elif want_json:
         body["generationConfig"]["responseMimeType"] = "application/json"
     r = _post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", body,
-              {"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=600 if BIG.search(model) else SLOW)  # (the big ones think for minutes)
+              {"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=900 if BIG.search(model) else SLOW)  # (the big ones think for minutes)
     cand = r["candidates"][0]
     last_finish = cand.get("finishReason", "")
     if last_finish == "MAX_TOKENS":
@@ -244,6 +246,7 @@ def _retry_after(e, raw):
 def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192, retries=2, strong=False,
              job=None, temperature=None):
     """strong="best": the full Gemini models only (writing a film; the caller waits when they are used up).
+    strong="top": only the very best writer among them. job="facts": the fact checker, Flash first.
     strong=True: only the best free models (Gemini, Groq's gpt-oss-120b). For writing the films: when only
     weaker models are left for the day, it is better to wait for tomorrow than to write worse (owner, 14 Dec 2026:
     no rush, results must be good).
@@ -288,6 +291,10 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
         order += [("cloudflare", m) for m in models("cloudflare") if re.search(r"qwen3\.[6-9]|gemma-[4-9]|vision|llama-4|mistral-small-3", m)]
     if strong == "best":  # the documentary writer: only the full Gemini models; none left today = wait for the reset
         order = [o for o in order if o[0] == "gemini" and "lite" not in o[1]]
+        if job != "facts":  # (the fact checker is content with Flash)
+            order.sort(key=lambda o: not TOP_PEN.search(o[1]))
+    elif strong == "top":  # only the best writer, or an honest no
+        order = [o for o in order if o[0] == "gemini" and TOP_PEN.search(o[1])]
     elif strong and job in OPINIONS and not images:
         able = [o for o in order + [("cloudflare", m) for m in models("cloudflare")] if o[0] in ("openrouter", "cloudflare", "groq") and JUDGES.search(o[1])]
         able.sort(key=lambda o: next((i for i, p in enumerate(BEST_JUDGES) if re.search(p, o[1])), 9))
@@ -317,6 +324,7 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
         order = [("local", os.environ["LOCAL_LLM_EYES"])] + order
     if os.environ.get("LOCAL_LLM_URL") and job in OPINIONS and os.environ.get("LOCAL_LLM_JUDGE"):  # another family than the writer
         order = [("local", os.environ["LOCAL_LLM_JUDGE"])] + order
+    tried += [f"{k}:{m} HTTP 429 used up earlier in this run" for k, m in order if (k, m) in _spent]
     order = [o for o in order if o not in _spent]
     order = [o for o in order if _rest.get(o, 0) < time.time()] or order
     effort = "low" if (job == "bulk" or want_json) else "medium"
@@ -377,6 +385,9 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
                 if e.code == 429 and _per_day(raw, why):
                     _spent.add((kind, model))  # today's free allowance is used up: go straight to the next model
                     break
+                if e.code in (500, 503) and kind == "gemini" and strong and attempt >= 1:  # (every try may count as one of its 20 a day: ask another, come back later)
+                    _rest[(kind, model)] = time.time() + 600
+                    break
                 if e.code in (429, 500, 503) and attempt < retries:
                     # per-minute limit or busy: wait as long as the service asks (up to 70 s), then retry
                     time.sleep(min(70, wait or 15 * (attempt + 1)))
@@ -403,7 +414,7 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
                     _spent.add((kind, model))  # (a slow free service is skipped for the rest of this run)
                 break
     online = [t for t in tried if not t.startswith("local")]
-    quota = online and sum(" HTTP 429" in t for t in online) * 2 >= len(online)
+    quota = online and sum(" HTTP 429" in t or (t.startswith("gemini") and " HTTP 503" in t) for t in online) * 2 >= len(online)  # (Google overrun by others is a wait too, not our fault)
     try:  # mostly "free quota used up" (429s): the conductor waits for the daily reset instead of counting a failure
         if not quota:
             raise RuntimeError("not a quota problem")  # a real fault must be counted, so the owner hears of it

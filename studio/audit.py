@@ -76,7 +76,7 @@ THE MARKED LINES:
 A mark is RIGHT only if the words state something specific about the real person, company or event (a place, an object, a habit, how often, when exactly, an order of events, a feeling or thought, somebody's words, a figure) AND no source says it, in any wording, AND it doesn't simply follow from the sources (dates may be subtracted: started in January, sold in June = about six months).
 A mark is WRONG when: a source says the same in other words; it follows from the sources; it is the narrator's question, joke, comment or opinion; it explains how something works in general; it only leads over to the next line; it describes possibilities ("maybe", "he could").
 Return JSON: {{"marks":[{{"id":"A01","n":0,"nearest_source":"id and its words, or none","right":true or false,"fix":"only if right: the WHOLE line again, only these words made true or left out, as a natural spoken sentence with nothing broken"}}]}}""",
-                    want_json=True, strong="best", max_tokens=6000, temperature=0, retries=3)
+                    want_json=True, strong="best", job="facts", max_tokens=6000, temperature=0, retries=3)
     out = {}
     for x in (r.get("marks") if isinstance(r, dict) else None) or []:
         if isinstance(x, dict) and x.get("id") is not None:
@@ -141,7 +141,7 @@ from the line before to the line after. About the same length. No new facts, num
 
 THE SOURCES: {json.dumps(facts, ensure_ascii=False)}
 THE LINES ("not_supported" = what has to go): {json.dumps(items, ensure_ascii=False)}
-Return JSON: {{"lines":[{{"id":"A01","line":"..."}}]}}""", want_json=True, strong="best", max_tokens=4000, temperature=.5, retries=3)
+Return JSON: {{"lines":[{{"id":"A01","line":"..."}}]}}""", want_json=True, strong="best", job="facts", max_tokens=4000, temperature=.5, retries=3)
     return {str(x["id"]): str(x.get("line") or "").strip() for x in (r.get("lines") if isinstance(r, dict) else None) or [] if isinstance(x, dict) and x.get("id")}
 
 

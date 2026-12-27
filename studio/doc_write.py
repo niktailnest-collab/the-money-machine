@@ -81,10 +81,13 @@ def form():
 CRAFT = audit.guide("WRITE_THE_SCRIPT")  # what an editor changes in almost every first draft
 
 
+PEN = "best"  # "top" while a film is planned anew by the best writer only
+
+
 def gen(prompt, best=True, **k):
     """best: the writing itself (owner, 14 Dec 2026: no rush, results must be good - so it waits for the good model instead of
     writing with a weaker one). The judge is deliberately another kind of AI."""
-    return ai.generate(prompt, want_json=True, strong="best" if best else True, max_tokens=k.pop("max_tokens", 8000), temperature=k.pop("temperature", .7), **k)
+    return ai.generate(prompt, want_json=True, strong=PEN if best else True, max_tokens=k.pop("max_tokens", 8000), temperature=k.pop("temperature", .7), **k)
 
 
 def facts(research, limit=110, chars=21000):
@@ -651,8 +654,15 @@ def only_short(slug, R, F, les, notes, fx, hosts, about):
     finish(slug, doc, R, None, les)
 
 
+def renew(P):
+    """Was this film planned and drafted by a second-best writer, and hasn't it passed? Then the best one, when it is free, plans it once from nothing;
+    the better of the two versions stays. (Mending a flat draft chapter by chapter keeps its flat plan: seen on 27 Dec 2026.)"""
+    return bool(P.get("chapters")) and not P.get("renewed") and not (P.get("judge") or {}).get("ok") and not ai.TOP_PEN.search(P.get("pen") or "") \
+        and not os.environ.get("LOCAL_LLM_URL") and any(ai.TOP_PEN.search(m) for m in ai.models("gemini"))
+
+
 def main(slug, notes="", parts=""):
-    global STORY
+    global STORY, PEN
     from studio import doc_plan
     STORY = doc_plan.look_of(slug) == "story"
     ep = os.path.join(ROOT, "episodes", slug)
@@ -679,15 +689,27 @@ def main(slug, notes="", parts=""):
     if parts:  # the film again, with the owner's note: a fresh plan
         P = {}
     keep = lambda: D.save(slug, "doc_progress.json", P)  # noqa: E731
-    hosts = site_hosts(R)
-    if "outline" not in P:
+    hosts, old_plan = site_hosts(R), None
+    if renew(P):
+        old_plan, P, PEN = P, {}, "top"
+    while "outline" not in P:
         for k in range(3):
-            O = outline(R, F, notes, les, hosts, slug)
+            try:
+                O = outline(R, F, notes, les, hosts, slug)
+            except ai.AIUnavailable:
+                if not old_plan:
+                    raise
+                print("[writer] the best writer isn't free now: the draft we have is worked on", flush=True)
+                P, old_plan, PEN = old_plan, None, "best"
+                break
             ch = [c for c in O.get("chapters") or [] if isinstance(c, dict) and c.get("title") and c.get("turn")]
             if CHAPTERS[0] <= len(ch) <= CHAPTERS[1] and O.get("title") and O.get("founder"):
                 break
         else:
             raise SystemExit("[writer] no usable outline")
+        if "outline" in P:  # (the plan we had)
+            break
+        PEN = "best"
         for c in ch:
             c["time"] = next((t for t in D.TIMES if t in str(c.get("time"))), "morning")
             c["mood"] = next((m for m in D.MOODS if m in str(c.get("mood"))), "lift")
@@ -699,7 +721,10 @@ def main(slug, notes="", parts=""):
         can = looks.choice(ROOT, slug)
         O["look"] = next((k for k in can if str(O.get("look") or "").strip().lower().startswith(k)), next(iter(can)))
         O["slug"] = slug
-        P.update(outline=O, chapters={}, rounds=0)
+        P.update(outline=O, chapters={}, rounds=0, pen=ai.last_model)
+        if old_plan:
+            P.update(renewed=True, earlier=dict(outline=old_plan["outline"], **(old_plan.get("best") or {})))
+            print(f"[writer] planned anew by {ai.last_model}: {O['title']}", flush=True)
         keep()
     O = P["outline"]
     pages = page_list(R, O["home"])
@@ -733,7 +758,15 @@ def main(slug, notes="", parts=""):
                     recap=[str(x) for x in O.get("recap") or []][:4], founder=str(O["founder"]).strip().rstrip("."), look=O.get("look") or looks.OLD,
                     chapters=[dict(id=letters[i], title=str(c["title"])[:40], time=c["time"], mood=c["mood"], lines=P["chapters"][str(i)]) for i, c in enumerate(O["chapters"])])
     if not P["chapters"] and not os.environ.get("LOCAL_LLM_URL"):
-        w = whole(R, F, O, pages, les, notes)
+        if any(ai.TOP_PEN.search(m) for m in ai.models("gemini")) and P.get("pen_waits", 0) < 3:  # (the first draft decides most of a film: it waits up to three times for the best writer)
+            PEN = "top"
+        try:
+            w = whole(R, F, O, pages, les, notes)
+        except ai.AIUnavailable:
+            P["pen_waits"] = P.get("pen_waits", 0) + 1
+            keep()
+            raise
+        PEN, P["pen"] = "best", ai.last_model
         w = w.get("chapters") if isinstance(w, dict) else None
         if isinstance(w, list) and len(w) == len(O["chapters"]):
             for k, c in enumerate(w):
@@ -772,7 +805,23 @@ def main(slug, notes="", parts=""):
             keep()
             print(f"[writer] judge ({J['by']}) {J['scores']} wrong: {J['wrong']} weak: {[w.get('chapter') for w in J['weak']]} lost: {J.get('lost')}", flush=True)
         if J["ok"] or P["rounds"] >= 3:
-            b = P.get("best")
+            b, e = P.get("best"), P.get("earlier") or {}
+            if e.get("chapters") and not J["ok"] and (e["judge"] or {}).get("by") != J.get("by"):  # (marks only compare when the same judge gave them)
+                now = P["chapters"], O
+                P["chapters"], O = e["chapters"], e["outline"]
+                was = draft()
+                P["chapters"], O = now
+                e["judge"] = settle(judge(was, F), was, fx)
+                e["mark"] = average(e["judge"]) - len(e["judge"]["wrong"])
+                keep()
+            if e.get("chapters") and not J["ok"] and e["mark"] > max(average(J) - len(J["wrong"]), (b or {}).get("mark", -99)):
+                P.update(outline=e["outline"], chapters=e["chapters"], judge=e["judge"], pen="earlier")
+                O, J = P["outline"], P["judge"]
+                pages = page_list(R, O["home"])
+                keep()
+                doc = draft()
+                print(f"[writer] the plan from before was better ({average(J):.1f}): that one is kept", flush=True)
+                break
             if b and not J["ok"] and b["mark"] > average(J) - len(J["wrong"]) + .01:
                 P["chapters"], J = b["chapters"], b["judge"]
                 keep()

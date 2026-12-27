@@ -255,8 +255,34 @@ def test_every_kind_of_google_model_gets_its_place(monkeypatch):
     ai.generate("look", images=[b"x"])
     ai.generate("write", want_json=True, strong="best")
     ai.generate("mark", want_json=True, strong=True, job="judge")
-    assert used == ["gemini-3.5-flash-lite", "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.8-flash", "gemini-4-hydrogen"]
-    ai._spent.update(("gemini", n) for n in names if n.endswith("-flash"))
+    assert used == ["gemini-3.5-flash-lite", "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-helium", "gemini-4-hydrogen"]
+    ai.generate("right?", want_json=True, strong="best", job="facts")
+    assert used[-1] == "gemini-3.8-flash"  # the fact checker leaves the best writer his questions
+    ai._spent.add(("gemini", "gemini-helium"))
     ai.generate("write", want_json=True, strong="best")
-    assert used[-1] == "gemini-helium"  # the story goes on when the Flash models are used up
+    assert used[-1] == "gemini-3.8-flash"  # the story goes on when the best is used up
+    try:
+        ai.generate("plan it anew", want_json=True, strong="top")
+        raise AssertionError("a lesser writer took the place of the best")
+    except ai.AIUnavailable as e:
+        assert "used up earlier" in str(e)
     ai._spent.clear()
+
+
+def test_a_flat_draft_is_planned_anew_once_by_the_best_writer(monkeypatch):
+    from studio import ai
+    monkeypatch.delenv("LOCAL_LLM_URL", raising=False)
+    monkeypatch.setattr(ai, "models", lambda k: ["gemini-3.8-flash", "gemini-4-helium"] if k == "gemini" else [])
+    flat = dict(outline={}, chapters={"0": []}, judge=dict(ok=False))
+    assert W.renew(flat) and W.renew(dict(flat, pen="gemini:gemini-3.6-flash"))
+    assert not W.renew(dict(flat, renewed=True)) and not W.renew(dict(flat, pen="gemini:gemini-4-helium")) and not W.renew(dict(flat, judge=dict(ok=True))) and not W.renew({})
+    monkeypatch.setattr(ai, "models", lambda k: ["gemini-3.8-flash"] if k == "gemini" else [])
+    assert not W.renew(flat)
+
+
+def test_a_short_leaves_the_writers_questions_to_a_film():
+    from studio import conductor as C
+    st = dict(videos=dict(a=dict(step="waiting_retry", retry_step="doc_write", kind="doc_short"), b=dict(step="waiting_retry", retry_step="doc_write")))
+    assert C.film_needs_pen(st)
+    st["videos"]["b"] = dict(step="film_review")
+    assert not C.film_needs_pen(st)

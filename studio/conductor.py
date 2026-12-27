@@ -911,6 +911,8 @@ def advance(st, slug):
             other = ai_step_running(st, slug)
             if v.get("retry_step") in AI_STEPS and other:
                 return  # one AI-heavy step at a time, so two jobs don't drain the same free allowance
+            if v.get("kind") == "doc_short" and film_needs_pen(st):
+                return  # (the best writers have 20 questions a day: the film gets them)
             retry(st, slug)
         return
     if v["step"] == "short_wait":  # the film is on YouTube; its Short follows on its own
@@ -1364,6 +1366,11 @@ def queue_or_start(st, item):
 
 
 AI_STEPS = ("research", "write", "judge", "thumb_plan", "doc_write")
+
+
+def film_needs_pen(st):
+    """Is a film's script being written, or waiting for the writers' allowance?"""
+    return any("doc_write" in (x.get("step"), x.get("retry_step") if x.get("step") == "waiting_retry" else None) and x.get("kind") != "doc_short" for x in st["videos"].values())
 
 
 def ai_step_running(st, me):
