@@ -8,6 +8,7 @@ import datetime
 import json
 import os
 import sys
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -46,6 +47,28 @@ def eyes():
                 missed={n: truth[n] for n in truth if n not in got}, caught={n: show(n) for n in truth if n in got}, alarms={n: show(n) for n in clean if n in got}, notes=r["notes"], seen=r["seen"])
 
 
+def google():
+    """Which models does our Google key reach, and which of the able ones can judge? (Each has a daily allowance of its own.)"""
+    import re
+    import urllib.request
+    from studio import ai, doc_write as W
+    r = json.loads(urllib.request.urlopen(urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000", headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]}), timeout=60).read())
+    names = [m["name"].split("/")[-1] for m in r.get("models", []) if "generateContent" in (m.get("supportedGenerationMethods") or [])]
+    print("GOOGLE:", names, flush=True)
+    e = json.load(open(os.path.join(EX, "judge.json"), encoding="utf-8"))
+    for m in [n for n in names if re.fullmatch(r"gemini-(4-\w+|helium|hydrogen|\d+-helium|2\.5-pro)(-preview)?|gemma-4-31b-it", n)]:
+        ai.models = lambda k, m=m: [m] if k == "gemini" else []
+        ai._spent.clear(), ai._rest.clear()
+        for k in ("good", "weak"):
+            t = time.time()
+            try:
+                v = W.judge(e[k]["doc"], e[k]["facts"])
+                print(f"GOOGLE {m}: {k} {W.average(v):.1f} in {time.time() - t:.0f} s {v['scores']} wrong {v['wrong'][:3]}", flush=True)
+            except Exception as x:  # noqa: BLE001
+                print(f"GOOGLE {m}: {k} -- {type(x).__name__} {str(x)[:260]}", flush=True)
+                break
+
+
 def judge():
     """Does the judge still tell a good script from a weak one? Both are real; the owner published the first."""
     from studio import ai, doc_write as W
@@ -68,6 +91,8 @@ def judge():
 
 
 def main(which="all"):
+    if which == "google":
+        return google() or []
     old = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {}
     low = []
     for k, f in (("source", source), ("judge", judge), ("eyes", eyes)):
