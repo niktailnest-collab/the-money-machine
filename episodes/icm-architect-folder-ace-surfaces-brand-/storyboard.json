@@ -1,0 +1,125 @@
+{
+ "slug": "icm-architect-folder-ace-surfaces-brand-",
+ "title": "Why plain text folders stopped an AI from going vague",
+ "film": "icm-architect-folder-ace-surfaces-brand-",
+ "subject": "Jake Van Clief / ICM Architect Folder / Ace Surfaces Brand Agent",
+ "kind": "doc_short",
+ "style": "documentary",
+ "recipe": {
+  "structure": "A direct story explaining how the folder method works.",
+  "voice_of_story": "narrator",
+  "look": "one_place_one_light",
+  "chapter_style": "statement",
+  "music": "one_score"
+ },
+ "chars": {
+  "narr": {
+   "name": "Narrator",
+   "cast": false
+  }
+ },
+ "shots": {},
+ "lines": [],
+ "beats": [],
+ "promise": "How Jake Van Clief fixed AI vagueness by organizing text files in plain folders.",
+ "main_question": "",
+ "label": "Real story, public sources",
+ "recap": [],
+ "disclaimer": "Scenes with people are illustrations and never show the real people. Figures are as reported on the date shown. Not financial advice.",
+ "sources": [
+  "https://jakevanclief.com",
+  "https://jakevanclief.com/claude-md-file",
+  "https://jakevanclief.com/icm-architect",
+  "https://jakevanclief.com/interpretable-context-methodology",
+  "https://jakevanclief.com/ai-command-center",
+  "https://jakevanclief.com/icm-folder-structure",
+  "https://jakevanclief.com/claude-skill-creator"
+ ],
+ "trailer": null,
+ "short": {
+  "hook": "Why plain text folders stopped an AI from going vague",
+  "lines": [
+   {
+    "id": "S01",
+    "say": "When Jake Van Clief ran his business from one folder, his AI got slower and vaguer once its main note passed one hundred forty lines.",
+    "act": "direct, grounded",
+    "facts": [
+     "C025",
+     "C024"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "47f73ab906"
+   },
+   {
+    "id": "S02",
+    "say": "So he created ICM, short for Interpretable Context Methodology—a way to organize text files rather than installing new software.",
+    "act": "clear, explaining",
+    "facts": [
+     "C059",
+     "C078",
+     "C083"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "833ceae29b"
+   },
+   {
+    "id": "S03",
+    "say": "An AI reading tool like Claude Code opens the folder in VS Code, checking a map file named CLAUDE.md first.",
+    "act": "steady, exact",
+    "facts": [
+     "C086",
+     "C011",
+     "C043"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "e7ecc096ba"
+   },
+   {
+    "id": "S04",
+    "say": "Beside it sits Context.md, a desk file telling the AI what is being worked on right now.",
+    "act": "informative",
+    "facts": [
+     "C044"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "7ac06b5210"
+   },
+   {
+    "id": "S05",
+    "say": "Skipping that desk file lets old notes pile up until the setup rots by week three.",
+    "act": "dry warning",
+    "facts": [
+     "C047"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "afd4d26fcb"
+   },
+   {
+    "id": "S06",
+    "say": "On December seventh, twenty twenty-six, his free folder-designing skill topped GitHub's trending list with twelve hundred ninety-two stars in one day.",
+    "act": "concluding, matter-of-fact",
+    "facts": [
+     "C056",
+     "C058",
+     "C077"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "5e998de94d"
+   }
+  ]
+ },
+ "playbook_rules": [],
+ "owner_notes": {}
+}
