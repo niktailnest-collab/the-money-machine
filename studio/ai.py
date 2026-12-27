@@ -304,7 +304,7 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
     elif strong:
         order = [o for o in order if (o[0] == "gemini" and "lite" not in o[1]) or "120b" in o[1]]
         if job == "check":  # the literal first look at the sources: gpt-oss is good at exactly that, and Google's few questions stay for the writing
-            order = [o for o in order if o[0] != "gemini"] + [o for o in order if o[0] == "gemini"]
+            order = [o for o in order if o[0] != "gemini"] + [("gemini", m) for m in models("gemini") if "lite" in m] + [o for o in order if o[0] == "gemini" and not BIG.search(o[1])]
     if job == "bulk" and not search:  # Flash-Lite first, full Flash last (it's the scarce one)
         lite = [o for o in order if o[0] == "gemini" and "lite" in o[1]]
         flash = [o for o in order if o[0] == "gemini" and "lite" not in o[1]]

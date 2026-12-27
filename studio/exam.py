@@ -69,6 +69,24 @@ def google():
                 break
 
 
+def looks():
+    """How many of the known mistakes does each high-volume AI notice at the first look (before the strong one decides)?"""
+    from studio import ai, audit
+    e = json.load(open(os.path.join(EX, "source_base44.json"), encoding="utf-8"))
+    audit.confirm = lambda items, facts: {(x["id"], x["n"]): dict(right=True, fix="") for x in items}
+    for kind, m in [("gemini", m) for m in ai.models("gemini") if "lite" in m] + [("cloudflare", m) for m in ai.models("cloudflare")[1:2]] + [("groq", m) for m in ai.models("groq") if "120b" in m]:
+        ai.models = lambda k, kind=kind, m=m: [m] if k == kind else []
+        ai.JUDGES, was = ai.re.compile("."), ai.JUDGES
+        ai._spent.clear(), ai._rest.clear()
+        try:
+            v = audit.check(e["lines"], {f["id"]: f for f in e["facts"]}, film=e.get("film", ""))
+            bad = {k for k, a in v.items() if not a["ok"]}
+            print(f"LOOK {kind}:{m} noticed {len(bad & set(e['wrong']))} of {len(e['wrong'])}, marked {len(bad - set(e['wrong']))} good lines of {len(v) - len(e['wrong'])} ({ai.last_model})", flush=True)
+        except Exception as x:  # noqa: BLE001
+            print(f"LOOK {kind}:{m} -- {type(x).__name__} {str(x)[:250]}", flush=True)
+        ai.JUDGES = was
+
+
 def allowance():
     """What exactly does Google say when it refuses? One tiny question to each of our models, its whole answer printed."""
     import urllib.error
@@ -126,6 +144,8 @@ def judge():
 def main(which="all"):
     if which == "google":
         return google() or []
+    if which == "looks":
+        return looks() or []
     if which == "allowance":
         return allowance() or []
     if which.startswith("pens"):

@@ -258,6 +258,8 @@ def test_every_kind_of_google_model_gets_its_place(monkeypatch):
     assert used == ["gemini-3.5-flash-lite", "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-helium", "gemini-4-hydrogen"]
     ai.generate("right?", want_json=True, strong="best", job="facts")
     assert used[-1] == "gemini-3.8-flash"  # the fact checker leaves the best writer his questions
+    ai.generate("compare", want_json=True, strong=True, job="check")
+    assert used[-1] == "gemini-3.5-flash-lite"  # and so does his assistant
     ai._spent.add(("gemini", "gemini-helium"))
     ai.generate("write", want_json=True, strong="best")
     assert used[-1] == "gemini-3.8-flash"  # the story goes on when the best is used up
