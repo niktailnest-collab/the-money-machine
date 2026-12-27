@@ -74,6 +74,11 @@ def looks():
     from studio import ai, audit
     e = json.load(open(os.path.join(EX, "source_base44.json"), encoding="utf-8"))
     audit.confirm = lambda items, facts: {(x["id"], x["n"]): dict(right=True, fix="") for x in items}
+    for k, url, key in (("openrouter", "https://openrouter.ai/api/v1/models", "OPENROUTER_API_KEY"), ("nvidia", "https://integrate.api.nvidia.com/v1/models", "NVIDIA_API_KEY")):
+        try:
+            print("HAS", k, [x["id"] for x in ai._get(url, {"Authorization": f"Bearer {os.environ[key]}"})["data"] if x["id"].endswith(":free") or k == "nvidia"], flush=True)
+        except Exception as x:  # noqa: BLE001
+            print("HAS", k, type(x).__name__, flush=True)
     for kind, m in [("gemini", m) for m in ai.models("gemini") if "lite" in m] + [("cloudflare", m) for m in ai.models("cloudflare")[1:2]] + [("groq", m) for m in ai.models("groq") if "120b" in m]:
         ai.models = lambda k, kind=kind, m=m: [m] if k == kind else []
         ai.JUDGES, was = ai.re.compile("."), ai.JUDGES

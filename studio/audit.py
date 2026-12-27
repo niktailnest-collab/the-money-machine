@@ -100,11 +100,11 @@ def check(lines, fx, around=None, film=""):
         facts = ([dict(id="FILM", says=film)] if film else []) + pool(b + near, fx)[:16]
         before = " ".join(x["say"] for x in around[max(0, min(at) - 3):min(at)])
         got = {}
-        for _ in range(2):
+        for size in (BATCH, 2, 1):  # (lines an AI forgot are asked for again in smaller portions)
             todo = [x for x in b if x["id"] not in got]
-            if not todo:
-                break
-            got.update({k: v for k, v in ask(todo, facts, before).items() if k in {x["id"] for x in todo}})
+            for j in range(0, len(todo), size):
+                part = todo[j:j + size]
+                got.update({k: v for k, v in ask(part, facts, before).items() if k in {x["id"] for x in part}})
         left = [x["id"] for x in b if x["id"] not in got]
         if left:
             raise RuntimeError(f"source check: no answer for {', '.join(left)}")
