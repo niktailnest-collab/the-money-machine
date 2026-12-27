@@ -52,7 +52,7 @@ jobs:
           elif [ "$W" = "models" ]; then
             (timeout 6000 python studio/try_models.py 2>&1 || true) >> ops/SKILLS_EXAM_RESULT
           else
-            (python studio/exam.py "${W:-all}" $TELL 2>&1 || true) | tail -40 >> ops/SKILLS_EXAM_RESULT
+            (python studio/exam.py "${W:-all}${S:+ $S}" $TELL 2>&1 || true) | tail -120 >> ops/SKILLS_EXAM_RESULT
           fi
           cat ops/SKILLS_EXAM_RESULT
       - if: always()

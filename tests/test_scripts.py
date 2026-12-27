@@ -234,3 +234,29 @@ def test_a_free_model_whose_answers_are_always_cut_off_is_left_alone(monkeypatch
         assert ai.generate("x", want_json=True, job="bulk") == {"a": 1}
     assert used.count("glm") <= 3
     ai._cut.clear(), ai._rest.clear()
+
+
+def test_every_kind_of_google_model_gets_its_place(monkeypatch):
+    """27 Dec 2026: four full models filled the list, Flash-Lite (the big allowance) was never asked, and small questions used up the writer's few."""
+    from studio import ai
+    names = ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-2.5-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-4-hydrogen", "gemini-helium", "gemini-4-carbon"]
+    monkeypatch.setattr(ai, "_get", lambda *a, **k: {"models": [{"name": "models/" + n, "supportedGenerationMethods": ["generateContent"]} for n in names]})
+    monkeypatch.setattr(ai, "_live", {})
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    for k in ("GROQ_API_KEY", "OPENROUTER_API_KEY", "NVIDIA_API_KEY", "LOCAL_LLM_URL"):
+        monkeypatch.delenv(k, raising=False)
+    got = ai.models("gemini")
+    assert "gemini-3.5-flash-lite" in got and "gemini-4-hydrogen" in got and "gemini-4-carbon" not in got
+    used = []
+    monkeypatch.setattr(ai, "_gemini", lambda m, *a, **k: used.append(m) or '{"a": 1}')
+    ai._spent.clear(), ai._rest.clear()
+    ai.generate("a small question", want_json=True)
+    ai.generate("find his blog", search=True)
+    ai.generate("look", images=[b"x"])
+    ai.generate("write", want_json=True, strong="best")
+    ai.generate("mark", want_json=True, strong=True, job="judge")
+    assert used == ["gemini-3.5-flash-lite", "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.8-flash", "gemini-4-hydrogen"]
+    ai._spent.update(("gemini", n) for n in names if n.endswith("-flash"))
+    ai.generate("write", want_json=True, strong="best")
+    assert used[-1] == "gemini-helium"  # the story goes on when the Flash models are used up
+    ai._spent.clear()

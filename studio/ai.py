@@ -7,6 +7,7 @@ generate(prompt, want_json=False, search=False, images=None, max_tokens=8192) ->
 Live model lists are read at run time and ordered by studio/models.json, so retired models are skipped.
 Every fallback is logged; the caller decides whether to alert the owner.
 """
+import atexit
 import base64
 import json
 import os
@@ -25,6 +26,10 @@ _live = {}
 JUDGES = re.compile(r"glm-[5-9]|kimi-k[2-9]|deepseek-v[4-9]|gemma-4-31b|qwen3\.8")
 BEST_JUDGES = (r"qwen3\.8", r"glm-[5-9]", r"kimi", r"deepseek", r"gemma")  # in this order (studio/exam.py judge)
 OPINIONS = ("judge", "newcomer", "short_check")
+# Google's bigger free models of the 4 family, each with a small daily allowance of its own. In the exam of 27 Dec 2026 Hydrogen told a good script (6.8)
+# from a bad one (3.4) better than any other free AI and named the invented lines: it judges first, and writes only when the Flash models are used up.
+BIG = re.compile(r"^gemini-([4-9]-)?(hydrogen|helium)")
+FIRST_JUDGE = "hydrogen"
 UA = {"User-Agent": "money-machines/1.0", "Content-Type": "application/json"}
 last_sources = []  # [{"title", "url"}] from the last search=True call
 _spent = set()  # models whose daily free quota ran out during this run: skipped from then on
@@ -32,6 +37,13 @@ _cut = {}  # (service, model) -> answers that were cut off: a free model that ca
 _rest = {}  # (service, model) -> until when it is left alone: it was busy at every try a moment ago
 last_finish = ""
 last_model = None
+asked = {}  # model -> [answers, refusals] of this run, printed at its end: who used up the day's free questions?
+
+
+@atexit.register
+def _tell():
+    if asked:
+        print("[ai] questions of this run: " + ", ".join(f"{m} {a}" + (f" ({b} refused)" if b else "") for m, (a, b) in sorted(asked.items())), flush=True)
 
 
 def _cf():
@@ -112,6 +124,11 @@ def models(kind):
     ordered = []
     for pat in PREFS[kind]:
         ordered += newest_first([n for n in names if re.search(pat, n, re.I) and n not in ordered])
+    if kind == "gemini":  # a few of each kind: until 27 Dec 2026 four full models filled the list and Flash-Lite, the one with the big allowance, was never asked
+        big, lite = [n for n in ordered if BIG.search(n)], [n for n in ordered if "lite" in n]
+        ordered = [n for n in ordered if n not in big + lite][:4] + sorted(big, key=lambda n: FIRST_JUDGE in n)[:3] + lite[:2]
+        _live[kind] = ordered
+        return ordered
     _live[kind] = ordered[:4]
     return _live[kind]
 
@@ -133,7 +150,7 @@ def _gemini(model, prompt, want_json, search, images, max_tokens, temperature=0.
     elif want_json:
         body["generationConfig"]["responseMimeType"] = "application/json"
     r = _post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", body,
-              {"x-goog-api-key": os.environ["GEMINI_API_KEY"]})
+              {"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=600 if BIG.search(model) else SLOW)  # (the big ones think for minutes)
     cand = r["candidates"][0]
     last_finish = cand.get("finishReason", "")
     if last_finish == "MAX_TOKENS":
@@ -274,15 +291,21 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
     elif strong and job in OPINIONS and not images:
         able = [o for o in order + [("cloudflare", m) for m in models("cloudflare")] if o[0] in ("openrouter", "cloudflare", "groq") and JUDGES.search(o[1])]
         able.sort(key=lambda o: next((i for i, p in enumerate(BEST_JUDGES) if re.search(p, o[1])), 9))
-        order = list(dict.fromkeys(able + [o for o in order if o[0] == "gemini" and "lite" not in o[1]][::-1]))
+        google = [o for o in order if o[0] == "gemini" and "lite" not in o[1]]
+        first = [o for o in google if FIRST_JUDGE in o[1]]
+        order = list(dict.fromkeys(first + able + [o for o in google if not BIG.search(o[1])][::-1] + google))
     elif strong:
-        order = [o for o in order if o[0] == "gemini" or "120b" in o[1]]
+        order = [o for o in order if (o[0] == "gemini" and "lite" not in o[1]) or "120b" in o[1]]
         if job == "check":  # the literal first look at the sources: gpt-oss is good at exactly that, and Google's few questions stay for the writing
             order = [o for o in order if o[0] != "gemini"] + [o for o in order if o[0] == "gemini"]
     if job == "bulk" and not search:  # Flash-Lite first, full Flash last (it's the scarce one)
         lite = [o for o in order if o[0] == "gemini" and "lite" in o[1]]
         flash = [o for o in order if o[0] == "gemini" and "lite" not in o[1]]
         order = lite + [o for o in order if o[0] != "gemini"] + flash
+    if not strong and job != "bulk":  # small everyday questions, pictures and Google searches: the big allowance first, then the older models; the newest stay for writing
+        google = [o for o in order if o[0] == "gemini"]
+        lite, full = [o for o in google if "lite" in o[1]], [o for o in google if "lite" not in o[1] and not BIG.search(o[1])]
+        order = (full[::-1] + lite if images else lite + full[::-1]) + [o for o in order if o[0] != "gemini"]
     if os.environ.get("LOCAL_LLM_URL") and not images and not search and job not in OPINIONS:
         # on Kaggle: our own open models on the GPU (no daily limit). Judging stays with a different model family.
         # Writing: LOCAL_LLM_MODEL (Gemma 4 31B, best in the 15 Dec 2026 test); structured layout work:
@@ -335,6 +358,7 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
                     text = _openai_style("https://openrouter.ai/api/v1/chat/completions", os.environ[key], model,
                                          prompt, want_json, max_tokens, images, temperature=temperature)
                 last_model = f"{kind}:{model}"
+                asked.setdefault(last_model, [0, 0])[0] += 1
                 return parse_json(text) if want_json else text
             except urllib.error.HTTPError as e:
                 raw = ""
@@ -344,7 +368,9 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
                     why = (why.get("message") if isinstance(why, dict) else str(why))[:200]
                 except Exception:
                     why = ""
-                tried.append(f"{kind}:{model} HTTP {e.code} {why}")
+                cap = re.search(r"limit: (\d+)", raw)  # (Google says which allowance: 0 means this model isn't free)
+                tried.append(f"{kind}:{model} HTTP {e.code} " + (f"[allowance {cap.group(1)}] " if cap else "") + why)
+                asked.setdefault(f"{kind}:{model}", [0, 0])[1] += 1
                 wait = _retry_after(e, raw)
                 if re.search(r"too large|too long|maximum context|tokens_limit|context length", why + raw, re.I):
                     break  # this model can't take a request this size: next model, no waiting
@@ -370,6 +396,9 @@ def generate(prompt, want_json=False, search=False, images=None, max_tokens=8192
                 break
             except Exception as e:
                 tried.append(f"{kind}:{model} {type(e).__name__}")
+                asked.setdefault(f"{kind}:{model}", [0, 0])[1] += 1
+                if kind == "gemini" and BIG.search(model):  # (it hung for ten minutes: not again for a while)
+                    _rest[(kind, model)] = time.time() + 5400
                 if kind in ("nvidia", "cloudflare", "cohere") and "Timeout" in type(e).__name__:
                     _spent.add((kind, model))  # (a slow free service is skipped for the rest of this run)
                 break

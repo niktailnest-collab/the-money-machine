@@ -69,6 +69,26 @@ def google():
                 break
 
 
+def pens(slug):
+    """Which free Google models can write? Each plans and writes a whole draft about a story researched long ago; a person reads them side by side."""
+    from studio import ai, doc as D, doc_write as W
+    R = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "episodes", slug, "research.json"), encoding="utf-8"))
+    W.STORY, fx, F, les, hosts = True, D.facts_of(R), W.facts(R), W.learned(), W.site_hosts(R)
+    for m in ("gemini-4-hydrogen", "gemini-4-helium", "gemini-helium", "gemini-3.8-flash", "gemini-3.7-flash"):
+        ai.models = lambda k, m=m: [m] if k == "gemini" else []
+        ai._spent.clear(), ai._rest.clear()
+        t = time.time()
+        try:
+            O = W.outline(R, F, "", les, hosts, slug)
+            O["slug"], home = slug, str(O.get("home") or hosts[0])
+            r = W.whole(R, F, O, W.page_list(R, home), les, "")
+            print(f"\nPEN {m}: {time.time() - t:.0f} s\nTITLE: {O['title']}\nQUESTION: {O['question']}", flush=True)
+            for i, c in enumerate(r["chapters"]):
+                print(f"-- {O['chapters'][i]['title']}: " + " ".join(ln["say"] for ln in W.tidy(c["lines"], W.LETTERS[i], W.page_list(R, home), fx, keep_bad=True)[0]), flush=True)
+        except Exception as x:  # noqa: BLE001
+            print(f"PEN {m}: -- after {time.time() - t:.0f} s {type(x).__name__} {str(x)[:500]}", flush=True)
+
+
 def judge():
     """Does the judge still tell a good script from a weak one? Both are real; the owner published the first."""
     from studio import ai, doc_write as W
@@ -93,6 +113,8 @@ def judge():
 def main(which="all"):
     if which == "google":
         return google() or []
+    if which.startswith("pens"):
+        return pens(which.split()[1]) or []
     old = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {}
     low = []
     for k, f in (("source", source), ("judge", judge), ("eyes", eyes)):
