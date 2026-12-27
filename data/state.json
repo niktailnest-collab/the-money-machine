@@ -831,14 +831,16 @@
   }
  ],
  "daily_sent": "2026-12-26",
- "watch_day": "2026-12-26",
- "doctored": [],
+ "watch_day": "2026-12-27",
+ "doctored": [
+  51935200042
+ ],
  "menu_set": true,
  "films_auto_day": "2026-12-26",
  "topics_run": null,
  "search_tries": 99,
  "search_next": "2026-12-26T19:39:15Z",
- "archive_day": "2026-12-26",
+ "archive_day": "2026-12-27",
  "awaiting": "suggest",
  "stories_day": "2026-12-26",
  "stories_failed": 1
