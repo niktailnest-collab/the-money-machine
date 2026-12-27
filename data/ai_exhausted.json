@@ -1,6 +1,14 @@
 {
- "at": "2026-12-27T11:26:53Z",
+ "at": "2026-12-27T11:44:08Z",
  "tried": [
-  "gemini:gemini-helium HTTP 429 used up earlier in this run"
+  "groq:openai/gpt-oss-120b HTTP 429 used up earlier in this run",
+  "cloudflare:@cf/openai/gpt-oss-120b HTTP 429 used up earlier in this run",
+  "gemini:gemini-3.8-flash HTTP 429 used up earlier in this run",
+  "gemini:gemini-3.6-flash HTTP 429 used up earlier in this run",
+  "gemini:gemini-3.5-flash HTTP 429 used up earlier in this run",
+  "gemini:gemini-4-helium HTTP 429 used up earlier in this run",
+  "gemini:gemini-helium HTTP 429 used up earlier in this run",
+  "gemini:gemini-4-hydrogen HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+  "gemini:gemini-4-hydrogen HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
  ]
 }
