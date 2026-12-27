@@ -1,0 +1,1519 @@
+{
+ "outline": {
+  "story": "Claire Vo started an AI tool on weekends just hoping to cover a weekly glass of wine. When product managers adopted it by the thousands, she quit her executive role to run the bootstrapped software alone. But runaway token fraud and server abuse soon forced her to rethink whether a one-person AI company could survive.",
+  "approach": "A solo operator audit tracing costs, code, and fraud without venture capital.",
+  "length": "Around nine minutes, matching the tight operational timeline and hard financial numbers.",
+  "question": "Can a single person run a profitable software business when AI thieves drain your margins?",
+  "title": "How One Person Built an AI Startup Without Venture Capital",
+  "promise": "Claire Vo built an AI tool to automate her own paperwork and never took outside funding. This is the breakdown of how she handled a million chats and fought off token fraud alone.",
+  "recap": [
+   "Claire Vo built ChatPRD to automate product writing while keeping her executive day job.",
+   "The software grew to tens of thousands of users and stayed profitable without venture money.",
+   "When free-trial fraud cost tens of thousands of dollars, she shut trials down and rebuilt with software agents."
+  ],
+  "home": "https://www.chatprd.ai/",
+  "look": "night",
+  "founder": "A woman in her thirties with dark hair wearing a plain black crewneck",
+  "chapters": [
+   {
+    "title": "A Glass of Wine",
+    "time": "morning",
+    "mood": "lift",
+    "turn": "from corporate burnout to a weekend experiment",
+    "facts": [
+     "C002",
+     "C022",
+     "C094",
+     "C098",
+     "C104",
+     "C111"
+    ],
+    "words": 190
+   },
+   {
+    "title": "Eighteen Months of Weekends",
+    "time": "evening",
+    "mood": "reckon",
+    "turn": "from casual side project to nonstop double shift",
+    "facts": [
+     "C035",
+     "C036",
+     "C037",
+     "C096",
+     "C100",
+     "C175"
+    ],
+    "words": 220
+   },
+   {
+    "title": "The Fourth of July Call",
+    "time": "dawn",
+    "mood": "low",
+    "turn": "from solo coder to bringing in the first help",
+    "facts": [
+     "C076",
+     "C077",
+     "C078",
+     "C084",
+     "C102",
+     "C105",
+     "C127"
+    ],
+    "words": 230
+   },
+   {
+    "title": "The Ghost Farm",
+    "time": "evening",
+    "mood": "low",
+    "turn": "from rapid customer growth to massive token theft",
+    "facts": [
+     "C252",
+     "C254",
+     "C255"
+    ],
+    "words": 210
+   },
+   {
+    "title": "The Fractional Office",
+    "time": "morning",
+    "mood": "reckon",
+    "turn": "from emergency crisis response to an automated operating system",
+    "facts": [
+     "C085",
+     "C091",
+     "C092",
+     "C093",
+     "C095",
+     "C103"
+    ],
+    "words": 240
+   }
+  ],
+  "slug": "chatprd"
+ },
+ "chapters": {
+  "0": [
+   {
+    "id": "A01",
+    "say": "Claire Vo built a piece of software just to see if it could buy her one glass of wine a week.",
+    "act": "quietly amused, launching into the story",
+    "facts": [
+     "C098"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "A02",
+    "say": "She was leading massive product and engineering teams at companies like LaunchDarkly and Optimizely.",
+    "act": "plain, stating facts clearly",
+    "facts": [
+     "C002"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "A03",
+    "say": "Her schedule was what she called cuckoo bananas, crammed with writing endless requirement documents.",
+    "act": "dry, empathetic",
+    "facts": [
+     "C104"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "A04",
+    "say": "So in early twenty twenty-three, she began sketching out a software replica of her own daily workflow.",
+    "act": "focused, setting up the experiment",
+    "facts": [
+     "C094",
+     "C104"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "A05",
+    "say": "By late twenty twenty-three, she put the code online using a framework called Next.js and hosted it on Vercel, a platform that keeps web apps running.",
+    "act": "explaining the build simply",
+    "facts": [
+     "C022",
+     "C111"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "A06",
+    "say": "She named it ChatPRD, an automated assistant designed to draft product documents in seconds.",
+    "act": "direct",
+    "facts": [
+     "C022",
+     "C104"
+    ],
+    "show": {
+     "do": "page",
+     "url": "https://www.chatprd.ai/",
+     "find": ""
+    }
+   },
+   {
+    "id": "A07",
+    "say": "It was strictly a weekend project.",
+    "act": "matter-of-fact",
+    "facts": [
+     "C022"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "A08",
+    "say": "By her own account, she never expected it to turn into a real product.",
+    "act": "leaning in",
+    "facts": [
+     "C022"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "A09",
+    "say": "Then people outside her office started using it.",
+    "act": "turning the corner, curious tone",
+    "facts": [
+     "C022"
+    ],
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "typing on a laptop at a kitchen table",
+     "where": "home office",
+     "move": "hands tapping keys steadily"
+    }
+   }
+  ],
+  "1": [
+   {
+    "id": "B01",
+    "say": "For eighteen months, Claire Vo worked every weekend, every holiday, and every single evening.",
+    "act": "low and steady, laying out the weight",
+    "facts": [
+     "C100"
+    ],
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "typing on a laptop at a kitchen table while taking a quiet pause",
+     "where": "living room",
+     "move": "hands resting briefly on the keyboard before typing again"
+    }
+   },
+   {
+    "id": "B02",
+    "say": "Her side project hit on a genuine painkiller: solving documentation overload for product managers without forcing them to change their daily habits.",
+    "act": "focused and matter-of-fact",
+    "facts": [
+     "C096"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "B03",
+    "say": "To spread the word without spending money, she shared near real-time updates on X, inviting people to follow along as she built.",
+    "act": "light and conversational",
+    "facts": [
+     "C038"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "B04",
+    "say": "Then she appeared on Lenny's Podcast, introducing her automated tool to thousands of tired software workers.",
+    "act": "building momentum",
+    "facts": [
+     "C039"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "B05",
+    "say": "The inbound surge was immediate.",
+    "act": "sharp, single beat",
+    "facts": [
+     "C039"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "B06",
+    "say": "She spent her nights fixing dozens of bugs, upgrading the mobile site so managers could draft plans on the go, and embedding a chat button where users could message her directly.",
+    "act": "brisk and rhythmic",
+    "facts": [
+     "C035",
+     "C036",
+     "C037"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "B07",
+    "say": "In its first year, the app logged over two hundred thousand chat sessions—two hundred thousand complete back-and-forth conversations with the AI to draft product specs.",
+    "act": "impressed, pausing for the definition",
+    "facts": [
+     "C175"
+    ],
+    "show": {
+     "do": "page",
+     "url": "https://www.chatprd.ai/blog/chatprd-the-first-year",
+     "find": "Over 50k chats on the app and"
+    }
+   },
+   {
+    "id": "B08",
+    "say": "Users gave it a four point five star rating, but her casual experiment had turned into a grueling double shift.",
+    "act": "quiet shift into doubt",
+    "facts": [
+     "C100",
+     "C175"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   }
+  ],
+  "2": [
+   {
+    "id": "C01",
+    "say": "Most software startups in San Francisco take millions of dollars from venture capital funds before making a dime.",
+    "act": "grounded, pointing out the contrast",
+    "facts": [
+     "C078"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "69f89b86dc"
+   },
+   {
+    "id": "C02",
+    "say": "Claire took zero investment.",
+    "act": "flat and firm",
+    "facts": [
+     "C078"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "e15d93a610"
+   },
+   {
+    "id": "C03",
+    "say": "She was the sole owner, and the app generated positive cash flow from the start.",
+    "act": "clear business logic",
+    "facts": [
+     "C076",
+     "C077"
+    ],
+    "show": {
+     "do": "page",
+     "url": "https://www.starterstory.com/businesses/chatprd",
+     "find": "ChatPRD sells recurring subscriptions, with a Pro"
+    },
+    "checked": "fdcd12e2cd"
+   },
+   {
+    "id": "C04",
+    "say": "Then came a Fourth of July weekend.",
+    "act": "slowing down, dramatic turn",
+    "facts": [
+     "C084"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "0ad3ba4bcc"
+   },
+   {
+    "id": "C05",
+    "say": "When technical glitches hit the system, there was no customer support team or on-call engineer.",
+    "act": "real description of the pressure",
+    "facts": [
+     "C084"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "ff8413a673"
+   },
+   {
+    "id": "C06",
+    "say": "There was only her.",
+    "act": "quiet emphasis",
+    "facts": [
+     "C084"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "cfd9a197cf"
+   },
+   {
+    "id": "C07",
+    "say": "Realizing that a single point of failure threatened the whole enterprise, she hired her first engineer just two days later.",
+    "act": "decisive and fast-paced",
+    "facts": [
+     "C084"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "cb565e2ba1"
+   },
+   {
+    "id": "C08",
+    "say": "Inbound demand from paid customers kept climbing until staying at her executive job made no sense.",
+    "act": "building momentum",
+    "facts": [
+     "C102"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "06c6ff216b"
+   },
+   {
+    "id": "C09",
+    "say": "She went full-time on her own business, using the profits to add a second engineer.",
+    "act": "confident ending to the chapter",
+    "facts": [
+     "C102",
+     "C127"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "efa0ffc1be"
+   }
+  ],
+  "3": [
+   {
+    "id": "D01",
+    "say": "The bills from the AI provider started climbing, but her paid subscription count stayed flat.",
+    "act": "dry, tense, looking at a quiet disaster",
+    "facts": [
+     "C252"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "D02",
+    "say": "In an AI business, every prompt costs money. You pay the main AI company by the token—a tiny fee for every word generated.",
+    "act": "plain, explaining the core mechanic simply",
+    "facts": [
+     "C252"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "D03",
+    "say": "Then came the ghost farm.",
+    "act": "hushed, dropping the tone",
+    "facts": [
+     "C254"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "D04",
+    "say": "Fraudsters set up automated bots to farm her free trials, reselling discount codes on hidden forums.",
+    "act": "direct, laying out the scam",
+    "facts": [
+     "C254"
+    ],
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "staring at a dense screen of automated traffic logs late at night",
+     "where": "home office",
+     "move": "finger taps slowly on the desk"
+    }
+   },
+   {
+    "id": "D05",
+    "say": "They wrapped her software in illicit relays, rerouting her paid AI connection to outside buyers who never paid her a dime.",
+    "act": "sharp, rhythmic",
+    "facts": [
+     "C254"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "D06",
+    "say": "One attacker even installed a custom background tool—a protocol that weaponized her app into a twenty-four-hour compute worker to run their own code.",
+    "act": "focused, breaking down the technical breach",
+    "facts": [
+     "C254"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "D07",
+    "say": "By Claire's own account, that token theft cost her tens of thousands of dollars in a single year.",
+    "act": "serious, letting the bill land",
+    "facts": [
+     "C252"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "D08",
+    "say": "When you have venture capital, you can ignore the leak. When you're bootstrapped, it comes right out of your pocket.",
+    "act": "stark, blunt",
+    "facts": [
+     "C253"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "D09",
+    "say": "So Claire made a move most software advisors hate.",
+    "act": "pivoting sharply",
+    "facts": [
+     "C255"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "D10",
+    "say": "She killed free trials for good.",
+    "act": "final, firm",
+    "facts": [
+     "C255"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   }
+  ],
+  "4": [
+   {
+    "id": "E01",
+    "say": "By twenty twenty-six, the platform reached over fifty thousand users and nearly one million completed chat sessions.",
+    "act": "triumphant numbers, steady delivery",
+    "facts": [
+     "C095"
+    ],
+    "show": {
+     "do": "page",
+     "url": "https://www.chatprd.ai/blog/lets-talk-about-the-brand-new-chatprd",
+     "find": "With 30,000 PMs, 250k+ docs generated, and"
+    },
+    "checked": "13e5222142"
+   },
+   {
+    "id": "E02",
+    "say": "Yet Claire remains the only full-time employee at the company.",
+    "act": "leaning in, stating the central fact",
+    "facts": [
+     "C091"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "015bc56e62"
+   },
+   {
+    "id": "E03",
+    "say": "Instead of building a traditional office payroll, she runs the business with a tiny fractional support team, a part-time enterprise salesperson, and two contract engineers.",
+    "act": "explaining the minimal setup",
+    "facts": [
+     "C103"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "b749e655b6"
+   },
+   {
+    "id": "E04",
+    "say": "Autonomous AI software agents handle the daily heavy lifting.",
+    "act": "clear and modern explanation",
+    "facts": [
+     "C085",
+     "C093"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "b6f8605054"
+   },
+   {
+    "id": "E05",
+    "say": "An AI assistant named Polly checks her schedule every fifteen minutes, sending proactive briefings before every meeting.",
+    "act": "specific example, crisp tone",
+    "facts": [
+     "C085"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "52e45725fd"
+   },
+   {
+    "id": "E06",
+    "say": "Automated tools resolve between seventy and eighty percent of all incoming customer support tickets without human intervention.",
+    "act": "stating the efficiency statistic plainly",
+    "facts": [
+     "C093"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "72398fbfc3"
+   },
+   {
+    "id": "E07",
+    "say": "By her own account, she interacts with AI agents twenty times more often each day than she talks to any human team member.",
+    "act": "surreal, quiet realization",
+    "facts": [
+     "C092"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "03de715ab5"
+   },
+   {
+    "id": "E08",
+    "say": "Ten years ago, running a software app for tens of thousands of customers required a building full of staff.",
+    "act": "broad perspective, calm",
+    "facts": [
+     "C103"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "ff5c8be4be"
+   },
+   {
+    "id": "E09",
+    "say": "Today, that headcount has collapsed down to one person.",
+    "act": "closing line, resonant and simple",
+    "facts": [
+     "C091",
+     "C103"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "f12636d514"
+   }
+  ]
+ },
+ "rounds": 1,
+ "audit": [
+  {
+   "id": "A01",
+   "was": "Claire Vo did not write code late at night to start a venture-backed tech empire.",
+   "now": "Claire Vo didn't build ChatPRD expecting it to become a real product.",
+   "why": [
+    "did not write code late at night"
+   ]
+  },
+  {
+   "id": "B02",
+   "was": "Every holiday, every evening, right alongside her high-pressure day job.",
+   "now": "Every holiday, every day, right alongside her busy day job.",
+   "why": [
+    "every evening"
+   ]
+  },
+  {
+   "id": "B07",
+   "was": "She upgraded the mobile interface so users could generate documents on their phones while grabbing coffee.",
+   "now": "She upgraded the mobile user experience so people could make PRDs on the go.",
+   "why": [
+    "while grabbing coffee"
+   ]
+  },
+  {
+   "id": "D06",
+   "was": "Scammers wrapped her system into unlicensed relay channels, running custom workers around the clock to drain her API quota.",
+   "now": "Scammers wrapped her product in relays, running custom workers around the clock.",
+   "why": [
+    "drain her API quota"
+   ]
+  },
+  {
+   "id": "D07",
+   "was": "Over the course of a year, token fraud drained tens of thousands of dollars directly out of her business revenue.",
+   "now": "Over the course of a year, token fraud cost her tens of thousands of dollars.",
+   "why": [
+    "directly out of her business revenue"
+   ]
+  }
+ ],
+ "first": {
+  "scores": {
+   "hook": 7.0,
+   "story": 7.0,
+   "clarity": 8.0,
+   "how": 6.0,
+   "business": 7.0,
+   "honesty": 7.0,
+   "voice": 7.0,
+   "own": 6.0,
+   "beginner": 8.0
+  },
+  "wrong": [
+   "A03: C002 mentions Color Health, Optimizely, and LaunchDarkly, but does not state they were venture-backed."
+  ],
+  "weak": [
+   {
+    "chapter": 2,
+    "why": "The narrative skips from bug fixes directly to 200,000 chats without showing how early users discovered the product; add her appearance on Lenny's Podcast and public building on X."
+   },
+   {
+    "chapter": 4,
+    "why": "The technical breakdown of the attack is slightly hand-wavy; detail the custom MCP running 24/7 compute workers to show exactly how AI tooling was weaponized against her backend."
+   },
+   {
+    "chapter": 1,
+    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: A01: ChatPRD (I didn't know what this specific name referred to until later, but it was just the name of the tool); A03: venture-backed (I didn't know what this meant, but I guessed it meant companies with lots of outside money); A07: Next.js hosted on Vercel (I had no idea what these technical terms meant, but it seemed like just the 'where' it was built)"
+   },
+   {
+    "chapter": 2,
+    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: B09: chat sessions (I assumed this meant conversations, but I wasn't sure if it was with the AI or with her)"
+   },
+   {
+    "chapter": 4,
+    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: D02: central model providers (I didn't understand who these were or why they were separate from the app); D06: relays (I didn't understand what a 'relay' is in this context); D07: token fraud (I didn't know what a 'token' was, though I guessed it was a unit of usage)"
+   },
+   {
+    "chapter": 5,
+    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: E04: Autonomous AI software agents (I didn't know what an 'agent' was, but I guessed it was a robot helper)"
+   },
+   {
+    "chapter": 2,
+    "why": "Takes time without giving anything: B10"
+   },
+   {
+    "chapter": 4,
+    "why": "Takes time without giving anything: D08"
+   }
+  ],
+  "missing": [
+   "Chapter 2: Missing early distribution channels (Lenny's Podcast appearance, X updates) that drove initial customer inbound surge."
+  ],
+  "newcomer": {
+   "score": 8.0,
+   "lost": [
+    "A01: ChatPRD (I didn't know what this specific name referred to until later, but it was just the name of the tool)",
+    "A03: venture-backed (I didn't know what this meant, but I guessed it meant companies with lots of outside money)",
+    "A07: Next.js hosted on Vercel (I had no idea what these technical terms meant, but it seemed like just the 'where' it was built)",
+    "B09: chat sessions (I assumed this meant conversations, but I wasn't sure if it was with the AI or with her)",
+    "D02: central model providers (I didn't understand who these were or why they were separate from the app)",
+    "D06: relays (I didn't understand what a 'relay' is in this context)",
+    "D07: token fraud (I didn't know what a 'token' was, though I guessed it was a unit of usage)",
+    "E04: Autonomous AI software agents (I didn't know what an 'agent' was, but I guessed it was a robot helper)"
+   ],
+   "bored": [
+    "A07",
+    "D06"
+   ],
+   "retold": "A busy executive built a tool to save herself time, which unexpectedly became a profitable business that she now runs almost entirely by herself using AI helpers. She had to stop offering free trials because scammers were stealing her service, but she kept the company small and profitable without outside investors.",
+   "money": "Customers pay a monthly fee, which covers the cost of the computer power needed to run the AI. The owner keeps the profit and uses it to pay for a few part-time workers and contract engineers, rather than taking money from investors.",
+   "by": "groq:qwen/qwen3.8-27b"
+  },
+  "lost": 8,
+  "by": "gemini:gemini-3.5-flash",
+  "ok": false
+ },
+ "objections": [
+  "The narrative skips from bug fixes directly to 200,000 chats without showing how early users discovered the product; add her appearance on Lenny's Podcast and public building on X.",
+  "The technical breakdown of the attack is slightly hand-wavy; detail the custom MCP running 24/7 compute workers to show exactly how AI tooling was weaponized against her backend.",
+  "A viewer without any previous knowledge got lost here; explain it inside the story: A01: ChatPRD (I didn't know what this specific name referred to until later, but it was just the name of the tool); A03: venture-backed (I didn't know what this meant, but I guessed it meant companies with lots of outside money); A07: Next.js hosted on Vercel (I had no idea what these technical terms meant, but it seemed like just the 'where' it was built)",
+  "A viewer without any previous knowledge got lost here; explain it inside the story: B09: chat sessions (I assumed this meant conversations, but I wasn't sure if it was with the AI or with her)",
+  "A viewer without any previous knowledge got lost here; explain it inside the story: D02: central model providers (I didn't understand who these were or why they were separate from the app); D06: relays (I didn't understand what a 'relay' is in this context); D07: token fraud (I didn't know what a 'token' was, though I guessed it was a unit of usage)",
+  "A viewer without any previous knowledge got lost here; explain it inside the story: E04: Autonomous AI software agents (I didn't know what an 'agent' was, but I guessed it was a robot helper)",
+  "Takes time without giving anything: B10",
+  "Takes time without giving anything: D08",
+  "unsupported: A03: C002 mentions Color Health, Optimizely, and LaunchDarkly, but does not state they were venture-backed.",
+  "left out: Chapter 2: Missing early distribution channels (Lenny's Podcast appearance, X updates) that drove initial customer inbound surge."
+ ],
+ "judge": {
+  "scores": {
+   "hook": 7.0,
+   "story": 7.0,
+   "clarity": 8.0,
+   "how": 6.0,
+   "business": 7.0,
+   "honesty": 7.0,
+   "voice": 7.0,
+   "own": 6.0,
+   "beginner": 8.0
+  },
+  "wrong": [
+   "A03: C002 mentions Color Health, Optimizely, and LaunchDarkly, but does not state they were venture-backed."
+  ],
+  "weak": [
+   {
+    "chapter": 2,
+    "why": "The narrative skips from bug fixes directly to 200,000 chats without showing how early users discovered the product; add her appearance on Lenny's Podcast and public building on X."
+   },
+   {
+    "chapter": 4,
+    "why": "The technical breakdown of the attack is slightly hand-wavy; detail the custom MCP running 24/7 compute workers to show exactly how AI tooling was weaponized against her backend."
+   },
+   {
+    "chapter": 1,
+    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: A01: ChatPRD (I didn't know what this specific name referred to until later, but it was just the name of the tool); A03: venture-backed (I didn't know what this meant, but I guessed it meant companies with lots of outside money); A07: Next.js hosted on Vercel (I had no idea what these technical terms meant, but it seemed like just the 'where' it was built)"
+   },
+   {
+    "chapter": 2,
+    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: B09: chat sessions (I assumed this meant conversations, but I wasn't sure if it was with the AI or with her)"
+   },
+   {
+    "chapter": 4,
+    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: D02: central model providers (I didn't understand who these were or why they were separate from the app); D06: relays (I didn't understand what a 'relay' is in this context); D07: token fraud (I didn't know what a 'token' was, though I guessed it was a unit of usage)"
+   },
+   {
+    "chapter": 5,
+    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: E04: Autonomous AI software agents (I didn't know what an 'agent' was, but I guessed it was a robot helper)"
+   },
+   {
+    "chapter": 2,
+    "why": "Takes time without giving anything: B10"
+   },
+   {
+    "chapter": 4,
+    "why": "Takes time without giving anything: D08"
+   }
+  ],
+  "missing": [
+   "Chapter 2: Missing early distribution channels (Lenny's Podcast appearance, X updates) that drove initial customer inbound surge."
+  ],
+  "newcomer": {
+   "score": 8.0,
+   "lost": [
+    "A01: ChatPRD (I didn't know what this specific name referred to until later, but it was just the name of the tool)",
+    "A03: venture-backed (I didn't know what this meant, but I guessed it meant companies with lots of outside money)",
+    "A07: Next.js hosted on Vercel (I had no idea what these technical terms meant, but it seemed like just the 'where' it was built)",
+    "B09: chat sessions (I assumed this meant conversations, but I wasn't sure if it was with the AI or with her)",
+    "D02: central model providers (I didn't understand who these were or why they were separate from the app)",
+    "D06: relays (I didn't understand what a 'relay' is in this context)",
+    "D07: token fraud (I didn't know what a 'token' was, though I guessed it was a unit of usage)",
+    "E04: Autonomous AI software agents (I didn't know what an 'agent' was, but I guessed it was a robot helper)"
+   ],
+   "bored": [
+    "A07",
+    "D06"
+   ],
+   "retold": "A busy executive built a tool to save herself time, which unexpectedly became a profitable business that she now runs almost entirely by herself using AI helpers. She had to stop offering free trials because scammers were stealing her service, but she kept the company small and profitable without outside investors.",
+   "money": "Customers pay a monthly fee, which covers the cost of the computer power needed to run the AI. The owner keeps the profit and uses it to pay for a few part-time workers and contract engineers, rather than taking money from investors.",
+   "by": "groq:qwen/qwen3.8-27b"
+  },
+  "lost": 8,
+  "by": "gemini:gemini-3.5-flash",
+  "ok": false
+ },
+ "judged": "acf84cc5fc",
+ "best": {
+  "mark": 6.0,
+  "chapters": {
+   "0": [
+    {
+     "id": "A01",
+     "say": "Claire Vo didn't build ChatPRD expecting it to become a real product.",
+     "act": "dry and direct, straight into the moment",
+     "facts": [
+      "C022"
+     ],
+     "show": {
+      "do": "page",
+      "url": "https://www.chatprd.ai/",
+      "find": ""
+     },
+     "checked": "8f6ddf68d6"
+    },
+    {
+     "id": "A02",
+     "say": "She just wanted to earn enough extra money to buy one glass of wine a week.",
+     "act": "amused, keeping it light",
+     "facts": [
+      "C098"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "721319a118"
+    },
+    {
+     "id": "A03",
+     "say": "She was already a top product executive, serving as chief product and technology officer across three major venture-backed companies, including LaunchDarkly and Optimizely.",
+     "act": "matter-of-fact, establishing authority",
+     "facts": [
+      "C002"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "c500ca7c3c"
+    },
+    {
+     "id": "A04",
+     "say": "Her corporate calendar was so intense that she needed a shortcut just to survive the workload.",
+     "act": "rhythmic, building tension",
+     "facts": [
+      "C104"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "7dc0ba1d18"
+    },
+    {
+     "id": "A05",
+     "say": "So she built a small AI replica of her own workflow to help draft technical product specifications.",
+     "act": "focused, explaining the tool simply",
+     "facts": [
+      "C104"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "569ef99b3c"
+    },
+    {
+     "id": "A06",
+     "say": "The initial idea had been rattling around in her head in early twenty twenty-three, before she started her executive job at LaunchDarkly.",
+     "act": "thoughtful, filling in the timeline",
+     "facts": [
+      "C094"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "ccd993dbe8"
+    },
+    {
+     "id": "A07",
+     "say": "In late twenty twenty-three, she put the software online using Next.js hosted on Vercel.",
+     "act": "plain technical details, calm",
+     "facts": [
+      "C022",
+      "C111"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "9539242eab"
+    },
+    {
+     "id": "A08",
+     "say": "It was designed strictly as a personal experiment.",
+     "act": "quiet certainty",
+     "facts": [
+      "C022"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "46ae214c13"
+    },
+    {
+     "id": "A09",
+     "say": "She had no idea that thousands of strangers were about to pay for it.",
+     "act": "leaning in, setting up the turn",
+     "facts": [
+      "C022"
+     ],
+     "show": {
+      "do": "scene",
+      "who": "founder",
+      "what": "closes a laptop lid gently",
+      "where": "quiet home office corner",
+      "move": "hands releasing the screen"
+     },
+     "checked": "f12933a580"
+    }
+   ],
+   "1": [
+    {
+     "id": "B01",
+     "say": "For eighteen months, Claire worked every single weekend.",
+     "act": "steady, laying down the reality",
+     "facts": [
+      "C100"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "b26c9b29e8"
+    },
+    {
+     "id": "B02",
+     "say": "Every holiday, every day, right alongside her busy day job.",
+     "act": "relentless cadence, plain words",
+     "facts": [
+      "C100"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "6f27ce65e1"
+    },
+    {
+     "id": "B03",
+     "say": "Product managers were drowning in documentation, and her tool offered an instant fix.",
+     "act": "explaining the appeal",
+     "facts": [
+      "C096"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "8472f8da32"
+    },
+    {
+     "id": "B04",
+     "say": "It was a pure painkiller.",
+     "act": "sharp and brief",
+     "facts": [
+      "C096"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "2780c8eae4"
+    },
+    {
+     "id": "B05",
+     "say": "It gave managers finished outlines without requiring them to learn complicated new habits.",
+     "act": "clear, explaining the product mechanics",
+     "facts": [
+      "C096"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "b2bba7e834"
+    },
+    {
+     "id": "B06",
+     "say": "She spent her free hours squashing software bugs.",
+     "act": "practical tone",
+     "facts": [
+      "C037"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "1277bdc7c7"
+    },
+    {
+     "id": "B07",
+     "say": "She upgraded the mobile user experience so people could make PRDs on the go.",
+     "act": "brisk and vivid",
+     "facts": [
+      "C036"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "1a6f29206a"
+    },
+    {
+     "id": "B08",
+     "say": "She even added a direct chat window inside the app, telling users to text her with feedback or ideas.",
+     "act": "conversational, showing direct contact",
+     "facts": [
+      "C035"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "695bbaa3a9"
+    },
+    {
+     "id": "B09",
+     "say": "In its first year, the app handled over two hundred thousand chat sessions with a four point five star rating.",
+     "act": "impressed, stating figures plainly",
+     "facts": [
+      "C175"
+     ],
+     "show": {
+      "do": "page",
+      "url": "https://www.chatprd.ai/blog/chatprd-the-first-year",
+      "find": "Over 50k chats on the app and"
+     },
+     "checked": "2b8746d8bc"
+    },
+    {
+     "id": "B10",
+     "say": "A casual side project had turned into a full second shift.",
+     "act": "wry resolution",
+     "facts": [
+      "C100",
+      "C175"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "f131f9068f"
+    }
+   ],
+   "2": [
+    {
+     "id": "C01",
+     "say": "Most software startups in San Francisco take millions of dollars from venture capital funds before making a dime.",
+     "act": "grounded, pointing out the contrast",
+     "facts": [
+      "C078"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "69f89b86dc"
+    },
+    {
+     "id": "C02",
+     "say": "Claire took zero investment.",
+     "act": "flat and firm",
+     "facts": [
+      "C078"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "e15d93a610"
+    },
+    {
+     "id": "C03",
+     "say": "She was the sole owner, and the app generated positive cash flow from the start.",
+     "act": "clear business logic",
+     "facts": [
+      "C076",
+      "C077"
+     ],
+     "show": {
+      "do": "page",
+      "url": "https://www.starterstory.com/businesses/chatprd",
+      "find": "ChatPRD sells recurring subscriptions, with a Pro"
+     },
+     "checked": "fdcd12e2cd"
+    },
+    {
+     "id": "C04",
+     "say": "Then came a Fourth of July weekend.",
+     "act": "slowing down, dramatic turn",
+     "facts": [
+      "C084"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "0ad3ba4bcc"
+    },
+    {
+     "id": "C05",
+     "say": "When technical glitches hit the system, there was no customer support team or on-call engineer.",
+     "act": "real description of the pressure",
+     "facts": [
+      "C084"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "ff8413a673"
+    },
+    {
+     "id": "C06",
+     "say": "There was only her.",
+     "act": "quiet emphasis",
+     "facts": [
+      "C084"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "cfd9a197cf"
+    },
+    {
+     "id": "C07",
+     "say": "Realizing that a single point of failure threatened the whole enterprise, she hired her first engineer just two days later.",
+     "act": "decisive and fast-paced",
+     "facts": [
+      "C084"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "cb565e2ba1"
+    },
+    {
+     "id": "C08",
+     "say": "Inbound demand from paid customers kept climbing until staying at her executive job made no sense.",
+     "act": "building momentum",
+     "facts": [
+      "C102"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "06c6ff216b"
+    },
+    {
+     "id": "C09",
+     "say": "She went full-time on her own business, using the profits to add a second engineer.",
+     "act": "confident ending to the chapter",
+     "facts": [
+      "C102",
+      "C127"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "efa0ffc1be"
+    }
+   ],
+   "3": [
+    {
+     "id": "D01",
+     "say": "Then the thieves arrived.",
+     "act": "dark turn, sharp transition",
+     "facts": [
+      "C254"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "fd21f33139"
+    },
+    {
+     "id": "D02",
+     "say": "Running an AI app means paying central model providers for every single query a customer sends.",
+     "act": "explaining the cost structure simply",
+     "facts": [
+      "C252",
+      "C254"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "8cf06bd4af"
+    },
+    {
+     "id": "D03",
+     "say": "When a legitimate customer pays a monthly fee, the revenue easily covers the backend computing bill.",
+     "act": "plain math",
+     "facts": [
+      "C254"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "d567098461"
+    },
+    {
+     "id": "D04",
+     "say": "But malicious scrapers discovered her free trial offer.",
+     "act": "tense narrative pace",
+     "facts": [
+      "C254"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "1596402411"
+    },
+    {
+     "id": "D05",
+     "say": "Automated bot networks systematically farmed free trials and resold discounted access codes online.",
+     "act": "detailed breakdown of the attack",
+     "facts": [
+      "C254"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "7fdf69b37f"
+    },
+    {
+     "id": "D06",
+     "say": "Scammers wrapped her product in relays, running custom workers around the clock.",
+     "act": "outraged, listing facts clearly",
+     "facts": [
+      "C254"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "e854ebef4b"
+    },
+    {
+     "id": "D07",
+     "say": "Over the course of a year, token fraud cost her tens of thousands of dollars.",
+     "act": "sober, highlighting the financial hit",
+     "facts": [
+      "C252"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "c8558d6c40"
+    },
+    {
+     "id": "D08",
+     "say": "Fighting malicious code with software patches was like plugging leaks in a dam.",
+     "act": "frustrated tone",
+     "facts": [
+      "C254"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "fb1ae8e690"
+    },
+    {
+     "id": "D09",
+     "say": "So she made a hard call: she killed free trials completely.",
+     "act": "definitive, turning point",
+     "facts": [
+      "C255"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "e4b4f83474"
+    }
+   ],
+   "4": [
+    {
+     "id": "E01",
+     "say": "By twenty twenty-six, the platform reached over fifty thousand users and nearly one million completed chat sessions.",
+     "act": "triumphant numbers, steady delivery",
+     "facts": [
+      "C095"
+     ],
+     "show": {
+      "do": "page",
+      "url": "https://www.chatprd.ai/blog/lets-talk-about-the-brand-new-chatprd",
+      "find": "With 30,000 PMs, 250k+ docs generated, and"
+     },
+     "checked": "13e5222142"
+    },
+    {
+     "id": "E02",
+     "say": "Yet Claire remains the only full-time employee at the company.",
+     "act": "leaning in, stating the central fact",
+     "facts": [
+      "C091"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "015bc56e62"
+    },
+    {
+     "id": "E03",
+     "say": "Instead of building a traditional office payroll, she runs the business with a tiny fractional support team, a part-time enterprise salesperson, and two contract engineers.",
+     "act": "explaining the minimal setup",
+     "facts": [
+      "C103"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "b749e655b6"
+    },
+    {
+     "id": "E04",
+     "say": "Autonomous AI software agents handle the daily heavy lifting.",
+     "act": "clear and modern explanation",
+     "facts": [
+      "C085",
+      "C093"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "b6f8605054"
+    },
+    {
+     "id": "E05",
+     "say": "An AI assistant named Polly checks her schedule every fifteen minutes, sending proactive briefings before every meeting.",
+     "act": "specific example, crisp tone",
+     "facts": [
+      "C085"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "52e45725fd"
+    },
+    {
+     "id": "E06",
+     "say": "Automated tools resolve between seventy and eighty percent of all incoming customer support tickets without human intervention.",
+     "act": "stating the efficiency statistic plainly",
+     "facts": [
+      "C093"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "72398fbfc3"
+    },
+    {
+     "id": "E07",
+     "say": "By her own account, she interacts with AI agents twenty times more often each day than she talks to any human team member.",
+     "act": "surreal, quiet realization",
+     "facts": [
+      "C092"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "03de715ab5"
+    },
+    {
+     "id": "E08",
+     "say": "Ten years ago, running a software app for tens of thousands of customers required a building full of staff.",
+     "act": "broad perspective, calm",
+     "facts": [
+      "C103"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "ff5c8be4be"
+    },
+    {
+     "id": "E09",
+     "say": "Today, that headcount has collapsed down to one person.",
+     "act": "closing line, resonant and simple",
+     "facts": [
+      "C091",
+      "C103"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "f12636d514"
+    }
+   ]
+  },
+  "judge": {
+   "scores": {
+    "hook": 7.0,
+    "story": 7.0,
+    "clarity": 8.0,
+    "how": 6.0,
+    "business": 7.0,
+    "honesty": 7.0,
+    "voice": 7.0,
+    "own": 6.0,
+    "beginner": 8.0
+   },
+   "wrong": [
+    "A03: C002 mentions Color Health, Optimizely, and LaunchDarkly, but does not state they were venture-backed."
+   ],
+   "weak": [
+    {
+     "chapter": 2,
+     "why": "The narrative skips from bug fixes directly to 200,000 chats without showing how early users discovered the product; add her appearance on Lenny's Podcast and public building on X."
+    },
+    {
+     "chapter": 4,
+     "why": "The technical breakdown of the attack is slightly hand-wavy; detail the custom MCP running 24/7 compute workers to show exactly how AI tooling was weaponized against her backend."
+    },
+    {
+     "chapter": 1,
+     "why": "A viewer without any previous knowledge got lost here; explain it inside the story: A01: ChatPRD (I didn't know what this specific name referred to until later, but it was just the name of the tool); A03: venture-backed (I didn't know what this meant, but I guessed it meant companies with lots of outside money); A07: Next.js hosted on Vercel (I had no idea what these technical terms meant, but it seemed like just the 'where' it was built)"
+    },
+    {
+     "chapter": 2,
+     "why": "A viewer without any previous knowledge got lost here; explain it inside the story: B09: chat sessions (I assumed this meant conversations, but I wasn't sure if it was with the AI or with her)"
+    },
+    {
+     "chapter": 4,
+     "why": "A viewer without any previous knowledge got lost here; explain it inside the story: D02: central model providers (I didn't understand who these were or why they were separate from the app); D06: relays (I didn't understand what a 'relay' is in this context); D07: token fraud (I didn't know what a 'token' was, though I guessed it was a unit of usage)"
+    },
+    {
+     "chapter": 5,
+     "why": "A viewer without any previous knowledge got lost here; explain it inside the story: E04: Autonomous AI software agents (I didn't know what an 'agent' was, but I guessed it was a robot helper)"
+    },
+    {
+     "chapter": 2,
+     "why": "Takes time without giving anything: B10"
+    },
+    {
+     "chapter": 4,
+     "why": "Takes time without giving anything: D08"
+    }
+   ],
+   "missing": [
+    "Chapter 2: Missing early distribution channels (Lenny's Podcast appearance, X updates) that drove initial customer inbound surge."
+   ],
+   "newcomer": {
+    "score": 8.0,
+    "lost": [
+     "A01: ChatPRD (I didn't know what this specific name referred to until later, but it was just the name of the tool)",
+     "A03: venture-backed (I didn't know what this meant, but I guessed it meant companies with lots of outside money)",
+     "A07: Next.js hosted on Vercel (I had no idea what these technical terms meant, but it seemed like just the 'where' it was built)",
+     "B09: chat sessions (I assumed this meant conversations, but I wasn't sure if it was with the AI or with her)",
+     "D02: central model providers (I didn't understand who these were or why they were separate from the app)",
+     "D06: relays (I didn't understand what a 'relay' is in this context)",
+     "D07: token fraud (I didn't know what a 'token' was, though I guessed it was a unit of usage)",
+     "E04: Autonomous AI software agents (I didn't know what an 'agent' was, but I guessed it was a robot helper)"
+    ],
+    "bored": [
+     "A07",
+     "D06"
+    ],
+    "retold": "A busy executive built a tool to save herself time, which unexpectedly became a profitable business that she now runs almost entirely by herself using AI helpers. She had to stop offering free trials because scammers were stealing her service, but she kept the company small and profitable without outside investors.",
+    "money": "Customers pay a monthly fee, which covers the cost of the computer power needed to run the AI. The owner keeps the profit and uses it to pay for a few part-time workers and contract engineers, rather than taking money from investors.",
+    "by": "groq:qwen/qwen3.8-27b"
+   },
+   "lost": 8,
+   "by": "gemini:gemini-3.5-flash",
+   "ok": false
+  }
+ }
+}

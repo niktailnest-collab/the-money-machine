@@ -1,0 +1,42 @@
+[
+ {
+  "id": "A01",
+  "was": "Claire Vo did not write code late at night to start a venture-backed tech empire.",
+  "now": "Claire Vo didn't build ChatPRD expecting it to become a real product.",
+  "why": [
+   "did not write code late at night"
+  ]
+ },
+ {
+  "id": "B02",
+  "was": "Every holiday, every evening, right alongside her high-pressure day job.",
+  "now": "Every holiday, every day, right alongside her busy day job.",
+  "why": [
+   "every evening"
+  ]
+ },
+ {
+  "id": "B07",
+  "was": "She upgraded the mobile interface so users could generate documents on their phones while grabbing coffee.",
+  "now": "She upgraded the mobile user experience so people could make PRDs on the go.",
+  "why": [
+   "while grabbing coffee"
+  ]
+ },
+ {
+  "id": "D06",
+  "was": "Scammers wrapped her system into unlicensed relay channels, running custom workers around the clock to drain her API quota.",
+  "now": "Scammers wrapped her product in relays, running custom workers around the clock.",
+  "why": [
+   "drain her API quota"
+  ]
+ },
+ {
+  "id": "D07",
+  "was": "Over the course of a year, token fraud drained tens of thousands of dollars directly out of her business revenue.",
+  "now": "Over the course of a year, token fraud cost her tens of thousands of dollars.",
+  "why": [
+   "directly out of her business revenue"
+  ]
+ }
+]
