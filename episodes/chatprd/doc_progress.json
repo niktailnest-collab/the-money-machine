@@ -165,6 +165,38 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "4d0eb4a0ff",
+     "extra": [
+      {
+       "words": "Strangers",
+       "kind": "name",
+       "why": "source says fraudsters, not strangers",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      },
+      {
+       "words": "running free computer jobs around the clock",
+       "kind": "event",
+       "why": "source mentions 24/7 compute worker, not jobs run by strangers",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      },
+      {
+       "words": "paying the bill",
+       "kind": "event",
+       "why": "source does not state Claire paid anything",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
     }
    },
    {
@@ -178,6 +210,20 @@
      "do": "page",
      "url": "https://www.chatprd.ai/",
      "find": ""
+    },
+    "look": {
+     "key": "b1abb5d196",
+     "extra": [
+      {
+       "words": "helps product managers draft planning docs",
+       "kind": "event",
+       "why": "source describes platform, not this specific function",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
     }
    },
    {
@@ -187,6 +233,20 @@
     "facts": [],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "a1f90e14ea",
+     "extra": [
+      {
+       "words": "Every AI question costs the software owner real money.",
+       "kind": "often",
+       "why": "frequency and cost claim not in any source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
     }
    },
    {
@@ -198,6 +258,29 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "f0133a904e",
+     "extra": [
+      {
+       "words": "In twenty twenty-six",
+       "kind": "time",
+       "why": "source gives no specific year for the event",
+       "verdict": {
+        "right": true,
+        "fix": "Fraudsters found a way to drain hers."
+       }
+      },
+      {
+       "words": "drain hers",
+       "kind": "event",
+       "why": "source does not say fraudsters drained her",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
     }
    },
    {
@@ -209,6 +292,20 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "28a1bbdcc2",
+     "extra": [
+      {
+       "words": "then",
+       "kind": "cause",
+       "why": "adds sequential order not present in source",
+       "verdict": {
+        "right": true,
+        "fix": "They farmed free trials and resold discount codes meant for real customers."
+       }
+      }
+     ]
     }
    },
    {
@@ -220,6 +317,20 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "bc24381224",
+     "extra": [
+      {
+       "words": "sneaking outside traffic through her account",
+       "kind": "event",
+       "why": "source does not mention this specific action",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
     }
    },
    {
@@ -231,6 +342,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "e42a5ec3e7",
+     "extra": []
     }
    },
    {
@@ -242,6 +357,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "7e12ea436c",
+     "extra": []
     }
    },
    {
@@ -253,6 +372,29 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "c7f0f27d73",
+     "extra": [
+      {
+       "words": "Money meant for real customers",
+       "kind": "event",
+       "why": "not stated in any source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      },
+      {
+       "words": "torched by outsiders",
+       "kind": "cause",
+       "why": "adds actor not in sources",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
     }
    },
    {
@@ -264,6 +406,20 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "9bfd492034",
+     "extra": [
+      {
+       "words": "no fraud department",
+       "kind": "place",
+       "why": "department not mentioned in sources",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
     }
    },
    {
@@ -275,6 +431,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "9c83bc82da",
+     "extra": []
     }
    },
    {
@@ -290,6 +450,20 @@
      "what": "closing a laptop firmly at a kitchen table",
      "where": "a quiet apartment dining room at dusk",
      "move": "the lid snaps shut and shoulders drop"
+    },
+    "look": {
+     "key": "1a7fe704b0",
+     "extra": [
+      {
+       "words": "pulled the plug",
+       "kind": "event",
+       "why": "adds action not in source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
     }
    },
    {
@@ -299,6 +473,16 @@
     "facts": [],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "86706c142b",
+     "extra": [
+      {
+       "words": "A bill that big wasn't meant for one person.",
+       "kind": "comment",
+       "why": "claim about a bill not in sources"
+      }
+     ]
     }
    }
   ],
@@ -312,6 +496,16 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "c53e4f81b3",
+     "extra": [
+      {
+       "words": "wasn't a newcomer learning software on the fly",
+       "kind": "comment",
+       "why": "adds claim about her experience not in source"
+      }
+     ]
     }
    },
    {
@@ -323,6 +517,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "d419762668",
+     "extra": []
     }
    },
    {
@@ -334,6 +532,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "4b5557c384",
+     "extra": []
     }
    },
    {
@@ -345,6 +547,16 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "1a58dec8b2",
+     "extra": [
+      {
+       "words": "started small",
+       "kind": "comment",
+       "why": "adds size detail not in source"
+      }
+     ]
     }
    },
    {
@@ -356,6 +568,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "a19d4ba81f",
+     "extra": []
     }
    },
    {
@@ -367,6 +583,16 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "50b0af3b6e",
+     "extra": [
+      {
+       "words": "She wasn't quoting management textbooks either.",
+       "kind": "comment",
+       "why": "source does not mention textbooks"
+      }
+     ]
     }
    },
    {
@@ -378,6 +604,20 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "56578b0c1d",
+     "extra": [
+      {
+       "words": "a priority grid",
+       "kind": "name",
+       "why": "source never calls it a priority grid",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
     }
    },
    {
@@ -387,6 +627,16 @@
     "facts": [],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "74e2d6a324",
+     "extra": [
+      {
+       "words": "the financial dream was tiny.",
+       "kind": "comment",
+       "why": "no source mentions a financial dream"
+      }
+     ]
     }
    },
    {
@@ -402,6 +652,10 @@
      "what": "pouring a single glass of wine beside a closed notebook",
      "where": "a small modern kitchen",
      "move": "wine fills the glass slowly"
+    },
+    "look": {
+     "key": "708f39d15e",
+     "extra": []
     }
    },
    {
@@ -413,6 +667,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "c45f1bd16a",
+     "extra": []
     }
    },
    {
@@ -422,6 +680,16 @@
     "facts": [],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "fcd421a3f8",
+     "extra": [
+      {
+       "words": "Even the start date depends on the interview.",
+       "kind": "comment",
+       "why": "source gives no such condition"
+      }
+     ]
     }
    },
    {
@@ -433,6 +701,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "78ec27d33a",
+     "extra": []
     }
    },
    {
@@ -444,6 +716,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "c719fa922a",
+     "extra": []
     }
    },
    {
@@ -453,6 +729,16 @@
     "facts": [],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "cf07511151",
+     "extra": [
+      {
+       "words": "The exact first build month isn't public.",
+       "kind": "comment",
+       "why": "states lack of public info not in sources"
+      }
+     ]
     }
    },
    {
@@ -462,6 +748,16 @@
     "facts": [],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "2bbac9406e",
+     "extra": [
+      {
+       "words": "Either way, the little helper refused to stay small.",
+       "kind": "comment",
+       "why": "adds opinion not found in sources"
+      }
+     ]
     }
    }
   ],
@@ -473,6 +769,16 @@
     "facts": [],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "c0b9bd1bb5",
+     "extra": [
+      {
+       "words": "Most new work apps ask teams to change habits.",
+       "kind": "explanation",
+       "why": "general claim absent from sources"
+      }
+     ]
     }
    },
    {
@@ -482,6 +788,16 @@
     "facts": [],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "bdc5aed8f5",
+     "extra": [
+      {
+       "words": "Nobody wants more rules during a crowded week.",
+       "kind": "comment",
+       "why": "asserts sentiment not in sources"
+      }
+     ]
     }
    },
    {
@@ -491,6 +807,20 @@
     "facts": [],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "06fcd84362",
+     "extra": [
+      {
+       "words": "Claire spotted something simpler.",
+       "kind": "event",
+       "why": "not in any source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
     }
    },
    {
@@ -502,6 +832,20 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "a41493c13e",
+     "extra": [
+      {
+       "words": "Product managers already write planning docs explaining what to build and why.",
+       "kind": "event",
+       "why": "source only mentions overload, not docs writing",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
     }
    },
    {
@@ -513,6 +857,29 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "0e6d1d7300",
+     "extra": [
+      {
+       "words": "So",
+       "kind": "cause",
+       "why": "adds causal link not in source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      },
+      {
+       "words": "right away",
+       "kind": "time",
+       "why": "implies immediacy not stated",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
     }
    },
    {
@@ -522,6 +889,16 @@
     "facts": [],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "d04c860420",
+     "extra": [
+      {
+       "words": "No fancy setup underneath, either.",
+       "kind": "comment",
+       "why": "no source mentions setup"
+      }
+     ]
     }
    },
    {
@@ -533,6 +910,20 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "4e61f56bc2",
+     "extra": [
+      {
+       "words": "In May twenty twenty-four",
+       "kind": "time",
+       "why": "date not provided in source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
     }
    },
    {
@@ -542,6 +933,20 @@
     "facts": [],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "50b4eb8390",
+     "extra": [
+      {
+       "words": "What moved it forward was raw hours.",
+       "kind": "cause",
+       "why": "cause not in any source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
     }
    },
    {
@@ -553,6 +958,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "27e85cf427",
+     "extra": []
     }
    },
    {
@@ -564,6 +973,20 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "6da53ed314",
+     "extra": [
+      {
+       "words": "In April twenty twenty-four",
+       "kind": "time",
+       "why": "date not mentioned in source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
     }
    },
    {
@@ -576,6 +999,20 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "38b4b82b96",
+     "extra": [
+      {
+       "words": "phone layout for writing plans",
+       "kind": "place",
+       "why": "specific UI detail not in source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
     }
    },
    {
@@ -587,6 +1024,20 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "3ecee2ac3c",
+     "extra": [
+      {
+       "words": "By July that summer",
+       "kind": "time",
+       "why": "adds a month not in source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
     }
    },
    {
@@ -600,6 +1051,10 @@
      "do": "page",
      "url": "https://www.chatprd.ai/blog/chatprd-the-first-year",
      "find": "Over 50k chats on the app and"
+    },
+    "look": {
+     "key": "30bdeb6a27",
+     "extra": []
     }
    },
    {
@@ -611,6 +1066,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "fc5fc8e3e8",
+     "extra": []
     }
    },
    {
@@ -620,6 +1079,20 @@
     "facts": [],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "b5c7152433",
+     "extra": [
+      {
+       "words": "Then one helpful fix sent signups plunging.",
+       "kind": "event",
+       "why": "adds a specific effect not in sources",
+       "verdict": {
+        "right": true,
+        "fix": "Then one helpful fix sent the new team creation rate plunging."
+       }
+      }
+     ]
     }
    }
   ],
@@ -633,6 +1106,20 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "89073f0318",
+     "extra": [
+      {
+       "words": "In May twenty twenty-four",
+       "kind": "time",
+       "why": "date not mentioned in any source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
     }
    },
    {
@@ -644,6 +1131,20 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "9b3990a197",
+     "extra": [
+      {
+       "words": "She wanted returning customers to reach their existing accounts easily.",
+       "kind": "feeling",
+       "why": "adds her intention not in sources",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
     }
    },
    {
@@ -655,6 +1156,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "b454100278",
+     "extra": []
     }
    },
    {
@@ -666,6 +1171,16 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "5169287e76",
+     "extra": [
+      {
+       "words": "On paper, growth suddenly looked broken.",
+       "kind": "comment",
+       "why": "interpretive statement not in sources"
+      }
+     ]
     }
    },
    {
@@ -675,6 +1190,20 @@
     "facts": [],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "6b094c7c53",
+     "extra": [
+      {
+       "words": "Then she looked closer.",
+       "kind": "event",
+       "why": "action not recorded in sources",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
     }
    },
    {
@@ -686,6 +1215,20 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "8e74c97422",
+     "extra": [
+      {
+       "words": "returning users were getting steered into making brand-new teams by mistake",
+       "kind": "event",
+       "why": "not mentioned in source C113",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
     }
    },
    {
@@ -697,6 +1240,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "7a9e3109f3",
+     "extra": []
     }
    },
    {
@@ -706,6 +1253,21 @@
     "facts": [],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "6a7c104c00",
+     "extra": [
+      {
+       "words": "Demand wasn't shrinking.",
+       "kind": "comment",
+       "why": "source does not address demand trend"
+      },
+      {
+       "words": "Her calendar was.",
+       "kind": "comment",
+       "why": "source does not mention calendar"
+      }
+     ]
     }
    },
    {
@@ -717,6 +1279,16 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "a6fcd218ce",
+     "extra": [
+      {
+       "words": "That spring",
+       "kind": "time",
+       "why": "source gives no date"
+      }
+     ]
     }
    },
    {
@@ -733,6 +1305,10 @@
      "what": "pausing in a busy hallway holding a conference lanyard",
      "where": "a modern convention center corridor",
      "move": "attendees walk past blurred behind"
+    },
+    "look": {
+     "key": "e7d24a8951",
+     "extra": []
     }
    },
    {
@@ -744,6 +1320,26 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "80e99b687d",
+     "extra": [
+      {
+       "words": "in May",
+       "kind": "time",
+       "why": "source does not specify month"
+      },
+      {
+       "words": "joked",
+       "kind": "comment",
+       "why": "source does not say she joked"
+      },
+      {
+       "words": "because she kept her day job",
+       "kind": "cause",
+       "why": "source mentions day job but not as cause"
+      }
+     ]
     }
    },
    {
@@ -755,6 +1351,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "3c89461b0a",
+     "extra": []
     }
    },
    {
@@ -766,6 +1366,21 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "f943a1bb39",
+     "extra": [
+      {
+       "words": "the company was held back by her split attention",
+       "kind": "cause",
+       "why": "adds cause not in source"
+      },
+      {
+       "words": "stepped into founding full time",
+       "kind": "event",
+       "why": "adds action not in source"
+      }
+     ]
     }
    },
    {
@@ -775,6 +1390,16 @@
     "facts": [],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "ae9f31949a",
+     "extra": [
+      {
+       "words": "That brought back something she hated: hiring",
+       "kind": "feeling",
+       "why": "adds feeling not in source"
+      }
+     ]
     }
    }
   ],
@@ -788,6 +1413,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "8080ffc85c",
+     "extra": []
     }
    },
    {
@@ -799,6 +1428,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "eb01d3edbb",
+     "extra": []
     }
    },
    {
@@ -810,6 +1443,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "b9b8e12e46",
+     "extra": []
     }
    },
    {
@@ -825,6 +1462,10 @@
      "what": "stepping away from a patio table to check a buzzing phone",
      "where": "a backyard gathering in summer",
      "move": "head tilts down as guests talk behind"
+    },
+    "look": {
+     "key": "930c0eb22e",
+     "extra": []
     }
    },
    {
@@ -836,6 +1477,16 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "bff78e9a3b",
+     "extra": [
+      {
+       "words": "She didn't say what broke",
+       "kind": "quote",
+       "why": "source never mentions her silence on the breakage"
+      }
+     ]
     }
    },
    {
@@ -847,6 +1498,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "3ff0c18169",
+     "extra": []
     }
    },
    {
@@ -858,6 +1513,21 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "1cf9ee84f5",
+     "extra": [
+      {
+       "words": "By May twenty twenty-five",
+       "kind": "time",
+       "why": "no date given in any source"
+      },
+      {
+       "words": "she said profits could cover payroll",
+       "kind": "quote",
+       "why": "source never records this specific statement"
+      }
+     ]
     }
    },
    {
@@ -869,6 +1539,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "34b9f78a23",
+     "extra": []
     }
    },
    {
@@ -878,6 +1552,16 @@
     "facts": [],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "432c5f5427",
+     "extra": [
+      {
+       "words": "Marketing didn't come from a headhunter either",
+       "kind": "event",
+       "why": "source never addresses headhunter involvement"
+      }
+     ]
     }
    },
    {
@@ -889,6 +1573,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "6a609a765c",
+     "extra": []
     }
    },
    {
@@ -900,6 +1588,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "ea2e60369e",
+     "extra": []
     }
    },
    {
@@ -911,6 +1603,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "5b46b7f5a3",
+     "extra": []
     }
    },
    {
@@ -920,6 +1616,16 @@
     "facts": [],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "3687704ad6",
+     "extra": [
+      {
+       "words": "Still, the team labels blur a little.",
+       "kind": "comment",
+       "why": "not present in any source"
+      }
+     ]
     }
    },
    {
@@ -932,6 +1638,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "620d9349bf",
+     "extra": []
     }
    },
    {
@@ -941,6 +1651,16 @@
     "facts": [],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "2bd5c57f8c",
+     "extra": [
+      {
+       "words": "Even with contractors, nobody handles every chore alone.",
+       "kind": "comment",
+       "why": "interpretive statement absent from sources"
+      }
+     ]
     }
    }
   ],
@@ -952,6 +1672,16 @@
     "facts": [],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "57dfb7d400",
+     "extra": [
+      {
+       "words": "Jump ahead to May twenty twenty-six.",
+       "kind": "time",
+       "why": "specific time not mentioned in any source"
+      }
+     ]
     }
    },
    {
@@ -963,6 +1693,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "bb564172b3",
+     "extra": []
     }
    },
    {
@@ -974,6 +1708,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "c139438628",
+     "extra": []
     }
    },
    {
@@ -985,6 +1723,21 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "b93af63f18",
+     "extra": [
+      {
+       "words": "Rather than add big payroll",
+       "kind": "cause",
+       "why": "introduces a reason not in source"
+      },
+      {
+       "words": "programs that pick up tasks and finish them on their own",
+       "kind": "event",
+       "why": "adds capability of AI agents not stated"
+      }
+     ]
     }
    },
    {
@@ -996,6 +1749,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "9ea6656806",
+     "extra": []
     }
    },
    {
@@ -1005,6 +1762,16 @@
     "facts": [],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "7983e8dbca",
+     "extra": [
+      {
+       "words": "Support was the first pile to shrink.",
+       "kind": "event",
+       "why": "claims order of shrinkage not in sources"
+      }
+     ]
     }
    },
    {
@@ -1016,6 +1783,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "3deee75b96",
+     "extra": []
     }
    },
    {
@@ -1027,6 +1798,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "2297f00906",
+     "extra": []
     }
    },
    {
@@ -1038,6 +1813,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "ba9ba10614",
+     "extra": []
     }
    },
    {
@@ -1049,6 +1828,21 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "7a814b3fe0",
+     "extra": [
+      {
+       "words": "In April twenty twenty-six",
+       "kind": "time",
+       "why": "date not mentioned in source"
+      },
+      {
+       "words": "returned to Lenny's Podcast",
+       "kind": "event",
+       "why": "implies a second appearance not in source"
+      }
+     ]
     }
    },
    {
@@ -1060,6 +1854,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "4eb45a3b09",
+     "extra": []
     }
    },
    {
@@ -1069,6 +1867,16 @@
     "facts": [],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "cd6eafc339",
+     "extra": [
+      {
+       "words": "Even the dull back-office work moved over.",
+       "kind": "event",
+       "why": "no source mentions back‑office work"
+      }
+     ]
     }
    },
    {
@@ -1080,6 +1888,16 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "ebe03d8db2",
+     "extra": [
+      {
+       "words": "By September twenty twenty-six",
+       "kind": "time",
+       "why": "source gives no date"
+      }
+     ]
     }
    },
    {
@@ -1092,6 +1910,16 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "cbd02a3a5c",
+     "extra": [
+      {
+       "words": "guards against repeated paid calls",
+       "kind": "event",
+       "why": "not mentioned in any source"
+      }
+     ]
     }
    },
    {
@@ -1104,6 +1932,16 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "22ba270970",
+     "extra": [
+      {
+       "words": "tedious",
+       "kind": "comment",
+       "why": "adjective not in source"
+      }
+     ]
     }
    },
    {
@@ -1115,6 +1953,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "159402c92a",
+     "extra": []
     }
    },
    {
@@ -1126,6 +1968,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "7ace02a4bc",
+     "extra": []
     }
    },
    {
@@ -1135,6 +1981,21 @@
     "facts": [],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "e335ba76ed",
+     "extra": [
+      {
+       "words": "Software ran the chores",
+       "kind": "event",
+       "why": "no source mentions this"
+      },
+      {
+       "words": "It couldn't draw strangers in",
+       "kind": "event",
+       "why": "no source mentions this"
+      }
+     ]
     }
    }
   ],
@@ -1148,6 +2009,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "01d6840d84",
+     "extra": []
     }
    },
    {
@@ -1159,6 +2024,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "ec944e89b6",
+     "extra": []
     }
    },
    {
@@ -1168,6 +2037,21 @@
     "facts": [],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "1c58513206",
+     "extra": [
+      {
+       "words": "Without investor cash for ads",
+       "kind": "cause",
+       "why": "adds a condition not in sources"
+      },
+      {
+       "words": "she built reach instead",
+       "kind": "event",
+       "why": "adds an action not mentioned"
+      }
+     ]
     }
    },
    {
@@ -1179,6 +2063,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "e056f01da0",
+     "extra": []
     }
    },
    {
@@ -1190,6 +2078,21 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "f06f7f5c6f",
+     "extra": [
+      {
+       "words": "Every episode",
+       "kind": "often",
+       "why": "adds frequency not in source"
+      },
+      {
+       "words": "fresh crowds",
+       "kind": "event",
+       "why": "adds audience detail not in source"
+      }
+     ]
     }
    },
    {
@@ -1199,6 +2102,16 @@
     "facts": [],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "f3ef90acc4",
+     "extra": [
+      {
+       "words": "Her public message had sharp teeth",
+       "kind": "comment",
+       "why": "adds metaphorical description not in source"
+      }
+     ]
     }
    },
    {
@@ -1210,6 +2123,16 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "1699e73405",
+     "extra": [
+      {
+       "words": "In May twenty twenty-five",
+       "kind": "time",
+       "why": "adds specific month not in source"
+      }
+     ]
     }
    },
    {
@@ -1219,6 +2142,16 @@
     "facts": [],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "3c42a91ffe",
+     "extra": [
+      {
+       "words": "kept stacking new projects",
+       "kind": "event",
+       "why": "claims ongoing activity not in any source"
+      }
+     ]
     }
    },
    {
@@ -1231,6 +2164,16 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "b07eeaf715",
+     "extra": [
+      {
+       "words": "to help leadership teams adopt AI",
+       "kind": "cause",
+       "why": "adds purpose not stated in source"
+      }
+     ]
     }
    },
    {
@@ -1242,6 +2185,21 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "1b9bd88c59",
+     "extra": [
+      {
+       "words": "cleared a plugin",
+       "kind": "event",
+       "why": "action not described in source"
+      },
+      {
+       "words": "That October",
+       "kind": "time",
+       "why": "adds month without exact day from source"
+      }
+     ]
     }
    },
    {
@@ -1255,6 +2213,10 @@
      "do": "page",
      "url": "https://www.clairevo.com",
      "find": "The review covered 286 skills. We published"
+    },
+    "look": {
+     "key": "b08fc04063",
+     "extra": []
     }
    },
    {
@@ -1266,6 +2228,16 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "3b0c812697",
+     "extra": [
+      {
+       "words": "pitching a Solo Founders Program",
+       "kind": "event",
+       "why": "source describes program but not pitching"
+      }
+     ]
     }
    },
    {
@@ -1277,6 +2249,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "469ac2ef39",
+     "extra": []
     }
    },
    {
@@ -1286,6 +2262,16 @@
     "facts": [],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "c932d9a630",
+     "extra": [
+      {
+       "words": "From outside, the math looked effortless.",
+       "kind": "comment",
+       "why": "adds opinion not in sources"
+      }
+     ]
     }
    },
    {
@@ -1295,6 +2281,16 @@
     "facts": [],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "2a9aec698d",
+     "extra": [
+      {
+       "words": "Until you look for the missing numbers.",
+       "kind": "comment",
+       "why": "adds statement not in sources"
+      }
+     ]
     }
    }
   ],
@@ -1306,6 +2302,16 @@
     "facts": [],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "923b4306f1",
+     "extra": [
+      {
+       "words": "Put the ledger out, and half stays blank.",
+       "kind": "comment",
+       "why": "adds claim not in sources"
+      }
+     ]
     }
    },
    {
@@ -1319,6 +2325,16 @@
      "do": "page",
      "url": "https://www.starterstory.com/businesses/chatprd",
      "find": "ChatPRD sells recurring subscriptions, with a Pro"
+    },
+    "look": {
+     "key": "943a71efea",
+     "extra": [
+      {
+       "words": "ChatPRD brings money in through recurring subscriptions.",
+       "kind": "event",
+       "why": "adds revenue model not in sources"
+      }
+     ]
     }
    },
    {
@@ -1332,6 +2348,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "3869479b68",
+     "extra": []
     }
    },
    {
@@ -1341,6 +2361,16 @@
     "facts": [],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "0a480ff8fd",
+     "extra": [
+      {
+       "words": "Outside readers can't verify the rest.",
+       "kind": "comment",
+       "why": "not mentioned in any source"
+      }
+     ]
     }
    },
    {
@@ -1350,6 +2380,16 @@
     "facts": [],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "e2ac9e4527",
+     "extra": [
+      {
+       "words": "Total monthly revenue isn't public.",
+       "kind": "comment",
+       "why": "no source states revenue confidentiality"
+      }
+     ]
     }
    },
    {
@@ -1359,6 +2399,16 @@
     "facts": [],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "c397e1b084",
+     "extra": [
+      {
+       "words": "Her real compute and contractor costs aren't public either.",
+       "kind": "comment",
+       "why": "cost details not in sources"
+      }
+     ]
     }
    },
    {
@@ -1368,6 +2418,16 @@
     "facts": [],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "cff09c06af",
+     "extra": [
+      {
+       "words": "when something broke",
+       "kind": "cause",
+       "why": "source gives no trigger for cost change"
+      }
+     ]
     }
    },
    {
@@ -1380,6 +2440,16 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "d027cda7f7",
+     "extra": [
+      {
+       "words": "every dollar drained by fraud came straight off her own bottom line",
+       "kind": "cause",
+       "why": "adds universal dollar impact not in sources"
+      }
+     ]
     }
    },
    {
@@ -1391,6 +2461,16 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "e42d064ee9",
+     "extra": [
+      {
+       "words": "though nobody knows how many honest buyers turned away at that door",
+       "kind": "comment",
+       "why": "source gives no data on lost honest buyers"
+      }
+     ]
     }
    },
    {
@@ -1402,6 +2482,16 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "5eb7a71074",
+     "extra": [
+      {
+       "words": "real exposure",
+       "kind": "comment",
+       "why": "concept not mentioned in any source"
+      }
+     ]
     }
    },
    {
@@ -1413,6 +2503,16 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "49425811e2",
+     "extra": [
+      {
+       "words": "As Claire put it herself",
+       "kind": "comment",
+       "why": "framing not present in source"
+      }
+     ]
     }
    },
    {
@@ -1424,6 +2524,10 @@
     ],
     "show": {
      "do": "desk"
+    },
+    "look": {
+     "key": "83a75cc936",
+     "extra": []
     }
    },
    {
@@ -1438,6 +2542,21 @@
      "do": "page",
      "url": "https://www.chatprd.ai/",
      "find": ""
+    },
+    "look": {
+     "key": "9a0ecddd4d",
+     "extra": [
+      {
+       "words": "a crowd of agents",
+       "kind": "comment",
+       "why": "source says very small team, not a crowd"
+      },
+      {
+       "words": "every bill sent to a single address",
+       "kind": "place",
+       "why": "no source mentions billing address"
+      }
+     ]
     }
    }
   ]
