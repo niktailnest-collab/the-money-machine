@@ -1,0 +1,1502 @@
+{
+ "slug": "chatprd",
+ "title": "Why One Founder With 50,000 Users Killed Free Trials",
+ "film": "chatprd",
+ "subject": "Claire Vo / ChatPRD",
+ "kind": "long",
+ "style": "documentary",
+ "recipe": {
+  "structure": "Opens on the costly fraud leak, then traces how a solo side ",
+  "voice_of_story": "narrator",
+  "look": "one_place_one_light",
+  "chapter_style": "statement",
+  "music": "one_score"
+ },
+ "chars": {
+  "narr": {
+   "name": "Narrator",
+   "cast": false
+  }
+ },
+ "shots": {},
+ "lines": [
+  {
+   "id": "A01",
+   "spk": "narr",
+   "text": "Strangers hooked their own software into Claire Vo's app and left it running day and night.",
+   "facts": [
+    "C254"
+   ]
+  },
+  {
+   "id": "A02",
+   "spk": "narr",
+   "text": "Claire paid the bill.",
+   "facts": [
+    "C252"
+   ]
+  },
+  {
+   "id": "A03",
+   "spk": "narr",
+   "text": "ChatPRD is her AI tool for product managers, built with zero venture money.",
+   "facts": [
+    "C253",
+    "C078"
+   ]
+  },
+  {
+   "id": "A04",
+   "spk": "narr",
+   "text": "By May twenty twenty-six, it had over fifty thousand users.",
+   "facts": [
+    "C095"
+   ]
+  },
+  {
+   "id": "A05",
+   "spk": "narr",
+   "text": "Only one full-time employee runs it, Claire, alongside a tiny part-time crew.",
+   "facts": [
+    "C091"
+   ]
+  },
+  {
+   "id": "A06",
+   "spk": "narr",
+   "text": "Every AI prompt costs money, billed in tiny text chunks called tokens.",
+   "facts": [
+    "C252"
+   ]
+  },
+  {
+   "id": "A07",
+   "spk": "narr",
+   "text": "So abusers went after those tokens.",
+   "facts": [
+    "C252",
+    "C254"
+   ]
+  },
+  {
+   "id": "A08",
+   "spk": "narr",
+   "text": "They farmed free trials with fresh accounts and resold discount codes.",
+   "facts": [
+    "C254"
+   ]
+  },
+  {
+   "id": "A09",
+   "spk": "narr",
+   "text": "Worse, they wrapped her app in a relay.",
+   "facts": [
+    "C254"
+   ]
+  },
+  {
+   "id": "A10",
+   "spk": "narr",
+   "text": "It works like a middleman pipe, sending outsiders' requests through her app while she pays.",
+   "facts": [
+    "C254"
+   ]
+  },
+  {
+   "id": "A11",
+   "spk": "narr",
+   "text": "And that custom connector? It ran nonstop heavy tasks on her tab.",
+   "facts": [
+    "C254"
+   ]
+  },
+  {
+   "id": "A12",
+   "spk": "narr",
+   "text": "She says the fraud drained tens of thousands of dollars over the past year.",
+   "facts": [
+    "C252"
+   ]
+  },
+  {
+   "id": "A13",
+   "spk": "narr",
+   "text": "So she ended it.",
+   "facts": [
+    "C255"
+   ]
+  },
+  {
+   "id": "A14",
+   "spk": "narr",
+   "text": "Claire killed free trials for good.",
+   "facts": [
+    "C255"
+   ]
+  },
+  {
+   "id": "A15",
+   "spk": "narr",
+   "text": "That stopped the leak. Every big risk still lands on one full-time founder.",
+   "facts": [
+    "C255",
+    "C091",
+    "C083"
+   ]
+  },
+  {
+   "id": "B01",
+   "spk": "narr",
+   "text": "One glass of wine a week.",
+   "facts": [
+    "C098"
+   ]
+  },
+  {
+   "id": "B02",
+   "spk": "narr",
+   "text": "She says that was all she hoped this project would pay for.",
+   "facts": [
+    "C098"
+   ]
+  },
+  {
+   "id": "B03",
+   "spk": "narr",
+   "text": "It was for learning, not a business.",
+   "facts": [
+    "C098"
+   ]
+  },
+  {
+   "id": "B04",
+   "spk": "narr",
+   "text": "Which sounds funny, given her resume.",
+   "facts": [
+    "C002"
+   ]
+  },
+  {
+   "id": "B05",
+   "spk": "narr",
+   "text": "She'd already founded a startup and sold it.",
+   "facts": [
+    "C002"
+   ]
+  },
+  {
+   "id": "B06",
+   "spk": "narr",
+   "text": "Three times, she ran both product and engineering as a top executive, including at LaunchDarkly.",
+   "facts": [
+    "C002"
+   ]
+  },
+  {
+   "id": "B07",
+   "spk": "narr",
+   "text": "Those jobs threw so much at her at once, she built a helper just to survive them.",
+   "facts": [
+    "C104"
+   ]
+  },
+  {
+   "id": "B08",
+   "spk": "narr",
+   "text": "A copy of her own way of working, she calls it.",
+   "facts": [
+    "C104"
+   ]
+  },
+  {
+   "id": "B09",
+   "spk": "narr",
+   "text": "She admits she'd never heard of the Eisenhower box, a four-square grid for sorting tasks by urgent and important.",
+   "facts": [
+    "C097"
+   ]
+  },
+  {
+   "id": "B10",
+   "spk": "narr",
+   "text": "She had to look it up.",
+   "facts": [
+    "C097"
+   ]
+  },
+  {
+   "id": "B11",
+   "spk": "narr",
+   "text": "ChatGPT already knew it.",
+   "facts": [
+    "C097"
+   ]
+  },
+  {
+   "id": "B12",
+   "spk": "narr",
+   "text": "She argues building a product takes far less cash now than ten years ago.",
+   "facts": [
+    "C099"
+   ]
+  },
+  {
+   "id": "B13",
+   "spk": "narr",
+   "text": "Even the start date shifts when she tells it.",
+   "facts": [
+    "C022",
+    "C094"
+   ]
+  },
+  {
+   "id": "B14",
+   "spk": "narr",
+   "text": "Once, she said she built ChatPRD in late twenty twenty-three, an experiment she never expected to become real.",
+   "facts": [
+    "C022"
+   ]
+  },
+  {
+   "id": "B15",
+   "spk": "narr",
+   "text": "Another time, she said the idea came earlier that year, before LaunchDarkly.",
+   "facts": [
+    "C094"
+   ]
+  },
+  {
+   "id": "B16",
+   "spk": "narr",
+   "text": "The exact month isn't known.",
+   "facts": [
+    "C022",
+    "C094"
+   ]
+  },
+  {
+   "id": "B17",
+   "spk": "narr",
+   "text": "Neither is how she first built it.",
+   "facts": [
+    "C022",
+    "C094"
+   ]
+  },
+  {
+   "id": "B18",
+   "spk": "narr",
+   "text": "Either way, it started as a personal helper beside a real job.",
+   "facts": [
+    "C022",
+    "C104"
+   ]
+  },
+  {
+   "id": "C01",
+   "spk": "narr",
+   "text": "Every weekend for eighteen months, Claire kept building. Every holiday, too.",
+   "facts": [
+    "C100"
+   ]
+  },
+  {
+   "id": "C02",
+   "spk": "narr",
+   "text": "Every single day, she says.",
+   "facts": [
+    "C100"
+   ]
+  },
+  {
+   "id": "C03",
+   "spk": "narr",
+   "text": "Most work tools ask people to build a brand-new habit.",
+   "facts": [
+    "C096"
+   ]
+  },
+  {
+   "id": "C04",
+   "spk": "narr",
+   "text": "This tool didn't ask.",
+   "facts": [
+    "C096"
+   ]
+  },
+  {
+   "id": "C05",
+   "spk": "narr",
+   "text": "Product managers spend their weeks buried in long planning docs.",
+   "facts": [
+    "C096"
+   ]
+  },
+  {
+   "id": "C06",
+   "spk": "narr",
+   "text": "So she built what she calls a painkiller. It clears that paperwork without changing how anyone works.",
+   "facts": [
+    "C096"
+   ]
+  },
+  {
+   "id": "C07",
+   "spk": "narr",
+   "text": "And she kept the technical setup simple.",
+   "facts": [
+    "C111"
+   ]
+  },
+  {
+   "id": "C08",
+   "spk": "narr",
+   "text": "She hosted it on Vercel, a web-hosting service that puts apps online so she didn't have to babysit computers herself.",
+   "facts": [
+    "C111"
+   ]
+  },
+  {
+   "id": "C09",
+   "spk": "narr",
+   "text": "She said she was quite happy with it.",
+   "facts": [
+    "C111"
+   ]
+  },
+  {
+   "id": "C10",
+   "spk": "narr",
+   "text": "By April twenty twenty-four, updates started rolling out fast.",
+   "facts": [
+    "C035",
+    "C036",
+    "C037"
+   ]
+  },
+  {
+   "id": "C11",
+   "spk": "narr",
+   "text": "She added chat support, inviting users to message her directly with feedback or ideas.",
+   "facts": [
+    "C035"
+   ]
+  },
+  {
+   "id": "C12",
+   "spk": "narr",
+   "text": "She fixed up the mobile version so people could write planning docs on the go.",
+   "facts": [
+    "C036"
+   ]
+  },
+  {
+   "id": "C13",
+   "spk": "narr",
+   "text": "And she cleared out tons of bugs.",
+   "facts": [
+    "C037"
+   ]
+  },
+  {
+   "id": "C14",
+   "spk": "narr",
+   "text": "By July, she said she'd casually built a quarter's worth of features in a few weeks.",
+   "facts": [
+    "C018"
+   ]
+  },
+  {
+   "id": "C15",
+   "spk": "narr",
+   "text": "Then came the first-year tally.",
+   "facts": [
+    "C175"
+   ]
+  },
+  {
+   "id": "C16",
+   "spk": "narr",
+   "text": "ChatPRD had completed over two hundred thousand chats, by her own count.",
+   "facts": [
+    "C175"
+   ]
+  },
+  {
+   "id": "C17",
+   "spk": "narr",
+   "text": "It earned a four-and-a-half-star rating.",
+   "facts": [
+    "C175"
+   ]
+  },
+  {
+   "id": "C18",
+   "spk": "narr",
+   "text": "Not bad for a weekend side project.",
+   "facts": [
+    "C100",
+    "C175"
+   ]
+  },
+  {
+   "id": "C19",
+   "spk": "narr",
+   "text": "Then a login change sent new team signups falling.",
+   "facts": [
+    "C113"
+   ]
+  },
+  {
+   "id": "D01",
+   "spk": "narr",
+   "text": "In May twenty twenty-four, Claire simplified how people logged in.",
+   "facts": [
+    "C113"
+   ]
+  },
+  {
+   "id": "D02",
+   "spk": "narr",
+   "text": "She wanted returning customers to reach their existing accounts easily.",
+   "facts": [
+    "C113"
+   ]
+  },
+  {
+   "id": "D03",
+   "spk": "narr",
+   "text": "Instead, the rate of new teams signing up tanked.",
+   "facts": [
+    "C113"
+   ]
+  },
+  {
+   "id": "D04",
+   "spk": "narr",
+   "text": "On paper, growth suddenly looked broken.",
+   "facts": [
+    "C113"
+   ]
+  },
+  {
+   "id": "D05",
+   "spk": "narr",
+   "text": "Then she looked closer.",
+   "facts": []
+  },
+  {
+   "id": "D06",
+   "spk": "narr",
+   "text": "Before the fix, returning users were getting steered into making brand-new teams by mistake.",
+   "facts": [
+    "C113"
+   ]
+  },
+  {
+   "id": "D07",
+   "spk": "narr",
+   "text": "Afterward, they were just reaching the login they actually wanted.",
+   "facts": [
+    "C113"
+   ]
+  },
+  {
+   "id": "D08",
+   "spk": "narr",
+   "text": "Demand wasn't shrinking. Her calendar was.",
+   "facts": []
+  },
+  {
+   "id": "D09",
+   "spk": "narr",
+   "text": "That spring, she went on Lenny's Podcast to talk about ChatPRD.",
+   "facts": [
+    "C039"
+   ]
+  },
+  {
+   "id": "D10",
+   "spk": "narr",
+   "text": "She spoke at Sauce's AI event in San Francisco, and took the stage at Config to share hard truths about product management.",
+   "facts": [
+    "C025",
+    "C019"
+   ]
+  },
+  {
+   "id": "D11",
+   "spk": "narr",
+   "text": "Still, in May she joked her team of one had only hired half a person, because she kept her day job.",
+   "facts": [
+    "C105"
+   ]
+  },
+  {
+   "id": "D12",
+   "spk": "narr",
+   "text": "Customers and inbound sales requests kept stacking up.",
+   "facts": [
+    "C102"
+   ]
+  },
+  {
+   "id": "D13",
+   "spk": "narr",
+   "text": "She decided the company was held back by her split attention, so she stepped into founding full time.",
+   "facts": [
+    "C102"
+   ]
+  },
+  {
+   "id": "D14",
+   "spk": "narr",
+   "text": "Still, that didn't mean she wanted a big team.",
+   "facts": []
+  },
+  {
+   "id": "E01",
+   "spk": "narr",
+   "text": "Claire had argued that the ideal team size for high-impact work was one person.",
+   "facts": [
+    "C120"
+   ]
+  },
+  {
+   "id": "E02",
+   "spk": "narr",
+   "text": "Certainly fewer than ten.",
+   "facts": [
+    "C120"
+   ]
+  },
+  {
+   "id": "E03",
+   "spk": "narr",
+   "text": "At larger companies, she had seen extra headcount make each hire's incremental payoff drop fast.",
+   "facts": [
+    "C115"
+   ]
+  },
+  {
+   "id": "E04",
+   "spk": "narr",
+   "text": "Then came a Fourth of July weekend scare.",
+   "facts": [
+    "C084"
+   ]
+  },
+  {
+   "id": "E05",
+   "spk": "narr",
+   "text": "She didn't say what broke, only that it proved she was a single point of failure.",
+   "facts": [
+    "C084"
+   ]
+  },
+  {
+   "id": "E06",
+   "spk": "narr",
+   "text": "Two days later, she hired her first engineer.",
+   "facts": [
+    "C084"
+   ]
+  },
+  {
+   "id": "E07",
+   "spk": "narr",
+   "text": "By May twenty twenty-five, she said profits could cover payroll.",
+   "facts": [
+    "C127"
+   ]
+  },
+  {
+   "id": "E08",
+   "spk": "narr",
+   "text": "That funded two engineers.",
+   "facts": [
+    "C127"
+   ]
+  },
+  {
+   "id": "E09",
+   "spk": "narr",
+   "text": "Marketing didn't come from a headhunter either.",
+   "facts": []
+  },
+  {
+   "id": "E10",
+   "spk": "narr",
+   "text": "She emailed a growth specialist named Elisa just to thank her for a YouTube video.",
+   "facts": [
+    "C124"
+   ]
+  },
+  {
+   "id": "E11",
+   "spk": "narr",
+   "text": "Elisa offered help, so Claire asked her to teach video and run newsletters and social posts.",
+   "facts": [
+    "C124"
+   ]
+  },
+  {
+   "id": "E12",
+   "spk": "narr",
+   "text": "Later, she described a compact roster of engineers, part-time support, and a part-time enterprise salesperson.",
+   "facts": [
+    "C103"
+   ]
+  },
+  {
+   "id": "E13",
+   "spk": "narr",
+   "text": "Still, the team labels blur a little.",
+   "facts": []
+  },
+  {
+   "id": "E14",
+   "spk": "narr",
+   "text": "Elsewhere she insisted she stayed the lone owner with no investment and no other full-time staff.",
+   "facts": [
+    "C076",
+    "C091"
+   ]
+  },
+  {
+   "id": "E15",
+   "spk": "narr",
+   "text": "Even with contractors, nobody handles every chore alone.",
+   "facts": []
+  },
+  {
+   "id": "F01",
+   "spk": "narr",
+   "text": "Someone joins Claire's meeting and asks if Sam is coming.",
+   "facts": [
+    "C086"
+   ]
+  },
+  {
+   "id": "F02",
+   "spk": "narr",
+   "text": "Sam isn't a human.",
+   "facts": [
+    "C086"
+   ]
+  },
+  {
+   "id": "F03",
+   "spk": "narr",
+   "text": "By May twenty twenty-six, ChatPRD had handled nearly a million chats.",
+   "facts": [
+    "C095"
+   ]
+  },
+  {
+   "id": "F04",
+   "spk": "narr",
+   "text": "A basic chatbot just answers and waits.",
+   "facts": []
+  },
+  {
+   "id": "F05",
+   "spk": "narr",
+   "text": "An AI agent gets rules and app access, so it finishes the chore itself.",
+   "facts": [
+    "C085",
+    "C093"
+   ]
+  },
+  {
+   "id": "F06",
+   "spk": "narr",
+   "text": "Her assistant agent, Polly, checks Claire's calendar every fifteen minutes, researches guests, and sends briefs.",
+   "facts": [
+    "C085"
+   ]
+  },
+  {
+   "id": "F07",
+   "spk": "narr",
+   "text": "She says she deals with AI about twenty times more than any human teammate.",
+   "facts": [
+    "C092"
+   ]
+  },
+  {
+   "id": "F08",
+   "spk": "narr",
+   "text": "And by her count, agents close seventy to eighty percent of support tickets.",
+   "facts": [
+    "C093"
+   ]
+  },
+  {
+   "id": "F09",
+   "spk": "narr",
+   "text": "She used to doubt it.",
+   "facts": [
+    "C032"
+   ]
+  },
+  {
+   "id": "F10",
+   "spk": "narr",
+   "text": "In April, she returned to Lenny's Podcast to explain OpenClaw—software you install to run a crew of AI helpers.",
+   "facts": [
+    "C032",
+    "C033"
+   ]
+  },
+  {
+   "id": "F11",
+   "spk": "narr",
+   "text": "Then she published a newsletter guide, from first install to running the whole crew.",
+   "facts": [
+    "C033"
+   ]
+  },
+  {
+   "id": "F12",
+   "spk": "narr",
+   "text": "For her own chores, she used Codex, an AI coding tool that reads instructions and runs computer tasks.",
+   "facts": [
+    "C049",
+    "C056",
+    "C064"
+   ]
+  },
+  {
+   "id": "F13",
+   "spk": "narr",
+   "text": "Take her LinkedIn message backlog.",
+   "facts": [
+    "C064"
+   ]
+  },
+  {
+   "id": "F14",
+   "spk": "narr",
+   "text": "So she gave Codex her rules for real contacts, pitches to skip, and short replies.",
+   "facts": [
+    "C064"
+   ]
+  },
+  {
+   "id": "F15",
+   "spk": "narr",
+   "text": "Then it sorted the backlog.",
+   "facts": [
+    "C064"
+   ]
+  },
+  {
+   "id": "F16",
+   "spk": "narr",
+   "text": "It also clicked through YouTube Shorts publishing.",
+   "facts": [
+    "C056"
+   ]
+  },
+  {
+   "id": "F17",
+   "spk": "narr",
+   "text": "On Sanity, her publishing site, agents save edited drafts straight in without a developer rebuild.",
+   "facts": [
+    "C068"
+   ]
+  },
+  {
+   "id": "F18",
+   "spk": "narr",
+   "text": "She even let Codex trim weak, repeat software tests, while keeping privacy, permissions, and blocks on repeat paid AI calls.",
+   "facts": [
+    "C049",
+    "C050"
+   ]
+  },
+  {
+   "id": "F19",
+   "spk": "narr",
+   "text": "Nobody outside can verify her numbers, though.",
+   "facts": [
+    "C092",
+    "C093",
+    "C095"
+   ]
+  },
+  {
+   "id": "F20",
+   "spk": "narr",
+   "text": "Still, for her Lenny Summit talk, Codex turned her slides and notes into one compact PDF.",
+   "facts": [
+    "C072"
+   ]
+  },
+  {
+   "id": "F21",
+   "spk": "narr",
+   "text": "Even how she ran the business was becoming material for the stage.",
+   "facts": [
+    "C032",
+    "C033",
+    "C072"
+   ]
+  },
+  {
+   "id": "G01",
+   "spk": "narr",
+   "text": "In May twenty twenty-five, Claire said product management was dead.",
+   "facts": [
+    "C121"
+   ]
+  },
+  {
+   "id": "G02",
+   "spk": "narr",
+   "text": "Strange line from someone selling a tool for product managers.",
+   "facts": []
+  },
+  {
+   "id": "G03",
+   "spk": "narr",
+   "text": "Not doom and gloom, she explained. Just pain ahead for anyone unprepared over the next eighteen months.",
+   "facts": [
+    "C121"
+   ]
+  },
+  {
+   "id": "G04",
+   "spk": "narr",
+   "text": "Selling a document app wasn't enough.",
+   "facts": []
+  },
+  {
+   "id": "G05",
+   "spk": "narr",
+   "text": "She built a loudspeaker instead.",
+   "facts": []
+  },
+  {
+   "id": "G06",
+   "spk": "narr",
+   "text": "Over a year before July twenty twenty-six, she launched the Solo Founders podcast with Lenny.",
+   "facts": [
+    "C087"
+   ]
+  },
+  {
+   "id": "G07",
+   "spk": "narr",
+   "text": "The bet: people wanted hands-on AI demos, not theory.",
+   "facts": [
+    "C087"
+   ]
+  },
+  {
+   "id": "G08",
+   "spk": "narr",
+   "text": "She says that spotlight brings visibility to her, to ChatPRD, and to other builders.",
+   "facts": [
+    "C088"
+   ]
+  },
+  {
+   "id": "G09",
+   "spk": "narr",
+   "text": "Her other projects feed that same crowd.",
+   "facts": []
+  },
+  {
+   "id": "G10",
+   "spk": "narr",
+   "text": "Take How I AI, the show she hosts alongside ChatPRD.",
+   "facts": [
+    "C001"
+   ]
+  },
+  {
+   "id": "G11",
+   "spk": "narr",
+   "text": "In September twenty twenty-six, she reviewed nearly three hundred ready-made AI instructions, updating most.",
+   "facts": [
+    "C051"
+   ]
+  },
+  {
+   "id": "G12",
+   "spk": "narr",
+   "text": "On October eighth, once approved, she published them inside a plugin—an add-on you install in an AI tool to load shortcuts automatically.",
+   "facts": [
+    "C052"
+   ]
+  },
+  {
+   "id": "G13",
+   "spk": "narr",
+   "text": "Free shortcuts draw the crowd.",
+   "facts": []
+  },
+  {
+   "id": "G14",
+   "spk": "narr",
+   "text": "ChatPRD sits right beside them.",
+   "facts": []
+  },
+  {
+   "id": "G15",
+   "spk": "narr",
+   "text": "Same idea for companies. At CXO.dev, she helps teams put AI to work.",
+   "facts": [
+    "C001"
+   ]
+  },
+  {
+   "id": "G16",
+   "spk": "narr",
+   "text": "One Saturday in September twenty twenty-six, she prototyped it right beside ChatPRD research.",
+   "facts": [
+    "C046"
+   ]
+  },
+  {
+   "id": "G17",
+   "spk": "narr",
+   "text": "How CXO.dev makes money, she doesn't say.",
+   "facts": [
+    "C001",
+    "C046"
+   ]
+  },
+  {
+   "id": "G18",
+   "spk": "narr",
+   "text": "Then came her Solo Founders Program.",
+   "facts": [
+    "C079"
+   ]
+  },
+  {
+   "id": "G19",
+   "spk": "narr",
+   "text": "She says it invests a hundred thousand dollars.",
+   "facts": [
+    "C079"
+   ]
+  },
+  {
+   "id": "G20",
+   "spk": "narr",
+   "text": "The promise is real progress in three months.",
+   "facts": [
+    "C079"
+   ]
+  },
+  {
+   "id": "G21",
+   "spk": "narr",
+   "text": "She says AI gives founders choices—raise investor cash, or don't.",
+   "facts": [
+    "C081"
+   ]
+  },
+  {
+   "id": "G22",
+   "spk": "narr",
+   "text": "For ChatPRD, she insists she took zero venture capital.",
+   "facts": [
+    "C078"
+   ]
+  },
+  {
+   "id": "G23",
+   "spk": "narr",
+   "text": "All that public work keeps demand coming without backers.",
+   "facts": []
+  },
+  {
+   "id": "G24",
+   "spk": "narr",
+   "text": "What it doesn't show is the ledger underneath.",
+   "facts": []
+  },
+  {
+   "id": "H01",
+   "spk": "narr",
+   "text": "Put the ledger out, and half stays blank.",
+   "facts": []
+  },
+  {
+   "id": "H02",
+   "spk": "narr",
+   "text": "She's the only employee, and she's the only owner.",
+   "facts": [
+    "C077"
+   ]
+  },
+  {
+   "id": "H03",
+   "spk": "narr",
+   "text": "In July twenty twenty-six, Claire called the business profitable and cash-flow positive, completely bootstrapped with zero outside investors.",
+   "facts": [
+    "C077",
+    "C076",
+    "C078"
+   ]
+  },
+  {
+   "id": "H04",
+   "spk": "narr",
+   "text": "Outside readers can't verify the rest.",
+   "facts": []
+  },
+  {
+   "id": "H05",
+   "spk": "narr",
+   "text": "Total monthly revenue isn't public.",
+   "facts": []
+  },
+  {
+   "id": "H06",
+   "spk": "narr",
+   "text": "Her real compute and contractor costs aren't public either.",
+   "facts": []
+  },
+  {
+   "id": "H07",
+   "spk": "narr",
+   "text": "The cost side sharpened when something broke.",
+   "facts": []
+  },
+  {
+   "id": "H08",
+   "spk": "narr",
+   "text": "With no investor cushion, every dollar drained by fraud came straight off her own bottom line.",
+   "facts": [
+    "C252",
+    "C078"
+   ]
+  },
+  {
+   "id": "H09",
+   "spk": "narr",
+   "text": "Killing free trials closed the leak, though nobody knows how many honest buyers turned away at that door.",
+   "facts": [
+    "C255"
+   ]
+  },
+  {
+   "id": "H10",
+   "spk": "narr",
+   "text": "That is the real exposure inside the solo-founder title.",
+   "facts": [
+    "C253"
+   ]
+  },
+  {
+   "id": "H11",
+   "spk": "narr",
+   "text": "As Claire put it herself, if it goes well, it's on her.",
+   "facts": [
+    "C083"
+   ]
+  },
+  {
+   "id": "H12",
+   "spk": "narr",
+   "text": "If it goes poorly, it's on her too.",
+   "facts": [
+    "C083"
+   ]
+  },
+  {
+   "id": "H13",
+   "spk": "narr",
+   "text": "One full-time founder, a crowd of agents, and every bill sent to a single address.",
+   "facts": [
+    "C091",
+    "C252"
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "chapter": [
+    1,
+    "The Twenty-Four-Hour Leak"
+   ],
+   "lines": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08",
+    "A09",
+    "A10",
+    "A11",
+    "A12",
+    "A13",
+    "A14",
+    "A15"
+   ],
+   "shots": [],
+   "mood": "reckon"
+  },
+  {
+   "chapter": [
+    2,
+    "A Glass of Wine"
+   ],
+   "lines": [
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B09",
+    "B10",
+    "B11",
+    "B12",
+    "B13",
+    "B14",
+    "B15",
+    "B16",
+    "B17",
+    "B18"
+   ],
+   "shots": [],
+   "mood": "low"
+  },
+  {
+   "chapter": [
+    3,
+    "Eighteen Months of Weekends"
+   ],
+   "lines": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19"
+   ],
+   "shots": [],
+   "mood": "lift"
+  },
+  {
+   "chapter": [
+    4,
+    "The Fix That Tanked Signups"
+   ],
+   "lines": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10",
+    "D11",
+    "D12",
+    "D13",
+    "D14"
+   ],
+   "shots": [],
+   "mood": "low"
+  },
+  {
+   "chapter": [
+    5,
+    "The Fourth of July Hire"
+   ],
+   "lines": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E15"
+   ],
+   "shots": [],
+   "mood": "reckon"
+  },
+  {
+   "chapter": [
+    6,
+    "Twenty Agents to One Human"
+   ],
+   "lines": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F08",
+    "F09",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21"
+   ],
+   "shots": [],
+   "mood": "lift"
+  },
+  {
+   "chapter": [
+    7,
+    "The Loudspeaker"
+   ],
+   "lines": [
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G06",
+    "G07",
+    "G08",
+    "G09",
+    "G10",
+    "G11",
+    "G12",
+    "G13",
+    "G14",
+    "G15",
+    "G16",
+    "G17",
+    "G18",
+    "G19",
+    "G20",
+    "G21",
+    "G22",
+    "G23",
+    "G24"
+   ],
+   "shots": [],
+   "mood": "lift"
+  },
+  {
+   "chapter": [
+    8,
+    "What Nobody Can Check"
+   ],
+   "lines": [
+    "H01",
+    "H02",
+    "H03",
+    "H04",
+    "H05",
+    "H06",
+    "H07",
+    "H08",
+    "H09",
+    "H10",
+    "H11",
+    "H12",
+    "H13"
+   ],
+   "shots": [],
+   "mood": "reckon"
+  }
+ ],
+ "promise": "A plain look at how Claire Vo built ChatPRD with zero venture capital, AI agents handling most support, and a tiny fractional team. It also follows the tens of thousands of dollars lost to free-trial fraud and what remains unknown about the business.",
+ "main_question": "How does one full-time founder run a fifty-thousand-user AI business, and what breaks when every bill lands on her?",
+ "label": "Real story, public sources",
+ "recap": [
+  "Claire Vo built ChatPRD in 2023 to copy her own workflow, kept working weekends for eighteen months, and grew it to over fifty thousand users by May 2026 with zero venture capital.",
+  "She stayed the only full-time employee, using small fractional help plus AI agents that resolved seventy to eighty percent of support tickets and daily busywork.",
+  "In 2026, fraudsters abused free trials and promo codes to cost her tens of thousands of dollars, leading her to shut down free trials while exact revenue and launch pricing stay unpublished."
+ ],
+ "disclaimer": "Scenes with people are illustrations and never show the real people. Figures are as reported on the date shown. Not financial advice.",
+ "sources": [
+  "https://podcasts.apple.com/us/podcast/how-i-fight-token-fraud-as-a-solo-founder/id1809663079",
+  "https://podcasts.apple.com/us/podcast/she-staffed-her-100k-user-startup-with-ai-agents/id1881721449?i=1000776941527",
+  "https://podcasts.apple.com/us/podcast/a-conversation-with-chatprd-founder-claire-vo/id1896312725?i=1000768404991",
+  "https://clairevo.com/about",
+  "https://podcasts.apple.com/us/podcast/building-chatprd-and-takes-on-the-future/id1706701340?i=1000654784362",
+  "https://www.chatprd.ai/blog/lets-talk-about-the-brand-new-chatprd",
+  "https://www.chatprd.ai/blog/whats-new-april-15-2024",
+  "https://www.chatprd.ai/blog/whats-new-july-2-2024",
+  "https://www.chatprd.ai/blog/chatprd-the-first-year",
+  "https://www.chatprd.ai/blog/whats-new-may-21-2024",
+  "https://podcasts.apple.com/us/podcast/from-idea-to-product-in-30-min-using-ai-agents-full/id1736359687?i=1000708889537",
+  "https://www.chatprd.ai/blog/changelog-all-the-releases-from-march-2026",
+  "https://www.clairevo.com"
+ ],
+ "trailer": null,
+ "short": {
+  "hook": "She Built a 50,000-User AI Tool for Wine Money",
+  "lines": [
+   {
+    "id": "S01",
+    "say": "Claire Vo didn't expect ChatPRD to become a real product. She said she just wanted to learn, and buy one glass of wine a week.",
+    "act": "dry, understated",
+    "facts": [
+     "C022",
+     "C098"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "3da5ae322e"
+   },
+   {
+    "id": "S02",
+    "say": "In late twenty twenty-three, she built the AI tool to draft planning documents, copying her busy day jobs.",
+    "act": "conversational, brisk",
+    "facts": [
+     "C022",
+     "C096",
+     "C104",
+     "C253"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "cd9a4ccf1d"
+   },
+   {
+    "id": "S03",
+    "say": "Zero outside investors.",
+    "act": "flat, short pause after",
+    "facts": [
+     "C076",
+     "C078"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "bee72db00f"
+   },
+   {
+    "id": "S04",
+    "say": "She says she worked every day, every weekend, and every holiday for eighteen months.",
+    "act": "slower, weighty",
+    "facts": [
+     "C100"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "f0c2a8ff63"
+   },
+   {
+    "id": "S05",
+    "say": "Customer demand kept growing until she went full-time.",
+    "act": "brighter, picking up",
+    "facts": [
+     "C102"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "140d3c95a5"
+   },
+   {
+    "id": "S06",
+    "say": "By May twenty twenty-six, she said she was the only full-time employee, with a tiny part-time team.",
+    "act": "measured, wry",
+    "facts": [
+     "C091"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "77ed7e10ca"
+   },
+   {
+    "id": "S07",
+    "say": "AI handles roughly seventy to eighty percent of support messages, she says.",
+    "act": "matter-of-fact",
+    "facts": [
+     "C093"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "357a653654"
+   },
+   {
+    "id": "S08",
+    "say": "Every day, she figures she talks to AI twenty times more than any single teammate.",
+    "act": "amused, light",
+    "facts": [
+     "C092"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "e14f2aa3fe"
+   },
+   {
+    "id": "S09",
+    "say": "That month, she said it had over fifty thousand users.",
+    "act": "even, landing the scale",
+    "facts": [
+     "C095"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "cf8e63ae8e"
+   },
+   {
+    "id": "S10",
+    "say": "She says it stays profitable. Not bad for wine money.",
+    "act": "deadpan, warm close",
+    "facts": [
+     "C077",
+     "C098"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "6906de74d2"
+   }
+  ]
+ },
+ "playbook_rules": [],
+ "owner_notes": {}
+}

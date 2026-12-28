@@ -1,42 +1,82 @@
 [
  {
-  "id": "A01",
-  "was": "Claire Vo did not write code late at night to start a venture-backed tech empire.",
-  "now": "Claire Vo didn't build ChatPRD expecting it to become a real product.",
+  "id": "A04",
+  "was": "In twenty twenty-six, fraudsters found a way to drain hers.",
+  "now": "And fraudsters found a way to drain hers.",
   "why": [
-   "did not write code late at night"
+   "In twenty twenty-six"
   ]
  },
  {
-  "id": "B02",
-  "was": "Every holiday, every evening, right alongside her high-pressure day job.",
-  "now": "Every holiday, every day, right alongside her busy day job.",
+  "id": "A05",
+  "was": "They farmed free trials, then resold discount codes meant for real customers.",
+  "now": "They farmed free trials and resold promo codes meant for real customers.",
   "why": [
-   "every evening"
+   "then"
   ]
  },
  {
-  "id": "B07",
-  "was": "She upgraded the mobile interface so users could generate documents on their phones while grabbing coffee.",
-  "now": "She upgraded the mobile user experience so people could make PRDs on the go.",
+  "id": "C15",
+  "was": "Then one helpful fix sent signups plunging.",
+  "now": "Then one helpful fix tanked new team creation.",
   "why": [
-   "while grabbing coffee"
+   "Then one helpful fix sent signups plunging."
   ]
  },
  {
-  "id": "D06",
-  "was": "Scammers wrapped her system into unlicensed relay channels, running custom workers around the clock to drain her API quota.",
-  "now": "Scammers wrapped her product in relays, running custom workers around the clock.",
+  "id": "D14",
+  "was": "That brought back something she hated: hiring.",
+  "now": "Still, that didn't mean she wanted a big team.",
   "why": [
-   "drain her API quota"
+   "That brought back something she hated: hiring"
   ]
  },
  {
-  "id": "D07",
-  "was": "Over the course of a year, token fraud drained tens of thousands of dollars directly out of her business revenue.",
-  "now": "Over the course of a year, token fraud cost her tens of thousands of dollars.",
+  "id": "F06",
+  "was": "Support was the first pile to shrink.",
+  "now": "You can see that right in customer support.",
   "why": [
-   "directly out of her business revenue"
+   "Support was the first pile to shrink."
+  ]
+ },
+ {
+  "id": "G03",
+  "was": "Without investor cash for ads, she built reach instead.",
+  "now": "So she built her own reach instead.",
+  "why": [
+   "Without investor cash for ads"
+  ]
+ },
+ {
+  "id": "H02",
+  "was": "ChatPRD brings money in through recurring subscriptions.",
+  "now": "She's the only employee, and she's the only owner.",
+  "why": [
+   "ChatPRD brings money in through recurring subscriptions."
+  ]
+ },
+ {
+  "id": "C15",
+  "was": "Then one helpful fix tanked new team creation.",
+  "now": "Plus, she shipped tons of bug fixes.",
+  "why": [
+   "one helpful fix tanked new team creation"
+  ]
+ },
+ {
+  "id": "G03",
+  "was": "So she built her own reach instead.",
+  "now": "She wanted more visibility for her product.",
+  "why": [
+   "she built her own reach instead"
+  ]
+ },
+ {
+  "id": "G03",
+  "was": "She wanted more visibility for her product.",
+  "now": "",
+  "why": [
+   "She wanted more visibility for her product"
   ]
  }
 ]

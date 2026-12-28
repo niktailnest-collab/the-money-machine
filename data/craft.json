@@ -1,0 +1,69 @@
+{
+ "scripts": [
+  {
+   "slug": "chatprd",
+   "on": "2026-12-28",
+   "by": "gemini:gemini-3.5-flash",
+   "first": {
+    "hook": 8.0,
+    "story": 8.0,
+    "clarity": 9.0,
+    "how": 8.0,
+    "business": 8.0,
+    "honesty": 9.0,
+    "voice": 8.0,
+    "own": 8.0,
+    "beginner": 6.0
+   },
+   "last": {
+    "hook": 8.0,
+    "story": 8.0,
+    "clarity": 8.0,
+    "how": 8.0,
+    "business": 8.0,
+    "honesty": 9.0,
+    "voice": 8.0,
+    "own": 8.0,
+    "beginner": 7.0
+   },
+   "passed": true,
+   "approach": "Opens on the costly fraud leak, then traces how a solo side project grew.",
+   "objections": [
+    "Line C15 repeats the bug fixes already mentioned in line C11. Cut C15 to keep the momentum going into the first year stats.",
+    "The narrative jumps quickly between the podcast, CXO.dev, and the How I AI plugin without clearly connecting how these auxiliary projects serve as top-of-funnel marketing for ChatPRD.",
+    "A viewer without any previous knowledge got lost here; explain it inside the story: A06: 'relay tools' - I don't know what this is or how it sneaks traffic.",
+    "A viewer without any previous knowledge got lost here; explain it inside the story: B03: 'LaunchDarkly', 'Color Health', 'Optimizely' - These are just names of companies I don't know, so it doesn't tell me much about her experience.; B07: 'Eisenhower four-sided box' - I don't know what this grid is,",
+    "A viewer without any previous knowledge got lost here; explain it inside the story: C07: 'Vercel' - I don't know what this web-hosting tool is.",
+    "A viewer without any previous knowledge got lost here; explain it inside the story: F04: 'AI agents' - The text says they pick up tasks, but I don't understand how a program can actually 'finish' work like a human would.; F10: 'OpenClaw' - I have no idea what this is.; F13: 'Codex' - I don't know wh",
+    "A viewer without any previous knowledge got lost here; explain it inside the story: G09: 'plugin publishing' - I don't understand what a plugin is in this context.",
+    "Takes time without giving anything: B14",
+    "Takes time without giving anything: C15",
+    "left out: The specific mechanics of how CXO.dev generates revenue or fits into her product ecosystem (Chapter 7).",
+    "The timeline of hiring is confusing because the Fourth of July incident is narrated before the May 2025 profits update. Reorder the sequence so the 2024 Fourth of July incident leads directly into hiring her first engineer before bringing in the May 2025 headcount growth.",
+    "A viewer without any previous knowledge got lost here; explain it inside the story: B06: LaunchDarkly is mentioned as a place where she worked as an executive, but it is never explained what that business actually does.",
+    "A viewer without any previous knowledge got lost here; explain it inside the story: G15: CXO.dev is introduced as a place where she helps teams put AI to work, but it is not explained what kind of product or business entity it is.",
+    "Takes time without giving anything: D14"
+   ],
+   "owner": "",
+   "lessons": []
+  }
+ ],
+ "lessons": [
+  {
+   "id": "L001",
+   "lesson": "Whenever you mention an unfamiliar company, tool, or framework, immediately explain what it actually does in plain words inside the story so a newcomer never has to guess.",
+   "aim": "beginner",
+   "because": "Eight beginner objections flagged unexplained tools, companies, and frameworks across the script.",
+   "status": "trial",
+   "since": "2026-12-28"
+  },
+  {
+   "id": "L002",
+   "lesson": "Review every beat after drafting and cut any line that repeats an earlier detail or pauses without advancing events or revealing new stakes.",
+   "aim": "story",
+   "because": "Three lines took time without giving anything and one line repeated earlier bug fixes.",
+   "status": "trial",
+   "since": "2026-12-28"
+  }
+ ]
+}

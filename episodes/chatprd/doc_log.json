@@ -1,0 +1,79 @@
+{
+ "problems": [],
+ "judge": {
+  "scores": {
+   "hook": 8.0,
+   "story": 8.0,
+   "clarity": 8.0,
+   "how": 8.0,
+   "business": 8.0,
+   "honesty": 9.0,
+   "voice": 8.0,
+   "own": 8.0,
+   "beginner": 7.0
+  },
+  "wrong": [],
+  "weak": [
+   {
+    "chapter": 5,
+    "why": "The timeline of hiring is confusing because the Fourth of July incident is narrated before the May 2025 profits update. Reorder the sequence so the 2024 Fourth of July incident leads directly into hiring her first engineer before bringing in the May 2025 headcount growth."
+   },
+   {
+    "chapter": 2,
+    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: B06: LaunchDarkly is mentioned as a place where she worked as an executive, but it is never explained what that business actually does."
+   },
+   {
+    "chapter": 7,
+    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: G15: CXO.dev is introduced as a place where she helps teams put AI to work, but it is not explained what kind of product or business entity it is."
+   },
+   {
+    "chapter": 4,
+    "why": "Takes time without giving anything: D14"
+   },
+   {
+    "chapter": 7,
+    "why": "Takes time without giving anything: G14"
+   }
+  ],
+  "missing": [],
+  "newcomer": {
+   "score": 7.0,
+   "lost": [
+    "B06: LaunchDarkly is mentioned as a place where she worked as an executive, but it is never explained what that business actually does.",
+    "G15: CXO.dev is introduced as a place where she helps teams put AI to work, but it is not explained what kind of product or business entity it is."
+   ],
+   "bored": [
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "G11"
+   ],
+   "retold": "Claire Vo created a digital helper tool on her weekends that unexpectedly attracted tens of thousands of users, leading her to leave her job and run it full-time. She manages the business without outside investor funding, relying heavily on automated AI helpers and a tiny group of contractors to handle operations.",
+   "money": "Customers pay to use the app, while Claire pays for computer processing costs, software services, and contractor payroll. The exact revenue and expense numbers are kept private, but she states that app profits cover all operating expenses without needing investor money.",
+   "by": "gemini:gemini-3.5-flash"
+  },
+  "lost": 2,
+  "by": "gemini:gemini-3.5-flash",
+  "ok": true
+ },
+ "short": {
+  "ok": false,
+  "score": 7.5,
+  "scores": {
+   "clear": 8.0,
+   "complete": 7.0,
+   "worth": 7.0,
+   "told": 8.0
+  },
+  "problems": [
+   "it holds something back: How much revenue or profit the business actually makes, even though the story opens and closes on the 'wine money' hook.",
+   "not explained: What 'PRD' in ChatPRD stands for; What 'copying her busy day jobs' actually looked like in practice; How she attracted 50,000 users with zero investors and a tiny team",
+   "what would help most: Briefly explain what a PRD is in plain terms and include a real pricing or revenue number to pay off the 'wine money' comparison."
+  ],
+  "learned": "One full-time founder can support over 50,000 users profitably by letting AI handle 70 to 80 percent of customer support messages.",
+  "by": "gemini:gemini-4-hydrogen"
+ },
+ "words": 1482
+}
