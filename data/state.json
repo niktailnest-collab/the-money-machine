@@ -577,7 +577,8 @@
     "2026-12-27T17:45:06Z doc_write",
     "2026-12-27T17:51:26Z waiting_retry",
     "2026-12-27T18:21:43Z doc_write",
-    "2026-12-27T18:52:13Z waiting_retry"
+    "2026-12-27T18:52:13Z waiting_retry",
+    "2026-12-28T00:21:04Z doc_write"
    ],
    "topic_urls": [
     "https://podcasts.apple.com/us/podcast/how-i-fight-token-fraud-as-a-solo-founder/id1809663079?i=1000802264251",
@@ -587,9 +588,9 @@
     "https://theempiremagazine.com/chatprd-claire-vo-ai-agents",
     "https://solofounders.com/people/claire-vo"
    ],
-   "step": "waiting_retry",
-   "since": "2026-12-27T18:52:13Z",
-   "run": null,
+   "step": "doc_write",
+   "since": "2026-12-28T00:21:04Z",
+   "run": 52194243930,
    "waiting": null,
    "deepened": true,
    "fails": 1,
@@ -598,9 +599,7 @@
    "look": "story",
    "script_since": "2026-12-27T09:19:52Z",
    "quota_waits": 3,
-   "quota_told": true,
-   "retry_at": "2026-12-28T00:20:00Z",
-   "retry_step": "doc_write"
+   "quota_told": true
   }
  },
  "offset": 49724904,
