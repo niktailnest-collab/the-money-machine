@@ -282,9 +282,14 @@ def test_a_flat_draft_is_planned_anew_once_by_the_best_writer(monkeypatch):
     assert not W.renew(flat)
 
 
-def test_a_short_leaves_the_writers_questions_to_a_film():
+def test_a_short_leaves_the_writers_questions_to_a_film(monkeypatch):
     from studio import conductor as C
     st = dict(videos=dict(a=dict(step="waiting_retry", retry_step="doc_write", kind="doc_short"), b=dict(step="waiting_retry", retry_step="doc_write")))
+    assert C.film_needs_pen(st)
+    monkeypatch.setattr(C, "NOW", "2026-12-28T10:30:00Z")
+    st["videos"]["b"] = dict(step="waiting_retry", retry_step="doc_prepare", retry_at="2026-12-29T08:06:00Z")
+    assert not C.film_needs_pen(st)  # (the film waits until tomorrow: today's questions are free)
+    monkeypatch.setattr(C, "NOW", "2026-12-29T08:07:00Z")
     assert C.film_needs_pen(st)
     st["videos"]["b"] = dict(step="film_review")
     assert not C.film_needs_pen(st)

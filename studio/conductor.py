@@ -1369,8 +1369,14 @@ AI_STEPS = ("research", "write", "judge", "thumb_plan", "doc_write")
 
 
 def film_needs_pen(st):
-    """Is a film's script being written, or waiting for the writers' allowance?"""
-    return any("doc_write" in (x.get("step"), x.get("retry_step") if x.get("step") == "waiting_retry" else None) and x.get("kind") != "doc_short" for x in st["videos"].values())
+    """Is a film's script being written, or waiting for the writers' allowance? Or is it being recorded and cut (its shot plan takes about four
+    of the same questions), or about to be within two hours?"""
+    soon = (datetime.datetime.strptime(NOW[:19], "%Y-%m-%dT%H:%M:%S") + datetime.timedelta(hours=2)).isoformat() + "Z"
+    for x in st["videos"].values():
+        step = x.get("retry_step") if x.get("step") == "waiting_retry" else x.get("step")
+        if x.get("kind") != "doc_short" and (step == "doc_write" or (step in ("doc_prepare", "doc_paint", "doc_cut") and (x["step"] != "waiting_retry" or str(x.get("retry_at") or "") <= soon))):
+            return True
+    return False
 
 
 def ai_step_running(st, me):
