@@ -244,7 +244,7 @@
    "name": "Jake Van Clief",
    "product": "ICM Architect Folder / Ace Surfaces Brand Agent",
    "kind": "doc_short",
-   "title": "The $400/Hour AI Setup Made of Plain Folders",
+   "title": "What a six-month AI team missed",
    "history": [
     "2026-12-19T17:31:16Z research",
     "2026-12-19T17:43:39Z research",
@@ -266,14 +266,15 @@
     "2026-12-27T10:09:02Z doc_write",
     "2026-12-27T10:35:31Z waiting_retry",
     "2026-12-28T09:59:38Z doc_write",
-    "2026-12-28T10:34:32Z doc_write"
+    "2026-12-28T10:34:32Z doc_write",
+    "2026-12-28T10:42:49Z stopped"
    ],
-   "step": "doc_write",
-   "since": "2026-12-28T10:34:32Z",
-   "run": 52276930608,
+   "step": "stopped",
+   "since": "2026-12-28T10:42:49Z",
+   "run": null,
    "deepened": true,
    "tried_short": true,
-   "note": "too thin for a film, made as a Short of its own",
+   "note": "script quality bar not met after 3 rewrites: the Short doesn't stand on its own yet: clear only 5 of 10; complete only 3 of 10; worth only 3 of 10; told only 4 of 10",
    "notes": "",
    "look": "story",
    "waiting": null,
@@ -285,7 +286,7 @@
    ],
    "script_since": "2026-12-26T22:52:34Z",
    "fails": 0,
-   "auto_rewrites": 2
+   "auto_rewrites": 3
   },
   "polsia": {
    "name": "Ben Cera",
