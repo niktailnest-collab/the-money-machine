@@ -1,12 +1,12 @@
 {
  "slug": "icm-architect-folder-ace-surfaces-brand-",
- "title": "The $400/Hour AI Setup Made of Plain Folders",
+ "title": "What a six-month AI team missed",
  "film": "icm-architect-folder-ace-surfaces-brand-",
  "subject": "Jake Van Clief / ICM Architect Folder / Ace Surfaces Brand Agent",
  "kind": "doc_short",
  "style": "documentary",
  "recipe": {
-  "structure": "Explaining the simple setup, then showing where it broke.",
+  "structure": "A direct breakdown of a high-stakes consulting fix.",
   "voice_of_story": "narrator",
   "look": "one_place_one_light",
   "chapter_style": "statement",
@@ -21,165 +21,85 @@
  "shots": {},
  "lines": [],
  "beats": [],
- "promise": "Jake Van Clief runs his AI business out of plain folders and text notes that drew thousands of stars, yet still broke down in practice.",
+ "promise": "A consulting firm lost clients by building faster chatbots, so Jake Van Clief showed them that process redesign matters more than chatbot speed.",
  "main_question": "",
  "label": "Real story, public sources",
  "recap": [],
  "disclaimer": "Scenes with people are illustrations and never show the real people. Figures are as reported on the date shown. Not financial advice.",
  "sources": [
+  "https://jakevanclief.substack.com/p/the-300-question",
   "https://jakevanclief.substack.com/about",
-  "https://jakevanclief.com/interpretable-context-methodology",
-  "https://jakevanclief.com/icm-architect",
-  "https://jakevanclief.com/icm-folder-structure",
-  "https://jakevanclief.com/ai-second-brain",
-  "https://jakevanclief.com/claude-md-file",
-  "https://jakevanclief.com/claude-skill-creator",
   "https://jakevanclief.com/who-is-jake-van-clief"
  ],
  "trailer": null,
  "short": {
-  "hook": "The $400/Hour AI Setup Made of Plain Folders",
+  "hook": "What a six-month AI team missed",
   "lines": [
    {
     "id": "S01",
-    "say": "Jake Van Clief teaches AI for four hundred dollars an hour. He says his setup isn't software.",
-    "act": "matter-of-fact, brisk",
+    "say": "A consulting firm spent six months building faster chatbots, but lost three major clients anyway.",
+    "act": "dry, direct",
     "facts": [
-     "C001",
-     "C083"
+     "C005",
+     "C036"
     ],
     "show": {
      "do": "desk"
     },
-    "checked": "cd9b45b5bb"
+    "checked": "860cee234c"
    },
    {
     "id": "S02",
-    "say": "It's Interpretable Context Methodology: plain text files sorted so an AI reads the right one first.",
-    "act": "dry, lightly amused",
+    "say": "They paid Jake Van Clief, a Marine veteran who charges four hundred dollars an hour, to explain what they missed.",
+    "act": "calm, matter-of-fact",
     "facts": [
-     "C059",
-     "C078"
+     "C001",
+     "C002",
+     "C031"
     ],
     "show": {
      "do": "desk"
     },
-    "checked": "c8911a59b0"
+    "checked": "f92d8788bf"
    },
    {
     "id": "S03",
-    "say": "Four folders: clients, offers, sops, and archive.",
-    "act": "clipped, steady",
+    "say": "Their team had concentrated on chatbot speed, skipping the top level of capability: redesigning the underlying process.",
+    "act": "sharp",
     "facts": [
-     "C045"
+     "C002",
+     "C006",
+     "C036"
     ],
     "show": {
      "do": "desk"
     },
-    "checked": "2eb87a3997"
+    "checked": "4266f117bd"
    },
    {
     "id": "S04",
-    "say": "Each client folder holds what they bought, what was promised, and the last conversation.",
-    "act": "clear, unhurried",
+    "say": "To demonstrate the pricing differences, Jake built a basic HTML calculator with under three hundred lines of code.",
+    "act": "quiet, steady",
     "facts": [
-     "C046"
+     "C003"
     ],
     "show": {
      "do": "desk"
     },
-    "checked": "2d3e4ea4f9"
+    "checked": "db731f7283"
    },
    {
     "id": "S05",
-    "say": "One note, Context.md, lists current work.",
-    "act": "quick, conversational",
+    "say": "He charges high fees because knowing which questions to ask makes million-dollar differences, not just making bots faster.",
+    "act": "grounded, concluding",
     "facts": [
-     "C044"
+     "C004",
+     "C036"
     ],
     "show": {
      "do": "desk"
     },
-    "checked": "44099e7263"
-   },
-   {
-    "id": "S06",
-    "say": "Another, CLAUDE.md, starts at eleven lines. It tells the AI which folder to open first.",
-    "act": "pointed, measured",
-    "facts": [
-     "C017",
-     "C043",
-     "C085",
-     "C086",
-     "C087"
-    ],
-    "show": {
-     "do": "desk"
-    },
-    "checked": "779b0b0cc9"
-   },
-   {
-    "id": "S07",
-    "say": "In July twenty twenty-six, he put a free folder builder on GitHub, a public code site.",
-    "act": "brighter, moving forward",
-    "facts": [
-     "C055",
-     "C058",
-     "C077",
-     "C079"
-    ],
-    "show": {
-     "do": "desk"
-    },
-    "checked": "1213bbf29a"
-   },
-   {
-    "id": "S08",
-    "say": "On December seventh, it topped GitHub's popular list, with nearly nine thousand bookmarks, called stars.",
-    "act": "impressed, slightly wry",
-    "facts": [
-     "C029",
-     "C056",
-     "C057"
-    ],
-    "show": {
-     "do": "desk"
-    },
-    "checked": "174a61237d"
-   },
-   {
-    "id": "S09",
-    "say": "Still, folders break too.",
-    "act": "quiet, turning",
-    "facts": [],
-    "show": {
-     "do": "desk"
-    },
-    "checked": "9fbf0ec829"
-   },
-   {
-    "id": "S10",
-    "say": "When his CLAUDE.md passed a hundred and forty lines, his AI got slower and vaguer.",
-    "act": "flat, deadpan",
-    "facts": [
-     "C024"
-    ],
-    "show": {
-     "do": "desk"
-    },
-    "checked": "9fe4713373"
-   },
-   {
-    "id": "S11",
-    "say": "And when he audited his businesses, two files told opposite stories.",
-    "act": "dry, landing softly",
-    "facts": [
-     "C008"
-    ],
-    "show": {
-     "do": "desk"
-    },
-    "checked": "440198e2b6"
+    "checked": "197b1998ed"
    }
   ]
  },

@@ -1,25 +1,29 @@
 {
  "problems": [
-  "the Short doesn't stand on its own yet: complete only 5 of 10; it holds something back: What is actually written in the eleven-line CLAUDE.md file, and how he fixes the system when it gets too long or files contradict each other.; not explained: sops; Context.md and CLAUDE.md (what .md means and why it is named CLAUDE); How an AI actually"
+  "the Short doesn't stand on its own yet: clear only 5 of 10; complete only 3 of 10; worth only 3 of 10; told only 4 of 10"
  ],
  "judge": null,
  "short": {
   "ok": false,
-  "score": 6.5,
+  "score": 3.8,
   "scores": {
-   "clear": 7.0,
-   "complete": 5.0,
-   "worth": 7.0,
-   "told": 7.0
+   "clear": 5.0,
+   "complete": 3.0,
+   "worth": 3.0,
+   "told": 4.0
   },
   "problems": [
-   "complete only 5 of 10",
-   "it holds something back: What is actually written in the eleven-line CLAUDE.md file, and how he fixes the system when it gets too long or files contradict each other.",
-   "not explained: sops; Context.md and CLAUDE.md (what .md means and why it is named CLAUDE); How an AI actually reads folders on a computer if there is no software involved; What goes inside the offers, sops, and arch",
-   "what would help most: Briefly explain what CLAUDE.md and sops are and add one closing line on how he keeps the files short and conflict-free."
+   "clear only 5 of 10",
+   "complete only 3 of 10",
+   "worth only 3 of 10",
+   "told only 4 of 10",
+   "it holds something back: What the HTML calculator actually calculated, what the 'pricing differences' were, and what specific questions or process redesign made a million-dollar differe",
+   "it feels like an advert for something else",
+   "not explained: the top level of capability; demonstrate the pricing differences; how a basic HTML calculator relates to chatbot speed or process redesign; which questions make million-dollar differences",
+   "what would help most: Give a concrete example of the broken process, what the calculator actually showed, and how redesigning the process fixed it."
   ],
-  "learned": "You can organize an AI's context using just four plain text folders and a short starting note telling it where to look first, as long as you keep that note brief and the files consistent.",
+  "learned": "Making an AI tool faster won't keep clients if you don't redesign the underlying process it sits inside.",
   "by": "gemini:gemini-4-hydrogen"
  },
- "words": 136
+ "words": 88
 }
