@@ -40,7 +40,7 @@ Newest videos
 Biggest proportion of watch time
 Video metadata (including titles, thumbnails, and descriptions)
 Channel’s “About” section
-The above are just examples of content our reviewers may assess. Note that our reviewers can, and may check other parts of your channel to see whether it fully meets our policies.
+The above are just examples of content our reviewers may assess. Note that our reviewers can, and may check other parts of your channel to see whether it fully meets our policies. The review process for the YouTube Partner Program typically takes about one month, though high application volumes or the need for more in-depth evaluation can cause delays. During this time, avoid deleting videos or making major changes to your metadata or account settings. You can monitor your application status in the "Earn" tab of YouTube Studio.
 Follow the YouTube Community Guidelines
 These guidelines help keep YouTube a great community for viewers, creators, and advertisers. Anyone on YouTube needs to follow our Community Guidelines, and any content you post must follow all our
 Community Guidelines
@@ -187,6 +187,7 @@ We may withhold or adjust any of your earnings associated with violations of the
 charge back
 associated earnings against any AdSense for YouTube balance that has not yet been disbursed or offset such amounts against future earnings payable to you.
 For any such violations, we need some time to investigate whether the earnings need to be withheld, adjusted, or offset. This may result in payment delays of up to 90 days or until we’ve resolved any third-party rights disputes.
+Note that engagement metrics and revenue reporting also have standard processing times. YouTube Analytics reports generally finalize within 24–72 hours, while the "Earn" tab can take up to a week to update. Finalized revenue typically appears between the 7th and 12th of the following month, and may differ from estimates due to tax requirements or deductions for invalid traffic. For current activity, you can use the "Realtime" card in YouTube Analytics.
 Examples of violations where we might need to withhold or adjust your earnings include (but aren’t limited to) instances of:
 Invalid traffic
 on your content
@@ -209,7 +210,7 @@ Understand your Content tab & manage notices on your video content
 Suspend your participation in the YouTube Partner Program
 Violation of our YouTube channel monetization policies may result in monetization being suspended or permanently disabled on all or any of your accounts. If it’s determined that your channel is no longer eligible for monetization, your channel may lose access to all monetization tools, features, and Modules associated with the YouTube Partner Program. You may also choose to opt out of specific monetization Modules at any time by contacting Creator Support.
 Data retention
-If your monetization agreement with YouTube is terminated, you still can request your YouTube Analytics data from the time you were in the program by contacting Creator Support.
+If your monetization agreement with YouTube is terminated, you still can request your YouTube Insights data from the time you were in the program by contacting Creator Support.
 For more information about suspensions, including troubleshooting tips and details about how to reapply to join the program, see:
 Monetization is disabled for my channel
 Suspend or even terminate your YouTube channel
@@ -227,7 +228,7 @@ YouTube Partner Program
 Whether you're facing a specific problem or you want to find out how to get the most out of YouTube as a creator, we're here to help you:
 Optimize how you use YouTube
 Understand how to get the best out of our
-Analytics tools
+Insights tools
 Get tips on technical or service aspects of YouTube
 Find out how to navigate policy and copyright guidelines
 Get answers on account and channel management questions
