@@ -12,6 +12,7 @@ import difflib
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -31,7 +32,8 @@ MANNER = ("A real person talking to a good friend, not performing. Full normal s
 TAKE_WORDS = 300      # about two minutes: long enough to be one performance, short enough to stay good
 SR = 24000
 NARRATOR_HZ = 139.5   # where this narrator's voice sits (the sample the owner heard, 25 Dec 2026): the same in every film
-PITCH_OFF = 1.8       # semitones a take may sit away from it
+PITCH_OFF = 3.6       # semitones a take may sit away from it: up to here it is brought back gently (steady), further away it is recorded again
+STEADY_TO = 1.0       # (28 Dec 2026: half of the day's ten recordings went on takes that were only a little low)
 LEAD_CHAPTER = .85    # a breath between chapters
 
 
@@ -117,6 +119,26 @@ def pitch(x):
         if a[k] > .45 * a[0]:
             o.append(SR / k)
     return float(np.median(o)) if o else 0.0
+
+
+def steady(x, hz, ref, most=2.5):
+    """A take that sits a little low or high is moved towards the narrator's own pitch: same length, same voice colour (formants kept).
+    Every take ends close to the others, so the voice doesn't change from chapter to chapter."""
+    off = 12 * np.log2(hz / ref) if hz and ref else 0
+    move = -np.sign(off) * min(most, abs(off) - STEADY_TO)
+    if abs(off) <= STEADY_TO + .3:
+        return x
+    try:
+        r = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", f"rubberband=pitch={2 ** (move / 12):.5f}:formant=preserved:pitchq=quality",
+                            "-f", "f32le", "-ar", str(SR), "-ac", "1", "-"], input=np.asarray(x, "<f4").tobytes(), capture_output=True, timeout=600)
+        y = np.frombuffer(r.stdout, "<f4").astype(float)
+        if r.returncode or abs(len(y) - len(x)) > .05 * SR:
+            raise RuntimeError(r.stderr.decode("utf-8", "replace")[-160:] or f"{len(y)} samples instead of {len(x)}")
+    except (OSError, RuntimeError, subprocess.SubprocessError) as e:
+        print(f"[voice] pitch left as recorded: {type(e).__name__} {e}", flush=True)
+        return x
+    print(f"[voice] pitch moved by {move:+.1f} semitones ({hz:.0f} -> {pitch(y):.0f} Hz)", flush=True)
+    return np.pad(y, (0, max(0, len(x) - len(y))))[:len(x)]
 
 
 def quiet(x):
@@ -280,6 +302,7 @@ def build(takes, starts, model, out, earlier, ref, name):
     y, T, notes = np.zeros(int(.02 * SR)), [], []
     for lines in takes:
         b = record(lines, model, out, earlier, ref)
+        b["x"] = steady(b["x"], b["hz"], ref)
         if b["fail"] > 1:
             notes.append(f"a take of {lines[0]['id']} to {lines[-1]['id']} isn't perfect (words {b['ratio']:.2f}, missing {b['gone'][:2]}, pitch {b['off']:.1f} semitones off)")
         q = quiet(b["x"])
