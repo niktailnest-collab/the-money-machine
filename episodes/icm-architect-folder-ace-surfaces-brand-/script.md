@@ -1,10 +1,15 @@
-# Why plain text folders stopped an AI from going vague
+# The $400/Hour AI Setup Made of Plain Folders
 
 ## The Short
 
-When Jake Van Clief ran his business from one folder, his AI got slower and vaguer once its main note passed one hundred forty lines.  
-So he created ICM, short for Interpretable Context Methodology—a way to organize text files rather than installing new software.  
-An AI reading tool like Claude Code opens the folder in VS Code, checking a map file named CLAUDE.md first.  
-Beside it sits Context.md, a desk file telling the AI what is being worked on right now.  
-Skipping that desk file lets old notes pile up until the setup rots by week three.  
-On December seventh, twenty twenty-six, his free folder-designing skill topped GitHub's trending list with twelve hundred ninety-two stars in one day.  
+Jake Van Clief teaches AI for four hundred dollars an hour. He says his setup isn't software.  
+It's Interpretable Context Methodology: plain text files sorted so an AI reads the right one first.  
+Four folders: clients, offers, sops, and archive.  
+Each client folder holds what they bought, what was promised, and the last conversation.  
+One note, Context.md, lists current work.  
+Another, CLAUDE.md, starts at eleven lines. It tells the AI which folder to open first.  
+In July twenty twenty-six, he put a free folder builder on GitHub, a public code site.  
+On December seventh, it topped GitHub's popular list, with nearly nine thousand bookmarks, called stars.  
+Still, folders break too.  
+When his CLAUDE.md passed a hundred and forty lines, his AI got slower and vaguer.  
+And when he audited his businesses, two files told opposite stories.  

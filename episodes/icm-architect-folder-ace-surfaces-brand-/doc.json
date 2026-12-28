@@ -4,129 +4,192 @@
  "name": "Jake Van Clief",
  "product": "ICM Architect Folder / Ace Surfaces Brand Agent",
  "product_url": "https://jakevanclief.com/",
- "home": "https://github.com/RinDig",
- "title": "Why plain text folders stopped an AI from going vague",
+ "home": "https://jakevanclief.com/",
+ "title": "The $400/Hour AI Setup Made of Plain Folders",
  "question": "",
- "promise": "How Jake Van Clief fixed AI vagueness by organizing text files in plain folders.",
+ "promise": "Jake Van Clief runs his AI business out of plain folders and text notes that drew thousands of stars, yet still broke down in practice.",
  "recap": [],
- "approach": "A direct story explaining how the folder method works.",
- "founder": "a tall man in his thirties with short hair and casual clothes",
+ "approach": "Explaining the simple setup, then showing where it broke.",
+ "founder": "A man in his late thirties, short hair, plain dark t-shirt",
  "look": "oak",
  "chapters": [],
  "short": {
-  "hook": "Why plain text folders stopped an AI from going vague",
-  "idea": "How Jake Van Clief fixed AI vagueness by organizing text files in plain folders.",
-  "approach": "A direct story explaining how the folder method works.",
+  "hook": "The $400/Hour AI Setup Made of Plain Folders",
+  "idea": "Jake Van Clief runs his AI business out of plain folders and text notes that drew thousands of stars, yet still broke down in practice.",
+  "approach": "Explaining the simple setup, then showing where it broke.",
   "lines": [
    {
     "id": "S01",
-    "say": "When Jake Van Clief ran his business from one folder, his AI got slower and vaguer once its main note passed one hundred forty lines.",
-    "act": "direct, grounded",
+    "say": "Jake Van Clief teaches AI for four hundred dollars an hour. He says his setup isn't software.",
+    "act": "matter-of-fact, brisk",
     "facts": [
-     "C025",
-     "C024"
-    ],
-    "show": {
-     "do": "desk"
-    },
-    "checked": "47f73ab906"
-   },
-   {
-    "id": "S02",
-    "say": "So he created ICM, short for Interpretable Context Methodology—a way to organize text files rather than installing new software.",
-    "act": "clear, explaining",
-    "facts": [
-     "C059",
-     "C078",
+     "C001",
      "C083"
     ],
     "show": {
      "do": "desk"
     },
-    "checked": "833ceae29b"
+    "checked": "cd9b45b5bb"
    },
    {
-    "id": "S03",
-    "say": "An AI reading tool like Claude Code opens the folder in VS Code, checking a map file named CLAUDE.md first.",
-    "act": "steady, exact",
+    "id": "S02",
+    "say": "It's Interpretable Context Methodology: plain text files sorted so an AI reads the right one first.",
+    "act": "dry, lightly amused",
     "facts": [
-     "C086",
-     "C011",
-     "C043"
+     "C059",
+     "C078"
     ],
     "show": {
      "do": "desk"
     },
-    "checked": "e7ecc096ba"
+    "checked": "c8911a59b0"
+   },
+   {
+    "id": "S03",
+    "say": "Four folders: clients, offers, sops, and archive.",
+    "act": "clipped, steady",
+    "facts": [
+     "C045"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "2eb87a3997"
    },
    {
     "id": "S04",
-    "say": "Beside it sits Context.md, a desk file telling the AI what is being worked on right now.",
-    "act": "informative",
+    "say": "Each client folder holds what they bought, what was promised, and the last conversation.",
+    "act": "clear, unhurried",
+    "facts": [
+     "C046"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "2d3e4ea4f9"
+   },
+   {
+    "id": "S05",
+    "say": "One note, Context.md, lists current work.",
+    "act": "quick, conversational",
     "facts": [
      "C044"
     ],
     "show": {
      "do": "desk"
     },
-    "checked": "7ac06b5210"
-   },
-   {
-    "id": "S05",
-    "say": "Skipping that desk file lets old notes pile up until the setup rots by week three.",
-    "act": "dry warning",
-    "facts": [
-     "C047"
-    ],
-    "show": {
-     "do": "desk"
-    },
-    "checked": "afd4d26fcb"
+    "checked": "44099e7263"
    },
    {
     "id": "S06",
-    "say": "On December seventh, twenty twenty-six, his free folder-designing skill topped GitHub's trending list with twelve hundred ninety-two stars in one day.",
-    "act": "concluding, matter-of-fact",
+    "say": "Another, CLAUDE.md, starts at eleven lines. It tells the AI which folder to open first.",
+    "act": "pointed, measured",
     "facts": [
-     "C056",
-     "C058",
-     "C077"
+     "C017",
+     "C043",
+     "C085",
+     "C086",
+     "C087"
     ],
     "show": {
      "do": "desk"
     },
-    "checked": "5e998de94d"
+    "checked": "779b0b0cc9"
+   },
+   {
+    "id": "S07",
+    "say": "In July twenty twenty-six, he put a free folder builder on GitHub, a public code site.",
+    "act": "brighter, moving forward",
+    "facts": [
+     "C055",
+     "C058",
+     "C077",
+     "C079"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "1213bbf29a"
+   },
+   {
+    "id": "S08",
+    "say": "On December seventh, it topped GitHub's popular list, with nearly nine thousand bookmarks, called stars.",
+    "act": "impressed, slightly wry",
+    "facts": [
+     "C029",
+     "C056",
+     "C057"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "174a61237d"
+   },
+   {
+    "id": "S09",
+    "say": "Still, folders break too.",
+    "act": "quiet, turning",
+    "facts": [],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "9fbf0ec829"
+   },
+   {
+    "id": "S10",
+    "say": "When his CLAUDE.md passed a hundred and forty lines, his AI got slower and vaguer.",
+    "act": "flat, deadpan",
+    "facts": [
+     "C024"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "9fe4713373"
+   },
+   {
+    "id": "S11",
+    "say": "And when he audited his businesses, two files told opposite stories.",
+    "act": "dry, landing softly",
+    "facts": [
+     "C008"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "440198e2b6"
    }
   ],
   "stranger": {
    "ok": false,
-   "score": 8.0,
+   "score": 6.5,
    "scores": {
-    "clear": 8.0,
-    "complete": 9.0,
+    "clear": 7.0,
+    "complete": 5.0,
     "worth": 7.0,
-    "told": 8.0
+    "told": 7.0
    },
    "problems": [
-    "it holds something back: The specific structure or content of the 'map file' (CLAUDE.md) beyond its name, and what exactly 'rotting' looks like in practice.",
-    "it feels like an advert for something else",
-    "not explained: Interpretable Context Methodology (ICM) is introduced but not defined in detail; VS Code is mentioned as the environment but the connection to the file structure is assumed; GitHub trending list for a",
-    "what would help most: Show a quick visual of the folder structure or the actual content of the CLAUDE.md file to make the abstract 'map' concept concrete."
+    "complete only 5 of 10",
+    "it holds something back: What is actually written in the eleven-line CLAUDE.md file, and how he fixes the system when it gets too long or files contradict each other.",
+    "not explained: sops; Context.md and CLAUDE.md (what .md means and why it is named CLAUDE); How an AI actually reads folders on a computer if there is no software involved; What goes inside the offers, sops, and arch",
+    "what would help most: Briefly explain what CLAUDE.md and sops are and add one closing line on how he keeps the files short and conflict-free."
    ],
-   "learned": "Keeping an AI's context under 140 lines in a single file prevents it from becoming slow and vague; you need a 'map' file and a 'current task' file to manage this.",
-   "by": "groq:qwen/qwen3.8-27b"
+   "learned": "You can organize an AI's context using just four plain text folders and a short starting note telling it where to look first, as long as you keep that note brief and the files consistent.",
+   "by": "gemini:gemini-4-hydrogen"
   }
  },
  "thumbs": [],
  "sources": [
-  "https://jakevanclief.com",
-  "https://jakevanclief.com/claude-md-file",
-  "https://jakevanclief.com/icm-architect",
+  "https://jakevanclief.substack.com/about",
   "https://jakevanclief.com/interpretable-context-methodology",
-  "https://jakevanclief.com/ai-command-center",
+  "https://jakevanclief.com/icm-architect",
   "https://jakevanclief.com/icm-folder-structure",
-  "https://jakevanclief.com/claude-skill-creator"
+  "https://jakevanclief.com/ai-second-brain",
+  "https://jakevanclief.com/claude-md-file",
+  "https://jakevanclief.com/claude-skill-creator",
+  "https://jakevanclief.com/who-is-jake-van-clief"
  ],
  "playbook_rules": [],
- "written": "2026-12-27"
+ "written": "2026-12-28"
 }

@@ -1,12 +1,12 @@
 {
  "slug": "icm-architect-folder-ace-surfaces-brand-",
- "title": "Why plain text folders stopped an AI from going vague",
+ "title": "The $400/Hour AI Setup Made of Plain Folders",
  "film": "icm-architect-folder-ace-surfaces-brand-",
  "subject": "Jake Van Clief / ICM Architect Folder / Ace Surfaces Brand Agent",
  "kind": "doc_short",
  "style": "documentary",
  "recipe": {
-  "structure": "A direct story explaining how the folder method works.",
+  "structure": "Explaining the simple setup, then showing where it broke.",
   "voice_of_story": "narrator",
   "look": "one_place_one_light",
   "chapter_style": "statement",
@@ -21,102 +21,165 @@
  "shots": {},
  "lines": [],
  "beats": [],
- "promise": "How Jake Van Clief fixed AI vagueness by organizing text files in plain folders.",
+ "promise": "Jake Van Clief runs his AI business out of plain folders and text notes that drew thousands of stars, yet still broke down in practice.",
  "main_question": "",
  "label": "Real story, public sources",
  "recap": [],
  "disclaimer": "Scenes with people are illustrations and never show the real people. Figures are as reported on the date shown. Not financial advice.",
  "sources": [
-  "https://jakevanclief.com",
-  "https://jakevanclief.com/claude-md-file",
-  "https://jakevanclief.com/icm-architect",
+  "https://jakevanclief.substack.com/about",
   "https://jakevanclief.com/interpretable-context-methodology",
-  "https://jakevanclief.com/ai-command-center",
+  "https://jakevanclief.com/icm-architect",
   "https://jakevanclief.com/icm-folder-structure",
-  "https://jakevanclief.com/claude-skill-creator"
+  "https://jakevanclief.com/ai-second-brain",
+  "https://jakevanclief.com/claude-md-file",
+  "https://jakevanclief.com/claude-skill-creator",
+  "https://jakevanclief.com/who-is-jake-van-clief"
  ],
  "trailer": null,
  "short": {
-  "hook": "Why plain text folders stopped an AI from going vague",
+  "hook": "The $400/Hour AI Setup Made of Plain Folders",
   "lines": [
    {
     "id": "S01",
-    "say": "When Jake Van Clief ran his business from one folder, his AI got slower and vaguer once its main note passed one hundred forty lines.",
-    "act": "direct, grounded",
+    "say": "Jake Van Clief teaches AI for four hundred dollars an hour. He says his setup isn't software.",
+    "act": "matter-of-fact, brisk",
     "facts": [
-     "C025",
-     "C024"
-    ],
-    "show": {
-     "do": "desk"
-    },
-    "checked": "47f73ab906"
-   },
-   {
-    "id": "S02",
-    "say": "So he created ICM, short for Interpretable Context Methodology—a way to organize text files rather than installing new software.",
-    "act": "clear, explaining",
-    "facts": [
-     "C059",
-     "C078",
+     "C001",
      "C083"
     ],
     "show": {
      "do": "desk"
     },
-    "checked": "833ceae29b"
+    "checked": "cd9b45b5bb"
    },
    {
-    "id": "S03",
-    "say": "An AI reading tool like Claude Code opens the folder in VS Code, checking a map file named CLAUDE.md first.",
-    "act": "steady, exact",
+    "id": "S02",
+    "say": "It's Interpretable Context Methodology: plain text files sorted so an AI reads the right one first.",
+    "act": "dry, lightly amused",
     "facts": [
-     "C086",
-     "C011",
-     "C043"
+     "C059",
+     "C078"
     ],
     "show": {
      "do": "desk"
     },
-    "checked": "e7ecc096ba"
+    "checked": "c8911a59b0"
+   },
+   {
+    "id": "S03",
+    "say": "Four folders: clients, offers, sops, and archive.",
+    "act": "clipped, steady",
+    "facts": [
+     "C045"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "2eb87a3997"
    },
    {
     "id": "S04",
-    "say": "Beside it sits Context.md, a desk file telling the AI what is being worked on right now.",
-    "act": "informative",
+    "say": "Each client folder holds what they bought, what was promised, and the last conversation.",
+    "act": "clear, unhurried",
+    "facts": [
+     "C046"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "2d3e4ea4f9"
+   },
+   {
+    "id": "S05",
+    "say": "One note, Context.md, lists current work.",
+    "act": "quick, conversational",
     "facts": [
      "C044"
     ],
     "show": {
      "do": "desk"
     },
-    "checked": "7ac06b5210"
-   },
-   {
-    "id": "S05",
-    "say": "Skipping that desk file lets old notes pile up until the setup rots by week three.",
-    "act": "dry warning",
-    "facts": [
-     "C047"
-    ],
-    "show": {
-     "do": "desk"
-    },
-    "checked": "afd4d26fcb"
+    "checked": "44099e7263"
    },
    {
     "id": "S06",
-    "say": "On December seventh, twenty twenty-six, his free folder-designing skill topped GitHub's trending list with twelve hundred ninety-two stars in one day.",
-    "act": "concluding, matter-of-fact",
+    "say": "Another, CLAUDE.md, starts at eleven lines. It tells the AI which folder to open first.",
+    "act": "pointed, measured",
     "facts": [
-     "C056",
-     "C058",
-     "C077"
+     "C017",
+     "C043",
+     "C085",
+     "C086",
+     "C087"
     ],
     "show": {
      "do": "desk"
     },
-    "checked": "5e998de94d"
+    "checked": "779b0b0cc9"
+   },
+   {
+    "id": "S07",
+    "say": "In July twenty twenty-six, he put a free folder builder on GitHub, a public code site.",
+    "act": "brighter, moving forward",
+    "facts": [
+     "C055",
+     "C058",
+     "C077",
+     "C079"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "1213bbf29a"
+   },
+   {
+    "id": "S08",
+    "say": "On December seventh, it topped GitHub's popular list, with nearly nine thousand bookmarks, called stars.",
+    "act": "impressed, slightly wry",
+    "facts": [
+     "C029",
+     "C056",
+     "C057"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "174a61237d"
+   },
+   {
+    "id": "S09",
+    "say": "Still, folders break too.",
+    "act": "quiet, turning",
+    "facts": [],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "9fbf0ec829"
+   },
+   {
+    "id": "S10",
+    "say": "When his CLAUDE.md passed a hundred and forty lines, his AI got slower and vaguer.",
+    "act": "flat, deadpan",
+    "facts": [
+     "C024"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "9fe4713373"
+   },
+   {
+    "id": "S11",
+    "say": "And when he audited his businesses, two files told opposite stories.",
+    "act": "dry, landing softly",
+    "facts": [
+     "C008"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "440198e2b6"
    }
   ]
  },
