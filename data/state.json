@@ -244,7 +244,7 @@
    "name": "Jake Van Clief",
    "product": "ICM Architect Folder / Ace Surfaces Brand Agent",
    "kind": "doc_short",
-   "title": "Why plain text folders stopped an AI from going vague",
+   "title": "The $400/Hour AI Setup Made of Plain Folders",
    "history": [
     "2026-12-19T17:31:16Z research",
     "2026-12-19T17:43:39Z research",
@@ -265,11 +265,12 @@
     "2026-12-27T09:46:08Z doc_write",
     "2026-12-27T10:09:02Z doc_write",
     "2026-12-27T10:35:31Z waiting_retry",
-    "2026-12-28T09:59:38Z doc_write"
+    "2026-12-28T09:59:38Z doc_write",
+    "2026-12-28T10:34:32Z doc_write"
    ],
    "step": "doc_write",
-   "since": "2026-12-28T09:59:38Z",
-   "run": 52271268681,
+   "since": "2026-12-28T10:34:32Z",
+   "run": 52276930608,
    "deepened": true,
    "tried_short": true,
    "note": "too thin for a film, made as a Short of its own",
@@ -284,9 +285,7 @@
    ],
    "script_since": "2026-12-26T22:52:34Z",
    "fails": 0,
-   "auto_rewrites": 1,
-   "quota_waits": 1,
-   "quota_told": true
+   "auto_rewrites": 2
   },
   "polsia": {
    "name": "Ben Cera",
