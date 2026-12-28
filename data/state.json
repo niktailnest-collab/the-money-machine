@@ -264,11 +264,12 @@
     "2026-12-27T08:14:46Z waiting_retry",
     "2026-12-27T09:46:08Z doc_write",
     "2026-12-27T10:09:02Z doc_write",
-    "2026-12-27T10:35:31Z waiting_retry"
+    "2026-12-27T10:35:31Z waiting_retry",
+    "2026-12-28T09:59:38Z doc_write"
    ],
-   "step": "waiting_retry",
-   "since": "2026-12-27T10:35:31Z",
-   "run": null,
+   "step": "doc_write",
+   "since": "2026-12-28T09:59:38Z",
+   "run": 52271268681,
    "deepened": true,
    "tried_short": true,
    "note": "too thin for a film, made as a Short of its own",
@@ -285,8 +286,6 @@
    "fails": 0,
    "auto_rewrites": 1,
    "quota_waits": 1,
-   "retry_at": "2026-12-27T16:35:33.639856Z",
-   "retry_step": "doc_write",
    "quota_told": true
   },
   "polsia": {
