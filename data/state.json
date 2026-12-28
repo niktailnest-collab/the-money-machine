@@ -564,7 +564,7 @@
    "name": "Claire Vo",
    "product": "ChatPRD",
    "kind": "long",
-   "title": "Claire Vo (ChatPRD)",
+   "title": "Why One Founder With 50,000 Users Killed Free Trials",
    "history": [
     "2026-12-26T16:54:22Z research",
     "2026-12-26T19:34:54Z research",
@@ -582,7 +582,8 @@
     "2026-12-28T00:31:28Z waiting_retry",
     "2026-12-28T06:32:20Z doc_write",
     "2026-12-28T06:48:51Z waiting_retry",
-    "2026-12-28T08:07:53Z doc_write"
+    "2026-12-28T08:07:53Z doc_write",
+    "2026-12-28T09:57:18Z doc_prepare"
    ],
    "topic_urls": [
     "https://podcasts.apple.com/us/podcast/how-i-fight-token-fraud-as-a-solo-founder/id1809663079?i=1000802264251",
@@ -592,18 +593,17 @@
     "https://theempiremagazine.com/chatprd-claire-vo-ai-agents",
     "https://solofounders.com/people/claire-vo"
    ],
-   "step": "doc_write",
-   "since": "2026-12-28T08:07:53Z",
-   "run": 52253728312,
+   "step": "doc_prepare",
+   "since": "2026-12-28T09:57:18Z",
+   "run": 52270920410,
    "waiting": null,
    "deepened": true,
-   "fails": 1,
+   "fails": 0,
    "dug_again": true,
    "notes": "",
    "look": "story",
    "script_since": "2026-12-27T09:19:52Z",
-   "quota_waits": 5,
-   "quota_told": true
+   "doc_said": "6574c16a891a"
   }
  },
  "offset": 49724904,
