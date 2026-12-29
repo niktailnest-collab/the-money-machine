@@ -401,11 +401,12 @@
     "2026-12-21T01:45:00Z stopped",
     "2026-12-29T08:18:41Z doc_write",
     "2026-12-29T09:48:25Z waiting_retry",
-    "2026-12-29T15:49:59Z doc_write"
+    "2026-12-29T15:49:59Z doc_write",
+    "2026-12-29T16:11:10Z waiting_retry"
    ],
-   "step": "doc_write",
-   "since": "2026-12-29T15:49:59Z",
-   "run": 52556653148,
+   "step": "waiting_retry",
+   "since": "2026-12-29T16:11:10Z",
+   "run": null,
    "deepened": true,
    "tried_short": true,
    "note": "too thin for a film, made as a Short of its own",
@@ -413,8 +414,10 @@
    "look": "story",
    "waiting": null,
    "script_since": "2026-12-29T09:48:25Z",
-   "quota_waits": 1,
-   "quota_told": true
+   "quota_waits": 2,
+   "quota_told": true,
+   "retry_at": "2026-12-29T22:11:11.753156Z",
+   "retry_step": "doc_write"
   },
   "saas-scaling-playbook-exit": {
    "name": "Henry (Henry SaaS)",
