@@ -178,3 +178,21 @@ def test_a_film_keeps_the_look_it_began_with(tmp_path, monkeypatch):
     (tmp_path / "data" / "state.json").write_text(json.dumps(dict(videos=dict(a=dict(history=["x doc_prepare"]), b=dict(history=["x research"])))))
     monkeypatch.setattr(P, "ROOT", str(tmp_path))
     assert P.look_of("a") == "documentary" and P.look_of("b") == "story"
+
+
+def test_small_slips_of_the_director_cost_no_question():
+    """29 Dec 2026: the day's free questions ran out in the middle of a film's plan; seven of fifteen had gone on slips like these."""
+    line = "She paid the bill for strangers, twenty-four hours a day, and nobody told her."
+    assert X.exact("paid the bill for strangers", line) == "paid the bill for strangers"
+    assert X.exact("She paid the bill for some strangers", line) == "She paid the bill for strangers"
+    assert X.exact("The company made a fortune", line) is None
+    ws = [["Then", 0.], ["silence.", .5]]
+    P = {"A01": [dict(do="say", a=dict(text="Then silence"))]}
+    bad, last = X.check_part(P, [dict(id="A01", say="Then silence.")], {"A01": (ws, 1.2)}, ["page"], {}, {}, set())
+    assert not bad and P["A01"] == [] and last == ["page"]
+
+
+def test_corrections_go_to_the_model_with_the_big_allowance(monkeypatch, tmp_path):
+    import inspect
+    src = inspect.getsource(X.direct)
+    assert "(mend if r else ask)" in src and "strong" not in src.split("def mend")[1].split("mend = ")[0]

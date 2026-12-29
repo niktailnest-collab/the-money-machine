@@ -121,6 +121,21 @@ def shown_numbers(v):
     return out
 
 
+def exact(quote, *places):
+    """The words of a quote as they are really spoken, if the director only wrote them a little differently ("24/7" for "twenty-four seven",
+    a word left out): the longest stretch of the line that covers at least three fifths of it. None = these are other words."""
+    import difflib
+    q = [norm(w) for w in str(quote).replace("|", " ").split() if norm(w)]
+    for p in places:
+        w = [x for x in p.split() if norm(x)]
+        blocks = [b for b in difflib.SequenceMatcher(None, [norm(x) for x in w], q, False).get_matching_blocks() if b.size]
+        if q and blocks and sum(b.size for b in blocks) >= .6 * len(q):
+            a, z = blocks[0].a, blocks[-1].a + blocks[-1].size
+            if z - a <= 1.6 * len(q) + 1:
+                return " ".join(w[a:z]).strip(" ,;:")
+    return None
+
+
 def check_shot(s, line, near, ws, dur, pics, pages, facts=""):
     """What is wrong with one shot, in words the AI can act on. Small slips are put right here."""
     bad, do, a = [], s.get("do"), s.setdefault("a", {})
@@ -212,7 +227,11 @@ def check_shot(s, line, near, ws, dur, pics, pages, facts=""):
     if do == "say" and a.get("sub") and not a.get("subAt"):
         a["subAt"] = max(0.6, round(dur * .6, 1))
     if do == "quote" and norm(a.get("text", "")) not in norm(line) and norm(a.get("text", "")) not in norm(near):
-        bad.append("quote: these are not the exact words of the line")
+        real = exact(a.get("text", ""), line)
+        if real:
+            a["text"] = real
+        else:
+            bad.append("quote: these are not the exact words of the line")
     if do == "page" and a.get("page") not in pages:
         bad.append(f"page: not in the list of real pages ({', '.join(pages) or 'none'})")
     if do == "clip" and (a.get("clip") or a.get("still")) not in pics:
@@ -238,6 +257,8 @@ def check_part(P, lines, times, prev, pics, pages, used, facts=None):
         if shots is None or not isinstance(shots, list) or len(shots) > 3:
             bad[x["id"]] = ["needs a list of 1 or 2 pictures ([] = the picture before goes on)"]
             continue
+        if len(shots) == 1 and dur < 1.7 and (i or prev):  # (a breath of a line: the picture before simply goes on; no question is spent on it)
+            shots = P[x["id"]] = []
         if not shots:
             if i == 0 and not prev or dur > 5.5:
                 b.append("this line is too long to go without a new picture")
@@ -342,15 +363,21 @@ def batches(chapters, most=17):
     return out
 
 
-def direct(slug, assets, pics_dir, tall=False, ask=None, rounds=3, wait=False):
+def direct(slug, assets, pics_dir, tall=False, ask=None, rounds=3, wait=False, mend=None):
     """wait=True (a real film): without a free AI it raises Waiting instead of making a plain film; a try-out goes on by rule."""
     if ask is None:
         from studio import ai
 
         def ask(q):
-            r = ai.generate(q, want_json=True, strong=True, max_tokens=16000, temperature=.6)
+            r = ai.generate(q, want_json=True, strong=True, max_tokens=40000, temperature=.6)  # (the big models think first: 16,000 cut them off)
             print("[director] asked", ai.last_model)
             return r
+
+        def mend(q):  # a few lines to put right: the model with the big allowance does that (29 Dec 2026: 7 of 15 of the day's good questions went on it)
+            r = ai.generate(q, want_json=True, max_tokens=24000, temperature=.6)
+            print("[director] mended by", ai.last_model)
+            return r
+    mend = mend or ask
     doc = D.load(slug)
     V = json.load(open(os.path.join(assets, "short.json" if tall else "voice.json")))
     from studio.doc_plan import every_word
@@ -388,7 +415,7 @@ def direct(slug, assets, pics_dir, tall=False, ask=None, rounds=3, wait=False):
         ready = bool(got)
         for r in range(0 if ready else rounds):
             try:
-                p = (ask(prompt(doc, title, ls, times, W, prev[-3:], pics, pages, used, tall, facts) + extra) or {}).get("lines") or {}
+                p = ((mend if r else ask)(prompt(doc, title, ls, times, W, prev[-3:], pics, pages, used, tall, facts) + extra) or {}).get("lines") or {}
             except Exception as e:
                 print(f"[director] {title}: no AI answer ({type(e).__name__} {str(e)[:90]})")
                 if wait and type(e).__name__ == "AIUnavailable" and not got:
