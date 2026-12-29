@@ -1,0 +1,141 @@
+{
+ "slug": "chatprd",
+ "assets": "docassets-chatprd-7",
+ "home": "0e66b0fd40",
+ "jobs": [
+  {
+   "type": "scene",
+   "prompt": "Early evening, last amber light outside the window on the left, warm lamp on, long soft shadows. a woman around forty, dark hair, plain black sweater and jeans, seen from behind or in profile, face turned away and not clearly visible. closes a laptop lid and rests both hands on the table. Place: home office in the evening. Present-day interior with a large window on the left, black wood, dark blue-grey walls, few objects, uncluttered. Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, shallow depth of field. Screens show no readable text. No logos, no captions, no letters.",
+   "tall": false,
+   "motion": "the laptop lid closing and hands lowering",
+   "seed": 0,
+   "id": "scae9efb261",
+   "what": "closes a laptop lid and rests both hands on the table",
+   "who": "founder",
+   "close": false,
+   "animate": 1
+  },
+  {
+   "type": "scene",
+   "prompt": "Blue early dawn before sunrise, cool window light from the left, one small warm desk lamp is on. a woman around forty, dark hair, plain black sweater and jeans, seen from behind or in profile, face turned away and not clearly visible. closes a thick paper notebook and pulls a laptop forward. Place: a quiet kitchen table. Present-day interior with a large window on the left, black wood, dark blue-grey walls, few objects, uncluttered. Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, shallow depth of field. Screens show no readable text. No logos, no captions, no letters.",
+   "tall": false,
+   "motion": "hands close the notebook cover and slide the laptop closer",
+   "seed": 0,
+   "id": "sc434cf5b19",
+   "what": "closes a thick paper notebook and pulls a laptop forward",
+   "who": "founder",
+   "close": false,
+   "animate": 2
+  },
+  {
+   "type": "scene",
+   "prompt": "Bright soft morning, clear window daylight from the left. a woman around forty, dark hair, plain black sweater and jeans, seen from behind or in profile, face turned away and not clearly visible. seen from behind typing steadily on a laptop with no visible screen. Place: a quiet home table on a weekend morning. Present-day interior with a large window on the left, black wood, dark blue-grey walls, few objects, uncluttered. Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, shallow depth of field. Screens show no readable text. No logos, no captions, no letters.",
+   "tall": false,
+   "motion": "slow sideways drift past a coffee mug",
+   "seed": 0,
+   "id": "s9c4b86305a",
+   "what": "seen from behind typing steadily on a laptop with no visible screen",
+   "who": "founder",
+   "close": false,
+   "animate": 3
+  },
+  {
+   "type": "scene",
+   "prompt": "Early evening, last amber light outside the window on the left, warm lamp on, long soft shadows. a woman around forty, dark hair, plain black sweater and jeans, seen from behind or in profile, face turned away and not clearly visible. stepping away from a patio table to check a buzzing phone. Place: a backyard gathering in summer. Present-day interior with a large window on the left, black wood, dark blue-grey walls, few objects, uncluttered. Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, shallow depth of field. Screens show no readable text. No logos, no captions, no letters.",
+   "tall": false,
+   "motion": "head tilts down as guests talk behind",
+   "seed": 0,
+   "id": "s9c88310355",
+   "what": "stepping away from a patio table to check a buzzing phone",
+   "who": "founder",
+   "close": false,
+   "animate": 4
+  },
+  {
+   "type": "scene",
+   "prompt": "Bright soft morning, clear window daylight from the left. a woman around forty, dark hair, plain black sweater and jeans, seen from behind or in profile, face turned away and not clearly visible. pauses to glance at her phone in an office hallway. Place: quiet San Francisco hallway. Present-day interior with a large window on the left, black wood, dark blue-grey walls, few objects, uncluttered. Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, shallow depth of field. Screens show no readable text. No logos, no captions, no letters.",
+   "tall": false,
+   "motion": "she glances down, nods once, and keeps walking",
+   "seed": 0,
+   "id": "s48de6880fe",
+   "what": "pauses to glance at her phone in an office hallway",
+   "who": "founder",
+   "close": false,
+   "animate": 5
+  },
+  {
+   "type": "scene",
+   "prompt": "Blue early dawn before sunrise, cool window light from the left, one small warm desk lamp is on. a woman around forty, dark hair, plain black sweater and jeans, seen from behind or in profile, face turned away and not clearly visible. pausing in a busy hallway holding a conference lanyard. Place: a modern convention center corridor. Present-day interior with a large window on the left, black wood, dark blue-grey walls, few objects, uncluttered. Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, shallow depth of field. Screens show no readable text. No logos, no captions, no letters.",
+   "tall": false,
+   "motion": "attendees walk past blurred behind",
+   "seed": 0,
+   "id": "s00c95bee2a",
+   "what": "pausing in a busy hallway holding a conference lanyard",
+   "who": "founder",
+   "close": false
+  },
+  {
+   "type": "scene",
+   "prompt": "Bright soft morning, clear window daylight from the left. only a pair of hands. hands typing on the laptop keys, the mug beside them. The room: small top-floor studio, black stained wood desk directly under one large window on the left, dark blue-grey wall, city lights far away outside, one dark ceramic mug, one plain black laptop with no logo. Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, shallow depth of field. Screens show no readable text. No logos, no captions, no letters.",
+   "tall": false,
+   "motion": "the fingers type calmly",
+   "seed": 0,
+   "id": "s5b3a836262",
+   "what": "hands typing on the laptop keys, the mug beside them",
+   "who": "only a pair of hands",
+   "close": false
+  },
+  {
+   "type": "scene",
+   "prompt": "Bright soft morning, clear window daylight from the left. No people. the plants on the window sill and the soft shapes of the street behind the glass. The room: small top-floor studio, black stained wood desk directly under one large window on the left, dark blue-grey wall, city lights far away outside, one dark ceramic mug, one plain black laptop with no logo. Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, shallow depth of field. Screens show no readable text. No logos, no captions, no letters.",
+   "tall": false,
+   "motion": "the leaves sway gently",
+   "seed": 0,
+   "id": "scfdf383c6c",
+   "what": "the plants on the window sill and the soft shapes of the street behind the glass",
+   "who": "nobody",
+   "close": false
+  },
+  {
+   "type": "scene",
+   "prompt": "Bright soft morning, clear window daylight from the left. a woman around forty, dark hair, plain black sweater and jeans, seen from behind or in profile, face turned away and not clearly visible. sits seen from behind writing across two open notebooks. Place: a quiet apartment kitchen table on a Saturday morning. Present-day interior with a large window on the left, black wood, dark blue-grey walls, few objects, uncluttered. Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, shallow depth of field. Screens show no readable text. No logos, no captions, no letters.",
+   "tall": false,
+   "motion": "A hand flips a page from one notebook to the other",
+   "seed": 0,
+   "id": "s4cbe4e929b",
+   "what": "sits seen from behind writing across two open notebooks",
+   "who": "founder",
+   "close": false
+  },
+  {
+   "type": "scene",
+   "prompt": "Early evening, last amber light outside the window on the left, warm lamp on, long soft shadows. only one hand. a hand writes in a small notebook next to the laptop. The room: small top-floor studio, black stained wood desk directly under one large window on the left, dark blue-grey wall, city lights far away outside, one dark ceramic mug, one plain black laptop with no logo. Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, shallow depth of field. Screens show no readable text. No logos, no captions, no letters.",
+   "tall": false,
+   "motion": "the pen moves along a line",
+   "seed": 0,
+   "id": "se4d09fa68f",
+   "what": "a hand writes in a small notebook next to the laptop",
+   "who": "only one hand",
+   "close": false
+  },
+  {
+   "type": "scene",
+   "prompt": "Early evening, last amber light outside the window on the left, warm lamp on, long soft shadows. No people. steam rises from the black mug on the wooden desk. The room: small top-floor studio, black stained wood desk directly under one large window on the left, dark blue-grey wall, city lights far away outside, one dark ceramic mug, one plain black laptop with no logo. Candid editorial photograph, 35mm look, real skin and fabric texture, unposed, true-to-life colour, slightly muted, shallow depth of field. Screens show no readable text. No logos, no captions, no letters.",
+   "tall": false,
+   "motion": "thin steam curls up",
+   "seed": 0,
+   "id": "s72c162c63f",
+   "what": "steam rises from the black mug on the wooden desk",
+   "who": "nobody",
+   "close": false
+  }
+ ],
+ "music": {
+  "seed": 742,
+  "cues": {
+   "low": "sparse and reflective, a single soft felt piano over a low warm pad, slow pulse, space between the notes, 78 bpm",
+   "lift": "hopeful and forward-moving, felt piano with light plucked synth and a soft steady pulse, warm bass, 96 bpm",
+   "reckon": "tense but restrained, low pulsing synth and muted piano, quiet ticking rhythm, unresolved, 88 bpm"
+  }
+ }
+}

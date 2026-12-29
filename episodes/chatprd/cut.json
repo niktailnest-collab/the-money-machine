@@ -1,0 +1,2280 @@
+{
+ "film": {
+  "size": [
+   1920,
+   1080
+  ],
+  "lead": 0.45,
+  "total": 535.0833333333334,
+  "shots": [
+   {
+    "line": "A01",
+    "t0": 0.0,
+    "t1": 5.416666666666667,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "ddb9c61904f",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "A02",
+    "t0": 5.416666666666667,
+    "t1": 7.833333333333333,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "dcc3931f53a",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "A03",
+    "t0": 7.833333333333333,
+    "t1": 11.708333333333334,
+    "show": {
+     "do": "page",
+     "url": "https://www.chatprd.ai/",
+     "find": ""
+    },
+    "time": "evening",
+    "close": false,
+    "job": "da5386e43f0",
+    "kind": "3d",
+    "do": "page"
+   },
+   {
+    "line": "A04",
+    "t0": 11.708333333333334,
+    "t1": 15.125,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "dad42fdbcf5",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "A05",
+    "t0": 15.125,
+    "t1": 20.208333333333332,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "d2176b5a5cd",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "A06",
+    "t0": 20.208333333333332,
+    "t1": 25.166666666666668,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "d909739230f",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "A07",
+    "t0": 25.166666666666668,
+    "t1": 27.791666666666668,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "d1c097a84ea",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "A08",
+    "t0": 27.791666666666668,
+    "t1": 32.25,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "dcc970d82a1",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "A09",
+    "t0": 32.25,
+    "t1": 34.791666666666664,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "d5981bc6ff1",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "A10",
+    "t0": 34.791666666666664,
+    "t1": 40.583333333333336,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "d3dc9a0e01a",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "A11",
+    "t0": 40.583333333333336,
+    "t1": 45.25,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "daa34834c5c",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "A12",
+    "t0": 45.25,
+    "t1": 50.291666666666664,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "also": [
+     "A13"
+    ],
+    "job": "d8af47b19cb",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "A14",
+    "t0": 50.291666666666664,
+    "t1": 52.708333333333336,
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "closes a laptop lid and rests both hands on the table",
+     "where": "home office in the evening",
+     "move": "the laptop lid closing and hands lowering"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "scae9efb261",
+    "kind": "ai",
+    "do": "scene"
+   },
+   {
+    "line": "A15",
+    "t0": 52.708333333333336,
+    "t1": 57.75,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "d8af47b19cb",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "B01",
+    "t0": 57.75,
+    "t1": 60.458333333333336,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "da5fec93e04",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "B02",
+    "t0": 60.458333333333336,
+    "t1": 63.625,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "ddf95d6970b",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "B03",
+    "t0": 63.625,
+    "t1": 66.16666666666667,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "deefde63877",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "B04",
+    "t0": 66.16666666666667,
+    "t1": 68.875,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "da5fec93e04",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "B05",
+    "t0": 68.875,
+    "t1": 71.25,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "d5d7c744261",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "B06",
+    "t0": 71.25,
+    "t1": 77.5,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "daf58cb71bd",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "B07",
+    "t0": 77.5,
+    "t1": 82.45833333333333,
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "closes a thick paper notebook and pulls a laptop forward",
+     "where": "a quiet kitchen table",
+     "move": "hands close the notebook cover and slide the laptop closer"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "sc434cf5b19",
+    "kind": "ai",
+    "do": "scene"
+   },
+   {
+    "line": "B08",
+    "t0": 82.45833333333333,
+    "t1": 85.29166666666667,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "d2c3c47886b",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "B09",
+    "t0": 85.29166666666667,
+    "t1": 91.20833333333333,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "d07ba81ed70",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "B10",
+    "t0": 91.20833333333333,
+    "t1": 93.625,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "d8abfc9a94c",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "B11",
+    "t0": 93.625,
+    "t1": 96.0,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "d5d7c744261",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "B12",
+    "t0": 96.0,
+    "t1": 100.04166666666667,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "d55b70b371f",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "B13",
+    "t0": 100.04166666666667,
+    "t1": 102.5,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "d14d962ce15",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "B14",
+    "t0": 102.5,
+    "t1": 109.0,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "d51f0982ec6",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "B15",
+    "t0": 109.0,
+    "t1": 115.58333333333333,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "also": [
+     "B16"
+    ],
+    "job": "d9866d27f5e",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "B17",
+    "t0": 115.58333333333333,
+    "t1": 118.0,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "d8abfc9a94c",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "B18",
+    "t0": 118.0,
+    "t1": 121.75,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "d1ec316d0d7",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "C01",
+    "t0": 121.75,
+    "t1": 126.95833333333333,
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "seen from behind typing steadily on a laptop with no visible screen",
+     "where": "a quiet home table on a weekend morning",
+     "move": "slow sideways drift past a coffee mug"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "s9c4b86305a",
+    "kind": "ai",
+    "do": "scene"
+   },
+   {
+    "line": "C02",
+    "t0": 126.95833333333333,
+    "t1": 129.33333333333334,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d7c2e8fef02",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "C03",
+    "t0": 129.33333333333334,
+    "t1": 131.875,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d8a2212e699",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "C04",
+    "t0": 131.875,
+    "t1": 134.25,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d7c2e8fef02",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "C05",
+    "t0": 134.25,
+    "t1": 136.75,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d22f87d8802",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "C06",
+    "t0": 136.75,
+    "t1": 142.5,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d3bbf9bdc88",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "C07",
+    "t0": 142.5,
+    "t1": 144.91666666666666,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "db8893f25d7",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "C08",
+    "t0": 144.91666666666666,
+    "t1": 151.54166666666666,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d59568bf37a",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "C09",
+    "t0": 151.54166666666666,
+    "t1": 153.91666666666666,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d7c2e8fef02",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "C10",
+    "t0": 153.91666666666666,
+    "t1": 156.5,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "db3edfd5d69",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "C11",
+    "t0": 156.5,
+    "t1": 161.375,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d205ab2f996",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "C12",
+    "t0": 161.375,
+    "t1": 165.20833333333334,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d56e785c69d",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "C13",
+    "t0": 165.20833333333334,
+    "t1": 167.58333333333334,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d7c2e8fef02",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "C14",
+    "t0": 167.58333333333334,
+    "t1": 171.54166666666666,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d9e8beae5d5",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "C15",
+    "t0": 171.54166666666666,
+    "t1": 173.95833333333334,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "db8893f25d7",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "C16",
+    "t0": 173.95833333333334,
+    "t1": 179.79166666666666,
+    "show": {
+     "do": "page",
+     "url": "https://www.chatprd.ai/blog/chatprd-the-first-year",
+     "find": "Over 50k chats on the app and"
+    },
+    "time": "morning",
+    "close": false,
+    "also": [
+     "C17"
+    ],
+    "job": "d85c48e9daf",
+    "kind": "3d",
+    "do": "page"
+   },
+   {
+    "line": "C18",
+    "t0": 179.79166666666666,
+    "t1": 182.20833333333334,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "db8893f25d7",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "C19",
+    "t0": 182.20833333333334,
+    "t1": 185.875,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d6fc16b8e52",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "D01",
+    "t0": 185.875,
+    "t1": 189.66666666666666,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "d41724d1870",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "D02",
+    "t0": 189.66666666666666,
+    "t1": 193.29166666666666,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "dfaae79b267",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "D03",
+    "t0": 193.29166666666666,
+    "t1": 199.83333333333334,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "also": [
+     "D04"
+    ],
+    "job": "db9d025eefb",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "D05",
+    "t0": 199.83333333333334,
+    "t1": 202.25,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "d8abfc9a94c",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "D06",
+    "t0": 202.25,
+    "t1": 207.375,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "d701e07df85",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "D07",
+    "t0": 207.375,
+    "t1": 210.91666666666666,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "d79f4dd6889",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "D08",
+    "t0": 210.91666666666666,
+    "t1": 214.16666666666666,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "d88835b015f",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "D09",
+    "t0": 214.16666666666666,
+    "t1": 217.875,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "d2e376bb110",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "D10",
+    "t0": 217.875,
+    "t1": 224.66666666666666,
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "pausing in a busy hallway holding a conference lanyard",
+     "where": "a modern convention center corridor",
+     "move": "attendees walk past blurred behind"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "s00c95bee2a",
+    "kind": "ai",
+    "do": "scene"
+   },
+   {
+    "line": "D11",
+    "t0": 224.66666666666666,
+    "t1": 230.625,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "db2f1bd6d19",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "D12",
+    "t0": 230.625,
+    "t1": 234.29166666666666,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "d81e9fd4643",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "D13",
+    "t0": 234.29166666666666,
+    "t1": 240.45833333333334,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "d153698ce8a",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "D14",
+    "t0": 240.45833333333334,
+    "t1": 243.45833333333334,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "d2652c8df6e",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "E01",
+    "t0": 243.45833333333334,
+    "t1": 248.91666666666666,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "dde8cd93c7a",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "E02",
+    "t0": 248.91666666666666,
+    "t1": 251.33333333333334,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "dcc3931f53a",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "E03",
+    "t0": 251.33333333333334,
+    "t1": 256.25,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "d9dc7e6d21f",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "E04",
+    "t0": 256.25,
+    "t1": 258.9166666666667,
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "stepping away from a patio table to check a buzzing phone",
+     "where": "a backyard gathering in summer",
+     "move": "head tilts down as guests talk behind"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "s9c88310355",
+    "kind": "ai",
+    "do": "scene"
+   },
+   {
+    "line": "E05",
+    "t0": 258.9166666666667,
+    "t1": 262.75,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "d475e4c143c",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "E06",
+    "t0": 262.75,
+    "t1": 265.1666666666667,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "dcc3931f53a",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "E07",
+    "t0": 265.1666666666667,
+    "t1": 269.9583333333333,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "also": [
+     "E08"
+    ],
+    "job": "d1043e87604",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "E09",
+    "t0": 269.9583333333333,
+    "t1": 272.3333333333333,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "d740636cbf1",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "E10",
+    "t0": 272.3333333333333,
+    "t1": 276.3333333333333,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "d3b15f5fa71",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "E11",
+    "t0": 276.3333333333333,
+    "t1": 281.4166666666667,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "d2176b5a5cd",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "E12",
+    "t0": 281.4166666666667,
+    "t1": 287.9166666666667,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "d14420a7f1b",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "E13",
+    "t0": 287.9166666666667,
+    "t1": 290.375,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "de962745bcd",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "E14",
+    "t0": 290.375,
+    "t1": 295.4583333333333,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "d2176b5a5cd",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "E15",
+    "t0": 295.4583333333333,
+    "t1": 299.5833333333333,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "d38e192f1cd",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "F01",
+    "t0": 299.5833333333333,
+    "t1": 303.2916666666667,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d6f0455a149",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "F02",
+    "t0": 303.2916666666667,
+    "t1": 305.7083333333333,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "db8893f25d7",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "F03",
+    "t0": 305.7083333333333,
+    "t1": 309.0416666666667,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "dc55648e57d",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "F04",
+    "t0": 309.0416666666667,
+    "t1": 311.625,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "db3edfd5d69",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "F05",
+    "t0": 311.625,
+    "t1": 317.0416666666667,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d74613ecf7c",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "F06",
+    "t0": 317.0416666666667,
+    "t1": 323.375,
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "pauses to glance at her phone in an office hallway",
+     "where": "quiet San Francisco hallway",
+     "move": "she glances down, nods once, and keeps walking"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "s48de6880fe",
+    "kind": "ai",
+    "do": "scene"
+   },
+   {
+    "line": "F07",
+    "t0": 323.375,
+    "t1": 327.25,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d2d8b70b0b4",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "F08",
+    "t0": 327.25,
+    "t1": 331.4583333333333,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d41aa137cd1",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "F09",
+    "t0": 331.4583333333333,
+    "t1": 333.875,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "db8893f25d7",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "F10",
+    "t0": 333.875,
+    "t1": 339.4166666666667,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d1db4677629",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "F11",
+    "t0": 339.4166666666667,
+    "t1": 343.4166666666667,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d60d3f4bca0",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "F12",
+    "t0": 343.4166666666667,
+    "t1": 350.1666666666667,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "da96e07c316",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "F13",
+    "t0": 350.1666666666667,
+    "t1": 352.5416666666667,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d7c2e8fef02",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "F14",
+    "t0": 352.5416666666667,
+    "t1": 359.125,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "also": [
+     "F15"
+    ],
+    "job": "ded26e1d717",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "F16",
+    "t0": 359.125,
+    "t1": 361.9583333333333,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d023f8df769",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "F17",
+    "t0": 361.9583333333333,
+    "t1": 367.9583333333333,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d3360f6c82b",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "F18",
+    "t0": 367.9583333333333,
+    "t1": 372.375,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d1b881a0b53",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "F18",
+    "t0": 372.375,
+    "t1": 375.75,
+    "show": {
+     "do": "scene",
+     "who": "only a pair of hands",
+     "what": "hands typing on the laptop keys, the mug beside them",
+     "where": "desk",
+     "move": "the fingers type calmly"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "s5b3a836262",
+    "kind": "ai",
+    "do": "scene"
+   },
+   {
+    "line": "F19",
+    "t0": 375.75,
+    "t1": 378.3333333333333,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "db3edfd5d69",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "F20",
+    "t0": 378.3333333333333,
+    "t1": 383.75,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d74613ecf7c",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "F21",
+    "t0": 383.75,
+    "t1": 387.9166666666667,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "dc6f5d004e4",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "G01",
+    "t0": 387.9166666666667,
+    "t1": 392.5416666666667,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "da03fedc59d",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "G02",
+    "t0": 392.5416666666667,
+    "t1": 395.7916666666667,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "dbeb79ff12e",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "G03",
+    "t0": 395.7916666666667,
+    "t1": 401.7083333333333,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "dd075da89c8",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "G04",
+    "t0": 401.7083333333333,
+    "t1": 404.125,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "db8893f25d7",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "G05",
+    "t0": 404.125,
+    "t1": 406.5,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d7c2e8fef02",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "G06",
+    "t0": 406.5,
+    "t1": 411.5,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d9fc152c1a1",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "G07",
+    "t0": 411.5,
+    "t1": 415.4166666666667,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d2e15b9b3ff",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "G08",
+    "t0": 415.4166666666667,
+    "t1": 420.8333333333333,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d74613ecf7c",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "G09",
+    "t0": 420.8333333333333,
+    "t1": 423.25,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "db8893f25d7",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "G10",
+    "t0": 423.25,
+    "t1": 427.125,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d2d8b70b0b4",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "G11",
+    "t0": 427.125,
+    "t1": 433.5,
+    "show": {
+     "do": "page",
+     "url": "https://www.clairevo.com",
+     "find": "The review covered 286 skills. We published"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d366f795917",
+    "kind": "3d",
+    "do": "page"
+   },
+   {
+    "line": "G12",
+    "t0": 433.5,
+    "t1": 437.25,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "dc5c0fd0076",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "G12",
+    "t0": 437.25,
+    "t1": 442.6666666666667,
+    "show": {
+     "do": "scene",
+     "who": "nobody",
+     "what": "the plants on the window sill and the soft shapes of the street behind the glass",
+     "where": "desk",
+     "move": "the leaves sway gently"
+    },
+    "time": "morning",
+    "close": false,
+    "also": [
+     "G13"
+    ],
+    "job": "scfdf383c6c",
+    "kind": "ai",
+    "do": "scene"
+   },
+   {
+    "line": "G14",
+    "t0": 442.6666666666667,
+    "t1": 445.0416666666667,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d7c2e8fef02",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "G15",
+    "t0": 445.0416666666667,
+    "t1": 449.625,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d7194e6698a",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "G16",
+    "t0": 449.625,
+    "t1": 454.7083333333333,
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "sits seen from behind writing across two open notebooks",
+     "where": "a quiet apartment kitchen table on a Saturday morning",
+     "move": "A hand flips a page from one notebook to the other"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "s4cbe4e929b",
+    "kind": "ai",
+    "do": "scene"
+   },
+   {
+    "line": "G17",
+    "t0": 454.7083333333333,
+    "t1": 457.75,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d8ea9e37ba8",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "G18",
+    "t0": 457.75,
+    "t1": 460.2916666666667,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d8a2212e699",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "G19",
+    "t0": 460.2916666666667,
+    "t1": 462.7083333333333,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "db8893f25d7",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "G20",
+    "t0": 462.7083333333333,
+    "t1": 465.25,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d8a2212e699",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "G21",
+    "t0": 465.25,
+    "t1": 469.5833333333333,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d77ae681c57",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "G22",
+    "t0": 469.5833333333333,
+    "t1": 472.875,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "dd45eda1fcb",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "G23",
+    "t0": 472.875,
+    "t1": 475.8333333333333,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d2f41a9fed6",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "G24",
+    "t0": 475.8333333333333,
+    "t1": 478.5416666666667,
+    "show": {
+     "do": "desk"
+    },
+    "time": "morning",
+    "close": false,
+    "job": "d18f5e2b55a",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "H01",
+    "t0": 478.5416666666667,
+    "t1": 481.625,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "d55b69066a1",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "H02",
+    "t0": 481.625,
+    "t1": 485.3333333333333,
+    "show": {
+     "do": "page",
+     "url": "https://www.starterstory.com/businesses/chatprd",
+     "find": "ChatPRD sells recurring subscriptions, with a Pro"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "dc9ae4bb59c",
+    "kind": "3d",
+    "do": "page"
+   },
+   {
+    "line": "H03",
+    "t0": 485.3333333333333,
+    "t1": 490.5833333333333,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "d11b1bf0e26",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "H03",
+    "t0": 490.5833333333333,
+    "t1": 494.0,
+    "show": {
+     "do": "scene",
+     "who": "only one hand",
+     "what": "a hand writes in a small notebook next to the laptop",
+     "where": "desk",
+     "move": "the pen moves along a line"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "se4d09fa68f",
+    "kind": "ai",
+    "do": "scene"
+   },
+   {
+    "line": "H04",
+    "t0": 494.0,
+    "t1": 496.5416666666667,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "d5981bc6ff1",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "H05",
+    "t0": 496.5416666666667,
+    "t1": 498.9583333333333,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "dcc3931f53a",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "H06",
+    "t0": 498.9583333333333,
+    "t1": 502.0833333333333,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "da13a45b0f1",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "H07",
+    "t0": 502.0833333333333,
+    "t1": 505.2916666666667,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "d47fe52d361",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "H08",
+    "t0": 505.2916666666667,
+    "t1": 510.875,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "dc91d83653a",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "H09",
+    "t0": 510.875,
+    "t1": 517.4583333333334,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "d97926a6d5d",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "H10",
+    "t0": 517.4583333333334,
+    "t1": 521.3333333333334,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "dc734d1f223",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "H11",
+    "t0": 521.3333333333334,
+    "t1": 525.25,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "d7f2e2e2322",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "H12",
+    "t0": 525.25,
+    "t1": 527.625,
+    "show": {
+     "do": "desk"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "d740636cbf1",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "H13",
+    "t0": 527.625,
+    "t1": 531.2916666666666,
+    "show": {
+     "do": "page",
+     "url": "https://www.chatprd.ai/",
+     "find": ""
+    },
+    "time": "evening",
+    "close": false,
+    "job": "db650a90b9f",
+    "kind": "3d",
+    "do": "page"
+   },
+   {
+    "line": "H13",
+    "t0": 531.2916666666666,
+    "t1": 535.0833333333334,
+    "show": {
+     "do": "scene",
+     "who": "nobody",
+     "what": "steam rises from the black mug on the wooden desk",
+     "where": "desk",
+     "move": "thin steam curls up"
+    },
+    "time": "evening",
+    "close": false,
+    "job": "s72c162c63f",
+    "kind": "ai",
+    "do": "scene"
+   }
+  ],
+  "words": [],
+  "notes": [
+   {
+    "s": "Source: chatprd.ai",
+    "t0": 10.235833333333334,
+    "t1": 11.708333333333334,
+    "plate": true
+   },
+   {
+    "s": "Source: podcasts.apple.com, May 2026",
+    "t0": 11.708333333333334,
+    "t1": 15.125
+   },
+   {
+    "s": "Source: podcasts.apple.com, May 2026",
+    "t0": 121.75,
+    "t1": 126.95833333333333
+   },
+   {
+    "s": "Source: chatprd.ai",
+    "t0": 177.575,
+    "t1": 179.79166666666666,
+    "plate": true
+   },
+   {
+    "s": "Source: podcasts.apple.com, May 2026",
+    "t0": 305.7083333333333,
+    "t1": 309.0416666666667
+   },
+   {
+    "s": "Source: podcasts.apple.com, Jul 2026",
+    "t0": 317.0416666666667,
+    "t1": 323.375
+   },
+   {
+    "s": "Source: podcasts.apple.com, May 2026",
+    "t0": 323.375,
+    "t1": 327.25
+   },
+   {
+    "s": "Source: podcasts.apple.com, May 2025",
+    "t0": 395.7916666666667,
+    "t1": 401.7083333333333
+   },
+   {
+    "s": "Source: clairevo.com",
+    "t0": 431.0775,
+    "t1": 433.5,
+    "plate": true
+   },
+   {
+    "s": "Source: podcasts.apple.com, Jul 2026",
+    "t0": 460.2916666666667,
+    "t1": 462.7083333333333
+   },
+   {
+    "s": "Source: Starter Story",
+    "t0": 483.9241666666667,
+    "t1": 485.3333333333333,
+    "plate": true
+   },
+   {
+    "s": "Source: chatprd.ai",
+    "t0": 529.8983333333333,
+    "t1": 531.2916666666666,
+    "plate": true
+   }
+  ],
+  "chapters": [
+   {
+    "t": 0.0,
+    "title": "The Twenty-Four-Hour Leak",
+    "mood": "reckon",
+    "time": "evening"
+   },
+   {
+    "t": 57.75,
+    "title": "A Glass of Wine",
+    "mood": "low",
+    "time": "dawn"
+   },
+   {
+    "t": 121.75,
+    "title": "Eighteen Months of Weekends",
+    "mood": "lift",
+    "time": "morning"
+   },
+   {
+    "t": 185.875,
+    "title": "The Fix That Tanked Signups",
+    "mood": "low",
+    "time": "dawn"
+   },
+   {
+    "t": 243.45833333333334,
+    "title": "The Fourth of July Hire",
+    "mood": "reckon",
+    "time": "evening"
+   },
+   {
+    "t": 299.5833333333333,
+    "title": "Twenty Agents to One Human",
+    "mood": "lift",
+    "time": "morning"
+   },
+   {
+    "t": 387.9166666666667,
+    "title": "The Loudspeaker",
+    "mood": "lift",
+    "time": "morning"
+   },
+   {
+    "t": 478.5416666666667,
+    "title": "What Nobody Can Check",
+    "mood": "reckon",
+    "time": "evening"
+   }
+  ]
+ },
+ "short": {
+  "size": [
+   1080,
+   1920
+  ],
+  "lead": 0.45,
+  "total": 48.791666666666664,
+  "shots": [
+   {
+    "line": "S01",
+    "t0": 0.0,
+    "t1": 4.791666666666667,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "dea65a204ae",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "S01",
+    "t0": 4.791666666666667,
+    "t1": 9.541666666666666,
+    "show": {
+     "do": "scene",
+     "who": "only a pair of hands",
+     "what": "hands typing on the laptop keys, the mug beside them",
+     "where": "desk",
+     "move": "the fingers type calmly"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "s9d03dba46e",
+    "kind": "ai",
+    "do": "scene"
+   },
+   {
+    "line": "S02",
+    "t0": 9.541666666666666,
+    "t1": 15.791666666666666,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "d9bbeadb1d2",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "S03",
+    "t0": 15.791666666666666,
+    "t1": 18.208333333333332,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "d218fc9c8fd",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "S04",
+    "t0": 18.208333333333332,
+    "t1": 23.291666666666668,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "da548fe49ce",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "S05",
+    "t0": 23.291666666666668,
+    "t1": 26.208333333333332,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "d8422c0c926",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "S06",
+    "t0": 26.208333333333332,
+    "t1": 32.083333333333336,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "db0880817c9",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "S07",
+    "t0": 32.083333333333336,
+    "t1": 36.416666666666664,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "d97cb522335",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "S08",
+    "t0": 36.416666666666664,
+    "t1": 41.25,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "d03b303bb82",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "S09",
+    "t0": 41.25,
+    "t1": 44.208333333333336,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "d85ee0d6390",
+    "kind": "3d",
+    "do": "desk"
+   },
+   {
+    "line": "S10",
+    "t0": 44.208333333333336,
+    "t1": 48.791666666666664,
+    "show": {
+     "do": "desk"
+    },
+    "time": "dawn",
+    "close": false,
+    "job": "da2aaafb014",
+    "kind": "3d",
+    "do": "desk"
+   }
+  ],
+  "words": [
+   {
+    "s": "Claire Vo didn't|expect ChatPRD",
+    "t0": 0.42000000000000004,
+    "t1": 2.8600000000000003
+   },
+   {
+    "s": "to become|a real product.",
+    "t0": 2.8600000000000003,
+    "t1": 4.8100000000000005
+   },
+   {
+    "s": "She said she just|wanted to",
+    "t0": 4.8100000000000005,
+    "t1": 6.16
+   },
+   {
+    "s": "learn, and buy|one glass of",
+    "t0": 6.16,
+    "t1": 8.62
+   },
+   {
+    "s": "wine a week.",
+    "t0": 8.62,
+    "t1": 9.669999999999998
+   },
+   {
+    "s": "In late twenty|twenty-three,",
+    "t0": 9.669999999999998,
+    "t1": 10.629999999999999
+   },
+   {
+    "s": "she built|the AI tool to",
+    "t0": 10.629999999999999,
+    "t1": 12.309999999999999
+   },
+   {
+    "s": "draft planning|documents,",
+    "t0": 12.309999999999999,
+    "t1": 14.12
+   },
+   {
+    "s": "copying her busy|day jobs.",
+    "t0": 14.12,
+    "t1": 15.95
+   },
+   {
+    "s": "Zero outside|investors.",
+    "t0": 16.25,
+    "t1": 17.7
+   },
+   {
+    "s": "She says she worked|every day,",
+    "t0": 17.7,
+    "t1": 19.43
+   },
+   {
+    "s": "every weekend,|and every holiday",
+    "t0": 19.43,
+    "t1": 21.47
+   },
+   {
+    "s": "for eighteen|months.",
+    "t0": 21.47,
+    "t1": 23.369999999999997
+   },
+   {
+    "s": "Customer demand|kept growing",
+    "t0": 23.369999999999997,
+    "t1": 24.63
+   },
+   {
+    "s": "until she went|full-time.",
+    "t0": 24.63,
+    "t1": 26.27
+   },
+   {
+    "s": "By May twenty|twenty-six,",
+    "t0": 26.27,
+    "t1": 27.59
+   },
+   {
+    "s": "she said|she was the only",
+    "t0": 27.59,
+    "t1": 28.81
+   },
+   {
+    "s": "full-time employee,|with a tiny",
+    "t0": 28.81,
+    "t1": 30.979999999999997
+   },
+   {
+    "s": "part-time team.",
+    "t0": 30.979999999999997,
+    "t1": 32.25
+   },
+   {
+    "s": "AI handles roughly|seventy to",
+    "t0": 32.42000000000001,
+    "t1": 34.080000000000005
+   },
+   {
+    "s": "eighty percent|of support",
+    "t0": 34.080000000000005,
+    "t1": 35.10000000000001
+   },
+   {
+    "s": "messages,|she says.",
+    "t0": 35.10000000000001,
+    "t1": 36.49000000000001
+   },
+   {
+    "s": "Every day,|she figures she talks",
+    "t0": 36.49000000000001,
+    "t1": 37.92000000000001
+   },
+   {
+    "s": "to AI twenty|times more than",
+    "t0": 37.92000000000001,
+    "t1": 39.900000000000006
+   },
+   {
+    "s": "any single|teammate.",
+    "t0": 39.900000000000006,
+    "t1": 41.330000000000005
+   },
+   {
+    "s": "That month,|she said it had",
+    "t0": 41.330000000000005,
+    "t1": 42.290000000000006
+   },
+   {
+    "s": "over fifty|thousand users.",
+    "t0": 42.290000000000006,
+    "t1": 44.28000000000001
+   },
+   {
+    "s": "She says it stays|profitable.",
+    "t0": 44.28000000000001,
+    "t1": 45.95
+   },
+   {
+    "s": "Not bad|for wine money.",
+    "t0": 45.95,
+    "t1": 47.410000000000004
+   }
+  ],
+  "notes": [],
+  "chapters": []
+ },
+ "thumbs": []
+}
