@@ -1,0 +1,2607 @@
+{
+ "version": 2,
+ "subject": "Zain Javaid",
+ "product": "Ghost",
+ "made": "2026-12-29",
+ "ai": "gemini:gemini-3.5-flash-lite",
+ "pages": {
+  "https://zainjavaid.com": "primary",
+  "https://zainjavaid.com/writing": "primary",
+  "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616": "primary",
+  "https://podcasts.apple.com/us/podcast/frontier-ai-models-will-run-local-in-6-months-zain-javaid/id1891088763?i=1000795243779": "primary",
+  "https://podcasts.apple.com/us/podcast/solo-founders/id1881721449": "reputable",
+  "https://en.wikipedia.org/wiki/Ghost": "reputable",
+  "https://www.indiatoday.in/amp/technology/news/story/meet-19-year-old-zain-javaid-and-his-gen-z-team-building-the-mac-mini-of-ai-agents-3010670-2026-10-06": "other",
+  "https://www.educationtimes.com/learning/meet-19-year-old-zain-javaid-and-his-gen-z-team-building-a-3499-mac-mini-for-ai-agents-after-raising-11-million/articleshow/134738960.cms": "other",
+  "https://newskarnataka.com/technology/19-year-old-zain-javaid-builds-ai-computer-core/07102026": "other"
+ },
+ "claims": [
+  {
+   "claim": "Zain Javaid is the founder and CEO of Ghost.",
+   "quote": "i'm the founder & ceo of ![Image 1: Ghost](https://zainjavaid.com/static/ghost-icon-hdr.png)[ghost](https://tryghost.ai/).",
+   "date": "",
+   "kind": "status",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://zainjavaid.com",
+   "source": "primary",
+   "also": [
+    "https://zainjavaid.com/writing",
+    "https://www.educationtimes.com/learning/meet-19-year-old-zain-javaid-and-his-gen-z-team-building-a-3499-mac-mini-for-ai-agents-after-raising-11-million/articleshow/134738960.cms"
+   ],
+   "strong": true,
+   "id": "C001"
+  },
+  {
+   "claim": "Ghost allows people to build, scale, and deploy personal intelligence.",
+   "quote": "we let people build, scale, and deploy personal intelligence.",
+   "date": "",
+   "kind": "event",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://zainjavaid.com",
+   "source": "primary",
+   "also": [
+    "https://zainjavaid.com/writing"
+   ],
+   "strong": true,
+   "id": "C002"
+  },
+  {
+   "claim": "Zain Javaid was previously a quant at Millennium.",
+   "quote": "i was previously a quant at ![Image 2: Millennium](https://zainjavaid.com/static/millennium-logo.png)[millennium](https://www.mlp.com/) and a ![Image 3: Z Fellows](https://zainjavaid.com/static/zfellows-logo.png)[zfellow](https://zfellows.com/).",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://zainjavaid.com",
+   "source": "primary",
+   "also": [
+    "https://zainjavaid.com/writing",
+    "https://www.indiatoday.in/amp/technology/news/story/meet-19-year-old-zain-javaid-and-his-gen-z-team-building-the-mac-mini-of-ai-agents-3010670-2026-10-06",
+    "https://www.indiatoday.in/amp/technology/news/story/meet-19-year-old-zain-javaid-and-his-gen-z-team-building-the-mac-mini-of-ai-agents-3010670-2026-10-06",
+    "https://www.educationtimes.com/learning/meet-19-year-old-zain-javaid-and-his-gen-z-team-building-a-3499-mac-mini-for-ai-agents-after-raising-11-million/articleshow/134738960.cms",
+    "https://newskarnataka.com/technology/19-year-old-zain-javaid-builds-ai-computer-core/07102026"
+   ],
+   "strong": true,
+   "id": "C003"
+  },
+  {
+   "claim": "Zain Javaid was previously a Z Fellow.",
+   "quote": "i was previously a quant at ![Image 2: Millennium](https://zainjavaid.com/static/millennium-logo.png)[millennium](https://www.mlp.com/) and a ![Image 3: Z Fellows](https://zainjavaid.com/static/zfellows-logo.png)[zfellow](https://zfellows.com/).",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://zainjavaid.com",
+   "source": "primary",
+   "also": [
+    "https://zainjavaid.com/writing"
+   ],
+   "strong": true,
+   "id": "C004"
+  },
+  {
+   "claim": "Zain Javaid worked full-time at a hedge fund at age 14.",
+   "quote": "Well, I went to go work like full time at a hedge fund when I was 14 and then found myself like very existentially bored with what I was doing.",
+   "date": "2014",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "also": [
+    "https://podcasts.apple.com/us/podcast/solo-founders/id1881721449"
+   ],
+   "strong": true,
+   "id": "C005"
+  },
+  {
+   "claim": "Ghost is an AI hardware company that pulls in context from apps, files, camera feeds, health data, and finances to run on a local model.",
+   "quote": "We're an AI hardware company. We pull in context from everything from like apps and files to camera feeds, health data, finances. We give it all to a local model that is kind of like reasoning over this 24-7 and is able to do things on your behalf.",
+   "date": "2026",
+   "kind": "background",
+   "phase": "first_product",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C006"
+  },
+  {
+   "claim": "Ghost launched its first product named Core, which is a personal AI computer.",
+   "quote": "Our first product that we launched pretty recently is called Core. It's a personal AI computer.",
+   "date": "2026",
+   "kind": "event",
+   "phase": "launch",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C007"
+  },
+  {
+   "claim": "Zain Javaid started coding after watching a documentary about Jim Simons Rentech.",
+   "quote": "So more than anything else, I started coding because I watched this documentary about like Jim Simon's Rentech and I thought it was the coolest thing ever.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C008"
+  },
+  {
+   "claim": "Zain Javaid raised his first fund when he was 12 years old.",
+   "quote": "Like I can code up infinite money machines if I'm good enough at it. So I started coding off of that, like watch these four and a half hour long YouTube videos and like raise my first fund when I was 12",
+   "date": "",
+   "kind": "event",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "YouTube",
+   "purpose": "to watch four and a half hour long videos to learn coding",
+   "result": "raised his first fund when he was 12",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C009"
+  },
+  {
+   "claim": "Zain Javaid's first company was an AI event planner built to see if he could build a better event planner than his mom.",
+   "quote": "my first company was like an AI event planner. I kind of like experimented like whether I can build like a better event planner than my mom with AI.",
+   "date": "",
+   "kind": "background",
+   "phase": "first_product",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "AI",
+   "purpose": "to build a better event planner than his mom",
+   "result": "turned into a decent vertical SaaS for the time",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C010"
+  },
+  {
+   "claim": "Zain Javaid moved to San Francisco knowing nobody and stayed in an Airbnb in the Tenderloin for six weeks.",
+   "quote": "I moved out here. I knew nobody. So I moved out here. I got this Airbnb and Tenderloin for six weeks.",
+   "date": "",
+   "kind": "event",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Airbnb",
+   "purpose": "accommodation upon moving to San Francisco",
+   "result": "lived in the Tenderloin for six weeks knowing nobody",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C011"
+  },
+  {
+   "claim": "The Airbnb cost $35 a night.",
+   "quote": "It was $35 a night. I thought it was a great deal. $35 a night? $35 a night. It was a steal.",
+   "date": "",
+   "kind": "cost",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C012"
+  },
+  {
+   "claim": "The Airbnb had one shared bathroom for eight rooms in the heart of the Tenderloin.",
+   "quote": "And then I realized why it was a steal. It was one shared bathroom for eight rooms. It was like heart of tenderloin.",
+   "date": "",
+   "kind": "setback",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C013"
+  },
+  {
+   "claim": "Initially, Zain Javaid wanted to find a co-founder because he felt he lacked the classical CEO skills like pitching and visionary aura.",
+   "quote": "My goal at the time actually is I really wanted to find a co-founder. Because I felt like I had a good technical grounding, but I was not yet good at the things that I thought a classically good CEO should be good at.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C014"
+  },
+  {
+   "claim": "When Zain Javaid came to San Francisco, he knew he wanted to work on personal AI with a thesis on context and proactivity.",
+   "quote": "So when I came out here, I knew I wanted to work on personal AI. And I had some broad theses. The first one is I think context is going to be super important.",
+   "date": "",
+   "kind": "event",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "started building a proactive AI assistant",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C015"
+  },
+  {
+   "claim": "The first product idea was a proactive AI assistant connected to Gmail or Notion to triage emails and take action.",
+   "quote": "So I started building this proactive AI assistant to connect to stuff like Gmail or Notion. And the goal is as emails come in, we triage them, try to take action based on them.",
+   "date": "",
+   "kind": "step",
+   "phase": "first_product",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Gmail, Notion",
+   "purpose": "connect to AI assistant to triage incoming emails and take action",
+   "result": "built the first proactive AI assistant idea",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C016"
+  },
+  {
+   "claim": "The first product idea had flaws because models were not ready and the extracted information and actions were not rich enough.",
+   "quote": "It was really bad in a lot of ways. The first one is models were just not ready to do interesting proactive tasks. The other one, though, is that the information that we were able to pull and the actions we were able to take were just not that rich.",
+   "date": "",
+   "kind": "setback",
+   "phase": "first_product",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "realized it was not a very good idea to begin with",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C017"
+  },
+  {
+   "claim": "Corey from ZFellows provided the first check of $200K very early after Zain applied raw.",
+   "quote": "So like Corey from ZFellows was like my first check ever. I just applied to ZFellows raw and talked to him and he threw in 200K very early.",
+   "date": "",
+   "kind": "event",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "funding applied through ZFellows",
+   "result": "covered living expenses and let Zain move out of the Tenderloin",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C018"
+  },
+  {
+   "claim": "The desktop app product reached 4,000 to 5,000 users pretty quickly through pure organic early UGC on Twitter.",
+   "quote": "And we ended up getting to like 4,000 to 5,000 users like pretty quickly on this like desktop app effectively.",
+   "date": "",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Twitter",
+   "purpose": "posting about the product for early user-generated content",
+   "result": "reached 4,000 to 5,000 users pretty quickly",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C019"
+  },
+  {
+   "claim": "In April or May of the current year, operating system level development was underway as a team of two or three.",
+   "quote": "And so we're a team of two or three at this point. And I kind of think, okay, if we were able to start from scratch, this would be way easier. Because I wouldn't have to deal with macOS permissioning.",
+   "date": "2025-04",
+   "kind": "event",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "macOS",
+   "purpose": "operating system integration for the AI agent",
+   "result": "ran into platform and permissioning limitations",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C020"
+  },
+  {
+   "claim": "A weekend hackathon project involved putting a 3D printed box together, placing a GPU in it, and loading their software.",
+   "quote": "What if weekend hackathon project, let's just put a 3D printed box together, pop a GPU in there, and put our software on it. And so we spend a weekend getting this box together.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "3D printed box, GPU",
+   "purpose": "house the hardware and run their software during a weekend hackathon",
+   "result": "created a rough hardware prototype sent to a few people",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C021"
+  },
+  {
+   "claim": "The hardware prototype users used the device 50 to 100 times a day for everything.",
+   "quote": "People were using it constantly. People would use it 50 to 100 times a day. They'd use it for everything. They would talk to it about everything.",
+   "date": "",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "made the product foundational for their life",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C022"
+  },
+  {
+   "claim": "Over the span of three days after the hardware test, Zain decided to sprint and build hardware.",
+   "quote": "Over the span of the next three days, I decided, let's just sprint on this and let's go and build hardware effectively.",
+   "date": "",
+   "kind": "event",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "transitioned to building hardware",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C023"
+  },
+  {
+   "claim": "Zain Javaid notes that 90% plus of his day is spent interacting with an Apple device.",
+   "quote": "Like 90% plus of my day is spent interacting with an Apple device. It is the most important ecosystem in my life by far.",
+   "date": "",
+   "kind": "quote",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Apple device",
+   "purpose": "daily interaction and ecosystem",
+   "result": "",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C024"
+  },
+  {
+   "claim": "The product features stainless steel on the sides and an acrylic front and top face with lighting that shines through.",
+   "quote": "So the product itself, stainless steel on the sides, and we have acrylic front face, top face. And so we kind of like shine light through it.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C025"
+  },
+  {
+   "claim": "Users can transfer their browser with all login accounts so they do not need to re-login to Gmail, Google Drive, Notion, or DoorDash.",
+   "quote": "Little things like you can transfer your browser with all the login accounts to this, like so you can do a full transfer. Obviously all locals, all this data is like encrypted and stored in device and we can't see any of it. But you transfer it over.",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "browser transfer",
+   "purpose": "to auto-pair and avoid re-logging into accounts like Gmail, Google Drive, Notion, or DoorDash",
+   "result": "accounts are auto-paired in the background",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C026"
+  },
+  {
+   "claim": "The device can scan all devices on a home network and auto-pair to smart home devices, cameras, printers, and TVs.",
+   "quote": "We can do something like one-click button press. We'll scan all the devices on your home network, auto-pair to all of them. So this is everything from, you check the boxes, but it's stuff like cameras, but even stuff like, we'll integrate with printers or TVs.",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "one-click button press network scanner",
+   "purpose": "to scan home network and auto-pair with smart home devices, cameras, printers, and TVs",
+   "result": "seamless integration with home network devices",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C027"
+  },
+  {
+   "claim": "The computer product is priced at $3,500.",
+   "quote": "If you were spending, for example, for us, it's like a $3,500 computer.",
+   "date": "",
+   "kind": "number",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C028"
+  },
+  {
+   "claim": "Batch one and batch two users were power users, 1% of agent users, or people experimenting with local models in their basement.",
+   "quote": "In the same way, I think early PC was similar. You're assembling components and you're building this thing yourself and you're trying to get value out of it. There's no great software stack around it. So I think that was like, when I look at the people that sold our batch one and a lot of our batch two, it was them.",
+   "date": "",
+   "kind": "audience",
+   "phase": "audience",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C029"
+  },
+  {
+   "claim": "The product launch went broad, reaching small business owners and technically proficient people, and the launch was totally organic.",
+   "quote": "So the launch went pretty broad. We started having people that were just small business owners or still technically proficient people that had experienced with agents before. But I think it actually reached a broader audience than I thought it was going to. And it was kind of surreal. I was scrolling through Instagram Reels, and I saw our launch video on it. And our launch was totally organics.",
+   "date": "",
+   "kind": "channel",
+   "phase": "launch",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Instagram Reels",
+   "purpose": "organic launch video distribution",
+   "result": "reached a broader audience with launch videos getting around 800,000 views",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C030"
+  },
+  {
+   "claim": "The company's current product and setup costs $3,500 because it requires running a $2,000 GPU and a 27 to 185B model to achieve useful intelligence.",
+   "quote": "what we, like, our biggest input to cost right now, and the reason we're $3,500, is to run intelligence that we feel is useful. We need a $2,000 GPU and, like, a 27 to, like, 185B model.",
+   "date": "",
+   "kind": "cost",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "GPU",
+   "purpose": "run intelligence that we feel is useful",
+   "result": "the reason we're $3,500",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C031"
+  },
+  {
+   "claim": "In the next 8 to 12 months, the gen 2 product will be bundled and cost one-fifth to one-sixth of the current price.",
+   "quote": "I bet in the next like 8 to 12 months for like our gen 2 product we will bundle and it'll be like 1 fifth to 1 sixth the price of what it is now.",
+   "date": "",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C032"
+  },
+  {
+   "claim": "The company reached 4,000 to 5,000 users before the founder started thinking about hiring.",
+   "quote": "as we started to mature, we got to 4,000 to 5,000 users, and I started thinking about, okay, maybe there's something here, or maybe directionally we are on the right track.",
+   "date": "",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C033"
+  },
+  {
+   "claim": "The founder avoided hiring for the first six to eight months of the company.",
+   "quote": "I avoided hiring for, like, the first, I'd say, like, six to eight months of the company. Like, when we raised our seed, we were, like, still, like, it was still, like, largely just me.",
+   "date": "",
+   "kind": "event",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C034"
+  },
+  {
+   "claim": "The very first hire made by the company was a founding designer.",
+   "quote": "our first hire ever was our founding designer and immediately, first week, I was like holy shit, why was I ever in Figma, like never let me anywhere near Figma ever again.",
+   "date": "",
+   "kind": "event",
+   "phase": "growth",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "Figma",
+   "purpose": "doing design work before hiring a designer",
+   "result": "never let me anywhere near Figma ever again",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C035"
+  },
+  {
+   "claim": "The team operated with only four people building hardware for a long time.",
+   "quote": "we were four people building hardware for a long time. And it was basically ev",
+   "date": "",
+   "kind": "number",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C036"
+  },
+  {
+   "claim": "Zain slept in the office for five months.",
+   "quote": "I slept in the office for five months.",
+   "date": "",
+   "kind": "event",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C037"
+  },
+  {
+   "claim": "It took about two weeks to set up the hardware and iteration process.",
+   "quote": "once you have it set up it took us about two weeks which itself was impressive",
+   "date": "",
+   "kind": "step",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "enabled controlling their own speed of hardware iteration",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C038"
+  },
+  {
+   "claim": "They cut metal downstairs on a laser cutter during the iteration process.",
+   "quote": "we would go downstairs we would cut metal on our like laser cutter we would like assemble everything together",
+   "date": "",
+   "kind": "tool",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "laser cutter",
+   "purpose": "cutting metal parts for the hardware",
+   "result": "",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C039"
+  },
+  {
+   "claim": "They removed external bottlenecks by ordering a thousand GPUs upfront.",
+   "quote": "Let's have some self-belief and order like a bunch of them up front. Like let's order, we ordered a thousand GPUs.",
+   "date": "",
+   "kind": "event",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "removed external constraints and allowed them to move ridiculously fast",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C040"
+  },
+  {
+   "claim": "Zain Javaid watched the movie 2001: A Space Odyssey which inspired the product design.",
+   "quote": "the design of the product was, like, ripped from, like, the monolith from 2001 Space Odyssey. I thought it was, like, I thought it was beautiful and I just, like, started, like, that was, like, basically, I had no idea what it was going to look like until I watched that movie.",
+   "date": "",
+   "kind": "event",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "determined the final visual design of the product based on the monolith",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C041"
+  },
+  {
+   "claim": "Zain Javaid went on an eight and a half hour walk to question whether he should drop the personal project.",
+   "quote": "I remember I went on this eight and a half hour walk where I was like, do I need to drop this personally? I think, is this actually what I thought it was?",
+   "date": "",
+   "kind": "event",
+   "phase": "setback",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "he realized this was the only thing he cared about and continued building",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C042"
+  },
+  {
+   "claim": "Zain Javaid spent eight hours talking through options and came to the conclusion that founding a company was all he wanted to do.",
+   "quote": "And I talked through all of it for eight hours. And I was like, what could I possibly do? And I went through every possible option.",
+   "date": "",
+   "kind": "event",
+   "phase": "before",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C043"
+  },
+  {
+   "claim": "Zain Javaid went on a three-hour walk and talk session before deciding to work on hardware.",
+   "quote": "And so I kind of went on a similar, I had a three-hour walk and talk session where I was like, holy shit, I'm going to do hardware.",
+   "date": "",
+   "kind": "event",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C044"
+  },
+  {
+   "claim": "Zain Javaid does not believe he would be doing what he is today or be the same founder if he had a co-founder.",
+   "quote": "Yeah, I don't think we'd be doing what we are today. And I don't think I'd be the founder I am today if I had a co-founder.",
+   "date": "",
+   "kind": "quote",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "primary",
+   "strong": true,
+   "id": "C045"
+  },
+  {
+   "claim": "Ghost made a big bet on local models four months ago.",
+   "quote": "So we actually made this big bet on local, I want to say four months ago. And I think back when we did it, like it's really good whenever you can position your company around bets that feel really non-obvious or they almost feel like stupid at the time.",
+   "date": "2026-06",
+   "kind": "event",
+   "phase": "build",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "To position the company around a non-obvious bet on local AI models.",
+   "result": "The company built products around local AI despite early model limitations.",
+   "page_date": "2026-10-11",
+   "url": "https://podcasts.apple.com/us/podcast/frontier-ai-models-will-run-local-in-6-months-zain-javaid/id1891088763?i=1000795243779",
+   "source": "primary",
+   "strong": true,
+   "id": "C046"
+  },
+  {
+   "claim": "Zain Javaid's product for Ghost over the next 6 to 12 months is aiming to be a plug-in brain in a box that functions as an autonomous brain.",
+   "quote": "when I think about even what our product is trying to be over the next 6, 12 months, it's I want to be able to sell a brain in a box. I plug it into a wall, spend like 5 to 10 minutes setting it up.",
+   "date": "2025",
+   "kind": "status",
+   "phase": "now",
+   "speaker": "subject",
+   "first_person": true,
+   "self_reported": true,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-10-11",
+   "url": "https://podcasts.apple.com/us/podcast/frontier-ai-models-will-run-local-in-6-months-zain-javaid/id1891088763?i=1000795243779",
+   "source": "primary",
+   "strong": true,
+   "id": "C047"
+  },
+  {
+   "claim": "Ghost came out of stealth with $11 million in funding led by Andreessen Horowitz and launched Core.",
+   "quote": "Today, Ghost came out of stealth with $11 million in funding led by Andreessen Horowitz. And they launched Core.",
+   "date": "2026-10",
+   "kind": "event",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Core",
+   "purpose": "A $3,500 computer built specifically for personal AI to run locally and learn context.",
+   "result": "Ghost came out of stealth and launched its first product.",
+   "page_date": "2026-10-11",
+   "url": "https://podcasts.apple.com/us/podcast/frontier-ai-models-will-run-local-in-6-months-zain-javaid/id1891088763?i=1000795243779",
+   "source": "primary",
+   "strong": true,
+   "id": "C048"
+  },
+  {
+   "claim": "Core is a $3,500 computer built specifically for personal AI.",
+   "quote": "This is a $3,500 computer built specifically for personal AI. So this idea is that you can have AI that runs on your own hardware.",
+   "date": "2026-10",
+   "kind": "number",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Core",
+   "purpose": "Built specifically for personal AI to run locally.",
+   "result": "Users can have AI running on their own hardware.",
+   "page_date": "2026-10-11",
+   "url": "https://podcasts.apple.com/us/podcast/frontier-ai-models-will-run-local-in-6-months-zain-javaid/id1891088763?i=1000795243779",
+   "source": "primary",
+   "strong": true,
+   "id": "C049"
+  },
+  {
+   "claim": "Zain Javaid started Ghost solo, knowing nobody in San Francisco.",
+   "quote": "He started Ghost solo, knowing nobody in San Francisco, and at 19 raised an $11M seed led by a16z.",
+   "date": "",
+   "kind": "event",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026",
+   "url": "https://podcasts.apple.com/us/podcast/solo-founders/id1881721449",
+   "source": "reputable",
+   "strong": true,
+   "id": "C050"
+  },
+  {
+   "claim": "At age 19, Zain Javaid raised an $11M seed round led by a16z for Ghost.",
+   "quote": "He started Ghost solo, knowing nobody in San Francisco, and at 19 raised an $11M seed led by a16z.",
+   "date": "",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026",
+   "url": "https://podcasts.apple.com/us/podcast/solo-founders/id1881721449",
+   "source": "reputable",
+   "strong": true,
+   "id": "C051"
+  },
+  {
+   "claim": "Ghost makes Core, a $3,499 personal AI computer that runs its AI models at home.",
+   "quote": "Ghost now makes Core, a $3,499 personal AI computer that runs its AI models at home, and builds its hardware in-house.",
+   "date": "",
+   "kind": "status",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026",
+   "url": "https://podcasts.apple.com/us/podcast/solo-founders/id1881721449",
+   "source": "reputable",
+   "strong": true,
+   "id": "C052"
+  },
+  {
+   "claim": "Ghost builds its hardware in-house.",
+   "quote": "Ghost now makes Core, a $3,499 personal AI computer that runs its AI models at home, and builds its hardware in-house.",
+   "date": "",
+   "kind": "status",
+   "phase": "now",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026",
+   "url": "https://podcasts.apple.com/us/podcast/solo-founders/id1881721449",
+   "source": "reputable",
+   "strong": true,
+   "id": "C053"
+  },
+  {
+   "claim": "Spiritualism reached its peak growth in membership from the 1840s to the 1920s.",
+   "quote": "Spiritualism developed in the United States and reached its peak growth in membership from the 1840s to the 1920s, especially in English-language countries.",
+   "date": "1840-1920",
+   "kind": "event",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://en.wikipedia.org/wiki/Ghost",
+   "source": "reputable",
+   "strong": true,
+   "id": "C054"
+  },
+  {
+   "claim": "The Solo Founders program invests $100,000 in the company.",
+   "quote": "And we also invest $100,000 in your company.",
+   "date": "",
+   "kind": "number",
+   "phase": "now",
+   "speaker": "other",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-12-02",
+   "url": "https://podcasts.apple.com/us/podcast/he-was-a-quant-at-14-now-hes-building-ai-you-own/id1881721449?i=1000805325616",
+   "source": "other",
+   "strong": false,
+   "id": "C055"
+  },
+  {
+   "claim": "Zain Javaid and his Gen-Z team are building a $3,499 personal AI computer like the Mac Mini called Core.",
+   "quote": "Nineteen-year-old tech founder Zain Javaid and his Gen-Z team, including Gautam Sharda, are building a $3,499 personal AI computer like the Mac Mini, designed to run agents, understand users and work in the background.",
+   "date": "2026",
+   "kind": "event",
+   "phase": "first_product",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-10-06",
+   "url": "https://www.indiatoday.in/amp/technology/news/story/meet-19-year-old-zain-javaid-and-his-gen-z-team-building-the-mac-mini-of-ai-agents-3010670-2026-10-06",
+   "source": "other",
+   "strong": true,
+   "id": "C056"
+  },
+  {
+   "claim": "AI startup Ghost has raised $11 million.",
+   "quote": "Co-founded by 19-year-old Zain Javaid and three other young founders, Ghost has already raised $11 million to turn that idea into a real product.",
+   "date": "",
+   "kind": "number",
+   "phase": "build",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-10-06",
+   "url": "https://www.indiatoday.in/amp/technology/news/story/meet-19-year-old-zain-javaid-and-his-gen-z-team-building-the-mac-mini-of-ai-agents-3010670-2026-10-06",
+   "source": "other",
+   "strong": true,
+   "id": "C057"
+  },
+  {
+   "claim": "After ChatGPT arrived in 2022, Zain Javaid became interested in AI.",
+   "quote": "Then ChatGPT arrived in 2022, and he became interested in AI and its possibilities. That interest eventually led him to the idea behind Ghost.",
+   "date": "2022",
+   "kind": "event",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "ChatGPT",
+   "purpose": "sparked interest in AI and its possibilities",
+   "result": "led to the idea behind Ghost",
+   "page_date": "2026-10-06",
+   "url": "https://www.indiatoday.in/amp/technology/news/story/meet-19-year-old-zain-javaid-and-his-gen-z-team-building-the-mac-mini-of-ai-agents-3010670-2026-10-06",
+   "source": "other",
+   "strong": false,
+   "id": "C058"
+  },
+  {
+   "claim": "Gautam Sharda previously worked as a software engineer at Google.",
+   "quote": "Before joining the startup, he worked as a software engineer at Google, where he worked on Cloud SDK build and release infrastructure, as well as infrastructure related to Gemini Code Assist's retrieval-augmented generation and evaluation systems.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "Cloud SDK, Gemini Code Assist",
+   "purpose": "build and release infrastructure, retrieval-augmented generation and evaluation systems",
+   "result": "",
+   "page_date": "2026-10-06",
+   "url": "https://www.indiatoday.in/amp/technology/news/story/meet-19-year-old-zain-javaid-and-his-gen-z-team-building-the-mac-mini-of-ai-agents-3010670-2026-10-06",
+   "source": "other",
+   "strong": false,
+   "id": "C059"
+  },
+  {
+   "claim": "Gautam Sharda co-founded a previous startup where he raised $500,000.",
+   "quote": "Before Ghost, Sharda was also a co-founder of another startup, where he worked on AI agents for computer use, raised $500,000 and piloted voice AI for dental clinics.",
+   "date": "",
+   "kind": "number",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "raised $500,000",
+   "page_date": "2026-10-06",
+   "url": "https://www.indiatoday.in/amp/technology/news/story/meet-19-year-old-zain-javaid-and-his-gen-z-team-building-the-mac-mini-of-ai-agents-3010670-2026-10-06",
+   "source": "other",
+   "also": [
+    "https://www.indiatoday.in/amp/technology/news/story/meet-19-year-old-zain-javaid-and-his-gen-z-team-building-the-mac-mini-of-ai-agents-3010670-2026-10-06"
+   ],
+   "strong": false,
+   "id": "C060"
+  },
+  {
+   "claim": "Yifei Chen worked as a designer at OKX before joining Ghost.",
+   "quote": "Before joining Ghost, Chen worked as a designer at OKX, where she designed and art-directed visuals for major product releases and campaigns.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-10-06",
+   "url": "https://www.indiatoday.in/amp/technology/news/story/meet-19-year-old-zain-javaid-and-his-gen-z-team-building-the-mac-mini-of-ai-agents-3010670-2026-10-06",
+   "source": "other",
+   "also": [
+    "https://www.indiatoday.in/amp/technology/news/story/meet-19-year-old-zain-javaid-and-his-gen-z-team-building-the-mac-mini-of-ai-agents-3010670-2026-10-06",
+    "https://newskarnataka.com/technology/19-year-old-zain-javaid-builds-ai-computer-core/07102026"
+   ],
+   "strong": false,
+   "id": "C061"
+  },
+  {
+   "claim": "Core is a $3,499 personal computer designed specifically to run AI agents without a screen.",
+   "quote": "The company's first product is Core, a $3,499 personal computer designed specifically to run AI agents. Unlike a conventional desktop, Core does not have a screen.",
+   "date": "",
+   "kind": "event",
+   "phase": "first_product",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-10-06",
+   "url": "https://www.indiatoday.in/amp/technology/news/story/meet-19-year-old-zain-javaid-and-his-gen-z-team-building-the-mac-mini-of-ai-agents-3010670-2026-10-06",
+   "source": "other",
+   "also": [
+    "https://www.indiatoday.in/amp/technology/news/story/meet-19-year-old-zain-javaid-and-his-gen-z-team-building-the-mac-mini-of-ai-agents-3010670-2026-10-06",
+    "https://newskarnataka.com/technology/19-year-old-zain-javaid-builds-ai-computer-core/07102026"
+   ],
+   "strong": true,
+   "id": "C062"
+  },
+  {
+   "claim": "Zain Javaid grew bored with his work as a quant.",
+   "quote": "Javaid revealed that he eventually grew bored with the work. Then ChatGPT arrived in 2022, and he became interested in AI and its possibilities.",
+   "date": "2022",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "ChatGPT",
+   "purpose": "sparked interest in AI and its possibilities",
+   "result": "led him to the idea behind Ghost",
+   "page_date": "2026-10-06",
+   "url": "https://www.indiatoday.in/amp/technology/news/story/meet-19-year-old-zain-javaid-and-his-gen-z-team-building-the-mac-mini-of-ai-agents-3010670-2026-10-06",
+   "source": "other",
+   "strong": false,
+   "id": "C063"
+  },
+  {
+   "claim": "Gautam Sharda worked as a software engineer at Google before joining Ghost.",
+   "quote": "Before joining the startup, he worked as a software engineer at Google, where he worked on Cloud SDK build and release infrastructure",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-10-06",
+   "url": "https://www.indiatoday.in/amp/technology/news/story/meet-19-year-old-zain-javaid-and-his-gen-z-team-building-the-mac-mini-of-ai-agents-3010670-2026-10-06",
+   "source": "other",
+   "also": [
+    "https://newskarnataka.com/technology/19-year-old-zain-javaid-builds-ai-computer-core/07102026"
+   ],
+   "strong": false,
+   "id": "C064"
+  },
+  {
+   "claim": "Nicholas Chua worked in growth at Wispr Flow and at TikTok.",
+   "quote": "Before joining Ghost, he worked in growth at Wispr Flow and also spent time at TikTok, where he worked on governance agents.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "gained a mix of growth, product and AI experience",
+   "page_date": "2026-10-06",
+   "url": "https://www.indiatoday.in/amp/technology/news/story/meet-19-year-old-zain-javaid-and-his-gen-z-team-building-the-mac-mini-of-ai-agents-3010670-2026-10-06",
+   "source": "other",
+   "strong": false,
+   "id": "C065"
+  },
+  {
+   "claim": "Ghost raised an $11 million seed funding round led by a16z.",
+   "quote": "Ghost came out of stealth this week after a year of work and announced an $11 million seed funding round led by Andreessen Horowitz (a16z).",
+   "date": "",
+   "kind": "number",
+   "phase": "growth",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "",
+   "url": "https://www.educationtimes.com/learning/meet-19-year-old-zain-javaid-and-his-gen-z-team-building-a-3499-mac-mini-for-ai-agents-after-raising-11-million/articleshow/134738960.cms",
+   "source": "other",
+   "also": [
+    "https://newskarnataka.com/technology/19-year-old-zain-javaid-builds-ai-computer-core/07102026"
+   ],
+   "strong": true,
+   "id": "C066"
+  },
+  {
+   "claim": "ChatGPT was launched in 2022 and changed everything for Zain Javaid.",
+   "quote": "Then in 2022 ChatGPT came along which changed everything.",
+   "date": "2022",
+   "kind": "event",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "ChatGPT",
+   "purpose": "understand people and act intelligently",
+   "result": "lit a fire in him that wasn’t about money or spreadsheets",
+   "page_date": "",
+   "url": "https://www.educationtimes.com/learning/meet-19-year-old-zain-javaid-and-his-gen-z-team-building-a-3499-mac-mini-for-ai-agents-after-raising-11-million/articleshow/134738960.cms",
+   "source": "other",
+   "strong": false,
+   "id": "C067"
+  },
+  {
+   "claim": "Ghost started taking pre-orders for Core on October 5, 2026.",
+   "quote": "The Core costs $ 3,449 dollars and Ghost has started taking preorders for its group on October 5, 2026.",
+   "date": "2026-10-05",
+   "kind": "event",
+   "phase": "launch",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "started taking preorders for its group",
+   "page_date": "",
+   "url": "https://www.educationtimes.com/learning/meet-19-year-old-zain-javaid-and-his-gen-z-team-building-a-3499-mac-mini-for-ai-agents-after-raising-11-million/articleshow/134738960.cms",
+   "source": "other",
+   "strong": false,
+   "id": "C068"
+  },
+  {
+   "claim": "Ghost is a San Francisco-based company founded by a team led by 19-year-old Zain Javaid.",
+   "quote": "Ghost, a San Francisco-based company founded by a remarkably young team led by 19-year-old Zain Javaid.",
+   "date": "2026",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-10-07",
+   "url": "https://newskarnataka.com/technology/19-year-old-zain-javaid-builds-ai-computer-core/07102026",
+   "source": "other",
+   "strong": true,
+   "id": "C069"
+  },
+  {
+   "claim": "Zain Javaid became interested in artificial intelligence after ChatGPT emerged in 2022.",
+   "quote": "However, Javaid eventually became interested in artificial intelligence after ChatGPT emerged in 2022.",
+   "date": "2022",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "ChatGPT",
+   "purpose": "sparked interest in artificial intelligence",
+   "result": "",
+   "page_date": "2026-10-07",
+   "url": "https://newskarnataka.com/technology/19-year-old-zain-javaid-builds-ai-computer-core/07102026",
+   "source": "other",
+   "strong": false,
+   "id": "C070"
+  },
+  {
+   "claim": "Nicholas Chua worked in growth at Wispr Flow and spent time at TikTok working on governance agents.",
+   "quote": "previously worked in growth at Wispr Flow. He also spent time at TikTok, where he worked on governance agents.",
+   "date": "",
+   "kind": "background",
+   "phase": "before",
+   "speaker": "writer",
+   "first_person": false,
+   "self_reported": false,
+   "tool": "",
+   "purpose": "",
+   "result": "",
+   "page_date": "2026-10-07",
+   "url": "https://newskarnataka.com/technology/19-year-old-zain-javaid-builds-ai-computer-core/07102026",
+   "source": "other",
+   "strong": false,
+   "id": "C071"
+  },
+  {
+   "claim": "Zain Javaid shared an announcement and link to order Core on Twitter.",
+   "quote": "Introducing Core, The Personal Al ComputerThe most powerful technology humanity has built should belong to youOrder today: https://t.co/tlNxSu5B5C pic.twitter.com/C8Rqv4eHLl— Zain Javaid (@zainmfj) October 5, 2026",
+   "date": "2026-10-05",
+   "kind": "channel",
+   "phase": "launch",
+   "speaker": "subject",
+   "first_person": false,
+   "self_reported": true,
+   "tool": "Twitter",
+   "purpose": "to introduce and take orders for Core",
+   "result": "",
+   "page_date": "2026-10-07",
+   "url": "https://newskarnataka.com/technology/19-year-old-zain-javaid-builds-ai-computer-core/07102026",
+   "source": "other",
+   "strong": false,
+   "id": "C072"
+  }
+ ],
+ "sheets": {
+  "before": {
+   "phase": "before",
+   "summary": "Zain Javaid started coding at a young age after watching a documentary, eventually working as a quant at Millennium and a hedge fund before growing bored. Following the release of ChatGPT in 2022, his interest pivoted to artificial intelligence and the concept that would become Ghost. He moved to San Francisco, staying in a cheap and rugged Airbnb in the Tenderloin while seeking a co-founder and reflecting on his career options. Meanwhile, key team members like Gautam Sharda, Yifei Chen, and Nicholas Chua built diverse prior experience in tech, design, and growth before joining forces.",
+   "timeline": [
+    {
+     "date": "2014",
+     "what": "Zain Javaid worked full-time at a hedge fund at age 14 after starting his coding and finance journey early.",
+     "ids": [
+      "C005"
+     ]
+    },
+    {
+     "date": "2022",
+     "what": "ChatGPT launched, sparking Zain Javaid's interest in AI and leading him to grow bored with his quant work, ultimately inspiring the idea behind Ghost.",
+     "ids": [
+      "C058",
+      "C063",
+      "C067",
+      "C070"
+     ]
+    },
+    {
+     "date": "2026",
+     "what": "Ghost became established as a San Francisco-based company led by 19-year-old Zain Javaid.",
+     "ids": [
+      "C069"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Learned to code and raised an early fund",
+     "tool": "YouTube videos",
+     "purpose": "To build financial and technical capabilities",
+     "time": "Early youth",
+     "cost": "",
+     "result": "Raised a fund and began working in quantitative finance",
+     "ids": [
+      "C008",
+      "C009"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Moved to San Francisco to find a co-founder and evaluate paths",
+     "tool": "Airbnb",
+     "purpose": "To launch his next venture and find someone with classical CEO skills",
+     "time": "6 weeks",
+     "cost": "$35 a night",
+     "result": "Realized through intensive deliberation that founding a company independently was his true goal",
+     "ids": [
+      "C011",
+      "C012",
+      "C013",
+      "C014",
+      "C043"
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "metric": "Airbnb cost per night",
+     "value": "$35",
+     "date": "2026-12-02",
+     "ids": [
+      "C012"
+     ]
+    },
+    {
+     "metric": "Previous startup funding raised by Gautam Sharda",
+     "value": "$500,000",
+     "date": "2026-10-06",
+     "ids": [
+      "C060"
+     ]
+    }
+   ],
+   "setbacks": [
+    {
+     "what": "Lived in a rugged Airbnb with poor amenities in the heart of the Tenderloin",
+     "cost": "One shared bathroom for eight rooms",
+     "date": "2026-12-02",
+     "ids": [
+      "C013"
+     ]
+    },
+    {
+     "what": "Felt existential boredom with traditional quant work and a perceived lack of classical CEO skills",
+     "cost": "Time and career friction",
+     "date": "2014",
+     "ids": [
+      "C005",
+      "C014"
+     ]
+    }
+   ],
+   "quotes": [
+    {
+     "text": "Well, I went to go work like full time at a hedge fund when I was 14 and then found myself like very existentially bored with what I was doing.",
+     "date": "2014",
+     "ids": [
+      "C005"
+     ]
+    },
+    {
+     "text": "Then in 2022 ChatGPT came along which changed everything.",
+     "date": "2022",
+     "ids": [
+      "C067"
+     ]
+    },
+    {
+     "text": "I moved out here. I knew nobody. So I moved out here. I got this Airbnb and Tenderloin for six weeks.",
+     "date": "2026-12-02",
+     "ids": [
+      "C011"
+     ]
+    }
+   ],
+   "conflicts": [
+    {
+     "about": "Age at which Zain Javaid raised his first fund / worked at a hedge fund",
+     "chosen": "C005 states he worked full-time at a hedge fund at age 14",
+     "rejected": "C009 states he raised his first fund when he was 12 years old",
+     "why": "C005 is a direct primary statement regarding his hedge fund timeline that fits alongside his quant background, while C009 mixes multiple anecdotal claims in a single quote string."
+    }
+   ],
+   "gaps": [
+    "How did Zain Javaid transition specifically from his SF Airbnb stay to actually incorporating Ghost?",
+    "What were the exact technical breakthroughs or projects that shifted his focus from general AI interest to the specific product architecture of Ghost?"
+   ]
+  },
+  "first_product": {
+   "phase": "first_product",
+   "summary": "Zain Javaid initially experimented with an AI event planner before building a proactive AI assistant connected to Gmail and Notion. This early product suffered because models were not ready and the extracted information lacked richness. Eventually, Zain and his Gen-Z team shifted their focus to building Core, a $3,499 personal AI computer designed to run agents without a screen.",
+   "timeline": [
+    {
+     "date": "2026-12-02",
+     "what": "Zain Javaid built an AI event planner as his first company experiment.",
+     "ids": [
+      "C010"
+     ]
+    },
+    {
+     "date": "2026-12-02",
+     "what": "Developed a proactive AI assistant connected to Gmail and Notion to triage emails and take action.",
+     "ids": [
+      "C016"
+     ]
+    },
+    {
+     "date": "2026",
+     "what": "Established Ghost as an AI hardware company pulling context into a local model.",
+     "ids": [
+      "C006"
+     ]
+    },
+    {
+     "date": "2026-10-06",
+     "what": "Announced Core, a $3,499 screenless personal computer designed to run AI agents.",
+     "ids": [
+      "C056",
+      "C062"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Experimented with building an AI event planner to see if it could outperform his mom.",
+     "tool": "AI",
+     "purpose": "To see if he could build a better event planner than his mom.",
+     "time": "",
+     "cost": "",
+     "result": "Built an early experimental company.",
+     "ids": [
+      "C010"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Built a proactive AI assistant connected to Gmail and Notion to triage incoming emails and take action.",
+     "tool": "Gmail, Notion, AI models",
+     "purpose": "To triage emails and take action based on them as they come in.",
+     "time": "",
+     "cost": "",
+     "result": "The product fell short due to immature models and shallow information extraction.",
+     "ids": [
+      "C016",
+      "C017"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Developed Core, a $3,499 screenless personal computer like the Mac Mini to run AI agents and process multimodal context.",
+     "tool": "Local AI models, hardware",
+     "purpose": "To run agents, understand users, work in the background, and reason over apps, files, camera feeds, health data, and finances 24/7.",
+     "time": "",
+     "cost": "$3,499",
+     "result": "Created Ghost's first flagship hardware product.",
+     "ids": [
+      "C006",
+      "C056",
+      "C062"
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "metric": "Core device price",
+     "value": "$3,499",
+     "date": "2026",
+     "ids": [
+      "C056",
+      "C062"
+     ]
+    }
+   ],
+   "setbacks": [
+    {
+     "what": "The first proactive AI assistant product was poor because the underlying AI models were not ready for interesting proactive tasks, and the extracted data and actions lacked richness.",
+     "cost": "Product failure / need to pivot",
+     "date": "2026-12-02",
+     "ids": [
+      "C017"
+     ]
+    }
+   ],
+   "quotes": [
+    {
+     "text": "my first company was like an AI event planner. I kind of like experimented like whether I can build like a better event planner than my mom with AI.",
+     "date": "2026-12-02",
+     "ids": [
+      "C010"
+     ]
+    },
+    {
+     "text": "So I started building this proactive AI assistant to connect to stuff like Gmail or Notion. And the goal is as emails come in, we triage them, try to take action based on them.",
+     "date": "2026-12-02",
+     "ids": [
+      "C016"
+     ]
+    },
+    {
+     "text": "It was really bad in a lot of ways. The first one is models were just not ready to do interesting proactive tasks. The other one, though, is that the information that we were able to pull and the actions we were able to take were just not that rich.",
+     "date": "2026-12-02",
+     "ids": [
+      "C017"
+     ]
+    },
+    {
+     "text": "We're an AI hardware company. We pull in context from everything from like apps and files to camera feeds, health data, finances. We give it all to a local model that is kind of like reasoning over this 24-7 and is able to do things on your behalf.",
+     "date": "2026",
+     "ids": [
+      "C006"
+     ]
+    },
+    {
+     "text": "Nineteen-year-old tech founder Zain Javaid and his Gen-Z team, including Gautam Sharda, are building a $3,499 personal AI computer like the Mac Mini, designed to run agents, understand users and work in the background.",
+     "date": "2026",
+     "ids": [
+      "C056"
+     ]
+    },
+    {
+     "text": "The company's first product is Core, a $3,499 personal computer designed specifically to run AI agents. Unlike a conventional desktop, Core does not have a screen.",
+     "date": "2026-10-06",
+     "ids": [
+      "C062"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "gaps": [
+    "How did Zain transition from a software-based email assistant to building physical AI hardware?",
+    "Where did the initial funding or resources come from to build a $3,499 hardware device?"
+   ]
+  },
+  "audience": {
+   "phase": "audience",
+   "summary": "The early audience for Ghost consisted of power users, representing the top 1% of agent users and hobbyists experimenting with local models in their basements. Much like the early days of personal computers, these pioneers had to assemble components themselves to extract value without a mature software stack. This enthusiast demographic formed the core user base for both batch one and batch two releases.",
+   "timeline": [
+    {
+     "date": "2026-12",
+     "what": "Identified batch one and batch two users as power users, local model hobbyists, and the top 1% of agent users.",
+     "ids": [
+      "C029"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Attracted and served early adopters who assembled components and experimented with local models without a great software stack.",
+     "tool": "local models / computer components",
+     "purpose": "To get early value out of the technology similar to the early PC era.",
+     "time": "",
+     "cost": "",
+     "result": "Built a user base consisting of batch one and batch two power users.",
+     "ids": [
+      "C029"
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "metric": "Agent user segment proportion for batch one and two",
+     "value": "1%",
+     "date": "2026-12-02",
+     "ids": [
+      "C029"
+     ]
+    }
+   ],
+   "setbacks": [],
+   "quotes": [
+    {
+     "text": "In the same way, I think early PC was similar. You're assembling components and you're building this thing yourself and you're trying to get value out of it. There's no great software stack around it. So I think that was like, when I look at the people that sold our batch one and a lot of our batch two, it was them.",
+     "date": "2026-12-02",
+     "ids": [
+      "C029"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "gaps": [
+    "What specific platforms or channels were used to reach these batch one and batch two power users?",
+    "How many total users were in batch one and batch two?",
+    "What specific feedback did these basement experimenters give to Zain Javaid and Ghost?"
+   ]
+  },
+  "build": {
+   "phase": "build",
+   "summary": "Zain Javaid arrived in San Francisco with a thesis on personal AI and secured early backing from ZFellows, initially avoiding hires and operating solo or in a tiny team. After a weekend hackathon project involving a 3D printed box and a GPU, Zain committed to hardware following a three-hour walk and a movie-inspired design. The small team built out an iteration process using a laser cutter downstairs, eventually scaling up to order a thousand GPUs upfront and designing a $3,500 computer.",
+   "timeline": [
+    {
+     "date": "2025-04",
+     "what": "Operating system level development underway as a small team of two or three.",
+     "ids": [
+      "C020"
+     ]
+    },
+    {
+     "date": "2026-02",
+     "what": "Zain Javaid arrived in San Francisco and secured an early $200K check from Corey at ZFellows.",
+     "ids": [
+      "C015",
+      "C018"
+     ]
+    },
+    {
+     "date": "2026-06",
+     "what": "Ghost made a big non-obvious bet on local models.",
+     "ids": [
+      "C046"
+     ]
+    },
+    {
+     "date": "2026-10",
+     "what": "Ghost raised an $11 million seed round led by a16z.",
+     "ids": [
+      "C050",
+      "C057"
+     ]
+    },
+    {
+     "date": "2026-12",
+     "what": "Executed hardware sprint, setting up a laser cutter iteration process and designing the $3,500 monolith-inspired computer.",
+     "ids": [
+      "C023",
+      "C028",
+      "C039",
+      "C041"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Built a weekend hackathon project combining a 3D printed box, a GPU, and their software.",
+     "tool": "3D printer, GPU",
+     "purpose": "To test a hardware concept.",
+     "time": "1 weekend",
+     "cost": "",
+     "result": "Sparked the decision to sprint on building hardware.",
+     "ids": [
+      "C021",
+      "C023"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Designed the product appearance inspired by the monolith from 2001: A Space Odyssey, featuring stainless steel sides and an acrylic front and top with lighting.",
+     "tool": "",
+     "purpose": "Product physical design.",
+     "time": "",
+     "cost": "",
+     "result": "A finished aesthetic featuring stainless steel and illuminated acrylic.",
+     "ids": [
+      "C025",
+      "C041"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Set up an internal hardware iteration and assembly process utilizing a downstairs laser cutter to cut metal.",
+     "tool": "Laser cutter",
+     "purpose": "To rapidly iterate and assemble hardware units.",
+     "time": "2 weeks to set up",
+     "cost": "",
+     "result": "A functioning local hardware prototyping workflow.",
+     "ids": [
+      "C038",
+      "C039"
+     ]
+    },
+    {
+     "order": 4,
+     "what": "Ordered a thousand GPUs upfront to remove external bottlenecks.",
+     "tool": "",
+     "purpose": "To secure supply and avoid hardware bottlenecks.",
+     "time": "",
+     "cost": "",
+     "result": "Secured 1,000 GPUs for the build phase.",
+     "ids": [
+      "C040"
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "metric": "Seed Funding",
+     "value": "$11 million",
+     "date": "2026",
+     "ids": [
+      "C050",
+      "C057"
+     ]
+    },
+    {
+     "metric": "First Check",
+     "value": "$200K",
+     "date": "2026-02",
+     "ids": [
+      "C018"
+     ]
+    },
+    {
+     "metric": "GPU Order",
+     "value": "1,000 units",
+     "date": "2026-12",
+     "ids": [
+      "C040"
+     ]
+    },
+    {
+     "metric": "Computer Price",
+     "value": "$3,500",
+     "date": "2026-12",
+     "ids": [
+      "C028"
+     ]
+    }
+   ],
+   "setbacks": [
+    {
+     "what": "Zain slept in the office for five months while building the company.",
+     "cost": "Personal comfort/time",
+     "date": "2026",
+     "ids": [
+      "C037"
+     ]
+    }
+   ],
+   "quotes": [
+    {
+     "text": "And so we're a team of two or three at this point. And I kind of think, okay, if we were able to start from scratch, this would be way easier. Because I wouldn't have to deal with macOS permissioning.",
+     "date": "2025-04",
+     "ids": [
+      "C020"
+     ]
+    },
+    {
+     "text": "He started Ghost solo, knowing nobody in San Francisco, and at 19 raised an $11M seed led by a16z.",
+     "date": "2026",
+     "ids": [
+      "C050"
+     ]
+    },
+    {
+     "text": "So we actually made this big bet on local, I want to say four months ago. And I think back when we did it, like it's really good whenever you can position your company around bets that feel really non-obvious or they almost feel like stupid at the time.",
+     "date": "2026-06",
+     "ids": [
+      "C046"
+     ]
+    },
+    {
+     "text": "Co-founded by 19-year-old Zain Javaid and three other young founders, Ghost has already raised $11 million to turn that idea into a real product.",
+     "date": "2026-10-06",
+     "ids": [
+      "C057"
+     ]
+    },
+    {
+     "text": "So when I came out here, I knew I wanted to work on personal AI. And I had some broad theses. The first one is I think context is going to be super important.",
+     "date": "2026-12-02",
+     "ids": [
+      "C015"
+     ]
+    },
+    {
+     "text": "So like Corey from ZFellows was like my first check ever. I just applied to ZFellows raw and talked to him and he threw in 200K very early.",
+     "date": "2026-12-02",
+     "ids": [
+      "C018"
+     ]
+    },
+    {
+     "text": "What if weekend hackathon project, let's just put a 3D printed box together, pop a GPU in there, and put our software on it. And so we spend a weekend getting this box together.",
+     "date": "2026-12-02",
+     "ids": [
+      "C021"
+     ]
+    },
+    {
+     "text": "Over the span of the next three days, I decided, let's just sprint on this and let's go and build hardware effectively.",
+     "date": "2026-12-02",
+     "ids": [
+      "C023"
+     ]
+    },
+    {
+     "text": "So the product itself, stainless steel on the sides, and we have acrylic front face, top face. And so we kind of like shine light through it.",
+     "date": "2026-12-02",
+     "ids": [
+      "C025"
+     ]
+    },
+    {
+     "text": "Little things like you can transfer your browser with all the login accounts to this, like so you can do a full transfer. Obviously all locals, all this data is like encrypted and stored in device and we can't see any of it. But you transfer it over.",
+     "date": "2026-12-02",
+     "ids": [
+      "C026"
+     ]
+    },
+    {
+     "text": "We can do something like one-click button press. We'll scan all the devices on your home network, auto-pair to all of them. So this is everything from, you check the boxes, but it's stuff like cameras, but even stuff like, we'll integrate with printers or TVs.",
+     "date": "2026-12-02",
+     "ids": [
+      "C027"
+     ]
+    },
+    {
+     "text": "If you were spending, for example, for us, it's like a $3,500 computer.",
+     "date": "2026-12-02",
+     "ids": [
+      "C028"
+     ]
+    },
+    {
+     "text": "I avoided hiring for, like, the first, I'd say, like, six to eight months of the company. Like, when we raised our seed, we were, like, still, like, it was still, like, largely just me.",
+     "date": "2026-12-02",
+     "ids": [
+      "C034"
+     ]
+    },
+    {
+     "text": "we were four people building hardware for a long time. And it was basically ev",
+     "date": "2026-12-02",
+     "ids": [
+      "C036"
+     ]
+    },
+    {
+     "text": "I slept in the office for five months.",
+     "date": "2026-12-02",
+     "ids": [
+      "C037"
+     ]
+    },
+    {
+     "text": "once you have it set up it took us about two weeks which itself was impressive",
+     "date": "2026-12-02",
+     "ids": [
+      "C038"
+     ]
+    },
+    {
+     "text": "we would go downstairs we would cut metal on our like laser cutter we would like assemble everything together",
+     "date": "2026-12-02",
+     "ids": [
+      "C039"
+     ]
+    },
+    {
+     "text": "Let's have some self-belief and order like a bunch of them up front. Like let's order, we ordered a thousand GPUs.",
+     "date": "2026-12-02",
+     "ids": [
+      "C040"
+     ]
+    },
+    {
+     "text": "the design of the product was, like, ripped from, like, the monolith from 2001 Space Odyssey. I thought it was, like, I thought it was beautiful and I just, like, started, like, that was, like, basically, I had no idea what it was going to look like until I watched that movie.",
+     "date": "2026-12-02",
+     "ids": [
+      "C041"
+     ]
+    },
+    {
+     "text": "And so I kind of went on a similar, I had a three-hour walk and talk session where I was like, holy shit, I'm going to do hardware.",
+     "date": "2504-12-02",
+     "ids": [
+      "C044"
+     ]
+    }
+   ],
+   "conflicts": [
+    {
+     "about": "Whether Zain started solo or with co-founders",
+     "chosen": "Started solo (C050)",
+     "rejected": "Co-founded by Zain Javaid and three other young founders (C057)",
+     "why": "C050 is a detailed reputable profile statement specifically noting he started solo, whereas C057 is a brief secondary mention of co-founders; furthermore, Zain notes he avoided hiring for the first 6-8 months (C034)."
+    }
+   ],
+   "gaps": [
+    {
+     "question": "How did Zain transition from software/OS development to pivoting fully into a $3,500 physical hardware device?"
+    },
+    {
+     "question": "How did they finance the upfront purchase of 1,000 GPUs before mass sales began?"
+    },
+    {
+     "question": "What specific software stack powers the local AI device to enable browser and smart home data transfers securely?"
+    }
+   ]
+  },
+  "launch": {
+   "phase": "launch",
+   "summary": "Ghost officially emerged from stealth in October 2026 alongside $11 million in funding led by Andreessen Horowitz. They introduced their flagship product, a personal AI computer named Core, priced at $3,500. Pre-orders began on October 5, 2026, supported by Zain Javaid's public announcement on Twitter, and the completely organic launch ultimately reached a broad audience of small business owners and tech-savvy users.",
+   "timeline": [
+    {
+     "date": "2026-10-05",
+     "what": "Ghost started taking pre-orders for Core and Zain Javaid shared the announcement on Twitter.",
+     "ids": [
+      "C068",
+      "C072"
+     ]
+    },
+    {
+     "date": "2026-10",
+     "what": "Ghost came out of stealth with $11 million in funding and launched Core.",
+     "ids": [
+      "C007",
+      "C048",
+      "C049"
+     ]
+    },
+    {
+     "date": "2026-12-02",
+     "what": "The launch expanded organically to small business owners and a broader audience.",
+     "ids": [
+      "C030"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Came out of stealth and launched Core, a personal AI computer.",
+     "tool": "Hardware product (Core)",
+     "purpose": "To provide a personal AI computer that runs on dedicated hardware.",
+     "time": "2026-10",
+     "cost": "",
+     "result": "Secured $11 million in funding led by Andreessen Horowitz.",
+     "ids": [
+      "C007",
+      "C048",
+      "C049"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Began taking pre-orders and announced the product publicly.",
+     "tool": "Twitter / X",
+     "purpose": "To drive customer pre-orders and awareness.",
+     "time": "2026-10-05",
+     "cost": "$3,500 per unit (or $3,449)",
+     "result": "Initiated pre-orders and broad public visibility.",
+     "ids": [
+      "C068",
+      "C072"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Reached a broader audience organically.",
+     "tool": "Instagram Reels / Organic social media",
+     "purpose": "Expand market reach beyond early adopters.",
+     "time": "2026-12-02",
+     "cost": "0 (totally organic)",
+     "result": "Reached small business owners and technically proficient users.",
+     "ids": [
+      "C030"
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "metric": "Funding",
+     "value": "$11 million",
+     "date": "2026-10",
+     "ids": [
+      "C048"
+     ]
+    },
+    {
+     "metric": "Product Price",
+     "value": "$3,500",
+     "date": "2026-10",
+     "ids": [
+      "C049"
+     ]
+    },
+    {
+     "metric": "Product Price (Alternative)",
+     "value": "$3,449",
+     "date": "2026-10-05",
+     "ids": [
+      "C068"
+     ]
+    }
+   ],
+   "setbacks": [],
+   "quotes": [
+    {
+     "text": "Our first product that we launched pretty recently is called Core. It's a personal AI computer.",
+     "date": "2026",
+     "ids": [
+      "C007"
+     ]
+    },
+    {
+     "text": "Today, Ghost came out of stealth with $11 million in funding led by Andreessen Horowitz. And they launched Core.",
+     "date": "2026-10",
+     "ids": [
+      "C048"
+     ]
+    },
+    {
+     "text": "This is a $3,500 computer built specifically for personal AI. So this idea is that you can have AI that runs on your own hardware.",
+     "date": "2026-10",
+     "ids": [
+      "C049"
+     ]
+    },
+    {
+     "text": "The Core costs $ 3,449 dollars and Ghost has started taking preorders for its group on October 5, 2026.",
+     "date": "2026-10-05",
+     "ids": [
+      "C068"
+     ]
+    },
+    {
+     "text": "Introducing Core, The Personal Al ComputerThe most powerful technology humanity has built should belong to youOrder today: https://t.co/tlNxSu5B5C pic.twitter.com/C8Rqv4eHLl— Zain Javaid (@zainmfj) October 5, 2026",
+     "date": "2026-10-05",
+     "ids": [
+      "C072"
+     ]
+    },
+    {
+     "text": "So the launch went pretty broad. We started having people that were just small business owners or still technically proficient people that had experienced with agents before. But I think it actually reached a broader audience than I thought it was going to. And it was kind of surreal. I was scrolling through Instagram Reels, and I saw our launch video on it. And our launch was totally organics.",
+     "date": "2026-12-02",
+     "ids": [
+      "C030"
+     ]
+    }
+   ],
+   "conflicts": [
+    {
+     "about": "Price of the Core computer",
+     "chosen": "$3,500 (C049)",
+     "rejected": "$3,449 (C068)",
+     "why": "C049 is a primary source quoting the creators directly, making it more authoritative than the other source."
+    }
+   ],
+   "gaps": [
+    "How many pre-orders were actually placed during the launch?",
+    "What are the specific hardware specifications of the Core computer?",
+    "How did the team handle manufacturing and fulfillment for a physical hardware product?"
+   ]
+  },
+  "growth": {
+   "phase": "growth",
+   "summary": "Zain Javaid launched Ghost solo in San Francisco and rapidly scaled the desktop app to 4,000 to 5,000 users through organic Twitter UGC. At age 19, he secured an $11 million seed round led by a16z to fuel expansion. Hardware prototype users integrated the device heavily into their daily routines, using it up to 100 times a day before the founder made his first key team addition.",
+   "timeline": [
+    {
+     "date": "1840-1920",
+     "what": "Spiritualism reached its peak growth in membership, particularly in English-language countries.",
+     "ids": [
+      "C054"
+     ]
+    },
+    {
+     "date": "2026",
+     "what": "At age 19, Zain Javaid raised an $11M seed round led by a16z for Ghost.",
+     "ids": [
+      "C051"
+     ]
+    },
+    {
+     "date": "2026-12-02",
+     "what": "Desktop app reached 4,000 to 5,000 users quickly via organic Twitter UGC.",
+     "ids": [
+      "C019",
+      "C033"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Launched the desktop app and drove growth through organic user-generated content on Twitter.",
+     "tool": "Twitter / Desktop app",
+     "purpose": "Acquire early users organically",
+     "time": "Quickly",
+     "cost": "0",
+     "result": "Reached 4,000 to 5,000 users",
+     "ids": [
+      "C019",
+      "C033"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Raised institutional capital to scale operations.",
+     "tool": "Pitch / Funding round",
+     "purpose": "Secure financial backing from investors",
+     "time": "Undated context / Age 19",
+     "cost": "",
+     "result": "Raised an $11M seed round led by a16z",
+     "ids": [
+      "C051",
+      "C066"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Made the company's very first hire by bringing on a founding designer.",
+     "tool": "Hiring",
+     "purpose": "Improve design workflow and product interface",
+     "time": "After reaching 4,000 to 5,000 users",
+     "cost": "",
+     "result": "Founder stopped using Figma entirely",
+     "ids": [
+      "C033",
+      "C035"
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "metric": "Seed funding round",
+     "value": "$11M",
+     "date": "2026",
+     "ids": [
+      "C051",
+      "C066"
+     ]
+    },
+    {
+     "metric": "Desktop app users",
+     "value": "4,000 to 5,000",
+     "date": "2026-12-02",
+     "ids": [
+      "C019",
+      "C033"
+     ]
+    },
+    {
+     "metric": "Hardware daily usage frequency",
+     "value": "50 to 100 times a day",
+     "date": "2026-12-02",
+     "ids": [
+      "C022"
+     ]
+    },
+    {
+     "metric": "Current product and setup cost",
+     "value": "$3,500",
+     "date": "2026-12-02",
+     "ids": [
+      "C031"
+     ]
+    },
+    {
+     "metric": "Core GPU cost requirement",
+     "value": "$2,000",
+     "date": "2026-12-02",
+     "ids": [
+      "C031"
+     ]
+    }
+   ],
+   "setbacks": [],
+   "quotes": [
+    {
+     "text": "And we ended up getting to like 4,000 to 5,000 users like pretty quickly on this like desktop app effectively.",
+     "date": "2026-12-02",
+     "ids": [
+      "C019"
+     ]
+    },
+    {
+     "text": "People were using it constantly. People would use it 50 to 100 times a day. They'd use it for everything. They would talk to it about everything.",
+     "date": "2026-12-02",
+     "ids": [
+      "C022"
+     ]
+    },
+    {
+     "text": "what we, like, our biggest input to cost right now, and the reason we're $3,500, is to run intelligence that we feel is useful. We need a $2,000 GPU and, like, a 27 to, like, 185B model.",
+     "date": "2026-12-02",
+     "ids": [
+      "C031"
+     ]
+    },
+    {
+     "text": "I bet in the next like 8 to 12 months for like our gen 2 product we will bundle and it'll be like 1 fifth to 1 sixth the price of what it is now.",
+     "date": "2026-12-02",
+     "ids": [
+      "C032"
+     ]
+    },
+    {
+     "text": "as we started to mature, we got to 4,000 to 5,000 users, and I started thinking about, okay, maybe there's something here, or maybe directionally we are on the right track.",
+     "date": "2026-12-02",
+     "ids": [
+      "C033"
+     ]
+    },
+    {
+     "text": "our first hire ever was our founding designer and immediately, first week, I was like holy shit, why was I ever in Figma, like never let me anywhere near Figma ever again.",
+     "date": "2026-12-02",
+     "ids": [
+      "C035"
+     ]
+    },
+    {
+     "text": "He started Ghost solo, knowing nobody in San Francisco, and at 19 raised an $11M seed led by a16z.",
+     "date": "2026",
+     "ids": [
+      "C051"
+     ]
+    },
+    {
+     "text": "Ghost came out of stealth this week after a year of work and announced an $11 million seed funding round led by Andreessen Horowitz (a16z).",
+     "date": "undated",
+     "ids": [
+      "C066"
+     ]
+    }
+   ],
+   "conflicts": [
+    {
+     "about": "Date and exact wording of the $11M seed funding announcement",
+     "chosen": "C051 provides a specific date (2026) and Zain's age (19) from a reputable source.",
+     "rejected": "C066 is undated and categorized as 'other' source quality, though it matches the $11M figure and a16z lead.",
+     "why": "C051 gives concrete temporal context (age 19 / year 2026) while C066 is undated."
+    }
+   ],
+   "gaps": [
+    "What was the specific nature of the hardware device and how did it bridge with the desktop app?",
+    "How did Zain transition from handling everything solo to actively recruiting and onboarding his first employees beyond the founding designer?",
+    "What specific challenges arose when scaling from 0 to 5,000 users without a team?"
+   ]
+  },
+  "setback": {
+   "phase": "setback",
+   "summary": "Zain Javaid faced severe challenges during this phase, struggling with a flawed first product idea due to immature models and limited data extraction capabilities. Living in a suboptimal Airbnb with one shared bathroom for eight rooms in the Tenderloin compounded the difficulties. These pressures culminated in an eight-and-a-half-hour walk where he seriously questioned whether he should drop the personal project altogether.",
+   "timeline": [
+    {
+     "date": "2026-12",
+     "what": "Zain stayed in an Airbnb in the heart of the Tenderloin featuring one shared bathroom for eight rooms.",
+     "ids": [
+      "C013"
+     ]
+    },
+    {
+     "date": "2026-12-02",
+     "what": "Zain evaluated the first product idea and found it flawed due to unready models and poor information extraction.",
+     "ids": [
+      "C017"
+     ]
+    },
+    {
+     "date": "2026-12-02",
+     "what": "Zain went on an eight and a half hour walk to question whether to drop the personal project.",
+     "ids": [
+      "C042"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Assessed the technical and functional feasibility of the first product idea",
+     "tool": "AI models",
+     "purpose": "To determine if proactive tasks and information extraction were viable",
+     "time": "",
+     "cost": "",
+     "result": "Realized models were not ready and actions/information were not rich enough",
+     "ids": [
+      "C017"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Went on a long walk to contemplate the future of the personal project",
+     "tool": "",
+     "purpose": "To question whether to drop the project",
+     "time": "8.5 hours",
+     "cost": "Time and emotional energy",
+     "result": "Deep reflection on the viability and true nature of the project",
+     "ids": [
+      "C042"
+     ]
+    }
+   ],
+   "numbers": [],
+   "setbacks": [
+    {
+     "what": "Poor living conditions in an Airbnb with one shared bathroom for eight rooms in the Tenderloin",
+     "cost": "Living quality",
+     "date": "2026-12",
+     "ids": [
+      "C013"
+     ]
+    },
+    {
+     "what": "Product flaws due to unready models and insufficient data extraction/action capabilities",
+     "cost": "Product viability",
+     "date": "2026-12-02",
+     "ids": [
+      "C017"
+     ]
+    },
+    {
+     "what": "Severe doubt leading to an eight-and-a-half-hour walk questioning the personal project",
+     "cost": "8.5 hours of time and psychological toll",
+     "date": "2026-12-02",
+     "ids": [
+      "C042"
+     ]
+    }
+   ],
+   "quotes": [
+    {
+     "text": "And then I realized why it was a steal. It was one shared bathroom for eight rooms. It was like heart of tenderloin.",
+     "date": "2026-12-02",
+     "ids": [
+      "C013"
+     ]
+    },
+    {
+     "text": "It was really bad in a lot of ways. The first one is models were just not ready to do interesting proactive tasks. The other one, though, is that the information that we were able to pull and the actions we were able to take were just not that rich.",
+     "date": "2026-12-02",
+     "ids": [
+      "C017"
+     ]
+    },
+    {
+     "text": "I remember I went on this eight and a half hour walk where I was like, do I need to drop this personally? I think, is this actually what I thought it was?",
+     "date": "2026-12-02",
+     "ids": [
+      "C042"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "gaps": [
+    "What specific actions or pivots were taken immediately following the 8.5-hour walk?",
+    "How much money was spent on the Airbnb and the initial product development?",
+    "What was the exact name or nature of the first product idea?"
+   ]
+  },
+  "now": {
+   "phase": "now",
+   "summary": "Zain Javaid serves as the founder and CEO of Ghost, a company dedicated to building, scaling, and deploying personal intelligence. Operating as a solo founder with support from the Solo Founders program, Zain is steering the company toward developing an autonomous 'brain in a box' hardware product. By 2026, Ghost manufactures its hardware in-house and offers Core, a $3,499 personal AI computer designed to run AI models directly at home.",
+   "timeline": [
+    {
+     "date": "undated",
+     "what": "Zain Javaid establishes Ghost as founder and CEO, focusing on personal intelligence.",
+     "ids": [
+      "C001",
+      "C002"
+     ]
+    },
+    {
+     "date": "2025",
+     "what": "Zain Javaid outlines the product vision for Ghost as an autonomous plug-in brain in a box.",
+     "ids": [
+      "C047"
+     ]
+    },
+    {
+     "date": "2026-12-02",
+     "what": "Zain reflects on his daily reliance on Apple ecosystems and the advantages of being a solo founder, while the Solo Founders program invests in the company.",
+     "ids": [
+      "C024",
+      "C045",
+      "C055"
+     ]
+    },
+    {
+     "date": "2026",
+     "what": "Ghost launches Core, an in-house built personal AI computer priced at $3,499.",
+     "ids": [
+      "C052",
+      "C053"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "what": "Build and scale personal intelligence infrastructure for users.",
+     "tool": "Ghost platform",
+     "purpose": "Allow people to build, scale, and deploy personal intelligence.",
+     "time": "",
+     "cost": "",
+     "result": "Ghost operating as an active AI entity.",
+     "ids": [
+      "C001",
+      "C002"
+     ]
+    },
+    {
+     "order": 2,
+     "what": "Develop an autonomous plug-in brain in a box hardware product.",
+     "tool": "Hardware components",
+     "purpose": "Provide a setup taking 5 to 10 minutes that acts as an autonomous brain.",
+     "time": "6 to 12 months",
+     "cost": "",
+     "result": "Concept and production alignment for hardware.",
+     "ids": [
+      "C047"
+     ]
+    },
+    {
+     "order": 3,
+     "what": "Manufacture and sell the Core personal AI computer in-house.",
+     "tool": "In-house manufacturing",
+     "purpose": "Run AI models locally at home.",
+     "time": "By 2026",
+     "cost": "$3,499",
+     "result": "Core product available on the market.",
+     "ids": [
+      "C052",
+      "C053"
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "metric": "Core Personal AI Computer Price",
+     "value": "$3,499",
+     "date": "2026",
+     "ids": [
+      "C052",
+      "C053"
+     ]
+    },
+    {
+     "metric": "Daily Apple Device Interaction",
+     "value": "90% plus of day",
+     "date": "2026-12-02",
+     "ids": [
+      "C024"
+     ]
+    },
+    {
+     "metric": "Solo Founders Program Investment",
+     "value": "$100,000",
+     "date": "2026-12-02",
+     "ids": [
+      "C055"
+     ]
+    }
+   ],
+   "setbacks": [],
+   "quotes": [
+    {
+     "text": "i'm the founder & ceo of ![Image 1: Ghost](https://zainjavaid.com/static/ghost-icon-hdr.png)[ghost](https://tryghost.ai/).",
+     "date": "",
+     "ids": [
+      "C001"
+     ]
+    },
+    {
+     "text": "we let people build, scale, and deploy personal intelligence.",
+     "date": "",
+     "ids": [
+      "C002"
+     ]
+    },
+    {
+     "text": "when I think about even what our product is trying to be over the next 6, 12 months, it's I want to be able to sell a brain in a box. I plug it into a wall, spend like 5 to 10 minutes setting it up.",
+     "date": "2025",
+     "ids": [
+      "C047"
+     ]
+    },
+    {
+     "text": "Ghost now makes Core, a $3,499 personal AI computer that runs its AI models at home, and builds its hardware in-house.",
+     "date": "2026",
+     "ids": [
+      "C052",
+      "C053"
+     ]
+    },
+    {
+     "text": "Like 90% plus of my day is spent interacting with an Apple device. It is the most important ecosystem in my life by far.",
+     "date": "2026-12-02",
+     "ids": [
+      "C024"
+     ]
+    },
+    {
+     "text": "Yeah, I don't think we'd be doing what we are today. And I don't think I'd be the founder I am today if I had a co-founder.",
+     "date": "2026-12-02",
+     "ids": [
+      "C045"
+     ]
+    },
+    {
+     "text": "And we also invest $100,000 in your company.",
+     "date": "2026-12-02",
+     "ids": [
+      "C055"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "gaps": [
+    "How many units of the Core computer have been sold?",
+    "What specific technical architecture does the 'brain in a box' use?",
+    "How does Ghost handle data privacy for local AI models running on Core?"
+   ]
+  }
+ },
+ "rejected_unverified": 4,
+ "gaps": []
+}
