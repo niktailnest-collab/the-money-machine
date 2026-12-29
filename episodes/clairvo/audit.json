@@ -1,0 +1,59 @@
+[
+ {
+  "id": "B04",
+  "was": "Early on, he took advertising work many marketers avoided—running Google Ads for insurance agents.",
+  "now": "Early on, he wrote about something that isn't straightforward—running Google Ads for insurance agents.",
+  "why": [
+   "he took advertising work many marketers avoided"
+  ]
+ },
+ {
+  "id": "C06",
+  "was": "By late twenty twenty-three, he switched to filming daily videos about growing his business.",
+  "now": "By late twenty twenty-three, he was putting out daily videos about growing his business.",
+  "why": [
+   "switched to filming"
+  ]
+ },
+ {
+  "id": "C12",
+  "was": "Those videos fed Maker School, his paid group hosted on Skool—a site for online communities and courses.",
+  "now": "He also founded Maker School, an AI community on Skool—a site for online communities and courses.",
+  "why": [
+   "fed Maker School",
+   "his paid group"
+  ]
+ },
+ {
+  "id": "C13",
+  "was": "Members paid to learn how to build and sell AI systems of their own.",
+  "now": "It teaches people how to build and sell AI systems of their own.",
+  "why": [
+   "Members paid to learn"
+  ]
+ },
+ {
+  "id": "D06",
+  "was": "Next, every finished clip travels everywhere at once.",
+  "now": "Next comes sharing that video beyond YouTube.",
+  "why": [
+   "every finished clip travels everywhere at once"
+  ]
+ },
+ {
+  "id": "E03",
+  "was": "In May twenty twenty-six, he claimed Clairvo reached one million dollars in annual recurring revenue.",
+  "now": "In May twenty twenty-six, Clairvo reached one million dollars in annual recurring revenue.",
+  "why": [
+   "he claimed"
+  ]
+ },
+ {
+  "id": "F10",
+  "was": "Suddenly, a single contract covers a serious pile of annual subscriptions.",
+  "now": "Suddenly, that's fifty to a hundred seats—or more—from just one customer.",
+  "why": [
+   "a single contract covers a serious pile of annual subscriptions"
+  ]
+ }
+]
