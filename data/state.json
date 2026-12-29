@@ -400,11 +400,12 @@
     "2026-12-21T01:13:48Z research",
     "2026-12-21T01:45:00Z stopped",
     "2026-12-29T08:18:41Z doc_write",
-    "2026-12-29T09:48:25Z waiting_retry"
+    "2026-12-29T09:48:25Z waiting_retry",
+    "2026-12-29T15:49:59Z doc_write"
    ],
-   "step": "waiting_retry",
-   "since": "2026-12-29T09:48:25Z",
-   "run": null,
+   "step": "doc_write",
+   "since": "2026-12-29T15:49:59Z",
+   "run": 52556653148,
    "deepened": true,
    "tried_short": true,
    "note": "too thin for a film, made as a Short of its own",
@@ -413,8 +414,6 @@
    "waiting": null,
    "script_since": "2026-12-29T09:48:25Z",
    "quota_waits": 1,
-   "retry_at": "2026-12-29T15:48:27.200275Z",
-   "retry_step": "doc_write",
    "quota_told": true
   },
   "saas-scaling-playbook-exit": {
