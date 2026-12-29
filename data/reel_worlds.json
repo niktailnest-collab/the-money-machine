@@ -7,5 +7,14 @@
   "radius": 22,
   "slug": "base44",
   "idea": "The film happens on a builder's canvas: things get put together, break, and get mended in front of you. The first fifteen people stay orange all the way through, also when ten thousand stand around them. Dark when he doubts or pays, light when he builds."
+ },
+ {
+  "accent": "#0d9edf",
+  "ground": "cool",
+  "texture": "grid",
+  "motif": "crop",
+  "radius": 4,
+  "slug": "chatprd",
+  "idea": "A disciplined, cold technical blueprint of product specifications and metered server calls, framed by sharp crops that sever parasitic code."
  }
 ]

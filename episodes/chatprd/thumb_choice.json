@@ -1,0 +1,24 @@
+{
+ "slug": "chatprd",
+ "chosen": 1,
+ "judge": {
+  "why": "says something the title does not"
+ },
+ "options": [
+  {
+   "n": 1,
+   "words": "SHE PAID | THEIR BILL",
+   "why": "Names the fraud leak in four plain words without repeating the free-trial title."
+  },
+  {
+   "n": 2,
+   "words": "ZERO | INVESTOR MONEY",
+   "why": "Adds the bootstrapped stake none of the titles mention, making one founder's loss hit harder."
+  },
+  {
+   "n": 3,
+   "words": "18 MONTHS | OF WEEKENDS",
+   "why": "Shows the hidden time cost behind the app before strangers started draining her tab."
+  }
+ ]
+}

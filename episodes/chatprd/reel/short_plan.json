@@ -1,0 +1,207 @@
+{
+ "said": "9138202e3a",
+ "idea": "A disciplined, cold technical blueprint of product specifications and metered server calls, framed by sharp crops that sever parasitic code.",
+ "by": "ai",
+ "ruled": [
+  "S06",
+  "S07",
+  "S08"
+ ],
+ "world": {
+  "accent": "#0d9edf",
+  "accent2": "#b63d20",
+  "texture": "grid",
+  "motif": "crop",
+  "radius": 4,
+  "ground": "cool",
+  "light": {
+   "bg": "#e6ebf0",
+   "bg2": "#fbfdff",
+   "ink": "#191714",
+   "dim": "#756f65",
+   "line": "rgba(20,20,24,.13)",
+   "card": "#ffffff"
+  },
+  "dark": {
+   "bg": "#0c1118",
+   "bg2": "#1d2836",
+   "ink": "#f5f2ec",
+   "dim": "#a09a90",
+   "line": "rgba(255,255,255,.15)",
+   "card": "#1d2228"
+  }
+ },
+ "score": {
+  "A": "reckon",
+  "B": "low",
+  "C": "lift",
+  "D": "low",
+  "E": "reckon",
+  "F": "lift",
+  "G": "lift",
+  "H": "reckon"
+ },
+ "lines": {
+  "S01": [
+   {
+    "do": "say",
+    "mode": "dark",
+    "enter": "rise",
+    "a": {
+     "text": "Claire Vo didn't expect|ChatPRD to become"
+    }
+   },
+   {
+    "do": "ledger",
+    "on": "She said",
+    "mode": "dark",
+    "enter": "push",
+    "a": {
+     "items": [
+      {
+       "k": "Goal",
+       "v": "Learn",
+       "at": "learn"
+      },
+      {
+       "k": "Target",
+       "v": "1 glass/week",
+       "at": "one glass"
+      }
+     ]
+    }
+   }
+  ],
+  "S02": [
+   {
+    "do": "build",
+    "mode": "light",
+    "enter": "zoom",
+    "a": {
+     "ask": "Draft planning documents",
+     "app": "dashboard",
+     "at": "twenty",
+     "typeAt": "draft"
+    }
+   }
+  ],
+  "S03": [
+   {
+    "do": "number",
+    "mode": "alt",
+    "enter": "cut",
+    "a": {
+     "n": 0,
+     "pre": "$",
+     "over": "Outside investors",
+     "under": "Fully bootstrapped",
+     "at": "Zero",
+     "underAt": "investors"
+    }
+   }
+  ],
+  "S04": [
+   {
+    "do": "months",
+    "mode": "dark",
+    "enter": "push",
+    "a": {
+     "label": "Every day, weekend, holiday",
+     "items": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12",
+      "14",
+      "16",
+      "18"
+     ],
+     "end": "18 months",
+     "labelAt": "every day"
+    }
+   }
+  ],
+  "S05": [
+   {
+    "do": "fork",
+    "mode": "light",
+    "enter": "rise",
+    "a": {
+     "items": [
+      {
+       "s": "Day jobs",
+       "at": "Customer"
+      },
+      {
+       "s": "Full-time",
+       "at": "full-time"
+      }
+     ],
+     "pick": 1,
+     "pickAt": "full-time"
+    }
+   }
+  ],
+  "S06": [
+   {
+    "do": "say",
+    "a": {
+     "text": "With a tiny|part-time team."
+    },
+    "mode": "light",
+    "enter": "push"
+   }
+  ],
+  "S07": [
+   {
+    "do": "clip",
+    "a": {
+     "still": "scae9efb261"
+    },
+    "mode": "light",
+    "enter": "push"
+   }
+  ],
+  "S08": [
+   {
+    "do": "say",
+    "a": {
+     "text": "She figures she talks to|AI twenty times more than|any single teammate."
+    },
+    "mode": "light",
+    "enter": "push"
+   }
+  ],
+  "S09": [
+   {
+    "do": "crowd",
+    "mode": "accent",
+    "enter": "iris",
+    "a": {
+     "n": 50000,
+     "unit": 25,
+     "label": "users",
+     "at": "That month",
+     "labelAt": "users"
+    }
+   }
+  ],
+  "S10": [
+   {
+    "do": "say",
+    "mode": "light",
+    "enter": "fade",
+    "a": {
+     "text": "Wine money.|Stays profitable.",
+     "hot": "profitable",
+     "strike": "Wine money",
+     "strikeAt": "Not bad",
+     "sub": "Cash-flow positive",
+     "subAt": "profitable"
+    }
+   }
+  ]
+ }
+}

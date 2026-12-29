@@ -1,0 +1,2412 @@
+{
+ "said": "b7c92b969f",
+ "idea": "A disciplined, cold technical blueprint of product specifications and metered server calls, framed by sharp crops that sever parasitic code.",
+ "by": "ai",
+ "ruled": [
+  "A15",
+  "B02",
+  "D14",
+  "F07",
+  "G18",
+  "G22",
+  "H02"
+ ],
+ "world": {
+  "accent": "#0d9edf",
+  "accent2": "#b63d20",
+  "texture": "grid",
+  "motif": "crop",
+  "radius": 4,
+  "ground": "cool",
+  "light": {
+   "bg": "#e6ebf0",
+   "bg2": "#fbfdff",
+   "ink": "#191714",
+   "dim": "#756f65",
+   "line": "rgba(20,20,24,.13)",
+   "card": "#ffffff"
+  },
+  "dark": {
+   "bg": "#0c1118",
+   "bg2": "#1d2836",
+   "ink": "#f5f2ec",
+   "dim": "#a09a90",
+   "line": "rgba(255,255,255,.15)",
+   "card": "#1d2228"
+  }
+ },
+ "score": {
+  "A": "reckon",
+  "B": "low",
+  "C": "lift",
+  "D": "low",
+  "E": "reckon",
+  "F": "lift",
+  "G": "lift",
+  "H": "reckon"
+ },
+ "lines": {
+  "A01": [
+   {
+    "do": "layers",
+    "mode": "dark",
+    "enter": "rise",
+    "a": {
+     "app": "dashboard",
+     "at": "Strangers",
+     "items": [
+      {
+       "s": "ChatPRD core",
+       "at": "Claire Vo's"
+      },
+      {
+       "s": "Custom MCP",
+       "at": "software"
+      },
+      {
+       "s": "24/7 worker",
+       "at": "day and night"
+      }
+     ]
+    }
+   }
+  ],
+  "A02": [],
+  "A03": [
+   {
+    "do": "page",
+    "mode": "light",
+    "enter": "fade",
+    "a": {
+     "page": "0e66b0fd40",
+     "at": "ChatPRD",
+     "box": [
+      0.2,
+      0.2,
+      0.6,
+      0.3
+     ],
+     "rows": 4,
+     "mark": false
+    }
+   }
+  ],
+  "A04": [
+   {
+    "do": "crowd",
+    "mode": "accent",
+    "enter": "zoom",
+    "a": {
+     "n": 50000,
+     "unit": 10,
+     "label": "users",
+     "at": "fifty thousand",
+     "labelAt": "users"
+    }
+   }
+  ],
+  "A05": [
+   {
+    "do": "team",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "n": 1,
+     "of": 7,
+     "label": "One full-time employee",
+     "at": "Only one",
+     "labelAt": "full-time"
+    }
+   }
+  ],
+  "A06": [
+   {
+    "do": "meter",
+    "mode": "dark",
+    "enter": "rise",
+    "a": {
+     "at": "prompt",
+     "items": [
+      "A prompt runs",
+      "Claire pays",
+      "Token provider"
+     ]
+    }
+   }
+  ],
+  "A07": [
+   {
+    "do": "clip",
+    "mode": "dark",
+    "enter": "cut",
+    "a": {
+     "clip": "s9c4b86305a"
+    }
+   }
+  ],
+  "A08": [
+   {
+    "do": "steps",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "label": "The trial farm",
+     "at": "farmed",
+     "items": [
+      {
+       "s": "Fresh account",
+       "at": "fresh accounts"
+      },
+      {
+       "s": "Farm free trial",
+       "at": "free trials"
+      },
+      {
+       "s": "Resell codes",
+       "at": "resold"
+      }
+     ]
+    }
+   }
+  ],
+  "A09": [
+   {
+    "do": "stack",
+    "mode": "dark",
+    "enter": "zoom",
+    "a": {
+     "label": "Relay wrapper",
+     "items": [
+      {
+       "s": "Parasite app",
+       "at": "Worse"
+      },
+      {
+       "s": "Relay pipe",
+       "at": "wrapped"
+      },
+      {
+       "s": "ChatPRD API",
+       "at": "app"
+      }
+     ]
+    }
+   }
+  ],
+  "A10": [
+   {
+    "do": "assign",
+    "mode": "alt",
+    "enter": "push",
+    "a": {
+     "label": "Middleman pipe",
+     "items": [
+      {
+       "who": "Outsiders",
+       "job": "send requests",
+       "at": "outsiders'",
+       "jobAt": "requests"
+      },
+      {
+       "who": "Claire",
+       "job": "pays the bill",
+       "at": "she pays",
+       "jobAt": "pays"
+      }
+     ]
+    }
+   }
+  ],
+  "A11": [
+   {
+    "do": "code",
+    "mode": "dark",
+    "enter": "fade",
+    "a": {
+     "stamp": "custom MCP worker",
+     "at": "custom connector"
+    }
+   }
+  ],
+  "A12": [
+   {
+    "do": "quote",
+    "mode": "dark",
+    "enter": "rise",
+    "a": {
+     "text": "tens of thousands of dollars over the past year.",
+     "who": "Claire Vo",
+     "where": "2026"
+    }
+   }
+  ],
+  "A13": [],
+  "A14": [
+   {
+    "do": "say",
+    "mode": "accent",
+    "enter": "push",
+    "a": {
+     "text": "Free trials.|Killed for good.",
+     "strike": "Free trials",
+     "strikeAt": "killed",
+     "hot": "good"
+    }
+   }
+  ],
+  "A15": [
+   {
+    "do": "clip",
+    "a": {
+     "still": "scae9efb261"
+    },
+    "mode": "light",
+    "enter": "push"
+   }
+  ],
+  "B01": [
+   {
+    "do": "number",
+    "mode": "light",
+    "enter": "fade",
+    "a": {
+     "n": 1,
+     "over": "Her weekly goal",
+     "under": "glass of wine a week",
+     "at": "One",
+     "underAt": "glass of wine"
+    }
+   }
+  ],
+  "B02": [
+   {
+    "do": "say",
+    "a": {
+     "text": "She says that was|all she hoped this|project would pay for."
+    },
+    "mode": "light",
+    "enter": "push"
+   }
+  ],
+  "B03": [
+   {
+    "do": "fork",
+    "mode": "light",
+    "enter": "rise",
+    "a": {
+     "items": [
+      {
+       "s": "Personal learning",
+       "at": "learning"
+      },
+      {
+       "s": "Building a business",
+       "at": "business"
+      }
+     ],
+     "pick": 0,
+     "pickAt": "learning"
+    }
+   }
+  ],
+  "B04": [
+   {
+    "do": "page",
+    "mode": "light",
+    "enter": "zoom",
+    "a": {
+     "page": "8ed1edb7bc",
+     "at": "resume",
+     "box": [
+      0.353,
+      0.367,
+      0.29,
+      0.139
+     ],
+     "rows": 4,
+     "mark": false
+    }
+   }
+  ],
+  "B05": [
+   {
+    "do": "ledger",
+    "mode": "accent",
+    "enter": "push",
+    "a": {
+     "items": [
+      {
+       "k": "Founded",
+       "v": "Experiment Engine",
+       "at": "founded"
+      },
+      {
+       "k": "Acquired",
+       "v": "Optimizely",
+       "at": "sold"
+      }
+     ]
+    }
+   }
+  ],
+  "B06": [
+   {
+    "do": "org",
+    "mode": "dark",
+    "enter": "rise",
+    "a": {
+     "root": "CPTO",
+     "label": "3-time executive",
+     "items": [
+      {
+       "s": "Product",
+       "at": "product"
+      },
+      {
+       "s": "Engineering",
+       "at": "engineering"
+      }
+     ]
+    }
+   },
+   {
+    "do": "stack",
+    "on": "including at LaunchDarkly",
+    "mode": "dark",
+    "enter": "up",
+    "a": {
+     "label": "Executive track",
+     "items": [
+      {
+       "s": "Optimizely",
+       "at": "executive"
+      },
+      {
+       "s": "Color Health",
+       "at": "including"
+      },
+      {
+       "s": "LaunchDarkly",
+       "at": "LaunchDarkly"
+      }
+     ]
+    }
+   }
+  ],
+  "B07": [
+   {
+    "do": "clutter",
+    "mode": "dark",
+    "enter": "fade",
+    "a": {
+     "items": [
+      "PRDs",
+      "Roadmaps",
+      "Strategy",
+      "User Research",
+      "Sprint Plans",
+      "Metrics",
+      "Specs",
+      "Tickets",
+      "Reviews"
+     ],
+     "at": "threw"
+    }
+   }
+  ],
+  "B08": [
+   {
+    "do": "assign",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "label": "Workflow replica",
+     "items": [
+      {
+       "who": "Claire",
+       "job": "Product lead",
+       "at": "working",
+       "jobAt": "working"
+      },
+      {
+       "who": "ChatPRD",
+       "job": "Execution helper",
+       "at": "calls",
+       "jobAt": "calls"
+      }
+     ]
+    }
+   }
+  ],
+  "B09": [
+   {
+    "do": "clip",
+    "mode": "dark",
+    "enter": "fade",
+    "a": {
+     "clip": "s48de6880fe"
+    }
+   },
+   {
+    "do": "steps",
+    "on": "a four-square",
+    "mode": "dark",
+    "enter": "zoom",
+    "a": {
+     "label": "Eisenhower box",
+     "at": 0.1,
+     "items": [
+      {
+       "s": "Sort tasks",
+       "at": "sorting tasks"
+      },
+      {
+       "s": "Urgent",
+       "at": "urgent"
+      },
+      {
+       "s": "Important",
+       "at": "important"
+      }
+     ]
+    }
+   }
+  ],
+  "B10": [],
+  "B11": [
+   {
+    "do": "code",
+    "mode": "light",
+    "enter": "iris",
+    "a": {
+     "stamp": "ChatGPT knowledge",
+     "at": "knew"
+    }
+   }
+  ],
+  "B12": [
+   {
+    "do": "race",
+    "mode": "dark",
+    "enter": "push",
+    "a": {
+     "planLabel": "Capital needed 10 years ago",
+     "plan": "High",
+     "realLabel": "Capital needed now",
+     "real": "Low",
+     "frac": 0.15,
+     "at": "building",
+     "realAt": "now"
+    }
+   }
+  ],
+  "B13": [
+   {
+    "do": "months",
+    "mode": "dark",
+    "enter": "wipe",
+    "a": {
+     "label": "Timeline accounts",
+     "items": [
+      "Early 2023",
+      "Mid 2023",
+      "Late 2023"
+     ],
+     "end": "Shifts",
+     "labelAt": "date"
+    }
+   }
+  ],
+  "B14": [
+   {
+    "do": "page",
+    "mode": "light",
+    "enter": "rise",
+    "a": {
+     "page": "fc8001d625",
+     "at": "built",
+     "box": [
+      0.145,
+      0.367,
+      0.538,
+      0.08
+     ],
+     "rows": 2,
+     "mark": false
+    }
+   },
+   {
+    "do": "say",
+    "on": "never expected",
+    "mode": "dark",
+    "enter": "push",
+    "a": {
+     "text": "Side experiment.|Real product.",
+     "strike": "Real product",
+     "strikeAt": "real",
+     "hot": "experiment"
+    }
+   }
+  ],
+  "B15": [
+   {
+    "do": "ledger",
+    "mode": "dark",
+    "enter": "up",
+    "a": {
+     "items": [
+      {
+       "k": "Origin A",
+       "v": "Late 2023",
+       "at": "Another time"
+      },
+      {
+       "k": "Origin B",
+       "v": "Before LaunchDarkly",
+       "at": "before"
+      }
+     ]
+    }
+   }
+  ],
+  "B16": [],
+  "B17": [],
+  "B18": [
+   {
+    "do": "layers",
+    "mode": "alt",
+    "enter": "rise",
+    "a": {
+     "app": "dashboard",
+     "at": "started",
+     "items": [
+      {
+       "s": "Executive Role",
+       "at": "real job"
+      },
+      {
+       "s": "Personal Helper",
+       "at": "personal helper"
+      }
+     ]
+    }
+   }
+  ],
+  "C01": [
+   {
+    "do": "calendar",
+    "mode": "dark",
+    "enter": "rise",
+    "a": {
+     "label": "18 months, every day",
+     "every": 1,
+     "mark": "check",
+     "at": "Every weekend",
+     "labelAt": "eighteen months"
+    }
+   }
+  ],
+  "C02": [],
+  "C03": [
+   {
+    "do": "steps",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "label": "Most work tools",
+     "items": [
+      {
+       "s": "Open a new tool",
+       "at": "work tools"
+      },
+      {
+       "s": "Build a habit",
+       "at": "brand-new habit"
+      }
+     ],
+     "at": 0.1
+    }
+   }
+  ],
+  "C04": [],
+  "C05": [
+   {
+    "do": "clutter",
+    "mode": "dark",
+    "enter": "up",
+    "a": {
+     "items": [
+      "Specs",
+      "PRDs",
+      "Drafts",
+      "Briefs",
+      "Notes",
+      "Outlines",
+      "Reviews",
+      "Edits",
+      "Comments"
+     ],
+     "at": "Product managers"
+    }
+   }
+  ],
+  "C06": [
+   {
+    "do": "build",
+    "mode": "alt",
+    "enter": "iris",
+    "a": {
+     "ask": "Clear this planning paperwork without changing how I work",
+     "app": "dashboard",
+     "typeAt": 0.2,
+     "at": "painkiller"
+    }
+   }
+  ],
+  "C07": [
+   {
+    "do": "clip",
+    "mode": "light",
+    "enter": "fade",
+    "a": {
+     "clip": "sc434cf5b19"
+    }
+   }
+  ],
+  "C08": [
+   {
+    "do": "stack",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "label": "Simple setup",
+     "items": [
+      {
+       "s": "Next.js app",
+       "at": 0.2
+      },
+      {
+       "s": "Vercel",
+       "at": "Vercel"
+      },
+      {
+       "s": "Web hosting",
+       "at": "web-hosting"
+      }
+     ]
+    }
+   },
+   {
+    "do": "say",
+    "on": "so she didn't",
+    "mode": "dark",
+    "enter": "zoom",
+    "a": {
+     "text": "Babysitting servers.|Not her job.",
+     "strike": "Babysitting servers",
+     "strikeAt": "babysit",
+     "hot": "Not her job"
+    }
+   }
+  ],
+  "C09": [],
+  "C10": [
+   {
+    "do": "press",
+    "mode": "dark",
+    "enter": "rise",
+    "a": {
+     "text": "Ship",
+     "label": "April 2024 updates",
+     "at": "rolling out",
+     "labelAt": "April"
+    }
+   }
+  ],
+  "C11": [
+   {
+    "do": "loop",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "items": [
+      {
+       "s": "Chat support",
+       "at": "chat support"
+      },
+      {
+       "s": "Message Claire",
+       "at": "message her"
+      },
+      {
+       "s": "Feedback and ideas",
+       "at": "feedback"
+      }
+     ],
+     "mid": "Direct|to founder",
+     "midAt": "directly"
+    }
+   }
+  ],
+  "C12": [
+   {
+    "do": "clip",
+    "mode": "light",
+    "enter": "fade",
+    "a": {
+     "clip": "s9c88310355"
+    }
+   }
+  ],
+  "C13": [
+   {
+    "do": "breakfix",
+    "mode": "dark",
+    "enter": "up",
+    "a": {
+     "app": "dashboard",
+     "breakAt": 0.1,
+     "fixAt": "cleared out"
+    }
+   }
+  ],
+  "C14": [
+   {
+    "do": "race",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "planLabel": "Quarter's worth of features",
+     "plan": "quarter",
+     "realLabel": "What it took",
+     "real": "few weeks",
+     "frac": 0.25,
+     "at": "quarter's",
+     "realAt": "few weeks"
+    }
+   }
+  ],
+  "C15": [
+   {
+    "do": "page",
+    "mode": "dark",
+    "enter": "rise",
+    "a": {
+     "page": "3f81601b2f",
+     "at": 0.2,
+     "box": [
+      0.118,
+      0.367,
+      0.604,
+      0.034
+     ],
+     "rows": 1,
+     "mark": false
+    }
+   }
+  ],
+  "C16": [
+   {
+    "do": "number",
+    "mode": "accent",
+    "enter": "zoom",
+    "a": {
+     "n": 200000,
+     "post": "+",
+     "over": "Completed chats",
+     "under": "by her own count",
+     "at": "completed",
+     "underAt": "own count"
+    }
+   }
+  ],
+  "C17": [
+   {
+    "do": "ledger",
+    "mode": "light",
+    "enter": "up",
+    "a": {
+     "items": [
+      {
+       "k": "First-year chats",
+       "v": "200,000+",
+       "at": 0.1
+      },
+      {
+       "k": "Rating",
+       "v": "4.5 stars",
+       "at": "four-and-a-half-star"
+      }
+     ]
+    }
+   }
+  ],
+  "C18": [
+   {
+    "do": "clip",
+    "mode": "light",
+    "enter": "fade",
+    "a": {
+     "still": "s72c162c63f"
+    }
+   }
+  ],
+  "C19": [
+   {
+    "do": "lines",
+    "mode": "dark",
+    "enter": "fade",
+    "a": {
+     "a": "Simple login",
+     "b": "Team signups",
+     "x": "After login change →",
+     "ka": 0.75,
+     "kb": -0.6,
+     "at": "login change",
+     "bAt": "team signups",
+     "gapAt": "falling"
+    }
+   }
+  ],
+  "D01": [
+   {
+    "do": "steps",
+    "mode": "light",
+    "enter": "rise",
+    "a": {
+     "label": "Login flow",
+     "items": [
+      {
+       "s": "Select account",
+       "at": "people"
+      },
+      {
+       "s": "Direct login",
+       "at": "logged in"
+      }
+     ]
+    }
+   }
+  ],
+  "D02": [
+   {
+    "do": "fork",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "items": [
+      {
+       "s": "New team",
+       "at": "customers"
+      },
+      {
+       "s": "Existing account",
+       "at": "existing accounts"
+      }
+     ],
+     "pick": 1,
+     "pickAt": "existing accounts"
+    }
+   }
+  ],
+  "D03": [
+   {
+    "do": "breakfix",
+    "mode": "dark",
+    "enter": "fade",
+    "a": {
+     "app": "dashboard",
+     "breakAt": "tanked",
+     "fixAt": "signing up"
+    }
+   }
+  ],
+  "D04": [
+   {
+    "do": "say",
+    "mode": "dark",
+    "enter": "zoom",
+    "a": {
+     "text": "Growth rate|Broken metric",
+     "strike": "Growth rate",
+     "strikeAt": "growth",
+     "hot": "broken"
+    }
+   }
+  ],
+  "D05": [],
+  "D06": [
+   {
+    "do": "layers",
+    "mode": "light",
+    "enter": "rise",
+    "a": {
+     "at": "steered",
+     "app": "dashboard",
+     "items": [
+      {
+       "s": "Returning user",
+       "at": "returning users"
+      },
+      {
+       "s": "Accidental team",
+       "at": "brand-new teams"
+      }
+     ]
+    }
+   }
+  ],
+  "D07": [
+   {
+    "do": "steps",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "label": "Corrected flow",
+     "items": [
+      {
+       "s": "Enter email",
+       "at": "reaching"
+      },
+      {
+       "s": "Existing login",
+       "at": "actually wanted"
+      }
+     ]
+    }
+   }
+  ],
+  "D08": [
+   {
+    "do": "calendar",
+    "mode": "accent",
+    "enter": "zoom",
+    "a": {
+     "label": "Daily support calls",
+     "every": 1,
+     "mark": "check",
+     "at": "calendar",
+     "labelAt": "Demand"
+    }
+   }
+  ],
+  "D09": [
+   {
+    "do": "posts",
+    "mode": "light",
+    "enter": "rise",
+    "a": {
+     "label": "Podcast|tour",
+     "items": [
+      {
+       "s": "Lenny's Podcast",
+       "at": "Lenny's Podcast"
+      },
+      {
+       "s": "ChatPRD story",
+       "at": "ChatPRD"
+      }
+     ]
+    }
+   }
+  ],
+  "D10": [
+   {
+    "do": "ledger",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "items": [
+      {
+       "k": "Sauce AI",
+       "v": "San Francisco",
+       "at": "Sauce's AI"
+      },
+      {
+       "k": "Config 2024",
+       "v": "Stage speaker",
+       "at": "Config"
+      }
+     ]
+    }
+   },
+   {
+    "do": "say",
+    "on": "Config",
+    "mode": "alt",
+    "enter": "fade",
+    "a": {
+     "text": "Product management.|Hard truths.",
+     "hot": "Hard truths"
+    }
+   }
+  ],
+  "D11": [
+   {
+    "do": "team",
+    "mode": "dark",
+    "enter": "up",
+    "a": {
+     "n": 1,
+     "of": 7,
+     "label": "Hired half a person",
+     "at": "half a person",
+     "labelAt": "team of one"
+    }
+   }
+  ],
+  "D12": [
+   {
+    "do": "clutter",
+    "mode": "dark",
+    "enter": "zoom",
+    "a": {
+     "items": [
+      "Inbound sales",
+      "Demo requests",
+      "Support tickets",
+      "Custom plans",
+      "Enterprise inquiries",
+      "Feature requests",
+      "Billing questions",
+      "Upgrade demands"
+     ],
+     "at": "stacking up"
+    }
+   }
+  ],
+  "D13": [
+   {
+    "do": "fork",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "items": [
+      {
+       "s": "Day job",
+       "at": "split attention"
+      },
+      {
+       "s": "Full time founder",
+       "at": "full time"
+      }
+     ],
+     "pick": 1,
+     "pickAt": "full time"
+    }
+   },
+   {
+    "do": "clip",
+    "on": "full time",
+    "mode": "light",
+    "enter": "fade",
+    "a": {
+     "still": "s4cbe4e929b"
+    }
+   }
+  ],
+  "D14": [
+   {
+    "do": "say",
+    "a": {
+     "text": "Still, that didn't mean she|wanted a big team."
+    },
+    "mode": "light",
+    "enter": "push"
+   }
+  ],
+  "E01": [
+   {
+    "do": "team",
+    "mode": "light",
+    "enter": "rise",
+    "a": {
+     "n": 1,
+     "of": 10,
+     "label": "Ideal team size: one person",
+     "labelAt": "argued",
+     "at": "one person"
+    }
+   }
+  ],
+  "E02": [],
+  "E03": [
+   {
+    "do": "lines",
+    "mode": "dark",
+    "enter": "push",
+    "a": {
+     "a": "Headcount",
+     "b": "Incremental payoff",
+     "x": "Larger companies →",
+     "at": "larger",
+     "bAt": "incremental payoff",
+     "gapAt": "drop fast",
+     "kb": -0.7
+    }
+   }
+  ],
+  "E04": [
+   {
+    "do": "clip",
+    "mode": "dark",
+    "enter": "fade",
+    "a": {
+     "still": "s5b3a836262"
+    }
+   }
+  ],
+  "E05": [
+   {
+    "do": "layers",
+    "mode": "dark",
+    "enter": "zoom",
+    "a": {
+     "app": "dashboard",
+     "at": 0.3,
+     "items": [
+      {
+       "s": "What broke",
+       "at": "broke"
+      },
+      {
+       "s": "One founder",
+       "at": "single point"
+      }
+     ]
+    }
+   }
+  ],
+  "E06": [
+   {
+    "do": "team",
+    "mode": "accent",
+    "enter": "rise",
+    "a": {
+     "n": 2,
+     "of": 10,
+     "label": "First engineer, two days later",
+     "labelAt": "Two days",
+     "at": "first engineer"
+    }
+   }
+  ],
+  "E07": [
+   {
+    "do": "ledger",
+    "mode": "light",
+    "enter": "up",
+    "a": {
+     "items": [
+      {
+       "k": "When",
+       "v": "May 2025",
+       "at": "May"
+      },
+      {
+       "k": "Profits",
+       "v": "Covered payroll",
+       "at": "profits"
+      }
+     ]
+    }
+   }
+  ],
+  "E08": [],
+  "E09": [
+   {
+    "do": "say",
+    "mode": "dark",
+    "enter": "push",
+    "a": {
+     "text": "Marketing|Not from a headhunter.",
+     "strike": "headhunter",
+     "strikeAt": "headhunter",
+     "hot": "Not"
+    }
+   }
+  ],
+  "E10": [
+   {
+    "do": "steps",
+    "mode": "light",
+    "enter": "up",
+    "a": {
+     "label": "How growth started",
+     "at": 0.2,
+     "items": [
+      {
+       "s": "Sent an email",
+       "at": "emailed"
+      },
+      {
+       "s": "To Elisa",
+       "at": "Elisa"
+      },
+      {
+       "s": "For a YouTube video",
+       "at": "YouTube"
+      }
+     ]
+    }
+   }
+  ],
+  "E11": [
+   {
+    "do": "assign",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "label": "What Elisa took on",
+     "items": [
+      {
+       "who": "Elisa",
+       "job": "Teach video",
+       "at": 0.2,
+       "jobAt": "teach video"
+      },
+      {
+       "who": "Elisa",
+       "job": "Newsletters and social posts",
+       "at": "run",
+       "jobAt": "newsletters"
+      }
+     ]
+    }
+   }
+  ],
+  "E12": [
+   {
+    "do": "org",
+    "mode": "light",
+    "enter": "rise",
+    "a": {
+     "root": "Claire",
+     "label": "A compact roster",
+     "items": [
+      {
+       "s": "Engineers",
+       "at": "engineers"
+      },
+      {
+       "s": "Part-time support",
+       "at": "support"
+      },
+      {
+       "s": "Part-time enterprise sales",
+       "at": "salesperson"
+      }
+     ]
+    }
+   }
+  ],
+  "E13": [
+   {
+    "do": "clip",
+    "mode": "dark",
+    "enter": "fade",
+    "a": {
+     "still": "scfdf383c6c"
+    }
+   }
+  ],
+  "E14": [
+   {
+    "do": "ledger",
+    "mode": "alt",
+    "enter": "up",
+    "a": {
+     "items": [
+      {
+       "k": "Ownership",
+       "v": "Lone owner",
+       "at": 0.3
+      },
+      {
+       "k": "Investment",
+       "v": "None",
+       "at": "no investment"
+      },
+      {
+       "k": "Full-time staff",
+       "v": "None",
+       "at": "full-time"
+      }
+     ]
+    }
+   }
+  ],
+  "E15": [
+   {
+    "do": "clutter",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "items": [
+      "Engineering",
+      "Support",
+      "Enterprise sales",
+      "Newsletters",
+      "Social posts",
+      "Video",
+      "Marketing",
+      "Payroll"
+     ],
+     "at": "contractors"
+    }
+   }
+  ],
+  "F01": [
+   {
+    "do": "assign",
+    "mode": "dark",
+    "enter": "rise",
+    "a": {
+     "label": "Meeting attendees",
+     "items": [
+      {
+       "who": "Claire",
+       "job": "Human host",
+       "at": "Claire's",
+       "jobAt": "meeting"
+      },
+      {
+       "who": "Sam",
+       "job": "AI agent",
+       "at": "Sam",
+       "jobAt": "coming"
+      }
+     ]
+    }
+   }
+  ],
+  "F02": [],
+  "F03": [
+   {
+    "do": "code",
+    "mode": "light",
+    "enter": "rise",
+    "a": {
+     "stamp": "ChatPRD logs",
+     "at": "May"
+    }
+   },
+   {
+    "do": "number",
+    "on": "nearly",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "n": 1000000,
+     "over": "nearly",
+     "at": "million",
+     "under": "chats handled",
+     "underAt": "chats"
+    }
+   }
+  ],
+  "F04": [
+   {
+    "do": "steps",
+    "mode": "dark",
+    "enter": "zoom",
+    "a": {
+     "label": "Basic chatbot",
+     "items": [
+      {
+       "s": "User prompt",
+       "at": "chatbot"
+      },
+      {
+       "s": "Answers & waits",
+       "at": "answers"
+      }
+     ],
+     "cut": 1,
+     "at": "waits"
+    }
+   }
+  ],
+  "F05": [
+   {
+    "do": "layers",
+    "mode": "light",
+    "enter": "up",
+    "a": {
+     "at": "agent",
+     "app": "dashboard",
+     "items": [
+      {
+       "s": "System Rules",
+       "at": "rules"
+      },
+      {
+       "s": "App Access",
+       "at": "access"
+      },
+      {
+       "s": "Finishes Chore",
+       "at": "finishes"
+      }
+     ]
+    }
+   }
+  ],
+  "F06": [
+   {
+    "do": "calendar",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "label": "Polly checks",
+     "every": 1,
+     "mark": "check",
+     "at": "fifteen",
+     "labelAt": "calendar"
+    }
+   },
+   {
+    "do": "assign",
+    "on": "researches",
+    "mode": "light",
+    "enter": "zoom",
+    "a": {
+     "label": "Polly duties",
+     "items": [
+      {
+       "who": "Polly",
+       "job": "Guest research",
+       "at": "researches",
+       "jobAt": "guests"
+      },
+      {
+       "who": "Polly",
+       "job": "Pre-meeting briefs",
+       "at": "sends",
+       "jobAt": "briefs"
+      }
+     ]
+    }
+   }
+  ],
+  "F07": [
+   {
+    "do": "say",
+    "a": {
+     "text": "She says she deals with|AI about twenty times more|than any human teammate."
+    },
+    "mode": "light",
+    "enter": "push"
+   }
+  ],
+  "F08": [
+   {
+    "do": "cents",
+    "mode": "light",
+    "enter": "up",
+    "a": {
+     "keep": 80,
+     "big": "80%",
+     "under": "resolved by AI agents",
+     "at": "eighty",
+     "bigAt": "percent"
+    }
+   }
+  ],
+  "F09": [],
+  "F10": [
+   {
+    "do": "stack",
+    "on": "OpenClaw",
+    "mode": "light",
+    "enter": "up",
+    "a": {
+     "label": "OpenClaw setup",
+     "items": [
+      {
+       "s": "Local install",
+       "at": "install"
+      },
+      {
+       "s": "AI Agent Crew",
+       "at": "crew"
+      }
+     ]
+    }
+   }
+  ],
+  "F11": [
+   {
+    "do": "say",
+    "mode": "light",
+    "enter": "rise",
+    "a": {
+     "text": "Then she published a|newsletter guide, from"
+    }
+   }
+  ],
+  "F12": [
+   {
+    "do": "code",
+    "mode": "light",
+    "enter": "zoom",
+    "a": {
+     "stamp": "Codex AI",
+     "at": "Codex"
+    }
+   },
+   {
+    "do": "build",
+    "on": "computer tasks",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "ask": "Audit test suite and execute computer tasks",
+     "app": "dashboard",
+     "typeAt": "tasks",
+     "at": "runs"
+    }
+   }
+  ],
+  "F13": [
+   {
+    "do": "clutter",
+    "mode": "dark",
+    "enter": "fade",
+    "a": {
+     "items": [
+      "Inquiries",
+      "Pitches",
+      "Requests",
+      "Connections",
+      "Introductions",
+      "Follow-ups",
+      "Promotions",
+      "Spam"
+     ],
+     "at": "backlog"
+    }
+   }
+  ],
+  "F14": [
+   {
+    "do": "assign",
+    "mode": "light",
+    "enter": "up",
+    "a": {
+     "label": "Codex rules",
+     "items": [
+      {
+       "who": "Real contacts",
+       "job": "Accept connection",
+       "at": "real contacts",
+       "jobAt": "contacts"
+      },
+      {
+       "who": "Sales pitches",
+       "job": "Skip message",
+       "at": "pitches",
+       "jobAt": "skip"
+      },
+      {
+       "who": "Replies",
+       "job": "Short template",
+       "at": "short replies",
+       "jobAt": "replies"
+      }
+     ]
+    }
+   }
+  ],
+  "F15": [
+   {
+    "do": "press",
+    "mode": "light",
+    "enter": "cut",
+    "a": {
+     "text": "Sort backlog",
+     "label": "Codex automated filter",
+     "at": "sorted",
+     "labelAt": "backlog"
+    }
+   }
+  ],
+  "F16": [
+   {
+    "do": "build",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "ask": "Publish YouTube Shorts automatically",
+     "app": "dashboard",
+     "typeAt": "Shorts",
+     "at": "Shorts"
+    }
+   }
+  ],
+  "F17": [
+   {
+    "do": "steps",
+    "mode": "light",
+    "enter": "rise",
+    "a": {
+     "label": "Sanity workflow",
+     "items": [
+      {
+       "s": "Edit draft",
+       "at": "edited"
+      },
+      {
+       "s": "Save directly",
+       "at": "save"
+      },
+      {
+       "s": "Publish without rebuild",
+       "at": "rebuild"
+      }
+     ],
+     "cut": 2,
+     "at": "without"
+    }
+   }
+  ],
+  "F18": [
+   {
+    "do": "breakfix",
+    "mode": "dark",
+    "enter": "zoom",
+    "a": {
+     "app": "dashboard",
+     "breakAt": "trim",
+     "fixAt": "keeping"
+    }
+   },
+   {
+    "do": "layers",
+    "on": "blocks on repeat",
+    "mode": "light",
+    "enter": "up",
+    "a": {
+     "at": "repeat",
+     "app": "dashboard",
+     "items": [
+      {
+       "s": "Privacy",
+       "at": "privacy"
+      },
+      {
+       "s": "Permissions",
+       "at": "permissions"
+      },
+      {
+       "s": "Paid Call Blocks",
+       "at": "blocks"
+      }
+     ]
+    }
+   }
+  ],
+  "F19": [
+   {
+    "do": "clip",
+    "mode": "dark",
+    "enter": "fade",
+    "a": {
+     "still": "s00c95bee2a"
+    }
+   }
+  ],
+  "F20": [
+   {
+    "do": "build",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "ask": "Convert slide deck and speaker notes into compact PDF",
+     "app": "gallery",
+     "typeAt": "slides",
+     "at": "PDF"
+    }
+   }
+  ],
+  "F21": [
+   {
+    "do": "clip",
+    "mode": "light",
+    "enter": "rise",
+    "a": {
+     "still": "se4d09fa68f"
+    }
+   }
+  ],
+  "G01": [
+   {
+    "do": "ledger",
+    "mode": "dark",
+    "enter": "rise",
+    "a": {
+     "items": [
+      {
+       "k": "Date",
+       "v": "May 2025",
+       "at": "May"
+      },
+      {
+       "k": "Claim",
+       "v": "PM is dead",
+       "at": "dead"
+      }
+     ]
+    }
+   }
+  ],
+  "G02": [
+   {
+    "do": "page",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "page": "0e66b0fd40",
+     "at": "Strange",
+     "box": [
+      0.2,
+      0.2,
+      0.6,
+      0.3
+     ],
+     "rows": 4,
+     "mark": false
+    }
+   }
+  ],
+  "G03": [
+   {
+    "do": "quote",
+    "mode": "dark",
+    "enter": "fade",
+    "a": {
+     "text": "Not doom and gloom, she explained.",
+     "who": "Claire Vo"
+    }
+   }
+  ],
+  "G04": [
+   {
+    "do": "say",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "text": "Selling a document app|Not enough",
+     "strike": "document app",
+     "strikeAt": "wasn't",
+     "hot": "Not enough"
+    }
+   }
+  ],
+  "G05": [
+   {
+    "do": "spread",
+    "mode": "accent",
+    "enter": "iris",
+    "a": {
+     "from": 1,
+     "n": 40,
+     "text": "A loudspeaker",
+     "at": "built",
+     "textAt": "loudspeaker"
+    }
+   }
+  ],
+  "G06": [
+   {
+    "do": "press",
+    "mode": "light",
+    "enter": "up",
+    "a": {
+     "text": "Launch",
+     "label": "Solo Founders podcast",
+     "at": 0.4,
+     "labelAt": "Solo Founders"
+    }
+   }
+  ],
+  "G07": [
+   {
+    "do": "fork",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "items": [
+      {
+       "s": "Hands-on AI demos",
+       "at": "The bet"
+      },
+      {
+       "s": "Theory",
+       "at": "not theory"
+      }
+     ],
+     "pick": 0,
+     "pickAt": "theory"
+    }
+   }
+  ],
+  "G08": [
+   {
+    "do": "org",
+    "mode": "dark",
+    "enter": "zoom",
+    "a": {
+     "root": "Spotlight",
+     "label": "Brings visibility",
+     "items": [
+      {
+       "s": "Claire Vo",
+       "at": "to her"
+      },
+      {
+       "s": "ChatPRD",
+       "at": "ChatPRD"
+      },
+      {
+       "s": "Other builders",
+       "at": "other builders"
+      }
+     ]
+    }
+   }
+  ],
+  "G09": [
+   {
+    "do": "say",
+    "mode": "light",
+    "enter": "rise",
+    "a": {
+     "text": "Other projects|That same crowd",
+     "hot": "crowd"
+    }
+   }
+  ],
+  "G10": [
+   {
+    "do": "stack",
+    "mode": "dark",
+    "enter": "up",
+    "a": {
+     "label": "Two projects side by side",
+     "items": [
+      {
+       "s": "How I AI",
+       "at": "How I AI"
+      },
+      {
+       "s": "ChatPRD",
+       "at": "ChatPRD"
+      }
+     ]
+    }
+   }
+  ],
+  "G11": [
+   {
+    "do": "page",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "page": "8ed1edb7bc",
+     "at": 0.2,
+     "box": [
+      0.353,
+      0.367,
+      0.29,
+      0.139
+     ],
+     "rows": 4,
+     "mark": true
+    }
+   },
+   {
+    "do": "split",
+    "on": "ready-made",
+    "mode": "dark",
+    "enter": "zoom",
+    "a": {
+     "total": 286,
+     "part": 236,
+     "totalLabel": "286",
+     "partLabel": "236",
+     "under": "instructions updated in Sept 2026",
+     "at": "updating",
+     "underAt": "most"
+    }
+   }
+  ],
+  "G12": [
+   {
+    "do": "press",
+    "mode": "light",
+    "enter": "rise",
+    "a": {
+     "text": "Publish",
+     "label": "Oct 8: 286 live skills",
+     "at": "October",
+     "labelAt": "published"
+    }
+   }
+  ],
+  "G13": [],
+  "G14": [
+   {
+    "do": "page",
+    "mode": "dark",
+    "enter": "zoom",
+    "a": {
+     "page": "0e66b0fd40",
+     "at": 0.2,
+     "box": [
+      0.2,
+      0.2,
+      0.6,
+      0.3
+     ],
+     "rows": 4,
+     "mark": false
+    }
+   }
+  ],
+  "G15": [
+   {
+    "do": "org",
+    "mode": "light",
+    "enter": "rise",
+    "a": {
+     "root": "CXO.dev",
+     "label": "Same idea for companies",
+     "items": [
+      {
+       "s": "Companies",
+       "at": "companies"
+      },
+      {
+       "s": "Teams + AI",
+       "at": "teams"
+      }
+     ]
+    }
+   }
+  ],
+  "G16": [
+   {
+    "do": "build",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "ask": "Prototype CXO.dev beside ChatPRD research",
+     "app": "dashboard",
+     "typeAt": 0.3,
+     "at": "prototyped"
+    }
+   }
+  ],
+  "G17": [
+   {
+    "do": "say",
+    "mode": "dark",
+    "enter": "fade",
+    "a": {
+     "text": "How CXO.dev makes money|She doesn't say",
+     "hot": "doesn't say"
+    }
+   }
+  ],
+  "G18": [
+   {
+    "do": "say",
+    "a": {
+     "text": "Then came her|Solo Founders Program."
+    },
+    "mode": "light",
+    "enter": "push"
+   }
+  ],
+  "G19": [
+   {
+    "do": "number",
+    "mode": "light",
+    "enter": "up",
+    "a": {
+     "pre": "$",
+     "n": 100000,
+     "at": "invests",
+     "over": "Solo Founders Program",
+     "under": "invested",
+     "underAt": "hundred thousand"
+    }
+   }
+  ],
+  "G20": [
+   {
+    "do": "months",
+    "mode": "dark",
+    "enter": "push",
+    "a": {
+     "label": "Progress in three months",
+     "items": [
+      "1",
+      "2",
+      "3"
+     ],
+     "end": "progress",
+     "labelAt": "promise"
+    }
+   }
+  ],
+  "G21": [
+   {
+    "do": "fork",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "items": [
+      {
+       "s": "Raise investor cash",
+       "at": "founders"
+      },
+      {
+       "s": "Or don't",
+       "at": "or don't"
+      }
+     ],
+     "pick": 1,
+     "pickAt": "or don't"
+    }
+   }
+  ],
+  "G22": [
+   {
+    "do": "say",
+    "a": {
+     "text": "For ChatPRD, she insists she|took zero venture capital."
+    },
+    "mode": "light",
+    "enter": "push"
+   }
+  ],
+  "G23": [
+   {
+    "do": "loop",
+    "mode": "light",
+    "enter": "iris",
+    "a": {
+     "items": [
+      {
+       "s": "Public work",
+       "at": 0.2
+      },
+      {
+       "s": "Keeps demand coming",
+       "at": "demand"
+      },
+      {
+       "s": "Without backers",
+       "at": "without backers"
+      }
+     ],
+     "mid": "Without|backers",
+     "midAt": "backers"
+    }
+   }
+  ],
+  "G24": [
+   {
+    "do": "layers",
+    "mode": "dark",
+    "enter": "zoom",
+    "a": {
+     "app": "dashboard",
+     "at": "doesn't show",
+     "items": [
+      {
+       "s": "The ledger",
+       "at": "ledger"
+      },
+      {
+       "s": "Underneath",
+       "at": "underneath"
+      }
+     ]
+    }
+   }
+  ],
+  "H01": [
+   {
+    "do": "ledger",
+    "mode": "light",
+    "enter": "rise",
+    "a": {
+     "items": [
+      {
+       "k": "Product",
+       "v": "ChatPRD",
+       "at": 0.1
+      },
+      {
+       "k": "Owner",
+       "v": "Claire Vo",
+       "at": "ledger"
+      },
+      {
+       "k": "Revenue & costs",
+       "v": "Blank",
+       "at": "half stays"
+      }
+     ]
+    }
+   }
+  ],
+  "H02": [
+   {
+    "do": "page",
+    "a": {
+     "page": "fc8001d625",
+     "box": [
+      0.145,
+      0.367,
+      0.538,
+      0.08
+     ],
+     "rows": 2,
+     "mark": false
+    },
+    "mode": "light",
+    "enter": "push"
+   }
+  ],
+  "H03": [
+   {
+    "do": "quote",
+    "mode": "light",
+    "enter": "push",
+    "a": {
+     "text": "the business profitable and cash-flow positive",
+     "who": "Claire Vo",
+     "where": "July 2026"
+    }
+   },
+   {
+    "do": "number",
+    "on": "completely bootstrapped",
+    "mode": "dark",
+    "enter": "zoom",
+    "a": {
+     "n": 0,
+     "over": "Outside investors",
+     "under": "completely bootstrapped",
+     "at": "bootstrapped",
+     "underAt": "investors"
+    }
+   }
+  ],
+  "H04": [
+   {
+    "do": "say",
+    "mode": "dark",
+    "enter": "fade",
+    "a": {
+     "text": "Verified.|Unverified.",
+     "strike": "Verified",
+     "strikeAt": "can't verify",
+     "hot": "Unverified",
+     "sub": "Outside readers",
+     "subAt": "Outside"
+    }
+   }
+  ],
+  "H05": [
+   {
+    "do": "ledger",
+    "mode": "light",
+    "enter": "up",
+    "a": {
+     "items": [
+      {
+       "k": "Product",
+       "v": "ChatPRD",
+       "at": 0.1
+      },
+      {
+       "k": "Monthly revenue",
+       "v": "Not public",
+       "at": "monthly revenue"
+      }
+     ]
+    }
+   }
+  ],
+  "H06": [
+   {
+    "do": "layers",
+    "mode": "light",
+    "enter": "zoom",
+    "a": {
+     "app": "dashboard",
+     "at": 0.2,
+     "items": [
+      {
+       "s": "Compute costs",
+       "at": "compute"
+      },
+      {
+       "s": "Contractor costs",
+       "at": "contractor"
+      }
+     ]
+    }
+   }
+  ],
+  "H07": [
+   {
+    "do": "breakfix",
+    "mode": "dark",
+    "enter": "fade",
+    "a": {
+     "app": "dashboard",
+     "breakAt": "broke"
+    }
+   }
+  ],
+  "H08": [
+   {
+    "do": "lines",
+    "mode": "accent",
+    "enter": "push",
+    "a": {
+     "a": "Bottom line",
+     "b": "Fraud drain",
+     "x": "No investor cushion",
+     "ka": -0.8,
+     "kb": 0.8,
+     "at": "cushion",
+     "bAt": "fraud",
+     "gapAt": "bottom line"
+    }
+   }
+  ],
+  "H09": [
+   {
+    "do": "steps",
+    "mode": "light",
+    "enter": "rise",
+    "a": {
+     "label": "Closed the leak",
+     "items": [
+      {
+       "s": "Visit",
+       "at": 0.1
+      },
+      {
+       "s": "Free trials",
+       "at": "free trials"
+      },
+      {
+       "s": "Subscribe",
+       "at": "leak"
+      }
+     ],
+     "cut": 1,
+     "at": "closed"
+    }
+   },
+   {
+    "do": "fork",
+    "on": "though nobody knows",
+    "mode": "dark",
+    "enter": "fade",
+    "a": {
+     "items": [
+      {
+       "s": "Stay and pay",
+       "at": "nobody knows"
+      },
+      {
+       "s": "Turn away",
+       "at": "turned away"
+      }
+     ],
+     "pick": 1,
+     "pickAt": "door"
+    }
+   }
+  ],
+  "H10": [
+   {
+    "do": "layers",
+    "mode": "dark",
+    "enter": "zoom",
+    "a": {
+     "app": "dashboard",
+     "at": 0.2,
+     "items": [
+      {
+       "s": "Bootstrapped",
+       "at": 0.2
+      },
+      {
+       "s": "Real exposure",
+       "at": "exposure"
+      }
+     ]
+    }
+   }
+  ],
+  "H11": [
+   {
+    "do": "quote",
+    "mode": "alt",
+    "enter": "fade",
+    "a": {
+     "text": "if it goes well, it's on",
+     "who": "Claire Vo",
+     "where": "July 2026"
+    }
+   }
+  ],
+  "H12": [],
+  "H13": [
+   {
+    "do": "assign",
+    "mode": "light",
+    "enter": "rise",
+    "a": {
+     "label": "Who runs it",
+     "items": [
+      {
+       "who": "Claire Vo",
+       "job": "Full-time founder",
+       "at": 0.1,
+       "jobAt": "founder"
+      },
+      {
+       "who": "Agents",
+       "job": "A crowd",
+       "at": "crowd",
+       "jobAt": "agents"
+      }
+     ]
+    }
+   },
+   {
+    "do": "say",
+    "on": "and every bill",
+    "mode": "dark",
+    "enter": "up",
+    "a": {
+     "text": "A crowd of agents.|One address.",
+     "hot": "One",
+     "sub": "every bill",
+     "subAt": "every bill"
+    }
+   }
+  ]
+ }
+}

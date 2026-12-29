@@ -1,0 +1,46 @@
+{
+ "how": "ai",
+ "film": {
+  "seconds": 535.8,
+  "lufs": -14.0,
+  "shots": 138,
+  "kinds": 29,
+  "longest": 9.2,
+  "bad": [],
+  "changed": [
+   "F11: steps made plainer",
+   "F11: steps made plainer"
+  ],
+  "missing": []
+ },
+ "short": {
+  "seconds": 47.5,
+  "lufs": -14.0,
+  "shots": 11,
+  "kinds": 8,
+  "longest": 6.2,
+  "bad": [],
+  "changed": [
+   "S01: title made plainer",
+   "S01: title made plainer"
+  ],
+  "missing": []
+ },
+ "thumbs": [
+  "thumbnail_1.jpg",
+  "thumbnail_2.jpg",
+  "thumbnail_3.jpg"
+ ],
+ "idea": "A disciplined, cold technical blueprint of product specifications and metered server calls, framed by sharp crops that sever parasitic code.",
+ "by": "ai",
+ "ruled": [
+  "A15",
+  "B02",
+  "D14",
+  "F07",
+  "G18",
+  "G22",
+  "H02"
+ ],
+ "minutes": 45.6
+}
