@@ -640,7 +640,8 @@
    "kind": "long",
    "title": "Zain Javaid (Ghost)",
    "history": [
-    "2026-12-29T20:44:21Z research"
+    "2026-12-29T20:44:21Z research",
+    "2026-12-29T21:04:54Z doc_write"
    ],
    "topic_urls": [
     "https://www.owler.com/company/zmjinc",
@@ -650,10 +651,13 @@
     "Katie Schwartz posted on the topic",
     "Zain Javaid, Ghost"
    ],
-   "step": "research",
-   "since": "2026-12-29T20:44:21Z",
-   "run": 52610015084,
-   "waiting": null
+   "step": "doc_write",
+   "since": "2026-12-29T21:04:54Z",
+   "run": 52613561954,
+   "waiting": null,
+   "notes": "",
+   "look": "story",
+   "fails": 0
   }
  },
  "offset": 49724904,
