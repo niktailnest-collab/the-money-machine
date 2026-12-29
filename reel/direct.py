@@ -121,6 +121,31 @@ def shown_numbers(v):
     return out
 
 
+FALL = re.compile(r"^(fall|falls|falling|fell|drop|drops|dropped|dropping|sink|sinks|sank|sinking|shrink|shrinks|shrank|shrinking|declin\w*|plung\w*|plummet\w*|collaps\w*|dwindl\w*|tank|tanked|tanking)$")
+
+
+def falls(a, line):
+    """A line that falls in the sentence falls in the picture too (29 Dec 2026: "signups falling" was drawn as a rising line)."""
+    w = [norm(x) for x in line.split() if norm(x)]
+    at = [i for i, x in enumerate(w) if FALL.match(x)]
+    if not at or min(a.get("ka", .5), a.get("kb", .9)) < 0:
+        return
+    far = {}
+    for k in ("a", "b"):
+        own = {norm(x) for x in str(a.get(k) or "").split()}
+        far[k] = min((abs(i - j) for i in at for j, x in enumerate(w) if x in own), default=99)
+    k = min(far, key=far.get)
+    if far[k] <= 6:
+        a["k" + k] = -max(.6, abs(a.get("k" + k, .7)))
+
+
+def proves(find, *facts):
+    """Do the words marked on a page belong to what is being said? (29 Dec 2026: a page was marked at a passage about something else)"""
+    w = [norm(x) for x in str(find or "").split() if norm(x)]
+    have = {norm(x) for f in facts for x in str(f or "").split()}
+    return len(w) >= 2 and sum(x in have for x in w) >= .7 * len(w)
+
+
 def exact(quote, *places):
     """The words of a quote as they are really spoken, if the director only wrote them a little differently ("24/7" for "twenty-four seven",
     a word left out): the longest stretch of the line that covers at least three fifths of it. None = these are other words."""
@@ -179,12 +204,14 @@ def check_shot(s, line, near, ws, dur, pics, pages, facts=""):
             a[k] = cue(v, k)
         elif WORDY.match(t):
             text(v, int(WORDY.match(t)[1]), k)
-        elif t in ("number", "int", "0-1", "0-100"):
+        elif t in ("number", "int", "0-1", "0-100", "-1-1"):
             try:
                 a[k] = float(str(v).replace(",", "").strip("$%"))
             except ValueError:
                 bad.append(f"{do}.{k} must be a number")
                 continue
+            if t == "-1-1":
+                a[k] = min(max(-1, a[k]), 1)
             if t in ("0-1", "0-100"):
                 a[k] = min(max(0, a[k]), 100 if t == "0-100" else 1)
             if t != "0-1" and k in ("n", "keep") and do not in ("spread",) and not known(a[k]):
@@ -226,6 +253,8 @@ def check_shot(s, line, near, ws, dur, pics, pages, facts=""):
         for x in shown_numbers(f"{a.get('pre', '')}{a['n']:g}{a.get('post', '')}" if a["n"] < 1e6 else f"{int(a['n'])}{a.get('post', '')}"):
             if not known(x):
                 bad.append(f"{do}: {a.get('pre', '')}{a['n']:g}{a.get('post', '')} is not what is said; write the full number in n and leave post empty")
+    if do == "lines":
+        falls(a, line)
     if do == "team":  # empty places are what makes one person look alone
         a["of"] = int(max(a.get("of") or 0, a.get("n", 1) if a.get("n", 1) >= 5 else 7))
     if do == "say" and a.get("sub") and not a.get("subAt"):
@@ -305,10 +334,15 @@ def by_rule(x, ws, dur, prev, pics, pages, used):
     elif nums and re.search(r"\b(people|users|customers|subscribers|sign)", say, re.I):
         opts.append(dict(do="crowd", mode="dark", a=dict(n=nums[0], label=(re.search(r"\b(people|users|customers|subscribers|sign\w*)", say, re.I)[1]))))
     ss = [t.strip() for t in re.split(r"(?<=[.!?:;])\s+", say) if t.strip()]
-    best = min(ss, key=lambda t: (abs(len(t.split()) - 6), t)) if ss else say
-    w = best.split()[:9]
-    half = len(w) // 2 + len(w) % 2
-    opts.append(dict(do="say", a=dict(text=" ".join(w[:half]) + ("|" + " ".join(w[half:]) if len(w) > 4 else ""))))
+    parts = [t.strip(" ,;:") for t in re.split(r"[,;:.!?]\s+|\s+(?=(?:but|because|so|when|while|which|since|though|and)\b)", say) if 3 <= len(t.split()) <= 14]
+    whole = [t for t in ss if 2 <= len(t.split()) <= 14]  # (never a sentence broken off in the middle: "She says that was all she hoped this project")
+    short = [t for t in whole if len(t.split()) <= 9] or [t for t in parts if len(t.split()) <= 9]
+    best = min(short or whole or parts or ss or [say], key=lambda t: (abs(len(t.split()) - 6), t))
+    w = best.split()[:14]
+    w[0] = w[0][:1].upper() + w[0][1:]
+    n = 1 if len(w) <= 4 else 2 if len(w) <= 9 else 3
+    size = -(-len(w) // n)
+    opts.append(dict(do="say", a=dict(text="|".join(" ".join(w[i:i + size]) for i in range(0, len(w), size)))))
     free = [p for p in pics if p not in used]
     if free and prev[-1:] == ["say"]:
         used.add(free[0])
@@ -320,7 +354,7 @@ def by_rule(x, ws, dur, prev, pics, pages, used):
             return [o]
 
 
-def prompt(doc, chap, lines, times, W, before, pics, pages, used, tall, facts=None):
+def prompt(doc, chap, lines, times, W, before, pics, pages, used, tall, facts=None, finds=None):
     voc = "\n".join(f"- {k}: {v['when']}. {json.dumps(v['a'])} e.g. {json.dumps(v['ex'], ensure_ascii=False)}" for k, v in VOC.items() if not (tall and k in ("org", "calendar", "posts", "page")))
     good = json.load(open(os.path.join(HERE, "example_plan.json"), encoding="utf-8"))
     L = "\n".join(f"{x['id']} ({times[x['id']][1]:.1f} s): {x['say']}" + (f"   [FACTS: {facts[x['id']][:260]}]" if facts and facts.get(x['id']) else "") for x in lines)
@@ -341,7 +375,7 @@ HOW TO WRITE IT
 - Never the same picture twice within three pictures. Prefer a picture that shows HOW something works over "say". "say" at most once in four lines.
 - enter "fade" when the mood changes, "zoom" when going into a detail, "rise" for a new part, "push"/"up" for the next thought.
 
-REAL PAGES (proof; use one where the fact comes from it): {json.dumps(pages) if pages and not tall else 'none'}
+REAL PAGES (proof; use one where the fact comes from it): {json.dumps({k: u + (f' (marked there: "{finds[u]}")' if (finds or {}).get(u) else '') for k, u in pages.items()}, ensure_ascii=False) if pages and not tall else 'none'}
 MADE AND LICENSED PICTURES still free (for human moments; at most one per three lines): {json.dumps({k: v['what'] for k, v in pics.items() if k not in used}, ensure_ascii=False) if pics else 'none'}
 
 A CHAPTER FROM ANOTHER FILM, DONE WELL:
@@ -392,6 +426,7 @@ def direct(slug, assets, pics_dir, tall=False, ask=None, rounds=3, wait=False, m
     pp = os.path.join(assets, "pages", "pages.json")
     pages = {k: v["url"] for k, v in (json.load(open(pp)) if os.path.exists(pp) else {}).items() if v.get("ok") and not v.get("blocked") and v.get("box")}
     boxes = {k: v for k, v in (json.load(open(pp)) if os.path.exists(pp) else {}).items()}
+    finds = {(x.get(k) or {}).get("url"): x[k]["find"] for x in D.lines(doc) + doc["short"]["lines"] for k in ("show", "then") if (x.get(k) or {}).get("find")}
     pics = pictures(slug, pics_dir)
     rf = os.path.join(ROOT, "episodes", slug, "research.json")
     fx = D.facts_of(json.load(open(rf, encoding="utf-8"))) if os.path.exists(rf) else {}
@@ -419,7 +454,7 @@ def direct(slug, assets, pics_dir, tall=False, ask=None, rounds=3, wait=False, m
         ready = bool(got)
         for r in range(0 if ready else rounds):
             try:
-                p = ((mend if r else ask)(prompt(doc, title, ls, times, W, prev[-3:], pics, pages, used, tall, facts) + extra) or {}).get("lines") or {}
+                p = ((mend if r else ask)(prompt(doc, title, ls, times, W, prev[-3:], pics, pages, used, tall, facts, finds) + extra) or {}).get("lines") or {}
             except Exception as e:
                 print(f"[director] {title}: no AI answer ({type(e).__name__} {str(e)[:90]})")
                 if wait and type(e).__name__ == "AIUnavailable" and not got:
@@ -455,7 +490,8 @@ def direct(slug, assets, pics_dir, tall=False, ask=None, rounds=3, wait=False, m
                     used.add(q)
                 if s["do"] == "page":
                     v = boxes[s["a"]["page"]]
-                    s["a"].update(box=v["box"], rows=max(1, min(4, round(v["box"][3] / .034))))
+                    here = lines.index(x)
+                    s["a"].update(box=v["box"], rows=max(1, min(4, round(v["box"][3] / .034))), mark=bool(v.get("found")) and proves(finds.get(v["url"]), facts[x["id"]], facts[lines[min(here + 1, len(lines) - 1)]["id"]]))
             plan[x["id"]], prev = shots, last
     if wait and len(ruled) > .3 * len(lines):
         os.remove(pg)
