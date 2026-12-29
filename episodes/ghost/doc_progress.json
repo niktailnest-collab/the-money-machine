@@ -1,0 +1,2532 @@
+{
+ "outline": {
+  "story": "A nineteen-year-old who arrived in San Francisco knowing nobody ended up sleeping in his office to build a computer with no screen. After his first software assistant fell flat, a weekend experiment with a cheap three-D-printed box and a graphics chip changed his plan for Ghost. Today the company has eleven million dollars from investors and a box priced around thirty-five hundred dollars, though nobody knows whether the hardware math will hold up.",
+  "approach": "Opens on the hardware gamble, then rewinds through the failures and bill behind Core.",
+  "length": "About twelve minutes, enough time to unpack the software failure, the weekend box, the cost math, and what remains unproven.",
+  "question": "Why did a teenager betting on personal AI software decide to build a thirty-five-hundred-dollar box with no screen, and can that gamble pay for itself?",
+  "title": "Four People, One Laser Cutter, and a $3,500 AI Computer",
+  "promise": "Ghost started as a software idea inside a cheap Tenderloin Airbnb and turned into a screenless home computer built in-house with a laser cutter. This film breaks down what broke, what the box actually costs to make, and what is still unproven about the eleven-million-dollar bet.",
+  "recap": [
+   "Zain Javaid moved to San Francisco alone, hit limits with a software email assistant, and watched users latch onto a weekend prototype box with a graphics chip inside.",
+   "His tiny team shifted to building Core, a screenless personal AI computer priced around thirty-five hundred dollars that runs models locally using a two-thousand-dollar chip.",
+   "Ghost raised eleven million dollars led by Andreessen Horowitz and launched broadly, but pre-order counts, profit margins, and the promised cheaper second version remain unproven."
+  ],
+  "home": "https://zainjavaid.com/",
+  "look": "workshop",
+  "founder": "a nineteen-year-old man with short dark hair wearing a plain dark hoodie",
+  "chapters": [
+   {
+    "title": "A Thousand Chips Upfront",
+    "time": "morning",
+    "mood": "reckon",
+    "turn": "From imagining a typical software startup to a four-person team cutting steel downstairs, sleeping in the office, and ordering a thousand chips upfront for a computer with no screen.",
+    "facts": [
+     "C036",
+     "C037",
+     "C039",
+     "C040",
+     "C062",
+     "C053",
+     "C041",
+     "C025"
+    ],
+    "words": 180
+   },
+   {
+    "title": "One Bathroom, Eight Rooms",
+    "time": "dawn",
+    "mood": "low",
+    "turn": "From a teenage coder chasing hedge-fund ideas (with conflicting claims about age twelve versus fourteen) to an isolated newcomer in a thirty-five-dollar Tenderloin Airbnb trying to find a co-founder.",
+    "facts": [
+     "C008",
+     "C009",
+     "C005",
+     "C003",
+     "C011",
+     "C012",
+     "C013",
+     "C014",
+     "C043",
+     "C050"
+    ],
+    "words": 210
+   },
+   {
+    "title": "The Assistant That Failed",
+    "time": "dawn",
+    "mood": "low",
+    "turn": "From a thesis about personal AI reading Gmail and Notion to admitting the software models were not ready, yet still landing a two-hundred-thousand-dollar first check from ZFellows.",
+    "facts": [
+     "C010",
+     "C015",
+     "C016",
+     "C017",
+     "C018",
+     "C004"
+    ],
+    "words": 180
+   },
+   {
+    "title": "Four Thousand, One Wall",
+    "time": "evening",
+    "mood": "low",
+    "turn": "From reaching four to five thousand desktop users organically and hiring a founding designer to fighting Apple's operating-system permissions and walking for eight and a half hours wondering whether to quit.",
+    "facts": [
+     "C019",
+     "C033",
+     "C034",
+     "C035",
+     "C020",
+     "C042"
+    ],
+    "words": 220
+   },
+   {
+    "title": "The Weekend Box",
+    "time": "morning",
+    "mood": "lift",
+    "turn": "From wrestling with macOS rules to tossing a graphics chip into a three-D-printed box over a weekend, watching testers use it fifty to a hundred times a day, and committing to local hardware in three days.",
+    "facts": [
+     "C021",
+     "C022",
+     "C044",
+     "C023",
+     "C046",
+     "C038"
+    ],
+    "words": 230
+   },
+   {
+    "title": "Inside the Monolith",
+    "time": "morning",
+    "mood": "lift",
+    "turn": "From a rough weekend experiment to Core, a screenless box that pulls in encrypted browser logins and auto-pairs with home devices to run personal AI locally day and night.",
+    "facts": [
+     "C001",
+     "C002",
+     "C006",
+     "C007",
+     "C026",
+     "C027",
+     "C047",
+     "C062"
+    ],
+    "words": 190
+   },
+   {
+    "title": "The Real Bill",
+    "time": "evening",
+    "mood": "reckon",
+    "turn": "From how the box works to taking apart its roughly thirty-five-hundred-dollar price tag, where a two-thousand-dollar graphics chip eats most of the money and real profit margins remain unknown.",
+    "facts": [
+     "C028",
+     "C031",
+     "C049",
+     "C052",
+     "C056",
+     "C062"
+    ],
+    "words": 190
+   },
+   {
+    "title": "Eleven Million, Split Record",
+    "time": "morning",
+    "mood": "reckon",
+    "turn": "From basement power users in early batches to an organic launch and an eleven-million-dollar seed round led by Andreessen Horowitz, alongside conflicting public accounts of solo versus co-founders and missing order counts.",
+    "facts": [
+     "C029",
+     "C030",
+     "C048",
+     "C051",
+     "C057",
+     "C066",
+     "C069",
+     "C045",
+     "C050"
+    ],
+    "words": 200
+   },
+   {
+    "title": "The Apple Problem",
+    "time": "evening",
+    "mood": "reckon",
+    "turn": "From launch momentum to the unanswered risk ahead: Zain spends over ninety percent of his day on Apple devices while promising a second box at a fraction of the price within a year.",
+    "facts": [
+     "C024",
+     "C032",
+     "C047",
+     "C040"
+    ],
+    "words": 190
+   }
+  ],
+  "slug": "ghost"
+ },
+ "chapters": {
+  "0": [
+   {
+    "id": "A01",
+    "say": "They didn't wait for a factory. They walked downstairs and cut the steel themselves.",
+    "act": "dry and direct, straight into motion",
+    "facts": [
+     "C039"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "6ae6cf5831",
+     "extra": [
+      {
+       "words": "didn't wait for a factory",
+       "kind": "event",
+       "why": "source never mentions a factory",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      },
+      {
+       "words": "steel",
+       "kind": "event",
+       "why": "source says metal, not steel",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "A02",
+    "say": "A laser cutter slices metal with a hot beam of light, and Ghost builds its computer right in-house.",
+    "act": "steady, plain explanation, matter-of-fact",
+    "facts": [
+     "C039",
+     "C053"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "fcd44eeb53",
+     "extra": [
+      {
+       "words": "with a hot beam of light",
+       "kind": "explanation",
+       "why": "source does not describe laser cutter mechanism"
+      }
+     ]
+    }
+   },
+   {
+    "id": "A03",
+    "say": "For a long time, the whole hardware crew was just four people.",
+    "act": "quiet disbelief, letting the size land",
+    "facts": [
+     "C036"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "22c16902fa",
+     "extra": []
+    }
+   },
+   {
+    "id": "A04",
+    "say": "Zain Javaid, the founder, slept in the office for five months.",
+    "act": "flat, blunt, slightly wry",
+    "facts": [
+     "C037"
+    ],
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "sleeping under a jacket on a folded mat beside stacked metal casings",
+     "where": "a bare concrete office floor",
+     "move": "the founder shifts slowly under the jacket"
+    },
+    "look": {
+     "key": "1b7fb5a749",
+     "extra": [
+      {
+       "words": "the founder",
+       "kind": "name",
+       "why": "source does not label Zain as founder",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "A05",
+    "say": "What they were piecing together looked nothing like a laptop or a phone.",
+    "act": "curious, tightening the focus",
+    "facts": [],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "a28807a153",
+     "extra": [
+      {
+       "words": "What they were piecing together looked nothing like a laptop or a phone.",
+       "kind": "comment",
+       "why": "no source describes appearance compared to laptop/phone"
+      }
+     ]
+    }
+   },
+   {
+    "id": "A06",
+    "say": "Stainless steel sides, clear acrylic panels on the front and top, and light shining straight through.",
+    "act": "measured and concrete, sketching the box",
+    "facts": [
+     "C025"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "34fedcc065",
+     "extra": []
+    }
+   },
+   {
+    "id": "A07",
+    "say": "Zain says he lifted the look straight from the monolith in Two Thousand One: A Space Odyssey.",
+    "act": "half amused, telling a neat detail",
+    "facts": [
+     "C041"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "7a40ec4948",
+     "extra": []
+    }
+   },
+   {
+    "id": "A08",
+    "say": "No screen. No keyboard. Just a box built to run AI software agents, priced near thirty-five hundred dollars.",
+    "act": "crisp beats, landing on the price",
+    "facts": [
+     "C062"
+    ],
+    "show": {
+     "do": "page",
+     "url": "https://www.indiatoday.in/amp/technology/news/story/meet-19-year-old-zain-javaid-and-his-gen-z-team-building-the-mac-mini-of-ai-agents-3010670-2026-10-06",
+     "find": "Nineteen-year-old tech founder Zain Javaid and his"
+    },
+    "look": {
+     "key": "c271e03695",
+     "extra": [
+      {
+       "words": "No keyboard.",
+       "kind": "comment",
+       "why": "feature not mentioned in source"
+      }
+     ]
+    }
+   },
+   {
+    "id": "A09",
+    "say": "And to avoid waiting on suppliers, they ordered a thousand graphics chips upfront.",
+    "act": "leaning in, emphasizing the gamble",
+    "facts": [
+     "C040"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "c24267be09",
+     "extra": [
+      {
+       "words": "to avoid waiting on suppliers",
+       "kind": "cause",
+       "why": "adds a reason not in source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "A10",
+    "say": "Those are the heavy-duty processors that power artificial intelligence.",
+    "act": "quick aside, plain and clear",
+    "facts": [],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "d01d5ea7ca",
+     "extra": [
+      {
+       "words": "Those are the heavy-duty processors that power artificial intelligence.",
+       "kind": "explanation",
+       "why": "adds description not in any source"
+      }
+     ]
+    }
+   }
+  ],
+  "1": [
+   {
+    "id": "B01",
+    "say": "Back in the beginning, Zain just wanted to build money machines with code.",
+    "act": "light and quick, stepping way back",
+    "facts": [
+     "C008"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "54137bf18d",
+     "extra": [
+      {
+       "words": "just wanted to build money machines with code",
+       "kind": "comment",
+       "why": "states intent not found in sources"
+      }
+     ]
+    }
+   },
+   {
+    "id": "B02",
+    "say": "He says he started after watching a documentary about Jim Simons and Renaissance Technologies, a hedge fund that invests using math.",
+    "act": "storyteller rhythm, curious and brisk",
+    "facts": [
+     "C008"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "361db04ea1",
+     "extra": [
+      {
+       "words": "a hedge fund that invests using math",
+       "kind": "explanation",
+       "why": "adds definition of Renaissance Technologies"
+      }
+     ]
+    }
+   },
+   {
+    "id": "B03",
+    "say": "He taught himself off marathon coding videos online.",
+    "act": "plain, lightly impressed",
+    "facts": [
+     "C009"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "e3a99483ba",
+     "extra": []
+    }
+   },
+   {
+    "id": "B04",
+    "say": "From there, the timeline gets messy.",
+    "act": "wry pivot, flagging a catch",
+    "facts": [],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "de03989bd2",
+     "extra": [
+      {
+       "words": "From there, the timeline gets messy.",
+       "kind": "comment",
+       "why": "not present in any source"
+      }
+     ]
+    }
+   },
+   {
+    "id": "B05",
+    "say": "In one interview, Zain claims he raised his first fund when he was twelve years old.",
+    "act": "careful, slightly skeptical tone",
+    "facts": [
+     "C009"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "0484e21f8f",
+     "extra": []
+    }
+   },
+   {
+    "id": "B06",
+    "say": "In another, he says he took a full-time hedge fund job at fourteen, and got existentially bored.",
+    "act": "even pacing, noting the clash",
+    "facts": [
+     "C005"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "fcdd8a2059",
+     "extra": []
+    }
+   },
+   {
+    "id": "B07",
+    "say": "His own website also lists a past job as a quant, a math programmer, at an investment firm named Millennium.",
+    "act": "grounded, sticking to the page",
+    "facts": [
+     "C003"
+    ],
+    "show": {
+     "do": "page",
+     "url": "https://zainjavaid.com/",
+     "find": ""
+    },
+    "look": {
+     "key": "9415599439",
+     "extra": [
+      {
+       "words": "math programmer",
+       "kind": "name",
+       "why": "source only says \"quant\"",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "B08",
+    "say": "Either way, he walked away from finance and moved to San Francisco.",
+    "act": "moving forward, steady pace",
+    "facts": [
+     "C011"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "8018331fa5",
+     "extra": [
+      {
+       "words": "walked away from finance",
+       "kind": "event",
+       "why": "no source mentions leaving finance",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "B09",
+    "say": "According to a podcast profile, he showed up solo, knowing nobody in the city.",
+    "act": "quieter, isolating him",
+    "facts": [
+     "C050",
+     "C011"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "997ec6e127",
+     "extra": []
+    }
+   },
+   {
+    "id": "B10",
+    "say": "He booked a cheap Airbnb in the Tenderloin, a rough downtown neighborhood, for weeks.",
+    "act": "matter-of-fact, setting the stakes",
+    "facts": [
+     "C011"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "0a280e0bba",
+     "extra": [
+      {
+       "words": "cheap",
+       "kind": "comment",
+       "why": "price detail not in source"
+      },
+      {
+       "words": "rough downtown neighborhood",
+       "kind": "comment",
+       "why": "descriptive phrase not in source"
+      }
+     ]
+    }
+   },
+   {
+    "id": "B11",
+    "say": "Then he saw why. One shared bathroom for eight rooms.",
+    "act": "deadpan punchline, brief pause before",
+    "facts": [
+     "C013"
+    ],
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "waiting outside a closed door with a folded towel over one shoulder",
+     "where": "a narrow worn apartment hallway",
+     "move": "the founder shifts weight from one foot to the other"
+    },
+    "look": {
+     "key": "a6646dc90c",
+     "extra": []
+    }
+   },
+   {
+    "id": "B12",
+    "say": "Honestly, he wasn't hunting for solo glory back then. He wanted a co-founder.",
+    "act": "honest and close, softening",
+    "facts": [
+     "C014"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "ec070e99a9",
+     "extra": [
+      {
+       "words": "Honestly",
+       "kind": "comment",
+       "why": "introductory comment not in source"
+      },
+      {
+       "words": "wasn't hunting for solo glory",
+       "kind": "feeling",
+       "why": "adds motive not stated in source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "B13",
+    "say": "He trusted his coding skills, just not his ability to pitch investors or act like a classic boss.",
+    "act": "plainspoken, humanizing him",
+    "facts": [
+     "C014"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "e25488cf22",
+     "extra": [
+      {
+       "words": "He trusted his coding skills",
+       "kind": "feeling",
+       "why": "adds confidence not in source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      },
+      {
+       "words": "act like a classic boss",
+       "kind": "comment",
+       "why": "phrase not used in source"
+      }
+     ]
+    }
+   },
+   {
+    "id": "B14",
+    "say": "He spent hours talking through every other career he could possibly pick.",
+    "act": "tired, reflective, slowing down",
+    "facts": [
+     "C043"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "1d25ae0f58",
+     "extra": [
+      {
+       "words": "every other career he could possibly pick",
+       "kind": "comment",
+       "why": "specific wording not in source"
+      }
+     ]
+    }
+   },
+   {
+    "id": "B15",
+    "say": "He landed on one conclusion. Starting a company was all he wanted.",
+    "act": "firm and quiet, turning the corner",
+    "facts": [
+     "C043"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "df7e7e8524",
+     "extra": []
+    }
+   },
+   {
+    "id": "B16",
+    "say": "So he quit waiting for a partner and took a real swing.",
+    "act": "brisk push into the next chapter",
+    "facts": [],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "6f6729ac27",
+     "extra": [
+      {
+       "words": "quit waiting for a partner",
+       "kind": "event",
+       "why": "action not mentioned in any source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      },
+      {
+       "words": "took a real swing",
+       "kind": "event",
+       "why": "action not mentioned in any source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "2": [
+   {
+    "id": "C01",
+    "say": "He'd dabbled with AI before, building an event planner just to see if software could beat his mom.",
+    "act": "amused, light warm touch",
+    "facts": [
+     "C010"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "1cbb819919",
+     "extra": [
+      {
+       "words": "dabbled with AI before",
+       "kind": "event",
+       "why": "prior activity not stated in source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "C02",
+    "say": "In San Francisco, he aimed straight at personal AI.",
+    "act": "plain and focused",
+    "facts": [
+     "C015"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "4feac05813",
+     "extra": []
+    }
+   },
+   {
+    "id": "C03",
+    "say": "His core bet was context and initiative. If software knows your life, it should act before you ask.",
+    "act": "clear, unpacking the idea",
+    "facts": [
+     "C015"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "08c02cd303",
+     "extra": [
+      {
+       "words": "core bet was context and initiative",
+       "kind": "explanation",
+       "why": "adds claim not in source"
+      },
+      {
+       "words": "If software knows your life, it should act before you ask",
+       "kind": "explanation",
+       "why": "adds speculative statement not in source"
+      }
+     ]
+    }
+   },
+   {
+    "id": "C04",
+    "say": "So he hooked a prototype into Gmail and Notion, where people keep their email and work notes.",
+    "act": "concrete, quick step-by-step",
+    "facts": [
+     "C016"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "6504b1c4b1",
+     "extra": []
+    }
+   },
+   {
+    "id": "C05",
+    "say": "As new messages arrived, the assistant tried to sort them and take action on its own.",
+    "act": "hopeful tone, describing the pitch",
+    "facts": [
+     "C016"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "20178ab49b",
+     "extra": [
+      {
+       "words": "on its own",
+       "kind": "comment",
+       "why": "adds autonomy not in source"
+      }
+     ]
+    }
+   },
+   {
+    "id": "C06",
+    "say": "It flopped. In Zain's own words, it was really bad.",
+    "act": "blunt drop, tiny pause after flopped",
+    "facts": [
+     "C017"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "a3a30ce15d",
+     "extra": [
+      {
+       "words": "It flopped",
+       "kind": "event",
+       "why": "failure not mentioned in source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "C07",
+    "say": "The underlying AI models, the software brains doing the work, simply weren't ready to think ahead.",
+    "act": "honest, zero excuses",
+    "facts": [
+     "C017"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "be0b14a5d3",
+     "extra": [
+      {
+       "words": "the software brains doing the work",
+       "kind": "explanation",
+       "why": "describes models beyond source wording"
+      }
+     ]
+    }
+   },
+   {
+    "id": "C08",
+    "say": "Worse, the app couldn't pull rich enough details out, or take genuinely useful actions.",
+    "act": "flat, piling on the flaw",
+    "facts": [
+     "C017"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "5cf1f2ff71",
+     "extra": [
+      {
+       "words": "Worse,",
+       "kind": "link",
+       "why": "adds transitional comment not in source"
+      },
+      {
+       "words": "genuinely useful actions",
+       "kind": "comment",
+       "why": "adds qualifier not present in source"
+      }
+     ]
+    }
+   },
+   {
+    "id": "C09",
+    "say": "That's usually where an early startup quietly dies.",
+    "act": "dry realism, low voice",
+    "facts": [],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "3ae88630d9",
+     "extra": [
+      {
+       "words": "That's usually where an early startup quietly dies.",
+       "kind": "comment",
+       "why": "general statement not found in any source"
+      }
+     ]
+    }
+   },
+   {
+    "id": "C10",
+    "say": "Instead, Zain applied cold to ZFellows, a small program that backs young builders.",
+    "act": "brightening slightly, quick turn",
+    "facts": [
+     "C018",
+     "C004"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "853bd58a11",
+     "extra": [
+      {
+       "words": "applied cold",
+       "kind": "event",
+       "why": "different phrasing than source's 'applied raw'",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      },
+      {
+       "words": "a small program that backs young builders",
+       "kind": "explanation",
+       "why": "adds description of ZFellows not in source"
+      }
+     ]
+    }
+   },
+   {
+    "id": "C11",
+    "say": "He talked directly to Corey, who ran it, and walked away with his very first check.",
+    "act": "mild surprise, conversational",
+    "facts": [
+     "C018"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "125f8d83dc",
+     "extra": [
+      {
+       "words": "directly",
+       "kind": "event",
+       "why": "source does not specify direct contact",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      },
+      {
+       "words": "who ran it",
+       "kind": "event",
+       "why": "source does not state Corey ran ZFellows",
+       "verdict": {
+        "right": true,
+        "fix": "He talked directly to Corey and walked away with his very first check."
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "C12",
+    "say": "Two hundred thousand dollars. For software that barely worked yet.",
+    "act": "quiet disbelief, letting it sit",
+    "facts": [
+     "C018"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "b30abd1c83",
+     "extra": [
+      {
+       "words": "software that barely worked yet",
+       "kind": "comment",
+       "why": "source mentions only the check, not software quality"
+      }
+     ]
+    }
+   },
+   {
+    "id": "C13",
+    "say": "Cash buys runway. It doesn't fix a broken product.",
+    "act": "sharp, sober, setting up the next hurdle",
+    "facts": [],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "2680a74b15",
+     "extra": [
+      {
+       "words": "Cash buys runway",
+       "kind": "comment",
+       "why": "no source asserts this claim"
+      },
+      {
+       "words": "It doesn't fix a broken product",
+       "kind": "comment",
+       "why": "no source asserts this claim"
+      }
+     ]
+    }
+   }
+  ],
+  "3": [
+   {
+    "id": "D01",
+    "say": "He tried again with a regular desktop app, and strangers finally bit.",
+    "act": "picking up speed, slight relief",
+    "facts": [
+     "C019"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "7ee2670785",
+     "extra": [
+      {
+       "words": "regular",
+       "kind": "comment",
+       "why": "source just says desktop app, not 'regular'"
+      },
+      {
+       "words": "strangers finally bit",
+       "kind": "event",
+       "why": "source does not mention strangers biting",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "D02",
+    "say": "Through free word-of-mouth posts from early users on Twitter, sign-ups jumped to roughly four or five thousand people.",
+    "act": "upbeat, crisp pacing",
+    "facts": [
+     "C019"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "9603eeee5e",
+     "extra": []
+    }
+   },
+   {
+    "id": "D03",
+    "say": "Even then, Zain avoided hiring. By his count, he ran mostly solo for the first six to eight months.",
+    "act": "matter-of-fact, admiring the caution",
+    "facts": [
+     "C034"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "a01ec6e385",
+     "extra": []
+    }
+   },
+   {
+    "id": "D04",
+    "say": "Only once thousands piled in did he admit there might be something real here.",
+    "act": "grounded, sober tone",
+    "facts": [
+     "C033"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "38cd47bc8f",
+     "extra": [
+      {
+       "words": "Only once",
+       "kind": "time",
+       "why": "adds a frequency not in source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      },
+      {
+       "words": "admit there might be something real here",
+       "kind": "feeling",
+       "why": "introduces a thought not in source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "D05",
+    "say": "His very first hire was a founding designer, someone to make the software look sharp and easy to use.",
+    "act": "warm, brisk shift",
+    "facts": [
+     "C035"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "afaeed5e7a",
+     "extra": [
+      {
+       "words": "someone to make the software look sharp and easy to use",
+       "kind": "explanation",
+       "why": "adds purpose not stated in source"
+      }
+     ]
+    }
+   },
+   {
+    "id": "D06",
+    "say": "Within a week, Zain joked nobody should ever let him near Figma, the design tool, again.",
+    "act": "dry chuckle, light beat",
+    "facts": [
+     "C035"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "e650270eb8",
+     "extra": []
+    }
+   },
+   {
+    "id": "D07",
+    "say": "By spring twenty twenty-five, the tiny crew was digging deep into the computer's operating system.",
+    "act": "tighter, more serious tone",
+    "facts": [
+     "C020"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "78b077fd13",
+     "extra": [
+      {
+       "words": "spring twenty twenty-five",
+       "kind": "time",
+       "why": "different time phrasing than source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "D08",
+    "say": "And right there, they slammed into Apple's macOS permissions.",
+    "act": "firm stop, hitting the wall",
+    "facts": [
+     "C020"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "897620cab5",
+     "extra": []
+    }
+   },
+   {
+    "id": "D09",
+    "say": "Those are the security locks built into every Mac, blocking outside apps from reading your files and activity.",
+    "act": "clear, plain explanation",
+    "facts": [
+     "C020"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "ffb1f338ac",
+     "extra": [
+      {
+       "words": "Those are the security locks built into every Mac, blocking outside apps from reading your files and activity",
+       "kind": "explanation",
+       "why": "provides detail not present in source"
+      }
+     ]
+    }
+   },
+   {
+    "id": "D10",
+    "say": "Zain began thinking starting over from scratch would be simpler than fighting Apple's rules.",
+    "act": "weary, admitting the snag",
+    "facts": [
+     "C020"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "541c554e39",
+     "extra": []
+    }
+   },
+   {
+    "id": "D11",
+    "say": "Then the doubts caught up. He went on an eight-and-a-half-hour walk, wondering whether to drop the whole thing.",
+    "act": "quiet and heavy, slowing right down",
+    "facts": [
+     "C042"
+    ],
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "walking alone with hands shoved deep in coat pockets",
+     "where": "a quiet city sidewalk at dusk",
+     "move": "the founder walks steadily away down the block"
+    },
+    "look": {
+     "key": "2fd4a13a1d",
+     "extra": [
+      {
+       "words": "Then the doubts caught up.",
+       "kind": "comment",
+       "why": "not present in source"
+      }
+     ]
+    }
+   },
+   {
+    "id": "D12",
+    "say": "He kept going. He just stopped asking Apple for permission.",
+    "act": "low resolve, crisp handoff",
+    "facts": [],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "23a77dd55f",
+     "extra": [
+      {
+       "words": "He kept going.",
+       "kind": "comment",
+       "why": "narrative addition"
+      },
+      {
+       "words": "He just stopped asking Apple for permission.",
+       "kind": "event",
+       "why": "not stated in any source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "4": [
+   {
+    "id": "E01",
+    "say": "Instead of fighting Apple's rules, they spent a weekend on a hackathon project.",
+    "act": "direct and clear, setting up the pivot",
+    "facts": [
+     "C021"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "800300b2a1",
+     "extra": [
+      {
+       "words": "Instead of fighting Apple's rules,",
+       "kind": "cause",
+       "why": "adds causal link not in source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "E02",
+    "say": "They put together a three-D-printed box, popped a graphics chip inside, and loaded their software onto it.",
+    "act": "energetic, building up the moment",
+    "facts": [
+     "C021"
+    ],
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "places a circuit card inside a rough plastic shell",
+     "where": "office work table",
+     "move": "hands snapping a part into place"
+    },
+    "look": {
+     "key": "d928f0aebb",
+     "extra": []
+    }
+   },
+   {
+    "id": "E03",
+    "say": "A graphics chip is the heavy-duty processor required to run artificial intelligence locally.",
+    "act": "informative, breaking down the hardware plainly",
+    "facts": [
+     "C021"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "ddabe2334f",
+     "extra": [
+      {
+       "words": "A graphics chip is the heavy-duty processor required to run artificial intelligence locally.",
+       "kind": "explanation",
+       "why": "adds definition not in source"
+      }
+     ]
+    }
+   },
+   {
+    "id": "E04",
+    "say": "They handed the rough box to early testers to see what would happen.",
+    "act": "curious, leaning forward",
+    "facts": [
+     "C021"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "fa8814bad6",
+     "extra": [
+      {
+       "words": "handed the rough box to early testers",
+       "kind": "event",
+       "why": "source does not mention handing to testers",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      },
+      {
+       "words": "to see what would happen",
+       "kind": "cause",
+       "why": "adds purpose not in source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "E05",
+    "say": "The response was instant.",
+    "act": "dry and quick",
+    "facts": [],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "46052f7d17",
+     "extra": [
+      {
+       "words": "instant",
+       "kind": "comment",
+       "why": "response speed not stated in any source"
+      }
+     ]
+    }
+   },
+   {
+    "id": "E06",
+    "say": "People used the box fifty to a hundred times a day.",
+    "act": "surprised, letting the numbers land",
+    "facts": [
+     "C022"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "a7b4bdf0a6",
+     "extra": []
+    }
+   },
+   {
+    "id": "E07",
+    "say": "They talked to it about everything.",
+    "act": "warm and emphatic",
+    "facts": [
+     "C022"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "2f5a57bc5f",
+     "extra": []
+    }
+   },
+   {
+    "id": "E08",
+    "say": "Zain went on a three-hour walk and talk session to think through what he was seeing.",
+    "act": "thoughtful, showing the internal pivot",
+    "facts": [
+     "C044"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "6c6e900fec",
+     "extra": [
+      {
+       "words": "to think through what he was seeing",
+       "kind": "cause",
+       "why": "adds reasoning not present in source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "E09",
+    "say": "Over three days, he decided to sprint full speed into building hardware.",
+    "act": "decisive and sharp",
+    "facts": [
+     "C023"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "fb708abfa7",
+     "extra": [
+      {
+       "words": "full speed",
+       "kind": "comment",
+       "why": "intensifier not in original source"
+      }
+     ]
+    }
+   },
+   {
+    "id": "E10",
+    "say": "It was a big bet on local AI models running right inside the home.",
+    "act": "confident, laying out the core thesis",
+    "facts": [
+     "C046"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "c035388eb2",
+     "extra": [
+      {
+       "words": "running right inside the home",
+       "kind": "place",
+       "why": "adds location not in source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "E11",
+    "say": "Once they got started, setting up their hardware and iteration process took about two weeks.",
+    "act": "steady and grounded",
+    "facts": [
+     "C038"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "ae435212c3",
+     "extra": []
+    }
+   },
+   {
+    "id": "E12",
+    "say": "Now came the hard part.",
+    "act": "quietly ominous, shifting to the build",
+    "facts": [],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "df45fd7aaa",
+     "extra": [
+      {
+       "words": "Now came the hard part.",
+       "kind": "comment",
+       "why": "narrative comment not in any source"
+      }
+     ]
+    }
+   }
+  ],
+  "5": [
+   {
+    "id": "F01",
+    "say": "The company is Ghost, and Zain pitches it plainly. Build and run your own personal intelligence.",
+    "act": "clear, confident, moving forward",
+    "facts": [
+     "C001",
+     "C002"
+    ],
+    "show": {
+     "do": "page",
+     "url": "https://zainjavaid.com",
+     "find": "i'm the founder & ceo of ![Image"
+    },
+    "look": {
+     "key": "49b7ed7202",
+     "extra": [
+      {
+       "words": "pitches it plainly",
+       "kind": "event",
+       "why": "action not mentioned in sources",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "F02",
+    "say": "Core is its first product, a personal AI computer meant to live inside your house.",
+    "act": "plain and steady, introducing Core",
+    "facts": [
+     "C007"
+    ],
+    "show": {
+     "do": "page",
+     "url": "https://zainjavaid.com",
+     "find": "we let people build, scale, and deploy"
+    },
+    "look": {
+     "key": "5286abfbf5",
+     "extra": [
+      {
+       "words": "meant to live inside your house",
+       "kind": "place",
+       "why": "adds location detail absent from source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "F03",
+    "say": "Apps, files, camera feeds, health data, finances — Core pulls it all into one local AI brain, running day and night.",
+    "act": "rhythmic list, smooth flow",
+    "facts": [
+     "C006"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "93816d6582",
+     "extra": [
+      {
+       "words": "into one local AI brain",
+       "kind": "explanation",
+       "why": "adds description not in source"
+      },
+      {
+       "words": "running day and night",
+       "kind": "time",
+       "why": "adds continuous time detail not in source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "F04",
+    "say": "To skip tedious setup, you can copy your whole web browser onto Core, bringing every logged-in account along.",
+    "act": "practical, showing the clever touch",
+    "facts": [
+     "C026"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "cc5ef5a3f1",
+     "extra": [
+      {
+       "words": "To skip tedious setup",
+       "kind": "comment",
+       "why": "source mentions transfer but not skipping setup"
+      }
+     ]
+    }
+   },
+   {
+    "id": "F05",
+    "say": "That means no typing passwords again for Gmail, Google Drive, Notion, or DoorDash.",
+    "act": "everyday tone, easy to picture",
+    "facts": [
+     "C026"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "2af6024988",
+     "extra": [
+      {
+       "words": "no typing passwords again",
+       "kind": "comment",
+       "why": "source says no need to re‑login, not about typing passwords"
+      }
+     ]
+    }
+   },
+   {
+    "id": "F06",
+    "say": "Zain says all those logins stay local and encrypted on the box, meaning Ghost itself can't see them.",
+    "act": "reassuring yet attributed, clear",
+    "facts": [
+     "C026"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "3abf1fddbb",
+     "extra": []
+    }
+   },
+   {
+    "id": "F07",
+    "say": "Then comes one button press. Core scans your home network and auto-pairs with what's already there.",
+    "act": "crisp beat, quick pace",
+    "facts": [
+     "C027"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "cf0ba1f728",
+     "extra": []
+    }
+   },
+   {
+    "id": "F08",
+    "say": "Smart home gadgets, security cameras, printers, TVs. You just tick the boxes.",
+    "act": "matter-of-fact, breezy finish",
+    "facts": [
+     "C027"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "53e7f24eb6",
+     "extra": []
+    }
+   },
+   {
+    "id": "F09",
+    "say": "Owning the screenless box means Core runs without fighting anyone else's operating system.",
+    "act": "closing the loop neatly",
+    "facts": [
+     "C062"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "d189b712d4",
+     "extra": [
+      {
+       "words": "runs without fighting anyone else's operating system",
+       "kind": "comment",
+       "why": "source says screenless, not about OS conflicts"
+      }
+     ]
+    }
+   },
+   {
+    "id": "F10",
+    "say": "Over the coming year, Zain wants a plug-in brain in a box you can set up in five to ten minutes.",
+    "act": "ambitious, measured tone",
+    "facts": [
+     "C047"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "2f21ae6bf5",
+     "extra": []
+    }
+   },
+   {
+    "id": "F11",
+    "say": "Inside a living room, it sounds slick. Then you flip over the price tag.",
+    "act": "cooling sharply, turning to money",
+    "facts": [],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "f9c47c05fd",
+     "extra": [
+      {
+       "words": "Inside a living room",
+       "kind": "place",
+       "why": "source never mentions a living room",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      },
+      {
+       "words": "flip over the price tag",
+       "kind": "event",
+       "why": "no source describes this action",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "6": [
+   {
+    "id": "G01",
+    "say": "A buyer pays about thirty-five hundred dollars to bring Core home.",
+    "act": "flat, letting the price hit hard",
+    "facts": [
+     "C028",
+     "C049",
+     "C052"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "9babab5149",
+     "extra": [
+      {
+       "words": "to bring Core home",
+       "kind": "event",
+       "why": "source does not state this purpose",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "G02",
+    "say": "Ghost put that price out in October twenty twenty-six.",
+    "act": "matter-of-fact, placing it in time",
+    "facts": [
+     "C049",
+     "C062"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "d6bedf9905",
+     "extra": []
+    }
+   },
+   {
+    "id": "G03",
+    "say": "Press reports compared Core to Apple's Mac Mini, a small desktop computer, except built without a screen to run AI agents, software helpers that act on their own.",
+    "act": "plain, sketching the shape of it",
+    "facts": [
+     "C056",
+     "C062"
+    ],
+    "show": {
+     "do": "page",
+     "url": "https://www.indiatoday.in/amp/technology/news/story/meet-19-year-old-zain-javaid-and-his-gen-z-team-building-the-mac-mini-of-ai-agents-3010670-2026-10-06",
+     "find": "Nineteen-year-old tech founder Zain Javaid and his"
+    },
+    "look": {
+     "key": "8633ec2cdf",
+     "extra": [
+      {
+       "words": "Press reports compared",
+       "kind": "comment",
+       "why": "no source attributes comparison to press"
+      }
+     ]
+    }
+   },
+   {
+    "id": "G04",
+    "say": "Zain points straight to the reason why the price climbs so high.",
+    "act": "leaning in, following the money",
+    "facts": [
+     "C031"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "2f7ce7500f",
+     "extra": []
+    }
+   },
+   {
+    "id": "G05",
+    "say": "To run AI smart enough to be genuinely useful at home, Core needs heavy computing power.",
+    "act": "steady, explaining the bottleneck",
+    "facts": [
+     "C031",
+     "C052"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "eacb385d9f",
+     "extra": [
+      {
+       "words": "smart enough to be genuinely useful at home",
+       "kind": "comment",
+       "why": "adds claim about usefulness not in sources"
+      }
+     ]
+    }
+   },
+   {
+    "id": "G06",
+    "say": "By Zain's count, the box requires a graphics chip that costs two thousand dollars by itself.",
+    "act": "pointed, landing on the cost",
+    "facts": [
+     "C031"
+    ],
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "sets a heavy graphics chip beside an empty steel frame",
+     "where": "a workshop table",
+     "move": "hands placing the chip down"
+    },
+    "look": {
+     "key": "45e1e5d404",
+     "extra": []
+    }
+   },
+   {
+    "id": "G07",
+    "say": "That single processor eats most of the money.",
+    "act": "dry, doing the quick math",
+    "facts": [
+     "C031"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "2fa87a0ecd",
+     "extra": [
+      {
+       "words": "eats most of the money",
+       "kind": "comment",
+       "why": "metaphorical claim not in source"
+      }
+     ]
+    }
+   },
+   {
+    "id": "G08",
+    "say": "It runs a large local model, the software brain doing the thinking, right inside the house.",
+    "act": "clear and unhurried",
+    "facts": [
+     "C031",
+     "C052"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "9bfa28f76d",
+     "extra": [
+      {
+       "words": "software brain doing the thinking",
+       "kind": "explanation",
+       "why": "adds metaphor not present in sources"
+      }
+     ]
+    }
+   },
+   {
+    "id": "G09",
+    "say": "Everything else Ghost builds into Core has to fit inside whatever cash remains.",
+    "act": "measured, sober",
+    "facts": [
+     "C031"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "baa157b2b5",
+     "extra": [
+      {
+       "words": "has to fit inside whatever cash remains",
+       "kind": "comment",
+       "why": "adds budgeting inference not in source"
+      }
+     ]
+    }
+   },
+   {
+    "id": "G10",
+    "say": "Even then, Zain only names that chip as the biggest cost.",
+    "act": "quiet, noting the gap",
+    "facts": [
+     "C031"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "c7e4a6a595",
+     "extra": []
+    }
+   },
+   {
+    "id": "G11",
+    "say": "The rest of the bill, and any profit, stays unknown.",
+    "act": "plain, honest, no spin",
+    "facts": [],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "1364f9ebf3",
+     "extra": [
+      {
+       "words": "The rest of the bill, and any profit, stays unknown.",
+       "kind": "comment",
+       "why": "Adds profit info not in sources"
+      }
+     ]
+    }
+   },
+   {
+    "id": "G12",
+    "say": "At that price, finding buyers was the real test.",
+    "act": "low, leaving the gamble open",
+    "facts": [],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "3ce6d028c3",
+     "extra": [
+      {
+       "words": "finding buyers was the real test",
+       "kind": "comment",
+       "why": "Claims test not mentioned in sources"
+      }
+     ]
+    }
+   }
+  ],
+  "7": [
+   {
+    "id": "H01",
+    "say": "The earliest buyers weren't casual families. Zain compares batch one and batch two to early home-computer hobbyists.",
+    "act": "plain storyteller, setting the crowd",
+    "facts": [
+     "C029"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "e366cd936c",
+     "extra": [
+      {
+       "words": "The earliest buyers weren't casual families.",
+       "kind": "comment",
+       "why": "States buyer type not in sources"
+      }
+     ]
+    }
+   },
+   {
+    "id": "H02",
+    "say": "Think of the top one percent of AI tinkerers, people running local models in their basements.",
+    "act": "wry, grounded description",
+    "facts": [
+     "C029"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "931c4ed45b",
+     "extra": []
+    }
+   },
+   {
+    "id": "H03",
+    "say": "Ghost hasn't revealed how many boxes shipped then, or where those buyers found them.",
+    "act": "careful, noting what's missing",
+    "facts": [],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "7905b182f4",
+     "extra": [
+      {
+       "words": "Ghost hasn't revealed how many boxes shipped then, or where those buyers found them.",
+       "kind": "comment",
+       "why": "Mentions unknown shipment details not in sources"
+      }
+     ]
+    }
+   },
+   {
+    "id": "H04",
+    "say": "Then, in October twenty twenty-six, Ghost came out of stealth and announced Core to the public.",
+    "act": "bigger energy, stepping into daylight",
+    "facts": [
+     "C048"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "9c043c25ff",
+     "extra": [
+      {
+       "words": "in October twenty twenty-six",
+       "kind": "time",
+       "why": "Specifies month not given in source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "H05",
+    "say": "By Zain's account, the launch spread organically, reaching small business owners and everyday tech fans.",
+    "act": "upbeat, widening the circle",
+    "facts": [
+     "C030"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "d8bad76d32",
+     "extra": [
+      {
+       "words": "everyday tech fans",
+       "kind": "name",
+       "why": "audience type not in source",
+       "verdict": {
+        "right": true,
+        "fix": "By Zain's account, the launch spread organically, reaching small business owners and technically proficient people."
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "H06",
+    "say": "Headlines latched onto the founder's age. Zain was nineteen.",
+    "act": "dry, letting the number hang",
+    "facts": [
+     "C051",
+     "C069"
+    ],
+    "show": {
+     "do": "page",
+     "url": "https://www.educationtimes.com/learning/meet-19-year-old-zain-javaid-and-his-gen-z-team-building-a-3499-mac-mini-for-ai-agents-after-raising-11-million/articleshow/134738960.cms",
+     "find": "Ghost came out of stealth this week"
+    },
+    "look": {
+     "key": "b0ff148501",
+     "extra": [
+      {
+       "words": "Headlines latched onto the founder's age.",
+       "kind": "comment",
+       "why": "media reaction not in source"
+      }
+     ]
+    }
+   },
+   {
+    "id": "H07",
+    "say": "And that's where the public story stops matching itself.",
+    "act": "cooler tone, raising an eyebrow",
+    "facts": [],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "7be0c1706b",
+     "extra": []
+    }
+   },
+   {
+    "id": "H08",
+    "say": "A podcast profile reports Zain started Ghost completely solo, knowing nobody in San Francisco.",
+    "act": "even, reading the first version",
+    "facts": [
+     "C050"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "f97af916d4",
+     "extra": []
+    }
+   },
+   {
+    "id": "H09",
+    "say": "Zain agrees, saying he wouldn't be the same founder if he'd had a co-founder.",
+    "act": "direct, quoting his stance",
+    "facts": [
+     "C045"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "d4f80032d1",
+     "extra": []
+    }
+   },
+   {
+    "id": "H10",
+    "say": "Yet October news reports describe Ghost as founded by a team led by Zain — with one claiming young co-founders.",
+    "act": "measured, putting both sides side by side",
+    "facts": [
+     "C069",
+     "C057"
+    ],
+    "show": {
+     "do": "page",
+     "url": "https://newskarnataka.com/technology/19-year-old-zain-javaid-builds-ai-computer-core/07102026",
+     "find": "Ghost, a San Francisco-based company founded by"
+    },
+    "look": {
+     "key": "001977b6af",
+     "extra": [
+      {
+       "words": "October news reports",
+       "kind": "time",
+       "why": "specific month not in source for founding claim",
+       "verdict": {
+        "right": true,
+        "fix": "Yet news reports describe Ghost as founded by a team led by Zain — with one claiming young co-founders."
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "H11",
+    "say": "Total orders after launch are missing too. The press cheered, without a sales count.",
+    "act": "dry, grounding the hype",
+    "facts": [],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "b1622919e9",
+     "extra": [
+      {
+       "words": "Total orders after launch are missing too",
+       "kind": "event",
+       "why": "no source mentions order counts",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      },
+      {
+       "words": "The press cheered, without a sales count",
+       "kind": "event",
+       "why": "press reaction not in sources",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "H12",
+    "say": "Fresh money buys time. It doesn't settle the biggest rival in Zain's own pocket.",
+    "act": "low, turning toward the final doubt",
+    "facts": [],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "e9728f867f",
+     "extra": [
+      {
+       "words": "Fresh money buys time",
+       "kind": "event",
+       "why": "no source about fresh money",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      },
+      {
+       "words": "It doesn't settle the biggest rival in Zain's own pocket",
+       "kind": "event",
+       "why": "rival claim absent from sources",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "8": [
+   {
+    "id": "I01",
+    "say": "Over ninety percent of Zain's own day is spent on Apple devices.",
+    "act": "plain and wry, stepping right into the contradiction",
+    "facts": [
+     "C024"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "e22035ecc8",
+     "extra": []
+    }
+   },
+   {
+    "id": "I02",
+    "say": "By his own count, Apple's connected devices make up the most important system in his life, by far.",
+    "act": "candid, letting the admission sit",
+    "facts": [
+     "C024"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "2267c99126",
+     "extra": []
+    }
+   },
+   {
+    "id": "I03",
+    "say": "Even so, he's aiming for a plug-in brain in a box.",
+    "act": "shifting gears, steady and clear",
+    "facts": [
+     "C047"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "f7ed9782ea",
+     "extra": []
+    }
+   },
+   {
+    "id": "I04",
+    "say": "You plug it into a wall.",
+    "act": "simple, matter-of-fact",
+    "facts": [
+     "C047"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "ff4eaaa58e",
+     "extra": []
+    }
+   },
+   {
+    "id": "I05",
+    "say": "Then it runs on its own, without someone guiding every step.",
+    "act": "quietly explaining, unhurried",
+    "facts": [
+     "C047"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "0a9f0cea6e",
+     "extra": [
+      {
+       "words": "runs on its own, without someone guiding every step",
+       "kind": "event",
+       "why": "behavior not mentioned in source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "I06",
+    "say": "And he's already betting on the next version.",
+    "act": "leaning forward, pace picking up",
+    "facts": [
+     "C032"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "dc4e6322bd",
+     "extra": [
+      {
+       "words": "already",
+       "kind": "time",
+       "why": "adds timing not in source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "I07",
+    "say": "Zain bets that within eight to twelve months, Ghost will pack everything into a new model.",
+    "act": "crisp, laying down the timeline",
+    "facts": [
+     "C032"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "f217d77d4c",
+     "extra": [
+      {
+       "words": "pack everything into a new model",
+       "kind": "event",
+       "why": "specific action not in source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "I08",
+    "say": "He expects it to sell for a fifth or a sixth of what Core costs today.",
+    "act": "firm, letting the drop land",
+    "facts": [
+     "C032"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "2dda4e0762",
+     "extra": [
+      {
+       "words": "Core",
+       "kind": "name",
+       "why": "product name not in source",
+       "verdict": {
+        "right": false,
+        "fix": ""
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "I09",
+    "say": "That's his bet.",
+    "act": "dry, tiny pause before moving on",
+    "facts": [
+     "C032"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "93f1b374db",
+     "extra": []
+    }
+   },
+   {
+    "id": "I10",
+    "say": "To clear away supply delays, Ghost already placed an order for a thousand graphics chips upfront.",
+    "act": "sober, bringing back the weight of the gamble",
+    "facts": [
+     "C040"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "look": {
+     "key": "025f8e1901",
+     "extra": [
+      {
+       "words": "clear away supply delays",
+       "kind": "cause",
+       "why": "reason not stated in source"
+      },
+      {
+       "words": "already",
+       "kind": "time",
+       "why": "adds timing not in source"
+      }
+     ]
+    }
+   },
+   {
+    "id": "I11",
+    "say": "For now, the chips are bought, the cheaper box is months away, and Zain himself is still on Apple.",
+    "act": "level and quiet, leaving the tension open",
+    "facts": [
+     "C040",
+     "C032",
+     "C024"
+    ],
+    "show": {
+     "do": "scene",
+     "who": "founder",
+     "what": "picks up a phone from a metal workbench beside an unlit box",
+     "where": "small San Francisco workshop at dusk",
+     "move": "his hand lifts the phone off the bench"
+    },
+    "look": {
+     "key": "f23413344f",
+     "extra": []
+    }
+   }
+  ]
+ },
+ "rounds": 0,
+ "pen": "gemini:gemini-4-helium",
+ "mend": {}
+}
