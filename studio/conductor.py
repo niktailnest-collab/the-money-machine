@@ -347,6 +347,10 @@ def doc_done(st, slug):
         v["title"] = sb.get("title", slug)
         if log.get("problems"):
             v["auto_rewrites"] = v.get("auto_rewrites", 0) + 1
+            if v["auto_rewrites"] < 3 and v.get("kind") == "doc_short" and film_needs_pen(st):  # (its next try waits until the film has its shot plan)
+                v["retry_step"], v["retry_at"] = "doc_write", NOW
+                set_step(v, "waiting_retry")
+                return
             if v["auto_rewrites"] < 3:  # (it keeps its best version and works on the weak chapters)
                 start_doc(st, slug, "doc_write")
                 return
@@ -1985,7 +1989,7 @@ def keep_shorts_coming(st):
     if sum(begun(v) >= week for v in own.values()) >= int(json.load(open(os.path.join(ROOT, "data", "settings.json"))).get("shorts_per_week", 3)):
         return
     b = busy(st)
-    if b and (st["videos"][b].get("step") in (*AI_STEPS, "doc_prepare", "doc_cut", "waiting_retry")):  # (the film needs the free AI itself)
+    if b and (st["videos"][b].get("step") in (*AI_STEPS, "doc_prepare", "doc_paint", "doc_cut", "waiting_retry")):  # (the film needs the free AI itself: its shot plan is made right after the pictures)
         return
     from studio import research
     for s_, v in st["videos"].items():
