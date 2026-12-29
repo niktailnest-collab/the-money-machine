@@ -197,6 +197,28 @@
      ]
     }
    }
+  },
+  {
+   "key": "zain-javaid",
+   "name": "Zain Javaid",
+   "aliases": [],
+   "products": [
+    "Ghost"
+   ],
+   "attempts": {
+    "ghost": {
+     "status": "in_progress",
+     "day": "2026-12-29",
+     "urls": [
+      "Katie Schwartz posted on the topic",
+      "Zain Javaid, Ghost",
+      "https://founderforensics.space/case/zain-javaid",
+      "https://theoutpost.ai/news-story/ghost-ai-raises-11-million-to-build-3-499-personal-computer-for-local-ai-agents-31737",
+      "https://www.bnext.com.tw/article/92511/ghost-core-personal-ai-computer-a16z-seed",
+      "https://www.owler.com/company/zmjinc"
+     ]
+    }
+   }
   }
  ]
 }
