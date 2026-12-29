@@ -46,8 +46,8 @@ R.load = async (data) => {
   F.shots.forEach((s, i) => { s.i = i; s.dur = s.t1 - s.t0; }); return F.shots.length;
 };
 function vars(root, s) {
-  const w = F.world, dark = s.mode === "dark", flood = s.mode === "accent" || s.mode === "alt", fc = s.mode === "alt" ? w.accent2 : w.accent, p = flood ? { ...w.dark, bg: fc, bg2: fc, ink: w.onAccent || "#fff", dim: w.onAccent || "#fff", line: "rgba(255,255,255,.3)", card: "rgba(255,255,255,.16)" } : dark ? w.dark : w.light;
-  const v = { on: flood ? fc : "#fff", bg: p.bg, bg2: p.bg2, ink: p.ink, dim: p.dim, line: p.line, card: p.card, acc: flood ? p.ink : w.accent, acc2: w.accent2, bad: w.bad || "#e5484d", good: w.good || "#2f9e62", sh: dark ? .55 : .22, r: (w.radius ?? 22) + "px" };
+  const w = F.world, dark = s.mode === "dark", flood = s.mode === "accent" || s.mode === "alt", fc = s.mode === "alt" ? w.accent2 : w.accent, p = flood ? { ...w.dark, bg: fc, bg2: fc, ink: w.onAccent || "#ffffff", dim: w.onAccent || "#ffffff", line: "rgba(255,255,255,.3)", card: "rgba(255,255,255,.16)" } : dark ? w.dark : w.light;
+  const v = { on: flood ? fc : "#ffffff", bg: p.bg, bg2: p.bg2, ink: p.ink, dim: p.dim, line: p.line, card: p.card, acc: flood ? p.ink : w.accent, acc2: w.accent2, bad: w.bad || "#e5484d", good: w.good || "#2f9e62", sh: dark ? .55 : .22, r: (w.radius ?? 22) + "px" };
   for (const k in v) root.style.setProperty("--" + k, v[k]); return { ...v, dark: dark || flood, flood };
 }
 function build(i) {
@@ -100,7 +100,7 @@ R.frame = async (n) => {
   const wait = [];
   for (const i of on) {
     const o = build(i), s = F.shots[i], k = clamp(t - s.t0, 0, s.dur + .6); Object.assign(o.root.style, NO); o.root.style.zIndex = 2; o.root.lastChild.style.filter = "";
-    o.tl.seek(k, false); o.root._far(k); for (const f of o.live) wait.push(f(k)); wait.push(...o.wait);
+    o.tl.seek(k, false); o.root._far(k); for (const f of o.live) try { wait.push(f(k)); } catch (e) { const m = `shot ${i} ${s.do}: ${String(e && e.message || e).slice(0, 160)}`; if (!R.errors.includes(m)) R.errors.push(m); } wait.push(...o.wait);  // (one picture that can't be drawn is replaced by a plainer one; it never stops a film: 29 Dec 2026)
   }
   if (on.length > 1) { const [i, j] = on, s = F.shots[j], d = T_LEN[s.enter || "cut"]; trans(s.enter, clamp((t - s.t0 + d / 2) / d), built.get(i).root, built.get(j).root, s); }
   grain.style.transform = `translate(${(n * 73) % 128}px,${(n * 41) % 128}px)`;

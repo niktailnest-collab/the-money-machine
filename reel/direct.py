@@ -146,6 +146,10 @@ def check_shot(s, line, near, ws, dur, pics, pages, facts=""):
     s["enter"] = s.get("enter") if s.get("enter") in ENTER else "cut"
     if do in ("crowd",) and s["mode"] == "light":
         s["mode"] = "dark"
+    if do == "clip" and (a.get("clip") or a.get("still")) in pics:  # (which of the two it is, is known: "clip" for a still made four finished pictures count as missing)
+        i = a.get("clip") or a.get("still")
+        a.pop("clip", None), a.pop("still", None)
+        a[pics[i]["kind"]] = i
     for k in list(a):
         if k not in spec:
             a.pop(k)

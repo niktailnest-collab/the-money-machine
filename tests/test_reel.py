@@ -196,3 +196,15 @@ def test_corrections_go_to_the_model_with_the_big_allowance(monkeypatch, tmp_pat
     import inspect
     src = inspect.getsource(X.direct)
     assert "(mend if r else ask)" in src and "strong" not in src.split("def mend")[1].split("mend = ")[0]
+
+
+def test_a_still_called_a_clip_is_still_shown():
+    s = dict(do="clip", a=dict(clip="s1"))
+    assert not X.check_shot(s, "She writes.", "She writes.", [["She", 0.], ["writes.", .4]], 3, {}, {"s1": dict(kind="still", what="writing")}) and s["a"].get("still") == "s1" and "clip" not in s["a"]
+
+
+def test_colours_are_written_in_full():
+    """'#fff' + '66' is no colour: a crowd on a coloured ground crashed the whole film (found in a rehearsal, 29 Dec 2026)."""
+    kit = open(os.path.join(ROOT, "reel", "kit.js"), encoding="utf-8").read()
+    part = kit[kit.index("function vars("):kit.index("style.setProperty")]
+    assert '"#fff"' not in part and "catch (e) { const m = `shot" in kit
