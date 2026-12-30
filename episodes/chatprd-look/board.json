@@ -160,33 +160,273 @@
  },
  "thumbs": [
   {
-   "words": "STOLEN|TOKENS",
-   "see": "Extreme close-up of a woman's face illuminated by harsh amber emergency light, her eyes wide with shock and fury as thick black siphon hoses snake past her shoulder, draining a glowing glass meter behind her.",
-   "side": "right",
-   "face": "outline",
-   "why": "High-intensity human emotion combined with physical representation of digital theft immediately stops the scrolling viewer.",
-   "style": "Cinematic 35mm film still with punchy split lighting of vivid cobalt blue and warm amber, high-contrast shadows, and rich saturated crimson highlights."
-  },
-  {
-   "words": "$50,000|DRAIN",
-   "see": "Low-angle shot of a massive, cracked glass piggy bank overflowing with gold coins, pierced by dozens of black industrial suction tubes that siphon coins into the dark, against a plain rich cobalt blue studio backdrop.",
+   "words": "WINE MONEY|STOLEN",
+   "see": "Macro shot of a woman's hand trying to plug a spraying leak in a large glowing glass goblet while black tubes drain amber liquid away, lit with intense cyan and magenta spotlights.",
    "side": "left",
    "face": "slab",
-   "why": "Shocking concrete financial loss represented by an unmistakable, dramatic visual metaphor.",
-   "style": "Cinematic 35mm film still with punchy split lighting of vivid cobalt blue and warm amber, high-contrast shadows, and rich saturated crimson highlights."
+   "why": "Shows immediate personal stakes and visual chaos.",
+   "style": "Cinematic macro photography of handcrafted paper and polished acrylic miniature sets, lit by hard key spotlights and vibrant backlighting in saturated magenta, cobalt blue, and glowing amber tones."
   },
   {
-   "words": "AI RELAY|BUSTED",
-   "see": "A sharp split-screen composition: on the left, a solitary builder quietly polishing a brass machine; on the right, towering black industrial pirate pipes siphoning power cables until severed by a gleaming steel axe.",
-   "side": "top",
+   "words": "50,000 USERS|1 BILL",
+   "see": "A giant, towering paper receipt coiling upwards like a skyscraper, smothering a tiny desk below under sharp golden spotlighting against a dark violet background.",
+   "side": "right",
    "face": "outline",
-   "why": "Sharp contrast between the solo creator and massive parasitic exploitation makes the viewer want to see justice served.",
-   "style": "Cinematic 35mm film still with punchy split lighting of vivid cobalt blue and warm amber, high-contrast shadows, and rich saturated crimson highlights."
+   "why": "Striking object metaphor for staggering unexpected costs.",
+   "style": "Cinematic macro photography of handcrafted paper and polished acrylic miniature sets, lit by hard key spotlights and vibrant backlighting in saturated magenta, cobalt blue, and glowing amber tones."
+  },
+  {
+   "words": "FREE TRIALS|KILLED",
+   "see": "Split view: on the left, an open spigot gushing golden coins into dark shadow; on the right, a giant iron padlock clamped shut around the pipe under brilliant turquoise light.",
+   "side": "top",
+   "face": "slab",
+   "why": "Clear contrast demonstrating the major action taken to fix the problem.",
+   "style": "Cinematic macro photography of handcrafted paper and polished acrylic miniature sets, lit by hard key spotlights and vibrant backlighting in saturated magenta, cobalt blue, and glowing amber tones."
   }
  ],
  "left": [
-  "too alike: 'amber', ['cobalt', 'crimson', 'saturated'] in 31 of 31 pictures. The look is the light and the colours, not the props: take each scene to another real place with other things in it"
+  "people are in only 10 of 34 pictures: at least half show somebody doing something"
  ],
+ "film": {
+  "A01": [
+   {
+    "on": "",
+    "see": "A dark, dimly lit industrial basement where thick rubber cables are freshly spliced into a junction box, trailing along a damp concrete corridor into the shadows.",
+    "move": ""
+   }
+  ],
+  "A02": [
+   {
+    "on": "",
+    "see": "A close-up of a woman's trembling hand slowly sliding a heavy stack of paper bills across a metal diner table toward an unseen collector sitting across from her.",
+    "move": ""
+   }
+  ],
+  "A08": [
+   {
+    "on": "",
+    "see": "A medium shot of a person sitting at a kitchen table late at night, repeatedly opening plastic foil wrappings of brand-new phone cards and dropping them into an overflowing metal trash bin.",
+    "move": ""
+   }
+  ],
+  "A12": [
+   {
+    "on": "",
+    "see": "A close-up of a dry, cracked concrete pool bed where a rusted drain valve gulps down the very last trickle of dark water under harsh overhead shadows.",
+    "move": ""
+   }
+  ],
+  "A14": [
+   {
+    "on": "",
+    "see": "A medium shot of a woman in work clothes slamming shut a heavy iron valve wheel inside a utility vault, with dust shaking free from the overhead pipes.",
+    "move": "a quick heavy turn of the iron valve wheel"
+   }
+  ],
+  "B01": [
+   {
+    "on": "",
+    "see": "A close-up of a single stemmed glass sitting on a sunlit wooden windowsill overlooking a quiet back alley, filled with a shallow splash of deep red liquid.",
+    "move": ""
+   }
+  ],
+  "B07": [
+   {
+    "on": "",
+    "see": "A medium shot of a woman standing in a crowded rain-soaked crosswalk, her arms overflowing with stacked, heavy cardboard boxes while busy commuters rush past.",
+    "move": ""
+   }
+  ],
+  "B09": [
+   {
+    "on": "",
+    "see": "A close-up of a finger tracing a four-square grid drawn in thick white chalk on a slate chalkboard hanging on a quiet office studio wall.",
+    "move": ""
+   }
+  ],
+  "B12": [
+   {
+    "on": "",
+    "see": "An extreme close-up of a tiny, gleaming brass clockwork gear resting inside the center of a grease-stained palm in a dimly lit mechanic's workshop.",
+    "move": ""
+   }
+  ],
+  "B18": [
+   {
+    "on": "",
+    "see": "A low angle shot of a bedside lamp softly glowing in a dark bedroom, illuminating an open paper notebook resting beside a warm mug on a wooden nightstand.",
+    "move": ""
+   }
+  ],
+  "C01": [
+   {
+    "on": "",
+    "see": "A wide shot from the street looking up at a single illuminated office window high on a dark skyscraper, surrounded by dark windows and deserted streets below.",
+    "move": ""
+   }
+  ],
+  "C06": [
+   {
+    "on": "",
+    "see": "A close-up of a gloved hand sweeping a heavy pile of loose white paper documents cleanly off a polished desk into a large wire recycling basket.",
+    "move": "a gloved hand sweeps across the wooden desk"
+   }
+  ],
+  "C10": [
+   {
+    "on": "",
+    "see": "A low angle shot of a freight train rushing past an unlit rural platform at dusk, its red tail lights blurring as night falls over the tracks.",
+    "move": ""
+   }
+  ],
+  "C13": [
+   {
+    "on": "",
+    "see": "A close-up of a wooden workbench where a technician carefully picks out dead winged insects from a vintage mechanical clock mechanism using fine metal tweezers.",
+    "move": ""
+   }
+  ],
+  "C17": [
+   {
+    "on": "",
+    "see": "A close-up of a glass display counter, where a small polished brass award plaque shines brightly among older, tarnished metal trophies in the background.",
+    "move": ""
+   }
+  ],
+  "D01": [
+   {
+    "on": "",
+    "see": "A medium shot of an electrician working in a dark cellar corridor, replacing a chaotic bundle of spliced electrical wires with a single clean junction block.",
+    "move": ""
+   }
+  ],
+  "D03": [
+   {
+    "on": "",
+    "see": "A wide shot of a theater lobby at night, with ticket booths lit but empty and red velvet ropes hanging motionless across wide, dark marble floors.",
+    "move": ""
+   }
+  ],
+  "D06": [
+   {
+    "on": "",
+    "see": "A medium shot of commuters in a busy train station walking down a narrow stairwell that loops directly back up to the main hall platform where they started.",
+    "move": ""
+   }
+  ],
+  "D13": [
+   {
+    "on": "",
+    "see": "A medium shot of a woman standing on a windswept concrete pier, turning her back on a docked ferryboat to walk resolutely toward the dark shoreline.",
+    "move": ""
+   }
+  ],
+  "E01": [
+   {
+    "on": "",
+    "see": "A medium shot of a single rower in a narrow wooden scull slicing smoothly through calm, mist-shrouded lake water during the quiet hours of early dawn.",
+    "move": ""
+   }
+  ],
+  "E04": [
+   {
+    "on": "",
+    "see": "A wide shot of an empty backyard picnic table littered with abandoned paper plates, while a single sparkler crackles alone in the dark grass nearby.",
+    "move": ""
+   }
+  ],
+  "E06": [
+   {
+    "on": "",
+    "see": "A medium shot of two mechanics wearing dark coveralls standing side-by-side in a garage, adjusting a large paper schematic pinned to a wooden workbench.",
+    "move": ""
+   }
+  ],
+  "E14": [
+   {
+    "on": "",
+    "see": "A wide shot inside an empty lighthouse lantern room high above dark waves, where a single heavy wooden desk sits directly beneath the glass dome.",
+    "move": ""
+   }
+  ],
+  "F01": [
+   {
+    "on": "",
+    "see": "A close-up shot of an empty swivel chair tilted slightly back at a long mahogany conference table, set with pristine water glasses and untouched paper pads.",
+    "move": ""
+   }
+  ],
+  "F06": [
+   {
+    "on": "",
+    "see": "A low angle shot of a vintage building clock tower facade, its heavy mechanical hands positioned precisely over carved Roman numerals against a darkening twilight sky.",
+    "move": "the long clock hand jumps forward one notch"
+   }
+  ],
+  "F08": [
+   {
+    "on": "",
+    "see": "A wide shot of an automated sorting facility, where cardboard packages glide down gleaming metal chutes into designated collection bins without a human worker present.",
+    "move": ""
+   }
+  ],
+  "F15": [
+   {
+    "on": "",
+    "see": "A medium shot of a neatly organized mailroom, where a worker's hand slides organized stacks of folded paper mail into a grid of wooden sorting cubbies.",
+    "move": "a hand slides a stack of letters into a wooden cubby"
+   }
+  ],
+  "G01": [
+   {
+    "on": "",
+    "see": "A medium shot of a heavy vintage typewriter sitting on a dark wooden desk, its key levers smashed flat together in a tangled clump of bent metal.",
+    "move": ""
+   }
+  ],
+  "G05": [
+   {
+    "on": "",
+    "see": "A low angle shot of a large metal horn loudspeaker mounted on a tall iron utility pole against a moody, overcast evening sky.",
+    "move": ""
+   }
+  ],
+  "G08": [
+   {
+    "on": "",
+    "see": "A wide shot of a seaside pier at night, where a powerful searchlight beam cuts through the darkness to sweep across rolling ocean waves below.",
+    "move": "a bright spotlight beam sweeps slowly across water"
+   }
+  ],
+  "G14": [
+   {
+    "on": "",
+    "see": "A close-up shot of two distinct brass keys sitting on a green velvet tray, one small and delicate, the other large, heavy, and modern.",
+    "move": ""
+   }
+  ],
+  "G20": [
+   {
+    "on": "",
+    "see": "A close-up shot of a runner's worn leather athletic shoe pressing firmly into a white chalked starting line on an outdoor cinder track at dawn.",
+    "move": ""
+   }
+  ],
+  "H01": [
+   {
+    "on": "",
+    "see": "A close-up of a thick leather ledger book lying open on an oak table, where half of the heavy lined pages have been cleanly torn away.",
+    "move": ""
+   }
+  ],
+  "H07": [
+   {
+    "on": "",
+    "see": "A close-up of a heavy glass flask sitting on a cold concrete floor, cracking down the center as dark liquid drips out onto the stone.",
+    "move": ""
+   }
+  ]
+ },
  "film_said": "b7c92b969f",
  "film_style": "Cinematic 35mm film still with punchy split lighting of vivid cobalt blue and warm amber, high-contrast shadows, and rich saturated crimson highlights."
 }
