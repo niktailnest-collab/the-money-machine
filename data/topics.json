@@ -1,12 +1,12 @@
 {
  "made": "2026-12-30",
- "ai": "gemini:gemini-3.6-flash",
+ "ai": "gemini:gemini-3.8-flash",
  "topics": [
   {
    "name": "Sam Altman",
    "product": "OpenAI",
-   "hook": "OpenAI crossed a massive $10 billion annualized revenue milestone with enterprise clients accounting for the lion's share, but internal friction and soaring data center costs are triggering severe market jitters.",
-   "why": "As a household name driving the current AI boom, OpenAI's internal revenue shifts and massive infrastructure bets directly impact the entire tech ecosystem and enterprise software spending.",
+   "hook": "How did OpenAI cross tens of billions in revenue while simultaneously triggering internal clashes over astronomical data-center spending?",
+   "why": "OpenAI is dominating industry headlines and enterprise budgets right now, making its financial strategy and revenue splits a high-stakes focus for the market.",
    "urls": [
     "https://podcasts.apple.com/us/podcast/google-releases-medgemma-2-as-ai-deals-and-chip-curbs/id1722321524?i=1000805817481",
     "https://podcasts.apple.com/us/podcast/fastest-growing-ai-company-ever-ceo-reveals-revenue/id1023761733?i=1000799592913",
@@ -17,28 +17,28 @@
    ],
    "talks": 29,
    "demand": {
-    "wanted": 10.0,
-    "third": 1607229,
+    "wanted": 7.0,
+    "third": 1607367,
     "small": 0,
     "videos": [
      {
       "title": "Sam Altman On AI Revolution, Superintelligence & Future Of Humanity | FO583 Raj Shamani",
       "channel": "Raj Shamani",
-      "views": 5448303,
+      "views": 5451413,
       "subscribers": 23900000,
       "url": "https://www.youtube.com/watch?v=TjPPIf-M6KE"
      },
      {
       "title": "The reason OpenAI just shut down its latest model | BBC News",
       "channel": "BBC News",
-      "views": 4750896,
+      "views": 4752873,
       "subscribers": 20400000,
       "url": "https://www.youtube.com/watch?v=p6Dua-2c4XY"
      },
      {
       "title": "AI Whistleblower: OpenAI Scandal, AI Cults, Neuralink & Our Last Chance to Stop the Tech Oligarchs",
       "channel": "Tucker Carlson",
-      "views": 1607229,
+      "views": 1607367,
       "subscribers": 5830000,
       "url": "https://www.youtube.com/watch?v=98syxABbUPk"
      },
@@ -52,7 +52,7 @@
      {
       "title": "OpenAI CEO on Where AI Takes Us Next",
       "channel": "a16z",
-      "views": 1324172,
+      "views": 1326044,
       "subscribers": 333000,
       "url": "https://www.youtube.com/watch?v=oXqDllZfe5g"
      }
@@ -61,23 +61,23 @@
    "sites": 13,
    "marks": {
     "evidence": 8.0,
-    "how": 4.0,
-    "arc": 5.0,
+    "how": 5.0,
+    "arc": 7.0,
     "money": 8.0,
-    "fresh": 8.0,
+    "fresh": 9.0,
     "curiosity": 9.0,
-    "wanted": 10.0
+    "wanted": 7.0
    },
-   "format": "short",
-   "score": 8.1,
-   "verdict": "A high-tension moment featuring a household name getting testy over OpenAI's massive $1.4T infrastructure spending versus revenue.",
-   "worry": "The core event is a single podcast exchange rather than a fully documented operational story."
+   "format": "both",
+   "score": 7.6,
+   "verdict": "It pits the world's most famous AI founder against Wall Street backers over a staggering $1.4 trillion compute gamble versus a $13 billion revenue reality.",
+   "worry": "The public clash stems from a single podcast appearance and risks feeling like rehashed tech punditry if deep data-center capital expenditures cannot be broken down."
   },
   {
    "name": "Aravind Srinivas",
    "product": "Perplexity",
-   "hook": "Perplexity rapidly scaled into an $18 billion answer engine challenging Google, winning major corporate deployments like the USADA while redefining enterprise search.",
-   "why": "Perplexity represents one of the most prominent direct threats to legacy tech giants, showing how AI search architecture is actively transforming corporate workflows.",
+   "hook": "How did Perplexity build an $18 billion answer engine that bypassed traditional ads and forced a massive rethink of web search?",
+   "why": "Perplexity is a premier case study in successfully disrupting a legacy giant like Google with an entirely new product architecture.",
    "urls": [
     "https://podcasts.apple.com/us/podcast/openais-code-red-googles-deep-new-model-perplexity/id1683401861?i=1000740227285",
     "https://pinehillsbusiness.com/business-case-study-on-perplexity-a-timeless-example-of-vision-trust-and-business-growth-strategy",
@@ -89,28 +89,28 @@
    "talks": 26,
    "demand": {
     "wanted": 8.4,
-    "third": 124592,
-    "small": 308372,
+    "third": 124594,
+    "small": 308373,
     "videos": [
      {
       "title": "Who Kill**ed PerPlexity? The Rise & Fall? Corporate WAR | Nvidia Vs Microsoft | Arvind Srinivas |",
       "channel": "HD Ravi - Stand by",
-      "views": 308372,
+      "views": 308373,
       "subscribers": 46400,
       "url": "https://www.youtube.com/watch?v=10c_S7qWMuk"
      },
      {
       "title": "Perplexity CEO Aravind Srinivas on Crossing $1B, Perplexity Computer and an IPO | TomorrowX Summit",
       "channel": "iConnections",
-      "views": 175751,
-      "subscribers": 676000,
+      "views": 175973,
+      "subscribers": 677000,
       "url": "https://www.youtube.com/watch?v=9LLpcxC_-tw"
      },
      {
       "title": "Perplexity CEO: SMBs Could Drive the Next Economic Boom",
       "channel": "Sourcery with Molly O'Shea",
-      "views": 124592,
-      "subscribers": 84000,
+      "views": 124594,
+      "subscribers": 84100,
       "url": "https://www.youtube.com/watch?v=1C8_n9nnx5Y"
      },
      {
@@ -131,61 +131,53 @@
    },
    "sites": 10,
    "marks": {
-    "evidence": 5.0,
+    "evidence": 6.0,
     "how": 4.0,
-    "arc": 3.0,
-    "money": 6.0,
+    "arc": 4.0,
+    "money": 8.0,
     "fresh": 9.0,
-    "curiosity": 4.0,
+    "curiosity": 6.0,
     "wanted": 8.4
    },
-   "format": "short",
-   "score": 6.0,
-   "verdict": "A rapid revenue growth milestone story suited for a brief update on AI search market competition.",
-   "worry": "The primary sources are unverified self-reported ARR figures and X posts from the CEO himself."
+   "format": "both",
+   "score": 6.8,
+   "verdict": "Tracking Perplexity's hyperspeed sprint from zero to $1 billion ARR while claiming to burn five times less capital than OpenAI provides a crisp, contrarian milestone story.",
+   "worry": "Almost all financial milestones are unverified self-reported founder claims on stage and social media rather than audited accounts."
   },
   {
-   "name": "Laurie Ann Goldman",
+   "name": "Miguel Fernandez",
    "product": "Tupperware",
-   "hook": "After decades of defining home kitchens through its iconic direct-sales parties, Tupperware collapsed under $818 million in debt and entered Chapter 11 bankruptcy.",
-   "why": "Tupperware serves as a classic post-mortem of a legendary brand failing to adapt its distribution model to modern digital realities before asset sales restructured its future.",
+   "hook": "Why did an iconic brand with nearly a billion dollars in debt keep selling products and surviving after its corporate collapse?",
+   "why": "Tupperware provides a stark, highly searched post-mortem of legacy business failure and lender-led asset restructuring.",
    "urls": [
     "https://briefbusiness.us/e/tupperware",
     "https://news.bloomberglaw.com/bankruptcy-law/tupperware-files-bankruptcy-after-failed-turnaround-effort-1",
     "https://alidropship.com/is-tupperware-legit",
     "https://www.investing.com/news/stock-market-news/tupperware-brands-files-for-chapter-11-bankruptcy-3620535",
-    "Empresas",
-    "https://en.wikipedia.org/wiki/Tupperware_Brands_Corp"
+    "https://nbcmontana.com/news/offbeat/tupperware-is-partying-like-its-1965",
+    "https://news.darden.virginia.edu/2021/11/09/tupperware-ceo-miguel-fernandez-shares-skillsets-for-executive-success"
    ],
-   "talks": 2,
+   "talks": 1,
    "demand": {
     "wanted": 0.0,
     "third": 0,
-    "small": 340,
-    "videos": [
-     {
-      "title": "Every Customer Interaction Either Grows or Kills Your Brand | Laurie Ann Goldman",
-      "channel": "Uncharted Community",
-      "views": 340,
-      "subscribers": 42,
-      "url": "https://www.youtube.com/watch?v=gXCdin66eKk"
-     }
-    ]
+    "small": 0,
+    "videos": []
    },
-   "sites": 7,
+   "sites": 8,
    "marks": {
-    "evidence": 7.0,
-    "how": 7.0,
-    "arc": 9.0,
-    "money": 7.0,
-    "fresh": 4.0,
-    "curiosity": 8.0,
+    "evidence": 3.0,
+    "how": 2.0,
+    "arc": 3.0,
+    "money": 3.0,
+    "fresh": 1.0,
+    "curiosity": 5.0,
     "wanted": 0.0
    },
-   "format": "film",
-   "score": 5.0,
-   "verdict": "An iconic household brand's complete rise and fall arc as a new CEO attempts a digital pivot before collapsing into bankruptcy.",
-   "worry": "hardly anybody watches videos about it (third best by strangers: 0 views). The main bankruptcy filings and events took place in 2024 rather than mid-2025 or later."
+   "format": "short",
+   "score": 2.1,
+   "verdict": "Tupperware is universally recognized, but this package captures only a fleeting 2020 pandemic sales bump rather than a coherent modern turnaround or collapse.",
+   "worry": "hardly anybody watches videos about it (third best by strangers: 0 views). The sources are completely stale from 2020 and 2021, missing the subsequent bankruptcy and modern liquidation entirely."
   }
  ]
 }
