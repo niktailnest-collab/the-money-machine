@@ -725,6 +725,24 @@
    "playbook_rules": [],
    "published": "2026-12-30",
    "publish_at": "2026-12-30T05:17:56Z"
+  },
+  {
+   "slug": "chatprd-trailer",
+   "kind": "short",
+   "film": "chatprd",
+   "title": "She Built a 50,000-User AI Tool for Wine Money #shorts",
+   "made": "2026-12-30",
+   "youtube_id": "qHxVJF9aV5Y",
+   "published": "2026-12-30",
+   "publish_at": "2026-12-31T05:17:56Z",
+   "recipe": {
+    "structure": "Opens on the costly fraud leak, then traces how a solo side ",
+    "voice_of_story": "narrator",
+    "look": "one_place_one_light",
+    "chapter_style": "statement",
+    "music": "one_score"
+   },
+   "results": {}
   }
  ],
  "lessons": []
