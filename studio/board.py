@@ -106,7 +106,7 @@ def check(b, doc):
     for k, t in enumerate(b.get("thumbs") or [], 1):
         if not isinstance(t, dict):
             continue
-        w = str(t.get("words") or "").upper().strip(" |")
+        w = re.sub(r"\s*\|\s*", "|", str(t.get("words") or "").upper()).strip(" |")
         if not 1 <= len(w.replace("|", " ").split()) <= 4 or len(w.split("|")) > 2:
             bad.append(f"thumbnail {k}: 1 to 4 words in one or two rows")
             continue
@@ -215,7 +215,7 @@ THE VIDEO: {doc['title']}   (about {doc['name']}, {doc['product']})
 - "big": only when a figure is spoken at that moment: that figure, short ("$80M"). "turn": true for the one picture where the story turns.
 
 {'''3. "thumbs": THREE clearly different thumbnails for the film, seen at the size of a stamp next to twenty others.
-- "words": 1 to 4 words, "|" between two rows. A stranger must see at once WHAT it is about: the name or thing everybody knows, or the figure that shocks. Not the title again.
+- "words": 1 to 4 words, "|" between two rows. A stranger must see at once WHAT it is about: the name or thing everybody knows, or the figure that shocks ("STOLEN AI" or "DRAINED DRY" could be about anything). Not the title again; together with the title they make one thought.
 - "see": one single scene that shows the conflict: one large subject filling half the picture, one clear feeling (alarm, greed, pride, loss), one object that tells the story, strong light against a plain, darker or brighter ground. Leave the side for the words empty and calm.
 - "side": where the words go: left, right or top. "face": "outline" (big white letters with a dark edge) or "slab" (letters on a block of colour).
 - Three different ideas: one with a face or figure showing a strong feeling, one with a striking object, one contrast (before and after, small against huge).''' if film else ''}
@@ -229,7 +229,7 @@ def make(slug, notes="", parts=("short", "thumb")):
     doc, was = D.load(slug), load(slug)
     said = D.key([x["say"] for x in doc["short"]["lines"]])
     more = f"\nTHE OWNER ASKS: {notes}" if notes else ""
-    if was.get("half") and was.get("said") == said:  # (the free AIs ended after the first half: only the film's pictures are still missing)
+    if was.get("said") == said and (was.get("half") or not {"short", "thumb"} & set(parts)):  # (the free AIs ended after the first half: only the film's pictures are still missing)
         b, bad = was, []
     else:
         b, bad = tries(lambda t, r: ask(doc, t, r) + more, lambda r: (lambda e: (r, e))(check(r, doc)), lambda b: f"{sum(len(v) for v in b['short'].values())} pictures for the Short, {len(b['thumbs'])} thumbnails")
