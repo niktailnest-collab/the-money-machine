@@ -42,6 +42,25 @@ def frames_of(src, out, rate=24, wide=1920):
     return [os.path.join(out, x) for x in sorted(os.listdir(out))]
 
 
+def bars(src, most=.16):
+    """The painter sometimes leaves a plain white or black bar above and below a picture: how much to cut off, as an ffmpeg filter in front of the others (or nothing)."""
+    try:
+        import numpy as np
+        from PIL import Image
+        im = np.asarray(Image.open(src).convert("RGB"), dtype=float)
+    except Exception:  # noqa: BLE001
+        return ""
+    h, w = im.shape[:2]
+
+    def edge(rows):  # rows from one side inwards: how many of them are one flat colour, ended by a clear step
+        n = 0
+        while n < len(rows) * most and rows[n].std(axis=0).max() < 3 and abs(rows[n].mean() - rows[0].mean()) < 3:
+            n += 1
+        return n + 2 if 4 <= n < len(rows) * most and abs(rows[min(n + 3, len(rows) - 1)].mean() - rows[0].mean()) > 25 else 0
+    t, b, l, r = edge(im), edge(im[::-1]), edge(im.transpose(1, 0, 2)), edge(im.transpose(1, 0, 2)[::-1])
+    return f"crop={w - l - r}:{h - t - b}:{l}:{t}," if t or b or l or r else ""
+
+
 def picture(a, pics, assets, out, bad):
     """Names in the plan become files. A picture that isn't there is reported and never replaced by an unrelated one."""
     for key, places in (("clip", ("moves/%s.mp4", "clips/%s.mp4")), ("still", ("scenes/%s.png", "stills/%s.jpg"))):
@@ -56,7 +75,7 @@ def picture(a, pics, assets, out, bad):
                 f = os.path.join(out, "frames", a[key] + ".jpg")
                 if not os.path.exists(f):
                     os.makedirs(os.path.dirname(f), exist_ok=True)
-                    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-vf", "scale='if(gt(iw,ih),2200,1290)':-2:flags=lanczos,unsharp=5:5:.5", "-q:v", "2", f], check=True)
+                    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-vf", bars(src) + "scale='if(gt(iw,ih),2200,1290)':-2:flags=lanczos,unsharp=5:5:.5", "-q:v", "2", f], check=True)
                 a["frames"] = ["file://" + f]
     if "page" in a:
         f = os.path.join(assets, "pages", a["page"] + ".png")
@@ -67,13 +86,72 @@ def picture(a, pics, assets, out, bad):
     return True
 
 
+def filmed(S, pics, out, tall):
+    """Painted stills get a camera that moves through them (reel/camera.py); without their depth they are zoomed as before."""
+    from concurrent.futures import ProcessPoolExecutor
+    try:
+        import camera
+    except ImportError:
+        from reel import camera
+    todo = []
+    for n, s in enumerate(x for x in S if x["do"] == "clip" and x["a"].get("pure") and x["a"].get("still")):
+        i = s["a"]["still"]
+        src = os.path.join(pics, "scenes", i + ".png")
+        m = re.match(r"crop=(\d+):(\d+):(\d+):(\d+)", bars(src))
+        todo.append((s, (src, src[:-4] + "_depth.png", os.path.join(out, "frames", f"{i}_{n}"), min(9.0, s["t1"] - s["t0"]) + .5, n, tall, [int(x) for x in m.groups()] if m else None, bool(s["a"].get("hit")))))
+    if not todo:
+        return
+    with ProcessPoolExecutor(max(1, os.cpu_count() or 1)) as ex:
+        got = [ex.submit(camera.shot, *a) for _, a in todo]
+        n = 0
+        for (s, _), g in zip(todo, got):
+            try:
+                f = g.result()
+            except Exception as e:  # noqa: BLE001 (a help, never a hurdle)
+                print(f"[film] camera: {type(e).__name__} {str(e)[:100]}")
+                f = None
+            if f:
+                s["a"].update(frames=["file://" + x for x in f], rate=camera.FPS, z=[1.0, 1.0])
+                n += 1
+    print(f"[film] the camera moves through {n} of {len(todo)} painted pictures")
+
+
+def figured(ws):
+    """The words of the captions: a spoken figure or year is read faster as a figure ("twenty twenty-six" -> 2026, "fifty thousand" -> 50,000)."""
+    num = re.compile(r"^(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion|and|-)+$", re.I)
+    out, i = [], 0
+    while i < len(ws):
+        j = i
+        while j < len(ws) and num.match(ws[j][0].strip(".,;:!?")) and not (j == i and ws[j][0].lower().strip(".,") == "and"):
+            j += 1
+            if re.search(r"[.,;:!?]$", ws[j - 1][0]):
+                break
+        while j > i and ws[j - 1][0].lower().strip(".,") == "and":
+            j -= 1
+        run = " ".join(w for w, _ in ws[i:j])
+        end = (re.search(r"[.,;:!?]+$", run) or [""])[0]
+        v = D.digits(run.rstrip(".,;:!?")).strip() if j > i else ""
+        m = re.fullmatch(r"(\d[\d,]*(?:\.\d+)?)(?:\s*(million|billion))?", v)
+        x = float(m[1].replace(",", "")) if m else 0
+        near = {ws[k][0].lower().strip(".,") for k in (i - 1, j) if 0 <= k < len(ws)}
+        if m and x >= 13 and "point" not in near:
+            year = j - i <= 3 and 1900 <= x <= 2100 and not m[2] and not re.search("thousand|hundred", run, re.I)
+            s = m[1] if year else f"{x / 1e9:g} billion" if x >= 1e9 else f"{x / 1e6:g} million" if x >= 1e6 else f"{x:,.0f}" + (f" {m[2]}" if m[2] else "")
+            out.append((s + end, ws[i][1]))
+            i = j
+        else:
+            out.append(tuple(ws[i]))
+            i += 1
+    return out
+
+
 def pops(T, total, lead, longest=15):
     """Two or three words at a time, each with its moment: most people watch Shorts without sound."""
     out = []
     for t in T:
-        cur = []
-        for i, (w, x) in enumerate(t["words"]):
-            nxt = t["words"][i + 1][0] if i + 1 < len(t["words"]) else ""
+        cur, ws = [], figured(t["words"])
+        for i, (w, x) in enumerate(ws):
+            nxt = ws[i + 1][0] if i + 1 < len(ws) else ""
             cur.append((w, x + lead))
             if not nxt or re.search(r"[.!?,;:]$", w) or len(cur) >= 3 or len(" ".join(c[0] for c in cur)) + len(nxt) + 1 > longest:
                 out.append(dict(s=" ".join(c[0] for c in cur), t0=max(0, cur[0][1] - .04), at=[round(c[1] - .03, 3) for c in cur], big=1))
@@ -126,6 +204,7 @@ def assemble(slug, assets, pics, out, short=False):
     for p, q in zip(S, S[1:]):
         p["t1"] = q["t0"] = round(q["t0"] * FPS) / FPS
     S[-1]["t1"] = total
+    filmed(S, pics, out, short)
     fx = D.facts_of(json.load(open(os.path.join(ROOT, "episodes", slug, "research.json"), encoding="utf-8")))
     notes, last = [], ("", -99)
     if not short:

@@ -17,7 +17,8 @@ S.clip = (cx, a) => { const FR = a.framed && !cx.TALL; // something that really 
   if (a.text) { el(box, { position: "absolute", inset: 0, background: "linear-gradient(0deg,rgba(0,0,0,.62),transparent 52%)" }); const L = el(set, { left: TALL ? 70 : 110, bottom: TALL ? 620 : 130, width: W * (TALL ? .86 : .7), color: "#fff" }, esc(a.text).split("|").join("<br>"), "say"); fit(L, W * (TALL ? .86 : .7), a.size || 118, 48); fadeUp(cx, L, cx.at(a.at, .4)); }
   if (FR) { tl.fromTo(box, { scale: .93, y: 50 }, { scale: 1, y: 0, duration: .6, ease: "expo.out" }, 0); deco(cx, W * .14 - 14, H * .11 - 14, W * .72 + 28, W * .72 * 9 / 16 * .96 + 28, .35); }
   if (a.big) { const L = el(set, { left: TALL ? 60 : 110, width: W * (TALL ? .89 : .7), top: TALL ? 250 : 90, textAlign: TALL ? "center" : "left", color: "#fff", whiteSpace: "nowrap", webkitTextStroke: "20px #0a0a0a", paintOrder: "stroke fill", textShadow: "0 14px 40px rgba(0,0,0,.5)" }, esc(a.big), "big"); fit(L, W * (TALL ? .86 : .7), TALL ? 300 : 240, 90); tl.fromTo(L, { scale: .5, opacity: 0 }, { scale: 1, opacity: 1, duration: .28, ease: "back.out(2)" }, .08); cx.sfx("thud", .1, -3); }
-  if (a.hit) cx.sfx("thud", .02, -1);
+  if (a.hit) { cx.sfx("thud", .02, -1); cx.sfx("land", .05, -4); }
+  else if (a.pure && TALL && cx.dur < 6) { const k = (a.n || 0) % 4; cx.sfx(["whoosh", "tick", "whoosh2", "block"][k], 0, [-12, -9, -13, -12][k]); } // (a cut is heard a little, never twice the same)
   if (a.amb) cx.sfx(a.amb, 0, -18);
 };
 

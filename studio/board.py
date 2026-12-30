@@ -346,7 +346,7 @@ def short_plan(slug, doc, pics_dir):
             if not os.path.exists(os.path.join(pics_dir or "", "scenes", i + ".png")):
                 continue
             z, o = MOVES[have % len(MOVES)]
-            s = dict(do="clip", a=dict(still=i, z=z, origin=o, pure=1, **({"big": p["big"]} if p.get("big") else {}), **({"hit": 1} if p.get("turn") else {})), mode="dark", enter="zoom" if p.get("turn") else "cut")
+            s = dict(do="clip", a=dict(still=i, z=z, origin=o, pure=1, n=have, **({"big": p["big"]} if p.get("big") else {}), **({"hit": 1} if p.get("turn") else {})), mode="dark", enter="zoom" if p.get("turn") else "cut")
             if shots or p.get("on"):
                 s["on"] = p["on"]
             shots.append(s)

@@ -406,3 +406,26 @@ def test_a_number_of_people_never_becomes_a_sum_of_money():
     said = ["Over fifty thousand people used it.", "It cost her eighty thousand dollars in a year.", "He raised $11 million."]
     assert D.false_money("$50,000|DRAIN", said) == ["$50,000"] and D.false_money("$50K LOST", said) == ["$50K"]
     assert D.false_money("$80K GONE", said) == [] and D.false_money("$11M", said) == [] and D.false_money("50,000 USERS", said) == []
+
+
+def test_figures_in_captions_and_a_camera_that_moves_through_a_picture(tmp_path):
+    sys.path.insert(0, os.path.join(ROOT, "reel"))
+    import film as F
+    say = lambda s: [w for w, _ in F.figured([(w, i * .3) for i, w in enumerate(s.split())])]  # noqa: E731
+    assert say("So in twenty twenty-six, she killed it.") == ["So", "in", "2026,", "she", "killed", "it."]
+    assert say("Over fifty thousand people, thirty-eight billion dollars") == ["Over", "50,000", "people,", "38 billion", "dollars"]
+    assert say("Two of three, tens of thousands, one point five million") == "Two of three, tens of thousands, one point five million".split()
+    cv2, np = pytest.importorskip("cv2"), pytest.importorskip("numpy")
+    import camera
+    im = np.zeros((1280, 704, 3), "u1") + 90
+    im[400:900, 200:500] = (40, 40, 220)
+    im[::40] = 160
+    im[:60] = 255  # a white bar the painter left
+    d = np.zeros((1280, 704), "u1")
+    d[400:900, 200:500] = 255
+    cv2.imwrite(str(tmp_path / "a.png"), im), cv2.imwrite(str(tmp_path / "a_depth.png"), d)
+    assert F.bars(str(tmp_path / "a.png")).startswith("crop=704:12")
+    f = camera.shot(str(tmp_path / "a.png"), str(tmp_path / "a_depth.png"), str(tmp_path / "o"), .4, tall=True)
+    a, b = cv2.imread(f[0]), cv2.imread(f[-1])
+    assert a.shape == (2036, 1144, 3) and np.abs(a.astype(int) - b).mean() > 1
+    assert camera.shot(str(tmp_path / "a.png"), str(tmp_path / "none.png"), str(tmp_path / "p"), .4) is None  # no depth: zoomed as before
