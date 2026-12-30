@@ -116,6 +116,24 @@ def timeline(film, V):
     return out
 
 
+def stamp(doc, names, first, why):
+    """Somebody who knows nothing sees the three thumbnails as small as on a phone, with the title: which one makes him tap, and does he see what it is about?"""
+    try:
+        from studio import ai
+        small = [subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-vf", "scale=336:189", "-f", "image2", "-c:v", "mjpeg", "-q:v", "3", "-"], capture_output=True, check=True).stdout for f in names]
+        r = ai.generate(f"""You scroll through YouTube on a phone. These {len(names)} pictures are thumbnails for the same video, in this order, as small as you would see them. Its title: "{doc['title']}".
+Judge each honestly as a stranger who isn't in tech. Return JSON: {{"seen":[{{"n":1,"about":"what you think it is about","words":"the words you can read","clear":0-10,"tap":0-10,"wrong":"something broken, garbled or ugly in it, or empty"}}],"best":1,"why":"one sentence"}}""", want_json=True, images=small, max_tokens=3000, temperature=0)
+        S = {int(x.get("n") or 0): x for x in r.get("seen") or [] if isinstance(x, dict)}
+        mark = {n: float(S[n].get("tap") or 0) + .5 * float(S[n].get("clear") or 0) - (4 if len(str(S[n].get("wrong") or "")) > 4 else 0) for n in S if 1 <= n <= len(names)}
+        print("[make] thumbnails seen small:", {n: (round(m, 1), S[n].get("about"), S[n].get("wrong")) for n, m in mark.items()}, flush=True)
+        if len(mark) == len(names):
+            n = max(mark, key=lambda n: (mark[n], n == first))
+            return n, str(r.get("why") or why)[:200] if n == int(r.get("best") or 0) else why
+    except Exception as e:  # noqa: BLE001 (a help, never a hurdle)
+        print(f"[make] the thumbnails weren't compared ({type(e).__name__})", flush=True)
+    return first, why
+
+
 def thumbs(slug, k, out, real=False):
     """Three thumbnails in the film's own look, from the script's ideas: figures against each other, people, a human moment."""
     doc, P = D.load(slug), json.load(open(EP(slug, "plan.json"), encoding="utf-8"))
@@ -125,8 +143,17 @@ def thumbs(slug, k, out, real=False):
     crowd = next((s["a"] for v in P["lines"].values() for s in v if s["do"] == "crowd"), dict(n=15))
     os.makedirs(out, exist_ok=True)
     shots = []
+    from studio import board
+    B = board.load(slug)
     for i, t in enumerate(T):
         words = str(t["words"]).upper()
+        b = next((x for x in B.get("thumbs") or [] if x["words"] == words), None)
+        i_ = board.job(b["see"], b.get("style") or B["style"], False)["id"] if b else ""
+        if b and os.path.exists(os.path.join(k, "scenes", i_ + ".png")):
+            a = dict(words=words, v="scene", still=i_, side=b["side"], face=b["face"])
+            F.picture(a, k, k, out, [])
+            shots.append(dict(line=f"T{i + 1}", do="thumb", a=a, mode="dark", t0=i * 3., t1=i * 3. + 3, words=[], enter="cut"))
+            continue
         two = len(words.split("|")) == 2 and any(re.search(r"\d", x) for x in words.split("|"))
         a = dict(words=words, v="versus" if i == 0 and two else "photo" if i == 1 and stills else "people", n=min(60, crowd.get("n", 15)))
         if a["v"] == "photo":
@@ -145,11 +172,13 @@ def thumbs(slug, k, out, real=False):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(d, f), "-vf", "scale=1280:720:flags=lanczos", o[:-3] + "png"], check=True)
         names.append(o)
     shutil.rmtree(d)
-    first = direct.apart(doc["title"], [t["words"] for t in T[:len(names)]])
+    first, why = direct.apart(doc["title"], [t["words"] for t in T[:len(names)]]), "says something the title does not"
+    if real and any(x["a"]["v"] == "scene" for x in shots):
+        first, why = stamp(doc, names, first, why)
     for x in ("jpg", "png"):
         shutil.copy(os.path.join(out, f"thumbnail_{first}." + x), os.path.join(out, "thumbnail." + x))
     if real:
-        D.save(slug, "thumb_choice.json", dict(slug=slug, chosen=first, judge=dict(why="says something the title does not"), options=[dict(n=i, words=t["words"], why=t.get("why", "")) for i, t in enumerate(T, 1)]))
+        D.save(slug, "thumb_choice.json", dict(slug=slug, chosen=first, judge=dict(why=why), options=[dict(n=i, words=t["words"], why=t.get("why", "")) for i, t in enumerate(T, 1)]))
     return names
 
 

@@ -50,9 +50,10 @@ def about(title, name, product, text=None):
 
 
 def mark(third, small):
-    """300 views = 0, a million = 10 (each step of ten times counts the same); a small channel that got through is worth a point."""
+    """300 views = 0, a million = 10 (each step of ten times counts the same); a small channel that got through is worth a point.
+    A subject where only giants are watched is worth 7 at most: we are small (about 30 small films on "how AI companies make money" got a median of 40 views)."""
     m = (math.log10(max(third, 1)) - 2.5) * 10 / 3.5 if third else 0
-    return round(min(10.0, max(0.0, m + (1 if small >= 20_000 else 0))), 1)
+    return round(min(10.0 if small >= 3_000 else 7.0, max(0.0, m + (1 if small >= 20_000 else 0))), 1)
 
 
 def _videos(q, days, n=25, **more):

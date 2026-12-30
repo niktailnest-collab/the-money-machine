@@ -65,7 +65,9 @@ def ask(answers, seen):
 LINES = [dict(say=s, facts=["C001"], act="calm", show=dict(do="desk")) for s in (
     "Ann wanted people to sign up for Paperly, a tool that keeps bills in order.", "Hardly anybody got to the end of her form.", "So she watched one of them try.",
     "He gave up in the middle, and he told her why.", "She took out every question she didn't need that day.", "The next people got through. She asks the rest later.")]
-GOOD = dict(who="Ann", what="w", learned="ask less at first", clear=8, complete=9, worth=8, told=8, held_back="", sells=False, unexplained=[], fix="")
+GOOD = dict(who="Ann", what="w", learned="ask less at first", clear=8, complete=9, worth=8, told=8, stop=8, held_back="", sells=False, unexplained=[], fix="")
+PACK = dict(titles=["Why nobody finished her sign-up form", "She earned $900,000 in a day"], thumbs=[], open="Hardly anybody got to the end of her form. Then she watched one of them try, and made $900,000 that day.",
+            about="Ann had a tool that keeps bills in order, and people left in the middle of the form. " * 2 + "Subscribe for more.", tags=["Paperly", "sign up form", "why people leave", "bills app", "Paperly", "small business"], hashtags=["paperly", "#small business", "#ai", "#x1"])
 TEASER = dict(GOOD, complete=3, held_back="what she removed", sells=True, fix="say what she removed")
 
 
@@ -86,12 +88,14 @@ def desk(tmp_path, monkeypatch):
 def test_a_short_of_its_own_is_rewritten_until_a_stranger_gets_the_whole_thing(desk, monkeypatch):
     seen = []
     monkeypatch.setattr(ai, "generate", ask({"You make standalone YouTube Shorts": dict(idea="i", approach="one watched visitor", hook="She watched one man give up", home="", founder="a woman", lines=LINES),
-                                             "You scroll through YouTube Shorts": [TEASER, GOOD]}, seen))
+                                             "You scroll through YouTube Shorts": [TEASER, GOOD], "You package films": PACK, "You are the art director": {}}, seen))
     W.main("x")
     d = json.loads((desk / "episodes/x/doc.json").read_text())
     log = json.loads((desk / "episodes/x/doc_log.json").read_text())
-    assert D.is_short(d) and d["chapters"] == [] and log["problems"] == [] and d["short"]["stranger"]["ok"] and len(seen) == 4
+    assert D.is_short(d) and d["chapters"] == [] and log["problems"] == [] and d["short"]["stranger"]["ok"] and len([x for x in seen if "art director" not in x]) == 5  # (no usable picture list: the Short is finished all the same)
     assert D.check(d, research(30)) == []
+    assert d["tags"] == ["paperly", "sign up form", "why people leave", "bills app", "small business"] and d["hashtags"] == ["#paperly", "#smallbusiness", "#ai"]
+    assert d["open"] == "Hardly anybody got to the end of her form." and "Subscribe" not in d["about"]  # (a figure nobody says in the film never gets into the text around it)
     sb = json.loads((desk / "episodes/x/storyboard.json").read_text())
     assert sb["kind"] == "doc_short" and "CHAPTERS" not in describe.default_template(sb)
 
@@ -293,3 +297,58 @@ def test_a_short_leaves_the_writers_questions_to_a_film(monkeypatch):
     assert C.film_needs_pen(st)
     st["videos"]["b"] = dict(step="film_review")
     assert not C.film_needs_pen(st)
+
+
+# ---- 30 Dec 2026: hardly anybody was shown our films. Packaging and Shorts made for one story, not from a mould
+def board_doc(lines=("He sold his app for eighty million dollars.", "Six months later nobody could log in any more.", "The bill for the computers had eaten the money.")):
+    return dict(slug="x", name="Ann Lee", product="Paperly", title="T", chapters=[], format="short", short=dict(lines=[dict(id=f"S0{k}", say=s) for k, s in enumerate(lines, 1)]))
+
+
+def picture(on="", **k):
+    return dict(on=on, see="A till receipt as wide as a road rolls down a long marble staircase towards the camera, seen from low down in hard morning light", **k)
+
+
+def test_a_picture_list_is_checked_and_becomes_jobs_and_shots(tmp_path, monkeypatch):
+    from studio import board
+    d = board_doc()
+    b = dict(style="Miniature sets photographed like a film, warm hard light, deep red and brass", thumbs=[], short=dict(
+        S01=[picture(big="$80M"), picture("eighty million")], S02=[picture(big="$5M"), picture("not said here"), picture("nobody could")], S03=[picture(turn=True), picture("eaten the")]))
+    assert board.check(b, d) == []
+    assert [len(b["short"][k]) for k in ("S01", "S02", "S03")] == [2, 2, 2]  # words that don't stand in the line: that picture is left out
+    assert b["short"]["S01"][0]["big"] == "$80M" and b["short"]["S02"][0]["big"] == ""  # only a figure that has been spoken
+    bad = dict(b, short={k: [dict(p) for p in v] for k, v in b["short"].items()})
+    bad["short"]["S03"][0]["see"] = "Ann Lee holds a sign that says CLOSED in front of an empty shop in the rain at night, seen from across the street"
+    assert len(board.check(bad, d)) == 2  # the real person, and written words
+
+    monkeypatch.setattr(board, "ROOT", str(tmp_path))
+    (tmp_path / "episodes" / "x").mkdir(parents=True)
+    board.check(b, d)
+    said = D.key([x["say"] for x in d["short"]["lines"]])
+    (tmp_path / "episodes/x/board.json").write_text(json.dumps(dict(b, said=said)))
+    js = board.jobs("x", d)
+    assert js and all(j["type"] == "scene" and j["tall"] and "No text" in j["prompt"] for j in js)
+    assert board.short_plan("x", d, str(tmp_path)) is None  # nothing painted: the Short is made the way it was
+    (tmp_path / "scenes").mkdir()
+    for j in js:
+        (tmp_path / "scenes" / f"{j['id']}.png").write_text("")
+    p = board.short_plan("x", d, str(tmp_path))
+    assert [s.get("on") for s in p["S01"]] == [None, "eighty million"] and p["S03"][0]["a"]["hit"] == 1 and all(s["a"]["pure"] for v in p.values() for s in v)
+    d["short"]["lines"][0]["say"] = "Other words."
+    assert board.jobs("x", d) == [] and board.short_plan("x", d, str(tmp_path)) is None  # written anew: these pictures belong to other words
+
+
+def test_description_and_tags_belong_to_the_film():
+    from studio import describe, upload
+    sb = D.storyboard(dict(film(300, 3), open="Why did it break?", about="What happened.", tags=["paperly", "bills"], hashtags=["#paperly", "#ai"]))
+    t = describe.default_template(sb)
+    assert t.index("Why did it break?") < t.index("What happened.") < t.index("{chapters}") and "#paperly #ai" in t and "Chapter" not in t.replace("CHAPTERS", "")
+    title, body = upload.short_text(sb, "The app nobody could log in to", "abc")
+    assert title == "The app nobody could log in to" and "youtu.be/abc" in body and "#shorts" in body
+
+
+def test_words_come_two_or_three_at_a_time():
+    sys.path.insert(0, os.path.join(ROOT, "reel"))
+    import film as F
+    w = [["He", 0.0], ["sold", .3], ["his", .5], ["app.", .8], ["Extraordinarily", 1.4], ["fast", 2.2]]
+    c = F.pops([dict(words=w)], 3.0, .2)
+    assert [x["s"] for x in c] == ["He sold his", "app.", "Extraordinarily", "fast"] and all(a["t1"] <= b["t0"] + .001 for a, b in zip(c, c[1:])) and all(len(x["at"]) == len(x["s"].split()) for x in c)

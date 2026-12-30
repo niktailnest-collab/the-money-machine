@@ -263,6 +263,9 @@ def main(slug, vdir, pages_json):
             if k < STORY_MOVES and i in order:
                 jobs[i]["animate"] = k + 1
         thumbs = []
+        from studio import board
+        for j in board.jobs(slug, doc):  # the Short's own pictures and the thumbnails (30 Dec 2026)
+            jobs.setdefault(j["id"], j)
     D.save(slug, "cut.json", dict(film=film, short=short, thumbs=thumbs))
     D.save(slug, "jobs.json", dict(slug=slug, assets=os.environ.get("ASSETS_TAG", ""), home=D.key({"u": doc["home"], "f": ""}), jobs=list(jobs.values()), music=dict(seed=seed, cues=MUSIC)))
     n3 = sum(j["len"] for j in jobs.values() if j["type"] == "desk" and not j["still"])

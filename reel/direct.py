@@ -441,7 +441,11 @@ def direct(slug, assets, pics_dir, tall=False, ask=None, rounds=3, wait=False, m
         idea, W, score = own_world(ask, doc, past)
     W = dict(W, idea=idea)
     plan, prev, used, ruled = {}, [], set(), []
-    parts = [("the whole Short", lines)] if tall else batches(doc["chapters"])
+    painted = None
+    if tall:  # its own pictures were painted for it (studio/board.py): they are cut to the voice, nothing is left to decide
+        from studio import board
+        painted = board.short_plan(slug, doc, pics_dir)
+    parts = [] if painted else [("the whole Short", lines)] if tall else batches(doc["chapters"])
     pg = os.path.join(d, "short_progress.json" if tall else "plan_progress.json")  # (what is planned already survives a day without free AI)
     mark = {x["id"]: x["say"] for x in lines}
     done = json.load(open(pg, encoding="utf-8")) if os.path.exists(pg) else {}
@@ -493,6 +497,8 @@ def direct(slug, assets, pics_dir, tall=False, ask=None, rounds=3, wait=False, m
                     here = lines.index(x)
                     s["a"].update(box=v["box"], rows=max(1, min(4, round(v["box"][3] / .034))), mark=bool(v.get("found")) and proves(finds.get(v["url"]), facts[x["id"]], facts[lines[min(here + 1, len(lines) - 1)]["id"]]))
             plan[x["id"]], prev = shots, last
+    if painted and len(painted) == len(lines):
+        plan, ruled = painted, []
     if wait and len(ruled) > .3 * len(lines):
         os.remove(pg)
         raise SystemExit(f"[director] {len(ruled)} of {len(lines)} lines could only be planned by rule: too plain to show")
@@ -556,7 +562,7 @@ def pictures(slug, d):
     """What there is to show of human moments: moving scenes and stills of this film, licensed clips. {id: {kind, what}}"""
     out = {}
     jf = os.path.join(ROOT, "episodes", slug, "jobs.json")
-    what = {j["id"]: j.get("what", "") for j in (json.load(open(jf)).get("jobs", []) if os.path.exists(jf) else []) if not j.get("tall")}
+    what = {j["id"]: j.get("what", "") for j in (json.load(open(jf)).get("jobs", []) if os.path.exists(jf) else []) if not j.get("tall") and not j.get("thumb")}
     lic = os.path.join(d or "", "clips", "licences.json")
     for k, v in (json.load(open(lic)) if os.path.exists(lic) else {}).items():
         if os.path.exists(os.path.join(d, "clips", k + ".mp4")):

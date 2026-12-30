@@ -542,13 +542,14 @@ FACTS (state nothing else; every line that states something names its facts):
 {'' if STORY else SHOWS}
 {'' if STORY else 'REAL PAGES: ' + json.dumps(pages[:8], ensure_ascii=False)}
 WHAT OUR SHORTS TAUGHT US: {les['short'] or 'nothing yet'}
+WHAT PEOPLE TYPE INTO YOUTUBE ABOUT IT: {json.dumps(asked_for(slug, R)['typed'][:16], ensure_ascii=False) if slug else ''}
 {f'THE OWNER ASKS: {notes}' if notes else ''}
 {f'HOW THE LAST ONES WERE TOLD (choose another way): {json.dumps([dict(told_as=x["short_told_as"], opens=x["short_opens"]) for x in last_ones(slug) if x["short_opens"]], ensure_ascii=False)}' if last_ones(slug) else ''}
 {f'There is also a long film, "{film}". The Short is not about that film and never mentions it; it may take another side of the subject.' if film else ''}
 {f'YOUR LAST VERSION HAD THESE PROBLEMS, solve them really, not by a word here and there: {trouble}' if trouble else ''}
-First choose the one thing worth telling and the way to tell it. At most {D.SHORT_WORDS[1]} words in total (about 55 seconds); fewer when it is complete with fewer. Lines have 3 to 28 words. "act" tells the narrator how to say the line (feeling and pace), changing from line to line.
+First choose the one thing worth telling and the way to tell it. 60 to 105 words in total (25 to 40 seconds); up to {D.SHORT_WORDS[1]} only when it would be incomplete otherwise. The first line has at most 12 words, the others 3 to 20. "act" tells the narrator how to say the line (feeling and pace), changing from line to line.
 {'Pictures are chosen later by a director: write for the ear and leave them out.' if STORY else 'The picture stands upright: prefer people, crowd, money, card, lost; at most 2 scenes, no bars.'} Form of the lines: {json.dumps([{k: x[k] for k in ('say', 'act', 'facts') if k in x} if STORY else x for x in e['short']['lines'][:2]], ensure_ascii=False)}
-Return JSON: {{"idea":"the one thing, in a sentence","approach":"how it is told, max 10 words","hook":"max 60 characters, the Short's title: true, concrete, answered in the Short","home":"https address of the product's site if known","founder":"an unnamed stand-in in 12 words: a man/woman of about that age, hair, plain modern clothes","lines":[...]}}""")
+Return JSON: {{"idea":"the one thing, in a sentence","approach":"how it is told, max 10 words","hook":"max 55 characters, the Short's title: the thing everybody knows plus what is strange about it; true, answered in the Short, no name a stranger doesn't know","home":"https address of the product's site if known","founder":"an unnamed stand-in in 12 words: a man/woman of about that age, hair, plain modern clothes","lines":[...]}}""")
 
 
 def stranger(short):
@@ -557,9 +558,10 @@ def stranger(short):
 
 {chr(10).join(x['say'] for x in short['lines'])}
 
-Return JSON: {{"who":"who or what is it about, in your words","what":"what happened or how it works, one sentence","learned":"the one concrete thing you could tell a friend","clear":0-10,"complete":0-10 (does it finish what it began? 10 = nothing is missing),"worth":0-10 (glad you watched it, even if you never see this channel again?),"told":0-10 (does it develop and land, with a natural rhythm?),
+First only the first line: would your thumb stop? Then the rest: at which words would you have swiped away?
+Return JSON: {{"stop":0-10 (the first line alone, heard cold, among a hundred others; 5 = I'd probably swipe),"swipe":"the exact words where you would leave, or empty","who":"who or what is it about, in your words","what":"what happened or how it works, one sentence","learned":"the one concrete thing you could tell a friend","clear":0-10,"complete":0-10 (does it finish what it began? 10 = nothing is missing),"worth":0-10 (glad you watched it, even if you never see this channel again?),"told":0-10 (does it develop and land, with a natural rhythm?),
 "held_back":"something it made you curious about and then deliberately did not tell, or empty","sells":true if it feels like an advert or trailer for something else,"unexplained":["words or jumps you could not follow"],"fix":"the one change that would help most"}}""", best=False, temperature=.2, max_tokens=1500, job="short_check")
-    sc = marks(r, ("clear", "complete", "worth", "told"))
+    sc = marks(r, ("clear", "complete", "worth", "told", "stop"))
     bad = [f"{k} only {v:g} of 10" for k, v in sc.items() if v < 7]
     held = str(r.get("held_back") or "").strip()
     if len(held) > 3 and held.lower() not in ("none", "nothing", "empty", "no", "n/a", "false"):
@@ -568,9 +570,13 @@ Return JSON: {{"who":"who or what is it about, in your words","what":"what happe
         bad.append("it feels like an advert for something else")
     if len(r.get("unexplained") or []) > 1:
         bad.append(f"not explained: {'; '.join(str(x) for x in r['unexplained'][:4])[:200]}")
+    if sc["stop"] < 7:
+        bad.append(f"the first line doesn't stop anybody: \"{short['lines'][0]['say'][:120]}\"; open with the strangest true thing in the whole story")
+    if bad and len(str(r.get("swipe") or "")) > 4:
+        bad.append(f"he would swipe away at: {str(r['swipe'])[:120]}")
     if bad and r.get("fix"):
         bad.append(f"what would help most: {str(r['fix'])[:200]}")
-    return dict(ok=not bad, score=round(sum(sc.values()) / 4, 1), scores=sc, problems=bad, learned=str(r.get("learned") or "")[:200], by=ai.last_model)
+    return dict(ok=not bad, score=round(sum(sc.values()) / len(sc), 1), scores=sc, problems=bad, learned=str(r.get("learned") or "")[:200], by=ai.last_model)
 
 
 def make_short(slug, R, F, pages, les, notes, fx, about, film=None, trouble="", tries=3):
@@ -608,19 +614,88 @@ def make_short(slug, R, F, pages, les, notes, fx, about, film=None, trouble="", 
     return best
 
 
-def package(R, F, doc, pages, les, notes, want):
-    """Title and thumbnails (the Short is written on its own: make_short)."""
-    script = "\n".join(ln["say"] for ln in D.lines(doc))
-    return gen(f"""The documentary "{doc['title']}" about {R['subject']} ({R['product']}) is written. Now write: {', '.join(want)}.
-FACTS: {cited(F, D.lines(doc), 9000)}
-THE FILM: {script[:7000]}
+def asked_for(slug, R):
+    """What strangers type and click about this subject (measured on YouTube, no AI): {"typed": [...], "clicked": ["views: title"]}. Kept beside the film."""
+    p = os.path.join(ROOT, "episodes", slug, "asked.json")
+    if os.path.exists(p):
+        return json.load(open(p, encoding="utf-8"))
+    from studio import demand
+    out = dict(typed=[], clicked=[])
+    try:
+        known = re.split(r"[/(),|&]", str(R.get("product") or ""))[0].strip() or R["subject"]
+        for q in (known, f"why {known}", f"how {known}", f"{known} money", R["subject"]):
+            out["typed"] += [x for x in demand.asked(q, 8) if x not in out["typed"]]
+        d = demand.measure(R["subject"], R.get("product") or "") or {}
+        out["clicked"] = [f"{v['views']:,} views on a channel with {v['subscribers']:,} subscribers: {v['title']}" for v in d.get("videos") or []]
+        if os.path.isdir(os.path.dirname(p)):
+            json.dump(out, open(p, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    except Exception as e:  # noqa: BLE001 (a help, never a hurdle)
+        print(f"[writer] what people look for: {type(e).__name__}", flush=True)
+    return out
 
-{HOUSE}
-{'' if STORY else SHOWS}
+
+def package(R, F, doc, pages, les, notes, want):
+    """Title, description, tags and the first idea of the thumbnails (the Short is written on its own: make_short)."""
+    ls, a = D.lines(doc) or doc["short"]["lines"], asked_for(doc["slug"], R)
+    script = "\n".join(ln["say"] for ln in ls)
+    return gen(f"""You package films for a young YouTube channel that nobody knows yet. A film is only shown to people when strangers click it, so the packaging decides whether all the work is ever seen.
+The documentary "{doc['title']}" about {R['subject']} ({R['product']}) is written. Now write: {', '.join(want)}.
+FACTS: {cited(F, ls, 9000)}
+THE FILM: {script[:9000]}
+
+WHAT PEOPLE TYPE INTO YOUTUBE ABOUT IT: {json.dumps(a['typed'][:30], ensure_ascii=False) if a['typed'] else 'not known'}
+WHAT STRANGERS REALLY WATCHED ABOUT IT (learn from what these titles do, never copy one): {json.dumps(a['clicked'], ensure_ascii=False) if a['clicked'] else 'not known'}
+{'' if STORY else HOUSE + chr(10) + SHOWS}
 {f'THE OWNER ASKS: {notes}' if notes else ''}
-TITLES: 3 options for the film, max 65 characters each: concrete, true, curious, with the most striking real contrast or number; no clickbait, no ALL CAPS words, no colon lists.
+TITLES: 8 really different ones, 25 to 60 characters. A stranger who isn't in tech must see within the first 40 characters what it is about: the name or thing he knows, or what it does to his money, job or phone.
+If he doesn't know the person's or product's name, leave the name out and say what happened. One open question or one surprising true contradiction that the film really answers. The words people use themselves: no MRR, ARR, SaaS, startup, founder, bootstrapped, indie, scaling, no ALL CAPS words, no colons, no "How X built Y". Every figure must be spoken in the film.
 THUMBNAILS: 3 different ideas, 1 to 4 words each ("|" = new line; not the title again{')' if STORY else '), with one simple strong picture: a "show" as above (no bars, no page)'}. Say something the title doesn't; true, and short enough to read on a phone.
-Return JSON: {{"titles":["..."],"best_title":0,"thumbs":[{{"words":"...",{'' if STORY else '"show":{...},'}"why":"..."}}]}}""")
+DESCRIPTION: "open": two sentences, together at most 170 characters, that name the subject at once and make a stranger want the answer (this is all he sees before "more"). "about": 70 to 130 words in plain natural sentences: what the film shows, with the names and questions people type where they fit honestly. No list of keywords, no "in this video", no advice, no request to subscribe.
+TAGS: 12 to 20: the subject's names and their usual misspelling, the questions people type about it that this film answers, the wider subjects. Lower case, 1 to 5 words each, nothing the film isn't about.
+HASHTAGS: exactly 3, the subject first.
+Return JSON: {{"titles":["..."],"thumbs":[{{"words":"...",{'' if STORY else '"show":{...},'}"why":"..."}}],"open":"...","about":"...","tags":["..."],"hashtags":["#..."]}}""", best=not D.is_short(doc))
+
+
+def spoken_figures(doc):
+    return {v for x in D.lines(doc) or doc["short"]["lines"] for v in D.numbers(x["say"])}
+
+
+def words_around(doc, r):
+    """The description and the tags of a packaging answer, tidied; what isn't usable is left out."""
+    ok = spoken_figures(doc)
+    for k, least in (("open", 30), ("about", 120)):
+        t = re.sub(r"\s+", " ", str(r.get(k) or "")).strip()
+        if len(t) >= least:
+            t = " ".join(x for x in re.split(r"(?<=[.!?])\s+", t) if D.numbers(x) <= ok and not re.search(r"\bsubscribe\b|https?:", x, re.I))
+        if len(t) >= least:
+            doc[k] = t[:1200]
+    tags, size = [], 0
+    for t in [str(x) for x in r.get("tags") or []]:
+        t = re.sub(r"[<>\",#]", "", t).strip().lower()
+        if 2 <= len(t) <= 40 and t not in tags and size + len(t) + 3 <= 440:  # (YouTube takes 500 characters in all; a tag with spaces counts its quotes)
+            tags.append(t)
+            size += len(t) + 3
+    if len(tags) >= 5:
+        doc["tags"] = tags
+    h = list(dict.fromkeys("#" + re.sub(r"\W", "", str(x)) for x in r.get("hashtags") or [] if re.search(r"[a-z]{2}", str(x), re.I)))[:3]
+    if h:
+        doc["hashtags"] = h
+
+
+def clicked(doc, titles):
+    """A stranger sees the titles in one list with those of other channels: which would he click? The order of ours, best first."""
+    if len(titles) < 2:
+        return titles
+    try:
+        r = gen(f"""You are at home in the evening, scrolling through YouTube on your phone. You don't work in tech and know none of these channels. For each title: what do you think it is about, and how much do you want to click, 0-10? Be honest: most titles get 2 or 3. Take points off where you don't know a name or a word, where it sounds like an advert, a course or a school lesson, or where it could be about anything.
+{json.dumps([dict(n=k, title=t) for k, t in enumerate(titles, 1)], ensure_ascii=False)}
+Return JSON: {{"titles":[{{"n":1,"about":"...","click":0-10,"stumbles":"word or name he doesn't know, or empty"}}]}}""", best=False, temperature=.1, max_tokens=2500, job="judge")
+        m = {int(x["n"]): float(x.get("click") or 0) for x in r.get("titles") or [] if str(x.get("n") or "").isdigit()}
+        print("[writer] titles, as a stranger clicks:", sorted(((m.get(k, 0), t) for k, t in enumerate(titles, 1)), reverse=True)[:4], flush=True)
+        return [t for _, t in sorted(enumerate(titles, 1), key=lambda x: -m.get(x[0], 0))]
+    except Exception as e:  # noqa: BLE001
+        print(f"[writer] the titles weren't compared ({type(e).__name__})", flush=True)
+        return titles
 
 
 def kind_of(slug):
@@ -651,7 +726,34 @@ def only_short(slug, R, F, les, notes, fx, hosts, about):
     doc = dict(slug=slug, format="short", name=R["subject"], product=R["product"], product_url=hosts[0], home=home if home.startswith("https://") and not NO_PAGE.search(home) else hosts[0],
                title=short["hook"], question="", promise=short["idea"], recap=[], approach=short["approach"], founder=str(r.get("founder") or "a person in plain modern clothes").strip().rstrip("."),
                look=looks.OLD, chapters=[], short=short, thumbs=[])
+    if (short.get("stranger") or {}).get("ok"):
+        pack(R, F, doc, pages, les, notes, ["desc"], fx, about)
     finish(slug, doc, R, None, les)
+
+
+def dress(slug, parts, notes=""):
+    """The art director orders the pictures of the Short and the thumbnails (studio/board.py), once the words are final. When the free AIs are used up the step
+    waits for them like any other; after three days it goes on without, as it was before."""
+    from studio import board
+    if not STORY or os.environ.get("LOCAL_LLM_URL") or not {"short", "thumb"} & set(parts):
+        return
+    ep = os.path.join(ROOT, "episodes", slug)
+    if json.load(open(os.path.join(ep, "doc_log.json"), encoding="utf-8")).get("problems"):
+        return  # (these words are written again first)
+    w = os.path.join(ep, "board_wait.json")
+    try:
+        board.make(slug, notes, parts)
+        if os.path.exists(w):
+            os.remove(w)
+    except ai.AIUnavailable:
+        n = json.load(open(w))["tries"] + 1 if os.path.exists(w) else 1
+        json.dump(dict(tries=n, parts=list(parts), notes=notes), open(w, "w"))
+        if n < 4:
+            raise
+        print("[writer] no art director for days: the pictures are made the old way", flush=True)
+        os.remove(w)
+    except (SystemExit, KeyError, TypeError, ValueError, AttributeError) as e:
+        print(f"[writer] no picture list ({type(e).__name__}: {str(e)[:160]}): the pictures are made the old way", flush=True)
 
 
 def renew(P):
@@ -672,18 +774,21 @@ def main(slug, notes="", parts=""):
     parts = [p for p in parts.split(",") if p]
     pp = os.path.join(ep, "doc_progress.json")
     old = D.load(slug) if os.path.exists(os.path.join(ep, "doc.json")) else None
+    w = os.path.join(ep, "board_wait.json")
+    if old and os.path.exists(w):  # everything is written, only the picture list was waiting for a free AI
+        x = json.load(open(w))
+        if not parts or set(parts) == set(x["parts"]):
+            dress(slug, x["parts"], x.get("notes") or "")
+            return
     if kind_of(slug) == "doc_short":
         only_short(slug, R, F, les, notes, fx, site_hosts(R), about)
+        dress(slug, ["short"], notes)
         return
     if parts and not {"film", "all"} & set(parts) and old:  # only the packaging again
         pages = page_list(R, old["home"])
-        if "desc" in parts and len(parts) == 1:
-            r = gen(f"Rewrite the YouTube description of the documentary \"{old['title']}\" ({R['subject']}, {R['product']}). Owner: {notes or 'make it better'}. Facts: {F[:6000]}\n{HOUSE}\n"
-                    'Return JSON {"promise":"2 or 3 sentences","recap":["3 sentences"]}')
-            old.update(promise=str(r.get("promise") or old["promise"]), recap=[str(x) for x in r.get("recap") or old["recap"]][:4])
-        else:
-            pack(R, F, old, pages, les, notes, parts, fx, about)
+        pack(R, F, old, pages, les, notes, parts, fx, about)
         finish(slug, old, R, None, les)
+        dress(slug, parts, notes)
         return
     P = json.load(open(pp, encoding="utf-8")) if os.path.exists(pp) else {}
     if parts:  # the film again, with the owner's note: a fresh plan
@@ -847,9 +952,10 @@ def main(slug, notes="", parts=""):
                 write(k, todo.get(k, "") or "make it livelier")
     if STORY:
         evidence(doc, pages)
-    pack(R, F, doc, pages, les, notes, ["short", "title", "thumb"], fx, about)
+    pack(R, F, doc, pages, les, notes, ["short", "title", "thumb", "desc"], fx, about)
     finish(slug, doc, R, J, les)
     study(slug, P, J, notes, O)
+    dress(slug, ["short", "thumb"], notes)
 
 
 def study(slug, P, J, notes, O):
@@ -882,7 +988,7 @@ def checked(slug, groups, fx, P=None, keep=None, film="", name="audit.json"):
 def pack(R, F, doc, pages, les, notes, parts, fx, about=""):
     if "short" in parts:
         doc["short"], _ = make_short(doc["slug"], R, F, pages, les, notes, fx, about, film=doc["title"])
-    want = [w for p, w in (("title", "3 TITLES"), ("thumb", "3 THUMBNAIL ideas")) if p in parts]
+    want = [w for p, w in (("title", "8 TITLES"), ("thumb", "3 THUMBNAIL ideas"), ("desc", "the DESCRIPTION, TAGS and HASHTAGS")) if p in parts]
     if not want:
         return
     for k in range(3):
@@ -904,9 +1010,12 @@ def pack(R, F, doc, pages, les, notes, parts, fx, about=""):
         doc.pop("thumbnail_pick", None)
     if "title" in parts:
         t = [str(x).strip() for x in r.get("titles") or [] if 12 <= len(str(x)) <= 90]
+        t = [x for x in t if D.numbers(x) <= spoken_figures(doc)] or t[:1]
         if t:
-            b = int(r.get("best_title") or 0) if str(r.get("best_title") or 0).isdigit() else 0
-            doc["title"], doc["other_titles"] = t[b if b < len(t) else 0], t
+            t = clicked(doc, t)
+            doc["title"], doc["other_titles"] = t[0], t[:4]
+    if {"title", "desc"} & set(parts):
+        words_around(doc, r)
     paired(doc, "title" in parts, "thumb" in parts)
 
 

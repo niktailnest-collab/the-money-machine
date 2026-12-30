@@ -378,7 +378,7 @@ def doc_done(st, slug):
             start_doc(st, slug, "doc_write")
             return
         # (a Short of its own is drawn by the story engine alone: nothing to paint)
-        start_doc(st, slug, "doc_cut" if v.get("kind") == "doc_short" else "doc_paint")
+        start_doc(st, slug, "doc_cut" if v.get("kind") == "doc_short" and not os.path.exists(os.path.join(d, "board.json")) else "doc_paint")
     elif v["step"] == "doc_paint":
         tag = latest_release(f"kaggle-doc-{slug}", v.get("since"))
         if not tag:
@@ -1352,7 +1352,7 @@ def start_video(st, item):
             slug = f"{slug}-short"
         st["videos"][slug] = {"name": item["name"], "product": item["product"], "kind": kind,
                               "title": f"{item['name']} ({item['product']})", "history": [],
-                              **({"topic_urls": item["urls"][:8]} if item.get("urls") else {})}
+                              **({"topic_urls": item["urls"][:8]} if item.get("urls") else {}), **({"wanted": item["wanted"]} if item.get("wanted") is not None else {})}
         say(f"👍 Starting a {'Short of its own' if kind == 'doc_short' else 'video'} about {item['name']} ({item['product']}): research (1-2 hours), then the script.")
     st["current"] = slug
     start_research(st, slug)
@@ -1991,8 +1991,10 @@ def keep_shorts_coming(st):
     b = busy(st)
     if b and (st["videos"][b].get("step") in (*AI_STEPS, "doc_prepare", "doc_paint", "doc_cut", "waiting_retry")):  # (the film needs the free AI itself: its shot plan is made right after the pictures)
         return
-    from studio import research
+    from studio import demand, research
     for s_, v in st["videos"].items():
+        if (v.get("wanted") or 0) < demand.LEAST:  # (left-over research about somebody nobody looks for makes a Short nobody is shown: 30 Dec 2026)
+            continue
         p = os.path.join(ROOT, "episodes", s_, "research.json")
         early = {h.split()[-1] for h in v.get("history", [])} <= {"research", "doc_write", "waiting_retry", "stopped"}  # (never got as far as the owner)
         if v.get("step") == "stopped" and v.get("kind", "long") == "long" and early and "owner" not in str(v.get("note")) and not v.get("tried_short") and os.path.exists(p):
@@ -2008,7 +2010,7 @@ def keep_shorts_coming(st):
         return
     pick = pick_story(st, [t for t in st.get("topics") or [] if t.get("format") == "short"], least=4.5)
     if pick:
-        start_video(st, {"kind": "doc_short", "name": pick["name"], "product": pick["product"], "urls": pick.get("urls") or []})
+        start_video(st, {"kind": "doc_short", "name": pick["name"], "product": pick["product"], "urls": pick.get("urls") or [], "wanted": (pick.get("demand") or {}).get("wanted")})
 
 
 def pick_story(st, topics, least=5.5):
@@ -2035,7 +2037,7 @@ def next_story(st):
     pick = pick_story(st, [x for x in st.get("topics") or [] if x.get("format") != "short"])
     if pick:
         queue_or_start(st, {"kind": "long", "name": pick["name"], "product": pick["product"],
-                            "urls": pick.get("urls") or []})
+                            "urls": pick.get("urls") or [], "wanted": (pick.get("demand") or {}).get("wanted")})
         return
     st["search_tries"] = min(st.get("search_tries", 0), 3) if st.get("search_tries", 0) < 99 else st["stories_failed"]
     st["search_next"] = (datetime.datetime.strptime(NOW[:19], "%Y-%m-%dT%H:%M:%S") +
@@ -2060,7 +2062,7 @@ def topics_done(st):
         pick = pick_story(st, [x for x in t if x.get("format") != "short"])
         if pick:
             queue_or_start(st, {"kind": "long", "name": pick["name"], "product": pick["product"],
-                                "urls": pick.get("urls") or []})
+                                "urls": pick.get("urls") or [], "wanted": (pick.get("demand") or {}).get("wanted")})
             st.pop("no_story_days", None)
             st.pop("search_failed", None)
             st["search_tries"] = 99  # (found: no more searches today)

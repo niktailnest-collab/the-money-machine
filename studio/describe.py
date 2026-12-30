@@ -26,7 +26,7 @@ def chapters(sb, timeline):
         if "chapter" in b and b.get("lines") and b["lines"][0] in first:
             num, title = b["chapter"]
             title = title if any(c.isupper() for c in title[1:]) else title.title()  # keeps "AI", "B2B"
-            name = title if not num else f"Chapter {num}: {title}"
+            name = title if not num or sb.get("open") else f"Chapter {num}: {title}"  # (30 Dec 2026: the name of a chapter says enough)
             t = max(0.0, first[b['lines'][0]] - (0 if sb.get("style") == "documentary" else 1.9))  # (chapter card: 1.9 s before)
             if t < 10:  # YouTube: chapters start at 0:00 and are at least 10 s long
                 out = ["0:00 " + name]
@@ -44,6 +44,11 @@ def default_template(sb):
     recap = " ".join(sb.get("recap") or [])[:900]
     urls = list(dict.fromkeys((u if "watch?" in u else u.split("?")[0]) for u in (sb.get("sources") or [])))
     sources = "\n".join(f"- {u}" for u in urls[:12])
+    if sb.get("open"):  # written for this film with its title (studio/doc_write.py): what he sees before "more" comes first, nothing in capitals above it
+        return "\n".join(["TITLE", sb["title"], "", "DESCRIPTION", sb["open"], "", *([sb["about"], ""] if sb.get("about") else []),
+                          *([] if sb.get("kind") == "doc_short" else ["CHAPTERS", "{chapters}", ""]), "SOURCES", sources or "- public interviews and reports", "",
+                          f"{sb.get('label', '')}. {sb.get('disclaimer', '')}".strip(". ") + ".", "Made with AI tools (pictures, voice, music); the story and the figures come from the public sources above.",
+                          "", " ".join(sb.get("hashtags") or [])]).strip()
     return "\n".join([
         "TITLE", sb["title"], "",
         "DESCRIPTION", (sb.get("promise") or "").strip(), "", recap, "",

@@ -372,7 +372,7 @@ def storyboard(doc, recipe=None):
                                                           "chapter_style": "statement", "music": "one_score"},
             "chars": {"narr": {"name": "Narrator", "cast": False}}, "shots": {}, "lines": rows, "beats": beats, "promise": doc.get("promise", ""),
             "main_question": doc.get("question", ""), "label": "Real story, public sources", "recap": doc.get("recap") or [],
-            "disclaimer": f"{fic} Figures are as reported on the date shown. Not financial advice.", "sources": doc.get("sources") or [],
+            "disclaimer": f"{fic} Figures are as reported on the date shown. Not financial advice.", "sources": doc.get("sources") or [], **{k: doc[k] for k in ("open", "about", "tags", "hashtags") if doc.get(k)},
             "trailer": None, "short": {"hook": doc["short"].get("hook", ""), "lines": doc["short"].get("lines") or []},
             "playbook_rules": doc.get("playbook_rules") or [], "owner_notes": doc.get("owner_notes") or {},
             **({"thumbnail_pick": doc["thumbnail_pick"]} if doc.get("thumbnail_pick") else {})}

@@ -90,6 +90,7 @@ FALLBACK_SEARCHES = ["solo founder AI app revenue interview", "AI startup bootst
 FALLBACK_HN = ["AI revenue solo", "Show HN AI made", "my AI SaaS MRR"]
 
 
+KNOWN = 6.0
 WEIGHTS = dict(evidence=3, how=1, arc=2, money=2, fresh=1, curiosity=2, wanted=5)  # (wanted is measured on YouTube, never guessed: studio/demand.py)
 PASS_MARK = 5.5
 
@@ -141,6 +142,8 @@ Return JSON: {{"stories":[{{"name":"...","evidence":0-10,"how":0-10,"arc":0-10,"
         W = {k: w for k, w in WEIGHTS.items() if k != "wanted" or d}
         m = {k: max(0.0, min(10.0, float((d["wanted"] if k == "wanted" else x.get(k)) or 0))) for k in W}
         m["evidence"] = min(m["evidence"], {0: 1, 1: 4, 2: 7}.get(t["sites"], 10))  # (one site alone never proves a story)
+        if d and d["wanted"] >= KNOWN and x.get("format") == "short":  # (a subject the press writes about every week carries a film: our own research looks far beyond these few pages)
+            x["format"] = "both"
         t.update(marks=m, format=str(x.get("format")) if x.get("format") in ("film", "short", "both") else "both", score=round(sum(m[k] * w for k, w in W.items()) / sum(W.values()), 1), verdict=str(x.get("why") or "")[:240], worry=str(x.get("worry") or "")[:240])
         if d and d["wanted"] < demand.LEAST:  # (the best film about something nobody looks for is shown to nobody)
             t["score"] = min(t["score"], PASS_MARK - .1 if t["format"] != "short" else 4.4)
@@ -212,7 +215,7 @@ def topics(n=8):
         "actually using right now (owner, 20 Dec 2026: what they did and what they use, as it is now; nothing about "
         "who we cover is fixed - follow the brief below, which is rewritten every week from what's rising). %s%sSkip these people, already covered: %s. Skip courses and get-rich-quick offers, politics and wars, somebody's private life, "
         "accusations that no serious outlet reports, and anyone under 18. Only use URLs that appear in the results. \"product\" is the exact name of the product or company as the results write it, never a description.\n\nReturn JSON: {\"topics\": [{\"name\", "
-        "\"product\", \"hook\" (one sentence), \"why\" (one sentence), \"urls\": [..]}]}\n\nRESULTS:\n%s"
+        "\"product\", \"hook\" (the ONE question or contradiction about it that people already wonder about, one sentence: never a list of news), \"why\" (one sentence), \"urls\": [..]}]}\n\nRESULTS:\n%s"
         % (n, f"This week's brief: {trends.notes('brief')} " if trends.notes("brief") else "",
            f"Getting attention on similar channels this month (prefer them when well documented): {hot}. " if hot
            else "", ", ".join(sorted(done)) or "none",

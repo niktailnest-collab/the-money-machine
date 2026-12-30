@@ -217,15 +217,18 @@ def test_a_story_too_thin_for_a_film_becomes_a_short(world):
 
 def test_research_that_is_there_already_is_used_for_shorts_and_never_too_many(world):
     world.file("data/settings.json", {**world.settings(), "own_shorts": True, "shorts_per_week": 2, "look": "story"})
-    st = {"videos": {f"old{i}": dict(name=f"P{i}", product=f"X{i}", kind="long", step="stopped", note="sources too weak: y", history=["2026-12-20T00:00:00Z research"], waiting=None) for i in range(4)}
+    st = {"videos": {f"old{i}": dict(name=f"P{i}", product=f"X{i}", kind="long", step="stopped", note="sources too weak: y", history=["2026-12-20T00:00:00Z research"], waiting=None, wanted=7.0) for i in range(4)}
+          | {"nobody": dict(name="N", product="N", kind="long", step="stopped", note="sources too weak: y", history=["2026-12-20T00:00:00Z research"], waiting=None)}
           | {"refused": dict(name="R", product="R", kind="long", step="stopped", note="sources too weak: y", history=["2026-12-20T00:00:00Z film_review", "2026-12-20T00:00:00Z stopped"], waiting=None)},
           "offset": 0, "paused": False, "current": None, "topics": [], "queue": []}
     for i in range(4):
         world.file(f"episodes/old{i}/research.json", dict(version=2, gaps=["y"], claims=claims(25 if i else 3)))
+    world.file("episodes/nobody/research.json", dict(version=2, gaps=["y"], claims=claims(40)))
     world.file("episodes/refused/research.json", dict(version=2, gaps=["y"], claims=claims(40)))
     world.file("data/state.json", st)
     world.simulate(100, Scenario(owner=lambda *a: []))
     v = world.state()["videos"]
+    assert v["nobody"]["kind"] == "long"  # (30 Dec 2026: nobody looks for it, or it was never measured)
     assert v["refused"]["kind"] == "long"  # what he said no to never comes back in another shape
     assert v["old0"]["step"] == "stopped" and sum(x["kind"] == "doc_short" for x in v.values()) == 2  # old0 is too thin; two a week
     assert sum(x["step"] == "film_review" and x["kind"] == "doc_short" for x in v.values()) == 2

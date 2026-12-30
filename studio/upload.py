@@ -139,6 +139,9 @@ def short_hook(sb, film_dir, fallback=None):
 
 
 def short_text(sb, hook, film_id):
+    if sb.get("tags"):  # (30 Dec 2026: YouTube knows a Short by its shape; the title's few visible words belong to the story)
+        return (hook or str(sb.get("title") or ""))[:95], (f"{hook}\n{sb.get('open', '')}\n\nThe whole story: https://youtu.be/{film_id}\n\n{sb.get('disclaimer', '')}\n\n"
+                                                          + " ".join([*(sb.get("hashtags") or [])[:2], "#shorts"]))
     title = (hook[:85] + " #shorts") if hook else f"{str(sb.get('title') or '')[:85]} #shorts"
     body = (f"{hook}\nWatch the full story: https://youtu.be/{film_id}\n\n{sb.get('disclaimer', '')}\n\n"
             "#shorts #ai #startup")
@@ -169,7 +172,7 @@ def main(slug, film_dir):
         os.makedirs(os.path.join(ROOT, "data", "timelines"), exist_ok=True)
         shutil.copy(tl_src, os.path.join(ROOT, "data", "timelines", f"{slug}.json"))
     title, body = description_for(desc)
-    tags = ["AI", "startup", "solo founder", "indie hacker", "business story", sb.get("subject", "").split("/")[0].strip()]
+    tags = sb.get("tags") or ["AI", "startup", "solo founder", "indie hacker", "business story", sb.get("subject", "").split("/")[0].strip()]
     film = os.path.join(film_dir, f"{sb['film']}.mp4")
     done_path = os.path.join(ROOT, "episodes", slug, "upload.json")
     # a retry must never upload the same film twice: ids are saved the moment YouTube returns them
@@ -257,7 +260,7 @@ def main(slug, film_dir):
         earlier_try("short_id", t_title)
     if os.path.exists(trailer) and not wait and not out.get("short_id"):
         trying("short_id")
-        out["short_id"] = upload_video(trailer, t_title, t_body, tags[:5], video_tag=tag,
+        out["short_id"] = upload_video(trailer, t_title, t_body, tags[:12], video_tag=tag,
                                        on_id=got("short_id"), publish_at=out.get("short_publish_at"))
         out.pop("short_id_labels_pending", None)
         save()

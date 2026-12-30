@@ -56,7 +56,7 @@ def picture(a, pics, assets, out, bad):
                 f = os.path.join(out, "frames", a[key] + ".jpg")
                 if not os.path.exists(f):
                     os.makedirs(os.path.dirname(f), exist_ok=True)
-                    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-vf", "scale=2200:-2:flags=lanczos,unsharp=5:5:.5", "-q:v", "2", f], check=True)
+                    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-vf", "scale='if(gt(iw,ih),2200,1290)':-2:flags=lanczos,unsharp=5:5:.5", "-q:v", "2", f], check=True)
                 a["frames"] = ["file://" + f]
     if "page" in a:
         f = os.path.join(assets, "pages", a["page"] + ".png")
@@ -65,6 +65,22 @@ def picture(a, pics, assets, out, bad):
             return False
         a["src"] = "file://" + os.path.abspath(f)
     return True
+
+
+def pops(T, total, lead, longest=15):
+    """Two or three words at a time, each with its moment: most people watch Shorts without sound."""
+    out = []
+    for t in T:
+        cur = []
+        for i, (w, x) in enumerate(t["words"]):
+            nxt = t["words"][i + 1][0] if i + 1 < len(t["words"]) else ""
+            cur.append((w, x + lead))
+            if not nxt or re.search(r"[.!?,;:]$", w) or len(cur) >= 3 or len(" ".join(c[0] for c in cur)) + len(nxt) + 1 > longest:
+                out.append(dict(s=" ".join(c[0] for c in cur), t0=max(0, cur[0][1] - .04), at=[round(c[1] - .03, 3) for c in cur], big=1))
+                cur = []
+    for a, b in zip(out, out[1:] + [None]):
+        a["t1"] = b["t0"] if b and b["t0"] - a["t0"] < 2.2 else min(total, a["t0"] + 2.2 if b else total)
+    return out
 
 
 def assemble(slug, assets, pics, out, short=False):
@@ -124,7 +140,10 @@ def assemble(slug, assets, pics, out, short=False):
                 notes.append(dict(s=nt.replace("'", "’"), t0=s["t0"] + .3, t1=s["t1"] - .1, right=s["do"] == "page"))
                 last = (nt, s["t1"])
     caps = [dict(c, s=c["s"].replace("|", " ")) for c in captions([dict(t, t1=t["t1"]) for t in T], total)] if short else []
-    if short:  # (captions() counts with the film's lead)
+    big = short and all(s["do"] == "clip" and s["a"].get("pure") for s in S)
+    if big:  # painted pictures: the words are the only writing, large, two or three at a time, the spoken one in colour
+        caps = pops(T, total, lead)
+    elif short:  # (captions() counts with the film's lead)
         for c in caps:
             c["t0"], c["t1"] = max(0, c["t0"] - LEAD + lead), c["t1"] - LEAD + lead
     film = dict(slug=slug, size=[1080, 1920] if short else [1920, 1080], fps=FPS, lead=lead, total=total, world=P["world"], shots=S, notes=notes, captions=caps,
