@@ -1,0 +1,411 @@
+{
+ "style": "Cinematic 35mm film still with punchy split lighting of vivid cobalt blue and warm amber, high-contrast shadows, and rich saturated crimson highlights.",
+ "said": "5a729d56af",
+ "title": "She Just Wanted Wine Money. Then 50,000 People Showed Up",
+ "short": {
+  "S01": [
+   {
+    "on": "",
+    "see": "Macro extreme close-up of a delicate crystal wine glass sitting on a polished wooden counter, with thick, greasy black rubber hoses forcefully clamped around its rim, siphoning the deep red liquid away.",
+    "big": "",
+    "turn": false
+   },
+   {
+    "on": "selling it themselves",
+    "see": "A street market stall at night under harsh sodium glare, where an anonymous seller in a dark trench coat arranges rows of stolen, glowing glass vials filled with crimson liquid on black velvet.",
+    "big": "",
+    "turn": false
+   }
+  ],
+  "S02": [
+   {
+    "on": "",
+    "see": "Medium shot of a solitary woman standing confidently on a brightly lit studio stage, surrounded by neat, towering stacks of architectural blueprints illuminated in warm amber spotlight.",
+    "big": "",
+    "turn": false
+   },
+   {
+    "on": "plans for software",
+    "see": "Over-the-shoulder view looking down at a large drafting table where an automated brass mechanical arm swiftly sketches clean, intricate architectural diagrams across pristine white paper.",
+    "big": "",
+    "turn": false
+   }
+  ],
+  "S03": [
+   {
+    "on": "",
+    "see": "Wide shot of a single empty wooden chair under a single bright spotlight on a vast, dark polished marble floor, utterly devoid of investor boardroom tables or suits.",
+    "big": "",
+    "turn": false
+   },
+   {
+    "on": "fifty thousand people",
+    "see": "Bird's-eye view looking down on a massive, densely packed stadium crowd holding warm amber lanterns aloft, stretching to the dark horizon in endless geometric rows.",
+    "big": "50,000",
+    "turn": false
+   }
+  ],
+  "S04": [
+   {
+    "on": "",
+    "see": "Low angle tracking behind a row of heavy theatre curtains, revealing shadowy hooded figures lurking in the dark wings, untangling bundles of thick industrial cables.",
+    "big": "",
+    "turn": false
+   },
+   {
+    "on": "scammers moved in",
+    "see": "Close-up of gloved hands inserting heavy brass splitters into an open junction box, routing power lines away from the main warm glow into dark crawlspaces.",
+    "big": "",
+    "turn": false
+   }
+  ],
+  "S05": [
+   {
+    "on": "",
+    "see": "Wide angle shot looking down a conveyor belt dumping an endless, fluttering cascade of identical stamped silver guest passes into cardboard crates on a loading dock.",
+    "big": "",
+    "turn": false
+   },
+   {
+    "on": "resold her discount",
+    "see": "Close-up of hands passing rolls of crisp printed coupons through a rusted iron fence in a dark alleyway in exchange for thick stacks of folded banknotes.",
+    "big": "",
+    "turn": false
+   }
+  ],
+  "S06": [
+   {
+    "on": "",
+    "see": "Medium shot of a gleaming copper water pipe running down a wall, suddenly spliced open by an ugly, makeshift black plastic pipe that drains liquid out through an exterior vent.",
+    "big": "",
+    "turn": false
+   },
+   {
+    "on": "with middleman tools",
+    "see": "Close-up of a heavy industrial valve wheel vibrating violently as foreign fluids force their way backwards through a sealed brass check valve under harsh blue work lights.",
+    "big": "",
+    "turn": false
+   }
+  ],
+  "S07": [
+   {
+    "on": "",
+    "see": "Extreme close-up of an old mechanical tachometer needle violently pinned past the redline, its glass face vibrating and cracked under relentless pressure.",
+    "big": "",
+    "turn": false
+   },
+   {
+    "on": "running nonstop",
+    "see": "Wide shot of an abandoned industrial basement where an unattended diesel engine chugs at maximum speed, its exhaust glowing cherry red in the midnight gloom.",
+    "big": "",
+    "turn": false
+   }
+  ],
+  "S08": [
+   {
+    "on": "",
+    "see": "Over-the-shoulder shot of a transparent glass meter box where gold coins fall through an opening slot one by one with mechanical, relentless precision.",
+    "big": "",
+    "turn": false
+   },
+   {
+    "on": "costs her money",
+    "see": "Macro close-up of heavy gold coins tumbling off the edge of a high brass tray, disappearing into a deep, churning water drain below.",
+    "big": "",
+    "turn": false
+   }
+  ],
+  "S09": [
+   {
+    "on": "",
+    "see": "Wide angle view of an immense paper till receipt spewing out of a register, unrolling down a steep flight of stone stairs into an overflowing pile.",
+    "big": "",
+    "turn": false
+   },
+   {
+    "on": "tens of thousands",
+    "see": "Low-angle shot looking up at an entire mountain of stamped invoice papers towering inside a dimly lit room, threatening to crush the small wooden desk below.",
+    "big": "",
+    "turn": false
+   }
+  ],
+  "S10": [
+   {
+    "on": "",
+    "see": "Medium shot of a woman in a sharp blazer standing beside an industrial pipe array, gripping a massive steel cutoff valve with both hands.",
+    "big": "",
+    "turn": false
+   },
+   {
+    "on": "for good",
+    "see": "Close-up of the woman slamming a heavy bronze lever into a bolted lock position, instantly crushing the black siphon hose flat with a loud mechanical clunk.",
+    "big": "",
+    "turn": true
+   }
+  ],
+  "S11": [
+   {
+    "on": "",
+    "see": "Wide shot of the empty alleyway where the siphoning hoses lie limp, severed and discarded across the pavement under cold cobalt moonlight.",
+    "big": "",
+    "turn": false
+   },
+   {
+    "on": "giving it away",
+    "see": "Extreme close-up of a single crystal glass on a polished wooden counter, perfectly still, slowly filling with deep rich red wine without a single siphon in sight.",
+    "big": "",
+    "turn": false
+   }
+  ]
+ },
+ "thumbs": [
+  {
+   "words": "STOLEN|TOKENS",
+   "see": "Extreme close-up of a woman's face illuminated by harsh amber emergency light, her eyes wide with shock and fury as thick black siphon hoses snake past her shoulder, draining a glowing glass meter behind her.",
+   "side": "right",
+   "face": "outline",
+   "why": "High-intensity human emotion combined with physical representation of digital theft immediately stops the scrolling viewer.",
+   "style": "Cinematic 35mm film still with punchy split lighting of vivid cobalt blue and warm amber, high-contrast shadows, and rich saturated crimson highlights."
+  },
+  {
+   "words": "$50,000|DRAIN",
+   "see": "Low-angle shot of a massive, cracked glass piggy bank overflowing with gold coins, pierced by dozens of black industrial suction tubes that siphon coins into the dark, against a plain rich cobalt blue studio backdrop.",
+   "side": "left",
+   "face": "slab",
+   "why": "Shocking concrete financial loss represented by an unmistakable, dramatic visual metaphor.",
+   "style": "Cinematic 35mm film still with punchy split lighting of vivid cobalt blue and warm amber, high-contrast shadows, and rich saturated crimson highlights."
+  },
+  {
+   "words": "AI RELAY|BUSTED",
+   "see": "A sharp split-screen composition: on the left, a solitary builder quietly polishing a brass machine; on the right, towering black industrial pirate pipes siphoning power cables until severed by a gleaming steel axe.",
+   "side": "top",
+   "face": "outline",
+   "why": "Sharp contrast between the solo creator and massive parasitic exploitation makes the viewer want to see justice served.",
+   "style": "Cinematic 35mm film still with punchy split lighting of vivid cobalt blue and warm amber, high-contrast shadows, and rich saturated crimson highlights."
+  }
+ ],
+ "left": [
+  "too alike: 'amber', ['cobalt', 'crimson', 'saturated'] in 31 of 31 pictures. The look is the light and the colours, not the props: take each scene to another real place with other things in it"
+ ],
+ "film": {
+  "A01": [
+   {
+    "on": "",
+    "see": "Extreme close-up of a server rack's ventilation fan spinning in a dark data center. Pulsing cobalt blue LEDs blink in the shadows, while the frame is sliced by a sharp, warm amber backlight. Rich crimson wires are bundled tightly against the metallic frame, glowing under the high-contrast lighting.",
+    "move": "the fan blades rotate with a slight rhythmic blur"
+   }
+  ],
+  "A06": [
+   {
+    "on": "",
+    "see": "A wide angle of a bustling, dimly lit subway platform at night. A lone passenger checks a digital ticket machine. The scene is dominated by deep cobalt blue architecture, hit by a sudden blast of warm amber light from an arriving train, casting long shadows against crimson-painted structural pillars.",
+    "move": ""
+   }
+  ],
+  "A10": [
+   {
+    "on": "",
+    "see": "A close-up of a copper plumbing pipe joint in a basement. A single drop of water hangs from the fitting. The pipe is bathed in a warm amber glow from a distant bulb, while the surrounding concrete wall is a deep cobalt blue with saturated crimson rust stains.",
+    "move": "the water drop falls from the pipe"
+   }
+  ],
+  "A14": [
+   {
+    "on": "",
+    "see": "A medium shot of a person inside a quiet, modern kitchen at night, turning off a single pendant lamp. The room transitions from a warm amber glow to a deep cobalt blue moonlight filtering through the window, reflecting off the crimson accents of a ceramic bowl on the counter.",
+    "move": "the person pulls the light switch cord"
+   }
+  ],
+  "B01": [
+   {
+    "on": "",
+    "see": "A close-up of a lone wine glass resting on a rain-slicked iron fire escape. The drink inside glows with a warm amber light from a streetlamp, while the metal railing is a dark cobalt blue, punctuated by a saturated crimson reflection of a distant neon sign.",
+    "move": ""
+   }
+  ],
+  "B07": [
+   {
+    "on": "",
+    "see": "A wide shot of a person sitting at a long, empty drafting table in a professional architecture studio. A stack of notebooks sits before them. The table is lit by a warm amber desk lamp, contrasted against a vast, deep cobalt blue floor with saturated crimson architectural markers scattered about.",
+    "move": ""
+   }
+  ],
+  "B11": [
+   {
+    "on": "",
+    "see": "A medium shot of a researcher in a quiet, high-ceilinged archive room. They are looking up at a heavy, antique encyclopedic volume. Warm amber light catches the spine of the book, while the surrounding metal shelving units are a deep cobalt blue, with crimson tab separators catching the light.",
+    "move": ""
+   }
+  ],
+  "B18": [
+   {
+    "on": "",
+    "see": "A wide shot of a person standing on an empty airport terminal observation deck. They watch the tarmac, holding a notebook. Warm amber runway lights glow in the distance, while the terminal interior is a deep cobalt blue, with saturated crimson emergency exit signs reflecting off the glass walls.",
+    "move": ""
+   }
+  ],
+  "C01": [
+   {
+    "on": "",
+    "see": "A medium shot of a person sitting on a park bench under a large oak tree during a winter night. They are writing in a notebook. A warm amber streetlamp casts a circular pool of light, leaving the surrounding woods in deep cobalt blue, with a crimson scarf draped over their shoulder.",
+    "move": "the person's pen moves steadily across the page"
+   }
+  ],
+  "C06": [
+   {
+    "on": "",
+    "see": "A close-up of a person's hands clearing a chaotic stack of papers from a wooden desk. Warm amber desk light illuminates the documents, while the room's periphery is cast in deep cobalt blue shadows, with saturated crimson sticky notes marking the edges of the desk.",
+    "move": "the hands sweep the papers aside"
+   }
+  ],
+  "C08": [
+   {
+    "on": "",
+    "see": "A wide shot of a person sitting in a quiet, windowless server room, watching a monitor. Warm amber light from the screen illuminates their face, while the room is bathed in a deep cobalt blue glow from the machines, with crimson cabling running along the ceiling.",
+    "move": ""
+   }
+  ],
+  "C12": [
+   {
+    "on": "",
+    "see": "A medium shot of a person walking through a crowded terminal, typing on a mobile device. Warm amber overhead lights create high-contrast shadows, while the walls are a deep cobalt blue, and a saturated crimson advertisement board glows in the background.",
+    "move": ""
+   }
+  ],
+  "C15": [
+   {
+    "on": "",
+    "see": "A close-up of a workbench in a woodworking shop. A person is carving a notch into a piece of oak. Warm amber light highlights the wood grain, while the shop is a deep cobalt blue, with saturated crimson paint cans sitting on a shelf in the background.",
+    "move": ""
+   }
+  ],
+  "D01": [
+   {
+    "on": "",
+    "see": "A close-up of a person's hand turning a key in a heavy office door lock. The metal door is a deep cobalt blue, illuminated by a warm amber hallway light, while a crimson security sensor blinks steadily beside the frame.",
+    "move": ""
+   }
+  ],
+  "D05": [
+   {
+    "on": "",
+    "see": "A medium shot of a person standing in a dark, empty warehouse, staring at a series of wall-mounted monitors. Warm amber light from the screens hits their face, while the warehouse is a deep cobalt blue, with saturated crimson hazard tape marking the floor.",
+    "move": ""
+   }
+  ],
+  "D10": [
+   {
+    "on": "",
+    "see": "A medium shot of a person standing in a quiet, tiled hallway of a convention center. They are holding a conference lanyard. Warm amber light spills from a nearby doorway, casting deep cobalt blue shadows, with saturated crimson directional signs on the wall.",
+    "move": ""
+   }
+  ],
+  "D13": [
+   {
+    "on": "",
+    "see": "A wide shot of a person standing in their home office, turning off their desk lamp as they leave. The room is filled with deep cobalt blue dusk, cut by a sliver of warm amber light from the hallway, with a crimson rug highlighting the center of the room.",
+    "move": ""
+   }
+  ],
+  "E04": [
+   {
+    "on": "",
+    "see": "A close-up of a mobile phone buzzing on a mahogany patio table. Warm amber string lights hang above, creating deep cobalt blue shadows, while a saturated crimson cushion sits on the chair nearby.",
+    "move": ""
+   }
+  ],
+  "E06": [
+   {
+    "on": "",
+    "see": "A medium shot of a person looking at a complex electrical panel in a basement. Warm amber utility lights cast sharp shadows, while the walls are a deep cobalt blue, with saturated crimson wire labels marking the connections.",
+    "move": ""
+   }
+  ],
+  "E11": [
+   {
+    "on": "",
+    "see": "A medium shot of a person sitting in a studio, recording a video. Warm amber lighting illuminates the background, while the foreground is a deep cobalt blue, with a saturated crimson microphone stand in the center.",
+    "move": ""
+   }
+  ],
+  "E15": [
+   {
+    "on": "",
+    "see": "A wide shot of a commercial kitchen after hours. A person is organizing equipment on a stainless steel table. Warm amber heat lamps create high-contrast shadows, while the space is a deep cobalt blue, with crimson aprons hanging on a rack.",
+    "move": ""
+   }
+  ],
+  "F06": [
+   {
+    "on": "",
+    "see": "A medium shot of a person walking down a long, dimly lit office corridor, glancing at their phone. Warm amber wall sconces create rhythmic light, while the corridor is a deep cobalt blue, with saturated crimson fire extinguishers placed along the walls.",
+    "move": ""
+   }
+  ],
+  "F08": [
+   {
+    "on": "",
+    "see": "A close-up of a modern automated sorting system in a warehouse. Warm amber light reflects off the metal tracks, while the background is a deep cobalt blue, and saturated crimson warning lights flicker on the machinery.",
+    "move": ""
+   }
+  ],
+  "F14": [
+   {
+    "on": "",
+    "see": "A close-up of a person's hands sorting through a stack of documents on a dark desk. Warm amber light illuminates the papers, while the desk is a deep cobalt blue, and a saturated crimson ink stamp sits on the corner.",
+    "move": ""
+   }
+  ],
+  "F20": [
+   {
+    "on": "",
+    "see": "A medium shot of a person operating a large professional printer. They are retrieving a stack of documents. Warm amber light from the printer display casts shadows, while the room is a deep cobalt blue, with saturated crimson ink cartridges visible on a storage shelf.",
+    "move": ""
+   }
+  ],
+  "G05": [
+   {
+    "on": "",
+    "see": "A wide shot of a person standing on a rooftop at night, looking at a distant illuminated radio antenna. Warm amber city lights glow below, the sky is a deep cobalt blue, and a saturated crimson blinking light rests on the tower's peak.",
+    "move": ""
+   }
+  ],
+  "G07": [
+   {
+    "on": "",
+    "see": "A medium shot of a person at a workbench, working with delicate electronic tools. Warm amber task lighting creates an intense focus, while the room is a deep cobalt blue, and a saturated crimson tool kit sits open on the bench.",
+    "move": ""
+   }
+  ],
+  "G16": [
+   {
+    "on": "",
+    "see": "A medium shot of a person seen from behind, writing in two open notebooks at a library table. Warm amber desk lamps cast a glow on the pages, while the library is a deep cobalt blue, and a crimson bookmark sticks out from the pages.",
+    "move": ""
+   }
+  ],
+  "G24": [
+   {
+    "on": "",
+    "see": "A close-up of a dark leather-bound accounting book on a wooden desk. Warm amber light catches the spine, while the room is a deep cobalt blue, and a saturated crimson wax seal rests near the corner.",
+    "move": ""
+   }
+  ],
+  "H08": [
+   {
+    "on": "",
+    "see": "A medium shot of a storage room with a heavy steel door left slightly open. Warm amber light from the hallway leaks into the deep cobalt blue room, revealing a saturated crimson floor hazard line.",
+    "move": ""
+   }
+  ],
+  "H11": [
+   {
+    "on": "",
+    "see": "A medium shot of a person standing on a balcony overlooking a city at night. Warm amber lights glow from the streets below, the sky is a deep cobalt blue, and a saturated crimson navigation light passes by on a distant building.",
+    "move": ""
+   }
+  ]
+ },
+ "film_said": "b7c92b969f",
+ "film_style": "Cinematic 35mm film still with punchy split lighting of vivid cobalt blue and warm amber, high-contrast shadows, and rich saturated crimson highlights."
+}
