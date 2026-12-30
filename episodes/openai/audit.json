@@ -1,0 +1,44 @@
+[
+ {
+  "id": "F07",
+  "was": "Suddenly millions of strangers were chatting with software known to bluff.",
+  "now": "Suddenly millions of strangers were chatting with software.",
+  "why": [
+   "millions of strangers",
+   "software known to bluff"
+  ]
+ },
+ {
+  "id": "F16",
+  "was": "Days later came the outage, the pause, and the firing.",
+  "now": "Then, just a few days later, came the firing.",
+  "why": [
+   "outage",
+   "the pause"
+  ]
+ },
+ {
+  "id": "G01",
+  "was": "After his return, Altman kept positioning himself as AI's public voice on promise and risk.",
+  "now": "Still, Altman kept positioning himself as a thought leader, sharing his views on AI's potential and risks.",
+  "why": [
+   "After his return"
+  ]
+ },
+ {
+  "id": "F07",
+  "was": "Suddenly millions of strangers were chatting with software.",
+  "now": "",
+  "why": [
+   "millions of strangers"
+  ]
+ },
+ {
+  "id": "F16",
+  "was": "Then, just a few days later, came the firing.",
+  "now": "",
+  "why": [
+   "just a few days later"
+  ]
+ }
+]
