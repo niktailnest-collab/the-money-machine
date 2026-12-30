@@ -602,7 +602,8 @@
     "2026-12-29T13:47:18Z waiting_retry",
     "2026-12-29T19:49:04Z doc_cut",
     "2026-12-29T20:37:55Z film_review",
-    "2026-12-30T05:17:28Z upload"
+    "2026-12-30T05:17:28Z upload",
+    "2026-12-30T05:19:49Z short_wait"
    ],
    "topic_urls": [
     "https://podcasts.apple.com/us/podcast/how-i-fight-token-fraud-as-a-solo-founder/id1809663079?i=1000802264251",
@@ -612,9 +613,9 @@
     "https://theempiremagazine.com/chatprd-claire-vo-ai-agents",
     "https://solofounders.com/people/claire-vo"
    ],
-   "step": "upload",
-   "since": "2026-12-30T05:17:28Z",
-   "run": 52685546948,
+   "step": "short_wait",
+   "since": "2026-12-30T05:19:49Z",
+   "run": null,
    "waiting": null,
    "deepened": true,
    "fails": 0,
@@ -633,7 +634,8 @@
     "kaggle-doc-chatprd-101"
    ],
    "film_tag": "film-chatprd-r7",
-   "thumbs_tag": "thumbs-chatprd-r7"
+   "thumbs_tag": "thumbs-chatprd-r7",
+   "short_at": "2026-12-30T06:33:19Z"
   },
   "ghost": {
    "name": "Zain Javaid",
