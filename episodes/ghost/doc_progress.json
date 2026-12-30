@@ -166,95 +166,103 @@
   "0": [
    {
     "id": "A01",
-    "say": "They didn't wait for a factory. They walked downstairs and cut the steel themselves.",
-    "act": "dry and direct, straight into motion",
+    "say": "When this startup needed a metal part for its computer, nobody called a factory.",
+    "act": "wry, leaning in with an odd detail",
     "facts": [
+     "C053",
      "C039"
     ],
     "show": {
      "do": "desk"
-    },
-    "checked": "6ae6cf5831"
+    }
    },
    {
     "id": "A02",
-    "say": "A laser cutter slices metal with a hot beam of light, and Ghost builds its computer right in-house.",
-    "act": "steady, plain explanation, matter-of-fact",
+    "say": "They built the hardware in-house, walking downstairs to slice metal on a laser cutter and assemble it together.",
+    "act": "matter-of-fact and brisk",
     "facts": [
-     "C039",
-     "C053"
+     "C053",
+     "C039"
     ],
     "show": {
-     "do": "desk"
-    },
-    "checked": "fcd44eeb53"
+     "do": "scene",
+     "who": "founder",
+     "what": "placing a flat metal sheet onto a shop machine bed",
+     "where": "a small basement workshop",
+     "move": "the metal sheet sliding flat onto the table"
+    }
    },
    {
     "id": "A03",
-    "say": "For a long time, the whole hardware crew was just four people.",
-    "act": "quiet disbelief, letting the size land",
+    "say": "For a long time, the whole hardware team was just four people.",
+    "act": "lower, steady, letting the scale land",
     "facts": [
      "C036"
     ],
     "show": {
      "do": "desk"
-    },
-    "checked": "22c16902fa"
+    }
    },
    {
     "id": "A04",
-    "say": "Zain Javaid, the founder, slept in the office for five months.",
-    "act": "flat, blunt, slightly wry",
+    "say": "Ghost's founder, Zain Javaid, slept in the office for five months.",
+    "act": "flat and candid, no extra drama",
     "facts": [
+     "C001",
      "C037"
     ],
     "show": {
-     "do": "scene",
-     "who": "founder",
-     "what": "sleeping under a jacket on a folded mat beside stacked metal casings",
-     "where": "a bare concrete office floor",
-     "move": "the founder shifts slowly under the jacket"
-    },
-    "checked": "1b7fb5a749"
+     "do": "desk"
+    }
    },
    {
     "id": "A05",
-    "say": "What they were piecing together looked nothing like a laptop or a phone.",
-    "act": "curious, tightening the focus",
-    "facts": [],
+    "say": "The computer they were building is called Core.",
+    "act": "clear, naming the object",
+    "facts": [
+     "C062"
+    ],
     "show": {
      "do": "desk"
-    },
-    "checked": "a28807a153"
+    }
    },
    {
     "id": "A06",
-    "say": "Stainless steel sides, clear acrylic panels on the front and top, and light shining straight through.",
-    "act": "measured and concrete, sketching the box",
+    "say": "It has stainless steel on the sides and acrylic panels on the front and top, with lighting shining through.",
+    "act": "even, crisp, picturing it plainly",
     "facts": [
      "C025"
     ],
     "show": {
      "do": "desk"
-    },
-    "checked": "34fedcc065"
+    }
    },
    {
     "id": "A07",
-    "say": "Zain says he lifted the look straight from the monolith in Two Thousand One: A Space Odyssey.",
-    "act": "half amused, telling a neat detail",
+    "say": "By Zain's account, he pulled the shape from the monolith in the movie Two Thousand and One: A Space Odyssey.",
+    "act": "slightly amused, passing on a claim",
     "facts": [
      "C041"
     ],
     "show": {
      "do": "desk"
-    },
-    "checked": "7a40ec4948"
+    }
    },
    {
     "id": "A08",
-    "say": "No screen. No keyboard. Just a box built to run AI software agents, priced near thirty-five hundred dollars.",
-    "act": "crisp beats, landing on the price",
+    "say": "It doesn't even have a screen.",
+    "act": "deadpan, pausing a beat",
+    "facts": [
+     "C062"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "A09",
+    "say": "By October twenty twenty-six, news reports put the price at about thirty-five hundred dollars.",
+    "act": "steady, laying out the bill",
     "facts": [
      "C062"
     ],
@@ -262,227 +270,192 @@
      "do": "page",
      "url": "https://www.indiatoday.in/amp/technology/news/story/meet-19-year-old-zain-javaid-and-his-gen-z-team-building-the-mac-mini-of-ai-agents-3010670-2026-10-06",
      "find": "Nineteen-year-old tech founder Zain Javaid and his"
-    },
-    "checked": "c271e03695"
+    }
    },
    {
-    "id": "A09",
-    "say": "And to avoid waiting on suppliers, they ordered a thousand graphics chips upfront.",
-    "act": "leaning in, emphasizing the gamble",
+    "id": "A10",
+    "say": "Ghost built it for one job: running AI agents, meaning software that can carry out tasks on its own.",
+    "act": "plain and clear, no jargon",
+    "facts": [
+     "C062"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "A11",
+    "say": "To stop waiting on outside suppliers, Zain says they ordered a thousand graphics chips upfront.",
+    "act": "quietly stunned, picking up weight",
     "facts": [
      "C040"
     ],
     "show": {
      "do": "desk"
-    },
-    "checked": "c24267be09"
+    }
    },
    {
-    "id": "A10",
-    "say": "Those are the heavy-duty processors that power artificial intelligence.",
-    "act": "quick aside, plain and clear",
+    "id": "A12",
+    "say": "Those are the specialized parts that actually power AI programs.",
+    "act": "practical and calm, filling the gap",
+    "facts": [
+     "C040"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "A13",
+    "say": "It wasn't even supposed to be a computer at all.",
+    "act": "quiet, wry, opening the rewind",
     "facts": [],
     "show": {
      "do": "desk"
-    },
-    "checked": "d01d5ea7ca"
+    }
    }
   ],
   "1": [
    {
     "id": "B01",
-    "say": "Back in the beginning, Zain just wanted to build money machines with code.",
-    "act": "light and quick, stepping way back",
+    "say": "Zain Javaid started writing computer code after watching a documentary about a legendary hedge fund called Rentech.",
+    "act": "plain and quiet, laying out the origin story",
     "facts": [
      "C008"
     ],
     "show": {
      "do": "desk"
-    },
-    "checked": "54137bf18d"
+    }
    },
    {
     "id": "B02",
-    "say": "He says he started after watching a documentary about Jim Simons and Renaissance Technologies, a hedge fund that invests using math.",
-    "act": "storyteller rhythm, curious and brisk",
+    "say": "By his own account, he raised his first investment fund when he was just twelve years old.",
+    "act": "wry, raising an eyebrow at the bold claim",
     "facts": [
-     "C008"
+     "C009"
     ],
     "show": {
      "do": "desk"
-    },
-    "checked": "361db04ea1"
+    }
    },
    {
     "id": "B03",
-    "say": "He taught himself off marathon coding videos online.",
-    "act": "plain, lightly impressed",
-    "facts": [
-     "C009"
-    ],
-    "show": {
-     "do": "desk"
-    },
-    "checked": "e3a99483ba"
-   },
-   {
-    "id": "B04",
-    "say": "From there, the timeline gets messy.",
-    "act": "wry pivot, flagging a catch",
-    "facts": [],
-    "show": {
-     "do": "desk"
-    },
-    "checked": "de03989bd2"
-   },
-   {
-    "id": "B05",
-    "say": "In one interview, Zain claims he raised his first fund when he was twelve years old.",
-    "act": "careful, slightly skeptical tone",
-    "facts": [
-     "C009"
-    ],
-    "show": {
-     "do": "desk"
-    },
-    "checked": "0484e21f8f"
-   },
-   {
-    "id": "B06",
-    "say": "In another, he says he took a full-time hedge fund job at fourteen, and got existentially bored.",
-    "act": "even pacing, noting the clash",
+    "say": "At fourteen, he claims he was already working full-time at a hedge fund, running financial algorithms.",
+    "act": "steady, noting the strange timeline without judging it",
     "facts": [
      "C005"
     ],
     "show": {
      "do": "desk"
-    },
-    "checked": "fcdd8a2059"
+    }
    },
    {
-    "id": "B07",
-    "say": "His own website also lists a past job as a quant, a math programmer, at an investment firm named Millennium.",
-    "act": "grounded, sticking to the page",
+    "id": "B04",
+    "say": "He later worked as a quant at Millennium, using mathematics to trade markets.",
+    "act": "matter of fact, clarifying the background",
     "facts": [
      "C003"
     ],
     "show": {
      "do": "page",
-     "url": "https://zainjavaid.com/",
-     "find": ""
-    },
-    "checked": "9415599439"
+     "url": "https://zainjavaid.com",
+     "find": "i'm the founder & ceo of ![Image"
+    }
+   },
+   {
+    "id": "B05",
+    "say": "He thought making financial tools would be thrilling, but he ended up existentially bored.",
+    "act": "softening, revealing the quiet disappointment",
+    "facts": [
+     "C005"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "B06",
+    "say": "So he quit and moved to San Francisco, knowing absolutely nobody in the city.",
+    "act": "brisk and decisive, turning the page",
+    "facts": [
+     "C011",
+     "C050"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "B07",
+    "say": "To stretch his money, he booked an Airbnb in the Tenderloin district for thirty-five dollars a night.",
+    "act": "dry, dropping the figure plainly",
+    "facts": [
+     "C011",
+     "C012"
+    ],
+    "show": {
+     "do": "desk"
+    }
    },
    {
     "id": "B08",
-    "say": "Either way, he walked away from finance and moved to San Francisco.",
-    "act": "moving forward, steady pace",
-    "facts": [
-     "C011"
-    ],
-    "show": {
-     "do": "desk"
-    },
-    "checked": "8018331fa5"
-   },
-   {
-    "id": "B09",
-    "say": "According to a podcast profile, he showed up solo, knowing nobody in the city.",
-    "act": "quieter, isolating him",
-    "facts": [
-     "C050",
-     "C011"
-    ],
-    "show": {
-     "do": "desk"
-    },
-    "checked": "997ec6e127"
-   },
-   {
-    "id": "B10",
-    "say": "He booked a cheap Airbnb in the Tenderloin, a rough downtown neighborhood, for weeks.",
-    "act": "matter-of-fact, setting the stakes",
-    "facts": [
-     "C011"
-    ],
-    "show": {
-     "do": "desk"
-    },
-    "checked": "0a280e0bba"
-   },
-   {
-    "id": "B11",
-    "say": "Then he saw why. One shared bathroom for eight rooms.",
-    "act": "deadpan punchline, brief pause before",
+    "say": "He got what he paid for: one shared bathroom for eight rooms.",
+    "act": "wry, deadpan delivery",
     "facts": [
      "C013"
     ],
     "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "B09",
+    "say": "He stayed in that Airbnb for six weeks, trying to find a co-founder.",
+    "act": "reflective and slightly solemn",
+    "facts": [
+     "C011",
+     "C014"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "B10",
+    "say": "Zain knew software, but he felt he lacked the public pitching skills and commanding presence a typical chief executive is supposed to have.",
+    "act": "honest and grounded, explaining his doubts",
+    "facts": [
+     "C014"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "B11",
+    "say": "He went on an eight-hour walk through the city, talking through every option he had left.",
+    "act": "measured, pacing out the long walk",
+    "facts": [
+     "C043"
+    ],
+    "show": {
      "do": "scene",
      "who": "founder",
-     "what": "waiting outside a closed door with a folded towel over one shoulder",
-     "where": "a narrow worn apartment hallway",
-     "move": "the founder shifts weight from one foot to the other"
-    },
-    "checked": "a6646dc90c"
+     "what": "walking alone along a cracked city sidewalk",
+     "where": "San Francisco street",
+     "move": "slow steady footsteps"
+    }
    },
    {
     "id": "B12",
-    "say": "Honestly, he wasn't hunting for solo glory back then. He wanted a co-founder.",
-    "act": "honest and close, softening",
-    "facts": [
-     "C014"
-    ],
-    "show": {
-     "do": "desk"
-    },
-    "checked": "ec070e99a9"
-   },
-   {
-    "id": "B13",
-    "say": "He trusted his coding skills, just not his ability to pitch investors or act like a classic boss.",
-    "act": "plainspoken, humanizing him",
-    "facts": [
-     "C014"
-    ],
-    "show": {
-     "do": "desk"
-    },
-    "checked": "e25488cf22"
-   },
-   {
-    "id": "B14",
-    "say": "He spent hours talking through every other career he could possibly pick.",
-    "act": "tired, reflective, slowing down",
+    "say": "By the end of that walk, he accepted the truth: building his own software startup was all he wanted to do.",
+    "act": "quiet conviction, resolving the doubt",
     "facts": [
      "C043"
     ],
     "show": {
      "do": "desk"
-    },
-    "checked": "1d25ae0f58"
-   },
-   {
-    "id": "B15",
-    "say": "He landed on one conclusion. Starting a company was all he wanted.",
-    "act": "firm and quiet, turning the corner",
-    "facts": [
-     "C043"
-    ],
-    "show": {
-     "do": "desk"
-    },
-    "checked": "df7e7e8524"
-   },
-   {
-    "id": "B16",
-    "say": "So he quit waiting for a partner and took a real swing.",
-    "act": "brisk push into the next chapter",
-    "facts": [],
-    "show": {
-     "do": "desk"
-    },
-    "checked": "6f6729ac27"
+    }
    }
   ],
   "2": [
@@ -1510,7 +1483,7 @@
    }
   ]
  },
- "rounds": 0,
+ "rounds": 1,
  "pen": "gemini:gemini-4-helium",
  "mend": {},
  "audit": [
