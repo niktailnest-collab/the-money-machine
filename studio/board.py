@@ -123,7 +123,7 @@ def check(b, doc):
 
 PLAIN = set("person people woman women hands about above across against along around behind below beneath beside between close closeup camera shot wide view medium macro angle seen front light lit single small large under while other another inside outside toward towards through shoulder left right heavy sharp bright thick extreme dramatic polished overhead eye level".split())
 HUES = set("amber crimson cobalt burgundy scarlet golden orange purple violet indigo emerald olive ochre copper silver white black green yellow brown saturated shadow shadows spotlight sunlight daylight moonlight glow glowing evening morning night bright warm".split())
-SOMEBODY = re.compile(r"\b(m[ae]n|wom[ae]n|people|person|hands?|crowd|girl|boy|child|children|teenager|worker|workers|couple|friends?|figures?|silhouettes?|customers?|passengers?|guests?|family|courier|clerk|guard|engineer|engineers|she|he|they)\b", re.I)
+SOMEBODY = re.compile(r"\b(m[ae]n|wom[ae]n|people|person|hands?|crowd|girl|boy|child|children|teenager|worker|workers|couple|friends?|figures?|silhouettes?|customers?|passengers?|guests?|family|fingers?|palms?|face|commuters?|mechanics?|technicians?|electricians?|runners?|rowers?|riders?|drivers?|waiters?|waitress|nurses?|teachers?|students?|players?|sailors?|farmers?|chefs?|cooks?|bakers?|builders?|sellers?|vendors?|tourists?|shoppers?|visitors?|collectors?|cleaners?|carpenters?|judges?|lawyers?|courier|clerk|guard|engineer|engineers|she|he|they)\b", re.I)
 
 
 def alike(seen, style=""):
