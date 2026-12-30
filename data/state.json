@@ -697,13 +697,15 @@
     "https://benzatine.com/news-room/sam-altman-dismisses-revenue-concerns-amid-openais-ambitious-future"
    ],
    "wanted": 7.0,
-   "step": "doc_write",
-   "since": "2026-12-30T10:07:47Z",
-   "run": 52727631795,
+   "step": "waiting_retry",
+   "since": "2026-12-30T11:23:00Z",
    "waiting": null,
    "notes": "",
    "look": "story",
-   "fails": 0
+   "fails": 0,
+   "retry_step": "research",
+   "retry_at": "2026-12-30T16:30:00Z",
+   "note": "research for a well-known company was too thin (no revenue, no spending, wrong years): made again after the fix"
   }
  },
  "offset": 49724905,
