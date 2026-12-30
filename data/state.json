@@ -603,7 +603,8 @@
     "2026-12-29T19:49:04Z doc_cut",
     "2026-12-29T20:37:55Z film_review",
     "2026-12-30T05:17:28Z upload",
-    "2026-12-30T05:19:49Z short_wait"
+    "2026-12-30T05:19:49Z short_wait",
+    "2026-12-30T06:34:50Z short_upload"
    ],
    "topic_urls": [
     "https://podcasts.apple.com/us/podcast/how-i-fight-token-fraud-as-a-solo-founder/id1809663079?i=1000802264251",
@@ -613,9 +614,9 @@
     "https://theempiremagazine.com/chatprd-claire-vo-ai-agents",
     "https://solofounders.com/people/claire-vo"
    ],
-   "step": "short_wait",
-   "since": "2026-12-30T05:19:49Z",
-   "run": null,
+   "step": "short_upload",
+   "since": "2026-12-30T06:34:50Z",
+   "run": 52695780202,
    "waiting": null,
    "deepened": true,
    "fails": 0,
