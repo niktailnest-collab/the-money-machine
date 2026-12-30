@@ -16,4 +16,4 @@ Paused: no
 - **Liam Dunne (ListMint)** (listmint): stopped since 2026-12-26T16:37:03Z
 - **Why One Founder With 50,000 Users Killed Free Trials** (chatprd): done since 2026-12-30T07:10:00Z
 - **Zain Javaid (Ghost)** (ghost): stopped since 2026-12-30T07:55:50Z
-- **Sam Altman (OpenAI)** (openai): research since 2026-12-30T11:25:24Z
+- **Sam Altman (OpenAI)** (openai): doc_write since 2026-12-30T12:36:37Z
