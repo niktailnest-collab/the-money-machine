@@ -1,9 +1,43 @@
-Sun Dec 27 11:54:09 UTC 2026
-exam: looks 
-HAS openrouter ['prime-intellect/intellect-4:free', '~recursive/flint-latest:free', 'recursive/flint-v1.1:free', 'scaledown/toolcall:free', 'liquid/lfm-3-1.7b:free', 'particle-ai/particle-1:free', 'nvidia/nemotron-3.5-super-vl:free', '~z-ai/glm-latest:free', 'z-ai/glm-5.3:free', 'nvidia/nemotron-3.5-lightning:free', 'nvidia/nemotron-3-ultra-550b-a55b:free', 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free', 'google/gemma-4-26b-a4b-it:free', 'google/gemma-4-31b-it:free']
-HAS nvidia ['bigcode/starcoder2-15b', 'fastino/gliner2-pii', 'google/gemma-3-12b-it', 'google/gemma-3-4b-it', 'minimaxai/minimax-m3.1-flash', 'moonshotai/kimi-k3.1-pro', 'nvidia/ai-synthetic-video-detector', 'nvidia/cosmos-reason2-8b', 'nvidia/embed-qa-4', 'nvidia/ising-calibration-1.5-31b', 'nvidia/llama-3.1-nemoguard-8b-topic-control', 'nvidia/llama-3.1-nemotron-safety-guard-8b-v3', 'nvidia/llama-3.2-nemoretriever-1b-vlm-embed-v1', 'nvidia/llama-3.2-nv-embedqa-1b-v1', 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning', 'nvidia/nemotron-3-ultra-550b-a55b', 'nvidia/nemotron-3.5-bolt-e4b', 'nvidia/nemotron-3.5-decision-8b', 'nvidia/nemotron-3.5-embed-1b', 'nvidia/nemotron-3.5-embed-8b', 'nvidia/nemotron-3.5-lightning-30b-a3b', 'nvidia/nemotron-3.5-super-vl-120b-a12b', 'nvidia/nv-embedqa-mistral-7b-v2', 'nvidia/nvclip', 'nvidia/riva-translate-4b-instruct-v2', 'perplexity-ai/pplx-decider-v1.3', 'poolside/laguna-xs-2.1', 'qwen/qwen4-35b-a3b', 'snowflake/arctic-embed-l', 'stepfun-ai/step-5-preview', 'thinkingmachines/inkling-2-mini', 'thinkingmachines/inkling-2-small', 'z-ai/glm-5.3-flash']
-LOOK gemini:gemini-3.5-flash-lite noticed 11 of 13, marked 15 good lines of 50 (gemini:gemini-3.5-flash-lite)
-LOOK gemini:gemini-3.1-flash-lite -- AIUnavailable no free AI answered: gemini:gemini-3.1-flash-lite TimeoutError
-LOOK cloudflare:@cf/qwen/qwen3.8-27b -- AIUnavailable no free AI answered: 
-LOOK groq:openai/gpt-oss-120b -- AIUnavailable no free AI answered: groq:openai/gpt-oss-120b HTTP 429 Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m64adzbrek5ts484kgxajyv5` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198455, Requested 2705. Pl
-[ai] questions of this run: gemini:gemini-3.1-flash-lite 3 (1 refused), gemini:gemini-3.5-flash-lite 19 (3 refused), groq:openai/gpt-oss-120b 1 (1 refused)
+Wed Dec 30 07:51:39 UTC 2026
+exam: demand 
+DEMAND Anthropic: 10.0 third 2804040 small 1033850 [('Ex-Anthropic insider tells CNN how AI could kill all humans ', 11225610), ('Extended Interview: Anthropic CEO Dario Amodei', 2974326), ("Anthropic's best model now comes with a very long naughty li", 2804040)]
+DEMAND Nvidia: 10.0 third 6923417 small 3403778 [("Jensen Huang SCANDAL | The Spy Who Took Down Nvidia's CEO | ", 13147598), ('The Nvidia Honey Trap Chinese Sexpionage Scandal, Explained ', 7828652), ('Jensen Huang Returns to Nvidia & Jon Stewart Asks Why Our Fu', 6923417)]
+DEMAND Perplexity: 8.8 third 175739 small 714754 [('The Rise and Fall of Perplexity : What Really Happened | Bus', 714754), ('Who Kill**ed PerPlexity? The Rise & Fall? Corporate WAR | Nv', 308371), ('Perplexity CEO Aravind Srinivas on Crossing $1B, Perplexity ', 175739)]
+DEMAND Cluely: 5.8 third 14757 small 363993 [('$120M CEO: "You Can Make $1M in a Week!" The 3 Hidden AI Gol', 367535), ('The Rise and Fall of Cluely', 363993), ('What REALLY Happened to Cluely...', 14757)]
+DEMAND Cursor: 0.0 third 57 small 3381 [('What Happened to Cursor?', 3381), ('Studenci zrobili edytor kodu. Kupiło go SpaceX | Historia Cu', 2389), ('Michael Truell: The 25-Year-Old Behind a $60 Billion AI Gian', 57)]
+DEMAND Lovable: 1.7 third 1212 small 1212 [('$13B Lovable Co-Founder: Build a Profitable AI Product From ', 338752), ('The $13B Vibe Coding Startup That’s ‘Way Past Vibes’ | Lovab', 24272), ('When Anyone Can Build, What Comes Next? | Anton Osika (Lovab', 1212)]
+DEMAND ChatPRD: 0.0 third 0 small 43 [('靠免費試用挑 AI 工具的人注意！ChatPRD 被一群群人白用到整個收掉試用', 43), ('她用 9 個 AI 員工經營一家獲利公司｜ChatPRD 創辦人 Claire Vo 完整重點整理｜繁體中文', 36)]
+DEMAND Base44: 0.0 third 0 small 255 [('ほぼ1人で作ったAIが半年で120億円｜Base44を売った男の、売ったあとの光と影', 255)]
+DEMAND Ghost: 5.6 third 28479 small 0 [('Indian Schools & Ghost Stories | FT. Types Of Ghosts ', 18598462), ('What If You Were Born as Ghost? | Call of Duty', 8845512), ('Frontier AI Models Will Run Local in 6 Months | Zain Javaid', 28479)]
+DEMAND Scrape.do: 0.0 third 0 small 3774 [("Bootstrap 5.000 Müşteriye Ulaşan Scrape.do'nun Girişim Hikay", 3774), ('Is Web Scraping Legal, or Is It Hacking? - Batuhan Ozyon - S', 27)]
+DEMAND typed: ['anthropic', 'anthropic ipo', 'anthropic stock', 'anthropic ai', 'anthropic ceo interview', 'anthropic interview', 'anthropic ceo', 'anthropic news', 'anthropic claude', 'anthropic s1']
+RISING 453656 views, 320 subs: How Tupperware's Own Quality Destroyed a ₹22,000 Cr Empire | Fall of Tupperware (Untoldia)
+RISING 539826 views, 1650 subs: Ang Maganda at Billionaire CEO na Nainlove sa Tindero | Tagalog Love Story Drama (Full Episode) (Rodge Stories 2.0)
+RISING 209597 views, 806 subs: The AI Bubble Just Cracked. Here’s Who Pays. (First Domino)
+RISING 977838 views, 5340 subs: Nvidia’s Biggest Threat Isn’t Who You Think (Atlas Napkin)
+RISING 303181 views, 2710 subs: Billionaire Went Undercover at His Own Company — What He Discovered Shocked Everyone ( Hidden Truth )
+RISING 100204 views, 677 subs: Elon Musk Rebuilt Grok From Scratch, and It Could Shake Up the AI Race (Singularity Unlocked)
+RISING 50735 views, 418 subs: She Rented a Cabin to Spend Christmas Alone—But a Billionaire CEO and His Son Showed Up (Love Of CEO)
+RISING 45040 views, 535 subs: Google Is Winning the AI Race and Nobody Noticed: Gemini Explained (The Superintelligence Watchlist)
+RISING 1654290 views, 38700 subs: 【Picked Up a Beggar, Found a Billionaire】She Rented a Boyfriend—But He Was a Billionaire💎#flickreels (FlickReels - Love Short Drama)
+RISING 240746 views, 6820 subs: Everyone Is Cancelling Claude! The Anthropic Boycott Explained (The Deep View)
+RISING 146518 views, 7060 subs: Quantum AI Explained: Why Nvidia & Google Are Betting Big (EarlyMan Clips)
+RISING 20700 views, 587 subs: Why Anthropic’s Record IPO Could Be the Peak of the AI Bubble (Hence)
+RISING 259830 views, 13200 subs: AI Connectors vs Plugins vs Skills vs MCP, Explained for Beginners (AI School 101)
+RISING 108009 views, 6820 subs: Open AI Agents Wedding Story Is Worse Than You Think (Explained) (The Deep View)
+RISING 33268 views, 2860 subs: HIS OBSESSION 💚 | A Billionaire Romance Drama Series | SINCLAR STORIES (Amara Sinclair🥂)
+RISING 175275 views, 18400 subs: উত্থান - পতন | Utthan - Patan | An Ai Shortfilm By RobinRafan  (Super Hero RobinRafan)
+RISING 88602 views, 12100 subs: Say My Name | Episode 1: Ruined the CEO's Suit | AI Drama Love Series (Ai.LoveSeries)
+RISING 36154 views, 6050 subs: Final Ep I ACCIDENTALLY CALLED MY BILLIONAIRE CEO | Ai GL series | #glai #wlwromance #glspanish (Her Forever Tales)
+RISING 101826 views, 19700 subs: The AI bubble is popping (how to get rich from it) (Matt Clark)
+RISING 58649 views, 22900 subs: If You Want To Make Money With AI In 2027, Watch This (Martell on Business)
+RISING 966917 views, 142000 subs: The AI Bubble Has Popped, and It's Worse Than We Thought (Economy Media)
+RISING 1394088 views, 437000 subs: Japan is Getting Cooked by AI Hackers (Japanalysis)
+RISING 548902 views, 169000 subs: The Only 4 Ways to Make Money with AI in 2027 (For Beginners) (Sanji Nai-Chien)
+RISING 853958 views, 272000 subs: Which AI Company Goes Bankrupt First? (MonkeyExplains)
+RISING 387089 views, 136000 subs: How to Make Money With AI in 2027 | Raj Shamani (Raj Shamani Highlights )
+RISING 192276 views, 69300 subs: Claude AI FREE: Make Viral Faceless AI Instagram Reels & Earn Money (Full Guide + Free Skill) (The AI Learning)
+RISING 604899 views, 249000 subs: The AI Bubble Finally Deflates: But Why Now? (TLDR Business)
+RISING 222688 views, 108000 subs: The SIMPLEST Way To Make Money Online With Claude AI In 2027 (Richard Yu)
+RISING 917010 views, 461000 subs: They're Sacrificing Everything for the AI Bubble (Casual Finance)
+RISING 109358 views, 65900 subs: How to Make Money Making Physical Products (Josiah Fallaise)
