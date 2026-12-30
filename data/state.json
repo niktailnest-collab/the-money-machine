@@ -653,7 +653,8 @@
     "2026-12-30T00:21:24Z doc_write",
     "2026-12-30T00:31:47Z waiting_retry",
     "2026-12-30T06:32:31Z doc_write",
-    "2026-12-30T06:41:22Z waiting_retry"
+    "2026-12-30T06:41:22Z waiting_retry",
+    "2026-12-30T07:55:50Z stopped"
    ],
    "topic_urls": [
     "https://www.owler.com/company/zmjinc",
@@ -663,8 +664,8 @@
     "Katie Schwartz posted on the topic",
     "Zain Javaid, Ghost"
    ],
-   "step": "waiting_retry",
-   "since": "2026-12-30T06:41:22Z",
+   "step": "stopped",
+   "since": "2026-12-30T07:55:50Z",
    "run": null,
    "waiting": null,
    "notes": "",
@@ -674,98 +675,14 @@
    "quota_waits": 3,
    "quota_told": true,
    "retry_at": "2026-12-30T16:00:00Z",
-   "retry_step": "doc_write"
+   "retry_step": "doc_write",
+   "note": "put aside on 30 Dec 2026: hardly anybody watches videos about this subject (measured on YouTube); the research is kept"
   }
  },
  "offset": 49724905,
  "paused": false,
  "current": "ghost",
- "topics": [
-  {
-   "name": "Zain Javaid",
-   "product": "Ghost",
-   "hook": "At just 19 years old, Zain Javaid raised $11 million from a16z to launch Ghost Core, a $3,499 headless personal computer built exclusively for running autonomous local AI agents.",
-   "urls": [
-    "https://www.owler.com/company/zmjinc",
-    "https://theoutpost.ai/news-story/ghost-ai-raises-11-million-to-build-3-499-personal-computer-for-local-ai-agents-31737",
-    "https://www.bnext.com.tw/article/92511/ghost-core-personal-ai-computer-a16z-seed",
-    "https://founderforensics.space/case/zain-javaid",
-    "Katie Schwartz posted on the topic",
-    "Zain Javaid, Ghost"
-   ],
-   "why": "Showcases the cutting-edge intersection of hardware and agentic AI workflows led by a Gen-Z solo founder breaking VC records.",
-   "talks": 2,
-   "sites": 12,
-   "marks": {
-    "evidence": 8.0,
-    "how": 7.0,
-    "arc": 8.0,
-    "money": 8.0,
-    "fresh": 9.0,
-    "curiosity": 9.0
-   },
-   "format": "both",
-   "score": 8.1,
-   "verdict": "A 19-year-old former 14-year-old hedge fund quant raising $11M from a16z to sell a $3,500 screenless AI computer is an irresistible hook backed by deep longform interviews and international press.",
-   "worry": "The hardware product has just launched out of stealth, meaning commercial delivery could stumble into vaporware before devices reach real users."
-  },
-  {
-   "name": "Batuhan Özyön",
-   "product": "Scrape.do",
-   "hook": "Discover how Batuhan Özyön bootstrapped Scrape.do to over 5,000 paying customers and 500 million daily requests without outside funding.",
-   "why": "Offers an unvarnished look at scaling a heavy data-infrastructure SaaS to thousands of paying clients entirely bootstrapped.",
-   "urls": [
-    "https://growthmarketing.ai/interviews",
-    "https://growthmarketing.ai/how-scrape-do-scaled-from-side-project-to-500m-daily-requests",
-    "https://growthmarketing.ai",
-    "https://www.youtube.com/watch?v=yuUoFd6Ht7c",
-    "https://growthmarketing.ai/batuhan-ozyon-scrape-do",
-    "https://linkedin.com/in/batuhan-ozyon"
-   ],
-   "talks": 0,
-   "sites": 4,
-   "marks": {
-    "evidence": 5.0,
-    "how": 6.0,
-    "arc": 5.0,
-    "money": 6.0,
-    "fresh": 6.0,
-    "curiosity": 3.0
-   },
-   "format": "short",
-   "score": 5.1,
-   "verdict": "Solid bootstrapping metrics with 5,000 customers and 500M daily requests, but web-scraping proxy infrastructure is dry B2B subject matter with little general audience appeal.",
-   "worry": "Almost all coverage stems from a single interview circuit on GrowthMarketing.ai and local meetup talks, lacking independent press verification."
-  },
-  {
-   "name": "Harshul Jain",
-   "product": "Glood.AI",
-   "hook": "Learn how Harshul Jain built Glood.AI into a premier personalization platform for Shopify brands to maximize their e-commerce conversion rates and customer LTV.",
-   "urls": [
-    "https://linkedin.com/in/harshuljain",
-    "https://www.weekday.works/people/harshul-jain-harshuljain",
-    "https://glood.ai/events/the-key-to-boosting-conversions-and-maximizing-your-ltv",
-    "https://tracxn.com/d/companies/glood/__8YRjZ2Dvz3lOCIcJyzKaIb0aKLCb7kPwucGs242SuN0",
-    "https://www.instagram.com/reel/DgZ6etJgKxF",
-    "Glood AI"
-   ],
-   "why": "Provides practical execution details on targeting specific B2B e-commerce niches and driving real revenue for Shopify stores using AI.",
-   "talks": 0,
-   "sites": 4,
-   "marks": {
-    "evidence": 2.0,
-    "how": 1.0,
-    "arc": 2.0,
-    "money": 1.0,
-    "fresh": 3.0,
-    "curiosity": 2.0
-   },
-   "format": "short",
-   "score": 1.8,
-   "verdict": "It is a standard Shopify personalization SaaS with virtually no narrative tension, financial disclosure, or notable media coverage outside social media snippets.",
-   "worry": "There are no verifiable metrics or independent editorial sources—the footprint consists almost entirely of self-promotional posts and directory listings."
-  }
- ],
+ "topics": [],
  "queue": [],
  "bot": "moneymachinestudio_bot",
  "tools_auto_day": "2026-12-15",
@@ -803,12 +720,12 @@
   51935200042
  ],
  "menu_set": true,
- "films_auto_day": "2026-12-29",
+ "films_auto_day": "",
  "topics_run": null,
- "search_tries": 99,
- "search_next": "2026-12-29T23:40:08Z",
+ "search_tries": 0,
+ "search_next": "",
  "archive_day": "2026-12-30",
  "awaiting": "suggest",
  "stories_day": "2026-12-26",
- "stories_failed": 1
+ "stories_failed": 0
 }
