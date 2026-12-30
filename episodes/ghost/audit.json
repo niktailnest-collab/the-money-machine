@@ -1,0 +1,26 @@
+[
+ {
+  "id": "C11",
+  "was": "He talked directly to Corey, who ran it, and walked away with his very first check.",
+  "now": "He talked directly to Corey and walked away with his very first check.",
+  "why": [
+   "who ran it"
+  ]
+ },
+ {
+  "id": "H05",
+  "was": "By Zain's account, the launch spread organically, reaching small business owners and everyday tech fans.",
+  "now": "By Zain's account, the launch spread organically, reaching small business owners and technically proficient people.",
+  "why": [
+   "everyday tech fans"
+  ]
+ },
+ {
+  "id": "H10",
+  "was": "Yet October news reports describe Ghost as founded by a team led by Zain — with one claiming young co-founders.",
+  "now": "Yet other reports describe Ghost as founded by a team led by Zain — with one claiming young co-founders.",
+  "why": [
+   "October news reports"
+  ]
+ }
+]
