@@ -659,8 +659,17 @@
    "publish_at": "2026-12-26T16:06:37Z",
    "test": {
     "stage": "thumbnail",
-    "phase": "A",
-    "since": "2026-12-26"
+    "phase": "B",
+    "since": "2026-12-30",
+    "b": {
+     "thumb_url": "https://github.com/niktailnest-collab/the-money-machine/releases/download/thumbs-base44-r5/thumbnail_1.jpg",
+     "option": "1",
+     "orig": "2"
+    },
+    "a_window": [
+     "2026-12-26",
+     "2026-12-29"
+    ]
    }
   },
   {
@@ -724,7 +733,12 @@
    },
    "playbook_rules": [],
    "published": "2026-12-30",
-   "publish_at": "2026-12-30T05:17:56Z"
+   "publish_at": "2026-12-30T05:17:56Z",
+   "test": {
+    "stage": "thumbnail",
+    "phase": "A",
+    "since": "2026-12-30"
+   }
   },
   {
    "slug": "chatprd-trailer",
