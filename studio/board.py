@@ -18,7 +18,8 @@ sys.path.insert(0, ROOT)
 from studio import ai, doc as D  # noqa: E402
 
 PER = 5.2           # spoken words per picture: about two seconds
-FILM = 34           # pictures for the long film at most, about one line in four; the figures, pages and quotes between them are drawn
+SHARE = .42         # of the film's lines are painted pictures. The first film made by the studio alone had 11 in 138 shots and looked like a slide show (30 Dec 2026)
+FILM = 64           # at most (about an hour and a half of the free graphics computer); the figures, pages and quotes between them are drawn
 MOVES_FILM = 5      # so many of them really move (three hours of the graphics computer)
 MOST = 26           # pictures for one Short (about 25 minutes of the free graphics computer)
 END = " No text, no letters, no numbers, no logos, no watermark."
@@ -141,7 +142,7 @@ def drawn(x):
     return any((x.get(k) or {}).get("do") in ("page", "bars", "quote") for k in ("show", "then"))
 
 
-def check_film(f, doc, style=""):
+def check_film(f, doc, style="", most=MOVES_FILM):
     """The pictures of the long film: {line id: [picture]}, and what is wrong with them."""
     bad, ls, out, moves = [], D.lines(doc), {}, 0
     see = looker(doc, bad)
@@ -154,13 +155,13 @@ def check_film(f, doc, style=""):
                 continue
             last = i
             see(p, f"{x['id']} picture {k + 1}")
-            mv = str(p.get("move") or "").strip() if moves < MOVES_FILM else ""
+            mv = str(p.get("move") or "").strip() if moves < most else ""
             moves += bool(mv)
             keep.append(dict(on=p.get("on") if keep else "", see=p["see"], move=mv))
         if keep:
             out[x["id"]] = keep
     n, can = sum(map(len, out.values())), [x for x in ls if not drawn(x)]
-    want = min(FILM, max(4, round(.26 * len(ls))))
+    want = min(FILM, max(4, round(SHARE * len(ls))))
     if n < .7 * want:
         bad.append(f"only {n} usable pictures: about {want} are needed, spread over the whole film")
     while n > FILM:
@@ -173,13 +174,13 @@ def check_film(f, doc, style=""):
     if n >= 8 and sum(bool(SOMEBODY.search(t)) for t in seen) < .4 * n:
         bad.append(f"people are in only {sum(bool(SOMEBODY.search(t)) for t in seen)} of {n} pictures: at least half show somebody doing something")
     if can and can[0]["id"] == ls[0]["id"] and ls[0]["id"] not in out:
-        bad.append(f"{ls[0]['id']}: the film must open with a picture")
+        bad.append(f"{ls[0]['id']}: this part must open with a picture")
     return out, bad
 
 
-def ask_film(doc, style, trouble="", last=None):
+def ask_film(doc, style, trouble="", last=None, before=()):
     ls = D.lines(doc)
-    want = min(FILM, max(4, round(.26 * len(ls))))
+    want = min(FILM, max(4, round(SHARE * len(ls))))
     say = "\n".join(f"\n{c['title'].upper()}\n" + "\n".join(f"{x['id']}{' (a real page or a chart is shown here: leave it out)' if drawn(x) else ''}: {x['say']}"
                                                           + (f"   [the writer imagined: {x['show'].get('what')}]" if (x.get('show') or {}).get('do') == 'scene' else '') for x in c['lines']) for c in doc["chapters"])
     return f"""You are the art director of a documentary: "{doc['title']}". An AI painter makes pictures from your words alone. Every picture shares this look: {style}
@@ -188,7 +189,8 @@ THE FILM, spoken line by line:
 {say}
 
 Choose about {want} pictures for the lines that people must SEE: where something happens, where somebody wants, doubts, loses or wins something, where an idea needs an object to be understood. The other lines get drawn figures and graphics from somebody else, so leave out lines that live from an exact number.
-- Spread them over the whole film: never more than two lines in a row, never eight lines without one. The first line of the film has one, the strongest of all; the first line of each chapter mostly too.
+- Spread them evenly: never more than three lines in a row, never five lines without one. The first line below has one, a strong one; the first line of each chapter mostly too.
+{('- These pictures stand in the film already (other places now; an object may come back changed): ' + ' / '.join(x[:90] for x in before)) if before else ''}
 - The look is only light, colour and medium. The PLACES are many: a street at night, a kitchen, a loading dock, a crowded train, a courtroom corridor, a roof, a market, a server hall, whatever this story really touches. At least half of the pictures show people doing something, with a feeling one can read.
 - Each shows ONE thing happening that makes the sentence visible; a person without sound understands it. An idea becomes an object or a place ("customers left overnight" = rows of coats gone from a cloakroom, one hanger still swinging). Never somebody just sitting at a laptop, no handshakes, no glowing brains, no robots, no circuit boards.
 - Change the distance and the place every time. Two or three objects or places come back and change with the story, so that it feels like one world.
@@ -197,6 +199,17 @@ Choose about {want} pictures for the lines that people must SEE: where something
 EACH "see": 25 to 60 words of plain description: the subject, what it does, where, how near the camera is. Don't repeat the look and its colours, they are added to every picture anyway. No written words, screens with text, logos or brand signs. People are nobody in particular: never the real person, never a celebrity.
 {('YOUR LAST LIST: ' + json.dumps(last, ensure_ascii=False)[:14000] + chr(10) + 'PUT THIS RIGHT and return the whole list again: ' + '; '.join(trouble[:10])) if trouble else ''}
 Return JSON: {{"film":{{"{ls[0]['id']}":[{{"see":"...","move":""}}],"...":[{{"see":"...","move":""}},{{"on":"exact words","see":"...","move":""}}]}}}}"""
+
+
+def halves(doc, most=75):
+    """The film in parts of a size that one answer can carry well: [the same film with only these chapters]."""
+    n = max(1, -(-len(D.lines(doc)) // most))
+    out, size = [[]], len(D.lines(doc)) / n
+    for c in doc["chapters"]:
+        if out[-1] and len(out) < n and sum(len(x["lines"]) for x in out[-1]) + len(c["lines"]) / 2 > size:
+            out.append([])
+        out[-1].append(c)
+    return [dict(doc, chapters=x) for x in out]
 
 
 def tries(q, good, say):
@@ -269,9 +282,18 @@ def make(slug, notes="", parts=("short", "thumb")):
         if was.get("film") and was.get("film_said") == now and "film" not in parts:
             b.update(film=was["film"], film_said=now, film_style=was["film_style"])
         elif "film" in parts:
-            json.dump(dict(b, half=True), open(path(slug), "w", encoding="utf-8"), indent=1, ensure_ascii=False)  # (kept, should the free AIs end here)
-            f, left = tries(lambda t, r: ask_film(doc, b["style"], t, r) + more, lambda r: check_film(r.get("film") if isinstance(r.get("film"), dict) else {}, doc, b["style"]), lambda f: f"{sum(map(len, f.values()))} pictures for the film")
-            b.update(film=f, film_said=now, film_style=b["style"], left=bad + left)
+            film, left, subs = dict(was.get("film_part") or {}) if was.get("half") and was.get("said") == said else {}, [], halves(doc)
+            for d in subs:
+                if D.lines(d)[0]["id"] in film or any(x["id"] in film for x in D.lines(d)):
+                    continue  # (ordered on an earlier day)
+                json.dump(dict(b, half=True, film_part=film), open(path(slug), "w", encoding="utf-8"), indent=1, ensure_ascii=False)  # (kept, should the free AIs end here)
+                seen = [p["see"] for v in film.values() for p in v]
+                f, x = tries(lambda t, r: ask_film(d, b["style"], t, r, seen) + more, lambda r: check_film(r.get("film") if isinstance(r.get("film"), dict) else {}, d, b["style"], -(-MOVES_FILM // len(subs))),
+                             lambda f: f"{sum(map(len, f.values()))} pictures for {len(D.lines(d))} lines of the film")
+                film.update(f)
+                left += x
+            b.update(film=film, film_said=now, film_style=b["style"], left=bad + left)
+            b.pop("film_part", None)
             b.pop("half", None)
     json.dump(b, open(path(slug), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     if len(b["thumbs"]) >= 2:  # (the same words everywhere: on the picture, on the review page, in the choice)
@@ -300,7 +322,7 @@ def jobs(slug, doc):
             for p in b["film"].get(x["id"], []):
                 if len(p["see"].split()) >= 6:
                     k += bool(p.get("move"))
-                    out.append(job(p["see"], b["film_style"], False, film=x["id"], **(dict(motion=p["move"], animate=k) if p.get("move") else {})))
+                    out.append(job(p["see"], b["film_style"], False, film=x["id"], **(dict(motion=p["move"], animate=k) if p.get("move") and k <= MOVES_FILM else {})))
     if not D.is_short(doc):
         out += [job(t["see"], t.get("style") or b["style"], False, thumb=k) for k, t in enumerate(b.get("thumbs") or [], 1) if len(t["see"].split()) >= 6]
     return out
