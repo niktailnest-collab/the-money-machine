@@ -1,5 +1,13 @@
 # What the studio has, and what really works (26 Dec 2026)
 
+**30 Dec 2026: why hardly anybody saw the films, and what was changed.** YouTube showed each film only about 10 to 40 times. Three causes: subjects nobody searches
+for (the story search was told to skip known companies), thumbnails and titles from one mould with names strangers don't know, and Shorts that were words on
+coloured grounds. Changed: `studio/demand.py` measures on YouTube how many strangers watch a subject, and nothing below its bar is started by itself; `studio/board.py`
+is an art director that orders painted pictures for exactly this film (about one line in four), its Short (a new one every two seconds) and three thumbnails;
+titles are written eight at a time with what people really type (`asked.json`) and put in order by an AI that plays a stranger; description, tags and hashtags belong
+to the film; a Short's first line must stop a stranger or it is written again. Without pictures or free AIs everything falls back to the way before.
+A known subject is necessary, not enough: about 30 small channels with films on "how AI companies make money" got a median of about 40 views.
+
 **Changed in the night of 26-27 Dec 2026** (see the sections below for the state before): the reasons why the studio's own scripts failed were found and
 fixed (years read as false figures, cartoon lessons, a judge that couldn't judge, no interviews, no writer once the free AIs were used up). The proof, one film
 made by the studio alone (`chatprd`), is under way; until it is finished, "script writing" stays **not proven**. New: `studio/craft.py` (learning from its own

@@ -12,6 +12,7 @@ still works. Research, approval, upload, website and the weekly learners are sha
 |---|---|---|---|
 | `research` | facts with sources; a story without enough evidence is replaced by the next one **the same day** (up to 5 a day) | `research.py`, conductor `next_story` | GitHub |
 | `doc_write` | outline, chapters, a second AI judges, weak chapters again, Short, title, thumbnails. No number without a source, no page that isn't in the research | `doc_write.py`, `doc.py` (format and checks), `examples/doc_example.json` | GitHub (free AIs) |
+| (same step) `studio/board.py` | the art director: painted pictures ordered line by line for the film, for its Short and for three thumbnails, all in one look taken from this story; kept in `episodes/<slug>/board.json`, painted in `doc_paint`, cut in by `reel/direct.py`. If the free AIs are used up it waits up to three days, then the film goes on without |
 | `doc_prepare` | the narrator (Gemini TTS, 10 free requests a day, takes kept in `docassets-*` releases), real pages photographed, every shot timed to the words | `doc_voice.py`, `doc_capture.js`, `doc_plan.py`, `doc_prepare.yml` | GitHub |
 | `doc_paint` | AI scenes checked by a vision AI, the desk room in 3D, a few scenes that really move, the score. Nothing is made twice | `kaggle/doc/run.py`, `identity/desk.py` | Kaggle GPU (6-10 h) |
 | `doc_cut` | light balanced between neighbours, edit, sound, gate, reviewer model, Short, thumbnails, description | `doc_cut.py`, `identity/{finish,edit,gate,critic}.py`, `doc_cut.yml` | GitHub |
