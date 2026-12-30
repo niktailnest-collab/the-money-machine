@@ -678,12 +678,212 @@
    "retry_at": "2026-12-30T16:00:00Z",
    "retry_step": "doc_write",
    "note": "put aside on 30 Dec 2026: hardly anybody watches videos about this subject (measured on YouTube); the research is kept"
+  },
+  "openai": {
+   "name": "Sam Altman",
+   "product": "OpenAI",
+   "kind": "long",
+   "title": "Sam Altman (OpenAI)",
+   "history": [
+    "2026-12-30T09:45:16Z research"
+   ],
+   "topic_urls": [
+    "https://podcasts.apple.com/us/podcast/google-releases-medgemma-2-as-ai-deals-and-chip-curbs/id1722321524?i=1000805817481",
+    "https://podcasts.apple.com/us/podcast/fastest-growing-ai-company-ever-ceo-reveals-revenue/id1023761733?i=1000799592913",
+    "https://podcasts.apple.com/us/podcast/ai-model-month-is-off-to-a-blistering-start/id1680633614?i=1000788749711",
+    "https://podcasts.apple.com/us/podcast/20vc-anthropics-%246bn-revenue-month-openai-kills-sora/id958230465?i=1000758817046",
+    "https://www.webpronews.com/sam-altman-defends-openais-1-4t-plans-reveals-13b-revenue",
+    "https://benzatine.com/news-room/sam-altman-dismisses-revenue-concerns-amid-openais-ambitious-future"
+   ],
+   "wanted": 7.0,
+   "step": "research",
+   "since": "2026-12-30T09:45:16Z",
+   "run": 52724019347,
+   "waiting": null
   }
  },
  "offset": 49724905,
  "paused": false,
- "current": "ghost",
- "topics": [],
+ "current": "openai",
+ "topics": [
+  {
+   "name": "Sam Altman",
+   "product": "OpenAI",
+   "hook": "How did OpenAI cross tens of billions in revenue while simultaneously triggering internal clashes over astronomical data-center spending?",
+   "why": "OpenAI is dominating industry headlines and enterprise budgets right now, making its financial strategy and revenue splits a high-stakes focus for the market.",
+   "urls": [
+    "https://podcasts.apple.com/us/podcast/google-releases-medgemma-2-as-ai-deals-and-chip-curbs/id1722321524?i=1000805817481",
+    "https://podcasts.apple.com/us/podcast/fastest-growing-ai-company-ever-ceo-reveals-revenue/id1023761733?i=1000799592913",
+    "https://podcasts.apple.com/us/podcast/ai-model-month-is-off-to-a-blistering-start/id1680633614?i=1000788749711",
+    "https://podcasts.apple.com/us/podcast/20vc-anthropics-%246bn-revenue-month-openai-kills-sora/id958230465?i=1000758817046",
+    "https://www.webpronews.com/sam-altman-defends-openais-1-4t-plans-reveals-13b-revenue",
+    "https://benzatine.com/news-room/sam-altman-dismisses-revenue-concerns-amid-openais-ambitious-future"
+   ],
+   "talks": 29,
+   "demand": {
+    "wanted": 7.0,
+    "third": 1607367,
+    "small": 0,
+    "videos": [
+     {
+      "title": "Sam Altman On AI Revolution, Superintelligence & Future Of Humanity | FO583 Raj Shamani",
+      "channel": "Raj Shamani",
+      "views": 5451413,
+      "subscribers": 23900000,
+      "url": "https://www.youtube.com/watch?v=TjPPIf-M6KE"
+     },
+     {
+      "title": "The reason OpenAI just shut down its latest model | BBC News",
+      "channel": "BBC News",
+      "views": 4752873,
+      "subscribers": 20400000,
+      "url": "https://www.youtube.com/watch?v=p6Dua-2c4XY"
+     },
+     {
+      "title": "AI Whistleblower: OpenAI Scandal, AI Cults, Neuralink & Our Last Chance to Stop the Tech Oligarchs",
+      "channel": "Tucker Carlson",
+      "views": 1607367,
+      "subscribers": 5830000,
+      "url": "https://www.youtube.com/watch?v=98syxABbUPk"
+     },
+     {
+      "title": "Sam Altman is panicking...",
+      "channel": "The Infographics Show",
+      "views": 1535260,
+      "subscribers": 15500000,
+      "url": "https://www.youtube.com/watch?v=7QquPaacViA"
+     },
+     {
+      "title": "OpenAI CEO on Where AI Takes Us Next",
+      "channel": "a16z",
+      "views": 1326044,
+      "subscribers": 333000,
+      "url": "https://www.youtube.com/watch?v=oXqDllZfe5g"
+     }
+    ]
+   },
+   "sites": 13,
+   "marks": {
+    "evidence": 8.0,
+    "how": 5.0,
+    "arc": 7.0,
+    "money": 8.0,
+    "fresh": 9.0,
+    "curiosity": 9.0,
+    "wanted": 7.0
+   },
+   "format": "both",
+   "score": 7.6,
+   "verdict": "It pits the world's most famous AI founder against Wall Street backers over a staggering $1.4 trillion compute gamble versus a $13 billion revenue reality.",
+   "worry": "The public clash stems from a single podcast appearance and risks feeling like rehashed tech punditry if deep data-center capital expenditures cannot be broken down."
+  },
+  {
+   "name": "Aravind Srinivas",
+   "product": "Perplexity",
+   "hook": "How did Perplexity build an $18 billion answer engine that bypassed traditional ads and forced a massive rethink of web search?",
+   "why": "Perplexity is a premier case study in successfully disrupting a legacy giant like Google with an entirely new product architecture.",
+   "urls": [
+    "https://podcasts.apple.com/us/podcast/openais-code-red-googles-deep-new-model-perplexity/id1683401861?i=1000740227285",
+    "https://pinehillsbusiness.com/business-case-study-on-perplexity-a-timeless-example-of-vision-trust-and-business-growth-strategy",
+    "https://libraryofllm.com/articles/case-study-perplexity",
+    "https://assets.nextleap.app/submissions/MarketCaseStudy_Perplexity-f00d74d8-89e5-4526-a23d-1ac4f85f4ea7.pdf",
+    "https://www.bbntimes.com/technology/aravind-srinivas-perplexity-ceo",
+    "https://www.ndtv.com/business-news/perplexity-ceo-aravind-srinivas-says-dont-talk-finances-as-company-hits-1-billion-revenue-12342094"
+   ],
+   "talks": 26,
+   "demand": {
+    "wanted": 8.4,
+    "third": 124594,
+    "small": 308373,
+    "videos": [
+     {
+      "title": "Who Kill**ed PerPlexity? The Rise & Fall? Corporate WAR | Nvidia Vs Microsoft | Arvind Srinivas |",
+      "channel": "HD Ravi - Stand by",
+      "views": 308373,
+      "subscribers": 46400,
+      "url": "https://www.youtube.com/watch?v=10c_S7qWMuk"
+     },
+     {
+      "title": "Perplexity CEO Aravind Srinivas on Crossing $1B, Perplexity Computer and an IPO | TomorrowX Summit",
+      "channel": "iConnections",
+      "views": 175973,
+      "subscribers": 677000,
+      "url": "https://www.youtube.com/watch?v=9LLpcxC_-tw"
+     },
+     {
+      "title": "Perplexity CEO: SMBs Could Drive the Next Economic Boom",
+      "channel": "Sourcery with Molly O'Shea",
+      "views": 124594,
+      "subscribers": 84100,
+      "url": "https://www.youtube.com/watch?v=1C8_n9nnx5Y"
+     },
+     {
+      "title": "Perplexity CEO Aravind Srinivas: People want to use their own local hardware",
+      "channel": "CNBC Television",
+      "views": 90115,
+      "subscribers": 3440000,
+      "url": "https://www.youtube.com/watch?v=h0M0BmlPgFY"
+     },
+     {
+      "title": "Perplexity CEO on NVIDIA and Who Wins the AI Race",
+      "channel": "Newcomer",
+      "views": 48350,
+      "subscribers": 9220,
+      "url": "https://www.youtube.com/watch?v=QpfeJskEPf0"
+     }
+    ]
+   },
+   "sites": 10,
+   "marks": {
+    "evidence": 6.0,
+    "how": 4.0,
+    "arc": 4.0,
+    "money": 8.0,
+    "fresh": 9.0,
+    "curiosity": 6.0,
+    "wanted": 8.4
+   },
+   "format": "both",
+   "score": 6.8,
+   "verdict": "Tracking Perplexity's hyperspeed sprint from zero to $1 billion ARR while claiming to burn five times less capital than OpenAI provides a crisp, contrarian milestone story.",
+   "worry": "Almost all financial milestones are unverified self-reported founder claims on stage and social media rather than audited accounts."
+  },
+  {
+   "name": "Miguel Fernandez",
+   "product": "Tupperware",
+   "hook": "Why did an iconic brand with nearly a billion dollars in debt keep selling products and surviving after its corporate collapse?",
+   "why": "Tupperware provides a stark, highly searched post-mortem of legacy business failure and lender-led asset restructuring.",
+   "urls": [
+    "https://briefbusiness.us/e/tupperware",
+    "https://news.bloomberglaw.com/bankruptcy-law/tupperware-files-bankruptcy-after-failed-turnaround-effort-1",
+    "https://alidropship.com/is-tupperware-legit",
+    "https://www.investing.com/news/stock-market-news/tupperware-brands-files-for-chapter-11-bankruptcy-3620535",
+    "https://nbcmontana.com/news/offbeat/tupperware-is-partying-like-its-1965",
+    "https://news.darden.virginia.edu/2021/11/09/tupperware-ceo-miguel-fernandez-shares-skillsets-for-executive-success"
+   ],
+   "talks": 1,
+   "demand": {
+    "wanted": 0.0,
+    "third": 0,
+    "small": 0,
+    "videos": []
+   },
+   "sites": 8,
+   "marks": {
+    "evidence": 3.0,
+    "how": 2.0,
+    "arc": 3.0,
+    "money": 3.0,
+    "fresh": 1.0,
+    "curiosity": 5.0,
+    "wanted": 0.0
+   },
+   "format": "short",
+   "score": 2.1,
+   "verdict": "Tupperware is universally recognized, but this package captures only a fleeting 2020 pandemic sales bump rather than a coherent modern turnaround or collapse.",
+   "worry": "hardly anybody watches videos about it (third best by strangers: 0 views). The sources are completely stale from 2020 and 2021, missing the subsequent bankruptcy and modern liquidation entirely."
+  }
+ ],
  "queue": [],
  "bot": "moneymachinestudio_bot",
  "tools_auto_day": "2026-12-15",
@@ -722,13 +922,11 @@
  ],
  "menu_set": true,
  "films_auto_day": "2026-12-30",
- "topics_run": 52723349763,
- "search_tries": 1,
+ "topics_run": null,
+ "search_tries": 99,
  "search_next": "2026-12-30T12:41:04Z",
  "archive_day": "2026-12-30",
  "awaiting": "suggest",
  "stories_day": "2026-12-26",
- "stories_failed": 0,
- "no_story_days": 1,
- "topics_auto": true
+ "stories_failed": 0
 }

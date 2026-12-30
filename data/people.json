@@ -221,6 +221,28 @@
      "reason": "put aside on 30 Dec 2026: hardly anybody watches videos about this subject (measured on YouTube); the research is kept"
     }
    }
+  },
+  {
+   "key": "sam-altman",
+   "name": "Sam Altman",
+   "aliases": [],
+   "products": [
+    "OpenAI"
+   ],
+   "attempts": {
+    "openai": {
+     "status": "in_progress",
+     "day": "2026-12-30",
+     "urls": [
+      "https://benzatine.com/news-room/sam-altman-dismisses-revenue-concerns-amid-openais-ambitious-future",
+      "https://podcasts.apple.com/us/podcast/20vc-anthropics-%246bn-revenue-month-openai-kills-sora/id958230465?i=1000758817046",
+      "https://podcasts.apple.com/us/podcast/ai-model-month-is-off-to-a-blistering-start/id1680633614?i=1000788749711",
+      "https://podcasts.apple.com/us/podcast/fastest-growing-ai-company-ever-ceo-reveals-revenue/id1023761733?i=1000799592913",
+      "https://podcasts.apple.com/us/podcast/google-releases-medgemma-2-as-ai-deals-and-chip-curbs/id1722321524?i=1000805817481",
+      "https://www.webpronews.com/sam-altman-defends-openais-1-4t-plans-reveals-13b-revenue"
+     ]
+    }
+   }
   }
  ]
 }
