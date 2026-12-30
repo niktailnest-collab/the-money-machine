@@ -691,6 +691,38 @@
     "retention": [],
     "updated": "2026-12-27"
    }
+  },
+  {
+   "slug": "chatprd",
+   "kind": "long",
+   "title": "Why One Founder With 50,000 Users Killed Free Trials",
+   "subject": "Claire Vo",
+   "made": "2026-12-30",
+   "youtube_id": null,
+   "recipe": {
+    "structure": "Opens on the costly fraud leak, then traces how a solo side ",
+    "voice_of_story": "narrator",
+    "look": "one_place_one_light",
+    "chapter_style": "statement",
+    "music": "one_score"
+   },
+   "features": {
+    "call_share": 0.0,
+    "narrator_share": 1.0,
+    "chapters": 8,
+    "lines": 139,
+    "has_recap": true,
+    "cast": []
+   },
+   "results": {},
+   "thumb": {
+    "layout": null,
+    "emotion": null,
+    "text": null,
+    "light": null,
+    "accent": null
+   },
+   "playbook_rules": []
   }
  ],
  "lessons": []
