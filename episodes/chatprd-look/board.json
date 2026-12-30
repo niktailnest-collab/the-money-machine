@@ -172,5 +172,245 @@
    "style": "Tactile cinematic studio photography with rich burgundy velvet, glowing brass fixtures, and crisp directional spotlight, capturing physical mechanical props and crystal glass with vibrant amber highlights."
   }
  ],
- "left": []
+ "left": [],
+ "film": {
+  "A01": [
+   {
+    "on": "",
+    "see": "Macro view of a heavy brass manifold pipe rested on deep burgundy velvet. Rough copper bypass tubes are crudely clamped into its side, leaking glowing amber liquid that catches a tight directional spotlight against dark shadows.",
+    "move": "Amber liquid drips steadily from the spliced copper joints onto velvet"
+   }
+  ],
+  "A06": [
+   {
+    "on": "",
+    "see": "Close-up shot of a brass mechanical token-dispensing mechanism mounted on dark mahogany. Polished brass tokens click down a glass chute under a sharp spotlight, spilling into a small brass tray resting on burgundy velvet.",
+    "move": ""
+   }
+  ],
+  "A09": [
+   {
+    "on": "",
+    "see": "Medium shot of an intricate glass pipe system wrapped in polished brass collar valves. Amber fluid flows through the main pipe, while a mechanical side-relay diverts part of the glowing stream into a brass overflow sink.",
+    "move": ""
+   }
+  ],
+  "A13": [
+   {
+    "on": "",
+    "see": "Close-up of a heavy brass shutoff valve being turned hard by a hand wearing a dark sleeve. The brass wheel tightly pinches a thin copper tube flat against a dark velvet backdrop illuminated by an intense warm spotlight.",
+    "move": ""
+   }
+  ],
+  "B01": [
+   {
+    "on": "",
+    "see": "Cinematic studio shot of a single cut-crystal wine glass resting on plush burgundy velvet. The glass is half-filled with clear amber-red liquid, highlighted by a narrow directional beam that casts glowing patterns on brass fixtures behind.",
+    "move": ""
+   }
+  ],
+  "B06": [
+   {
+    "on": "",
+    "see": "A row of three polished brass executive desk plaques mounted on dark mahogany framing. Each plaque is blank but intricately bordered, catching golden light highlights, set against a background of dark burgundy velvet curtains.",
+    "move": ""
+   }
+  ],
+  "B09": [
+   {
+    "on": "",
+    "see": "A physical four-square grid constructed from heavy polished brass bars laid over deep burgundy velvet. Small cut-crystal tokens sit sorted within three of the quadrants under a focused overhead spotlight.",
+    "move": ""
+   },
+   {
+    "on": "Eisenhower box",
+    "see": "Close-up on the fourth empty quadrant of the brass grid on burgundy velvet, where a single crystal token is placed into position by hand under a narrow, warm spotlight.",
+    "move": ""
+   }
+  ],
+  "B12": [
+   {
+    "on": "",
+    "see": "A detailed view of a vintage brass balance scale resting on velvet. On one pan sits a heavy iron weight, while on the opposing pan rests a single slim gold coin, perfectly balancing the beam under a sharp directional spotlight.",
+    "move": ""
+   }
+  ],
+  "B18": [
+   {
+    "on": "",
+    "see": "A wooden desk split by shadow: on the left side, an ornate brass ledger stand with a closed leather book; on the right side, a compact ticking brass mechanical device glowing under a soft amber spotlight.",
+    "move": ""
+   }
+  ],
+  "C01": [
+   {
+    "on": "",
+    "see": "A desktop tear-off calendar on burgundy velvet next to an antique brass mantle clock. A tall, disheveled stack of peeled paper sheets sits beside it, lit by a single crisp directional spotlight in a darkened room.",
+    "move": ""
+   }
+  ],
+  "C06": [
+   {
+    "on": "",
+    "see": "Studio shot of a heavy brass-and-iron lever mechanism resting on burgundy velvet. The lever has pressed a heavy iron plate down onto a chaotic stack of papers, flattening them neatly beneath a glowing amber light.",
+    "move": "Heavy iron lever swings upward smoothly"
+   }
+  ],
+  "C08": [
+   {
+    "on": "",
+    "see": "A compact polished brass switchboard unit resting on dark velvet. Clean copper cables plug neatly into glowing vacuum tube sockets, bypassing a massive tangled pile of unused wires sitting in the deep shadow behind.",
+    "move": ""
+   }
+  ],
+  "C11": [
+   {
+    "on": "",
+    "see": "An antique brass pneumatic message receiver mounted on mahogany. A rolled paper capsule drops into a velvet-lined brass tray, lit by a warm spotlight that catches golden highlights on the brass trim.",
+    "move": ""
+   }
+  ],
+  "C15": [
+   {
+    "on": "",
+    "see": "Macro close-up of a five-digit brass tally counter on burgundy velvet. The mechanical number drums display high figures, their polished brass edges reflecting a sharp directional spotlight.",
+    "move": ""
+   }
+  ],
+  "C19": [
+   {
+    "on": "",
+    "see": "A heavy brass door latch sliding into its housing, locking a dark velvet-lined entry gate. In the foreground, empty brass turnstile arms sit still under a dim directional beam.",
+    "move": ""
+   }
+  ],
+  "D01": [
+   {
+    "on": "",
+    "see": "A complex brass key maze laid flat on velvet, with dozens of intricate paths blocked off, leaving a single smooth polished brass keyway illuminated by a narrow spotlight.",
+    "move": ""
+   }
+  ],
+  "D03": [
+   {
+    "on": "",
+    "see": "A vertical glass tube filled with clear liquid and fitted with brass measurement rings. A heavy polished brass indicator float drops rapidly down the column under a stark directional beam.",
+    "move": "Brass float drops rapidly down the liquid column"
+   }
+  ],
+  "D08": [
+   {
+    "on": "",
+    "see": "Close-up of an antique brass pocket watch resting on burgundy velvet. Its brass hour indicators are physically sliding inward toward the center, narrowing the space around the ticking hands under spotlight.",
+    "move": ""
+   }
+  ],
+  "D10": [
+   {
+    "on": "",
+    "see": "A vintage brass microphone stand on a dark velvet stage spotlighted from above. A simple metallic conference badge hangs from the stand's neck, catching vibrant amber highlights.",
+    "move": ""
+   }
+  ],
+  "D13": [
+   {
+    "on": "",
+    "see": "Hands packing executive brass desk accessories into a dark leather trunk on burgundy velvet, leaving behind only a single slim brass-bound journal under a hard directional light.",
+    "move": ""
+   }
+  ],
+  "E01": [
+   {
+    "on": "",
+    "see": "A grand mahogany conference table with a single high-backed leather chair placed at the head, lit by a tight overhead spotlight while surrounding chairs sit empty in dark velvet shadows.",
+    "move": ""
+   }
+  ],
+  "E04": [
+   {
+    "on": "",
+    "see": "Close-up of an industrial brass alarm bell mounted on a burgundy velvet wall panel. A mechanical brass striker vibrates rapidly against the metal bell under an intense spotlight.",
+    "move": "Brass striker vibrates rapidly against the bell"
+   }
+  ],
+  "E06": [
+   {
+    "on": "",
+    "see": "Two high-backed chairs positioned side-by-side at a dark mahogany workbench. A single shared brass lamp casts a focused oval of light across the dual workspaces.",
+    "move": ""
+   }
+  ],
+  "E10": [
+   {
+    "on": "",
+    "see": "A hand dropping a sealed cream-colored heavy paper envelope with a brass wax seal into the slot of an ornate brass drop box resting on burgundy velvet.",
+    "move": ""
+   }
+  ],
+  "F01": [
+   {
+    "on": "",
+    "see": "A large round wooden table with one central leather chair surrounded by nineteen small brass clockwork devices, each ticking in unison under a wide directional spotlight.",
+    "move": ""
+   }
+  ],
+  "F06": [
+   {
+    "on": "",
+    "see": "A brass clockwork card indexer mounted inside a glass and brass frame on dark velvet. The internal mechanical arm automatically flips calendar index cards under a bright amber spotlight.",
+    "move": "Clockwork mechanism flips an index card forward"
+   }
+  ],
+  "F08": [
+   {
+    "on": "",
+    "see": "Mechanical brass sorting levers mounted over velvet, rapidly directing incoming paper slips into two polished brass collection bins under a sharp spotlight.",
+    "move": ""
+   }
+  ],
+  "F14": [
+   {
+    "on": "",
+    "see": "A brass dual-chute sorting tray on burgundy velvet. Unsorted envelopes enter from the top; brass mechanical gates route select letters into a leather box while dropping others into a brass waste bin.",
+    "move": ""
+   }
+  ],
+  "F20": [
+   {
+    "on": "",
+    "see": "A massive, untidy stack of parchment documents placed next to a tiny, perfectly bound brass-and-leather pocket booklet resting on dark velvet under a single bright beam.",
+    "move": ""
+   }
+  ],
+  "G01": [
+   {
+    "on": "",
+    "see": "An old-fashioned brass megaphone resting sideways on dark burgundy velvet. The wide horn is pointed into shadow while a single cold spotlight illuminates its polished metal surface.",
+    "move": ""
+   }
+  ],
+  "G05": [
+   {
+    "on": "",
+    "see": "A large polished brass acoustic speaker horn mounted on a dark mahogany base. Warm golden light radiates outward from inside the bell of the horn onto burgundy velvet.",
+    "move": ""
+   }
+  ],
+  "G12": [
+   {
+    "on": "",
+    "see": "A modular brass component cartridge being inserted smoothly into a slot on a complex brass control panel resting on dark velvet under a sharp spot.",
+    "move": ""
+   }
+  ],
+  "G18": [
+   {
+    "on": "",
+    "see": "A heavy brass key resting inside an open velvet-lined wooden box, illuminated by a warm spotlight with glowing amber highlights on the key's bow.",
+    "move": ""
+   }
+  ]
+ },
+ "film_said": "b7c92b969f",
+ "film_style": "Tactile cinematic studio photography with rich burgundy velvet, glowing brass fixtures, and crisp directional spotlight, capturing physical mechanical props and crystal glass with vibrant amber highlights."
 }
