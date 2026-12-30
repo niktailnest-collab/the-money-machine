@@ -647,7 +647,8 @@
     "2026-12-29T21:04:54Z doc_write",
     "2026-12-29T21:33:58Z waiting_retry",
     "2026-12-30T00:21:24Z doc_write",
-    "2026-12-30T00:31:47Z waiting_retry"
+    "2026-12-30T00:31:47Z waiting_retry",
+    "2026-12-30T06:32:31Z doc_write"
    ],
    "topic_urls": [
     "https://www.owler.com/company/zmjinc",
@@ -657,18 +658,16 @@
     "Katie Schwartz posted on the topic",
     "Zain Javaid, Ghost"
    ],
-   "step": "waiting_retry",
-   "since": "2026-12-30T00:31:47Z",
-   "run": null,
+   "step": "doc_write",
+   "since": "2026-12-30T06:32:31Z",
+   "run": 52695471234,
    "waiting": null,
    "notes": "",
    "look": "story",
    "fails": 0,
    "script_since": "2026-12-29T21:33:58Z",
    "quota_waits": 2,
-   "quota_told": true,
-   "retry_at": "2026-12-30T06:31:49.438322Z",
-   "retry_step": "doc_write"
+   "quota_told": true
   }
  },
  "offset": 49724905,
