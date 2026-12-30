@@ -10,6 +10,10 @@ measured: over 59.5 seconds it is written shorter.
   No graphics card needed.
 Nothing goes up without his Approve; Approve uploads and publishes (he confirmed this on 26 Dec 2026).
 
+**Since 30 Dec 2026:** a Short is cut from upright pictures painted for its own lines, a new one about every two seconds (`studio/board.py` orders them, `reel/camera.py` moves
+through them), with two or three big words at a time that follow the voice, and nothing else written on the picture. The first line must stop a stranger (7 of 10) or the Short is
+written again. When too few pictures were painted it is drawn the old way.
+
 ## Before that (20 Dec 2026, drawn films)
 
 **Now:** each film gets ONE Short with its OWN ~45-second script, written for people who never saw the film
