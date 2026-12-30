@@ -4,7 +4,7 @@
  "product": "ChatPRD",
  "product_url": "https://www.chatprd.ai/",
  "home": "https://www.chatprd.ai/",
- "title": "Why One Founder With 50,000 Users Killed Free Trials",
+ "title": "She Just Wanted Wine Money. Then 50,000 People Showed Up",
  "question": "How does one full-time founder run a fifty-thousand-user AI business, and what breaks when every bill lands on her?",
  "promise": "A plain look at how Claire Vo built ChatPRD with zero venture capital, AI agents handling most support, and a tiny fractional team. It also follows the tens of thousands of dollars lost to free-trial fraud and what remains unknown about the business.",
  "approach": "Opens on the costly fraud leak, then traces how a solo side project grew.",
@@ -1776,182 +1776,197 @@
   }
  ],
  "short": {
-  "hook": "She Built a 50,000-User AI Tool for Wine Money",
-  "idea": "How Claire Vo turned a late-2023 experiment aimed at wine money into a profitable, 50,000-user AI tool with one full-time employee.",
-  "approach": "Tracing her tiny goal to its surprising business result.",
+  "hook": "Scammers Sold Her Free Trial Until She Killed It",
+  "idea": "Scammers abused ChatPRD's free trial in bulk and ran nonstop automated usage until solo founder Claire Vo killed free trials entirely.",
+  "approach": "Tracing how scammers hijacked one founder's free trial.",
   "lines": [
    {
     "id": "S01",
-    "say": "Claire Vo didn't expect ChatPRD to become a real product. She said she just wanted to learn, and buy one glass of wine a week.",
-    "act": "dry, understated",
+    "say": "She offered a free trial. Scammers started selling it themselves.",
+    "act": "dry, straight in",
     "facts": [
-     "C022",
-     "C098"
+     "C254"
     ],
     "show": {
      "do": "desk"
     },
-    "checked": "3da5ae322e"
+    "checked": "eb6d242205"
    },
    {
     "id": "S02",
-    "say": "In late twenty twenty-three, she built the AI tool to draft planning documents, copying her busy day jobs.",
-    "act": "conversational, brisk",
+    "say": "Claire Vo is ChatPRD's solo founder. Her AI drafts plans for software teams.",
+    "act": "plain, brisk",
     "facts": [
-     "C022",
-     "C096",
-     "C104",
-     "C253"
+     "C253",
+     "C096"
     ],
     "show": {
      "do": "desk"
     },
-    "checked": "cd9a4ccf1d"
+    "checked": "37dce3b941"
    },
    {
     "id": "S03",
-    "say": "Zero outside investors.",
-    "act": "flat, short pause after",
+    "say": "No investors. Over fifty thousand people used it by May twenty twenty-six.",
+    "act": "matter-of-fact, steady",
     "facts": [
      "C076",
-     "C078"
-    ],
-    "show": {
-     "do": "desk"
-    },
-    "checked": "bee72db00f"
-   },
-   {
-    "id": "S04",
-    "say": "She says she worked every day, every weekend, and every holiday for eighteen months.",
-    "act": "slower, weighty",
-    "facts": [
-     "C100"
-    ],
-    "show": {
-     "do": "desk"
-    },
-    "checked": "f0c2a8ff63"
-   },
-   {
-    "id": "S05",
-    "say": "Customer demand kept growing until she went full-time.",
-    "act": "brighter, picking up",
-    "facts": [
-     "C102"
-    ],
-    "show": {
-     "do": "desk"
-    },
-    "checked": "140d3c95a5"
-   },
-   {
-    "id": "S06",
-    "say": "By May twenty twenty-six, she said she was the only full-time employee, with a tiny part-time team.",
-    "act": "measured, wry",
-    "facts": [
-     "C091"
-    ],
-    "show": {
-     "do": "desk"
-    },
-    "checked": "77ed7e10ca"
-   },
-   {
-    "id": "S07",
-    "say": "AI handles roughly seventy to eighty percent of support messages, she says.",
-    "act": "matter-of-fact",
-    "facts": [
-     "C093"
-    ],
-    "show": {
-     "do": "desk"
-    },
-    "checked": "357a653654"
-   },
-   {
-    "id": "S08",
-    "say": "Every day, she figures she talks to AI twenty times more than any single teammate.",
-    "act": "amused, light",
-    "facts": [
-     "C092"
-    ],
-    "show": {
-     "do": "desk"
-    },
-    "checked": "e14f2aa3fe"
-   },
-   {
-    "id": "S09",
-    "say": "That month, she said it had over fifty thousand users.",
-    "act": "even, landing the scale",
-    "facts": [
+     "C078",
      "C095"
     ],
     "show": {
      "do": "desk"
     },
-    "checked": "cf8e63ae8e"
+    "checked": "ea3c5ca8fb"
    },
    {
-    "id": "S10",
-    "say": "She says it stays profitable. Not bad for wine money.",
-    "act": "deadpan, warm close",
+    "id": "S04",
+    "say": "Behind the scenes, scammers moved in.",
+    "act": "quieter, dropping in",
     "facts": [
-     "C077",
-     "C098"
+     "C254"
     ],
     "show": {
      "do": "desk"
     },
-    "checked": "6906de74d2"
+    "checked": "ad4decc9f4"
+   },
+   {
+    "id": "S05",
+    "say": "They opened endless free trials and resold her discount codes.",
+    "act": "taut, quick",
+    "facts": [
+     "C254"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "9220d8985d"
+   },
+   {
+    "id": "S06",
+    "say": "They slipped outside work through her app with middleman tools.",
+    "act": "wry, picking up pace",
+    "facts": [
+     "C254"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "30ce30ba27"
+   },
+   {
+    "id": "S07",
+    "say": "One plugged in a program running nonstop.",
+    "act": "incredulous, clipped",
+    "facts": [
+     "C254"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "93a25b22cb"
+   },
+   {
+    "id": "S08",
+    "say": "Every AI reply costs her money.",
+    "act": "flat, deliberate",
+    "facts": [
+     "C252"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "aa9179f538"
+   },
+   {
+    "id": "S09",
+    "say": "She said a year of it cost tens of thousands.",
+    "act": "grave, slower",
+    "facts": [
+     "C252"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "def10ede47"
+   },
+   {
+    "id": "S10",
+    "say": "So in twenty twenty-six, she killed free trials for good.",
+    "act": "firm, decisive",
+    "facts": [
+     "C255"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "9442049f06"
+   },
+   {
+    "id": "S11",
+    "say": "To stop them selling it, she stopped giving it away.",
+    "act": "cool, final beat",
+    "facts": [
+     "C254",
+     "C255"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "e75f5d83fb"
    }
   ],
   "stranger": {
    "ok": false,
-   "score": 7.5,
+   "score": 6.6,
    "scores": {
-    "clear": 8.0,
-    "complete": 7.0,
-    "worth": 7.0,
-    "told": 8.0
+    "clear": 6.0,
+    "complete": 8.0,
+    "worth": 6.0,
+    "told": 6.0,
+    "stop": 7.0
    },
    "problems": [
-    "it holds something back: How much revenue or profit the business actually makes, even though the story opens and closes on the 'wine money' hook.",
-    "not explained: What 'PRD' in ChatPRD stands for; What 'copying her busy day jobs' actually looked like in practice; How she attracted 50,000 users with zero investors and a tiny team",
-    "what would help most: Briefly explain what a PRD is in plain terms and include a real pricing or revenue number to pay off the 'wine money' comparison."
+    "clear only 6 of 10",
+    "worth only 6 of 10",
+    "told only 6 of 10",
+    "not explained: slipped outside work through her app with middleman tools; how free trials gave them discount codes to resell",
+    "he would swipe away at: They slipped outside work through her app with middleman tools.",
+    "what would help most: Rewrite 'slipped outside work through her app with middleman tools' in plain English to explain how they actually hooked outside apps or users into her AI."
    ],
-   "learned": "One full-time founder can support over 50,000 users profitably by letting AI handle 70 to 80 percent of customer support messages.",
+   "learned": "Scammers can hijack free AI trials to run automated, outside workloads on the founder's dime because every AI reply costs the creator money.",
    "by": "gemini:gemini-4-hydrogen"
   }
  },
  "thumbs": [
   {
-   "words": "SHE PAID | THEIR BILL",
+   "words": "STOLEN | AI",
    "show": {
     "do": "desk"
    },
-   "why": "Names the fraud leak in four plain words without repeating the free-trial title."
+   "why": "High drama founder face with clear visual conflict and glowing physical sparks."
   },
   {
-   "words": "ZERO | INVESTOR MONEY",
+   "words": "DRAINED | DRY",
    "show": {
     "do": "desk"
    },
-   "why": "Adds the bootstrapped stake none of the titles mention, making one founder's loss hit harder."
+   "why": "Unusual, unforgettable visual metaphor that immediately explains the parasite scam."
   },
   {
-   "words": "18 MONTHS | OF WEEKENDS",
+   "words": "SHUT | DOWN",
    "show": {
     "do": "desk"
    },
-   "why": "Shows the hidden time cost behind the app before strangers started draining her tab."
+   "why": "Minimalist, punchy, high-contrast imagery with instant visual finality."
   }
  ],
  "other_titles": [
-  "Why One Founder With 50,000 Users Killed Free Trials",
-  "She Wanted Wine Money. Fraud Cost Her Tens of Thousands.",
-  "Almost a Million Chats. Just One Full-Time Employee."
+  "She Just Wanted Wine Money. Then 50,000 People Showed Up",
+  "Strangers Hooked Into Her App and Left Her With the Bill",
+  "She Talks to AI 20 Times More Than Her Own Team",
+  "50,000 Users and Still Only One Full-Time Employee"
  ],
  "sources": [
   "https://podcasts.apple.com/us/podcast/how-i-fight-token-fraud-as-a-solo-founder/id1809663079",
@@ -1969,5 +1984,30 @@
   "https://www.clairevo.com"
  ],
  "playbook_rules": [],
- "written": "2026-12-28"
+ "written": "2026-12-30",
+ "open": "Claire Vo grew ChatPRD past 50,000 users as its only full-time worker, with no investors. When fraud drained tens of thousands, she made a drastic choice.",
+ "about": "Claire Vo built ChatPRD in 2023 as an experiment to manage busy executive jobs, including at LaunchDarkly. Working every weekend and holiday for eighteen months, she grew it past 50,000 users and nearly one million chats with no venture capital. She remained the only full-time employee, relying on part-time help and AI agents like Polly and Codex for calendar briefs, publishing, and most support tickets. Beyond a simple ChatPRD review, the documentary covers the full story behind Claire Vo and ChatPRD, from a login change that made signups look broken to the free trial abuse that cost tens of thousands of dollars, while noting which financial numbers remain private.",
+ "tags": [
+  "chatprd",
+  "chat prd",
+  "claire vo",
+  "clairevo",
+  "chatprd review",
+  "free trial abuse",
+  "token fraud",
+  "solo founder",
+  "ai agents",
+  "product management",
+  "ai for product managers",
+  "lennys podcast",
+  "openclaw",
+  "how i ai",
+  "launchdarkly",
+  "bootstrapped ai"
+ ],
+ "hashtags": [
+  "#ChatPRD",
+  "#ClaireVo",
+  "#SoloFounder"
+ ]
 }

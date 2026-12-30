@@ -1,0 +1,26 @@
+{
+ "problems": [],
+ "judge": null,
+ "short": {
+  "ok": false,
+  "score": 6.6,
+  "scores": {
+   "clear": 6.0,
+   "complete": 8.0,
+   "worth": 6.0,
+   "told": 6.0,
+   "stop": 7.0
+  },
+  "problems": [
+   "clear only 6 of 10",
+   "worth only 6 of 10",
+   "told only 6 of 10",
+   "not explained: slipped outside work through her app with middleman tools; how free trials gave them discount codes to resell",
+   "he would swipe away at: They slipped outside work through her app with middleman tools.",
+   "what would help most: Rewrite 'slipped outside work through her app with middleman tools' in plain English to explain how they actually hooked outside apps or users into her AI."
+  ],
+  "learned": "Scammers can hijack free AI trials to run automated, outside workloads on the founder's dime because every AI reply costs the creator money.",
+  "by": "gemini:gemini-4-hydrogen"
+ },
+ "words": 1482
+}
