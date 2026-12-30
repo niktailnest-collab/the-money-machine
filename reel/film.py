@@ -114,6 +114,36 @@ def filmed(S, pics, out, tall):
                 s["a"].update(frames=["file://" + x for x in f], rate=camera.FPS, z=[1.0, 1.0])
                 n += 1
     print(f"[film] the camera moves through {n} of {len(todo)} painted pictures")
+    if not tall and len(todo) >= BACKDROPS:
+        behind(S, pics, out)
+
+
+BACKDROPS = 12
+
+
+def behind(S, pics, out):
+    """In a film with many painted pictures the drawn figures and pages stand before the nearest one of them, dark and out of focus: one world instead of white
+    slides between film stills (seen on the first try-out, 30 Dec 2026)."""
+    from PIL import Image, ImageEnhance, ImageFilter
+    own = [s for s in S if s["do"] == "clip" and s["a"].get("pure") and (s["a"].get("still") or s["a"].get("clip"))]
+    made = {}
+    for s in S:
+        if s["do"] == "clip" or not own:
+            continue
+        near = min(own, key=lambda x: (abs(x["t0"] - s["t0"]) - (.5 if x["t0"] < s["t0"] else 0)))
+        i = near["a"].get("still") or near["a"]["clip"]
+        if i not in made:
+            src, f = os.path.join(pics, "scenes", i + ".png"), os.path.join(out, "frames", f"back_{i}.jpg")
+            if not os.path.exists(src):
+                made[i] = ""
+                continue
+            os.makedirs(os.path.dirname(f), exist_ok=True)
+            im = Image.open(src).convert("RGB").resize((640, 360)).filter(ImageFilter.GaussianBlur(15))
+            lum = sum(im.convert("L").resize((16, 9)).getdata()) / 144
+            ImageEnhance.Brightness(ImageEnhance.Color(im).enhance(1.15)).enhance(min(.62, 34 / max(lum, 1))).save(f, quality=92)
+            made[i] = "file://" + f
+        if made[i]:
+            s.update(back=made[i], mode="dark")
 
 
 def figured(ws):

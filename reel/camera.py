@@ -12,6 +12,10 @@ HIT = (0.0, 0.0, .24, 0.0)  # the turn of the story: a hard push
 
 
 def shot(src, depth, out, seconds, kind=0, tall=False, crop=None, hit=False, side=.017):
+    N = max(2, int(round(seconds * FPS)) + 2)
+    had = [os.path.join(out, f"{i:04d}.jpg") for i in range(N)]
+    if os.path.exists(os.path.join(out, f"done_{N}")):  # (the film is laid out up to three times: once is enough)
+        return had
     try:
         import cv2
         import numpy as np
@@ -38,7 +42,6 @@ def shot(src, depth, out, seconds, kind=0, tall=False, crop=None, hit=False, sid
     n = max(3, W // 130) | 1  # (edges of near things reach a little outwards and are soft: no torn outlines)
     dp = cv2.GaussianBlur(cv2.dilate(dp, np.ones((n, n), "u1")), (0, 0), W / 150)
     sx, sy, z1, z0 = HIT if hit else MOVES[kind % len(MOVES)]
-    N = max(2, int(round(seconds * FPS)) + 2)
     gy, gx = np.mgrid[0:H, 0:W].astype("f4")
     cx, cy = W * (.5 + .1 * sx), H * (.46 if tall else .48)
     os.makedirs(out, exist_ok=True)
@@ -53,4 +56,5 @@ def shot(src, depth, out, seconds, kind=0, tall=False, crop=None, hit=False, sid
         f = os.path.join(out, f"{i:04d}.jpg")
         cv2.imwrite(f, cv2.remap(im, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT), [cv2.IMWRITE_JPEG_QUALITY, 90])
         files.append(f)
+    open(os.path.join(out, f"done_{N}"), "w").close()
     return files

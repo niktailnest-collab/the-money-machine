@@ -1,0 +1,385 @@
+{
+ "said": "5a729d56af",
+ "idea": "",
+ "by": "ai",
+ "ruled": [],
+ "world": {
+  "accent": "#b512de",
+  "accent2": "#50b620",
+  "texture": "dots",
+  "motif": "handles",
+  "radius": 8,
+  "ground": "rose",
+  "light": {
+   "bg": "#f1e7e6",
+   "bg2": "#fffaf9",
+   "ink": "#191714",
+   "dim": "#756f65",
+   "line": "rgba(20,20,24,.13)",
+   "card": "#ffffff"
+  },
+  "dark": {
+   "bg": "#160e10",
+   "bg2": "#2e2023",
+   "ink": "#f5f2ec",
+   "dim": "#a09a90",
+   "line": "rgba(255,255,255,.15)",
+   "card": "#281d1f"
+  }
+ },
+ "score": {
+  "A": "reckon",
+  "B": "low",
+  "C": "lift",
+  "D": "low",
+  "E": "reckon",
+  "F": "lift",
+  "G": "lift",
+  "H": "reckon"
+ },
+ "lines": {
+  "S01": [
+   {
+    "do": "clip",
+    "a": {
+     "still": "s3ded49cfb5",
+     "z": [
+      1.02,
+      1.17
+     ],
+     "origin": "50% 38%",
+     "pure": 1
+    },
+    "mode": "dark",
+    "enter": "cut"
+   },
+   {
+    "do": "clip",
+    "a": {
+     "still": "sf2ec69f49a",
+     "z": [
+      1.2,
+      1.04
+     ],
+     "origin": "50% 45%",
+     "pure": 1
+    },
+    "mode": "dark",
+    "enter": "cut",
+    "on": "selling it themselves"
+   }
+  ],
+  "S02": [
+   {
+    "do": "clip",
+    "a": {
+     "still": "s45facd7b5a",
+     "z": [
+      1.06,
+      1.2
+     ],
+     "origin": "30% 40%",
+     "pure": 1
+    },
+    "mode": "dark",
+    "enter": "cut"
+   },
+   {
+    "do": "clip",
+    "a": {
+     "still": "s3dbe5f07d3",
+     "z": [
+      1.18,
+      1.05
+     ],
+     "origin": "70% 42%",
+     "pure": 1
+    },
+    "mode": "dark",
+    "enter": "cut",
+    "on": "plans for software"
+   }
+  ],
+  "S03": [
+   {
+    "do": "clip",
+    "a": {
+     "still": "scb07358eda",
+     "z": [
+      1.03,
+      1.14
+     ],
+     "origin": "50% 60%",
+     "pure": 1
+    },
+    "mode": "dark",
+    "enter": "cut"
+   },
+   {
+    "do": "clip",
+    "a": {
+     "still": "sfe9a817126",
+     "z": [
+      1.02,
+      1.17
+     ],
+     "origin": "50% 38%",
+     "pure": 1,
+     "big": "50,000"
+    },
+    "mode": "dark",
+    "enter": "cut",
+    "on": "fifty thousand people"
+   }
+  ],
+  "S04": [
+   {
+    "do": "clip",
+    "a": {
+     "still": "sdbc328adb1",
+     "z": [
+      1.2,
+      1.04
+     ],
+     "origin": "50% 45%",
+     "pure": 1
+    },
+    "mode": "dark",
+    "enter": "cut"
+   },
+   {
+    "do": "clip",
+    "a": {
+     "still": "sf19b169d35",
+     "z": [
+      1.06,
+      1.2
+     ],
+     "origin": "30% 40%",
+     "pure": 1
+    },
+    "mode": "dark",
+    "enter": "cut",
+    "on": "scammers moved in"
+   }
+  ],
+  "S05": [
+   {
+    "do": "clip",
+    "a": {
+     "still": "sc803753a5e",
+     "z": [
+      1.18,
+      1.05
+     ],
+     "origin": "70% 42%",
+     "pure": 1
+    },
+    "mode": "dark",
+    "enter": "cut"
+   },
+   {
+    "do": "clip",
+    "a": {
+     "still": "s731a121d48",
+     "z": [
+      1.03,
+      1.14
+     ],
+     "origin": "50% 60%",
+     "pure": 1
+    },
+    "mode": "dark",
+    "enter": "cut",
+    "on": "resold her discount"
+   }
+  ],
+  "S06": [
+   {
+    "do": "clip",
+    "a": {
+     "still": "s9e928bc442",
+     "z": [
+      1.02,
+      1.17
+     ],
+     "origin": "50% 38%",
+     "pure": 1
+    },
+    "mode": "dark",
+    "enter": "cut"
+   },
+   {
+    "do": "clip",
+    "a": {
+     "still": "s63a6b7f6ee",
+     "z": [
+      1.2,
+      1.04
+     ],
+     "origin": "50% 45%",
+     "pure": 1
+    },
+    "mode": "dark",
+    "enter": "cut",
+    "on": "with middleman tools"
+   }
+  ],
+  "S07": [
+   {
+    "do": "clip",
+    "a": {
+     "still": "sf384c9e4db",
+     "z": [
+      1.06,
+      1.2
+     ],
+     "origin": "30% 40%",
+     "pure": 1
+    },
+    "mode": "dark",
+    "enter": "cut"
+   },
+   {
+    "do": "clip",
+    "a": {
+     "still": "s929d325c86",
+     "z": [
+      1.18,
+      1.05
+     ],
+     "origin": "70% 42%",
+     "pure": 1
+    },
+    "mode": "dark",
+    "enter": "cut",
+    "on": "running nonstop"
+   }
+  ],
+  "S08": [
+   {
+    "do": "clip",
+    "a": {
+     "still": "sd47dbf3968",
+     "z": [
+      1.03,
+      1.14
+     ],
+     "origin": "50% 60%",
+     "pure": 1
+    },
+    "mode": "dark",
+    "enter": "cut"
+   },
+   {
+    "do": "clip",
+    "a": {
+     "still": "s265aac8960",
+     "z": [
+      1.02,
+      1.17
+     ],
+     "origin": "50% 38%",
+     "pure": 1
+    },
+    "mode": "dark",
+    "enter": "cut",
+    "on": "costs her money"
+   }
+  ],
+  "S09": [
+   {
+    "do": "clip",
+    "a": {
+     "still": "s968d31b3fc",
+     "z": [
+      1.2,
+      1.04
+     ],
+     "origin": "50% 45%",
+     "pure": 1
+    },
+    "mode": "dark",
+    "enter": "cut"
+   },
+   {
+    "do": "clip",
+    "a": {
+     "still": "se80b0cc1b1",
+     "z": [
+      1.06,
+      1.2
+     ],
+     "origin": "30% 40%",
+     "pure": 1
+    },
+    "mode": "dark",
+    "enter": "cut",
+    "on": "tens of thousands"
+   }
+  ],
+  "S10": [
+   {
+    "do": "clip",
+    "a": {
+     "still": "se397b244e2",
+     "z": [
+      1.18,
+      1.05
+     ],
+     "origin": "70% 42%",
+     "pure": 1
+    },
+    "mode": "dark",
+    "enter": "cut"
+   },
+   {
+    "do": "clip",
+    "a": {
+     "still": "s505952d221",
+     "z": [
+      1.03,
+      1.14
+     ],
+     "origin": "50% 60%",
+     "pure": 1,
+     "hit": 1
+    },
+    "mode": "dark",
+    "enter": "zoom",
+    "on": "for good"
+   }
+  ],
+  "S11": [
+   {
+    "do": "clip",
+    "a": {
+     "still": "sb34e230f84",
+     "z": [
+      1.02,
+      1.17
+     ],
+     "origin": "50% 38%",
+     "pure": 1
+    },
+    "mode": "dark",
+    "enter": "cut"
+   },
+   {
+    "do": "clip",
+    "a": {
+     "still": "s64c5508f93",
+     "z": [
+      1.2,
+      1.04
+     ],
+     "origin": "50% 45%",
+     "pure": 1
+    },
+    "mode": "dark",
+    "enter": "cut",
+    "on": "giving it away"
+   }
+  ]
+ }
+}

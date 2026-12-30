@@ -429,3 +429,17 @@ def test_figures_in_captions_and_a_camera_that_moves_through_a_picture(tmp_path)
     a, b = cv2.imread(f[0]), cv2.imread(f[-1])
     assert a.shape == (2036, 1144, 3) and np.abs(a.astype(int) - b).mean() > 1
     assert camera.shot(str(tmp_path / "a.png"), str(tmp_path / "none.png"), str(tmp_path / "p"), .4) is None  # no depth: zoomed as before
+
+
+def test_drawn_shots_stand_before_the_films_own_pictures(tmp_path):
+    sys.path.insert(0, os.path.join(ROOT, "reel"))
+    import film as F
+    Image = pytest.importorskip("PIL.Image")
+    (tmp_path / "scenes").mkdir()
+    for i in ("a", "b"):
+        Image.new("RGB", (128, 70), (200, 180, 90)).save(tmp_path / "scenes" / f"{i}.png")
+    S = [dict(do="clip", a=dict(still="a", pure=1), t0=0, t1=3, mode="dark"), dict(do="bars", a={}, t0=3, t1=6, mode="light"), dict(do="page", a={}, t0=9, t1=12, mode="light"),
+         dict(do="clip", a=dict(still="b", pure=1), t0=12, t1=15, mode="dark")]
+    F.behind(S, str(tmp_path), str(tmp_path))
+    assert S[1]["back"].endswith("back_a.jpg") and S[2]["back"].endswith("back_b.jpg") and S[1]["mode"] == "dark" and "back" not in S[0]
+    assert sum(Image.open(S[1]["back"][7:]).convert("L").resize((1, 1)).getdata()) < 60  # dark enough for white words
