@@ -686,7 +686,8 @@
    "title": "Sam Altman (OpenAI)",
    "history": [
     "2026-12-30T09:45:16Z research",
-    "2026-12-30T10:07:47Z doc_write"
+    "2026-12-30T10:07:47Z doc_write",
+    "2026-12-30T11:25:24Z research"
    ],
    "topic_urls": [
     "https://podcasts.apple.com/us/podcast/google-releases-medgemma-2-as-ai-deals-and-chip-curbs/id1722321524?i=1000805817481",
@@ -697,16 +698,15 @@
     "https://benzatine.com/news-room/sam-altman-dismisses-revenue-concerns-amid-openais-ambitious-future"
    ],
    "wanted": 7.0,
-   "step": "waiting_retry",
-   "since": "2026-12-30T11:23:00Z",
+   "step": "research",
+   "since": "2026-12-30T11:25:24Z",
    "waiting": null,
    "notes": "",
    "look": "story",
    "fails": 0,
-   "retry_step": "research",
-   "retry_at": "2026-12-30T11:24:31Z",
    "note": "research for a well-known company was too thin (no revenue, no spending, wrong years): made again after the fix",
-   "hook": "How did OpenAI cross tens of billions in revenue while simultaneously triggering internal clashes over astronomical data-center spending?"
+   "hook": "How did OpenAI cross tens of billions in revenue while simultaneously triggering internal clashes over astronomical data-center spending?",
+   "run": 52740085727
   }
  },
  "offset": 49724905,
