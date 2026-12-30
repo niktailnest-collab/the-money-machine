@@ -685,7 +685,8 @@
    "kind": "long",
    "title": "Sam Altman (OpenAI)",
    "history": [
-    "2026-12-30T09:45:16Z research"
+    "2026-12-30T09:45:16Z research",
+    "2026-12-30T10:07:47Z doc_write"
    ],
    "topic_urls": [
     "https://podcasts.apple.com/us/podcast/google-releases-medgemma-2-as-ai-deals-and-chip-curbs/id1722321524?i=1000805817481",
@@ -696,10 +697,13 @@
     "https://benzatine.com/news-room/sam-altman-dismisses-revenue-concerns-amid-openais-ambitious-future"
    ],
    "wanted": 7.0,
-   "step": "research",
-   "since": "2026-12-30T09:45:16Z",
-   "run": 52724019347,
-   "waiting": null
+   "step": "doc_write",
+   "since": "2026-12-30T10:07:47Z",
+   "run": 52727631795,
+   "waiting": null,
+   "notes": "",
+   "look": "story",
+   "fails": 0
   }
  },
  "offset": 49724905,
