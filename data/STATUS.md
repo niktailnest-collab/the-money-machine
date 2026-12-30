@@ -15,4 +15,4 @@ Paused: no
 - **Kenshi Arasaki (AI-Agent Driven Org (Slack AI Workforce))** (ai-agent-driven-org-slack-ai-workforce): stopped since 2026-12-25T00:25:28Z
 - **Liam Dunne (ListMint)** (listmint): stopped since 2026-12-26T16:37:03Z
 - **Why One Founder With 50,000 Users Killed Free Trials** (chatprd): film_review since 2026-12-29T20:37:55Z - waiting for: your OK on the film
-- **Zain Javaid (Ghost)** (ghost): doc_write since 2026-12-30T00:21:24Z
+- **Zain Javaid (Ghost)** (ghost): waiting_retry since 2026-12-30T00:31:47Z
