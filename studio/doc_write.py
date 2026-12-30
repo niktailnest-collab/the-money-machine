@@ -666,11 +666,11 @@ def spoken_figures(doc):
 
 def words_around(doc, r):
     """The description and the tags of a packaging answer, tidied; what isn't usable is left out."""
-    ok = spoken_figures(doc)
+    ok, said = spoken_figures(doc), [x["say"] for x in D.lines(doc) or doc["short"]["lines"]]
     for k, least in (("open", 30), ("about", 120)):
         t = re.sub(r"\s+", " ", str(r.get(k) or "")).strip()
         if len(t) >= least:
-            t = " ".join(x for x in re.split(r"(?<=[.!?])\s+", t) if D.numbers(x) <= ok and not re.search(r"\bsubscribe\b|https?:", x, re.I))
+            t = " ".join(x for x in re.split(r"(?<=[.!?])\s+", t) if D.numbers(x) <= ok and not D.false_money(x, said) and not re.search(r"\bsubscribe\b|https?:", x, re.I))
         if len(t) >= least:
             doc[k] = t[:1200]
     tags, size = [], 0
@@ -1014,7 +1014,7 @@ def pack(R, F, doc, pages, les, notes, parts, fx, about=""):
         doc.pop("thumbnail_pick", None)
     if "title" in parts:
         t = [str(x).strip() for x in r.get("titles") or [] if 12 <= len(str(x)) <= 90]
-        t = [x for x in t if D.numbers(x) <= spoken_figures(doc)] or t[:1]
+        t = [x for x in t if D.numbers(x) <= spoken_figures(doc) and not D.false_money(x, [y["say"] for y in D.lines(doc) or doc["short"]["lines"]])] or [x for x in t if not D.numbers(x)][:1]
         if t:
             t = clicked(doc, t)
             doc["title"], doc["other_titles"] = t[0], t[:4]

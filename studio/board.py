@@ -89,7 +89,7 @@ def check(b, doc):
             last = i
             see(p, f"{x['id']} picture {k + 1}")
             big = str(p.get("big") or "").strip()
-            if big and (len(big.split()) > 3 or not D.numbers(big) or not D.numbers(big) <= {v for y in ls[:ls.index(x) + 1] for v in D.numbers(y["say"])}):
+            if big and (len(big.split()) > 3 or not D.numbers(big) or not D.numbers(big) <= {v for y in ls[:ls.index(x) + 1] for v in D.numbers(y["say"])} or D.false_money(big, [y["say"] for y in ls])):
                 big = ""  # (only a figure that is spoken)
             keep.append(dict(on=p.get("on") if keep else "", see=p["see"], big=big, turn=bool(p.get("turn"))))
         if not keep:
@@ -110,8 +110,8 @@ def check(b, doc):
         if not 1 <= len(w.replace("|", " ").split()) <= 4 or len(w.split("|")) > 2:
             bad.append(f"thumbnail {k}: 1 to 4 words in one or two rows")
             continue
-        if not D.numbers(w) <= {v for x in D.lines(doc) or ls for v in D.numbers(x["say"])}:
-            bad.append(f"thumbnail {k}: the figure in \"{w}\" isn't said in the film")
+        if not D.numbers(w) <= {v for x in D.lines(doc) or ls for v in D.numbers(x["say"])} or D.false_money(w, [x["say"] for x in D.lines(doc) or ls]):
+            bad.append(f"thumbnail {k}: the figure in \"{w}\" isn't said like that in the film (a number of people is no sum of money)")
             continue
         see(t, f"thumbnail {k}")
         th.append(dict(words=w, see=t["see"], side=t.get("side") if t.get("side") in SIDES else "left", face=t.get("face") if t.get("face") in FACES else "outline", why=str(t.get("why") or "")[:160]))
@@ -121,16 +121,17 @@ def check(b, doc):
     return bad
 
 
-PLAIN = set("about above across against along around behind below beneath beside between close closeup camera shot wide view medium macro angle seen front light lit single small large under while other another inside outside toward towards through shoulder left right heavy sharp bright thick extreme dramatic polished overhead eye level".split())
+PLAIN = set("person people woman women hands about above across against along around behind below beneath beside between close closeup camera shot wide view medium macro angle seen front light lit single small large under while other another inside outside toward towards through shoulder left right heavy sharp bright thick extreme dramatic polished overhead eye level".split())
+HUES = set("amber crimson cobalt burgundy scarlet golden orange purple violet indigo emerald olive ochre copper silver white black green yellow brown saturated shadow shadows spotlight sunlight daylight moonlight glow glowing evening morning night bright warm".split())
 SOMEBODY = re.compile(r"\b(m[ae]n|wom[ae]n|people|person|hands?|crowd|girl|boy|child|children|teenager|worker|workers|couple|friends?|figures?|silhouettes?|customers?|passengers?|guests?|family|courier|clerk|guard|engineer|engineers|she|he|they)\b", re.I)
 
 
-def alike(seen):
+def alike(seen, style=""):
     """A film whose every picture is brass on velvet is one picture shown thirty times: the words that stand in too many of them."""
-    n = {}
+    n, look = {}, {re.sub(r"[^a-z]", "", w) for w in style.lower().split()}  # (the colours and the light belong to all of them)
     for t in seen:
         for w in {re.sub(r"[^a-z]", "", w) for w in t.lower().split()}:
-            if len(w) > 4 and w not in PLAIN:
+            if len(w) > 4 and w not in PLAIN and w not in look and w not in HUES:
                 n[w] = n.get(w, 0) + 1
     return [w for w, k in sorted(n.items(), key=lambda x: -x[1]) if len(seen) >= 8 and k > .3 * len(seen)]
 
@@ -140,7 +141,7 @@ def drawn(x):
     return any((x.get(k) or {}).get("do") in ("page", "bars", "quote") for k in ("show", "then"))
 
 
-def check_film(f, doc):
+def check_film(f, doc, style=""):
     """The pictures of the long film: {line id: [picture]}, and what is wrong with them."""
     bad, ls, out, moves = [], D.lines(doc), {}, 0
     see = looker(doc, bad)
@@ -166,7 +167,7 @@ def check_film(f, doc):
         out.popitem()
         n = sum(map(len, out.values()))
     seen = [p["see"] for v in out.values() for p in v]
-    same = alike(seen)
+    same = alike(seen, style)
     if same:
         bad.append(f"too alike: '{same[0]}'{f', {same[1:4]}' if same[1:] else ''} in {sum(same[0] in t.lower() for t in seen)} of {n} pictures. The look is the light and the colours, not the props: take each scene to another real place with other things in it")
     if n >= 8 and sum(bool(SOMEBODY.search(t)) for t in seen) < .4 * n:
@@ -193,14 +194,14 @@ Choose about {want} pictures for the lines that people must SEE: where something
 - Change the distance and the place every time. Two or three objects or places come back and change with the story, so that it feels like one world.
 - A line of more than 16 words may have two: the second with "on": two or three EXACT words of the line at which it comes in.
 - "move": for the {MOVES_FILM} pictures where movement tells something: what moves, in a few words (one simple movement). Leave it empty everywhere else.
-EACH "see": 25 to 60 words of plain description: the subject, what it does, where, how near the camera is, the light. No written words, screens with text, logos or brand signs. People are nobody in particular: never the real person, never a celebrity.
+EACH "see": 25 to 60 words of plain description: the subject, what it does, where, how near the camera is. Don't repeat the look and its colours, they are added to every picture anyway. No written words, screens with text, logos or brand signs. People are nobody in particular: never the real person, never a celebrity.
 {('YOUR LAST LIST: ' + json.dumps(last, ensure_ascii=False)[:14000] + chr(10) + 'PUT THIS RIGHT and return the whole list again: ' + '; '.join(trouble[:10])) if trouble else ''}
 Return JSON: {{"film":{{"{ls[0]['id']}":[{{"see":"...","move":""}}],"...":[{{"see":"...","move":""}},{{"on":"exact words","see":"...","move":""}}]}}}}"""
 
 
 def tries(q, good, say):
     """Ask, check, ask again with what was wrong: at most three times. good(answer) -> (what is kept, faults)."""
-    kept, bad, r = None, [], None
+    best, bad, r = None, [], None
     for k in range(3):
         p = q(bad, r)
         try:
@@ -212,9 +213,11 @@ def tries(q, good, say):
         r = r if isinstance(r, dict) else {}
         kept, bad = good(r)
         print(f"[board] {say(kept)}, try {k + 1} ({ai.last_model}); to put right: {bad[:4]}", flush=True)
+        if best is None or len(bad) < len(best[1]):  # (the second go is often a smaller AI's: it only replaces the first when it really has fewer faults)
+            best = kept, bad
         if not bad:
             break
-    return kept, bad
+    return best
 
 
 def ask(doc, trouble="", last=None):
@@ -267,7 +270,7 @@ def make(slug, notes="", parts=("short", "thumb")):
             b.update(film=was["film"], film_said=now, film_style=was["film_style"])
         elif "film" in parts:
             json.dump(dict(b, half=True), open(path(slug), "w", encoding="utf-8"), indent=1, ensure_ascii=False)  # (kept, should the free AIs end here)
-            f, left = tries(lambda t, r: ask_film(doc, b["style"], t, r) + more, lambda r: check_film(r.get("film") if isinstance(r.get("film"), dict) else {}, doc), lambda f: f"{sum(map(len, f.values()))} pictures for the film")
+            f, left = tries(lambda t, r: ask_film(doc, b["style"], t, r) + more, lambda r: check_film(r.get("film") if isinstance(r.get("film"), dict) else {}, doc, b["style"]), lambda f: f"{sum(map(len, f.values()))} pictures for the film")
             b.update(film=f, film_said=now, film_style=b["style"], left=bad + left)
             b.pop("half", None)
     json.dump(b, open(path(slug), "w", encoding="utf-8"), indent=1, ensure_ascii=False)

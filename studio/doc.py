@@ -119,6 +119,16 @@ def digits(text):
     return re.sub(r"\s+", " ", "".join(out)).strip()
 
 
+def false_money(words, lines):
+    """Sums of money in a few big words (title, thumbnail) that no spoken line gives as money. "50,000 users" once became "$50,000 DRAIN" on a thumbnail (30 Dec 2026)."""
+    out = []
+    for m in re.finditer(r"[$€£]\s?\d[\d,.]*\s?(?:k|m|bn|b|thousand|million|billion)?(?![a-z])", str(words), re.I):
+        v = numbers(m[0])
+        if not any(v <= numbers(x) and re.search(r"dollar|[$€£]|\beuros?\b|\bpounds?\b|\bcents?\b", x, re.I) for x in lines):
+            out.append(m[0].strip())
+    return out
+
+
 def numbers(text):
     """Every number that makes a claim (small bare counts under 13 and years are left alone), as plain values."""
     out = set()

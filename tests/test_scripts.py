@@ -363,7 +363,7 @@ def test_the_film_gets_its_own_pictures_and_the_director_leaves_those_lines_alon
     f = {i: [picture(move="paper slides")] for i in ids[1:]}
     assert any("too alike" in x for x in board.check_film(f, d)[1])  # (one picture shown thirty times: 'brass' stood in 33 of 34 on the first try-out)
     word = lambda k: "".join(chr(97 + (k * 7 + j * 5) % 26) for j in range(7))  # noqa: E731
-    f = {i: [dict(on="", see=f"A woman lifts {word(k)} {word(k + 60)} from the {word(k + 120)} beside a {word(k + 180)}, seen from above in the last light of the day", move="paper slides")] for k, i in enumerate(ids[1:])}
+    f = {i: [dict(on="", see=f"A woman {word(k + 9)} {word(k)} {word(k + 60)} from the {word(k + 120)} beside a {word(k + 180)}, seen from above in the last light of the day", move="paper slides")] for k, i in enumerate(ids[1:])}
     out, bad = board.check_film(f, d)
     assert not {c["lines"][0]["id"] for c in d["chapters"]} & set(out)  # a real page stays a real page
     assert bad == [] and sum(bool(p["move"]) for v in out.values() for p in v) == board.MOVES_FILM and sum(map(len, out.values())) <= board.FILM
@@ -400,3 +400,9 @@ def test_the_film_gets_its_own_pictures_and_the_director_leaves_those_lines_alon
     assert set(own) == set(b["film"]) and all(s["do"] == "clip" for v in own.values() for s in v)
     q = direct.prompt(d, "One", D.lines(d)[:4], {x["id"]: ([], 4.0) for x in D.lines(d)}, dict(idea="x"), [], {}, {}, set(), False, own=own)
     assert q.count("A PAINTED PICTURE IS SHOWN HERE") == len([i for i in ids[:4] if i in own])
+
+
+def test_a_number_of_people_never_becomes_a_sum_of_money():
+    said = ["Over fifty thousand people used it.", "It cost her eighty thousand dollars in a year.", "He raised $11 million."]
+    assert D.false_money("$50,000|DRAIN", said) == ["$50,000"] and D.false_money("$50K LOST", said) == ["$50K"]
+    assert D.false_money("$80K GONE", said) == [] and D.false_money("$11M", said) == [] and D.false_money("50,000 USERS", said) == []
