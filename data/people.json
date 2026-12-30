@@ -208,8 +208,8 @@
    ],
    "attempts": {
     "ghost": {
-     "status": "in_progress",
-     "day": "2026-12-29",
+     "status": "stopped",
+     "day": "2026-12-30",
      "urls": [
       "Katie Schwartz posted on the topic",
       "Zain Javaid, Ghost",
@@ -217,7 +217,8 @@
       "https://theoutpost.ai/news-story/ghost-ai-raises-11-million-to-build-3-499-personal-computer-for-local-ai-agents-31737",
       "https://www.bnext.com.tw/article/92511/ghost-core-personal-ai-computer-a16z-seed",
       "https://www.owler.com/company/zmjinc"
-     ]
+     ],
+     "reason": "put aside on 30 Dec 2026: hardly anybody watches videos about this subject (measured on YouTube); the research is kept"
     }
    }
   }

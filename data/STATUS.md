@@ -8,11 +8,11 @@ Paused: no
 - **Pieter Levels (Photo AI)** (photo-ai): stopped since 2026-12-15T13:04:29Z
 - **What a six-month AI team missed** (icm-architect-folder-ace-surfaces-brand-): stopped since 2026-12-28T10:42:49Z
 - **How Ben Cera Built an AI Co-Founder in 3 Years** (polsia): done since 2026-12-21T05:15:51Z
-- **Nick Saraev (Clairvo)** (clairvo): waiting_retry since 2026-12-29T16:11:10Z
+- **Nick Saraev (Clairvo)** (clairvo): doc_write since 2026-12-30T07:56:32Z
 - **Henry (Henry SaaS) (SaaS Scaling Playbook & Exit)** (saas-scaling-playbook-exit): stopped since 2026-12-22T00:22:43Z
 - **15 Signups, Then $80 Million: The One-Man App** (base44): done since 2026-12-26T17:25:17Z
 - **124 Days to $1K MRR: How a Solo Founder Fixed a Leak** (datafast-ai-powered-micro-apps): stopped since 2026-12-25T14:32:21Z
 - **Kenshi Arasaki (AI-Agent Driven Org (Slack AI Workforce))** (ai-agent-driven-org-slack-ai-workforce): stopped since 2026-12-25T00:25:28Z
 - **Liam Dunne (ListMint)** (listmint): stopped since 2026-12-26T16:37:03Z
 - **Why One Founder With 50,000 Users Killed Free Trials** (chatprd): done since 2026-12-30T07:10:00Z
-- **Zain Javaid (Ghost)** (ghost): waiting_retry since 2026-12-30T06:41:22Z
+- **Zain Javaid (Ghost)** (ghost): stopped since 2026-12-30T07:55:50Z
