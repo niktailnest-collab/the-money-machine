@@ -258,6 +258,7 @@ The product's site is one of: {', '.join(hosts)}
 
 WHAT PEOPLE TYPE INTO YOUTUBE ABOUT IT: {json.dumps(a['typed'][:24], ensure_ascii=False) if a['typed'] else 'not known'}
 WHAT STRANGERS REALLY WATCHED ABOUT IT: {json.dumps(a['clicked'], ensure_ascii=False) if a['clicked'] else 'not known'}
+{f'THIS FILM WAS CHOSEN FOR THE QUESTION: "{R["question"]}" (sharpen it, but answer it with figures and dates; the person at the centre matters only where he decides something).' if R.get('question') else ''}
 The viewer is somebody who isn't in tech and has already wondered about this. "question" is the one question many people really have about it and that these facts can answer, better than the videos above did. Everything in the film serves it.
 Find the real story: what did this person want, what went wrong, what did they notice, what did it cost, what is open? How exactly does the money come in, and what does it cost to earn it?
 Who else does this, and why did people choose this one? What could go wrong with it? Use what the facts hold about that, and only that.

@@ -360,6 +360,42 @@ def hear(name, product, pages, want=2, tries=7):
     return got
 
 
+ANGLES = ["{p} revenue {y}", "{p} losses spending {y}", "{p} valuation funding round {y}", "{p} data center deal billion", "{p} lawsuit {y}", "{p} profit when", "{p} users customers number {y}",
+          "{p} rivals market share {y}", "{p} investors worry", "{n} {p} board conflict", "{p} latest results {last}"]
+
+
+def press(name, product, question, pages, most=26, per_site=4):
+    """A subject the papers write about: dated reports from serious outlets that answer the film's question. The founder's podcasts and maker forums hold none of
+    the money (the first try on OpenAI brought 66 facts and not one about its income today)."""
+    p, yr, n = (labels(product) or [name])[0], datetime.date.today().year, 0
+    qs = [a.format(p=p, n=person_names(name)[0], y=yr, last=f"{datetime.date.today():%B %Y}") for a in ANGLES]
+    try:
+        r = ai.generate(f"""A documentary asks: "{question}" (about {p}, today is {datetime.date.today()}). Which 10 searches would an experienced business reporter make in a news archive to answer it with hard figures: money in, money out, who pays, contracts, conflicts, setbacks, rivals, the newest numbers? Short search phrases of 3 to 7 words, each naming {p}.
+Return JSON {{"searches":["..."]}}""", want_json=True, max_tokens=600, job="bulk")
+        qs = [str(q)[:90] for q in r.get("searches") or [] if squash(p) in squash(str(q))][:10] + qs
+    except Exception as e:  # noqa: BLE001
+        print(f"[research] the reporter's searches: {type(e).__name__}", flush=True)
+    found, sites = {}, {}
+    for q in list(dict.fromkeys(qs))[:16]:
+        for x in search.news(q, 8):
+            found.setdefault(x["url"].split("?")[0], x)
+        time.sleep(1)
+    # the newest first, but never all from one house
+    for u, x in sorted(found.items(), key=lambda kv: kv[1].get("date") or "", reverse=True):
+        site = re.sub(r"^www\.", "", urlparse(u).netloc)
+        if n >= most or sites.get(site, 0) >= per_site or u in pages:
+            continue
+        t = search.read(u)
+        t = t if len(t) > 1200 else x.get("text") or t
+        if len(t) > 900 and mostly_english(t) and squash(p) in squash(t[:60000]):
+            pages[u] = {"text": t[:60000], "tier": "reputable", "date": x.get("date") or search.PUBLISHED.get(u, "")}
+            sites[site] = sites.get(site, 0) + 1
+            n += 1
+        time.sleep(1)
+    print(f"[research] press: {n} reports from {len(sites)} outlets out of {len(found)} found", flush=True)
+    return n
+
+
 def gather(name, product, max_primary=18, max_reputable=8, max_other=3, given=()):
     """Pages to read, best sources first (given: the pages the story was found on). Returns {url: {"text", "tier"}}."""
     label, names = product, person_names(name)
@@ -380,7 +416,7 @@ def gather(name, product, max_primary=18, max_reputable=8, max_other=3, given=()
         if tier == "other" and not names_person(text[:60000], name):
             about = False
         if len(text) > 600 and mostly_english(text) and about and url not in pages:
-            pages[url] = {"text": text, "tier": tier}
+            pages[url] = {"text": text, "tier": tier, **({"date": search.PUBLISHED[url]} if url in search.PUBLISHED else {})}
             return True
         return False
 
@@ -468,10 +504,17 @@ def gather(name, product, max_primary=18, max_reputable=8, max_other=3, given=()
     return pages
 
 
-EXTRACT = """Below is a web page{part} about {name} and {product}. It is research for a documentary about their real
+JOURNEY = """their real
 journey: who they were before, what changed, exactly how they built and grew it (steps in order, tools and what each
-was for, time, cost, channels, prices), setbacks and what they cost, results with dates, and where they are now.
+was for, time, cost, channels, prices), setbacks and what they cost, results with dates, and where they are now."""
+BUSINESS = """this question: "{question}"
+Look for: how much money comes in and from whom, how much goes out and for what, prices, losses, investments, contracts and promises with their sums, numbers of
+users and customers, decisions and who fought about them, what went wrong, what rivals do, what is still unknown; each with its date. Facts about the technology only
+when they explain the money or the conflict. Leave out opinions without substance and general remarks about AI."""
+
+EXTRACT = """Below is a web page{part} about {name} and {product}. It is research for a documentary about {aim}{when}
 Rules:
+- "date" and "page_date": only what the page says or what stands above. Never guess a year.
 - Only facts that are on this page. Never add anything. Copy an EXACT phrase or sentence from the page as "quote"
   (12-40 words, unchanged).
 - "speaker": "subject" if {name} wrote or said it (their post, their comment, them speaking in an interview),
@@ -493,7 +536,16 @@ PAGE ({url}):
 {text}"""
 
 
-def extract(name, product, url, page, chunk=12000):
+def said_when(date, text, page_date=""):
+    """A year has to stand in the text or follow from the page's own date ("last year"). "11 December" on an undated page became 2024 in a film's facts, two years off (30 Dec 2026)."""
+    y = str(date or "")[:4]
+    if not y.isdigit():
+        return ""
+    near = {str(int(page_date[:4]) - k) for k in (0, 1)} if str(page_date)[:4].isdigit() else set()
+    return str(date) if y in text or y in near or f"'{y[2:]}" in text or f"’{y[2:]}" in text else ""
+
+
+def extract(name, product, url, page, chunk=12000, question=""):
     """Primary pages are read completely (up to 8 pieces); other pages up to 3 pieces that mention them."""
     text = page["text"]
     limit = 8 if page["tier"] == "primary" else 3
@@ -501,11 +553,13 @@ def extract(name, product, url, page, chunk=12000):
     keys = [k.lower() for k in (person_names(name)[0].split()[-1], (labels(product) or product.split() or [""])[0].split()[0]) if len(k) > 2]
     if page["tier"] != "primary":
         pieces = [p for i, p in enumerate(pieces) if i == 0 or any(k in p.lower() for k in keys)]
-    out, page_date = [], ""
+    out, known_date = [], str(page.get("date") or "")
+    page_date = known_date
+    aim = BUSINESS.format(question=question) if question else JOURNEY
     for n, piece in enumerate(pieces):
         part = f" (part {n + 1} of {len(pieces)})" if len(pieces) > 1 else ""
         try:
-            r = ai.generate(EXTRACT.format(part=part, name=name, product=product, url=url, text=piece),
+            r = ai.generate(EXTRACT.format(part=part, name=name, product=product, url=url, text=piece, aim=aim, when=f"\nThis page was published on {known_date}." if known_date else ""),
                             want_json=True, max_tokens=3500, job="bulk")
         except ai.AIUnavailable:
             raise
@@ -513,11 +567,12 @@ def extract(name, product, url, page, chunk=12000):
             print(f"[research] extract {url[:60]}: {type(e).__name__} {e}", flush=True)
             continue
         if isinstance(r, dict):
-            page_date = page_date or str(r.get("page_date") or "")
+            page_date = page_date or said_when(r.get("page_date"), text)
             out += [c for c in r.get("claims", []) if isinstance(c, dict)]
         time.sleep(2)
     for c in out:
         c["page_date"] = page_date
+        c["date"] = said_when(c.get("date"), text, page_date)
         if page_date[:4].isdigit() and (c.get("date") or "")[:4].isdigit() and c["date"][:7] > page_date[:7]:
             c["date"] = ""  # a fact can't have happened after the page reporting it was written
     return out
@@ -646,6 +701,20 @@ STATUS = re.compile(r"\d[\d,.]*\s?[km+]?\s?(?:million\s)?(?:users|customers|subs
 def coverage(res):
     """What a 15-minute 'exactly how they did it' film needs. Returns the list of gaps (empty = ready to write)."""
     cl = [c for c in res["claims"] if c.get("strong")]
+    if res.get("question"):  # (a well-known company: the question decides, not somebody's life)
+        old = (datetime.date.today() - datetime.timedelta(days=400)).isoformat()[:7]
+        when = lambda c: str(c.get("date") or c.get("page_date") or "")  # noqa: E731
+        money = [c for c in cl if MONEY.search(c["claim"]) and when(c)]
+        new = [c for c in money if when(c)[:7] >= old]
+        site = lambda c: re.sub(r"^https?://(www\.)?([^/]+).*", r"\2", c.get("url") or "")  # noqa: E731
+        gaps = []
+        if len(money) < 15 or len(new) < 8 or len({site(c) for c in new}) < 3:
+            gaps.append(f"a dated money series: {len(money)} dated sums, {len(new)} of them from the last year, from {len({site(c) for c in new})} outlets (15, 8 and 3 are needed)")
+        if sum(1 for c in cl if c.get("kind") == "setback" or c.get("phase") == "setback") < 3:
+            gaps.append("at least one real setback and what it cost")
+        if len(cl) < 60:
+            gaps.append(f"too few solid facts for the question ({len(cl)} of 60)")
+        return gaps
     sh = res.get("sheets", {})
     gaps = []
     if sum(c.get("phase") == "before" for c in cl) < 3:
@@ -692,9 +761,11 @@ def good_enough(res):
     strong = sum(1 for c in res.get("claims") or [] if c.get("strong"))
     # A story everybody reports on (a known company, an event) is told from serious outlets, not from the founder's blog: then his life before, his own
     # posts and the names of his tools may be missing, as long as the money, what happened and where it stands now are solid.
-    press = [c for c in res.get("claims") or [] if c.get("strong") and c.get("source") == "reputable"]
-    sites = {re.sub(r"^https?://(www\.)?([^/]+).*", r"\2", c.get("url") or "") for c in press}
-    if len(press) >= 40 and len(sites) >= 4 and not any(g.startswith(("a dated money series", "where they are now")) for g in gaps):
+    if res.get("question"):
+        return not any(g.startswith(("a dated money series", "too few")) for g in gaps)
+    papers = [c for c in res.get("claims") or [] if c.get("strong") and c.get("source") == "reputable"]
+    sites = {re.sub(r"^https?://(www\.)?([^/]+).*", r"\2", c.get("url") or "") for c in papers}
+    if len(papers) >= 40 and len(sites) >= 4 and not any(g.startswith(("a dated money series", "where they are now")) for g in gaps):
         return True
     return not gaps or (len(gaps) == 1 and gaps[0].startswith(SOFT) and strong >= 60)
 
@@ -710,9 +781,13 @@ GAP_QUERIES = {
 }
 
 
-def deepen(name, product, gaps, pages, per_gap=3):
+def deepen(name, product, gaps, pages, per_gap=3, question=""):
     """A second, targeted search for what the coverage check found missing."""
     yr = datetime.date.today().year
+    if question:
+        added = press(name, product, question + " " + "; ".join(gaps)[:200], pages, most=16)
+        if added:
+            return added
     key = [w.lower() for w in (name.split()[-1], product.split()[0]) if len(w) > 2]
     added = 0
     for g in gaps:
@@ -736,6 +811,19 @@ def deepen(name, product, gaps, pages, per_gap=3):
     return added
 
 
+def story_entry(slug):
+    try:
+        return json.load(open(os.path.join(ROOT, "data", "state.json"), encoding="utf-8"))["videos"].get(slug) or {}
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
+def asks(slug):
+    """The question a film about a well-known subject was chosen for; empty for a founder's story, which is researched the way it was."""
+    v = story_entry(slug)
+    return str(v.get("hook") or f"How does {v.get('product')} really make its money, and what does it cost?") if (v.get("wanted") or 0) >= KNOWN else ""
+
+
 def story_pages(slug):
     """The pages this story was found on (kept by the conductor): they are read first, they started it."""
     try:
@@ -754,8 +842,14 @@ def dossier(name, product, slug, deepen_gaps=False):
     prog = json.load(open(prog_p, encoding="utf-8")) if os.path.exists(prog_p) else {}
     if prog.get("who") != [name, product] or prog.get("version") != 4:
         prog = {"who": [name, product], "version": 4}
+    question = asks(slug)
     if not prog.get("pages"):
-        prog["pages"] = gather(name, product, given=story_pages(slug))
+        got = {}
+        if question:
+            press(name, product, question, got)
+        for u, p in (gather(name, product, 6, 4, 2, given=story_pages(slug)) if len(got) >= 12 else gather(name, product, given=story_pages(slug))).items():
+            got.setdefault(u, p)
+        prog["pages"] = got
         json.dump(prog, open(prog_p, "w", encoding="utf-8"), ensure_ascii=False)
     pages = prog["pages"]
     if deepen_gaps == "again" and not prog.get("again"):  # a last round with Google's search back: what the first ones had to do without
@@ -773,7 +867,7 @@ def dossier(name, product, slug, deepen_gaps=False):
     elif deepen_gaps and not prog.get("deepened"):
         hear(name, product, pages) and prog.pop("sheets", None)
         prev = json.load(open(os.path.join(d, "research.json"))) if os.path.exists(os.path.join(d, "research.json")) else {}
-        if deepen(name, product, prev.get("gaps", []), pages):
+        if deepen(name, product, prev.get("gaps", []), pages, question=question):
             prog.pop("sheets", None)  # recompute with the new facts
         prog["deepened"] = True
         json.dump(prog, open(prog_p, "w", encoding="utf-8"), ensure_ascii=False)
@@ -784,7 +878,7 @@ def dossier(name, product, slug, deepen_gaps=False):
             continue
         nt = norm(pages[url]["text"])
         got, rej = [], 0
-        for c in extract(name, product, url, pages[url]):
+        for c in extract(name, product, url, pages[url], question=question):
             q = norm(c.get("quote", ""))
             # the quote must really be on the page, and every figure in the claim must be in that quote (the claim
             # is the AI's paraphrase: it may not add numbers the person never wrote)
@@ -810,7 +904,7 @@ def dossier(name, product, slug, deepen_gaps=False):
         json.dump(prog, open(prog_p, "w", encoding="utf-8"), ensure_ascii=False)
     out = {"version": 2, "subject": name, "product": product, "made": datetime.date.today().isoformat(),
            "ai": ai.last_model, "pages": {u: pages[u]["tier"] for u in order}, "claims": claims,
-           "sheets": prog["sheets"], "rejected_unverified": rejected}
+           "sheets": prog["sheets"], "rejected_unverified": rejected, **({"question": question} if question else {})}
     out["gaps"] = coverage(out)
     json.dump(out, open(os.path.join(d, "research.json"), "w"), indent=1, ensure_ascii=False)
     tiers = {}

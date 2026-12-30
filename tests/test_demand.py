@@ -52,3 +52,35 @@ def test_the_chooser_no_longer_skips_what_people_know():
 def test_a_product_named_like_an_everyday_thing_needs_its_context():
     assert not M.about("Indian Schools & Ghost Stories", "Zain Javaid", "Ghost", "Indian Schools & Ghost Stories funny animation about a company of friends")
     assert M.about("What happened to Ghost?", "Zain Javaid", "Ghost", "What happened to Ghost? The AI start-up of Zain Javaid explained")
+
+
+# ---- 30 Dec 2026: the first research on a well-known company brought podcasts and forum posts, no money and wrong years
+def test_a_year_is_never_guessed():
+    from studio import research as R
+    assert R.said_when("2024-12-11", "OpenAI released it on December 11.") == ""
+    assert R.said_when("2026-12-11", "On December 11, 2026 it was released.") == "2026-12-11"
+    assert R.said_when("2025", "Last year it lost money.", "2026-03-02") == "2025" and R.said_when("2019", "Last year it lost money.", "2026-03-02") == ""
+
+
+def test_a_known_company_is_researched_in_the_press(monkeypatch):
+    from studio import research as R, search
+    text = "OpenAI said its revenue was $13 billion in 2026. " * 40
+    hits = [dict(title="t", url=f"https://www.{s}/a{k}", date=f"2026-{k + 1:02d}-03", snippet="", text=text) for s in ("cnbc.com", "bbc.com", "fortune.com") for k in range(8)]
+    monkeypatch.setattr(search, "news", lambda q, n=8, days=540: hits)
+    monkeypatch.setattr(search, "read", lambda u: "")
+    monkeypatch.setattr(R.time, "sleep", lambda s: None)
+    monkeypatch.setattr(R.ai, "generate", lambda *a, **k: dict(searches=["OpenAI losses 2026", "somebody else"]))
+    pages = {}
+    assert R.press("Sam Altman", "OpenAI", "Why does it lose money?", pages) == 12  # four of each house, the newest first
+    assert all(p["tier"] == "reputable" and p["date"] >= "2026-05" for p in pages.values())
+
+
+def test_a_known_company_needs_dated_money_not_a_childhood():
+    import datetime
+    from studio import research as R
+    now = datetime.date.today().isoformat()[:7]
+    c = lambda k, **m: dict(id=f"C{k:03d}", claim=f"Revenue was ${k + 20} billion", quote="q", strong=True, source="reputable", date=now, url=f"https://{'abcd'[k % 4]}.com/x", phase="growth", kind="number", **m)  # noqa: E731
+    r = dict(question="Why?", claims=[c(k) for k in range(70)], sheets={})
+    assert R.coverage(r) == ["at least one real setback and what it cost"] and R.good_enough(dict(r, gaps=R.coverage(r)))
+    thin = dict(question="Why?", claims=[dict(c(k), claim="He liked computers", kind="background") for k in range(66)], sheets={})
+    assert not R.good_enough(dict(thin, gaps=R.coverage(thin)))

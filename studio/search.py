@@ -77,6 +77,43 @@ def _tavily(query, n):
             for x in r.get("results", [])]
 
 
+PRESS = ("cnbc.com", "techcrunch.com", "theverge.com", "wired.com", "fortune.com", "businessinsider.com", "bbc.com", "bbc.co.uk", "theguardian.com", "apnews.com", "reuters.com",
+         "axios.com", "cnn.com", "npr.org", "arstechnica.com", "forbes.com", "fastcompany.com", "inc.com", "economist.com", "ft.com", "bloomberg.com", "wsj.com", "nytimes.com",
+         "theinformation.com", "semafor.com", "venturebeat.com", "theregister.com", "engadget.com", "nbcnews.com", "cbsnews.com", "abcnews.go.com", "finance.yahoo.com", "marketwatch.com",
+         "investopedia.com", "qz.com", "sherwood.news", "theatlantic.com", "time.com", "pbs.org", "sec.gov", "tomshardware.com", "geekwire.com", "restofworld.org", "technologyreview.com")
+
+
+def news(query, n=8, days=540):
+    """What serious outlets wrote, with the day it was published: [{"title", "url", "date", "snippet", "text"}]. For subjects the press follows (30 Dec 2026)."""
+    import datetime
+    import os
+    hdr = {"Content-Type": "application/json", "User-Agent": "money-machines/1.0"}
+    key = os.environ.get("TAVILY_API_KEY")
+    hdr.update({"Authorization": f"Bearer {key}"} if key else {"X-Tavily-Access-Mode": "keyless"})
+    since = (datetime.date.today() - datetime.timedelta(days=days)).isoformat()
+    for more in ({"topic": "news", "start_date": since}, {"start_date": since}, {}):
+        try:
+            body = json.dumps({"query": query, "max_results": n, "search_depth": "basic", "include_domains": list(PRESS), "include_raw_content": True, **more}).encode()
+            r = json.loads(urllib.request.urlopen(urllib.request.Request("https://api.tavily.com/search", data=body, headers=hdr), timeout=90).read())
+        except Exception as e:  # noqa: BLE001
+            print(f"[search] news: {type(e).__name__} {str(e)[:80]}", flush=True)
+            time.sleep(2)
+            continue
+        out = []
+        for x in r.get("results", []):
+            d = str(x.get("published_date") or "")
+            if d and not re.match(r"20\d\d-", d):
+                try:
+                    import email.utils
+                    d = email.utils.parsedate_to_datetime(d).date().isoformat()
+                except (TypeError, ValueError):
+                    d = ""
+            out.append(dict(title=x.get("title", ""), url=x["url"], date=d[:10], snippet=(x.get("content") or "")[:400], text=x.get("raw_content") or ""))
+        if out:
+            return out
+    return [dict(x, date="", text="") for x in search(query, n) if any(p in x["url"] for p in PRESS)]
+
+
 def search(query, n=8):
     for engine in (_tavily, _bing, _ddg):  # Bing and DuckDuckGo degrade or block GitHub's machines
         try:
@@ -127,12 +164,19 @@ def read(url, limit=60000):
     return t
 
 
+PUBLISHED = {}  # url -> the day the page itself says it was published (its own markup, never a guess)
+STAMP = re.compile(r'"datePublished"\s*:\s*"(20\d\d-\d\d-\d\d)|(?:article:published_time|datePublished|parsely-pub-date|pubdate)"[^>]{0,60}content="(20\d\d-\d\d-\d\d)|<time[^>]+datetime="(20\d\d-\d\d-\d\d)', re.I)
+
+
 def _read_direct(url, limit):
     try:
         page = _get(url)
     except Exception as e:
         print(f"[search] read {url[:60]}: {type(e).__name__}", flush=True)
         return ""
+    m = STAMP.search(page)
+    if m:
+        PUBLISHED[url] = next(x for x in m.groups() if x)
     page = re.sub(r"<(script|style|nav|footer|header|aside|form|noscript|svg)[^>]*>.*?</\1>", " ", page, flags=re.S | re.I)
     main = re.search(r"<(article|main)[^>]*>(.*?)</\1>", page, re.S | re.I)
     body = main.group(2) if main and len(main.group(2)) > 2000 else page

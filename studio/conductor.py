@@ -1352,7 +1352,7 @@ def start_video(st, item):
             slug = f"{slug}-short"
         st["videos"][slug] = {"name": item["name"], "product": item["product"], "kind": kind,
                               "title": f"{item['name']} ({item['product']})", "history": [],
-                              **({"topic_urls": item["urls"][:8]} if item.get("urls") else {}), **({"wanted": item["wanted"]} if item.get("wanted") is not None else {})}
+                              **({"topic_urls": item["urls"][:8]} if item.get("urls") else {}), **({k: item[k] for k in ("wanted", "hook") if item.get(k) is not None})}
         say(f"👍 Starting a {'Short of its own' if kind == 'doc_short' else 'video'} about {item['name']} ({item['product']}): research (1-2 hours), then the script.")
     st["current"] = slug
     start_research(st, slug)
@@ -2010,7 +2010,7 @@ def keep_shorts_coming(st):
         return
     pick = pick_story(st, [t for t in st.get("topics") or [] if t.get("format") == "short"], least=4.5)
     if pick:
-        start_video(st, {"kind": "doc_short", "name": pick["name"], "product": pick["product"], "urls": pick.get("urls") or [], "wanted": (pick.get("demand") or {}).get("wanted")})
+        start_video(st, {"kind": "doc_short", "name": pick["name"], "product": pick["product"], "urls": pick.get("urls") or [], "wanted": (pick.get("demand") or {}).get("wanted"), "hook": pick.get("hook")})
 
 
 def pick_story(st, topics, least=5.5):
@@ -2037,7 +2037,7 @@ def next_story(st):
     pick = pick_story(st, [x for x in st.get("topics") or [] if x.get("format") != "short"])
     if pick:
         queue_or_start(st, {"kind": "long", "name": pick["name"], "product": pick["product"],
-                            "urls": pick.get("urls") or [], "wanted": (pick.get("demand") or {}).get("wanted")})
+                            "urls": pick.get("urls") or [], "wanted": (pick.get("demand") or {}).get("wanted"), "hook": pick.get("hook")})
         return
     st["search_tries"] = min(st.get("search_tries", 0), 3) if st.get("search_tries", 0) < 99 else st["stories_failed"]
     st["search_next"] = (datetime.datetime.strptime(NOW[:19], "%Y-%m-%dT%H:%M:%S") +
@@ -2062,7 +2062,7 @@ def topics_done(st):
         pick = pick_story(st, [x for x in t if x.get("format") != "short"])
         if pick:
             queue_or_start(st, {"kind": "long", "name": pick["name"], "product": pick["product"],
-                                "urls": pick.get("urls") or [], "wanted": (pick.get("demand") or {}).get("wanted")})
+                                "urls": pick.get("urls") or [], "wanted": (pick.get("demand") or {}).get("wanted"), "hook": pick.get("hook")})
             st.pop("no_story_days", None)
             st.pop("search_failed", None)
             st["search_tries"] = 99  # (found: no more searches today)

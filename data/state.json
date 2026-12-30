@@ -704,8 +704,9 @@
    "look": "story",
    "fails": 0,
    "retry_step": "research",
-   "retry_at": "2026-12-30T16:30:00Z",
-   "note": "research for a well-known company was too thin (no revenue, no spending, wrong years): made again after the fix"
+   "retry_at": "2026-12-30T11:24:31Z",
+   "note": "research for a well-known company was too thin (no revenue, no spending, wrong years): made again after the fix",
+   "hook": "How did OpenAI cross tens of billions in revenue while simultaneously triggering internal clashes over astronomical data-center spending?"
   }
  },
  "offset": 49724905,
