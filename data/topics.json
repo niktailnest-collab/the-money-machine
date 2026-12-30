@@ -1,90 +1,191 @@
 {
- "made": "2026-12-29",
- "ai": "gemini:gemini-3.8-flash",
+ "made": "2026-12-30",
+ "ai": "gemini:gemini-3.6-flash",
  "topics": [
   {
-   "name": "Zain Javaid",
-   "product": "Ghost",
-   "hook": "At just 19 years old, Zain Javaid raised $11 million from a16z to launch Ghost Core, a $3,499 headless personal computer built exclusively for running autonomous local AI agents.",
+   "name": "Sam Altman",
+   "product": "OpenAI",
+   "hook": "OpenAI crossed a massive $10 billion annualized revenue milestone with enterprise clients accounting for the lion's share, but internal friction and soaring data center costs are triggering severe market jitters.",
+   "why": "As a household name driving the current AI boom, OpenAI's internal revenue shifts and massive infrastructure bets directly impact the entire tech ecosystem and enterprise software spending.",
    "urls": [
-    "https://www.owler.com/company/zmjinc",
-    "https://theoutpost.ai/news-story/ghost-ai-raises-11-million-to-build-3-499-personal-computer-for-local-ai-agents-31737",
-    "https://www.bnext.com.tw/article/92511/ghost-core-personal-ai-computer-a16z-seed",
-    "https://founderforensics.space/case/zain-javaid",
-    "Katie Schwartz posted on the topic",
-    "Zain Javaid, Ghost"
+    "https://podcasts.apple.com/us/podcast/google-releases-medgemma-2-as-ai-deals-and-chip-curbs/id1722321524?i=1000805817481",
+    "https://podcasts.apple.com/us/podcast/fastest-growing-ai-company-ever-ceo-reveals-revenue/id1023761733?i=1000799592913",
+    "https://podcasts.apple.com/us/podcast/ai-model-month-is-off-to-a-blistering-start/id1680633614?i=1000788749711",
+    "https://podcasts.apple.com/us/podcast/20vc-anthropics-%246bn-revenue-month-openai-kills-sora/id958230465?i=1000758817046",
+    "https://www.webpronews.com/sam-altman-defends-openais-1-4t-plans-reveals-13b-revenue",
+    "https://benzatine.com/news-room/sam-altman-dismisses-revenue-concerns-amid-openais-ambitious-future"
    ],
-   "why": "Showcases the cutting-edge intersection of hardware and agentic AI workflows led by a Gen-Z solo founder breaking VC records.",
-   "talks": 2,
-   "sites": 12,
+   "talks": 29,
+   "demand": {
+    "wanted": 10.0,
+    "third": 1607229,
+    "small": 0,
+    "videos": [
+     {
+      "title": "Sam Altman On AI Revolution, Superintelligence & Future Of Humanity | FO583 Raj Shamani",
+      "channel": "Raj Shamani",
+      "views": 5448303,
+      "subscribers": 23900000,
+      "url": "https://www.youtube.com/watch?v=TjPPIf-M6KE"
+     },
+     {
+      "title": "The reason OpenAI just shut down its latest model | BBC News",
+      "channel": "BBC News",
+      "views": 4750896,
+      "subscribers": 20400000,
+      "url": "https://www.youtube.com/watch?v=p6Dua-2c4XY"
+     },
+     {
+      "title": "AI Whistleblower: OpenAI Scandal, AI Cults, Neuralink & Our Last Chance to Stop the Tech Oligarchs",
+      "channel": "Tucker Carlson",
+      "views": 1607229,
+      "subscribers": 5830000,
+      "url": "https://www.youtube.com/watch?v=98syxABbUPk"
+     },
+     {
+      "title": "Sam Altman is panicking...",
+      "channel": "The Infographics Show",
+      "views": 1535260,
+      "subscribers": 15500000,
+      "url": "https://www.youtube.com/watch?v=7QquPaacViA"
+     },
+     {
+      "title": "OpenAI CEO on Where AI Takes Us Next",
+      "channel": "a16z",
+      "views": 1324172,
+      "subscribers": 333000,
+      "url": "https://www.youtube.com/watch?v=oXqDllZfe5g"
+     }
+    ]
+   },
+   "sites": 13,
    "marks": {
     "evidence": 8.0,
-    "how": 7.0,
-    "arc": 8.0,
+    "how": 4.0,
+    "arc": 5.0,
     "money": 8.0,
-    "fresh": 9.0,
-    "curiosity": 9.0
+    "fresh": 8.0,
+    "curiosity": 9.0,
+    "wanted": 10.0
    },
-   "format": "both",
+   "format": "short",
    "score": 8.1,
-   "verdict": "A 19-year-old former 14-year-old hedge fund quant raising $11M from a16z to sell a $3,500 screenless AI computer is an irresistible hook backed by deep longform interviews and international press.",
-   "worry": "The hardware product has just launched out of stealth, meaning commercial delivery could stumble into vaporware before devices reach real users."
+   "verdict": "A high-tension moment featuring a household name getting testy over OpenAI's massive $1.4T infrastructure spending versus revenue.",
+   "worry": "The core event is a single podcast exchange rather than a fully documented operational story."
   },
   {
-   "name": "Batuhan Özyön",
-   "product": "Scrape.do",
-   "hook": "Discover how Batuhan Özyön bootstrapped Scrape.do to over 5,000 paying customers and 500 million daily requests without outside funding.",
-   "why": "Offers an unvarnished look at scaling a heavy data-infrastructure SaaS to thousands of paying clients entirely bootstrapped.",
+   "name": "Aravind Srinivas",
+   "product": "Perplexity",
+   "hook": "Perplexity rapidly scaled into an $18 billion answer engine challenging Google, winning major corporate deployments like the USADA while redefining enterprise search.",
+   "why": "Perplexity represents one of the most prominent direct threats to legacy tech giants, showing how AI search architecture is actively transforming corporate workflows.",
    "urls": [
-    "https://growthmarketing.ai/interviews",
-    "https://growthmarketing.ai/how-scrape-do-scaled-from-side-project-to-500m-daily-requests",
-    "https://growthmarketing.ai",
-    "https://www.youtube.com/watch?v=yuUoFd6Ht7c",
-    "https://growthmarketing.ai/batuhan-ozyon-scrape-do",
-    "https://linkedin.com/in/batuhan-ozyon"
+    "https://podcasts.apple.com/us/podcast/openais-code-red-googles-deep-new-model-perplexity/id1683401861?i=1000740227285",
+    "https://pinehillsbusiness.com/business-case-study-on-perplexity-a-timeless-example-of-vision-trust-and-business-growth-strategy",
+    "https://libraryofllm.com/articles/case-study-perplexity",
+    "https://assets.nextleap.app/submissions/MarketCaseStudy_Perplexity-f00d74d8-89e5-4526-a23d-1ac4f85f4ea7.pdf",
+    "https://www.bbntimes.com/technology/aravind-srinivas-perplexity-ceo",
+    "https://www.ndtv.com/business-news/perplexity-ceo-aravind-srinivas-says-dont-talk-finances-as-company-hits-1-billion-revenue-12342094"
    ],
-   "talks": 0,
-   "sites": 4,
+   "talks": 26,
+   "demand": {
+    "wanted": 8.4,
+    "third": 124592,
+    "small": 308372,
+    "videos": [
+     {
+      "title": "Who Kill**ed PerPlexity? The Rise & Fall? Corporate WAR | Nvidia Vs Microsoft | Arvind Srinivas |",
+      "channel": "HD Ravi - Stand by",
+      "views": 308372,
+      "subscribers": 46400,
+      "url": "https://www.youtube.com/watch?v=10c_S7qWMuk"
+     },
+     {
+      "title": "Perplexity CEO Aravind Srinivas on Crossing $1B, Perplexity Computer and an IPO | TomorrowX Summit",
+      "channel": "iConnections",
+      "views": 175751,
+      "subscribers": 676000,
+      "url": "https://www.youtube.com/watch?v=9LLpcxC_-tw"
+     },
+     {
+      "title": "Perplexity CEO: SMBs Could Drive the Next Economic Boom",
+      "channel": "Sourcery with Molly O'Shea",
+      "views": 124592,
+      "subscribers": 84000,
+      "url": "https://www.youtube.com/watch?v=1C8_n9nnx5Y"
+     },
+     {
+      "title": "Perplexity CEO Aravind Srinivas: People want to use their own local hardware",
+      "channel": "CNBC Television",
+      "views": 90115,
+      "subscribers": 3440000,
+      "url": "https://www.youtube.com/watch?v=h0M0BmlPgFY"
+     },
+     {
+      "title": "Perplexity CEO on NVIDIA and Who Wins the AI Race",
+      "channel": "Newcomer",
+      "views": 48350,
+      "subscribers": 9220,
+      "url": "https://www.youtube.com/watch?v=QpfeJskEPf0"
+     }
+    ]
+   },
+   "sites": 10,
    "marks": {
     "evidence": 5.0,
-    "how": 6.0,
-    "arc": 5.0,
+    "how": 4.0,
+    "arc": 3.0,
     "money": 6.0,
-    "fresh": 6.0,
-    "curiosity": 3.0
+    "fresh": 9.0,
+    "curiosity": 4.0,
+    "wanted": 8.4
    },
    "format": "short",
-   "score": 5.1,
-   "verdict": "Solid bootstrapping metrics with 5,000 customers and 500M daily requests, but web-scraping proxy infrastructure is dry B2B subject matter with little general audience appeal.",
-   "worry": "Almost all coverage stems from a single interview circuit on GrowthMarketing.ai and local meetup talks, lacking independent press verification."
+   "score": 6.0,
+   "verdict": "A rapid revenue growth milestone story suited for a brief update on AI search market competition.",
+   "worry": "The primary sources are unverified self-reported ARR figures and X posts from the CEO himself."
   },
   {
-   "name": "Harshul Jain",
-   "product": "Glood.AI",
-   "hook": "Learn how Harshul Jain built Glood.AI into a premier personalization platform for Shopify brands to maximize their e-commerce conversion rates and customer LTV.",
+   "name": "Laurie Ann Goldman",
+   "product": "Tupperware",
+   "hook": "After decades of defining home kitchens through its iconic direct-sales parties, Tupperware collapsed under $818 million in debt and entered Chapter 11 bankruptcy.",
+   "why": "Tupperware serves as a classic post-mortem of a legendary brand failing to adapt its distribution model to modern digital realities before asset sales restructured its future.",
    "urls": [
-    "https://linkedin.com/in/harshuljain",
-    "https://www.weekday.works/people/harshul-jain-harshuljain",
-    "https://glood.ai/events/the-key-to-boosting-conversions-and-maximizing-your-ltv",
-    "https://tracxn.com/d/companies/glood/__8YRjZ2Dvz3lOCIcJyzKaIb0aKLCb7kPwucGs242SuN0",
-    "https://www.instagram.com/reel/DgZ6etJgKxF",
-    "Glood AI"
+    "https://briefbusiness.us/e/tupperware",
+    "https://news.bloomberglaw.com/bankruptcy-law/tupperware-files-bankruptcy-after-failed-turnaround-effort-1",
+    "https://alidropship.com/is-tupperware-legit",
+    "https://www.investing.com/news/stock-market-news/tupperware-brands-files-for-chapter-11-bankruptcy-3620535",
+    "Empresas",
+    "https://en.wikipedia.org/wiki/Tupperware_Brands_Corp"
    ],
-   "why": "Provides practical execution details on targeting specific B2B e-commerce niches and driving real revenue for Shopify stores using AI.",
-   "talks": 0,
-   "sites": 4,
-   "marks": {
-    "evidence": 2.0,
-    "how": 1.0,
-    "arc": 2.0,
-    "money": 1.0,
-    "fresh": 3.0,
-    "curiosity": 2.0
+   "talks": 2,
+   "demand": {
+    "wanted": 0.0,
+    "third": 0,
+    "small": 340,
+    "videos": [
+     {
+      "title": "Every Customer Interaction Either Grows or Kills Your Brand | Laurie Ann Goldman",
+      "channel": "Uncharted Community",
+      "views": 340,
+      "subscribers": 42,
+      "url": "https://www.youtube.com/watch?v=gXCdin66eKk"
+     }
+    ]
    },
-   "format": "short",
-   "score": 1.8,
-   "verdict": "It is a standard Shopify personalization SaaS with virtually no narrative tension, financial disclosure, or notable media coverage outside social media snippets.",
-   "worry": "There are no verifiable metrics or independent editorial sources—the footprint consists almost entirely of self-promotional posts and directory listings."
+   "sites": 7,
+   "marks": {
+    "evidence": 7.0,
+    "how": 7.0,
+    "arc": 9.0,
+    "money": 7.0,
+    "fresh": 4.0,
+    "curiosity": 8.0,
+    "wanted": 0.0
+   },
+   "format": "film",
+   "score": 5.0,
+   "verdict": "An iconic household brand's complete rise and fall arc as a new CEO attempts a digital pivot before collapsing into bankruptcy.",
+   "worry": "hardly anybody watches videos about it (third best by strangers: 0 views). The main bankruptcy filings and events took place in 2024 rather than mid-2025 or later."
   }
  ]
 }
