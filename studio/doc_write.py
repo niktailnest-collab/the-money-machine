@@ -239,6 +239,7 @@ def learned():
 
 
 def outline(R, F, notes, les, hosts, slug=""):
+    a = asked_for(slug, R) if slug else dict(typed=[], clicked=[])
     return gen(f"""You write premium business documentaries for YouTube (modern, true stories from the AI era). Plan a film about {R['subject']} and {R['product']}.
 
 VERIFIED FACTS (the only things you may state; cite ids. In the brackets: when, which part of the story, and who stands behind it):
@@ -255,6 +256,9 @@ The product's site is one of: {', '.join(hosts)}
 
 {CRAFT}
 
+WHAT PEOPLE TYPE INTO YOUTUBE ABOUT IT: {json.dumps(a['typed'][:24], ensure_ascii=False) if a['typed'] else 'not known'}
+WHAT STRANGERS REALLY WATCHED ABOUT IT: {json.dumps(a['clicked'], ensure_ascii=False) if a['clicked'] else 'not known'}
+The viewer is somebody who isn't in tech and has already wondered about this. "question" is the one question many people really have about it and that these facts can answer, better than the videos above did. Everything in the film serves it.
 Find the real story: what did this person want, what went wrong, what did they notice, what did it cost, what is open? How exactly does the money come in, and what does it cost to earn it?
 Who else does this, and why did people choose this one? What could go wrong with it? Use what the facts hold about that, and only that.
 THEN DECIDE HOW TO TELL IT. There is no fixed shape. An investigation, a business taken apart, a founder's journey, a rivalry, a failure followed back to its cause, one strange decision and its consequences, or something else: take what these facts carry best. Open wherever a stranger gets curious; go through time in the order that tells it best, always clear about when things happen.

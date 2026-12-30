@@ -6,6 +6,8 @@ What an editor changes in almost every first draft. Read this before writing, an
 stranger ask "why?". Never "In 2025, a man named...", never "Imagine...", never the final number alone.
 - weak: "Nora Lind is a developer who built an app that makes a lot of money."
 - strong: "The first customer paid nine dollars. Then he asked for his money back."
+By the third line he must also know that he is in the right film: the thing the title names has appeared, and the question he clicked for is open. After about
+half a minute he gets a first real answer, not a table of contents.
 
 **2. Each chapter is one turn.** Someone wants something, something is in the way, something is different at the end. If a chapter can be moved
 elsewhere without harm, it isn't a chapter yet. The last line of a chapter leaves something open, without announcing it ("but more on that later" is forbidden).
