@@ -8,7 +8,7 @@ titles are written eight at a time with what people really type (`asked.json`) a
 to the film; a Short's first line must stop a stranger or it is written again. Without pictures or free AIs everything falls back to the way before.
 **Tried on real material the same day** (story of Claire Vo, slug `chatprd-look`, never published): 22 upright and 34 wide pictures and three thumbnails painted in
 2 h 25 min on Kaggle, 10 of 59 not quite as asked; the Short (36.6 s, 22 pictures) and the thumbnails look like film stills instead of slides. `reel/camera.py` moves the camera
-through every painted picture by its depth. A known company is researched in the press (`research.press`): the first try on OpenAI brought 66 facts without one about today's
+through every painted picture by its depth, and drawn figures stand before those pictures. A known company is researched in the press (`research.press`): the first try on OpenAI brought 66 facts without one about today's
 income and with wrong years, the second 173 facts, 142 from serious outlets, with revenue, losses and commitments up to December 2026. **Not seen yet:** a whole film
 made from start to finish under these rules (the first one is OpenAI), and whether it brings views.
 A known subject is necessary, not enough: about 30 small channels with films on "how AI companies make money" got a median of about 40 views.
