@@ -352,3 +352,48 @@ def test_words_come_two_or_three_at_a_time():
     w = [["He", 0.0], ["sold", .3], ["his", .5], ["app.", .8], ["Extraordinarily", 1.4], ["fast", 2.2]]
     c = F.pops([dict(words=w)], 3.0, .2)
     assert [x["s"] for x in c] == ["He sold his", "app.", "Extraordinarily", "fast"] and all(a["t1"] <= b["t0"] + .001 for a, b in zip(c, c[1:])) and all(len(x["at"]) == len(x["s"].split()) for x in c)
+
+
+def test_the_film_gets_its_own_pictures_and_the_director_leaves_those_lines_alone(tmp_path, monkeypatch):
+    from studio import board
+    sys.path.insert(0, os.path.join(ROOT, "reel"))
+    import direct
+    d = film(600, 3)
+    ids = [x["id"] for x in D.lines(d)]
+    f = {i: [picture(move="paper slides")] for i in ids[1:]}
+    out, bad = board.check_film(f, d)
+    assert not {c["lines"][0]["id"] for c in d["chapters"]} & set(out)  # a real page stays a real page
+    assert bad == [] and sum(bool(p["move"]) for v in out.values() for p in v) == board.MOVES_FILM and sum(map(len, out.values())) <= board.FILM
+    assert board.check_film({ids[1]: [picture()]}, d)[1]  # far too few
+    monkeypatch.setattr(board, "ROOT", str(tmp_path))
+    monkeypatch.setattr(board.D, "save", lambda *a: None)
+    monkeypatch.setattr(board.D, "load", lambda s: d)
+    monkeypatch.setattr(board, "styles", lambda *a: [])
+    (tmp_path / "episodes" / "x").mkdir(parents=True)
+    ends = [1]
+
+    def gen(q, **k):
+        if "You are the art director of a documentary" in q:
+            if ends:
+                ends.pop()
+                raise board.ai.AIUnavailable("used up")
+            return dict(film=f)
+        n.append(1)
+        return dict(style="Paper theatre in warm evening light, cut edges visible, deep green and brass", short={x["id"]: [picture(), picture("he said")] for x in d["short"]["lines"]},
+                    thumbs=[dict(picture(), words=w, side="left", face="slab") for w in ("HE SAID NO", "AGAIN?", "ONE|CALL")])
+    n = []
+    monkeypatch.setattr(board.ai, "generate", gen)
+    board.make("x", parts=("film", "short", "thumb"))  # (the second-best free AI takes over within the same go)
+    b = board.load("x")
+    assert len(n) == 1 and b["film"] and "half" not in b and [t["words"] for t in d["thumbs"]] == ["HE SAID NO", "AGAIN?", "ONE|CALL"]
+    js = board.jobs("x", d)
+    assert {bool(j["tall"]) for j in js} == {True, False} and sum("thumb" in j for j in js) == 3 and sorted(j["animate"] for j in js if j.get("animate")) == [1, 2, 3, 4, 5]
+    assert all(j["still"] is False if "still" in j else True for j in js)
+    assert board.film_plan("x", d, str(tmp_path)) == {}
+    (tmp_path / "scenes").mkdir()
+    for j in js:
+        (tmp_path / "scenes" / f"{j['id']}.png").write_text("")
+    own = board.film_plan("x", d, str(tmp_path))
+    assert set(own) == set(b["film"]) and all(s["do"] == "clip" for v in own.values() for s in v)
+    q = direct.prompt(d, "One", D.lines(d)[:4], {x["id"]: ([], 4.0) for x in D.lines(d)}, dict(idea="x"), [], {}, {}, set(), False, own=own)
+    assert q.count("A PAINTED PICTURE IS SHOWN HERE") == len([i for i in ids[:4] if i in own])

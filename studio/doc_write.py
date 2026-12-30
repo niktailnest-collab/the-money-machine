@@ -735,7 +735,7 @@ def dress(slug, parts, notes=""):
     """The art director orders the pictures of the Short and the thumbnails (studio/board.py), once the words are final. When the free AIs are used up the step
     waits for them like any other; after three days it goes on without, as it was before."""
     from studio import board
-    if not STORY or os.environ.get("LOCAL_LLM_URL") or not {"short", "thumb"} & set(parts):
+    if not STORY or os.environ.get("LOCAL_LLM_URL") or not {"film", "short", "thumb"} & set(parts):
         return
     ep = os.path.join(ROOT, "episodes", slug)
     if json.load(open(os.path.join(ep, "doc_log.json"), encoding="utf-8")).get("problems"):
@@ -955,7 +955,7 @@ def main(slug, notes="", parts=""):
     pack(R, F, doc, pages, les, notes, ["short", "title", "thumb", "desc"], fx, about)
     finish(slug, doc, R, J, les)
     study(slug, P, J, notes, O)
-    dress(slug, ["short", "thumb"], notes)
+    dress(slug, ["film", "short", "thumb"], notes)
 
 
 def study(slug, P, J, notes, O):

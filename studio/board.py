@@ -1,6 +1,7 @@
 """The picture list of a Short and the thumbnails: every picture painted for this one story, by an art director who has read the finished words.
 
-python studio/board.py <slug>   ->  episodes/<slug>/board.json {"style", "short": {line id: [{"on", "see", "big", "turn"}]}, "thumbs": [{"words", "see", "side", "face"}]}
+python studio/board.py <slug>   ->  episodes/<slug>/board.json {"style", "short": {line id: [{"on", "see", "big", "turn"}]}, "thumbs": [{"words", "see", "side", "face"}],
+                                                       "film": {line id: [{"on", "see", "move"}]}}
 
 30 Dec 2026, owner: "the shorts should be op", thumbnails "not in template". Until then a Short was words on coloured grounds, the spoken line written out twice, about one new
 picture in four seconds; and two of three thumbnails were the same little blue figures, whatever the film was about.
@@ -17,6 +18,8 @@ sys.path.insert(0, ROOT)
 from studio import ai, doc as D  # noqa: E402
 
 PER = 5.2           # spoken words per picture: about two seconds
+FILM = 34           # pictures for the long film at most, about one line in four; the figures, pages and quotes between them are drawn
+MOVES_FILM = 5      # so many of them really move (three hours of the graphics computer)
 MOST = 26           # pictures for one Short (about 25 minutes of the free graphics computer)
 END = " No text, no letters, no numbers, no logos, no watermark."
 SIDES = ("left", "right", "top")
@@ -54,9 +57,7 @@ def starts_at(on, say):
     return next((i for i in range(len(w)) if q and w[i:i + len(q)] == q), None)
 
 
-def check(b, doc):
-    """What is wrong with a picture list, in plain words. Small slips are put right here."""
-    bad, ls = [], doc["short"]["lines"]
+def looker(doc, bad):
     names = [norm(x) for x in str(doc.get("name", "")).split() if len(norm(x)) > 3]
 
     def see(p, where):
@@ -68,6 +69,13 @@ def check(b, doc):
         if any(n in {norm(x) for x in t.split()} for n in names) or (" " in str(doc.get("name", "")).strip() and norm(doc["name"]) in norm(t)):
             bad.append(f"{where}: never the real person: show what stands for them (hands, an empty chair, a coat, a silhouette)")
         p["see"] = t
+    return see
+
+
+def check(b, doc):
+    """What is wrong with a picture list, in plain words. Small slips are put right here."""
+    bad, ls = [], doc["short"]["lines"]
+    see = looker(doc, bad)
     if len(str(b.get("style") or "").split()) < 8:
         bad.append("style: one full sentence that every picture shares")
     short, n = b.get("short") if isinstance(b.get("short"), dict) else {}, 0
@@ -113,6 +121,81 @@ def check(b, doc):
     return bad
 
 
+def drawn(x):
+    """Lines that are shown as they are: a real page, a quote, a chart."""
+    return any((x.get(k) or {}).get("do") in ("page", "bars", "quote") for k in ("show", "then"))
+
+
+def check_film(f, doc):
+    """The pictures of the long film: {line id: [picture]}, and what is wrong with them."""
+    bad, ls, out, moves = [], D.lines(doc), {}, 0
+    see = looker(doc, bad)
+    for x in ls:
+        ps = [p for p in (f.get(x["id"]) or [] if isinstance(f.get(x["id"]), list) else [f[x["id"]]] if isinstance(f.get(x["id"]), dict) else []) if isinstance(p, dict)]
+        keep, last = [], -1
+        for k, p in enumerate(ps[:3]):
+            i = 0 if not keep else starts_at(p.get("on"), x["say"])
+            if drawn(x) or i is None or (keep and i <= last + 3):
+                continue
+            last = i
+            see(p, f"{x['id']} picture {k + 1}")
+            mv = str(p.get("move") or "").strip() if moves < MOVES_FILM else ""
+            moves += bool(mv)
+            keep.append(dict(on=p.get("on") if keep else "", see=p["see"], move=mv))
+        if keep:
+            out[x["id"]] = keep
+    n, can = sum(map(len, out.values())), [x for x in ls if not drawn(x)]
+    want = min(FILM, max(4, round(.26 * len(ls))))
+    if n < .7 * want:
+        bad.append(f"only {n} usable pictures: about {want} are needed, spread over the whole film")
+    while n > FILM:
+        out.popitem()
+        n = sum(map(len, out.values()))
+    if can and can[0]["id"] == ls[0]["id"] and ls[0]["id"] not in out:
+        bad.append(f"{ls[0]['id']}: the film must open with a picture")
+    return out, bad
+
+
+def ask_film(doc, style, trouble="", last=None):
+    ls = D.lines(doc)
+    want = min(FILM, max(4, round(.26 * len(ls))))
+    say = "\n".join(f"\n{c['title'].upper()}\n" + "\n".join(f"{x['id']}{' (a real page or a chart is shown here: leave it out)' if drawn(x) else ''}: {x['say']}"
+                                                          + (f"   [the writer imagined: {x['show'].get('what')}]" if (x.get('show') or {}).get('do') == 'scene' else '') for x in c['lines']) for c in doc["chapters"])
+    return f"""You are the art director of a documentary: "{doc['title']}". An AI painter makes pictures from your words alone. Every picture shares this look: {style}
+
+THE FILM, spoken line by line:
+{say}
+
+Choose about {want} pictures for the lines that people must SEE: where something happens, where somebody wants, doubts, loses or wins something, where an idea needs an object to be understood. The other lines get drawn figures and graphics from somebody else, so leave out lines that live from an exact number.
+- Spread them over the whole film: never more than two lines in a row, never eight lines without one. The first line of the film has one, the strongest of all; the first line of each chapter mostly too.
+- Each shows ONE thing happening that makes the sentence visible; a person without sound understands it. An idea becomes an object or a place ("customers left overnight" = rows of coats gone from a cloakroom, one hanger still swinging). Never somebody just sitting at a laptop, no handshakes, no glowing brains, no robots, no circuit boards.
+- Change the distance and the place every time. Two or three objects or places come back and change with the story, so that it feels like one world.
+- A line of more than 16 words may have two: the second with "on": two or three EXACT words of the line at which it comes in.
+- "move": for the {MOVES_FILM} pictures where movement tells something: what moves, in a few words (one simple movement). Leave it empty everywhere else.
+EACH "see": 25 to 60 words of plain description: the subject, what it does, where, how near the camera is, the light. No written words, screens with text, logos or brand signs. People are nobody in particular: never the real person, never a celebrity.
+{('YOUR LAST LIST: ' + json.dumps(last, ensure_ascii=False)[:14000] + chr(10) + 'PUT THIS RIGHT and return the whole list again: ' + '; '.join(trouble[:10])) if trouble else ''}
+Return JSON: {{"film":{{"{ls[0]['id']}":[{{"see":"...","move":""}}],"...":[{{"see":"...","move":""}},{{"on":"exact words","see":"...","move":""}}]}}}}"""
+
+
+def tries(q, good, say):
+    """Ask, check, ask again with what was wrong: at most three times. good(answer) -> (what is kept, faults)."""
+    kept, bad, r = None, [], None
+    for k in range(3):
+        p = q(bad, r)
+        try:
+            r = ai.generate(p, want_json=True, strong=k == 0, max_tokens=30000, temperature=.8)
+        except ai.AIUnavailable:  # (the good ones are used up today: one with a bigger allowance does it, better than no pictures)
+            if k:
+                raise
+            r = ai.generate(p, want_json=True, max_tokens=30000, temperature=.8)
+        r = r if isinstance(r, dict) else {}
+        kept, bad = good(r)
+        print(f"[board] {say(kept)}, try {k + 1} ({ai.last_model}); to put right: {bad[:4]}", flush=True)
+        if not bad:
+            break
+    return kept, bad
+
+
 def ask(doc, trouble="", last=None):
     ls, film = doc["short"]["lines"], not D.is_short(doc)
     want = max(6, min(MOST, round(sum(len(x["say"].split()) for x in ls) / PER)))
@@ -145,27 +228,27 @@ Return JSON: {{"style":"...","short":{{"{ls[0]['id']}":[{{"see":"...","big":"","
 def make(slug, notes="", parts=("short", "thumb")):
     doc, was = D.load(slug), load(slug)
     said = D.key([x["say"] for x in doc["short"]["lines"]])
-    b, bad = {}, []
-    for k in range(3):
-        q = ask(doc, bad, b) + (f"\nTHE OWNER ASKS: {notes}" if notes else "")
-        try:
-            b = ai.generate(q, want_json=True, strong=k == 0, max_tokens=30000, temperature=.8)
-        except ai.AIUnavailable:  # (the good ones are used up today: one with a bigger allowance does it, better than no pictures)
-            if k:
-                raise
-            b = ai.generate(q, want_json=True, max_tokens=30000, temperature=.8)
-        b = b if isinstance(b, dict) else {}
-        bad = check(b, doc)
-        print(f"[board] try {k + 1} ({ai.last_model}): {sum(len(v) for v in b['short'].values())} pictures, {len(b['thumbs'])} thumbnails; to put right: {bad[:4]}", flush=True)
-        if not bad:
-            break
-    b = dict(style=str(b.get("style") or ""), said=said, title=doc["title"], short=b["short"], thumbs=[dict(t, style=str(b.get("style") or "")) for t in b["thumbs"]], left=bad)
-    if was.get("said") == said and "short" not in parts:  # (he only wants other thumbnails: the Short's painted pictures stay)
-        b.update(style=was["style"], short=was["short"])
-    if was.get("thumbs") and "thumb" not in parts:
-        b["thumbs"] = was["thumbs"]
-    if not b["style"] or not any(b["short"].values()):
-        raise SystemExit("[board] no usable picture list")
+    more = f"\nTHE OWNER ASKS: {notes}" if notes else ""
+    if was.get("half") and was.get("said") == said:  # (the free AIs ended after the first half: only the film's pictures are still missing)
+        b, bad = was, []
+    else:
+        b, bad = tries(lambda t, r: ask(doc, t, r) + more, lambda r: (lambda e: (r, e))(check(r, doc)), lambda b: f"{sum(len(v) for v in b['short'].values())} pictures for the Short, {len(b['thumbs'])} thumbnails")
+        b = dict(style=str(b.get("style") or ""), said=said, title=doc["title"], short=b["short"], thumbs=[dict(t, style=str(b.get("style") or "")) for t in b["thumbs"]], left=bad)
+        if was.get("said") == said and "short" not in parts:  # (he only wants other thumbnails: the Short's painted pictures stay)
+            b.update(style=was["style"], short=was["short"])
+        if was.get("thumbs") and "thumb" not in parts:
+            b["thumbs"] = was["thumbs"]
+        if not b["style"] or not any(b["short"].values()):
+            raise SystemExit("[board] no usable picture list")
+    if not D.is_short(doc):
+        now = D.key([x["say"] for x in D.lines(doc)])
+        if was.get("film") and was.get("film_said") == now and "film" not in parts:
+            b.update(film=was["film"], film_said=now, film_style=was["film_style"])
+        elif "film" in parts:
+            json.dump(dict(b, half=True), open(path(slug), "w", encoding="utf-8"), indent=1, ensure_ascii=False)  # (kept, should the free AIs end here)
+            f, left = tries(lambda t, r: ask_film(doc, b["style"], t, r) + more, lambda r: check_film(r.get("film") if isinstance(r.get("film"), dict) else {}, doc), lambda f: f"{sum(map(len, f.values()))} pictures for the film")
+            b.update(film=f, film_said=now, film_style=b["style"], left=bad + left)
+            b.pop("half", None)
     json.dump(b, open(path(slug), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     if len(b["thumbs"]) >= 2:  # (the same words everywhere: on the picture, on the review page, in the choice)
         doc["thumbs"] = [dict(words=t["words"], show=dict(do="desk"), why=t["why"]) for t in b["thumbs"][:3]]
@@ -177,7 +260,8 @@ def make(slug, notes="", parts=("short", "thumb")):
 def job(see, style, tall, **more):
     p = f"{see.rstrip('. ')}. {style.rstrip('. ')}." + (" Upright picture, the main thing in the upper two thirds, the lowest third calm." if tall else "") + END
     j = dict(type="scene", prompt=p, tall=tall, motion="", seed=0)
-    return dict(j, id="s" + D.key({k: j[k] for k in ("prompt", "tall", "seed")}), what=see, who="as described", close=True, **more)
+    j = dict(j, id="s" + D.key({k: j[k] for k in ("prompt", "tall", "seed")}), what=see, who="as described", close=True)
+    return dict(j, **more)
 
 
 def jobs(slug, doc):
@@ -186,6 +270,13 @@ def jobs(slug, doc):
     out = []
     if b.get("said") == D.key([x["say"] for x in doc["short"]["lines"]]):
         out += [job(p["see"], b["style"], True) for x in doc["short"]["lines"] for p in b["short"].get(x["id"], []) if len(p["see"].split()) >= 6][:MOST]
+    if b.get("film") and b.get("film_said") == D.key([x["say"] for x in D.lines(doc)]):
+        k = 0
+        for x in D.lines(doc):
+            for p in b["film"].get(x["id"], []):
+                if len(p["see"].split()) >= 6:
+                    k += bool(p.get("move"))
+                    out.append(job(p["see"], b["film_style"], False, film=x["id"], **(dict(motion=p["move"], animate=k) if p.get("move") else {})))
     if not D.is_short(doc):
         out += [job(t["see"], t.get("style") or b["style"], False, thumb=k) for k, t in enumerate(b.get("thumbs") or [], 1) if len(t["see"].split()) >= 6]
     return out
@@ -222,5 +313,28 @@ def short_plan(slug, doc, pics_dir):
     return plan
 
 
+def film_plan(slug, doc, pics_dir):
+    """The film's lines that are shown as painted pictures: {line id: [shot]}. Empty without a list or without pictures; the director plans those lines then."""
+    b, plan, n = load(slug), {}, 0
+    if not b.get("film") or b.get("film_said") != D.key([x["say"] for x in D.lines(doc)]):
+        return {}
+    for x in D.lines(doc):
+        shots = []
+        for p in b["film"].get(x["id"], []):
+            i = job(p["see"], b["film_style"], False)["id"]
+            z, o = MOVES[n % len(MOVES)]
+            if os.path.exists(os.path.join(pics_dir or "", "moves", i + ".mp4")):
+                a = dict(clip=i, pure=1)
+            elif os.path.exists(os.path.join(pics_dir or "", "scenes", i + ".png")):
+                a = dict(still=i, z=[1 + (q - 1) * .7 for q in z], origin=o, pure=1)
+            else:
+                continue
+            n += 1
+            shots.append(dict(do="clip", a=a, mode="dark", enter="cut" if n % 3 else "push", **({"on": p["on"]} if shots and p.get("on") else {})))
+        if shots:
+            plan[x["id"]] = shots
+    return plan
+
+
 if __name__ == "__main__":
-    make(sys.argv[1])
+    make(sys.argv[1], parts=sys.argv[2].split(",") if len(sys.argv) > 2 else ("film", "short", "thumb"))

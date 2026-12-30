@@ -78,11 +78,18 @@ def too_alike(w, past):
     return None
 
 
+def painted_look(doc):
+    """The drawn graphics stand between the painted pictures: their colours should come from the same world."""
+    from studio import board
+    s = board.load(doc["slug"]).get("film_style")
+    return f"\nA THIRD OF THIS FILM ARE PAINTED PICTURES THAT ALL LOOK LIKE THIS: {s}\nThe drawn graphics stand between them: take accent and ground from the same world of colours." if s else ""
+
+
 def own_world(ask, doc, past):
     say = " ".join(x["say"] for x in D.lines(doc) or doc["short"]["lines"])[:2600]
     q = f"""You are the art director of a documentary series about real people who make money with AI. Every film gets its OWN look, taken from its own story: what is this business made of, what does it feel like to use it?
 FILM: {doc['title']} ({doc['name']}, {doc['product']})
-STORY: {say}
+STORY: {say}{painted_look(doc)}
 THE LAST FILMS LOOKED LIKE THIS, so choose something clearly different: {json.dumps([{k: p[k] for k in ('accent', 'ground', 'texture', 'motif', 'radius')} for p in past[-3:]])}
 Return JSON: {{"idea": "one sentence: the picture world of this film and why it fits", "accent": "#hex, one strong colour from this story's world (not yellow)", "ground": one of {list(GROUNDS)}, "texture": one of {list(TEXTURES)} (dots = a canvas, grid = a plan, lines = a notebook), "motif": one of {list(MOTIFS)} (what marks the important thing: selection handles, crop marks, a marker stroke, a scan line, a solid slab), "radius": 0 to 40 (hard or soft corners), "score": {{"<chapter id>": "low|lift|reckon"}}}}
 CHAPTERS: {[(c['id'], c['title'], c.get('mood')) for c in doc['chapters']]}"""
@@ -354,10 +361,10 @@ def by_rule(x, ws, dur, prev, pics, pages, used):
             return [o]
 
 
-def prompt(doc, chap, lines, times, W, before, pics, pages, used, tall, facts=None, finds=None):
+def prompt(doc, chap, lines, times, W, before, pics, pages, used, tall, facts=None, finds=None, own=None):
     voc = "\n".join(f"- {k}: {v['when']}. {json.dumps(v['a'])} e.g. {json.dumps(v['ex'], ensure_ascii=False)}" for k, v in VOC.items() if not (tall and k in ("org", "calendar", "posts", "page")))
     good = json.load(open(os.path.join(HERE, "example_plan.json"), encoding="utf-8"))
-    L = "\n".join(f"{x['id']} ({times[x['id']][1]:.1f} s): {x['say']}" + (f"   [FACTS: {facts[x['id']][:260]}]" if facts and facts.get(x['id']) else "") for x in lines)
+    L = "\n".join(f"{x['id']} (A PAINTED PICTURE IS SHOWN HERE, leave this line out of your plan): {x['say']}" if x["id"] in (own or {}) else f"{x['id']} ({times[x['id']][1]:.1f} s): {x['say']}" + (f"   [FACTS: {facts[x['id']][:260]}]" if facts and facts.get(x['id']) else "") for x in lines)
     return f"""You direct one chapter of a documentary. For EVERY narrated line you decide what is SEEN. Do not decorate and do not repeat the narration as text: make the idea HAPPEN on screen, so that someone watching without sound would still understand the story.
 
 THIS FILM'S LOOK: {W['idea'] or 'clean and modern'}
@@ -441,7 +448,11 @@ def direct(slug, assets, pics_dir, tall=False, ask=None, rounds=3, wait=False, m
         idea, W, score = own_world(ask, doc, past)
     W = dict(W, idea=idea)
     plan, prev, used, ruled = {}, [], set(), []
-    painted = None
+    painted, own = None, {}
+    if not tall:  # pictures ordered for certain lines (studio/board.py): those lines are decided
+        from studio import board
+        own = board.film_plan(slug, doc, pics_dir)
+        print(f"[director] {len(own)} lines are shown as painted pictures", flush=True)
     if tall:  # its own pictures were painted for it (studio/board.py): they are cut to the voice, nothing is left to decide
         from studio import board
         painted = board.short_plan(slug, doc, pics_dir)
@@ -454,11 +465,12 @@ def direct(slug, assets, pics_dir, tall=False, ask=None, rounds=3, wait=False, m
     elif wait:
         W, idea, score = done["world"], done["idea"], done["score"]
     for title, ls in parts:
-        got, want, extra = dict(done["got"].get(ls[0]["id"], {})), list(ls), ""
-        ready = bool(got)
+        got, extra = dict(done["got"].get(ls[0]["id"], {})), ""
+        everything, ls = ls, [x for x in ls if x["id"] not in own]
+        want, ready = list(ls), bool(got) or not ls
         for r in range(0 if ready else rounds):
             try:
-                p = ((mend if r else ask)(prompt(doc, title, ls, times, W, prev[-3:], pics, pages, used, tall, facts, finds) + extra) or {}).get("lines") or {}
+                p = ((mend if r else ask)(prompt(doc, title, everything, times, W, prev[-3:], pics, pages, used, tall, facts, finds, own) + extra) or {}).get("lines") or {}
             except Exception as e:
                 print(f"[director] {title}: no AI answer ({type(e).__name__} {str(e)[:90]})")
                 if wait and type(e).__name__ == "AIUnavailable" and not got:
@@ -475,9 +487,12 @@ def direct(slug, assets, pics_dir, tall=False, ask=None, rounds=3, wait=False, m
             want = [x for x in ls if x["id"] in bad]
             extra = "\n\nYOUR LAST PLAN:\n" + json.dumps({"lines": p}, ensure_ascii=False)[:7000] + "\nCORRECT ONLY THESE LINES and return just them, in the same form:\n" + "\n".join(f"- {k}: " + "; ".join(v[:4]) for k, v in bad.items())
         if got and not ready:
-            done["got"][ls[0]["id"]] = got
+            done["got"][everything[0]["id"]] = got
             json.dump(done, open(pg, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-        for x in ls:  # what is still wrong is replaced by a plain, correct picture
+        for x in everything:  # what is still wrong is replaced by a plain, correct picture
+            if x["id"] in own:
+                plan[x["id"]], prev = own[x["id"]], prev + ["clip"]
+                continue
             ws, dur = times[x["id"]]
             u = set(used)
             shots = got.get(x["id"])
@@ -562,7 +577,7 @@ def pictures(slug, d):
     """What there is to show of human moments: moving scenes and stills of this film, licensed clips. {id: {kind, what}}"""
     out = {}
     jf = os.path.join(ROOT, "episodes", slug, "jobs.json")
-    what = {j["id"]: j.get("what", "") for j in (json.load(open(jf)).get("jobs", []) if os.path.exists(jf) else []) if not j.get("tall") and not j.get("thumb")}
+    what = {j["id"]: j.get("what", "") for j in (json.load(open(jf)).get("jobs", []) if os.path.exists(jf) else []) if not j.get("tall") and not j.get("thumb") and not j.get("film")}
     lic = os.path.join(d or "", "clips", "licences.json")
     for k, v in (json.load(open(lic)) if os.path.exists(lic) else {}).items():
         if os.path.exists(os.path.join(d, "clips", k + ".mp4")):

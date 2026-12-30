@@ -264,7 +264,10 @@ def main(slug, vdir, pages_json):
                 jobs[i]["animate"] = k + 1
         thumbs = []
         from studio import board
-        for j in board.jobs(slug, doc):  # the Short's own pictures and the thumbnails (30 Dec 2026)
+        own = board.jobs(slug, doc)  # the pictures ordered for this film, its Short and its thumbnails (30 Dec 2026)
+        if any(j.get("film") for j in own):  # (they share one look; the writer's scenes in another one would stand out between them)
+            jobs = {}
+        for j in own:
             jobs.setdefault(j["id"], j)
     D.save(slug, "cut.json", dict(film=film, short=short, thumbs=thumbs))
     D.save(slug, "jobs.json", dict(slug=slug, assets=os.environ.get("ASSETS_TAG", ""), home=D.key({"u": doc["home"], "f": ""}), jobs=list(jobs.values()), music=dict(seed=seed, cues=MUSIC)))
