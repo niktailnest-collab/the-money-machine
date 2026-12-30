@@ -11,7 +11,7 @@ Paused: no
 - **Nick Saraev (Clairvo)** (clairvo): stopped since 2026-12-30T07:57:11Z
 - **Henry (Henry SaaS) (SaaS Scaling Playbook & Exit)** (saas-scaling-playbook-exit): stopped since 2026-12-22T00:22:43Z
 - **15 Signups, Then $80 Million: The One-Man App** (base44): done since 2026-12-26T17:25:17Z
-- **124 Days to $1K MRR: How a Solo Founder Fixed a Leak** (datafast-ai-powered-micro-apps): stopped since 2026-12-25T14:32:21Z
+- **124 Days to $1K MRR: How a Solo Founder Fixed a Leak** (datafast-ai-powered-micro-apps): doc_write since 2026-12-30T08:01:03Z
 - **Kenshi Arasaki (AI-Agent Driven Org (Slack AI Workforce))** (ai-agent-driven-org-slack-ai-workforce): stopped since 2026-12-25T00:25:28Z
 - **Liam Dunne (ListMint)** (listmint): stopped since 2026-12-26T16:37:03Z
 - **Why One Founder With 50,000 Users Killed Free Trials** (chatprd): done since 2026-12-30T07:10:00Z
