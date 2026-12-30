@@ -25,19 +25,23 @@ LEAST = 4.0        # under this a story is never made into a film by itself: abo
 SMALL = 50_000     # subscribers: a channel like ours could have had these views
 OWN_VOICE = re.compile(r"^(how )?(i|we|my|i'm|i've)\b|\b(my|i) (built|made|quit|make|copied)\b", re.I)  # (their own story on their own channel is no proof that ours would be watched)
 # Wide on purpose: whatever moves people about AI and money. The weekly brief adds its own words (studio/trends.py).
-WIDE = ["AI company explained", "AI rise and fall story", "AI startup scandal", "how AI company makes money", "AI founder billionaire story", "AI bubble money explained"]
+WIDE = ["AI company explained", "AI rise and fall story", "AI startup scandal", "how AI company makes money", "AI company bankrupt", "AI bubble money explained"]
+DRAMA = re.compile(r"\b(love|romance|married|wife|bride|episode|ep\.?\s?\d|drama|boyfriend|undercover)\b", re.I)  # (made-up series about "billionaire CEOs")
+BUSINESS = re.compile(r"\b(AI|start-?ups?|founders?|CEO|company|app|software|billions?|millions?|business)\b", re.I)
 
 
 def squash(s):
     return re.sub(r"[^a-z0-9]", "", str(s or "").lower())
 
 
-def about(title, name, product):
-    """Does this title speak of our subject? The product by its name, or the person by the full name or a surname that is no common word."""
+def about(title, name, product, text=None):
+    """Does this title speak of our subject? The product by its name, or the person by the full name or a surname that is no common word.
+    text: title and description. A product called like an everyday thing ("Ghost") only counts next to business words or the person."""
     t, words = squash(title), {squash(w) for w in str(title).split()}
     keys = [squash(p) for p in re.split(r"[/(),|]| and ", str(product or "")) if len(squash(p)) >= 3]
     if any((k in t if len(k) >= 6 else k in words) for k in keys):
-        return True
+        if text is None or BUSINESS.search(text) and (squash(str(name).split()[-1] if str(name).split() else "") in squash(text) or re.search(r"\bAI\b|start-?up|founder", text)):
+            return True
     for n in re.split(r"[/,&]| and ", str(name or "")):
         last = n.split()[-1] if n.split() else ""
         if squash(n) and squash(n) in t or (len(last) >= 6 and squash(last) in words):
@@ -65,13 +69,13 @@ def _videos(q, days, n=25, **more):
     vids = trends.get(tok, "videos", part="snippet,statistics,contentDetails", id=",".join(ids)).get("items", [])
     ch = trends.get(tok, "channels", part="statistics", id=",".join(sorted({v["snippet"]["channelId"] for v in vids})[:50])).get("items", [])
     subs = {c["id"]: int(c["statistics"].get("subscriberCount") or 0) for c in ch}
-    return [dict(title=v["snippet"]["title"], channel=v["snippet"]["channelTitle"], views=int(v["statistics"].get("viewCount") or 0), subscribers=subs.get(v["snippet"]["channelId"], 0),
+    return [dict(title=v["snippet"]["title"], text=v["snippet"]["title"] + " " + v["snippet"].get("description", "")[:700], channel=v["snippet"]["channelTitle"], views=int(v["statistics"].get("viewCount") or 0), subscribers=subs.get(v["snippet"]["channelId"], 0),
                  minutes=trends.minutes(v["contentDetails"]["duration"]), published=v["snippet"].get("publishedAt", "")[:10], url="https://www.youtube.com/watch?v=" + v["id"]) for v in vids]
 
 
 def strangers(vids, name, product):
     """Videos about the subject that somebody else made."""
-    return sorted([v for v in vids if about(v["title"], name, product) and not about(v["channel"], name, product) and not OWN_VOICE.search(v["title"]) and v["minutes"] >= 3],
+    return sorted([v for v in vids if about(v["title"], name, product, v.get("text")) and not about(v["channel"], name, product) and not OWN_VOICE.search(v["title"]) and v["minutes"] >= 3],
                   key=lambda v: -v["views"])
 
 
@@ -98,7 +102,7 @@ def rising(days=45, least=20_000):
     for q in qs[:8]:
         try:
             for v in _videos(q, days, videoDuration="medium") or []:
-                if v["views"] >= least and v["subscribers"] and v["views"] >= .5 * v["subscribers"] and not OWN_VOICE.search(v["title"]) and re.search(r"[a-z]{3}", v["title"]):
+                if v["views"] >= least and v["subscribers"] and v["views"] >= .5 * v["subscribers"] and not OWN_VOICE.search(v["title"]) and not DRAMA.search(v["title"]) and BUSINESS.search(v["title"]) and v["title"].isprintable() and re.search(r"[a-z]{3}", v["title"]):
                     out[v["url"]] = dict(v, times=round(v["views"] / max(v["subscribers"], 1000), 1))
         except Exception as e:  # noqa: BLE001 (a help, never a hurdle)
             print(f"[demand] '{q}': {type(e).__name__} {str(e)[:100]}", flush=True)

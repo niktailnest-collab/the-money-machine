@@ -157,6 +157,11 @@ def topics(n=8):
     done = {v.get("subject", v["title"]) for v in variety.load_ledger()["videos"] if v.get("kind", "long") != "short"}
     done |= set(people.names_to_skip())
     from studio import trends
+    try:  # (a brief from before 30 Dec 2026 only knew solo founders' own videos: it is made anew once)
+        if not json.load(open(trends.OUT, encoding="utf-8")).get("wide"):
+            trends.refresh()
+    except Exception as e:  # noqa: BLE001
+        print(f"[research] the brief stays as it is: {type(e).__name__}", flush=True)
     # Who we look for follows the weekly brief (studio/trends.py), never a fixed list: its own search terms in
     # this year's words, plus the people rising on similar channels. The general words below are only a fallback
     # for a week without a brief (no YouTube keys yet, or the trend check failed).

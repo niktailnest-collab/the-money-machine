@@ -47,3 +47,8 @@ def test_a_story_the_press_tells_needs_no_founders_blog():
 def test_the_chooser_no_longer_skips_what_people_know():
     src = open(research.__file__, encoding="utf-8").read()
     assert "Skip big companies" not in src and research.WEIGHTS["wanted"] == max(research.WEIGHTS.values())
+
+
+def test_a_product_named_like_an_everyday_thing_needs_its_context():
+    assert not M.about("Indian Schools & Ghost Stories", "Zain Javaid", "Ghost", "Indian Schools & Ghost Stories funny animation about a company of friends")
+    assert M.about("What happened to Ghost?", "Zain Javaid", "Ghost", "What happened to Ghost? The AI start-up of Zain Javaid explained")

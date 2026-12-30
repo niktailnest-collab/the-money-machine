@@ -230,6 +230,7 @@ def refresh():
     r["short_hooks"] = [x[:200] for x in (r.get("short_hooks") or []) if isinstance(x, str) and x.strip()][:4]
     r["subjects"] = [s for s in r.get("subjects", []) if isinstance(s, dict) and s.get("name")
                      and s["name"].lower() in names][:8]  # only people who really appear in the results
+    r["wide"] = True  # (made since 30 Dec 2026: from what strangers watch, not from founders' own channels)
     r["month"] = datetime.date.today().isoformat()[:7]
     r["updated"] = datetime.date.today().isoformat()
     r["top"] = vids[:10]
