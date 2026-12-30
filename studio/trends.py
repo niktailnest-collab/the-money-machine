@@ -32,8 +32,8 @@ from studio.analytics import token  # noqa: E402
 
 OUT = os.path.join(ROOT, "data", "trends.json")
 API = "https://www.googleapis.com/youtube/v3"
-QUERIES = ["indie hacker AI story", "solo founder AI startup story", "how I built an AI SaaS revenue",
-           "AI business founder documentary", "bootstrapped AI app million revenue", "one person AI company"]
+QUERIES = ["AI company explained", "AI rise and fall story", "how AI companies make money", "AI startup scandal explained",
+           "AI founder story documentary", "AI bubble explained", "one person AI company"]  # (30 Dec 2026: until then only founders' own videos were studied)
 
 IDENTITY = ("Our channel, Money & Machines: long, animated, character-driven retellings of REAL people's journeys "
             "building with AI in the present era - exactly how they did it, their tools and numbers, from public "
@@ -48,12 +48,14 @@ def identity():
 
 PROMPT = """{identity}
 
-Below are this month's best-performing videos on similar topics (views relative to their channel's size).
+Below are this month's best-performing videos on similar topics (views relative to their channel's size). "OWN STORY" = somebody tells his own success on his
+own channel; we can't do that, so learn SUBJECTS, titles and openings from the others: films about something the maker isn't part of.
+Our channel is new: it is only shown to people when the subject is already on their minds. Say in "story_brief" which well-known names, events and money questions those are now.
 Find what is working that WE could use without changing who we are. Adapt ideas, never copy titles or styles.
 
 Return JSON:
-{{"subjects": [{{"name": "...", "product": "...", "why": "..."}}],   (real people whose AI-business story is
-     getting attention now and that we have not necessarily covered; only names that appear below)
+{{"subjects": [{{"name": "...", "product": "...", "why": "..."}}],   (people or companies strangers are watching films
+     about right now, known names first; only names that appear below)
   "title_patterns": ["..."],     (3-5 general patterns, e.g. "number + timeframe + outcome"; no copied titles)
   "hooks": ["..."],              (2-4 kinds of openings that seem to work)
   "length": "...",               (typical length of the top long videos)
@@ -127,7 +129,7 @@ def niche(v, names=()):
     """Is this video about someone building a business (our niche), not e.g. a hacking tool explainer? The words are
     the channel's identity (people building with AI); WHO is never fixed: this week's trending names also count."""
     t = v.get("title", "")
-    return bool(NICHE.search(t)) or any(n and n.lower() in t.lower() for n in names)
+    return bool(NICHE.search(t)) or bool(re.search(r"\bAI\b", t) and re.search(r"bubble|rise|billion|\bipo\b|valuation|scandal|collapse|money|bankrupt", t, re.I)) or any(n and n.lower() in t.lower() for n in names)
 
 
 def is_short(v):
@@ -205,7 +207,8 @@ def refresh():
     if len(vids) < 5:
         print(f"[trends] only {len(vids)} videos found: keeping last time's notes", flush=True)
         return None
-    text = "\n".join(f"- {v['title']} | {v['channel']} | {v['views']} views, {v['subscribers']} subs, "
+    from studio.demand import OWN_VOICE
+    text = "\n".join(f"- {'OWN STORY: ' if OWN_VOICE.search(v['title']) else ''}{v['title']} | {v['channel']} | {v['views']} views, {v['subscribers']} subs, "
                      f"{v['minutes']} min, outlier x{v['outlier']}" for v in vids)
     stext = "\n".join(f"- {v['title']} | {v['channel']} | {v['views']} views, {v['subscribers']} subs, "
                       f"outlier x{v['outlier']}" for v in shorts) or "none found"

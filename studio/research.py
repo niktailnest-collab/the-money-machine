@@ -19,7 +19,7 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from studio import ai, search, variety  # noqa: E402
+from studio import demand, ai, search, variety  # noqa: E402
 from urllib.parse import urlparse  # noqa: E402
 
 
@@ -84,12 +84,13 @@ def is_about(text, name, product):
         bool(re.search(r"\bAI\b|\bagents?\b|\bSaaS\b|\bstartup", text))
 
 
+NEWS_SEARCHES = ["AI company news this week revenue", "AI startup collapse", "AI company valuation record founder", "most used AI app company story"]
 FALLBACK_SEARCHES = ["solo founder AI app revenue interview", "AI startup bootstrapped founder story",
                      "built an AI product revenue interview", "AI business founder how we built it"]
 FALLBACK_HN = ["AI revenue solo", "Show HN AI made", "my AI SaaS MRR"]
 
 
-WEIGHTS = dict(evidence=3, how=2, arc=2, money=2, fresh=1, curiosity=2)
+WEIGHTS = dict(evidence=3, how=1, arc=2, money=2, fresh=1, curiosity=2, wanted=5)  # (wanted is measured on YouTube, never guessed: studio/demand.py)
 PASS_MARK = 5.5
 
 
@@ -109,6 +110,11 @@ def compare(tl, items):
         talk = spoken_interviews(person_names(t["name"])[0], (labels(t.get("product", "")) or [""])[0], t.get("product", ""))
         hits += [dict(title=f"LONG INTERVIEW, can be heard: {e['title']}, {e['minutes']} min, {e['date']}", url=e["url"], snippet=e["about"]) for e in talk[:3]]
         t["talks"] = len(talk)
+        try:
+            t["demand"] = demand.measure(t["name"], t.get("product", ""))
+        except Exception as e:  # noqa: BLE001 (no units left today: nobody is judged by it)
+            print(f"[research] demand for {t['name']}: {type(e).__name__} {str(e)[:100]}", flush=True)
+            t["demand"] = None
         t["pages"] = list({m["url"]: f"{m['title'][:110]} | {m['url']} | {m.get('snippet', '')[:240]}" for m in hits}.values())[:8]
         t["sites"] = len({re.sub(r"^(www|m|blog)\.", "", re.sub(r"^https?://([^/]+).*", r"\1", m["url"])) for m in hits})
         time.sleep(1)
@@ -131,9 +137,15 @@ Return JSON: {{"stories":[{{"name":"...","evidence":0-10,"how":0-10,"arc":0-10,"
         t["urls"] = list(dict.fromkeys(t["urls"] + [p.split(" | ")[1] for p in pages if " | http" in p]))[:6]
         if not x:
             continue
-        m = {k: max(0.0, min(10.0, float(x.get(k) or 0))) for k in WEIGHTS}
+        d = t.get("demand")
+        W = {k: w for k, w in WEIGHTS.items() if k != "wanted" or d}
+        m = {k: max(0.0, min(10.0, float((d["wanted"] if k == "wanted" else x.get(k)) or 0))) for k in W}
         m["evidence"] = min(m["evidence"], {0: 1, 1: 4, 2: 7}.get(t["sites"], 10))  # (one site alone never proves a story)
-        t.update(marks=m, format=str(x.get("format")) if x.get("format") in ("film", "short", "both") else "both", score=round(sum(m[k] * w for k, w in WEIGHTS.items()) / sum(WEIGHTS.values()), 1), verdict=str(x.get("why") or "")[:240], worry=str(x.get("worry") or "")[:240])
+        t.update(marks=m, format=str(x.get("format")) if x.get("format") in ("film", "short", "both") else "both", score=round(sum(m[k] * w for k, w in W.items()) / sum(W.values()), 1), verdict=str(x.get("why") or "")[:240], worry=str(x.get("worry") or "")[:240])
+        if d and d["wanted"] < demand.LEAST:  # (the best film about something nobody looks for is shown to nobody)
+            t["score"] = min(t["score"], PASS_MARK - .1 if t["format"] != "short" else 4.4)
+            t["worry"] = f"hardly anybody watches videos about it (third best by strangers: {d['third']} views). " + t["worry"]
+        print(f"[research] {t['name']}: wanted {(d or {}).get('wanted')} ({(d or {}).get('third')} views, small channels {(d or {}).get('small')})", flush=True)
         print(f"[research] {t['name']}: {t['score']} from {t['sites']} site(s). {t['verdict']} Worry: {t['worry']}", flush=True)
     return sorted(tl, key=lambda t: -t.get("score", PASS_MARK))
 
@@ -153,7 +165,14 @@ def topics(n=8):
     hot = trends.notes("topics")  # people similar channels are doing well with this month
     for s in [x for x in hot.split("; ") if x][:4]:
         queries.append(f"{s.replace('(', '').replace(')', '')} revenue interview")
-    found = []
+    found, hits = [], []
+    try:
+        hits = demand.rising()
+    except Exception as e:  # noqa: BLE001
+        print(f"[research] what is rising: {type(e).__name__}", flush=True)
+    for v in hits:
+        found.append({"title": f"YOUTUBE, {v['views']:,} views on a channel with {v['subscribers']:,} subscribers: {v['title']}", "url": v["url"], "snippet": f"{v['channel']}, {v['published']}"})
+    queries += NEWS_SEARCHES
     for q in queries:
         found += search.search(q, 8)
         time.sleep(2)
@@ -175,17 +194,19 @@ def topics(n=8):
             seen.add(f["url"])
             items.append(f)
     prompt = (
-        "You pick stories for a YouTube channel about REAL people who used AI to build a business and make money. "
-        "From the search results below, list up to %d different people whose story is well documented in public "
-        "(interviews, their own posts, revenue they shared). Prefer people who explained HOW they did it in detail "
-        "(their tools, steps, marketing, numbers) in their own blog posts, threads or podcast interviews, and clear "
-        "arcs: struggle, a turning point, specific tools, real numbers. Strongly prefer stories from the present AI era "
+        "You pick stories for a young YouTube channel about how REAL people and companies make (and lose) money with AI. "
+        "From the search results below, list up to %d different stories. THE FIRST QUESTION for each: has a stranger who isn't in tech "
+        "already heard of this company, product, person or event, or does it touch their own money or job? Nobody finds a video about a name "
+        "nobody knows: a young channel is only shown to people when the SUBJECT is already on their minds. So: products millions use, "
+        "companies in the news right now, a rise, a crash, a scandal, a record, a decision that shocked people, and the person at the centre of it. "
+        "The lines marked YOUTUBE show what strangers really watched on small channels: look for the subjects behind them, never copy a title or an angle. "
+        "A small founder only when the story itself is so surprising that anybody would click without knowing the name. "
+        "Then: a clear arc (rise, turning point, price paid), real dated money figures, and enough serious reporting, interviews or own posts to tell exactly how it works. "
+        "\"name\" is the person at the centre (for a company: its founder or boss). Strongly prefer stories from the present AI era "
         "(key events in the last 2 years) with a public update in the last 6 months, using the AI tools people are "
         "actually using right now (owner, 20 Dec 2026: what they did and what they use, as it is now; nothing about "
-        "who we cover is fixed - follow the brief below, which is rewritten every week from what's rising). %sPrefer people who publish in their "
-        "own words (their blog, newsletter, posts, podcast interviews) - those are the only stories we can tell "
-        "exactly. %sSkip these people, already covered: %s. Skip big companies, scams, get-rich-quick "
-        "and anyone under 18. Only use URLs that appear in the results. \"product\" is the exact name of the product or company as the results write it, never a description.\n\nReturn JSON: {\"topics\": [{\"name\", "
+        "who we cover is fixed - follow the brief below, which is rewritten every week from what's rising). %s%sSkip these people, already covered: %s. Skip courses and get-rich-quick offers, politics and wars, somebody's private life, "
+        "accusations that no serious outlet reports, and anyone under 18. Only use URLs that appear in the results. \"product\" is the exact name of the product or company as the results write it, never a description.\n\nReturn JSON: {\"topics\": [{\"name\", "
         "\"product\", \"hook\" (one sentence), \"why\" (one sentence), \"urls\": [..]}]}\n\nRESULTS:\n%s"
         % (n, f"This week's brief: {trends.notes('brief')} " if trends.notes("brief") else "",
            f"Getting attention on similar channels this month (prefer them when well documented): {hot}. " if hot
@@ -196,8 +217,8 @@ def topics(n=8):
           if isinstance(t, dict) and t.get("name")]
     allowed = {i["url"] for i in items}
     for t in tl:  # pages that really name this person come first; a name that stands in no result is made up
-        by_name = [i["url"] for i in items if any(squash(p) in squash(f"{i['title']} {i.get('snippet', '')} {i['url']}")
-                                                  for p in person_names(t["name"]))]
+        by_name = [i["url"] for i in items if "youtube.com/watch" not in i["url"] and any(squash(p) in squash(f"{i['title']} {i.get('snippet', '')} {i['url']}")
+                                                  for p in person_names(t["name"]) + [q for q in labels(t.get("product", "")) if len(squash(q)) >= 4])]
         t["urls"] = list(dict.fromkeys(by_name + [u for u in t.get("urls", []) if u in allowed]))[:4] if by_name else []
     tl = [t for t in tl if t["urls"]]
     reg = people.load()
@@ -661,6 +682,12 @@ def good_enough(res):
     doesn't tell that part, or says that a figure is old). The money and how it was built are never optional."""
     gaps = res.get("gaps") or []
     strong = sum(1 for c in res.get("claims") or [] if c.get("strong"))
+    # A story everybody reports on (a known company, an event) is told from serious outlets, not from the founder's blog: then his life before, his own
+    # posts and the names of his tools may be missing, as long as the money, what happened and where it stands now are solid.
+    press = [c for c in res.get("claims") or [] if c.get("strong") and c.get("source") == "reputable"]
+    sites = {re.sub(r"^https?://(www\.)?([^/]+).*", r"\2", c.get("url") or "") for c in press}
+    if len(press) >= 40 and len(sites) >= 4 and not any(g.startswith(("a dated money series", "where they are now")) for g in gaps):
+        return True
     return not gaps or (len(gaps) == 1 and gaps[0].startswith(SOFT) and strong >= 60)
 
 

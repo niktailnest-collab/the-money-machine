@@ -192,7 +192,7 @@ def test_story_search_falls_back_only_without_a_brief(world, monkeypatch):
     monkeypatch.setattr(research, "ROOT", str(world))
     monkeypatch.setattr(ai, "generate", lambda p, **k: {"topics": []})
     research.topics()
-    assert queries == research.FALLBACK_SEARCHES
+    assert queries == research.FALLBACK_SEARCHES + research.NEWS_SEARCHES
 
 
 # ------------------------------------------------------------------ loop 2: the weekly strategist

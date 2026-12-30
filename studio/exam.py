@@ -149,6 +149,16 @@ def judge():
 def main(which="all"):
     if which == "google":
         return google() or []
+    if which == "demand":  # what does the studio measure for stories we know the answer to?
+        from studio import demand
+        for n, p in (("Dario Amodei", "Anthropic"), ("Jensen Huang", "Nvidia"), ("Aravind Srinivas", "Perplexity"), ("Roy Lee", "Cluely"), ("Michael Truell", "Cursor"), ("Anton Osika", "Lovable"),
+                     ("Claire Vo", "ChatPRD"), ("Maor Shlomo", "Base44"), ("Zain Javaid", "Ghost"), ("Batuhan Özyön", "Scrape.do")):
+            d = demand.measure(n, p) or {}
+            print(f"DEMAND {p}: {d.get('wanted')} third {d.get('third')} small {d.get('small')} {[(v['title'][:60], v['views']) for v in d.get('videos', [])[:3]]}", flush=True)
+        print("DEMAND typed:", demand.asked("anthropic"), flush=True)
+        for v in demand.rising():
+            print(f"RISING {v['views']} views, {v['subscribers']} subs: {v['title']} ({v['channel']})", flush=True)
+        return []
     if which == "looks":
         return looks() or []
     if which == "allowance":

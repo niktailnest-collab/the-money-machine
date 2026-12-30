@@ -11,7 +11,9 @@ Give each a mark from 0 to 10 for:
 - **arc**: does one person want something, get stuck, change something, and end somewhere else? A straight success list is a 3.
 - **money**: are there real, dated figures at several moments? A figure that only the founder states is fine if it is said to be his own; "estimated", "run rate" and "valued at" without a source are weak.
 - **fresh**: did the main events happen in 2025 or later, with something new in the last six months?
-- **curiosity**: would a stranger who doesn't care about start-ups click on this? A concrete surprising contrast ("15 people, 80 million dollars, one man") is a 9; "founder builds B2B software" is a 2.
+- **curiosity**: would a stranger who doesn't care about start-ups click on this? They must recognise something in it at once: a product they use, a company in the
+  news, a question about their own money or job. A known name in trouble is a 9; an unknown founder with a big number is a 4 (we tried: nobody was shown it); "founder builds B2B software" is a 1.
+- **wanted** isn't yours to mark: the studio measures on YouTube how many strangers watch videos about the subject (studio/demand.py). It weighs most.
 
 Be suspicious of: the person sells a course about it; the only source is the person's own advert; revenue screenshots nobody checked;
 huge numbers in tiny time with no named customers. Say so in "worry".
