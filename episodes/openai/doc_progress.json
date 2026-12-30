@@ -1,0 +1,200 @@
+{
+ "outline": {
+  "story": "In July 2026, Sam Altman publicly put OpenAI's planned computing outlay at $1.4 trillion, and the very same day CFO Sarah Friar walked investors back to about $600 billion before projections later climbed to $750 billion. Taking the bill apart shows how OpenAI grew to roughly $50 billion in annualized sales while still burning more than a dollar in operating losses for every dollar brought in. Meanwhile, supplier-backed data-center deals, a surging rival in Anthropic, halted ChatGPT Pro sign-ups, a slashed fundraising round, and new lawsuits left investors questioning whether sales can catch up to the spending.",
+  "approach": "Opens on a same-day spending clash, then traces revenue, costs, deals, and investor doubts.",
+  "length": "About twelve to thirteen minutes so the film can follow the money through audited losses, Ohio infrastructure deals, Anthropic's Q3 numbers, and the stalled 2026 fundraise without rushing.",
+  "question": "How did OpenAI reach roughly fifty billion dollars in annualized revenue while committing to hundreds of billions in data-center spending that strained its finances and investors?",
+  "title": "OpenAI's $50B Sales vs. Its $750B Data-Center Bill",
+  "promise": "In July 2026, OpenAI's CEO and CFO gave two wildly different numbers for future computing costs on the same day. This documentary follows the audited losses, chip deals, rival margins, and stalled funding behind the biggest spending bet in AI.",
+  "recap": [
+   "OpenAI grew from $1.6 billion in annualized revenue at the end of 2023 to roughly $50 billion by late 2026, yet its operating losses hit $13.5 billion in the third quarter of 2026 alone.",
+   "To feed severe computing shortages, OpenAI stacked deals with CoreWeave, Cerebras, Amazon, and Nvidia, including a planned southern Ohio campus and $750 billion in commitments through 2030.",
+   "When rival Anthropic posted higher quarterly revenue with a far smaller loss and OpenAI missed internal targets, OpenAI had to cut a planned $30 billion funding round down to $20 billion while facing fresh lawsuits."
+  ],
+  "home": "https://podcasts.apple.com/",
+  "look": "walnut",
+  "founder": "A man around forty, short brown hair, plain dark sweater and jeans.",
+  "chapters": [
+   {
+    "title": "The Spending Correction",
+    "time": "evening",
+    "mood": "reckon",
+    "turn": "From a headline $1.4 trillion plan to a public same-day correction showing how wide the gap over spending had become.",
+    "facts": [
+     "C157",
+     "C158",
+     "C153",
+     "C073"
+    ],
+    "words": 130
+   },
+   {
+    "title": "One Idea About Scale",
+    "time": "dawn",
+    "mood": "lift",
+    "turn": "From a 2012 research lesson that more compute makes AI better to a young nonprofit collecting far less than its promised $1 billion.",
+    "facts": [
+     "C003",
+     "C004",
+     "C005",
+     "C167",
+     "C168",
+     "C169"
+    ],
+    "words": 150
+   },
+   {
+    "title": "Too Many Paying Users",
+    "time": "morning",
+    "mood": "lift",
+    "turn": "From ChatGPT's overnight breakout to the first signs that surging demand broke OpenAI's servers and shook its leadership.",
+    "facts": [
+     "C171",
+     "C064",
+     "C047",
+     "C046",
+     "C027",
+     "C127",
+     "C175",
+     "C176"
+    ],
+    "words": 160
+   },
+   {
+    "title": "Taking The Bill Apart",
+    "time": "evening",
+    "mood": "reckon",
+    "turn": "From booming top-line sales to leaked 2025 audited numbers proving every new dollar brought far heavier losses.",
+    "facts": [
+     "C059",
+     "C060",
+     "C061",
+     "C062",
+     "C063",
+     "C161"
+    ],
+    "words": 230
+   },
+   {
+    "title": "Outgrowing One Cloud Partner",
+    "time": "morning",
+    "mood": "lift",
+    "turn": "From relying heavily on Microsoft to signing huge multi-year deals with CoreWeave, Cerebras, and Amazon Web Services.",
+    "facts": [
+     "C056",
+     "C057",
+     "C055",
+     "C091",
+     "C092",
+     "C093",
+     "C094",
+     "C160"
+    ],
+    "words": 180
+   },
+   {
+    "title": "The Ohio Mega Campus",
+    "time": "evening",
+    "mood": "reckon",
+    "turn": "From an ambitious data-center lease in Ohio to a public retreat over how much Nvidia was willing to guarantee.",
+    "facts": [
+     "C141",
+     "C144",
+     "C147",
+     "C138",
+     "C136",
+     "C135",
+     "C137",
+     "C142",
+     "C139",
+     "C149",
+     "C152"
+    ],
+    "words": 240
+   },
+   {
+    "title": "Investors Playing The Bank",
+    "time": "dawn",
+    "mood": "low",
+    "turn": "From record-breaking funding rounds to realizing the money comes largely from suppliers leaving $100 billion in cash against $750 billion in bills.",
+    "facts": [
+     "C028",
+     "C050",
+     "C029",
+     "C031",
+     "C118",
+     "C030",
+     "C150",
+     "C073"
+    ],
+    "words": 170
+   },
+   {
+    "title": "Anthropic Pulls Ahead",
+    "time": "evening",
+    "mood": "reckon",
+    "turn": "From assuming OpenAI's lead was safe to watching Anthropic pass it in quarterly revenue with a fraction of the operating loss.",
+    "facts": [
+     "C116",
+     "C115",
+     "C104",
+     "C078",
+     "C099",
+     "C089",
+     "C082",
+     "C100",
+     "C101",
+     "C105",
+     "C085"
+    ],
+    "words": 210
+   },
+   {
+    "title": "Missed Targets, Paused Plans",
+    "time": "evening",
+    "mood": "low",
+    "turn": "From bullish revenue projections to paused $200 subscriptions, an 80% jump in cash burn, flat sales, and a shrinking fundraise.",
+    "facts": [
+     "C121",
+     "C123",
+     "C025",
+     "C026",
+     "C079",
+     "C045",
+     "C068",
+     "C080",
+     "C081",
+     "C077",
+     "C087",
+     "C111",
+     "C072",
+     "C086",
+     "C076"
+    ],
+    "words": 220
+   },
+   {
+    "title": "The Bill Still Open",
+    "time": "dawn",
+    "mood": "low",
+    "turn": "From short-term product limits to mounting lawsuits, a safety firing, and the unanswered bet on 2027 revenue.",
+    "facts": [
+     "C178",
+     "C042",
+     "C096",
+     "C024",
+     "C071",
+     "C083",
+     "C090",
+     "C073"
+    ],
+    "words": 180
+   }
+  ],
+  "slug": "openai"
+ },
+ "chapters": {},
+ "rounds": 0,
+ "pen": "gemini:gemini-helium",
+ "pen_waits": 1
+}
