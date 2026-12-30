@@ -1,0 +1,1973 @@
+{
+ "slug": "chatprd-look",
+ "name": "Claire Vo",
+ "product": "ChatPRD",
+ "product_url": "https://www.chatprd.ai/",
+ "home": "https://www.chatprd.ai/",
+ "title": "Why One Founder With 50,000 Users Killed Free Trials",
+ "question": "How does one full-time founder run a fifty-thousand-user AI business, and what breaks when every bill lands on her?",
+ "promise": "A plain look at how Claire Vo built ChatPRD with zero venture capital, AI agents handling most support, and a tiny fractional team. It also follows the tens of thousands of dollars lost to free-trial fraud and what remains unknown about the business.",
+ "approach": "Opens on the costly fraud leak, then traces how a solo side project grew.",
+ "length": "About nine minutes, enough to unpack the fraud, the agent workflow, and the missing revenue numbers without padding.",
+ "recap": [
+  "Claire Vo built ChatPRD in 2023 to copy her own workflow, kept working weekends for eighteen months, and grew it to over fifty thousand users by May 2026 with zero venture capital.",
+  "She stayed the only full-time employee, using small fractional help plus AI agents that resolved seventy to eighty percent of support tickets and daily busywork.",
+  "In 2026, fraudsters abused free trials and promo codes to cost her tens of thousands of dollars, leading her to shut down free trials while exact revenue and launch pricing stay unpublished."
+ ],
+ "founder": "a woman around forty, dark hair, plain black sweater and jeans",
+ "look": "night",
+ "chapters": [
+  {
+   "id": "A",
+   "title": "The Twenty-Four-Hour Leak",
+   "time": "evening",
+   "mood": "reckon",
+   "lines": [
+    {
+     "id": "A01",
+     "say": "Strangers hooked their own software into Claire Vo's app and left it running day and night.",
+     "act": "quiet, straight in, slightly stunned",
+     "facts": [
+      "C254"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "9dd23374ba"
+    },
+    {
+     "id": "A02",
+     "say": "Claire paid the bill.",
+     "act": "flat, deadpan, letting it drop",
+     "facts": [
+      "C252"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "c2b2e53039"
+    },
+    {
+     "id": "A03",
+     "say": "ChatPRD is her AI tool for product managers, built with zero venture money.",
+     "act": "matter-of-fact, setting the stakes",
+     "facts": [
+      "C253",
+      "C078"
+     ],
+     "show": {
+      "do": "page",
+      "url": "https://www.chatprd.ai/",
+      "find": ""
+     },
+     "checked": "fcc8502add"
+    },
+    {
+     "id": "A04",
+     "say": "By May twenty twenty-six, it had over fifty thousand users.",
+     "act": "light lift, impressed despite the mess",
+     "facts": [
+      "C095"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "9875f7ce04"
+    },
+    {
+     "id": "A05",
+     "say": "Only one full-time employee runs it, Claire, alongside a tiny part-time crew.",
+     "act": "leaning in, highlighting how small",
+     "facts": [
+      "C091"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "03dfb19523"
+    },
+    {
+     "id": "A06",
+     "say": "Every AI prompt costs money, billed in tiny text chunks called tokens.",
+     "act": "clear, brisk, plain explanation",
+     "facts": [
+      "C252"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "3b714c110e"
+    },
+    {
+     "id": "A07",
+     "say": "So abusers went after those tokens.",
+     "act": "tighter, voice dropping low",
+     "facts": [
+      "C252",
+      "C254"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "7c0b986492"
+    },
+    {
+     "id": "A08",
+     "say": "They farmed free trials with fresh accounts and resold discount codes.",
+     "act": "rhythmic, ticking off the bleed",
+     "facts": [
+      "C254"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "056f685458"
+    },
+    {
+     "id": "A09",
+     "say": "Worse, they wrapped her app in a relay.",
+     "act": "tense, slowing down a beat",
+     "facts": [
+      "C254"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "484c97bfec"
+    },
+    {
+     "id": "A10",
+     "say": "It works like a middleman pipe, sending outsiders' requests through her app while she pays.",
+     "act": "patient, plainspoken, making it click",
+     "facts": [
+      "C254"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "2365f6dfd2"
+    },
+    {
+     "id": "A11",
+     "say": "And that custom connector? It ran nonstop heavy tasks on her tab.",
+     "act": "dry disbelief, understated weight",
+     "facts": [
+      "C254"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "f30dcd5a96"
+    },
+    {
+     "id": "A12",
+     "say": "She says the fraud drained tens of thousands of dollars over the past year.",
+     "act": "heavy, sober, letting it land",
+     "facts": [
+      "C252"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "75d2420f69"
+    },
+    {
+     "id": "A13",
+     "say": "So she ended it.",
+     "act": "short, clipped, decisive",
+     "facts": [
+      "C255"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "14e0650d5d"
+    },
+    {
+     "id": "A14",
+     "say": "Claire killed free trials for good.",
+     "act": "firm, final, zero celebration",
+     "facts": [
+      "C255"
+     ],
+     "show": {
+      "do": "scene",
+      "who": "founder",
+      "what": "closes a laptop lid and rests both hands on the table",
+      "where": "home office in the evening",
+      "move": "the laptop lid closing and hands lowering"
+     },
+     "checked": "f36584734c"
+    },
+    {
+     "id": "A15",
+     "say": "That stopped the leak. Every big risk still lands on one full-time founder.",
+     "act": "quiet, wry, leaving it open",
+     "facts": [
+      "C255",
+      "C091",
+      "C083"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "6ef374dce2"
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "title": "A Glass of Wine",
+   "time": "dawn",
+   "mood": "low",
+   "lines": [
+    {
+     "id": "B01",
+     "say": "One glass of wine a week.",
+     "act": "dry and quiet, landing flat",
+     "facts": [
+      "C098"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "1e012561d8"
+    },
+    {
+     "id": "B02",
+     "say": "She says that was all she hoped this project would pay for.",
+     "act": "conversational, slight amused shrug",
+     "facts": [
+      "C098"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "09d7e98ed0"
+    },
+    {
+     "id": "B03",
+     "say": "It was for learning, not a business.",
+     "act": "plain, lowering expectations",
+     "facts": [
+      "C098"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "a543c57b4a"
+    },
+    {
+     "id": "B04",
+     "say": "Which sounds funny, given her resume.",
+     "act": "wry pivot, eyebrow raised",
+     "facts": [
+      "C002"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "510fc56ddd"
+    },
+    {
+     "id": "B05",
+     "say": "She'd already founded a startup and sold it.",
+     "act": "matter-of-fact, brisk",
+     "facts": [
+      "C002"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "7522bb0091"
+    },
+    {
+     "id": "B06",
+     "say": "Three times, she ran both product and engineering as a top executive, including at LaunchDarkly.",
+     "act": "steady, giving her weight",
+     "facts": [
+      "C002"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "9a2436ff6b"
+    },
+    {
+     "id": "B07",
+     "say": "Those jobs threw so much at her at once, she built a helper just to survive them.",
+     "act": "tired honesty, slowing slightly",
+     "facts": [
+      "C104"
+     ],
+     "show": {
+      "do": "scene",
+      "who": "founder",
+      "what": "closes a thick paper notebook and pulls a laptop forward",
+      "where": "a quiet kitchen table",
+      "move": "hands close the notebook cover and slide the laptop closer"
+     },
+     "checked": "3f8e6009dd"
+    },
+    {
+     "id": "B08",
+     "say": "A copy of her own way of working, she calls it.",
+     "act": "soft, close, explaining simply",
+     "facts": [
+      "C104"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "9ca3a24800"
+    },
+    {
+     "id": "B09",
+     "say": "She admits she'd never heard of the Eisenhower box, a four-square grid for sorting tasks by urgent and important.",
+     "act": "light, candid, tiny smile",
+     "facts": [
+      "C097"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "df1fc33b5f"
+    },
+    {
+     "id": "B10",
+     "say": "She had to look it up.",
+     "act": "flat, deadpan beat",
+     "facts": [
+      "C097"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "6ee942af02"
+    },
+    {
+     "id": "B11",
+     "say": "ChatGPT already knew it.",
+     "act": "quick, wry payoff",
+     "facts": [
+      "C097"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "3bdbdbe755"
+    },
+    {
+     "id": "B12",
+     "say": "She argues building a product takes far less cash now than ten years ago.",
+     "act": "even, plainly stating her view",
+     "facts": [
+      "C099"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "9e8195602a"
+    },
+    {
+     "id": "B13",
+     "say": "Even the start date shifts when she tells it.",
+     "act": "quiet shift into doubt",
+     "facts": [
+      "C022",
+      "C094"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "6bf5ae16aa"
+    },
+    {
+     "id": "B14",
+     "say": "Once, she said she built ChatPRD in late twenty twenty-three, an experiment she never expected to become real.",
+     "act": "measured, laying out version one",
+     "facts": [
+      "C022"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "1fb69ff6e0"
+    },
+    {
+     "id": "B15",
+     "say": "Another time, she said the idea came earlier that year, before LaunchDarkly.",
+     "act": "contrasting tone, version two",
+     "facts": [
+      "C094"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "915c8888da"
+    },
+    {
+     "id": "B16",
+     "say": "The exact month isn't known.",
+     "act": "spare, honest admission",
+     "facts": [
+      "C022",
+      "C094"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "03d219c605"
+    },
+    {
+     "id": "B17",
+     "say": "Neither is how she first built it.",
+     "act": "low, letting the gap sit",
+     "facts": [
+      "C022",
+      "C094"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "6a2f4bf8c8"
+    },
+    {
+     "id": "B18",
+     "say": "Either way, it started as a personal helper beside a real job.",
+     "act": "quiet close, leaving it open",
+     "facts": [
+      "C022",
+      "C104"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "404325ab38"
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "title": "Eighteen Months of Weekends",
+   "time": "morning",
+   "mood": "lift",
+   "lines": [
+    {
+     "id": "C01",
+     "say": "Every weekend for eighteen months, Claire kept building. Every holiday, too.",
+     "act": "steady and matter-of-fact, landing the grind",
+     "facts": [
+      "C100"
+     ],
+     "show": {
+      "do": "scene",
+      "who": "founder",
+      "what": "seen from behind typing steadily on a laptop with no visible screen",
+      "where": "a quiet home table on a weekend morning",
+      "move": "slow sideways drift past a coffee mug"
+     },
+     "checked": "dec156b59d"
+    },
+    {
+     "id": "C02",
+     "say": "Every single day, she says.",
+     "act": "quiet disbelief, short drop",
+     "facts": [
+      "C100"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "9bc47a8391"
+    },
+    {
+     "id": "C03",
+     "say": "Most work tools ask people to build a brand-new habit.",
+     "act": "plain and conversational, setting up the hurdle",
+     "facts": [
+      "C096"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "940f2c864d"
+    },
+    {
+     "id": "C04",
+     "say": "This tool didn't ask.",
+     "act": "crisp and dry, turning the corner",
+     "facts": [
+      "C096"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "3869593c79"
+    },
+    {
+     "id": "C05",
+     "say": "Product managers spend their weeks buried in long planning docs.",
+     "act": "sympathetic and brisk, naming the chore",
+     "facts": [
+      "C096"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "fae502a672"
+    },
+    {
+     "id": "C06",
+     "say": "So she built what she calls a painkiller. It clears that paperwork without changing how anyone works.",
+     "act": "warm and clear, letting the idea land",
+     "facts": [
+      "C096"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "0744b97224"
+    },
+    {
+     "id": "C07",
+     "say": "And she kept the technical setup simple.",
+     "act": "light shift, moving along quickly",
+     "facts": [
+      "C111"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "b2ac599978"
+    },
+    {
+     "id": "C08",
+     "say": "She hosted it on Vercel, a web-hosting service that puts apps online so she didn't have to babysit computers herself.",
+     "act": "helpful and plain, keeping pace smooth",
+     "facts": [
+      "C111"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "59d9278a5f"
+    },
+    {
+     "id": "C09",
+     "say": "She said she was quite happy with it.",
+     "act": "dry understatement, slight smile",
+     "facts": [
+      "C111"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "55372fb02b"
+    },
+    {
+     "id": "C10",
+     "say": "By April twenty twenty-four, updates started rolling out fast.",
+     "act": "picking up energy, forward momentum",
+     "facts": [
+      "C035",
+      "C036",
+      "C037"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "b4be6da219"
+    },
+    {
+     "id": "C11",
+     "say": "She added chat support, inviting users to message her directly with feedback or ideas.",
+     "act": "open and eager, showing the hustle",
+     "facts": [
+      "C035"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "82970e26e9"
+    },
+    {
+     "id": "C12",
+     "say": "She fixed up the mobile version so people could write planning docs on the go.",
+     "act": "practical and upbeat, steady tempo",
+     "facts": [
+      "C036"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "09dcdf9d49"
+    },
+    {
+     "id": "C13",
+     "say": "And she cleared out tons of bugs.",
+     "act": "quick toss-off, brisk rhythm",
+     "facts": [
+      "C037"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "b65e45c71e"
+    },
+    {
+     "id": "C14",
+     "say": "By July, she said she'd casually built a quarter's worth of features in a few weeks.",
+     "act": "wry amusement, leaning on casually",
+     "facts": [
+      "C018"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "88cc385ff0"
+    },
+    {
+     "id": "C15",
+     "say": "Then came the first-year tally.",
+     "act": "measured pause, building lift",
+     "facts": [
+      "C175"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "2826990305"
+    },
+    {
+     "id": "C16",
+     "say": "ChatPRD had completed over two hundred thousand chats, by her own count.",
+     "act": "bright and clear, giving scale room",
+     "facts": [
+      "C175"
+     ],
+     "show": {
+      "do": "page",
+      "url": "https://www.chatprd.ai/blog/chatprd-the-first-year",
+      "find": "Over 50k chats on the app and"
+     },
+     "checked": "52945dbf6e"
+    },
+    {
+     "id": "C17",
+     "say": "It earned a four-and-a-half-star rating.",
+     "act": "crisp and impressed, clean lift",
+     "facts": [
+      "C175"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "070b6a2e54"
+    },
+    {
+     "id": "C18",
+     "say": "Not bad for a weekend side project.",
+     "act": "dry, understated warmth",
+     "facts": [
+      "C100",
+      "C175"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "bb15ae31dc"
+    },
+    {
+     "id": "C19",
+     "say": "Then a login change sent new team signups falling.",
+     "act": "drops slightly, curious and open",
+     "facts": [
+      "C113"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "ae48ee3826"
+    }
+   ]
+  },
+  {
+   "id": "D",
+   "title": "The Fix That Tanked Signups",
+   "time": "dawn",
+   "mood": "low",
+   "lines": [
+    {
+     "id": "D01",
+     "say": "In May twenty twenty-four, Claire simplified how people logged in.",
+     "act": "plain, setting up a surprise",
+     "facts": [
+      "C113"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "89073f0318"
+    },
+    {
+     "id": "D02",
+     "say": "She wanted returning customers to reach their existing accounts easily.",
+     "act": "reasonable, calm",
+     "facts": [
+      "C113"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "9b3990a197"
+    },
+    {
+     "id": "D03",
+     "say": "Instead, the rate of new teams signing up tanked.",
+     "act": "flat, stomach-dropping",
+     "facts": [
+      "C113"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "b454100278"
+    },
+    {
+     "id": "D04",
+     "say": "On paper, growth suddenly looked broken.",
+     "act": "worried, tight",
+     "facts": [
+      "C113"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "5169287e76"
+    },
+    {
+     "id": "D05",
+     "say": "Then she looked closer.",
+     "act": "pausing, curious",
+     "facts": [],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "6b094c7c53"
+    },
+    {
+     "id": "D06",
+     "say": "Before the fix, returning users were getting steered into making brand-new teams by mistake.",
+     "act": "relieved, clicking clear",
+     "facts": [
+      "C113"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "8e74c97422"
+    },
+    {
+     "id": "D07",
+     "say": "Afterward, they were just reaching the login they actually wanted.",
+     "act": "dry chuckle, unbothered",
+     "facts": [
+      "C113"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "7a9e3109f3"
+    },
+    {
+     "id": "D08",
+     "say": "Demand wasn't shrinking. Her calendar was.",
+     "act": "sharper, pivoting",
+     "facts": [],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "6a7c104c00"
+    },
+    {
+     "id": "D09",
+     "say": "That spring, she went on Lenny's Podcast to talk about ChatPRD.",
+     "act": "brisk, moving on",
+     "facts": [
+      "C039"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "a6fcd218ce"
+    },
+    {
+     "id": "D10",
+     "say": "She spoke at Sauce's AI event in San Francisco, and took the stage at Config to share hard truths about product management.",
+     "act": "rising pace, confident",
+     "facts": [
+      "C025",
+      "C019"
+     ],
+     "show": {
+      "do": "scene",
+      "who": "founder",
+      "what": "pausing in a busy hallway holding a conference lanyard",
+      "where": "a modern convention center corridor",
+      "move": "attendees walk past blurred behind"
+     },
+     "checked": "e7d24a8951"
+    },
+    {
+     "id": "D11",
+     "say": "Still, in May she joked her team of one had only hired half a person, because she kept her day job.",
+     "act": "amused, slightly tired",
+     "facts": [
+      "C105"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "80e99b687d"
+    },
+    {
+     "id": "D12",
+     "say": "Customers and inbound sales requests kept stacking up.",
+     "act": "pressing, urgent",
+     "facts": [
+      "C102"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "3c89461b0a"
+    },
+    {
+     "id": "D13",
+     "say": "She decided the company was held back by her split attention, so she stepped into founding full time.",
+     "act": "decisive, clean release",
+     "facts": [
+      "C102"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "f943a1bb39"
+    },
+    {
+     "id": "D14",
+     "say": "Still, that didn't mean she wanted a big team.",
+     "act": "foreboding, low turn",
+     "facts": [],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "4529e85623"
+    }
+   ]
+  },
+  {
+   "id": "E",
+   "title": "The Fourth of July Hire",
+   "time": "evening",
+   "mood": "reckon",
+   "lines": [
+    {
+     "id": "E01",
+     "say": "Claire had argued that the ideal team size for high-impact work was one person.",
+     "act": "confident, almost stubborn",
+     "facts": [
+      "C120"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "8080ffc85c"
+    },
+    {
+     "id": "E02",
+     "say": "Certainly fewer than ten.",
+     "act": "short, emphatic",
+     "facts": [
+      "C120"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "eb01d3edbb"
+    },
+    {
+     "id": "E03",
+     "say": "At larger companies, she had seen extra headcount make each hire's incremental payoff drop fast.",
+     "act": "experienced, skeptical",
+     "facts": [
+      "C115"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "b9b8e12e46"
+    },
+    {
+     "id": "E04",
+     "say": "Then came a Fourth of July weekend scare.",
+     "act": "low, ominous",
+     "facts": [
+      "C084"
+     ],
+     "show": {
+      "do": "scene",
+      "who": "founder",
+      "what": "stepping away from a patio table to check a buzzing phone",
+      "where": "a backyard gathering in summer",
+      "move": "head tilts down as guests talk behind"
+     },
+     "checked": "930c0eb22e"
+    },
+    {
+     "id": "E05",
+     "say": "She didn't say what broke, only that it proved she was a single point of failure.",
+     "act": "honest, stark",
+     "facts": [
+      "C084"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "bff78e9a3b"
+    },
+    {
+     "id": "E06",
+     "say": "Two days later, she hired her first engineer.",
+     "act": "crisp, fast pivot",
+     "facts": [
+      "C084"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "3ff0c18169"
+    },
+    {
+     "id": "E07",
+     "say": "By May twenty twenty-five, she said profits could cover payroll.",
+     "act": "practical, measured",
+     "facts": [
+      "C127"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "1cf9ee84f5"
+    },
+    {
+     "id": "E08",
+     "say": "That funded two engineers.",
+     "act": "short, clean landing",
+     "facts": [
+      "C127"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "34b9f78a23"
+    },
+    {
+     "id": "E09",
+     "say": "Marketing didn't come from a headhunter either.",
+     "act": "light, amused",
+     "facts": [],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "432c5f5427"
+    },
+    {
+     "id": "E10",
+     "say": "She emailed a growth specialist named Elisa just to thank her for a YouTube video.",
+     "act": "warm, conversational",
+     "facts": [
+      "C124"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "6a609a765c"
+    },
+    {
+     "id": "E11",
+     "say": "Elisa offered help, so Claire asked her to teach video and run newsletters and social posts.",
+     "act": "pleased, brisk",
+     "facts": [
+      "C124"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "ea2e60369e"
+    },
+    {
+     "id": "E12",
+     "say": "Later, she described a compact roster of engineers, part-time support, and a part-time enterprise salesperson.",
+     "act": "matter-of-fact, taking stock",
+     "facts": [
+      "C103"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "5b46b7f5a3"
+    },
+    {
+     "id": "E13",
+     "say": "Still, the team labels blur a little.",
+     "act": "cautious, honest flag",
+     "facts": [],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "3687704ad6"
+    },
+    {
+     "id": "E14",
+     "say": "Elsewhere she insisted she stayed the lone owner with no investment and no other full-time staff.",
+     "act": "plain, keeping doubt alive",
+     "facts": [
+      "C076",
+      "C091"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "620d9349bf"
+    },
+    {
+     "id": "E15",
+     "say": "Even with contractors, nobody handles every chore alone.",
+     "act": "curious, teeing up the trick",
+     "facts": [],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "2bd5c57f8c"
+    }
+   ]
+  },
+  {
+   "id": "F",
+   "title": "Twenty Agents to One Human",
+   "time": "morning",
+   "mood": "lift",
+   "lines": [
+    {
+     "id": "F01",
+     "say": "Someone joins Claire's meeting and asks if Sam is coming.",
+     "act": "light, amused, dropping straight in",
+     "facts": [
+      "C086"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "1203a74f29"
+    },
+    {
+     "id": "F02",
+     "say": "Sam isn't a human.",
+     "act": "dry, crisp punchline",
+     "facts": [
+      "C086"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "b9d8a5bf5a"
+    },
+    {
+     "id": "F03",
+     "say": "By May twenty twenty-six, ChatPRD had handled nearly a million chats.",
+     "act": "steady, grounding the scale",
+     "facts": [
+      "C095"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "03462f8f05"
+    },
+    {
+     "id": "F04",
+     "say": "A basic chatbot just answers and waits.",
+     "act": "plain, brisk contrast",
+     "facts": [],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "e049badf03"
+    },
+    {
+     "id": "F05",
+     "say": "An AI agent gets rules and app access, so it finishes the chore itself.",
+     "act": "clear, everyday explanation",
+     "facts": [
+      "C085",
+      "C093"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "20f1e0ed17"
+    },
+    {
+     "id": "F06",
+     "say": "Her assistant agent, Polly, checks Claire's calendar every fifteen minutes, researches guests, and sends briefs.",
+     "act": "upbeat, rhythmic, walking through it",
+     "facts": [
+      "C085"
+     ],
+     "show": {
+      "do": "scene",
+      "who": "founder",
+      "what": "pauses to glance at her phone in an office hallway",
+      "where": "quiet San Francisco hallway",
+      "move": "she glances down, nods once, and keeps walking"
+     },
+     "checked": "a0a7f40afa"
+    },
+    {
+     "id": "F07",
+     "say": "She says she deals with AI about twenty times more than any human teammate.",
+     "act": "plain, letting the gap land",
+     "facts": [
+      "C092"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "5068eadc83"
+    },
+    {
+     "id": "F08",
+     "say": "And by her count, agents close seventy to eighty percent of support tickets.",
+     "act": "matter-of-fact, attributing once in passing",
+     "facts": [
+      "C093"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "596c949fc1"
+    },
+    {
+     "id": "F09",
+     "say": "She used to doubt it.",
+     "act": "short, wry turn",
+     "facts": [
+      "C032"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "6cc9d60563"
+    },
+    {
+     "id": "F10",
+     "say": "In April, she returned to Lenny's Podcast to explain OpenClaw—software you install to run a crew of AI helpers.",
+     "act": "engaging, defining it smoothly",
+     "facts": [
+      "C032",
+      "C033"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "f591391122"
+    },
+    {
+     "id": "F11",
+     "say": "Then she published a newsletter guide, from first install to running the whole crew.",
+     "act": "brisk, keeping momentum",
+     "facts": [
+      "C033"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "fecde5d040"
+    },
+    {
+     "id": "F12",
+     "say": "For her own chores, she used Codex, an AI coding tool that reads instructions and runs computer tasks.",
+     "act": "leaning in, slowing for the method",
+     "facts": [
+      "C049",
+      "C056",
+      "C064"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "b74d0a9522"
+    },
+    {
+     "id": "F13",
+     "say": "Take her LinkedIn message backlog.",
+     "act": "flat, concrete setup",
+     "facts": [
+      "C064"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "1e7eb05669"
+    },
+    {
+     "id": "F14",
+     "say": "So she gave Codex her rules for real contacts, pitches to skip, and short replies.",
+     "act": "quick, step by step",
+     "facts": [
+      "C064"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "cc92dcb7f2"
+    },
+    {
+     "id": "F15",
+     "say": "Then it sorted the backlog.",
+     "act": "snappy little payoff",
+     "facts": [
+      "C064"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "7465def816"
+    },
+    {
+     "id": "F16",
+     "say": "It also clicked through YouTube Shorts publishing.",
+     "act": "tossing off another chore",
+     "facts": [
+      "C056"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "ef4fb83160"
+    },
+    {
+     "id": "F17",
+     "say": "On Sanity, her publishing site, agents save edited drafts straight in without a developer rebuild.",
+     "act": "clear, zero jargon",
+     "facts": [
+      "C068"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "b90e92df5d"
+    },
+    {
+     "id": "F18",
+     "say": "She even let Codex trim weak, repeat software tests, while keeping privacy, permissions, and blocks on repeat paid AI calls.",
+     "act": "sobering slightly, eyeing the bill",
+     "facts": [
+      "C049",
+      "C050"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "5d6c401278"
+    },
+    {
+     "id": "F19",
+     "say": "Nobody outside can verify her numbers, though.",
+     "act": "quiet, honest doubt",
+     "facts": [
+      "C092",
+      "C093",
+      "C095"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "1295cabfb1"
+    },
+    {
+     "id": "F20",
+     "say": "Still, for her Lenny Summit talk, Codex turned her slides and notes into one compact PDF.",
+     "act": "lift returning, eyes ahead",
+     "facts": [
+      "C072"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "25960bba2a"
+    },
+    {
+     "id": "F21",
+     "say": "Even how she ran the business was becoming material for the stage.",
+     "act": "quietly intriguing, door left open",
+     "facts": [
+      "C032",
+      "C033",
+      "C072"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "3a1be62d82"
+    }
+   ]
+  },
+  {
+   "id": "G",
+   "title": "The Loudspeaker",
+   "time": "morning",
+   "mood": "lift",
+   "lines": [
+    {
+     "id": "G01",
+     "say": "In May twenty twenty-five, Claire said product management was dead.",
+     "act": "blunt and wry, letting dead hang",
+     "facts": [
+      "C121"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "60ec08078d"
+    },
+    {
+     "id": "G02",
+     "say": "Strange line from someone selling a tool for product managers.",
+     "act": "dry, amused, half smiling",
+     "facts": [],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "e0307e1b01"
+    },
+    {
+     "id": "G03",
+     "say": "Not doom and gloom, she explained. Just pain ahead for anyone unprepared over the next eighteen months.",
+     "act": "plain, steady, clarifying her point",
+     "facts": [
+      "C121"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "59b0749dac"
+    },
+    {
+     "id": "G04",
+     "say": "Selling a document app wasn't enough.",
+     "act": "crisp pivot, picking up pace",
+     "facts": [],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "e0d341b48f"
+    },
+    {
+     "id": "G05",
+     "say": "She built a loudspeaker instead.",
+     "act": "firm, decisive, lifting slightly",
+     "facts": [],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "d7a92451ad"
+    },
+    {
+     "id": "G06",
+     "say": "Over a year before July twenty twenty-six, she launched the Solo Founders podcast with Lenny.",
+     "act": "brisk, grounded, moving right along",
+     "facts": [
+      "C087"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "700d552063"
+    },
+    {
+     "id": "G07",
+     "say": "The bet: people wanted hands-on AI demos, not theory.",
+     "act": "direct, conversational, warm",
+     "facts": [
+      "C087"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "f8cf417a20"
+    },
+    {
+     "id": "G08",
+     "say": "She says that spotlight brings visibility to her, to ChatPRD, and to other builders.",
+     "act": "measured, laying out the payoff",
+     "facts": [
+      "C088"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "e7fe01723b"
+    },
+    {
+     "id": "G09",
+     "say": "Her other projects feed that same crowd.",
+     "act": "steady, connecting the pieces",
+     "facts": [],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "d4a0aa9155"
+    },
+    {
+     "id": "G10",
+     "say": "Take How I AI, the show she hosts alongside ChatPRD.",
+     "act": "easy, casual, picking up speed",
+     "facts": [
+      "C001"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "d3272b6143"
+    },
+    {
+     "id": "G11",
+     "say": "In September twenty twenty-six, she reviewed nearly three hundred ready-made AI instructions, updating most.",
+     "act": "precise, crisp, showing the scale",
+     "facts": [
+      "C051"
+     ],
+     "show": {
+      "do": "page",
+      "url": "https://www.clairevo.com",
+      "find": "The review covered 286 skills. We published"
+     },
+     "checked": "74bbf3491a"
+    },
+    {
+     "id": "G12",
+     "say": "On October eighth, once approved, she published them inside a plugin—an add-on you install in an AI tool to load shortcuts automatically.",
+     "act": "clear, patient, explaining plainly",
+     "facts": [
+      "C052"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "5550df4b15"
+    },
+    {
+     "id": "G13",
+     "say": "Free shortcuts draw the crowd.",
+     "act": "short, punchy, knowing",
+     "facts": [],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "4acc5dd2e5"
+    },
+    {
+     "id": "G14",
+     "say": "ChatPRD sits right beside them.",
+     "act": "quiet emphasis, landing cleanly",
+     "facts": [],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "639f2e1693"
+    },
+    {
+     "id": "G15",
+     "say": "Same idea for companies. At CXO.dev, she helps teams put AI to work.",
+     "act": "bright, shifting gears smoothly",
+     "facts": [
+      "C001"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "7e44a079c7"
+    },
+    {
+     "id": "G16",
+     "say": "One Saturday in September twenty twenty-six, she prototyped it right beside ChatPRD research.",
+     "act": "unhurried, matter-of-fact, intimate",
+     "facts": [
+      "C046"
+     ],
+     "show": {
+      "do": "scene",
+      "who": "founder",
+      "what": "sits seen from behind writing across two open notebooks",
+      "where": "a quiet apartment kitchen table on a Saturday morning",
+      "move": "A hand flips a page from one notebook to the other"
+     },
+     "checked": "605a20927a"
+    },
+    {
+     "id": "G17",
+     "say": "How CXO.dev makes money, she doesn't say.",
+     "act": "candid, slight shrug, honest",
+     "facts": [
+      "C001",
+      "C046"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "d916dbc8da"
+    },
+    {
+     "id": "G18",
+     "say": "Then came her Solo Founders Program.",
+     "act": "rising energy, widening the frame",
+     "facts": [
+      "C079"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "9ce53523b0"
+    },
+    {
+     "id": "G19",
+     "say": "She says it invests a hundred thousand dollars.",
+     "act": "level, letting the sum sit",
+     "facts": [
+      "C079"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "a5d57d482c"
+    },
+    {
+     "id": "G20",
+     "say": "The promise is real progress in three months.",
+     "act": "brisk, matter-of-fact",
+     "facts": [
+      "C079"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "47273768cb"
+    },
+    {
+     "id": "G21",
+     "say": "She says AI gives founders choices—raise investor cash, or don't.",
+     "act": "reflective, clear, building to turn",
+     "facts": [
+      "C081"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "ad5e9d663f"
+    },
+    {
+     "id": "G22",
+     "say": "For ChatPRD, she insists she took zero venture capital.",
+     "act": "firm, restrained conviction",
+     "facts": [
+      "C078"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "3c851b19e1"
+    },
+    {
+     "id": "G23",
+     "say": "All that public work keeps demand coming without backers.",
+     "act": "quiet, steady, pulling back",
+     "facts": [],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "5c4072d9b7"
+    },
+    {
+     "id": "G24",
+     "say": "What it doesn't show is the ledger underneath.",
+     "act": "low, lingering, leaving doubt open",
+     "facts": [],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "d05b5ef56f"
+    }
+   ]
+  },
+  {
+   "id": "H",
+   "title": "What Nobody Can Check",
+   "time": "evening",
+   "mood": "reckon",
+   "lines": [
+    {
+     "id": "H01",
+     "say": "Put the ledger out, and half stays blank.",
+     "act": "sober, level, no hype",
+     "facts": [],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "923b4306f1"
+    },
+    {
+     "id": "H02",
+     "say": "She's the only employee, and she's the only owner.",
+     "act": "plain, factual",
+     "facts": [
+      "C077"
+     ],
+     "show": {
+      "do": "page",
+      "url": "https://www.starterstory.com/businesses/chatprd",
+      "find": "ChatPRD sells recurring subscriptions, with a Pro"
+     },
+     "checked": "177fef4be7"
+    },
+    {
+     "id": "H03",
+     "say": "In July twenty twenty-six, Claire called the business profitable and cash-flow positive, completely bootstrapped with zero outside investors.",
+     "act": "measured, reporting her claim",
+     "facts": [
+      "C077",
+      "C076",
+      "C078"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "3869479b68"
+    },
+    {
+     "id": "H04",
+     "say": "Outside readers can't verify the rest.",
+     "act": "honest, slowing down",
+     "facts": [],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "0a480ff8fd"
+    },
+    {
+     "id": "H05",
+     "say": "Total monthly revenue isn't public.",
+     "act": "flat, clear",
+     "facts": [],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "e2ac9e4527"
+    },
+    {
+     "id": "H06",
+     "say": "Her real compute and contractor costs aren't public either.",
+     "act": "steady, naming the gap",
+     "facts": [],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "c397e1b084"
+    },
+    {
+     "id": "H07",
+     "say": "The cost side sharpened when something broke.",
+     "act": "low, serious return",
+     "facts": [],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "cff09c06af"
+    },
+    {
+     "id": "H08",
+     "say": "With no investor cushion, every dollar drained by fraud came straight off her own bottom line.",
+     "act": "heavy, direct",
+     "facts": [
+      "C252",
+      "C078"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "d027cda7f7"
+    },
+    {
+     "id": "H09",
+     "say": "Killing free trials closed the leak, though nobody knows how many honest buyers turned away at that door.",
+     "act": "wry, unresolved",
+     "facts": [
+      "C255"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "e42d064ee9"
+    },
+    {
+     "id": "H10",
+     "say": "That is the real exposure inside the solo-founder title.",
+     "act": "reflective, plain",
+     "facts": [
+      "C253"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "5eb7a71074"
+    },
+    {
+     "id": "H11",
+     "say": "As Claire put it herself, if it goes well, it's on her.",
+     "act": "calm, steady",
+     "facts": [
+      "C083"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "49425811e2"
+    },
+    {
+     "id": "H12",
+     "say": "If it goes poorly, it's on her too.",
+     "act": "quiet, even",
+     "facts": [
+      "C083"
+     ],
+     "show": {
+      "do": "desk"
+     },
+     "checked": "83a75cc936"
+    },
+    {
+     "id": "H13",
+     "say": "One full-time founder, a crowd of agents, and every bill sent to a single address.",
+     "act": "final, landing flat and true",
+     "facts": [
+      "C091",
+      "C252"
+     ],
+     "show": {
+      "do": "page",
+      "url": "https://www.chatprd.ai/",
+      "find": ""
+     },
+     "checked": "9a0ecddd4d"
+    }
+   ]
+  }
+ ],
+ "short": {
+  "hook": "She Built a 50,000-User AI Tool for Wine Money",
+  "idea": "How Claire Vo turned a late-2023 experiment aimed at wine money into a profitable, 50,000-user AI tool with one full-time employee.",
+  "approach": "Tracing her tiny goal to its surprising business result.",
+  "lines": [
+   {
+    "id": "S01",
+    "say": "Claire Vo didn't expect ChatPRD to become a real product. She said she just wanted to learn, and buy one glass of wine a week.",
+    "act": "dry, understated",
+    "facts": [
+     "C022",
+     "C098"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "3da5ae322e"
+   },
+   {
+    "id": "S02",
+    "say": "In late twenty twenty-three, she built the AI tool to draft planning documents, copying her busy day jobs.",
+    "act": "conversational, brisk",
+    "facts": [
+     "C022",
+     "C096",
+     "C104",
+     "C253"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "cd9a4ccf1d"
+   },
+   {
+    "id": "S03",
+    "say": "Zero outside investors.",
+    "act": "flat, short pause after",
+    "facts": [
+     "C076",
+     "C078"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "bee72db00f"
+   },
+   {
+    "id": "S04",
+    "say": "She says she worked every day, every weekend, and every holiday for eighteen months.",
+    "act": "slower, weighty",
+    "facts": [
+     "C100"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "f0c2a8ff63"
+   },
+   {
+    "id": "S05",
+    "say": "Customer demand kept growing until she went full-time.",
+    "act": "brighter, picking up",
+    "facts": [
+     "C102"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "140d3c95a5"
+   },
+   {
+    "id": "S06",
+    "say": "By May twenty twenty-six, she said she was the only full-time employee, with a tiny part-time team.",
+    "act": "measured, wry",
+    "facts": [
+     "C091"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "77ed7e10ca"
+   },
+   {
+    "id": "S07",
+    "say": "AI handles roughly seventy to eighty percent of support messages, she says.",
+    "act": "matter-of-fact",
+    "facts": [
+     "C093"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "357a653654"
+   },
+   {
+    "id": "S08",
+    "say": "Every day, she figures she talks to AI twenty times more than any single teammate.",
+    "act": "amused, light",
+    "facts": [
+     "C092"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "e14f2aa3fe"
+   },
+   {
+    "id": "S09",
+    "say": "That month, she said it had over fifty thousand users.",
+    "act": "even, landing the scale",
+    "facts": [
+     "C095"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "cf8e63ae8e"
+   },
+   {
+    "id": "S10",
+    "say": "She says it stays profitable. Not bad for wine money.",
+    "act": "deadpan, warm close",
+    "facts": [
+     "C077",
+     "C098"
+    ],
+    "show": {
+     "do": "desk"
+    },
+    "checked": "6906de74d2"
+   }
+  ],
+  "stranger": {
+   "ok": false,
+   "score": 7.5,
+   "scores": {
+    "clear": 8.0,
+    "complete": 7.0,
+    "worth": 7.0,
+    "told": 8.0
+   },
+   "problems": [
+    "it holds something back: How much revenue or profit the business actually makes, even though the story opens and closes on the 'wine money' hook.",
+    "not explained: What 'PRD' in ChatPRD stands for; What 'copying her busy day jobs' actually looked like in practice; How she attracted 50,000 users with zero investors and a tiny team",
+    "what would help most: Briefly explain what a PRD is in plain terms and include a real pricing or revenue number to pay off the 'wine money' comparison."
+   ],
+   "learned": "One full-time founder can support over 50,000 users profitably by letting AI handle 70 to 80 percent of customer support messages.",
+   "by": "gemini:gemini-4-hydrogen"
+  }
+ },
+ "thumbs": [
+  {
+   "words": "SHE PAID | THEIR BILL",
+   "show": {
+    "do": "desk"
+   },
+   "why": "Names the fraud leak in four plain words without repeating the free-trial title."
+  },
+  {
+   "words": "ZERO | INVESTOR MONEY",
+   "show": {
+    "do": "desk"
+   },
+   "why": "Adds the bootstrapped stake none of the titles mention, making one founder's loss hit harder."
+  },
+  {
+   "words": "18 MONTHS | OF WEEKENDS",
+   "show": {
+    "do": "desk"
+   },
+   "why": "Shows the hidden time cost behind the app before strangers started draining her tab."
+  }
+ ],
+ "other_titles": [
+  "Why One Founder With 50,000 Users Killed Free Trials",
+  "She Wanted Wine Money. Fraud Cost Her Tens of Thousands.",
+  "Almost a Million Chats. Just One Full-Time Employee."
+ ],
+ "sources": [
+  "https://podcasts.apple.com/us/podcast/how-i-fight-token-fraud-as-a-solo-founder/id1809663079",
+  "https://podcasts.apple.com/us/podcast/she-staffed-her-100k-user-startup-with-ai-agents/id1881721449?i=1000776941527",
+  "https://podcasts.apple.com/us/podcast/a-conversation-with-chatprd-founder-claire-vo/id1896312725?i=1000768404991",
+  "https://clairevo.com/about",
+  "https://podcasts.apple.com/us/podcast/building-chatprd-and-takes-on-the-future/id1706701340?i=1000654784362",
+  "https://www.chatprd.ai/blog/lets-talk-about-the-brand-new-chatprd",
+  "https://www.chatprd.ai/blog/whats-new-april-15-2024",
+  "https://www.chatprd.ai/blog/whats-new-july-2-2024",
+  "https://www.chatprd.ai/blog/chatprd-the-first-year",
+  "https://www.chatprd.ai/blog/whats-new-may-21-2024",
+  "https://podcasts.apple.com/us/podcast/from-idea-to-product-in-30-min-using-ai-agents-full/id1736359687?i=1000708889537",
+  "https://www.chatprd.ai/blog/changelog-all-the-releases-from-march-2026",
+  "https://www.clairevo.com"
+ ],
+ "playbook_rules": [],
+ "written": "2026-12-28"
+}
