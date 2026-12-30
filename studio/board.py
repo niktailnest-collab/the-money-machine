@@ -121,6 +121,20 @@ def check(b, doc):
     return bad
 
 
+PLAIN = set("about above across against along around behind below beneath beside between close closeup camera shot wide view medium macro angle seen front light lit single small large under while other another inside outside toward towards through shoulder left right heavy sharp bright thick extreme dramatic polished overhead eye level".split())
+SOMEBODY = re.compile(r"\b(m[ae]n|wom[ae]n|people|person|hands?|crowd|girl|boy|child|children|teenager|worker|workers|couple|friends?|figures?|silhouettes?|customers?|passengers?|guests?|family|courier|clerk|guard|engineer|engineers|she|he|they)\b", re.I)
+
+
+def alike(seen):
+    """A film whose every picture is brass on velvet is one picture shown thirty times: the words that stand in too many of them."""
+    n = {}
+    for t in seen:
+        for w in {re.sub(r"[^a-z]", "", w) for w in t.lower().split()}:
+            if len(w) > 4 and w not in PLAIN:
+                n[w] = n.get(w, 0) + 1
+    return [w for w, k in sorted(n.items(), key=lambda x: -x[1]) if len(seen) >= 8 and k > .3 * len(seen)]
+
+
 def drawn(x):
     """Lines that are shown as they are: a real page, a quote, a chart."""
     return any((x.get(k) or {}).get("do") in ("page", "bars", "quote") for k in ("show", "then"))
@@ -151,6 +165,12 @@ def check_film(f, doc):
     while n > FILM:
         out.popitem()
         n = sum(map(len, out.values()))
+    seen = [p["see"] for v in out.values() for p in v]
+    same = alike(seen)
+    if same:
+        bad.append(f"too alike: '{same[0]}'{f', {same[1:4]}' if same[1:] else ''} in {sum(same[0] in t.lower() for t in seen)} of {n} pictures. The look is the light and the colours, not the props: take each scene to another real place with other things in it")
+    if n >= 8 and sum(bool(SOMEBODY.search(t)) for t in seen) < .4 * n:
+        bad.append(f"people are in only {sum(bool(SOMEBODY.search(t)) for t in seen)} of {n} pictures: at least half show somebody doing something")
     if can and can[0]["id"] == ls[0]["id"] and ls[0]["id"] not in out:
         bad.append(f"{ls[0]['id']}: the film must open with a picture")
     return out, bad
@@ -168,6 +188,7 @@ THE FILM, spoken line by line:
 
 Choose about {want} pictures for the lines that people must SEE: where something happens, where somebody wants, doubts, loses or wins something, where an idea needs an object to be understood. The other lines get drawn figures and graphics from somebody else, so leave out lines that live from an exact number.
 - Spread them over the whole film: never more than two lines in a row, never eight lines without one. The first line of the film has one, the strongest of all; the first line of each chapter mostly too.
+- The look is only light, colour and medium. The PLACES are many: a street at night, a kitchen, a loading dock, a crowded train, a courtroom corridor, a roof, a market, a server hall, whatever this story really touches. At least half of the pictures show people doing something, with a feeling one can read.
 - Each shows ONE thing happening that makes the sentence visible; a person without sound understands it. An idea becomes an object or a place ("customers left overnight" = rows of coats gone from a cloakroom, one hanger still swinging). Never somebody just sitting at a laptop, no handshakes, no glowing brains, no robots, no circuit boards.
 - Change the distance and the place every time. Two or three objects or places come back and change with the story, so that it feels like one world.
 - A line of more than 16 words may have two: the second with "on": two or three EXACT words of the line at which it comes in.
@@ -204,7 +225,7 @@ def ask(doc, trouble="", last=None):
 THE VIDEO: {doc['title']}   (about {doc['name']}, {doc['product']})
 {('WHAT IT TELLS: ' + ' '.join(x['say'] for x in D.lines(doc))[:3500]) if film else ''}
 
-1. "style": one sentence that EVERY picture of this video shares: the medium, the light, the colours. Take it from this story: what would its world look like as a photograph, a miniature set, a painted poster, a paper scene, a clay model, a film still? Bright and rich enough to stop a thumb; never dim grey offices.
+1. "style": one sentence that EVERY picture of this video shares: the medium, the light, the colours. Take it from this story: what would its world look like as a photograph, a miniature set, a painted poster, a paper scene, a clay model, a film still? Only medium, light and colours: no objects, cloths or props that would then stand in every picture. Bright and rich enough to stop a thumb; never dim grey offices.
 {('The last videos looked like this, choose something clearly different: ' + json.dumps(styles(doc['slug']), ensure_ascii=False)) if styles(doc['slug']) else ''}
 
 2. "short": THE SHORT, spoken line by line. About {want} pictures in all: a new one every two seconds. For each line a list of pictures; the first starts with the line, each further one has "on": two or three EXACT words of the line at which it comes in.

@@ -361,6 +361,9 @@ def test_the_film_gets_its_own_pictures_and_the_director_leaves_those_lines_alon
     d = film(600, 3)
     ids = [x["id"] for x in D.lines(d)]
     f = {i: [picture(move="paper slides")] for i in ids[1:]}
+    assert any("too alike" in x for x in board.check_film(f, d)[1])  # (one picture shown thirty times: 'brass' stood in 33 of 34 on the first try-out)
+    word = lambda k: "".join(chr(97 + (k * 7 + j * 5) % 26) for j in range(7))  # noqa: E731
+    f = {i: [dict(on="", see=f"A woman lifts {word(k)} {word(k + 60)} from the {word(k + 120)} beside a {word(k + 180)}, seen from above in the last light of the day", move="paper slides")] for k, i in enumerate(ids[1:])}
     out, bad = board.check_film(f, d)
     assert not {c["lines"][0]["id"] for c in d["chapters"]} & set(out)  # a real page stays a real page
     assert bad == [] and sum(bool(p["move"]) for v in out.values() for p in v) == board.MOVES_FILM and sum(map(len, out.values())) <= board.FILM

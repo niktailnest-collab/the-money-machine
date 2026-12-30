@@ -23,6 +23,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           EP=$(sed -n 1p episodes/DOC | tr -d '[:space:]'); echo "EP=$EP" >> $GITHUB_ENV
+          FROM=$(sed -n 2p episodes/DOC | sed -nE 's/^from ([a-z0-9-]+)[[:space:]]*$/\1/p'); echo "FROM=${FROM:-$EP}" >> $GITHUB_ENV  # (line 2 "from <slug>": a try-out reuses that film's recordings)
           echo "ASSETS_TAG=docassets-$EP-${{ github.run_number }}" >> $GITHUB_ENV
           python3 studio/doc.py "$EP"  # the script's checks, before anything is spent
       - uses: actions/setup-python@v5
@@ -33,7 +34,7 @@ jobs:
       - name: What earlier runs recorded
         run: |
           mkdir -p old out/pages
-          for T in $(gh release list --repo ${{ github.repository }} --limit 100 --json tagName --jq '.[].tagName' | grep -E "^docassets-$EP-[0-9]+$" | sort -t- -k99 -V | tail -2); do
+          for T in $(gh release list --repo ${{ github.repository }} --limit 100 --json tagName --jq '.[].tagName' | grep -E "^docassets-($EP|$FROM)-[0-9]+$" | sort -t- -k99 -V | tail -2); do
             gh release download "$T" --repo ${{ github.repository }} -p assets.zip -D old --clobber && unzip -q -o old/assets.zip -d old && echo "from $T" || true
           done
           ls old old/takes 2>/dev/null | head -20
