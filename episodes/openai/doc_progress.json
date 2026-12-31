@@ -924,8 +924,8 @@
   "5": [
    {
     "id": "F01",
-    "say": "OpenAI picked a site in Pike County, Ohio.",
-    "act": "plain and grounded, dropping a pin on the map",
+    "say": "Up to twenty years of rent in Pike County, Ohio.",
+    "act": "flat and curious, letting the place name land",
     "facts": [
      "C135",
      "C141"
@@ -933,16 +933,17 @@
     "show": {
      "do": "scene",
      "who": "nobody",
-     "what": "tall grass bending beside a long chain-link fence around flat graded land",
-     "where": "rural southern Ohio",
-     "move": "gray clouds drifting steadily across the open field"
+     "what": "tall grass bending in the wind across an open stretch of land",
+     "where": "a wide empty field in Pike County, Ohio at dusk",
+     "move": "grass rippling as evening light fades"
     }
    },
    {
     "id": "F02",
-    "say": "It planned to lease the campus for up to twenty years from SB Energy, a power-project developer.",
-    "act": "clear and steady, outlining the setup",
+    "say": "In twenty twenty-six, OpenAI agreed to lease a planned data-center campus there from SB Energy.",
+    "act": "steady, laying out the basic deal",
     "facts": [
+     "C135",
      "C141"
     ],
     "show": {
@@ -951,8 +952,8 @@
    },
    {
     "id": "F03",
-    "say": "In the first phase, Nvidia would be the exclusive chip supplier.",
-    "act": "pointed, naming the key player",
+    "say": "Nvidia, the chipmaker, signed on as the sole chip supplier for the first phase.",
+    "act": "matter-of-fact, introducing the key partner",
     "facts": [
      "C141"
     ],
@@ -962,8 +963,8 @@
    },
    {
     "id": "F04",
-    "say": "Count the buildings, power, and chips together, and southern Ohio could top five hundred billion dollars.",
-    "act": "measured weight, half a trillion in one place",
+    "say": "Including all those chips, the full southern Ohio project could cost over five hundred billion dollars.",
+    "act": "lowering the voice, letting the giant price land",
     "facts": [
      "C147"
     ],
@@ -973,10 +974,12 @@
    },
    {
     "id": "F05",
-    "say": "Investors pushed back immediately.",
-    "act": "short and crisp, snapping to the reaction",
+    "say": "And Nvidia wasn't just selling hardware to OpenAI.",
+    "act": "leaning in, pointing out the twist",
     "facts": [
-     "C138"
+     "C141",
+     "C142",
+     "C149"
     ],
     "show": {
      "do": "desk"
@@ -984,10 +987,10 @@
    },
    {
     "id": "F06",
-    "say": "Nvidia's stock dropped about four and a half percent during trading that day.",
-    "act": "cool and factual, Wall Street voting",
+    "say": "It put money directly into OpenAI's landlord, SB Energy.",
+    "act": "dry, noting the circular link",
     "facts": [
-     "C138"
+     "C142"
     ],
     "show": {
      "do": "desk"
@@ -995,8 +998,30 @@
    },
    {
     "id": "F07",
-    "say": "They didn't want their chipmaker standing on the hook if a tenant couldn't pay.",
-    "act": "wry clarity, naming the fear",
+    "say": "It held talks to help finance the very chips OpenAI wanted to buy.",
+    "act": "brisk and clear, building momentum",
+    "facts": [
+     "C149"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "F08",
+    "say": "And it teamed up with major financial firms to chase outside money for AI hardware.",
+    "act": "measured, showing how wide the pitch went",
+    "facts": [
+     "C139"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "F09",
+    "say": "Then came the catch that rattled stock investors.",
+    "act": "slight pause, shifting toward trouble",
     "facts": [
      "C138"
     ],
@@ -1005,9 +1030,43 @@
     }
    },
    {
-    "id": "F08",
-    "say": "By mid-August, the Wall Street Journal reported Nvidia had cut it below one hundred twenty billion dollars.",
-    "act": "steady downward step",
+    "id": "F10",
+    "say": "In July twenty twenty-six, reports said Nvidia might promise to cover up to two hundred fifty billion dollars.",
+    "act": "tense, laying out the reported figure",
+    "facts": [
+     "C138"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "F11",
+    "say": "It meant Nvidia would step in to pay if OpenAI fell short.",
+    "act": "plain and blunt, explaining the risk",
+    "facts": [
+     "C135",
+     "C138"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "F12",
+    "say": "Nvidia's stock dropped that very day.",
+    "act": "short, sharp, deadpan",
+    "facts": [
+     "C138"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "F13",
+    "say": "So the chipmaker pulled back.",
+    "act": "quick and decisive, marking the turn",
     "facts": [
      "C136"
     ],
@@ -1016,9 +1075,20 @@
     }
    },
    {
-    "id": "F09",
-    "say": "When Nvidia filed its official paperwork with government regulators, the cap settled at one hundred five billion.",
-    "act": "firm finality, citing the SEC filing plainly",
+    "id": "F14",
+    "say": "In August, the Journal reported Nvidia had already trimmed that promise down.",
+    "act": "steady, moving the timeline forward",
+    "facts": [
+     "C136"
+    ],
+    "show": {
+     "do": "desk"
+    }
+   },
+   {
+    "id": "F15",
+    "say": "In a public filing with market regulators, Nvidia capped its payment obligation at one hundred five billion dollars.",
+    "act": "deliberate, reading the official limit",
     "facts": [
      "C135",
      "C137"
@@ -1028,53 +1098,25 @@
     }
    },
    {
-    "id": "F10",
-    "say": "Even after that pullback, Nvidia kept stacking financing around the project.",
-    "act": "aware and wry, noting it didn't walk away",
+    "id": "F16",
+    "say": "That was less than half the sum that had scared the market.",
+    "act": "slower, making the comparison clear",
     "facts": [
-     "C142"
+     "C137",
+     "C138"
     ],
     "show": {
      "do": "desk"
     }
    },
    {
-    "id": "F11",
-    "say": "It teamed up with six major banks to target over half a trillion dollars in outside AI-campus funding.",
-    "act": "broadening the frame, banking muscle entering",
+    "id": "F17",
+    "say": "And it still left most of the Ohio project needing outside cash.",
+    "act": "quiet reckoning, leaving the bill open",
     "facts": [
-     "C139"
-    ],
-    "show": {
-     "do": "desk"
-    }
-   },
-   {
-    "id": "F12",
-    "say": "And it entered talks to help finance OpenAI's chip buying—potentially up to three hundred fifty billion dollars.",
-    "act": "low disbelief at the spiraling scale",
-    "facts": [
-     "C149"
-    ],
-    "show": {
-     "do": "desk"
-    }
-   },
-   {
-    "id": "F13",
-    "say": "Even foreign money joined the build-out.",
-    "act": "widening further, surprising angle",
-    "facts": [],
-    "show": {
-     "do": "desk"
-    }
-   },
-   {
-    "id": "F14",
-    "say": "In late July, Japan agreed to put thirty-three billion dollars into a natural-gas power plant on federal land under a trade deal.",
-    "act": "clear reporting, grounding the global link",
-    "facts": [
-     "C152"
+     "C137",
+     "C139",
+     "C147"
     ],
     "show": {
      "do": "desk"
@@ -1829,7 +1871,6 @@
  "pen": "gemini:gemini-4-helium",
  "pen_waits": 1,
  "mend": {
-  "5": "F04: the number 50 is not in the facts it names; use the right fact or say it without a number; F06: sounds like advice 'guarantee'; F07: sounds like advice 'guarantee'; F11: sounds like advice 'guarantee'; F15: the number 5e+09 is not in the facts it names; use the right fact or say it without a number; F20: states something without naming a fact; name it, shorten it to a link, or drop it",
   "7": "H02: the number 6e+09 is not in the facts it names; use the right fact or say it without a number; H15: the number 13 is not in the facts it names; use the right fact or say it without a number; H20: the number 17 is not in the facts it names; use the right fact or say it without a number; H20: the number 5e+08 is not in the facts it names; use the right fact or say it without a number"
  }
 }
