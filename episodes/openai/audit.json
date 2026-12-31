@@ -1,44 +1,42 @@
 [
  {
-  "id": "F07",
-  "was": "Suddenly millions of strangers were chatting with software known to bluff.",
-  "now": "Suddenly millions of strangers were chatting with software.",
+  "id": "G04",
+  "was": "Soon the checks turned massive—and started coming mostly from suppliers.",
+  "now": "Soon enough, those checks turned massive.",
   "why": [
-   "millions of strangers",
-   "software known to bluff"
+   "mostly from suppliers"
   ]
  },
  {
-  "id": "F16",
-  "was": "Days later came the outage, the pause, and the firing.",
-  "now": "Then, just a few days later, came the firing.",
+  "id": "H03",
+  "was": "In twenty twenty-five, CNBC reported its revenue was tiny beside a net loss of forty-two billion dollars.",
+  "now": "In twenty twenty-five, its revenue was tiny beside a net loss of forty-two billion dollars.",
   "why": [
-   "outage",
-   "the pause"
+   "CNBC reported"
   ]
  },
  {
-  "id": "G01",
-  "was": "After his return, Altman kept positioning himself as AI's public voice on promise and risk.",
-  "now": "Still, Altman kept positioning himself as a thought leader, sharing his views on AI's potential and risks.",
+  "id": "H06",
+  "was": "By late October, TechCrunch reported its yearly pace jumped ten billion dollars in a single month.",
+  "now": "By late October, its yearly pace jumped ten billion dollars in a single month.",
   "why": [
-   "After his return"
+   "TechCrunch reported"
   ]
  },
  {
-  "id": "F07",
-  "was": "Suddenly millions of strangers were chatting with software.",
-  "now": "",
+  "id": "H08",
+  "was": "That same year, Yahoo Finance reported Anthropic raised eighty-one billion dollars following its first public stock sale.",
+  "now": "That same year, Anthropic raised eighty-one billion dollars following its first public stock sale.",
   "why": [
-   "millions of strangers"
+   "Yahoo Finance"
   ]
  },
  {
-  "id": "F16",
-  "was": "Then, just a few days later, came the firing.",
-  "now": "",
+  "id": "J10",
+  "was": "And according to the Financial Times, OpenAI projects twenty twenty-seven revenue will triple to one hundred five billion dollars.",
+  "now": "And OpenAI projects twenty twenty-seven revenue will triple to one hundred five billion dollars.",
   "why": [
-   "just a few days later"
+   "according to the Financial Times"
   ]
  }
 ]
