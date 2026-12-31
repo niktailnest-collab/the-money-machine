@@ -695,7 +695,8 @@
     "2026-12-31T00:20:10Z doc_write",
     "2026-12-31T00:34:36Z waiting_retry",
     "2026-12-31T06:35:06Z doc_write",
-    "2026-12-31T06:53:36Z waiting_retry"
+    "2026-12-31T06:53:36Z waiting_retry",
+    "2026-12-31T07:23:55Z doc_write"
    ],
    "topic_urls": [
     "https://podcasts.apple.com/us/podcast/google-releases-medgemma-2-as-ai-deals-and-chip-curbs/id1722321524?i=1000805817481",
@@ -706,20 +707,18 @@
     "https://benzatine.com/news-room/sam-altman-dismisses-revenue-concerns-amid-openais-ambitious-future"
    ],
    "wanted": 7.0,
-   "step": "waiting_retry",
-   "since": "2026-12-31T06:53:36Z",
+   "step": "doc_write",
+   "since": "2026-12-31T07:23:55Z",
    "waiting": null,
    "notes": "",
    "look": "story",
    "fails": 1,
    "note": "research for a well-known company was too thin (no revenue, no spending, wrong years): made again after the fix",
    "hook": "How did OpenAI cross tens of billions in revenue while simultaneously triggering internal clashes over astronomical data-center spending?",
-   "run": null,
+   "run": 52923087455,
    "script_since": "2026-12-30T12:38:58Z",
    "quota_waits": 3,
-   "quota_told": true,
-   "retry_at": "2026-12-31T07:23:37.888271Z",
-   "retry_step": "doc_write"
+   "quota_told": true
   }
  },
  "offset": 49724905,
