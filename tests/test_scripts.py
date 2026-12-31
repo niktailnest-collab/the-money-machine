@@ -414,7 +414,7 @@ def test_figures_in_captions_and_a_camera_that_moves_through_a_picture(tmp_path)
     say = lambda s: [w for w, _ in F.figured([(w, i * .3) for i, w in enumerate(s.split())])]  # noqa: E731
     assert say("So in twenty twenty-six, she killed it.") == ["So", "in", "2026,", "she", "killed", "it."]
     assert say("Over fifty thousand people, thirty-eight billion dollars") == ["Over", "50,000", "people,", "38 billion", "dollars"]
-    assert say("Two of three, tens of thousands, one point five million") == "Two of three, tens of thousands, one point five million".split()
+    assert say("Two of three, tens of thousands, one point five million") == [*"Two of three, tens of thousands,".split(), "1.5 million"]
     cv2, np = pytest.importorskip("cv2"), pytest.importorskip("numpy")
     import camera
     im = np.zeros((1280, 704, 3), "u1") + 90
@@ -443,3 +443,21 @@ def test_drawn_shots_stand_before_the_films_own_pictures(tmp_path):
     F.behind(S, str(tmp_path), str(tmp_path))
     assert S[1]["back"].endswith("back_a.jpg") and S[2]["back"].endswith("back_b.jpg") and S[1]["mode"] == "dark" and "back" not in S[0]
     assert sum(Image.open(S[1]["back"][7:]).convert("L").resize((1, 1)).getdata()) < 60  # dark enough for white words
+
+
+# ---- 31 Dec 2026: the first script about a company the papers write about
+def test_decimals_halves_and_trillions_are_read():
+    n = D.numbers
+    assert n("it rose to seven and a half billion") == {7.5e9} and n("six point six billion dollars") == {6.6e9} == n("$6.6 billion")
+    assert n("one point four trillion dollars") == {1.4e12} == n("$1.4 trillion") and n("one hundred fifty-seven billion") == {157e9} and n("nineteen point one eight billion") == {19.18e9}
+    assert n("a billion and a half") == {1.5e9} and n("half a trillion") == {5e11} and n("In twenty twenty-six, at that point, six people left") == set()
+    assert D.ADVICE.search("Nvidia would guarantee the lease") is None and D.ADVICE.search("guaranteed income")
+    assert D.false_money("$1.4T", ["He named one point four trillion dollars."]) == [] and D.false_money("$1T", ["He named one point four trillion dollars."]) == ["$1T"]
+
+
+def test_the_day_of_a_report_is_not_the_day_of_the_event():
+    from studio import audit
+    c = dict(id="C1", claim="He named a sum.", page_date="2026-07-22", date="", url="https://ideas@qz.com/x", source="reputable")
+    p = audit.pool([dict(facts=["C1"])], dict(C1=c))[0]
+    assert "not known" in p["date"] and p["published_by"] == "qz.com" and audit.day(dict(c, date="2026-02")) == "2026-02"
+    assert "day not known" in W.facts(dict(claims=[dict(c, strong=True, phase="now")]))

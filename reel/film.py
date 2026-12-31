@@ -148,7 +148,7 @@ def behind(S, pics, out):
 
 def figured(ws):
     """The words of the captions: a spoken figure or year is read faster as a figure ("twenty twenty-six" -> 2026, "fifty thousand" -> 50,000)."""
-    num = re.compile(r"^(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion|and|-)+$", re.I)
+    num = re.compile(r"^(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion|trillion|point|and|-)+$", re.I)
     out, i = [], 0
     while i < len(ws):
         j = i
@@ -161,12 +161,12 @@ def figured(ws):
         run = " ".join(w for w, _ in ws[i:j])
         end = (re.search(r"[.,;:!?]+$", run) or [""])[0]
         v = D.digits(run.rstrip(".,;:!?")).strip() if j > i else ""
-        m = re.fullmatch(r"(\d[\d,]*(?:\.\d+)?)(?:\s*(million|billion))?", v)
+        m = re.fullmatch(r"(\d[\d,]*(?:\.\d+)?)(?:\s*(million|billion|trillion))?", v)
         x = float(m[1].replace(",", "")) if m else 0
         near = {ws[k][0].lower().strip(".,") for k in (i - 1, j) if 0 <= k < len(ws)}
         if m and x >= 13 and "point" not in near:
             year = j - i <= 3 and 1900 <= x <= 2100 and not m[2] and not re.search("thousand|hundred", run, re.I)
-            s = m[1] if year else f"{x / 1e9:g} billion" if x >= 1e9 else f"{x / 1e6:g} million" if x >= 1e6 else f"{x:,.0f}" + (f" {m[2]}" if m[2] else "")
+            s = m[1] if year else f"{x / 1e12:g} trillion" if x >= 1e12 else f"{x / 1e9:g} billion" if x >= 1e9 else f"{x / 1e6:g} million" if x >= 1e6 else f"{x:,.0f}" + (f" {m[2]}" if m[2] else "")
             out.append((s + end, ws[i][1]))
             i = j
         else:

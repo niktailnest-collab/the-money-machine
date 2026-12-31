@@ -18,6 +18,9 @@ this person noticed, what exactly was changed, what happened then. Everything el
 - strong: "New users had to fill in eleven fields. Nora watched one of them give up at the seventh. So she kept two. The other nine, she asks later, once they've already got something out of it."
 
 **4. A figure needs a comparison or it is noise.** "Forty thousand a month. More than she used to earn in a year." Only if both are in the facts. One figure per thought.
+From a whole film a viewer keeps three figures. Choose the three that answer his question, build the film on them and come back to them; every other one only where the sentence is
+impossible without it, rounded ("about thirteen billion"). A chapter that is a list of sums, dates and deals is not told yet: say what it means for the people in it, what they feared, what they
+could have done instead. Of five deals that show the same thing, tell one.
 
 **5. Say whose figure it is, once, in passing.** "by his own count", "she says", "according to the filing". Not in every line.
 

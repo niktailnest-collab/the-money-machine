@@ -49,7 +49,33 @@ def is_short(doc):
 _ONES = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
                                     "fifteen sixteen seventeen eighteen nineteen".split())}
 _TENS = {w: 10 * i for i, w in enumerate("x x twenty thirty forty fifty sixty seventy eighty ninety".split()) if w != "x"}
-_BIG = {"hundred": 100, "thousand": 1000, "million": 10 ** 6, "billion": 10 ** 9}
+_BIG = {"hundred": 100, "thousand": 1000, "million": 10 ** 6, "billion": 10 ** 9, "trillion": 10 ** 12}
+_NUM = r"(?:(?:" + "|".join([*_ONES, *_TENS, "hundred"]) + r")(?:[ -]+(?:and[ -]+)?(?:" + "|".join([*_ONES, *_TENS, "hundred"]) + r"))*|\d[\d,]*)"
+_UNIT = r"(?:[ -]+(thousand|million|billion|trillion))?"
+
+
+def _plain(words):
+    """"one hundred fifty" -> 150.0"""
+    v = 0
+    for w in re.findall(r"[a-z]+|\d[\d,]*", words.lower()):
+        v = float(w.replace(",", "")) if w[0].isdigit() else v * 100 if w == "hundred" and v else v + _ONES.get(w, _TENS.get(w, 100 if w == "hundred" else 0))
+    return v
+
+
+def _decimals(text):
+    """"six point six billion" -> "6.6 billion", "seven and a half billion" -> "7.5 billion". Until 31 Dec 2026 the first was read as 6 billion and the second as
+    nothing: true lines were sent back up to three times and then struck out, and no decimal figure was ever checked."""
+    def point(m):
+        tail = "".join(str(_ONES[w]) if w in _ONES else str(_TENS[w])[0] if w in _TENS else w for w in re.findall(r"[a-z]+|\d+", m[2].lower().replace("oh", "zero")))
+        return f"{int(_plain(m[1]))}.{tail}" + (f" {m[3]}" if m[3] else "")
+
+    def part(m):
+        v = _plain(m[1]) + {"half": .5, "quarter": .25, "quarters": .75}[m[2].lower()]
+        return f"{v:g}" + (f" {m[3]}" if m[3] else "")
+    digit = r"(?:" + "|".join([*_ONES, *_TENS, "oh"]) + r"|\d+)"
+    text = re.sub(rf"\b({_NUM})[ -]point[ -]({digit}(?:[ -]{digit})*)\b{_UNIT}", point, text, flags=re.I)
+    text = re.sub(rf"\b({_NUM})[ -]and[ -](?:a[ -]|three[ -])(half|quarter|quarters)\b{_UNIT}", part, text, flags=re.I)
+    return re.sub(r"\b(a|one)[ -](million|billion|trillion)[ -]and[ -]a[ -](half|quarter)\b", lambda m: ("1.5 " if m[3].lower() == "half" else "1.25 ") + m[2], text, flags=re.I)
 
 
 def load(slug):
@@ -74,6 +100,7 @@ def digits(text):
                   lambda m: str((1900 if m.group(1).lower() == "nineteen" else 2000) + _TENS[m.group(2).lower()] + (_ONES[m.group(3).lower()] if m.group(3) else 0)), text, flags=re.I)
     text = re.sub(r"\b(?:a )?quarter of a (million|billion)", lambda m: {"million": "250 thousand", "billion": "250 million"}[m.group(1).lower()], text, flags=re.I)
     text = re.sub(r"\bhalf a (million|billion)", lambda m: {"million": "500 thousand", "billion": "500 million"}[m.group(1).lower()], text, flags=re.I)
+    text = _decimals(re.sub(r"\b(half|(?:a )?quarter) (?:of )?a trillion\b", lambda m: "500 billion" if m[1].lower() == "half" else "250 billion", text, flags=re.I))
     out, cur, tot, on = [], 0, 0, False
     toks = re.findall(r"[A-Za-z]+|\d[\d,]*(?:\.\d+)?|[^\sA-Za-z\d]+|\s+", text.replace("-", " "))
 
@@ -91,7 +118,7 @@ def digits(text):
         nxt = next((x.lower() for x in toks[i + 1:] if x.strip()), "")
         if w in _ONES or w in _TENS:
             cur, on = cur + _ONES.get(w, _TENS.get(w, 0)), True
-        elif w == "a" and nxt in ("hundred", "thousand", "million", "billion"):
+        elif w == "a" and nxt in ("hundred", "thousand", "million", "billion", "trillion"):
             cur, on = 1, True
         elif w in _BIG and on:
             if w == "hundred":
@@ -100,7 +127,7 @@ def digits(text):
                 tot, cur = tot + (cur or 1) * _BIG[w], 0
         elif w == "and" and on and nxt in {**_ONES, **_TENS} and toks[i - 2:i - 1] and toks[i - 2].lower() in _BIG:
             pass
-        elif re.fullmatch(r"\d[\d,]*(?:\.\d+)?", t) and nxt in ("thousand", "million", "billion"):
+        elif re.fullmatch(r"\d[\d,]*(?:\.\d+)?", t) and nxt in ("thousand", "million", "billion", "trillion"):
             flush()
             v = float(t.replace(",", "")) * _BIG[nxt]
             out.append(f"{v:g}" if v < 10 ** 6 else str(int(v)))
@@ -122,7 +149,7 @@ def digits(text):
 def false_money(words, lines):
     """Sums of money in a few big words (title, thumbnail) that no spoken line gives as money. "50,000 users" once became "$50,000 DRAIN" on a thumbnail (30 Dec 2026)."""
     out = []
-    for m in re.finditer(r"[$€£]\s?\d[\d,.]*\s?(?:k|m|bn|b|thousand|million|billion)?(?![a-z])", str(words), re.I):
+    for m in re.finditer(r"[$€£]\s?\d[\d,.]*\s?(?:k|m|bn|b|tn|t|thousand|million|billion|trillion)?(?![a-z])", str(words), re.I):
         v = numbers(m[0])
         if not any(v <= numbers(x) and re.search(r"dollar|[$€£]|\beuros?\b|\bpounds?\b|\bcents?\b", x, re.I) for x in lines):
             out.append(m[0].strip())
@@ -133,9 +160,9 @@ def numbers(text):
     """Every number that makes a claim (small bare counts under 13 and years are left alone), as plain values."""
     out = set()
     d = digits(text)
-    for cur, n, mult in re.findall(r"([$€£]?)\s?(\d[\d,]*(?:\.\d+)?)\s?(k|m|bn|b|thousand|million|billion)?\b", d, re.I):
+    for cur, n, mult in re.findall(r"([$€£]?)\s?(\d[\d,]*(?:\.\d+)?)\s?(k|m|bn|b|tn|t|thousand|million|billion|trillion)?\b", d, re.I):
         v = float(n.replace(",", "").rstrip(".") or 0) * {"k": 1e3, "thousand": 1e3, "m": 1e6, "million": 1e6, "b": 1e9, "bn": 1e9,
-                                                          "billion": 1e9}.get(mult.lower(), 1)
+                                                          "billion": 1e9, "tn": 1e12, "t": 1e12, "trillion": 1e12}.get(mult.lower(), 1)
         if not cur and not mult and (v <= 12 or 1900 <= v <= 2100):
             continue
         out.add(round(v, 2))
@@ -159,7 +186,7 @@ BANNED = re.compile(
     r"skyrocket|seamless|cutting[- ]edge|supercharge|little did (he|she|they) know|everything changed|rest is history|buckle up|"
     r"dive in|fast[- ]paced world|ever[- ]evolving|at the end of the day|only time will tell|one thing is clear|\bmoreover\b|"
     r"\bnotably\b|without further ado|stay tuned|in this video|not just .{2,40}(but|it'?s)", re.I)
-ADVICE = re.compile(r"\bsteal\b|copy this|get rich|passive income|guarantee|quit your job|you can do (it|this) too|"
+ADVICE = re.compile(r"\bsteal\b|copy this|get rich|passive income|guaranteed? (?:you|to work|success|results?|income|money|returns?)|quit your job|you can do (it|this) too|"
                     r"\byou should\b|here'?s how you|follow these", re.I)
 
 

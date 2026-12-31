@@ -716,13 +716,13 @@
    "notes": "",
    "look": "story",
    "fails": 1,
-   "note": "research for a well-known company was too thin (no revenue, no spending, wrong years): made again after the fix",
+   "note": "script begun anew on 31 Dec: decimals and \"billion and a half\" were misread, and the day of a report was taken for the day of the event",
    "hook": "How did OpenAI cross tens of billions in revenue while simultaneously triggering internal clashes over astronomical data-center spending?",
    "run": null,
    "script_since": "2026-12-30T12:38:58Z",
    "quota_waits": 5,
    "quota_told": true,
-   "retry_at": "2026-12-31T15:16:05.218574Z",
+   "retry_at": "2027-01-01T08:03:00Z",
    "retry_step": "doc_write"
   }
  },

@@ -123,8 +123,8 @@ def spoken_numbers(text):
 def shown_numbers(v):
     """Figures in what a picture shows. Years, small counts and percent of a hundred are figures too: everything is checked."""
     out = set()
-    for cur, n, k in re.findall(r"([$€£]?)(\d[\d,]*(?:\.\d+)?)\s?((?:[KMB]|k|million|billion|thousand)\b)?", str(v)):
-        out.add(float(n.replace(",", "")) * {"k": 1e3, "thousand": 1e3, "m": 1e6, "million": 1e6, "b": 1e9, "billion": 1e9}.get(k.lower(), 1))
+    for cur, n, k in re.findall(r"([$€£]?)(\d[\d,]*(?:\.\d+)?)\s?((?:[KMBT]|k|million|billion|trillion|thousand)\b)?", str(v)):
+        out.add(float(n.replace(",", "")) * {"k": 1e3, "thousand": 1e3, "m": 1e6, "million": 1e6, "b": 1e9, "billion": 1e9, "t": 1e12, "trillion": 1e12}.get(k.lower(), 1))
     return out
 
 
@@ -255,7 +255,7 @@ def check_shot(s, line, near, ws, dur, pics, pages, facts=""):
             if v not in t[7:].split("|"):
                 a.pop(k)
     if do in ("number", "crowd") and isinstance(a.get("n"), (int, float)):  # "$80,000,000M": the unit was meant to be read, not added
-        if re.fullmatch(r"\s*(k|m|b|bn|million|billion|thousand)\s*", str(a.get("post", "")), re.I) and known(a["n"]):
+        if re.fullmatch(r"\s*(k|m|b|bn|t|tn|million|billion|trillion|thousand)\s*", str(a.get("post", "")), re.I) and known(a["n"]):
             a.pop("post")
         for x in shown_numbers(f"{a.get('pre', '')}{a['n']:g}{a.get('post', '')}" if a["n"] < 1e6 else f"{int(a['n'])}{a.get('post', '')}"):
             if not known(x):

@@ -28,6 +28,17 @@ HARD = ("place", "time", "often", "feeling", "quote", "figure", "name", "event",
 SOFT = ("question", "comment", "explanation", "link", "said_before")                       # a storyteller's own words
 
 
+def day(c):
+    """When it happened; a report's own date is not the event's (31 Dec 2026: two remarks months apart became "the very same day", because both facts only carried the date
+    of the one article that told them)."""
+    return c.get("date") or (f"day not known, told in a report of {c['page_date']}" if c.get("page_date") else "undated")
+
+
+def house(c):
+    """The outlet a fact comes from: "CNBC reported" is no invention when the page is CNBC's."""
+    return re.sub(r"^https?://(?:[^/@]*@)?(?:www\.)?([^/]+).*", r"\1", str(c.get("url") or ""))
+
+
 def pool(lines, fx):
     """Everything the lines around may be based on: a line often tells what the line before it already named the source for."""
     out, seen = [], set()
@@ -36,7 +47,7 @@ def pool(lines, fx):
             c = fx.get(f)
             if c and f not in seen:
                 seen.add(f)
-                out.append(dict(id=f, date=c.get("date") or c.get("page_date") or "unknown", source=c.get("source"), says=c["claim"], exact_words=str(c.get("quote") or "")[:450]))
+                out.append(dict(id=f, date=day(c), source=c.get("source"), published_by=house(c), says=c["claim"], exact_words=str(c.get("quote") or "")[:450]))
     return out
 
 
@@ -76,7 +87,7 @@ THE MARKED LINES:
 A mark is RIGHT only if the words state something specific about the real person, company or event (a place, an object, a habit, how often, when exactly, an order of events, a feeling or thought, somebody's words, a figure) AND no source says it, in any wording, AND it doesn't simply follow from the sources (dates may be subtracted: started in January, sold in June = about six months).
 A mark is WRONG when: a source says the same in other words; it follows from the sources; it is the narrator's question, joke, comment or opinion; it explains how something works in general; it only leads over to the next line; it describes possibilities ("maybe", "he could").
 Return JSON: {{"marks":[{{"id":"A01","n":0,"nearest_source":"id and its words, or none","right":true or false,"fix":"only if right: the WHOLE line again, only these words made true or left out, as a natural spoken sentence with nothing broken"}}]}}""",
-                    want_json=True, strong="best", job="facts", max_tokens=6000, temperature=0, retries=3)
+                    want_json=True, strong="best", job="facts", max_tokens=20000, temperature=0, retries=3)
     out = {}
     for x in (r.get("marks") if isinstance(r, dict) else None) or []:
         if isinstance(x, dict) and x.get("id") is not None:

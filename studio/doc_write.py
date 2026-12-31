@@ -90,7 +90,7 @@ def gen(prompt, best=True, **k):
     return ai.generate(prompt, want_json=True, strong=PEN if best else True, max_tokens=k.pop("max_tokens", 8000), temperature=k.pop("temperature", .7), **k)
 
 
-def facts(research, limit=110, chars=21000):
+def facts(research, limit=110, chars=24000):
     """The verified facts, the story ones first: the person's own words, money, dates, reputable sources."""
     cl = [c for c in research["claims"] if c.get("strong")]
 
@@ -101,7 +101,7 @@ def facts(research, limit=110, chars=21000):
     top.sort(key=lambda c: (c.get("date") or c.get("page_date") or "9999", c["id"]))
     out, n = [], 0
     for c in top:
-        ln = f"{c['id']} [{c.get('date') or c.get('page_date') or 'undated'}, {c.get('phase')}, {whose(c)}] {c['claim']}" + (f' | own words: "{c["quote"][:220]}"' if c.get("first_person") and c.get("quote") else "")
+        ln = f"{c['id']} [{audit.day(c)}, {c.get('phase')}, {whose(c)}] {c['claim']}" + (f' | own words: "{c["quote"][:220]}"' if c.get("first_person") and c.get("quote") else "")
         n += len(ln)
         if n > chars:
             break
@@ -258,7 +258,7 @@ The product's site is one of: {', '.join(hosts)}
 
 WHAT PEOPLE TYPE INTO YOUTUBE ABOUT IT: {json.dumps(a['typed'][:24], ensure_ascii=False) if a['typed'] else 'not known'}
 WHAT STRANGERS REALLY WATCHED ABOUT IT: {json.dumps(a['clicked'], ensure_ascii=False) if a['clicked'] else 'not known'}
-{f'THIS FILM WAS CHOSEN FOR THE QUESTION: "{R["question"]}" (sharpen it, but answer it with figures and dates; the person at the centre matters only where he decides something).' if R.get('question') else ''}
+{f'THIS FILM WAS CHOSEN FOR THE QUESTION: "{R["question"]}" (sharpen it, but answer it with facts and dates; the person at the centre matters only where he decides something). Name in "story" the three figures the viewer will keep; the film stands on those and leaves most others out. Look for the people, the quarrel and the risk behind the sums: a film that reads like a balance sheet is watched by nobody.' if R.get('question') else ''}
 The viewer is somebody who isn't in tech and has already wondered about this. "question" is the one question many people really have about it and that these facts can answer, better than the videos above did. Everything in the film serves it.
 Find the real story: what did this person want, what went wrong, what did they notice, what did it cost, what is open? How exactly does the money come in, and what does it cost to earn it?
 Who else does this, and why did people choose this one? What could go wrong with it? Use what the facts hold about that, and only that.

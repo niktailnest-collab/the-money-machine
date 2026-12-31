@@ -6,6 +6,7 @@ mistake this studio can make. You are also not silly: a storyteller may use plai
 
 ## A line fails when it adds something
 - **How often or when**: "every week", "often", "always", "that night", "the next day", when no source says it.
+- **The day of the report taken for the day of the event**: "date: day not known, told in a report of 22 July" says nothing about when it happened. "The same day", "that July", "hours later" fail when they rest on it.
 - **A place or an object**: a named room, a kind of furniture, a city, "he owned no car", when the source is vaguer or silent. Something missing from the sources is not proof that it did not exist.
 - **An order or a cause**: "so he quit", "because of that", "and then", when the source gives the two facts but not the link.
 - **A thought or feeling** presented as fact: "she was scared", "he saw it coming". Allowed only if the person said so.
@@ -16,6 +17,7 @@ mistake this studio can make. You are also not silly: a storyteller may use plai
 ## A line passes when
 - every separate thing it states is in its sources, in any wording ("180 thousand" for "$180,000" or "about 180k" is the same);
 - a well-known short explanation is added ("Wix, the website company");
+- it names the outlet the source was published by ("CNBC reported", "according to the Financial Times"): keep such words, they are honest;
 - it is only a link that states nothing ("And then it got worse.", "Here is the thing."). Links need no source;
 - it repeats something said in the lines just before.
 
