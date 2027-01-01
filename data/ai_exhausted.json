@@ -1,15 +1,12 @@
 {
- "at": "2027-01-01T10:04:43Z",
+ "at": "2027-01-01T17:32:21Z",
  "tried": [
   "gemini:gemini-4-helium HTTP 429 used up earlier in this run",
   "gemini:gemini-helium HTTP 429 used up earlier in this run",
+  "gemini:gemini-3.8-flash HTTP 429 used up earlier in this run",
   "gemini:gemini-3.7-flash HTTP 429 used up earlier in this run",
-  "gemini:gemini-3.6-flash HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-  "gemini:gemini-3.6-flash HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-  "gemini:gemini-3.5-flash HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-  "gemini:gemini-3.5-flash HTTP 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-  "gemini:gemini-4-hydrogen bad answer (JSONDecodeError)",
-  "gemini:gemini-4-hydrogen bad answer (JSONDecodeError)",
-  "gemini:gemini-4-hydrogen bad answer (JSONDecodeError)"
+  "gemini:gemini-3.6-flash HTTP 429 used up earlier in this run",
+  "gemini:gemini-3.5-flash HTTP 429 used up earlier in this run",
+  "gemini:gemini-4-hydrogen HTTP 429 [allowance 20] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h"
  ]
 }

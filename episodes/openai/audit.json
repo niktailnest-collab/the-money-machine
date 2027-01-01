@@ -22,5 +22,29 @@
   "why": [
    "Sam Altman recalls"
   ]
+ },
+ {
+  "id": "F02",
+  "was": "The trigger was a report about OpenAI.",
+  "now": "Investors reacted when reports surfaced.",
+  "why": [
+   "The trigger was a report about OpenAI."
+  ]
+ },
+ {
+  "id": "G13",
+  "was": "A rival had shown investors that AI could actually pay for itself.",
+  "now": "A rival had shown investors massive revenue growth.",
+  "why": [
+   "A rival had shown investors that AI could actually pay for itself."
+  ]
+ },
+ {
+  "id": "G13",
+  "was": "A rival had shown investors massive revenue growth.",
+  "now": "",
+  "why": [
+   "A rival had shown investors massive revenue growth"
+  ]
  }
 ]
