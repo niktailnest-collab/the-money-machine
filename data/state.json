@@ -939,7 +939,7 @@
   }
  ],
  "daily_sent": "2026-12-31",
- "watch_day": "2026-12-31",
+ "watch_day": "2027-01-01",
  "doctored": [
   51935200042
  ],
@@ -948,7 +948,7 @@
  "topics_run": null,
  "search_tries": 99,
  "search_next": "2026-12-30T12:41:04Z",
- "archive_day": "2026-12-31",
+ "archive_day": "2027-01-01",
  "awaiting": "suggest",
  "stories_day": "2026-12-26",
  "stories_failed": 0
