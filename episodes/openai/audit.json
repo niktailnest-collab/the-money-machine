@@ -1,0 +1,26 @@
+[
+ {
+  "id": "B12",
+  "was": "OpenAI halted new Plus sign-ups. Altman apologized on X, blaming the post-event surge.",
+  "now": "OpenAI halted new Plus sign-ups. Altman wrote on X that the surge had exceeded their capacity.",
+  "why": [
+   "Altman apologized on X"
+  ]
+ },
+ {
+  "id": "E14",
+  "was": "Days later, OpenAI signed a deal worth over twenty billion dollars for seven hundred fifty megawatts of Cerebras computing power.",
+  "now": "They also signed a deal worth over twenty billion dollars for seven hundred fifty megawatts of Cerebras computing power.",
+  "why": [
+   "Days later"
+  ]
+ },
+ {
+  "id": "J03",
+  "was": "The more computing power you threw at them, Sam Altman recalls, the better they got.",
+  "now": "The more computing power you threw at them, it appeared, the better they got.",
+  "why": [
+   "Sam Altman recalls"
+  ]
+ }
+]
