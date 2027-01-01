@@ -181,6 +181,35 @@ def _near(v, have):
     return any(abs(v - h) <= .05 * max(v, h) for h in have)  # ("about five thousand" for 5,338 is how people talk)
 
 
+OVER = re.compile(r"\b(over|more than|above|past|topped|at least|upwards of|beyond)\b", re.I)
+ROUND = re.compile(r"\b(about|roughly|around|some|near|nearly|almost|just under|close to|or so)\b", re.I)
+
+
+def years_of(cited):
+    import datetime
+    return {int(y) for c in cited for y in re.findall(r"\b(?:19|20)\d\d\b", f"{c['claim']} {c.get('quote', '')} {c.get('date', '')}")} | {datetime.date.today().year}
+
+
+def figure_ok(v, say, have, years=()):
+    """May this spoken figure stand, given the figures of its facts? Besides the same figure: honest rounding ("nearly four billion" for 3.7, "over ten billion" for 10.59),
+    a range or a second figure that shares the unit ("fifty to sixty billion", "fifty billion in, forty-five out"), the difference of two figures, and the years
+    between two dates. (1 Jan 2027: such lines were sent back up to three times each and ate the day's free questions. The source check still reads every line.)"""
+    if _near(v, have):
+        return True
+    if OVER.search(say) and any(v < h <= 1.25 * v for h in have):
+        return True
+    if ROUND.search(say) and any(abs(v - h) <= .12 * h for h in have):
+        return True
+    if v < 1000:
+        units = [u for u, w in ((1e3, "thousand"), (1e6, "million"), (1e9, "billion"), (1e12, "trillion")) if w in say.lower()]
+        if any(_near(v * u, have) for u in units or ((1e9, 1e6) if not re.search(r"percent|%", say) else ())):
+            return True
+        if re.search(r"\byears?\b", say, re.I) and any(abs(abs(a - b) - v) <= 1 for a in years for b in years):
+            return True
+    big = sorted(h for h in have if h >= 1000)
+    return any(abs((b - a) - v) <= .03 * v for a in big for b in big if b > a)
+
+
 BANNED = re.compile(
     r"testament to|pivotal|\bdelve|tapestry|\blandscape\b|\brealm\b|\bembark|game[- ]changer|revolutioni[sz]|\bunlock|\bharness|"
     r"skyrocket|seamless|cutting[- ]edge|supercharge|little did (he|she|they) know|everything changed|rest is history|buckle up|"
@@ -257,9 +286,10 @@ def check(doc, research=None):
             if fx is not None:
                 cited = [fx[f] for f in ln.get("facts") or [] if f in fx]
                 have = set().union(*[numbers(f"{c['claim']} {c.get('quote', '')} {c.get('date', '')}") for c in cited]) if cited else set()
+                years = years_of(cited)
                 shows = " ".join(shown_text(ln.get(k) or {}) for k in ("show", "then"))
                 for v in numbers(say) | numbers(ln.get("words", "")) | numbers(shows):
-                    if not _near(v, have):
+                    if not figure_ok(v, say, have, years):
                         errs.append(f"{i}: the number {v:g} is not in its facts")
             if not short:
                 run = run + 1 if (ln.get("show") or {}).get("do") == "scene" else 0

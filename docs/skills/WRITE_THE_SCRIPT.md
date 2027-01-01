@@ -41,6 +41,8 @@ half a line, inside the story. Never stop the film to teach.
 
 **12. Follow the money all the way.** Where the facts allow it, the viewer must be able to say afterwards: who pays, for what, how much, what it costs
 to deliver, and what is left. If a part of that is unknown, say that it is unknown. "It made a million" without the costs is half a sentence.
+Say that something isn't known only where the viewer really asks it, at most twice in a film. An event of which the facts tell neither the reason nor the consequence (a lawsuit without its
+claim, a dismissal without its cause) is left out, not told with an excuse. So is everything that doesn't bear on the film's one question, however well it is proven.
 
 **13. Say why, not only what.** After every important event: what made it happen, and what did it change? A list of events is a news item.
 

@@ -87,7 +87,7 @@ PEN = "best"  # "top" while a film is planned anew by the best writer only
 def gen(prompt, best=True, **k):
     """best: the writing itself (owner, 14 Dec 2026: no rush, results must be good - so it waits for the good model instead of
     writing with a weaker one). The judge is deliberately another kind of AI."""
-    return ai.generate(prompt, want_json=True, strong=PEN if best else True, max_tokens=k.pop("max_tokens", 8000), temperature=k.pop("temperature", .7), **k)
+    return ai.generate(prompt, want_json=True, strong=PEN if best else True, max_tokens=k.pop("max_tokens", 16000), temperature=k.pop("temperature", .7), **k)
 
 
 def facts(research, limit=110, chars=24000):
@@ -404,7 +404,7 @@ def tidy(lines, prefix, pages, fx, keep_bad=False):
         for f in x["facts"]:
             have |= figures(fx[f])
         for v in D.numbers(x["say"]) | D.numbers(x.get("words", "")) | D.numbers(" ".join(D.shown_text(x.get(k) or {}) for k in ("show", "then"))):
-            if not D._near(v, have):
+            if not D.figure_ok(v, x["say"], have, D.years_of([fx[f] for f in x["facts"]])):
                 f = right_fact(v, x["say"], fx)
                 if f:  # (a true figure with the wrong number beside it: the source check still reads the line against the fact's own words)
                     x["facts"].append(f)
@@ -475,6 +475,7 @@ HOW TO MARK, 0 to 10. Read everything first. Use the whole scale; good and bad s
 - own: 9 = told in a way that belongs to this story, with something found out; 5 = the usual founder story, decently done; 2 = could be about anybody.
 Return JSON: {{"hook":0-10,"story":0-10,"clarity":0-10,"how":0-10,"business":0-10,"honesty":0-10,"voice":0-10,"own":0-10,
 "wrong":["A01: the exact words that the facts don't support"],"filler":["ids of lines that only take time or repeat"],"missing":["something important in the facts, or needed by a beginner, that is not told, and in which chapter it belongs"],
+"drop":[numbers of whole chapters without which the film is better: they lead away from its question or only list events; mostly empty, at most 2],
 "weak":[{{"chapter":number,"why":"the actual problem and exactly what to change, one or two sentences"}}] (at most 4, the worst first)}}""", best=False, temperature=.2, job="judge")
     by, sc = ai.last_model, marks(r, ("hook", "story", "clarity", "how", "business", "honesty", "voice", "own"))
     N = newcomer(doc)
@@ -488,8 +489,26 @@ Return JSON: {{"hook":0-10,"story":0-10,"clarity":0-10,"how":0-10,"business":0-1
         weak += [dict(chapter=LETTERS.index(m) + 1, why=f"Takes time without giving anything: {x}") for x in [str(q)[:80] for q in r["filler"]][:4] for m in re.findall(r"\b([A-P])\d\d\b", x)[:1]]
     sc["beginner"] = N["score"]
     J = dict(scores=sc, wrong=[str(x)[:200] for x in r.get("wrong") or []][:6], weak=weak, missing=[str(x)[:200] for x in r.get("missing") or []][:4], newcomer=N,
-             lost=len(N["lost"]), by=by)
+             lost=len(N["lost"]), by=by, drop=sorted({int(x) for x in r.get("drop") or [] if str(x).isdigit() and 1 < int(x) < len(doc["chapters"])})[:2])
     return dict(J, ok=passes(J))
+
+
+def drop(P, J, letters):
+    """Whole chapters the editor wants out are taken out (never below five; the first and the last stay). Returns {old place: new place} of those that stay."""
+    O, n = P["outline"], len(P["outline"]["chapters"])
+    out = [k - 1 for k in J.get("drop") or []][:max(0, n - 5)]
+    stay = [i for i in range(n) if i not in out]
+    J["drop"] = [k + 1 for k in out]
+    if out:
+        print(f"[writer] taken out: {[O['chapters'][i]['title'] for i in out]}", flush=True)
+        ch = {}
+        for new, i in enumerate(stay):
+            ch[str(new)] = P["chapters"][str(i)]
+            for m, x in enumerate(ch[str(new)], 1):
+                x["id"] = f"{letters[new]}{m:02d}"
+        P["chapters"] = ch
+        O["chapters"] = [O["chapters"][i] for i in stay]
+    return {i: new for new, i in enumerate(stay)}
 
 
 def average(J):
@@ -894,6 +913,14 @@ def main(slug, notes="", parts=""):
             write(k, P.get("mend", {}).get(str(k), ""))
             P.get("mend", {}).pop(str(k), None)
             keep()
+    def mend():
+        """The chapters the judge sent back, one by one; what is left when the free AIs end is kept for the next day (it used to be forgotten, and judged half done)."""
+        for k in sorted(P.get("todo") or {}, key=int):
+            write(int(k), P["todo"][k])
+            P["todo"].pop(k)
+            keep()
+
+    mend()
     while True:
         # first the sources, then the judge: he hears what will really be spoken (he used to judge lines that were corrected or dropped afterwards)
         checked(slug, [P["chapters"][str(i)] for i in range(len(O["chapters"]))], fx, P, keep, about)
@@ -911,7 +938,7 @@ def main(slug, notes="", parts=""):
             P["objections"] = ((P.get("objections") or []) + [str(w.get("why")) for w in J["weak"]] + [f"unsupported: {x}" for x in J["wrong"]] + [f"left out: {x}" for x in J["missing"]])[-24:]
             P.update(judge=J, judged=D.key([ln["say"] for ln in D.lines(doc)]))
             if average(J) - len(J["wrong"]) > (P.get("best") or {}).get("mark", -99):  # (a new version isn't always a better one)
-                P["best"] = dict(mark=average(J) - len(J["wrong"]), chapters=json.loads(json.dumps(P["chapters"])), judge=J)
+                P["best"] = dict(mark=average(J) - len(J["wrong"]), chapters=json.loads(json.dumps(P["chapters"])), judge=J, plan=list(O["chapters"]))
             keep()
             print(f"[writer] judge ({J['by']}) {J['scores']} wrong: {J['wrong']} weak: {[w.get('chapter') for w in J['weak']]} lost: {J.get('lost')}", flush=True)
         if J["ok"] or P["rounds"] >= 3:
@@ -934,27 +961,31 @@ def main(slug, notes="", parts=""):
                 break
             if b and not J["ok"] and b["mark"] > average(J) - len(J["wrong"]) + .01:
                 P["chapters"], J = b["chapters"], b["judge"]
+                O["chapters"] = b.get("plan") or O["chapters"]  # (a chapter may have been taken out since)
                 keep()
                 doc = draft()
                 print(f"[writer] an earlier version was better ({average(J):.1f}): that one is kept", flush=True)
             break
         P["rounds"] += 1
-        todo = {}
+        cut, todo = drop(P, J, letters), {}
         for w in J["weak"]:
             try:
-                k = int(w["chapter"]) - 1
+                k = cut[int(w["chapter"]) - 1]
                 todo[k] = " ".join(x for x in (todo.get(k), str(w.get("why"))) if x)[:900]
             except (KeyError, TypeError, ValueError):
                 pass
         for x in J["wrong"]:
             for m in re.findall(r"\b([A-P])\d\d\b", x):
-                todo[letters.index(m)] = (todo.get(letters.index(m), "") + f" Not supported by the facts: {x}")[:700]
+                if letters.index(m) in cut:
+                    todo[cut[letters.index(m)]] = (todo.get(cut[letters.index(m)], "") + f" Not supported by the facts: {x}")[:700]
+        for k in sorted({cut[max(i for i in cut if i < d - 1)] for d in J["drop"]}):
+            todo[k] = (todo.get(k, "") + " The chapter that came after this one was taken out of the film: end so that it leads over to the next one.").strip()
         if J.get("missing"):  # (each chapter's writer sees what is left out as a whole, and takes only what is his)
             for k in todo:
                 todo[k] += " Not told anywhere yet, take it in only if it belongs in this chapter: " + "; ".join(J["missing"])
-        for k in sorted(todo or {0: "make the opening more surprising and more human"}):
-            if 0 <= k < len(O["chapters"]):
-                write(k, todo.get(k, "") or "make it livelier")
+        P["todo"] = {str(k): todo[k] or "make it livelier" for k in sorted(todo) if 0 <= k < len(O["chapters"])} or {"0": "make the opening more surprising and more human"}
+        keep()
+        mend()
     if STORY:
         evidence(doc, pages)
     pack(R, F, doc, pages, les, notes, ["short", "title", "thumb", "desc"], fx, about)

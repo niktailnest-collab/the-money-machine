@@ -461,3 +461,21 @@ def test_the_day_of_a_report_is_not_the_day_of_the_event():
     p = audit.pool([dict(facts=["C1"])], dict(C1=c))[0]
     assert "not known" in p["date"] and p["published_by"] == "qz.com" and audit.day(dict(c, date="2026-02")) == "2026-02"
     assert "day not known" in W.facts(dict(claims=[dict(c, strong=True, phase="now")]))
+
+
+# ---- 1 Jan 2027: half of the day's free questions went into lines that were true
+def test_honest_rounding_ranges_and_differences_may_stand():
+    ok = lambda s, *h, years=(): all(D.figure_ok(v, s, set(h), years) for v in D.numbers(s))  # noqa: E731
+    assert ok("Nearly four billion dollars.", 3.7e9) and ok("Over ten billion went to Microsoft.", 10.59e9) and ok("fifty to sixty billion dollars", 50e9, 60e9)
+    assert ok("Fifty billion coming in, forty-five burning out.", 50e9, 45e9) and ok("That left six hundred fifty billion open.", 750e9, 100e9) and ok("Fourteen years later.", years={2012, 2026})
+    assert not ok("Four billion dollars.", 3.7e9) and not ok("Over ten billion.", 7.5e9) and not ok("Nearly nine billion.", 6e9) and not ok("Fifty percent of them left.", 50e9)
+    assert not ok("$50,000 a month", 7000)
+
+
+def test_the_editor_may_take_a_whole_chapter_out():
+    ch = {str(i): [dict(id=f"{W.LETTERS[i]}{k:02d}", say=f"line {i} {k}") for k in (1, 2)] for i in range(7)}
+    P = dict(outline=dict(chapters=[dict(title=f"T{i}") for i in range(7)]), chapters=ch)
+    J = dict(drop=[3, 6])
+    assert W.drop(P, J, W.LETTERS) == {0: 0, 1: 1, 3: 2, 4: 3, 6: 4}
+    assert [c["title"] for c in P["outline"]["chapters"]] == ["T0", "T1", "T3", "T4", "T6"] and P["chapters"]["4"][1] == dict(id="E02", say="line 6 2")
+    assert W.drop(P, dict(drop=[2]), W.LETTERS) == {i: i for i in range(5)}  # five stay

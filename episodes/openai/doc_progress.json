@@ -4164,6 +4164,190 @@
    "lost": 7,
    "by": "gemini:gemini-4-hydrogen",
    "ok": false
-  }
+  },
+  "plan": [
+   {
+    "title": "The Closed Door",
+    "time": "evening",
+    "mood": "low",
+    "turn": "From a booming paid product to a company forced to turn paying customers away for lack of computing power.",
+    "facts": [
+     "C121",
+     "C123",
+     "C025",
+     "C026",
+     "C024",
+     "C114"
+    ],
+    "words": 160
+   },
+   {
+    "title": "The First Overload",
+    "time": "morning",
+    "mood": "lift",
+    "turn": "From a 2012 insight about feeding computers more data to ChatGPT's viral launch, early pledges that fell short, and the November 2023 capacity crunch and leadership crisis.",
+    "facts": [
+     "C003",
+     "C004",
+     "C167",
+     "C005",
+     "C168",
+     "C169",
+     "C171",
+     "C064",
+     "C027",
+     "C127",
+     "C175",
+     "C176"
+    ],
+    "words": 240
+   },
+   {
+    "title": "Inside the Loss",
+    "time": "evening",
+    "mood": "reckon",
+    "turn": "From celebrating surging subscriptions to reading the audited bill: rising sales buried under server costs, Microsoft payments, and a forty-five-billion-dollar cash burn forecast.",
+    "facts": [
+     "C047",
+     "C046",
+     "C049",
+     "C059",
+     "C161",
+     "C060",
+     "C061",
+     "C062",
+     "C063",
+     "C099",
+     "C082",
+     "C068",
+     "C081"
+    ],
+    "words": 280
+   },
+   {
+    "title": "The Public Correction",
+    "time": "dawn",
+    "mood": "reckon",
+    "turn": "From Sam Altman's 1.4-trillion-dollar spending remark to his finance chief correcting investors down to 600 billion—and the target climbing back to 750 billion against 100 billion in cash.",
+    "facts": [
+     "C157",
+     "C158",
+     "C153",
+     "C073",
+     "C144"
+    ],
+    "words": 210
+   },
+   {
+    "title": "Circular Money",
+    "time": "morning",
+    "mood": "reckon",
+    "turn": "From hunting for cash to funding the build through giant loops where chipmakers and cloud giants invest in OpenAI while OpenAI commits to buy their hardware and servers.",
+    "facts": [
+     "C028",
+     "C050",
+     "C029",
+     "C030",
+     "C118",
+     "C031",
+     "C160",
+     "C091",
+     "C092",
+     "C093",
+     "C094"
+    ],
+    "words": 240
+   },
+   {
+    "title": "The Ohio Guarantee",
+    "time": "evening",
+    "mood": "low",
+    "turn": "From pitching a half-trillion-dollar campus in Pike County, Ohio to Nvidia's stock dropping and its guarantee shrinking from reported highs of 250 billion to a 105-billion-dollar cap.",
+    "facts": [
+     "C135",
+     "C136",
+     "C137",
+     "C138",
+     "C139",
+     "C141",
+     "C142",
+     "C147",
+     "C152"
+    ],
+    "words": 250
+   },
+   {
+    "title": "The Rival's Bill",
+    "time": "evening",
+    "mood": "reckon",
+    "turn": "From assuming every AI leader has to bleed billions a quarter to seeing Anthropic match OpenAI's losses in 2025 and then overtake its quarterly sales with a fraction of the loss in 2026.",
+    "facts": [
+     "C116",
+     "C115",
+     "C105",
+     "C101",
+     "C104",
+     "C078",
+     "C110"
+    ],
+    "words": 210
+   },
+   {
+    "title": "The Stalled Target",
+    "time": "evening",
+    "mood": "low",
+    "turn": "From targeting a thirty-billion-dollar raise at a 1.4-trillion valuation to watching annualized revenue stall near fifty billion and shrinking the round toward twenty billion with only eleven secured.",
+    "facts": [
+     "C079",
+     "C045",
+     "C071",
+     "C090",
+     "C077",
+     "C111",
+     "C072",
+     "C086",
+     "C076",
+     "C100"
+    ],
+    "words": 220
+   },
+   {
+    "title": "Courts and Exits",
+    "time": "dawn",
+    "mood": "low",
+    "turn": "From global diplomacy and political donations in Washington to jury selection in Elon Musk's lawsuit, a safety researcher's firing, and California's November 2026 lawsuit.",
+    "facts": [
+     "C173",
+     "C174",
+     "C180",
+     "C178",
+     "C042",
+     "C096",
+     "C177"
+    ],
+    "words": 200
+   },
+   {
+    "title": "Still Short of Power",
+    "time": "dawn",
+    "mood": "reckon",
+    "turn": "From the 2012 bet that more computing power unlocks better AI to the unresolved reality of late 2026: fifty billion coming in, forty-five burning out, and seven hundred fifty promised.",
+    "facts": [
+     "C003",
+     "C024",
+     "C045",
+     "C068",
+     "C073",
+     "C090"
+    ],
+    "words": 160
+   }
+  ]
+ },
+ "todo": {
+  "4": "Stating that every check came with strings attached overreaches the facts on Nvidia's earlier equity investments, and the chapter skips why Microsoft was already receiving $10.59B in R&D payments. Stick to the documented AWS and Cerebras links and explain Microsoft's compute role back in Chapter 3. A viewer without any previous knowledge got lost here; explain it inside the story: E02: What a 'funding round' and a 'valuation' actually mean, and how a company losing billions gets valued at hundreds of billions of dollars.; E07: What 'cloud computing' means and how buying it from Amazon differs from OpenAI buying chips or leasing data centers.; E12: What 'warrants' for shares are, and why a chipmaker gave them to OpenAI right before OpenAI loaned that chipmaker a billion dollars while OpenAI was desperate for cash. Not supported by the facts: E05: Every check arrived with strings attached.",
+  "5": "Not supported by the facts: F07: Lenders wanted someone stronger to cover the lease if OpenAI couldn't.",
+  "6": "Dropping two identical $81 billion figures back-to-back (revenue pace vs. post-IPO stock raise) without dating the IPO blurs the timeline, and claiming Anthropic beat OpenAI's Q3 revenue lacks OpenAI's actual Q3 figure. Give OpenAI's Q3 revenue explicitly in Chapter 3 and separate Anthropic's October run rate from its IPO fundraising.",
+  "7": "Putting $50 billion in annualized revenue right next to a $35 billion full-year 2026 forecast without explaining the rapid quarterly ramp confuses viewers. Add OpenAI's Q1 ($5.7B) and Q2 ($6.7B) sales figures so the difference between full-year total and late-year run rate makes mathematical sense. A viewer without any previous knowledge got lost here; explain it inside the story: H04: The jump from 'spending targets refused to budge' straight to expecting '$35 billion' for 2026 and '$105 billion' in sales for 2027—it was unclear whether $35 billion referred"
  }
 }
