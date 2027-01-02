@@ -353,10 +353,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "b9eb18555c",
-     "extra": []
-    }
+    "checked": "b9eb18555c"
    },
    {
     "id": "B02",
@@ -368,10 +365,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "be47e0308f",
-     "extra": []
-    }
+    "checked": "be47e0308f"
    },
    {
     "id": "B03",
@@ -383,10 +377,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "6b3f126d79",
-     "extra": []
-    }
+    "checked": "6b3f126d79"
    },
    {
     "id": "B04",
@@ -396,16 +387,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "9f0d99a5af",
-     "extra": [
-      {
-       "words": "Computing power costs real money, though.",
-       "kind": "comment",
-       "why": "source does not mention cost"
-      }
-     ]
-    }
+    "checked": "9f0d99a5af"
    },
    {
     "id": "B05",
@@ -417,16 +399,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "e413ef136a",
-     "extra": [
-      {
-       "words": "announced",
-       "kind": "event",
-       "why": "source says raised pledges, not announced"
-      }
-     ]
-    }
+    "checked": "e413ef136a"
    },
    {
     "id": "B06",
@@ -438,10 +411,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "8573bd924a",
-     "extra": []
-    }
+    "checked": "8573bd924a"
    },
    {
     "id": "B07",
@@ -451,16 +421,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "89e2352c69",
-     "extra": [
-      {
-       "words": "Promised money isn't cash.",
-       "kind": "comment",
-       "why": "Not stated in any source"
-      }
-     ]
-    }
+    "checked": "89e2352c69"
    },
    {
     "id": "B08",
@@ -472,10 +433,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "f3c5e7c507",
-     "extra": []
-    }
+    "checked": "f3c5e7c507"
    },
    {
     "id": "B09",
@@ -487,10 +445,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "f209a9d4f1",
-     "extra": []
-    }
+    "checked": "f209a9d4f1"
    },
    {
     "id": "B10",
@@ -506,10 +461,7 @@
      "where": "an office hallway",
      "move": "someone walks past outside the glass"
     },
-    "look": {
-     "key": "fdb4cd5c10",
-     "extra": []
-    }
+    "checked": "fdb4cd5c10"
    },
    {
     "id": "B11",
@@ -521,10 +473,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "ec69fa4349",
-     "extra": []
-    }
+    "checked": "ec69fa4349"
    },
    {
     "id": "B12",
@@ -536,10 +485,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "ea02fe64b1",
-     "extra": []
-    }
+    "checked": "ea02fe64b1"
    },
    {
     "id": "B13",
@@ -551,10 +497,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "ed42040102",
-     "extra": []
-    }
+    "checked": "ed42040102"
    },
    {
     "id": "B14",
@@ -566,10 +509,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "e22a141356",
-     "extra": []
-    }
+    "checked": "e22a141356"
    },
    {
     "id": "B15",
@@ -582,16 +522,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "64789def04",
-     "extra": [
-      {
-       "words": "so OpenAI paused new paid sign-ups",
-       "kind": "cause",
-       "why": "adds causal link not in source"
-      }
-     ]
-    }
+    "checked": "64789def04"
    },
    {
     "id": "B16",
@@ -603,16 +534,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "90354b4052",
-     "extra": [
-      {
-       "words": "Days later",
-       "kind": "time",
-       "why": "adds relative timing not in source"
-      }
-     ]
-    }
+    "checked": "90354b4052"
    },
    {
     "id": "B17",
@@ -624,16 +546,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "07e476d13f",
-     "extra": [
-      {
-       "words": "The very next day",
-       "kind": "time",
-       "why": "adds relative timing not in source"
-      }
-     ]
-    }
+    "checked": "07e476d13f"
    },
    {
     "id": "B18",
@@ -643,16 +556,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "fcfa65f9c3",
-     "extra": [
-      {
-       "words": "Why that split happened isn't in these records.",
-       "kind": "comment",
-       "why": "states lack of info, not in sources"
-      }
-     ]
-    }
+    "checked": "fcfa65f9c3"
    },
    {
     "id": "B19",
@@ -664,16 +568,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "d5f44d3e04",
-     "extra": [
-      {
-       "words": "stayed on that twenty-twelve bet",
-       "kind": "event",
-       "why": "adds interpretation not in source"
-      }
-     ]
-    }
+    "checked": "d5f44d3e04"
    },
    {
     "id": "B20",
@@ -683,16 +578,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "0f814c6424",
-     "extra": [
-      {
-       "words": "Nobody had seen the real bill yet.",
-       "kind": "comment",
-       "why": "introduces claim absent from sources"
-      }
-     ]
-    }
+    "checked": "0f814c6424"
    }
   ],
   "2": [
@@ -707,16 +593,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "5d5754e9e1",
-     "extra": [
-      {
-       "words": "steadily",
-       "kind": "comment",
-       "why": "rate not specified in sources"
-      }
-     ]
-    }
+    "checked": "5d5754e9e1"
    },
    {
     "id": "C02",
@@ -728,10 +605,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "84a5358d14",
-     "extra": []
-    }
+    "checked": "84a5358d14"
    },
    {
     "id": "C03",
@@ -743,16 +617,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "21a81606fc",
-     "extra": [
-      {
-       "words": "From the outside, the business looked unstoppable.",
-       "kind": "comment",
-       "why": "subjective assessment not in sources"
-      }
-     ]
-    }
+    "checked": "21a81606fc"
    },
    {
     "id": "C04",
@@ -766,21 +631,7 @@
      "url": "https://qz.com/how-openai-revenue-targets-spending-and-doubts-built-up-in-a-timeline",
      "find": "On June 16, 2026, Ars Technica reported"
     },
-    "look": {
-     "key": "e4a86cdd06",
-     "extra": [
-      {
-       "words": "Then,",
-       "kind": "link",
-       "why": "adds temporal link not in source"
-      },
-      {
-       "words": "statements checked by outside accountants",
-       "kind": "comment",
-       "why": "detail not present in source"
-      }
-     ]
-    }
+    "checked": "e4a86cdd06"
    },
    {
     "id": "C05",
@@ -793,10 +644,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "ba0c1d54f7",
-     "extra": []
-    }
+    "checked": "ba0c1d54f7"
    },
    {
     "id": "C06",
@@ -808,16 +656,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "6a01d319e2",
-     "extra": [
-      {
-       "words": "Then you read down the page.",
-       "kind": "link",
-       "why": "not present in any source"
-      }
-     ]
-    }
+    "checked": "6a01d319e2"
    },
    {
     "id": "C07",
@@ -829,16 +668,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "4a6f27b172",
-     "extra": [
-      {
-       "words": "Just delivering the product—running the computers that answered users—",
-       "kind": "event",
-       "why": "detail not in source"
-      }
-     ]
-    }
+    "checked": "4a6f27b172"
    },
    {
     "id": "C08",
@@ -854,16 +684,7 @@
      "where": "an empty conference room in the evening",
      "move": "the pages turn slowly one by one"
     },
-    "look": {
-     "key": "96577ffd22",
-     "extra": [
-      {
-       "words": "At the same time",
-       "kind": "time",
-       "why": "temporal phrase not in source"
-      }
-     ]
-    }
+    "checked": "96577ffd22"
    },
    {
     "id": "C09",
@@ -877,16 +698,7 @@
      "url": "https://qz.com/how-openai-revenue-targets-spending-and-doubts-built-up-in-a-timeline",
      "find": "Its loss from operations widened to $20.92"
     },
-    "look": {
-     "key": "e7022945cb",
-     "extra": [
-      {
-       "words": "Day-to-day losses from running the business",
-       "kind": "event",
-       "why": "added description not in source"
-      }
-     ]
-    }
+    "checked": "e7022945cb"
    },
    {
     "id": "C10",
@@ -898,16 +710,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "e5287da6a5",
-     "extra": [
-      {
-       "words": "Once the accountants counted everything",
-       "kind": "cause",
-       "why": "causal phrase not in source"
-      }
-     ]
-    }
+    "checked": "e5287da6a5"
    },
    {
     "id": "C11",
@@ -919,16 +722,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "98adc55fb0",
-     "extra": [
-      {
-       "words": "Every dollar coming in was buried.",
-       "kind": "often",
-       "why": "adds universal quantifier not in source"
-      }
-     ]
-    }
+    "checked": "98adc55fb0"
    },
    {
     "id": "C12",
@@ -940,21 +734,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "6ad218f635",
-     "extra": [
-      {
-       "words": "in twenty twenty-six",
-       "kind": "time",
-       "why": "source does not specify the year"
-      },
-      {
-       "words": "Sales kept growing",
-       "kind": "event",
-       "why": "source mentions revenue crossing $10B, not ongoing growth"
-      }
-     ]
-    }
+    "checked": "6ad218f635"
    },
    {
     "id": "C13",
@@ -966,16 +746,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "78cdbd4359",
-     "extra": [
-      {
-       "words": "kept piling up",
-       "kind": "comment",
-       "why": "source states losses reached a figure, not continuous piling"
-      }
-     ]
-    }
+    "checked": "78cdbd4359"
    },
    {
     "id": "C14",
@@ -989,10 +760,7 @@
      "url": "https://finance.yahoo.com/technology/ai/articles/openai-burning-45-billion-80-142820943.html",
      "find": "OpenAI is on pace to burn $45"
     },
-    "look": {
-     "key": "e45c0fa92a",
-     "extra": []
-    }
+    "checked": "e45c0fa92a"
    },
    {
     "id": "C15",
@@ -1005,16 +773,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "d4a026f380",
-     "extra": [
-      {
-       "words": "jumped sharply",
-       "kind": "comment",
-       "why": "source gives percentage increase, not descriptive 'jumped sharply'"
-      }
-     ]
-    }
+    "checked": "d4a026f380"
    },
    {
     "id": "C16",
@@ -1026,16 +785,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "87b72ff9e6",
-     "extra": [
-      {
-       "words": "Selling more hadn't fixed the hole—it had only made the bill harder to explain.",
-       "kind": "comment",
-       "why": "no source mentions sales impact or bill explanation"
-      }
-     ]
-    }
+    "checked": "87b72ff9e6"
    }
   ],
   "3": [
@@ -1049,10 +799,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "72c0f2168f",
-     "extra": []
-    }
+    "checked": "72c0f2168f"
    },
    {
     "id": "D02",
@@ -1064,10 +811,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "e56a6d0c16",
-     "extra": []
-    }
+    "checked": "e56a6d0c16"
    },
    {
     "id": "D03",
@@ -1079,10 +823,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "4502ebf562",
-     "extra": []
-    }
+    "checked": "4502ebf562"
    },
    {
     "id": "D04",
@@ -1095,16 +836,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "4c7193cc77",
-     "extra": [
-      {
-       "words": "Less than half.",
-       "kind": "figure",
-       "why": "implies a ratio not stated in sources"
-      }
-     ]
-    }
+    "checked": "4c7193cc77"
    },
    {
     "id": "D05",
@@ -1116,16 +848,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "eb4d52c9ab",
-     "extra": [
-      {
-       "words": "are priced by electricity",
-       "kind": "explanation",
-       "why": "adds cause not in source"
-      }
-     ]
-    }
+    "checked": "eb4d52c9ab"
    },
    {
     "id": "D06",
@@ -1137,16 +860,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "458f6a92e3",
-     "extra": [
-      {
-       "words": "The industry counts gigawatts",
-       "kind": "explanation",
-       "why": "adds industry practice not in source"
-      }
-     ]
-    }
+    "checked": "458f6a92e3"
    },
    {
     "id": "D07",
@@ -1158,10 +872,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "b3803d0b1d",
-     "extra": []
-    }
+    "checked": "b3803d0b1d"
    },
    {
     "id": "D08",
@@ -1173,16 +884,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "786a0e4bc8",
-     "extra": [
-      {
-       "words": "Even then",
-       "kind": "time",
-       "why": "adds vague temporal reference not in source"
-      }
-     ]
-    }
+    "checked": "786a0e4bc8"
    },
    {
     "id": "D09",
@@ -1194,16 +896,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "404a83f80f",
-     "extra": [
-      {
-       "words": "Later in twenty twenty-six",
-       "kind": "time",
-       "why": "specifies year not mentioned in source"
-      }
-     ]
-    }
+    "checked": "404a83f80f"
    },
    {
     "id": "D10",
@@ -1219,10 +912,7 @@
      "where": "a fenced construction lot at dawn",
      "move": "wind blowing dust across the gravel"
     },
-    "look": {
-     "key": "dc0ca0d4fc",
-     "extra": []
-    }
+    "checked": "dc0ca0d4fc"
    },
    {
     "id": "D11",
@@ -1234,16 +924,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "6146f97110",
-     "extra": [
-      {
-       "words": "It couldn't pay that kind of bill from its own pocket",
-       "kind": "cause",
-       "why": "asserts inability not stated in source"
-      }
-     ]
-    }
+    "checked": "6146f97110"
    },
    {
     "id": "D12",
@@ -1255,16 +936,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "584f13d6a5",
-     "extra": [
-      {
-       "words": "To build what it promised, OpenAI needed another way to pay",
-       "kind": "cause",
-       "why": "infers need for alternative funding not in source"
-      }
-     ]
-    }
+    "checked": "584f13d6a5"
    }
   ],
   "4": [
@@ -1280,10 +952,7 @@
      "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments",
      "find": "OpenAI: Nvidia backed the ChatGPT maker for"
     },
-    "look": {
-     "key": "46f16fe424",
-     "extra": []
-    }
+    "checked": "46f16fe424"
    },
    {
     "id": "E02",
@@ -1295,16 +964,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "9c2f8a192f",
-     "extra": [
-      {
-       "words": "designs the specialized chips that AI software runs on",
-       "kind": "event",
-       "why": "not mentioned in any source"
-      }
-     ]
-    }
+    "checked": "9c2f8a192f"
    },
    {
     "id": "E03",
@@ -1317,21 +977,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "35abfb27d3",
-     "extra": [
-      {
-       "words": "small piece of a bigger round",
-       "kind": "comment",
-       "why": "qualitative addition not in source"
-      },
-      {
-       "words": "outside investors buying shares in OpenAI",
-       "kind": "event",
-       "why": "source does not state investors bought shares"
-      }
-     ]
-    }
+    "checked": "35abfb27d3"
    },
    {
     "id": "E04",
@@ -1345,16 +991,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "8781e183ae",
-     "extra": [
-      {
-       "words": "a company that builds and rents out warehouses full of AI computers",
-       "kind": "explanation",
-       "why": "source only says provides data centers"
-      }
-     ]
-    }
+    "checked": "8781e183ae"
    },
    {
     "id": "E05",
@@ -1366,16 +1003,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "aca118e5f9",
-     "extra": [
-      {
-       "words": "Normal investors couldn't cover bills that size",
-       "kind": "comment",
-       "why": "not asserted by any source"
-      }
-     ]
-    }
+    "checked": "aca118e5f9"
    },
    {
     "id": "E06",
@@ -1389,16 +1017,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "d678197b44",
-     "extra": [
-      {
-       "words": "turned its suppliers into its backers—funding the build through circular loops",
-       "kind": "explanation",
-       "why": "no source makes this causal claim"
-      }
-     ]
-    }
+    "checked": "d678197b44"
    },
    {
     "id": "E07",
@@ -1410,10 +1029,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "193a22d874",
-     "extra": []
-    }
+    "checked": "193a22d874"
    },
    {
     "id": "E08",
@@ -1425,10 +1041,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "8198b434e3",
-     "extra": []
-    }
+    "checked": "8198b434e3"
    },
    {
     "id": "E09",
@@ -1440,21 +1053,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "c76a67b78c",
-     "extra": [
-      {
-       "words": "By July",
-       "kind": "time",
-       "why": "source gives no specific month"
-      },
-      {
-       "words": "reports showed",
-       "kind": "comment",
-       "why": "source does not mention reports showing"
-      }
-     ]
-    }
+    "checked": "c76a67b78c"
    },
    {
     "id": "E10",
@@ -1471,16 +1070,7 @@
      "where": "a modern data center hall",
      "move": "heavy overhead cables sway slightly in the air"
     },
-    "look": {
-     "key": "534c7ef901",
-     "extra": [
-      {
-       "words": "promised to send nearly three times as much right back",
-       "kind": "event",
-       "why": "no source mentions this reciprocal amount"
-      }
-     ]
-    }
+    "checked": "534c7ef901"
    },
    {
     "id": "E11",
@@ -1492,16 +1082,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "855e992cde",
-     "extra": [
-      {
-       "words": "Even smaller chipmakers joined the circle",
-       "kind": "comment",
-       "why": "source only mentions Cerebras, not a broader circle"
-      }
-     ]
-    }
+    "checked": "855e992cde"
    },
    {
     "id": "E12",
@@ -1513,10 +1094,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "52e167e0e3",
-     "extra": []
-    }
+    "checked": "52e167e0e3"
    },
    {
     "id": "E13",
@@ -1530,21 +1108,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "5035398e3e",
-     "extra": [
-      {
-       "words": "The very next month",
-       "kind": "time",
-       "why": "source gives specific Jan dates, not 'next month'"
-      },
-      {
-       "words": "to buy its computing power",
-       "kind": "event",
-       "why": "source says Cerebras provides compute, not OpenAI buying"
-      }
-     ]
-    }
+    "checked": "5035398e3e"
    },
    {
     "id": "E14",
@@ -1557,16 +1121,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "65c04eede6",
-     "extra": [
-      {
-       "words": "small check grew into the biggest loop of all",
-       "kind": "comment",
-       "why": "adds evaluative claim not in sources"
-      }
-     ]
-    }
+    "checked": "65c04eede6"
    },
    {
     "id": "E15",
@@ -1578,10 +1133,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "ac0cf2b1d5",
-     "extra": []
-    }
+    "checked": "ac0cf2b1d5"
    },
    {
     "id": "E16",
@@ -1596,20 +1148,11 @@
      "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments",
      "find": "In March 2026, Nvidia invested $30 billion"
     },
-    "look": {
-     "key": "980d5b3b44",
-     "extra": [
-      {
-       "words": "record funding round",
-       "kind": "comment",
-       "why": "sources state $122 B round, not that it was a record"
-      }
-     ]
-    }
+    "checked": "980d5b3b44"
    },
    {
     "id": "E17",
-    "say": "Yet OpenAI was projected to burn so much cash that year that its cash pile soon sat below what it had raised.",
+    "say": "Yet OpenAI was on pace to burn forty-five billion dollars that year. Its cash still wasn't close to covering its compute commitments.",
     "act": "sober, bringing back the drain",
     "facts": [
      "C068",
@@ -1619,16 +1162,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "ab864a92b7",
-     "extra": [
-      {
-       "words": "cash pile soon sat below what it had raised",
-       "kind": "event",
-       "why": "no source says cash fell below raised amount"
-      }
-     ]
-    }
+    "checked": "2863015a78"
    },
    {
     "id": "E18",
@@ -1640,20 +1174,11 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "ad43326261",
-     "extra": [
-      {
-       "words": "the loop hadn't shrunk the bill",
-       "kind": "comment",
-       "why": "interpretive statement not present in sources"
-      }
-     ]
-    }
+    "checked": "ad43326261"
    },
    {
     "id": "E19",
-    "say": "Every deal brought cash in today while locking in bigger bills for tomorrow—tying Nvidia's own fate to OpenAI's next giant bet.",
+    "say": "Big partner deals brought cash in today while locking in bigger bills for tomorrow—tying Nvidia closer to OpenAI's next giant bet.",
     "act": "quiet, ominous, leaving it open",
     "facts": [
      "C029",
@@ -1664,31 +1189,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "8e4ffff283",
-     "extra": [
-      {
-       "words": "Every deal",
-       "kind": "often",
-       "why": "implies frequency not in sources"
-      },
-      {
-       "words": "brought cash in today",
-       "kind": "time",
-       "why": "specific today not stated"
-      },
-      {
-       "words": "locking in bigger bills for tomorrow",
-       "kind": "time",
-       "why": "future bills not mentioned"
-      },
-      {
-       "words": "tying Nvidia's own fate to OpenAI's next giant bet",
-       "kind": "cause",
-       "why": "causal link not in sources"
-      }
-     ]
-    }
+    "checked": "315ec5c4c5"
    }
   ],
   "5": [
@@ -1703,21 +1204,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "fadb2f085a",
-     "extra": [
-      {
-       "words": "Nvidia sells computer chips",
-       "kind": "event",
-       "why": "activity not in any source"
-      },
-      {
-       "words": "co‑sign a huge data center",
-       "kind": "event",
-       "why": "role not described in sources"
-      }
-     ]
-    }
+    "checked": "fadb2f085a"
    },
    {
     "id": "F02",
@@ -1729,10 +1216,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "6cc8320979",
-     "extra": []
-    }
+    "checked": "6cc8320979"
    },
    {
     "id": "F03",
@@ -1748,10 +1232,7 @@
      "where": "rural southern Ohio at dusk",
      "move": "grass swaying slowly"
     },
-    "look": {
-     "key": "8d70c9c8c9",
-     "extra": []
-    }
+    "checked": "8d70c9c8c9"
    },
    {
     "id": "F04",
@@ -1763,16 +1244,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "9113545d09",
-     "extra": [
-      {
-       "words": "OpenAI isn't buying that campus",
-       "kind": "event",
-       "why": "negative purchase claim not in source"
-      }
-     ]
-    }
+    "checked": "9113545d09"
    },
    {
     "id": "F05",
@@ -1784,10 +1256,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "e678715f01",
-     "extra": []
-    }
+    "checked": "e678715f01"
    },
    {
     "id": "F06",
@@ -1797,16 +1266,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "9725fe3db3",
-     "extra": [
-      {
-       "words": "So how does a project that size get paid for?",
-       "kind": "question",
-       "why": "question not present in any source"
-      }
-     ]
-    }
+    "checked": "9725fe3db3"
    },
    {
     "id": "F07",
@@ -1818,10 +1278,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "8b6b3f6d87",
-     "extra": []
-    }
+    "checked": "8b6b3f6d87"
    },
    {
     "id": "F08",
@@ -1833,10 +1290,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "671286c8c4",
-     "extra": []
-    }
+    "checked": "671286c8c4"
    },
    {
     "id": "F09",
@@ -1848,10 +1302,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "9920da9258",
-     "extra": []
-    }
+    "checked": "9920da9258"
    },
    {
     "id": "F10",
@@ -1861,16 +1312,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "cc34d5fbd3",
-     "extra": [
-      {
-       "words": "someone still had to stand behind the bill",
-       "kind": "event",
-       "why": "vague claim not in any source"
-      }
-     ]
-    }
+    "checked": "cc34d5fbd3"
    },
    {
     "id": "F11",
@@ -1882,16 +1324,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "3f7c7cacd9",
-     "extra": [
-      {
-       "words": "acts like a co-signer if payments fall short",
-       "kind": "explanation",
-       "why": "interpretation not in source"
-      }
-     ]
-    }
+    "checked": "3f7c7cacd9"
    },
    {
     "id": "F12",
@@ -1903,10 +1336,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "2dd3e7ad53",
-     "extra": []
-    }
+    "checked": "2dd3e7ad53"
    },
    {
     "id": "F13",
@@ -1916,16 +1346,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "1706a43f0c",
-     "extra": [
-      {
-       "words": "It didn't stop at the buildings.",
-       "kind": "comment",
-       "why": "adds a comment not present in any source"
-      }
-     ]
-    }
+    "checked": "1706a43f0c"
    },
    {
     "id": "F14",
@@ -1937,10 +1358,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "b4e89fc669",
-     "extra": []
-    }
+    "checked": "b4e89fc669"
    },
    {
     "id": "F15",
@@ -1952,10 +1370,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "00cf08a002",
-     "extra": []
-    }
+    "checked": "00cf08a002"
    },
    {
     "id": "F16",
@@ -1967,10 +1382,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "a2be50d35a",
-     "extra": []
-    }
+    "checked": "a2be50d35a"
    },
    {
     "id": "F17",
@@ -1982,16 +1394,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "01ccd9a9a7",
-     "extra": [
-      {
-       "words": "Wall Street flinched.",
-       "kind": "comment",
-       "why": "adds a comment not found in the source"
-      }
-     ]
-    }
+    "checked": "01ccd9a9a7"
    },
    {
     "id": "F18",
@@ -2003,10 +1406,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "efa9ec560f",
-     "extra": []
-    }
+    "checked": "efa9ec560f"
    },
    {
     "id": "F19",
@@ -2018,10 +1418,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "07a02f7f23",
-     "extra": []
-    }
+    "checked": "07a02f7f23"
    },
    {
     "id": "F20",
@@ -2033,10 +1430,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "cbe05c72cd",
-     "extra": []
-    }
+    "checked": "cbe05c72cd"
    },
    {
     "id": "F21",
@@ -2049,10 +1443,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "9829e91b92",
-     "extra": []
-    }
+    "checked": "9829e91b92"
    },
    {
     "id": "F22",
@@ -2065,16 +1456,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "57bbc48aeb",
-     "extra": [
-      {
-       "words": "Less than half of the reported July high.",
-       "kind": "figure",
-       "why": "adds a proportion not stated in sources"
-      }
-     ]
-    }
+    "checked": "57bbc48aeb"
    },
    {
     "id": "F23",
@@ -2084,16 +1466,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "b49159a717",
-     "extra": [
-      {
-       "words": "just not with a blank check",
-       "kind": "comment",
-       "why": "metaphor not present in any source"
-      }
-     ]
-    }
+    "checked": "b49159a717"
    },
    {
     "id": "F24",
@@ -2103,16 +1476,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "7d2768c589",
-     "extra": [
-      {
-       "words": "Nobody had checked yet if burning billions was the only way forward.",
-       "kind": "comment",
-       "why": "claim not in any source"
-      }
-     ]
-    }
+    "checked": "7d2768c589"
    }
   ],
   "6": [
@@ -2126,10 +1490,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "660d87328f",
-     "extra": []
-    }
+    "checked": "660d87328f"
    },
    {
     "id": "G02",
@@ -2141,16 +1502,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "aa7014a2e0",
-     "extra": [
-      {
-       "words": "Anthropic was OpenAI's chief rival, building competing artificial intelligence systems.",
-       "kind": "comment",
-       "why": "rivalry claim not in sources"
-      }
-     ]
-    }
+    "checked": "aa7014a2e0"
    },
    {
     "id": "G03",
@@ -2162,10 +1514,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "e4623eebe0",
-     "extra": []
-    }
+    "checked": "e4623eebe0"
    },
    {
     "id": "G04",
@@ -2177,16 +1526,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "b5cd14372f",
-     "extra": [
-      {
-       "words": "It seemed to prove Sam Altman's point: building frontier AI simply ate cash.",
-       "kind": "explanation",
-       "why": "Sam Altman point not in sources"
-      }
-     ]
-    }
+    "checked": "b5cd14372f"
    },
    {
     "id": "G05",
@@ -2196,16 +1536,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "b446d5ceed",
-     "extra": [
-      {
-       "words": "Anthropic pulled ahead.",
-       "kind": "event",
-       "why": "assertion not in any source"
-      }
-     ]
-    }
+    "checked": "b446d5ceed"
    },
    {
     "id": "G06",
@@ -2217,10 +1548,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "4d9a94b4e9",
-     "extra": []
-    }
+    "checked": "4d9a94b4e9"
    },
    {
     "id": "G07",
@@ -2232,10 +1560,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "84a11e65ff",
-     "extra": []
-    }
+    "checked": "84a11e65ff"
    },
    {
     "id": "G08",
@@ -2245,10 +1570,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "5057449579",
-     "extra": []
-    }
+    "checked": "5057449579"
    },
    {
     "id": "G09",
@@ -2261,10 +1583,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "7450ca8b1d",
-     "extra": []
-    }
+    "checked": "7450ca8b1d"
    },
    {
     "id": "G10",
@@ -2276,10 +1595,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "d19bec6f9e",
-     "extra": []
-    }
+    "checked": "d19bec6f9e"
    },
    {
     "id": "G11",
@@ -2291,21 +1607,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "088837e265",
-     "extra": [
-      {
-       "words": "more sales than OpenAI",
-       "kind": "event",
-       "why": "comparison not in any source"
-      },
-      {
-       "words": "without the staggering losses",
-       "kind": "comment",
-       "why": "implies OpenAI has huge losses, not sourced"
-      }
-     ]
-    }
+    "checked": "088837e265"
    },
    {
     "id": "G12",
@@ -2317,10 +1619,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "2c452667dd",
-     "extra": []
-    }
+    "checked": "2c452667dd"
    },
    {
     "id": "G13",
@@ -2334,10 +1633,7 @@
      "url": "https://techcrunch.com/2026/11/11/openais-quarterly-revenue-reportedly-crosses-10b-for-the-first-time",
      "find": "Meanwhile, Anthropic, which is seeking a $1.4"
     },
-    "look": {
-     "key": "9c735e0ff0",
-     "extra": []
-    }
+    "checked": "9c735e0ff0"
    },
    {
     "id": "G14",
@@ -2349,10 +1645,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "61a4b8a8cf",
-     "extra": []
-    }
+    "checked": "61a4b8a8cf"
    },
    {
     "id": "G15",
@@ -2366,10 +1659,7 @@
      "url": "https://finance.yahoo.com/technology/ai/articles/openai-hitting-serious-financial-trouble-195949511.html",
      "find": "its chief rival Anthropic, which managed to"
     },
-    "look": {
-     "key": "ef89d0982c",
-     "extra": []
-    }
+    "checked": "ef89d0982c"
    },
    {
     "id": "G16",
@@ -2381,16 +1671,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "cd15a1a642",
-     "extra": [
-      {
-       "words": "Suddenly, burning dozens of billions was no longer an iron rule of the industry.",
-       "kind": "comment",
-       "why": "adds figurative claim not in source"
-      }
-     ]
-    }
+    "checked": "cd15a1a642"
    },
    {
     "id": "G17",
@@ -2402,16 +1683,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "d05c8157ec",
-     "extra": [
-      {
-       "words": "It was OpenAI's private problem.",
-       "kind": "comment",
-       "why": "introduces claim absent from source"
-      }
-     ]
-    }
+    "checked": "d05c8157ec"
    }
   ],
   "7": [
@@ -2427,10 +1699,7 @@
      "url": "https://finance.yahoo.com/technology/ai/articles/openai-hitting-serious-financial-trouble-195949511.html",
      "find": "OpenAI originally set out to bring in"
     },
-    "look": {
-     "key": "40a5b2c668",
-     "extra": []
-    }
+    "checked": "40a5b2c668"
    },
    {
     "id": "H02",
@@ -2440,21 +1709,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "b1524bf5ca",
-     "extra": [
-      {
-       "words": "Behind closed doors",
-       "kind": "place",
-       "why": "adds location not in sources"
-      },
-      {
-       "words": "ran into a wall",
-       "kind": "event",
-       "why": "adds outcome not in sources"
-      }
-     ]
-    }
+    "checked": "b1524bf5ca"
    },
    {
     "id": "H03",
@@ -2466,10 +1721,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "35bb3e3391",
-     "extra": []
-    }
+    "checked": "35bb3e3391"
    },
    {
     "id": "H04",
@@ -2483,10 +1735,7 @@
      "url": "https://www.qz.com/how-openai-annualized-revenue-grew-in-a-timeline",
      "find": "OpenAI ended November with about $50 billion"
     },
-    "look": {
-     "key": "075696add2",
-     "extra": []
-    }
+    "checked": "075696add2"
    },
    {
     "id": "H05",
@@ -2500,10 +1749,7 @@
      "url": "https://techcrunch.com/2026/11/11/openais-quarterly-revenue-reportedly-crosses-10b-for-the-first-time",
      "find": "OpenAI’s profitability picture also appears to have"
     },
-    "look": {
-     "key": "7ea7677d98",
-     "extra": []
-    }
+    "checked": "7ea7677d98"
    },
    {
     "id": "H06",
@@ -2515,10 +1761,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "c5575c3979",
-     "extra": []
-    }
+    "checked": "c5575c3979"
    },
    {
     "id": "H07",
@@ -2530,10 +1773,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "f7c2e253c0",
-     "extra": []
-    }
+    "checked": "f7c2e253c0"
    },
    {
     "id": "H08",
@@ -2545,10 +1785,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "72fdcc6ac3",
-     "extra": []
-    }
+    "checked": "72fdcc6ac3"
    },
    {
     "id": "H09",
@@ -2562,10 +1799,7 @@
      "url": "https://finance.yahoo.com/technology/ai/articles/openai-burning-45-billion-80-142820943.html",
      "find": "In September, OpenAI sought $30 billion at"
     },
-    "look": {
-     "key": "70f5cc05b3",
-     "extra": []
-    }
+    "checked": "70f5cc05b3"
    },
    {
     "id": "H10",
@@ -2578,16 +1812,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "b1fd12b6c6",
-     "extra": [
-      {
-       "words": "By late twenty twenty-six",
-       "kind": "time",
-       "why": "source gives only year/month, not 'late 2026'"
-      }
-     ]
-    }
+    "checked": "b1fd12b6c6"
    }
   ],
   "8": [
@@ -2601,10 +1826,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "b6b8e6f4cf",
-     "extra": []
-    }
+    "checked": "b6b8e6f4cf"
    },
    {
     "id": "I02",
@@ -2616,16 +1838,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "f4f2ef56b4",
-     "extra": [
-      {
-       "words": "By late twenty twenty-six",
-       "kind": "time",
-       "why": "source lacks specific timing"
-      }
-     ]
-    }
+    "checked": "f4f2ef56b4"
    },
    {
     "id": "I03",
@@ -2639,10 +1852,7 @@
      "url": "https://www.qz.com/how-openai-annualized-revenue-grew-in-a-timeline",
      "find": "OpenAI ended November with about $50 billion"
     },
-    "look": {
-     "key": "565e9c01f9",
-     "extra": []
-    }
+    "checked": "565e9c01f9"
    },
    {
     "id": "I04",
@@ -2656,10 +1866,7 @@
      "url": "https://finance.yahoo.com/technology/ai/articles/openai-burning-45-billion-80-142820943.html",
      "find": "OpenAI is on pace to burn $45"
     },
-    "look": {
-     "key": "777f7d37e9",
-     "extra": []
-    }
+    "checked": "777f7d37e9"
    },
    {
     "id": "I05",
@@ -2671,10 +1878,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "33114d0107",
-     "extra": []
-    }
+    "checked": "33114d0107"
    },
    {
     "id": "I06",
@@ -2686,10 +1890,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "5d7bf1a50f",
-     "extra": []
-    }
+    "checked": "5d7bf1a50f"
    },
    {
     "id": "I07",
@@ -2699,21 +1900,7 @@
     "show": {
      "do": "desk"
     },
-    "look": {
-     "key": "bfd80d1a0a",
-     "extra": [
-      {
-       "words": "The bill is outstanding",
-       "kind": "comment",
-       "why": "not mentioned in any source"
-      },
-      {
-       "words": "the machines are still hungry",
-       "kind": "comment",
-       "why": "not mentioned in any source"
-      }
-     ]
-    }
+    "checked": "bfd80d1a0a"
    }
   ]
  },
@@ -2767,6 +1954,22 @@
    "now": "",
    "why": [
     "A rival had shown investors massive revenue growth"
+   ]
+  },
+  {
+   "id": "E17",
+   "was": "Yet OpenAI was projected to burn so much cash that year that its cash pile soon sat below what it had raised.",
+   "now": "Yet OpenAI was on pace to burn forty-five billion dollars that year. Its cash still wasn't close to covering its compute commitments.",
+   "why": [
+    "cash pile soon sat below what it had raised"
+   ]
+  },
+  {
+   "id": "E19",
+   "was": "Every deal brought cash in today while locking in bigger bills for tomorrow—tying Nvidia's own fate to OpenAI's next giant bet.",
+   "now": "Big partner deals brought cash in today while locking in bigger bills for tomorrow—tying Nvidia closer to OpenAI's next giant bet.",
+   "why": [
+    "Every deal"
    ]
   }
  ],

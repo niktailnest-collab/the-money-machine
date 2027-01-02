@@ -46,5 +46,21 @@
   "why": [
    "A rival had shown investors massive revenue growth"
   ]
+ },
+ {
+  "id": "E17",
+  "was": "Yet OpenAI was projected to burn so much cash that year that its cash pile soon sat below what it had raised.",
+  "now": "Yet OpenAI was on pace to burn forty-five billion dollars that year. Its cash still wasn't close to covering its compute commitments.",
+  "why": [
+   "cash pile soon sat below what it had raised"
+  ]
+ },
+ {
+  "id": "E19",
+  "was": "Every deal brought cash in today while locking in bigger bills for tomorrow—tying Nvidia's own fate to OpenAI's next giant bet.",
+  "now": "Big partner deals brought cash in today while locking in bigger bills for tomorrow—tying Nvidia closer to OpenAI's next giant bet.",
+  "why": [
+   "Every deal"
+  ]
  }
 ]
