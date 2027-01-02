@@ -102,5 +102,321 @@
    "energy": "driving"
   },
   "watched": "2026-12-26"
+ },
+ "8WAmgr0RXP4": {
+  "camera_changes_per_min": 17.5,
+  "graphics_per_min": 3.0,
+  "sfx_per_min": 14.0,
+  "camera_moves_share": 0.75,
+  "shot_sizes": {
+   "wide": 0.45,
+   "medium": 0.35,
+   "close": 0.2
+  },
+  "graphics_kinds": [
+   "text cards",
+   "dates/numbers counters",
+   "document graphics"
+  ],
+  "sfx_on": [
+   "cuts",
+   "text card reveals",
+   "door opening",
+   "key pickup",
+   "dramatic transitions"
+  ],
+  "on_screen_text": "captions + key words",
+  "silences": "micro-pauses during key punchlines and dramatic reveals to emphasize stakes",
+  "voice_pace": "medium",
+  "first_10_seconds": "A young man packs up and grabs car keys while the narrator humorously explains the unwritten rules of middle-class Indian households.",
+  "standout": "Rich cinematic 2D graphic novel-style animation synchronized with polished sound design and punchy Hindi documentary narration.",
+  "delivery": "engaging, dramatic storytelling with relatable cultural humor transitioning into investigative business analysis",
+  "reveals": "sets up Tupperware's iconic household status before contrasting it dramatically with sudden bankruptcy and huge debt numbers",
+  "pattern_interrupts": "sudden dramatic zoom-ins on the mother's angry glare, thunderous visual crash to bankruptcy, and title sequence drop",
+  "music": {
+   "changes_per_min": 1.25,
+   "drops_before_reveals": true,
+   "under_voice_level": "medium",
+   "energy": "driving"
+  },
+  "watched": "2027-01-02"
+ },
+ "8BZMDPt35zo": {
+  "camera_changes_per_min": 43.5,
+  "graphics_per_min": 32.0,
+  "sfx_per_min": 52.0,
+  "camera_moves_share": 0.75,
+  "shot_sizes": {
+   "wide": 0.15,
+   "medium": 0.55,
+   "close": 0.3
+  },
+  "graphics_kinds": [
+   "text cards",
+   "animated 3D text",
+   "financial counters",
+   "mockup UI elements",
+   "menu popups"
+  ],
+  "sfx_on": [
+   "cuts",
+   "text reveals",
+   "cartoon bounces",
+   "liquid splashes",
+   "money stack hits"
+  ],
+  "on_screen_text": "heavy",
+  "silences": "brief micro-pauses between concept sections to let key punchlines or branding titles resonate",
+  "voice_pace": "fast",
+  "first_10_seconds": "A tower of colorful CGI momos collapses on a wooden table before transitioning into animated momo characters jumping into a vibrant spicy chutney bowl while the narrator pitches a minimalist menu.",
+  "standout": "Expressive 3D character animation integrated seamlessly with rapid, vibrant text graphics and tactile sound design.",
+  "delivery": "Energetic, entrepreneurial, and conversational tone presenting a creative business pitch with vivid storytelling and relatable youth slang.",
+  "reveals": "Structured step-by-step reveals disclosing the unique brand name, customized sauces, packaging gimmick, and financial projections sequentially every few seconds.",
+  "pattern_interrupts": "Sudden visual transitions into 3D dynamic simulations, splash animations, and rapid point-of-view camera shifts.",
+  "music": {
+   "changes_per_min": 1.5,
+   "drops_before_reveals": false,
+   "under_voice_level": "medium",
+   "energy": "driving"
+  },
+  "watched": "2027-01-02"
+ },
+ "6hMRs97_vFo": {
+  "camera_changes_per_min": 24.0,
+  "graphics_per_min": 28.5,
+  "sfx_per_min": 34.0,
+  "camera_moves_share": 0.15,
+  "shot_sizes": {
+   "wide": 0.45,
+   "medium": 0.45,
+   "close": 0.1
+  },
+  "graphics_kinds": [
+   "isometric software UI mockups",
+   "flowcharts and node diagrams",
+   "data counters and bar charts",
+   "animated text titles and checklists",
+   "UI card stacks"
+  ],
+  "sfx_on": [
+   "graphic element reveals",
+   "card flip animations",
+   "text slide-ins",
+   "data point clicks and tick marks",
+   "scene transitions and whooshes"
+  ],
+  "on_screen_text": "heavy",
+  "silences": "occasional micro-drops in beat right before punchlines, chapter title cards, or major milestone metrics",
+  "voice_pace": "fast",
+  "first_10_seconds": "An isometric interface graphic deconstructs into core layers as the narrator explains how bad actors exploited an AI product while Claire footed the bill.",
+  "standout": "Seamless synchronicity between precise UI motion graphics, tactile snap/click sound design, and a relentlessly paced narrative breakdown.",
+  "delivery": "Energetic, clear, and journalistic with tech-startup vernacular delivered in an engaging, narrative documentary tone.",
+  "reveals": "Key user metrics, monetary impacts, origin dates, and pivot points build tension before popping onto the screen with crisp audio accents.",
+  "pattern_interrupts": "Abrupt switches from clean isometric vector animations to candid live-action shots of a woman working at a laptop, accented by sharp percussive transitions.",
+  "music": {
+   "changes_per_min": 1.5,
+   "drops_before_reveals": true,
+   "under_voice_level": "medium",
+   "energy": "driving"
+  },
+  "watched": "2027-01-02"
+ },
+ "Xu_QQzguJy8": {
+  "camera_changes_per_min": 17.5,
+  "graphics_per_min": 24.0,
+  "sfx_per_min": 38.0,
+  "camera_moves_share": 0.45,
+  "shot_sizes": {
+   "wide": 0.8,
+   "medium": 0.2,
+   "close": 0.0
+  },
+  "graphics_kinds": [
+   "animated 2D vector characters",
+   "data counters and charts",
+   "mock UI cards and browser windows",
+   "text callouts",
+   "timelines"
+  ],
+  "sfx_on": [
+   "digital click",
+   "whoosh transitions",
+   "counter rolling ticks",
+   "text popping in",
+   "risers"
+  ],
+  "on_screen_text": "captions + key words",
+  "silences": "micro-drops in background music right before dramatic statistics appear or before a shift in narrative tone",
+  "voice_pace": "medium",
+  "first_10_seconds": "Against a dark futuristic background, a 2025 date stamp transitions into a Silicon Valley headline alert as an Indian founder avatar offers to buy Google Chrome for billions.",
+  "standout": "Sleek, motion-designed dark-mode UI graphics synchronized tightly with tactile micro-sound effects make corporate statistics feel visually immersive and suspenseful.",
+  "delivery": "Crisp, inquisitive, and dramatic tech documentary-style Hindi voiceover delivering complex business narratives like an unfolding corporate thriller.",
+  "reveals": "Numbers tick up rapidly from zero to dramatic peaks every 10-15 seconds, and visual cards are withheld until the spoken punchline lands.",
+  "pattern_interrupts": "Abrupt bass drops, stark black screen pauses with solitary dates or words, and animated warning banners sliding into frame.",
+  "music": {
+   "changes_per_min": 1.25,
+   "drops_before_reveals": true,
+   "under_voice_level": "medium",
+   "energy": "steady"
+  },
+  "watched": "2027-01-02"
+ },
+ "goOUYpTBuAY": {
+  "camera_changes_per_min": 7.5,
+  "graphics_per_min": 11.2,
+  "sfx_per_min": 15.0,
+  "camera_moves_share": 0.5,
+  "shot_sizes": {
+   "wide": 0.5,
+   "medium": 0.25,
+   "close": 0.25
+  },
+  "graphics_kinds": [
+   "animated counters",
+   "bold text cards",
+   "captions",
+   "kinetic typography"
+  ],
+  "sfx_on": [
+   "number counter stops",
+   "text reveals",
+   "cuts between scenes",
+   "impact points"
+  ],
+  "on_screen_text": "heavy",
+  "silences": "subtle breathing pauses between sentences without full audio cutouts",
+  "voice_pace": "medium",
+  "first_10_seconds": "An animated dollar counter ticks up to $9.95 over dark space, followed by a cut to an empty, atmospheric ticket booth explaining the unsustainable full-price reimbursement model.",
+  "standout": "The rapidly escalating animated counters visually illustrating the unsustainable financial bleed keep the viewer hooked on the impending disaster.",
+  "delivery": "Crisp, dramatic business-documentary narration delivered with steady tension and authoritative storytelling.",
+  "reveals": "Numbers rapidly tick upwards to reveal surprising metrics ($9.95, 3,000,000 members), paired with rhetorical questions building to the climax of collapse.",
+  "pattern_interrupts": "Alternating between minimalist dark graphic backgrounds with animated metrics and moody, cinematic photographic shots.",
+  "music": {
+   "changes_per_min": 1.88,
+   "drops_before_reveals": false,
+   "under_voice_level": "medium",
+   "energy": "driving"
+  },
+  "watched": "2027-01-02"
+ },
+ "zpPM6iNdAf0": {
+  "camera_changes_per_min": 24.0,
+  "graphics_per_min": 28.0,
+  "sfx_per_min": 32.0,
+  "camera_moves_share": 0.35,
+  "shot_sizes": {
+   "wide": 0.45,
+   "medium": 0.4,
+   "close": 0.15
+  },
+  "graphics_kinds": [
+   "animated counters",
+   "UI mockups",
+   "flowcharts",
+   "kinetic text titles",
+   "diagrams"
+  ],
+  "sfx_on": [
+   "card pops",
+   "UI clicks",
+   "whooshes on slide transitions",
+   "sub-bass thuds on number reveals",
+   "digital tick sounds on counters"
+  ],
+  "on_screen_text": "heavy",
+  "silences": "Brief micro-pauses in music right before big figure reveals or punchlines like 'nothing'",
+  "voice_pace": "medium",
+  "first_10_seconds": "We see animated orange user silhouettes counting up to 15, hear a steady electronic pulse with voiceover recounting a lonely launch, followed by cards showing ad spend resulting in zero return.",
+  "standout": "Slick, minimalist UI animations paired seamlessly with snappy sound design that make abstract software concepts visually dynamic and instantly clear.",
+  "delivery": "Crisp, conversational, and direct storytelling using clear, stripped-down language to explain a modern tech-founder journey.",
+  "reveals": "Frequently sets up a question or low baseline before punchily revealing massive valuation numbers, rapid timelines, or counterintuitive decisions.",
+  "pattern_interrupts": "Sudden cuts to live-action stock footage of lone thinkers, snappy red cross-out lines over text, and unexpected beat stops.",
+  "music": {
+   "changes_per_min": 1.5,
+   "drops_before_reveals": true,
+   "under_voice_level": "medium",
+   "energy": "driving"
+  },
+  "watched": "2027-01-02"
+ },
+ "0F_E5inGeDw": {
+  "camera_changes_per_min": 22.0,
+  "graphics_per_min": 38.0,
+  "sfx_per_min": 40.0,
+  "camera_moves_share": 0.8,
+  "shot_sizes": {
+   "wide": 0.4,
+   "medium": 0.6,
+   "close": 0.0
+  },
+  "graphics_kinds": [
+   "animated 3D icons",
+   "data counters",
+   "flowcharts",
+   "calendar/timeline blocks",
+   "bold text typography"
+  ],
+  "sfx_on": [
+   "rapid number counting",
+   "diagram blocks appearing",
+   "whooshes on scene transitions",
+   "clicks and UI pops",
+   "subtle impacts on milestone reveals"
+  ],
+  "on_screen_text": "captions + key words",
+  "silences": "brief micro-pauses between major narrative beats to let big numbers sink in",
+  "voice_pace": "medium",
+  "first_10_seconds": "We see a bleak counter showing only 15 initial users and wasted ad spend before a vibrant blue screen reveals the simple growth rule that changed everything.",
+  "standout": "Sleek, tactile motion graphics with perfectly synchronized spatial sound design that turn abstract business metrics into visual eye candy.",
+  "delivery": "Crisp, compelling storytelling that frames an indie developer's rapid acquisition as an inspiring modern startup thriller.",
+  "reveals": "Structured around sequential milestones (15 users, 10k users, acquisition, $80M valuation) that constantly escalate the stakes.",
+  "pattern_interrupts": "Sharp visual transitions flipping between distinct minimalist color palettes (dark gradient to solid electric blue, bright orange, and clean white).",
+  "music": {
+   "changes_per_min": 2.0,
+   "drops_before_reveals": false,
+   "under_voice_level": "medium",
+   "energy": "driving"
+  },
+  "watched": "2027-01-02"
+ },
+ "N0ACXuLJhdE": {
+  "camera_changes_per_min": 25.1,
+  "graphics_per_min": 29.3,
+  "sfx_per_min": 33.5,
+  "camera_moves_share": 0.0,
+  "shot_sizes": {
+   "wide": 0.05,
+   "medium": 0.95,
+   "close": 0.0
+  },
+  "graphics_kinds": [
+   "text cards",
+   "charts",
+   "diagrams",
+   "icons",
+   "logos"
+  ],
+  "sfx_on": [
+   "text reveals",
+   "b-roll image cuts",
+   "graphic pop-ups",
+   "stats appearance",
+   "transitions"
+  ],
+  "on_screen_text": "captions + key words",
+  "silences": "none",
+  "voice_pace": "fast",
+  "first_10_seconds": "The speaker in his car explains how an Indian entrepreneur turned a simple pivot into a $35 billion company while top frame cutaways show users, tech setups, and founder Aravind Srinivas.",
+  "standout": "The split-screen layout pairing a continuous personal vlog-style delivery on the bottom with fast-paced supporting visual proof and data graphics on top.",
+  "delivery": "Energetic, direct-to-camera Hindi commentary presenting an insider business case study with clear conversational enthusiasm.",
+  "reveals": "Quickly introduces a massive $35 billion valuation hook before sequentially revealing the founder, the strategic B2B pivot, enterprise client stats, and final business lesson.",
+  "pattern_interrupts": "Dynamic slide-in charts, graphic headers appearing over top b-roll, and sharp audio whooshes accompanying topic pivots.",
+  "music": {
+   "changes_per_min": 0.0,
+   "drops_before_reveals": false,
+   "under_voice_level": "medium",
+   "energy": "steady"
+  },
+  "watched": "2027-01-02"
  }
 }

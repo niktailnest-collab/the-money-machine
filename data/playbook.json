@@ -189,6 +189,73 @@
    ],
    "dropped": "2026-12-26",
    "note": "made for the cartoon films (animated scenes, characters, props); not used for the documentaries"
+  },
+  {
+   "id": "R010",
+   "area": "hook",
+   "rule": "Within the first 25 seconds of every film, show either quote (somebody's exact words from the sources, word for word) or number (one decisive figure of gain or loss the line ends on), followed by say (two short rows split by | using strike for the crossed-out words and hot for the word that matters) exposing the core paradox of what looked like a strength versus what broke or paid for it, and stat",
+   "why": "Top outliers open with an immediate paradox, stark real quote, or financial crisis, while delaying the core premise past two minutes hurt pacing in otherwise strong videos.",
+   "evidence": [
+    "8WAmgr0RXP4",
+    "NzBelP6Srgo",
+    "ZmgnJbHHW7Y"
+   ],
+   "status": "trial",
+   "added": "2027-01-02",
+   "tried_in": [],
+   "was": "Within the first 25 seconds of every film, pair either a verbatim source quote (quote) or one decisive figure of gain or loss (number) with a two-row contrast (say, using strike and hot) that exposes the core paradox—what looked like a strength versus what actually broke or paid for it—and state the film's exact question (title) before cutting to the chronological backstory.",
+   "fit": "fits",
+   "uses": [
+    "quote",
+    "number",
+    "say",
+    "title"
+   ]
+  },
+  {
+   "id": "R011",
+   "area": "script",
+   "rule": "Before showing bars (total revenue, valuation, or user-growth comparison with 2 to 6 real figures), spend one beat explaining the business on a single customer or single use with real figures: use invoice (a price asked for), meter (a cost per single use with three items: who acts, who pays, who gets it), or cents (a share or margin per hundred) together with layers (what lies hidden under a simpl",
+   "why": "Clear unit economics made complex models easy to grasp for general viewers, avoiding both metaphor confusion and our own gap in explaining product mechanics before scaling numbers.",
+   "evidence": [
+    "sAo4Ind8REw",
+    "ZmgnJbHHW7Y",
+    "zpPM6iNdAf0"
+   ],
+   "status": "trial",
+   "added": "2027-01-02",
+   "tried_in": [],
+   "was": "Before displaying total revenue, valuation, or user-growth comparisons (bars), spend one beat explaining the business on a single customer or single use using real figures—pair an invoice, meter, or cents graphic with one plain layers or steps graphic showing how the product actually works under the hood, never replacing real dollar math with a running metaphor.",
+   "fit": "fits",
+   "uses": [
+    "bars",
+    "invoice",
+    "meter",
+    "cents",
+    "layers",
+    "steps"
+   ]
+  },
+  {
+   "id": "R012",
+   "area": "short",
+   "rule": "In every Short, put a price-versus-cost contradiction in the first 3 seconds using number or invoice together with drain (what went in and what came back) or cents (a share or margin per hundred) and a short say highlighting the gap, and close the final 4 seconds on the single decisive number or say takeaway that answers the opening question, never a channel promo or subscribe line.",
+   "why": "Immediate price-to-loss contrast hooks scrolling viewers fast, whereas ending on a generic promotion creates an abrupt, unsatisfying finish.",
+   "evidence": [
+    "goOUYpTBuAY"
+   ],
+   "status": "trial",
+   "added": "2027-01-02",
+   "tried_in": [],
+   "was": "In every Short, put a price-versus-cost contradiction inside the first 3 seconds—pairing a number or invoice with a drain or cents graphic and a short say caption highlighting the gap—and close the final 4 seconds on the single decisive number or say takeaway that answers the opening question, never a channel promo or subscribe line.",
+   "fit": "fits",
+   "uses": [
+    "number",
+    "invoice",
+    "drain",
+    "cents",
+    "say"
+   ]
   }
  ],
  "voice": {
@@ -207,6 +274,10 @@
   {
    "week": "2026-12-20",
    "memo": "The best channels start with a high‑stakes, visual crisis and keep viewers hooked with concrete analogies and fast‑moving graphics. We will add a crisis hook, clearer money visuals, and a dedicated tool‑reveal beat to make the story easier to follow. A modest boost in graphics share should match the successful style of top videos without overwhelming production. Existing hook, script‑analogy, and thumbnail rules have proven solid, so we keep them. Our trial titles and structure rules stay on the test list until we have enough data."
+  },
+  {
+   "week": "2027-01-02",
+   "memo": "Right now the strongest business videos in our niche hook viewers with a contradiction—a product's strength turning into its downfall, a stark real-world quote, or a massive loss—and keep them watching by breaking down simple per-customer math instead of vague hype. The biggest trap we see in competitors is taking too long to start the story or burying real dollar figures under running jokes, while our own recent films sometimes rush past how the product actually works under the hood. This week we are testing three rules: tightening our opening 25 seconds to pair a real quote or key figure with a crisp paradox before the backstory, pausing once to show single-unit economics and the plain mechanics of a product before big scale numbers, and making our Shorts lead with a price-versus-cost shock inside 3 seconds and finish with a real payoff instead of a promo. We did not change our camera pace, graphics density, or voice energy yet because only one long-form competitor had full production measurements, and we want stronger evidence before tweaking those settings. Because our playbook starts empty this week, there are no earlier trial results to keep or drop yet, so these three rules "
   }
  ],
  "empty_weeks": 0,

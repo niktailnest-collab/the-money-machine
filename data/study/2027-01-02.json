@@ -1,0 +1,567 @@
+[
+ {
+  "hook": "The script opens with a hyper-relatable cultural observational joke about mothers prizing Tupperware containers above all household items, capturing instant attention through shared domestic humor.",
+  "promise_at": 123,
+  "structure": "Starts with micro-cultural humor, escalates to macro news of corporate bankruptcy, frames the core mystery (how superior quality ruined the business), and transitions into a chronological origin story.",
+  "explaining": "Abstract global financial numbers are converted into local currency terms while complex product designs are explained using vivid physical analogies like the paint-can seal and the distinct sound of escaping air.",
+  "voice": "Authoritative yet conversational third-person documentary style that shifts seamlessly from lighthearted cultural humor to dramatic investigative gravity.",
+  "title_formula": "How [Entity]'s [Counterintuitive Strength] Destroyed a [High Value Metric] Empire | [Fall/Rise of Entity]",
+  "thumbnail": "High-contrast illustration featuring a distressed businessman holding broken plastic, flanked by bright stacks of containers on the left and a burning building with downward red arrows on the right; contains 4 bold yellow Hindi words, directing the eye first to the anxious face and text.",
+  "weak_spots": "The exposition framing takes over two minutes before initiating the actual history, which risks early retention drop-off before reaching the core narrative arc.",
+  "why_it_works": "It connects a complex global business failure directly to everyday personal memory, driving curiosity through the ultimate paradox of a product being too good to survive.",
+  "id": "8WAmgr0RXP4",
+  "title": "How Tupperware's Own Quality Destroyed a ₹22,000 Cr Empire | Fall of Tupperware",
+  "channel": "Untoldia",
+  "wpm": 143,
+  "sentence_words": 16.9,
+  "outlier": 501.63,
+  "short": false,
+  "production": {
+   "camera_changes_per_min": 17.5,
+   "graphics_per_min": 3.0,
+   "sfx_per_min": 14.0,
+   "camera_moves_share": 0.75,
+   "shot_sizes": {
+    "wide": 0.45,
+    "medium": 0.35,
+    "close": 0.2
+   },
+   "graphics_kinds": [
+    "text cards",
+    "dates/numbers counters",
+    "document graphics"
+   ],
+   "sfx_on": [
+    "cuts",
+    "text card reveals",
+    "door opening",
+    "key pickup",
+    "dramatic transitions"
+   ],
+   "on_screen_text": "captions + key words",
+   "silences": "micro-pauses during key punchlines and dramatic reveals to emphasize stakes",
+   "voice_pace": "medium",
+   "first_10_seconds": "A young man packs up and grabs car keys while the narrator humorously explains the unwritten rules of middle-class Indian households.",
+   "standout": "Rich cinematic 2D graphic novel-style animation synchronized with polished sound design and punchy Hindi documentary narration.",
+   "delivery": "engaging, dramatic storytelling with relatable cultural humor transitioning into investigative business analysis",
+   "reveals": "sets up Tupperware's iconic household status before contrasting it dramatically with sudden bankruptcy and huge debt numbers",
+   "pattern_interrupts": "sudden dramatic zoom-ins on the mother's angry glare, thunderous visual crash to bankruptcy, and title sequence drop",
+   "music": {
+    "changes_per_min": 1.25,
+    "drops_before_reveals": true,
+    "under_voice_level": "medium",
+    "energy": "driving"
+   },
+   "watched": "2027-01-02"
+  }
+ },
+ {
+  "hook": "The video opens with a stark historical quote ('I write this to frighten you') that instantly establishes high emotional and existential stakes.",
+  "promise_at": 54,
+  "structure": "Historical dramatic quote -> bridge to modern context -> focal biographical narrative (Joseph Rotblat case study) -> direct editorial commentary.",
+  "explaining": "Complex historical and technical concepts are simplified through chronological biographical storytelling, grounded personal anecdotes, and clear cause-and-effect logic.",
+  "voice": "Serious, deliberate, and authoritative narrator using a measured pace with dramatic pauses, sound design accents, and an earnest third-person editorial tone.",
+  "title_formula": "Direct Open Letter to Named Tech Giants / Target Audience",
+  "thumbnail": "Composition pairs a 11-word social proof comment box on the left with a stylized circuit-board nuclear explosion on the right; strong orange and yellow tones lead the eye straight to the high-contrast text overlay.",
+  "weak_spots": "Pivoting into a detailed historical backstory shortly after the opening frame risks losing viewers who clicked purely for direct commentary on contemporary tech companies.",
+  "why_it_works": "It reframes contemporary tech debate as an existential historical drama, giving abstract modern ethical dilemmas intense urgency and emotional gravity.",
+  "id": "NzBelP6Srgo",
+  "title": "Dear OpenAI, Anthropic and Google Employees",
+  "channel": "AI In Context",
+  "wpm": 161,
+  "sentence_words": 13.5,
+  "outlier": 4.37,
+  "short": false
+ },
+ {
+  "hook": "The creator calls out the universal pain of hoarding unplayed tutorial videos and failing to make money, then instantly validates the viewer's frustration while raising the stakes by highlighting the low barrier to entry.",
+  "promise_at": 113,
+  "structure": "Identifies a specific frustration, validates it using a psychological case study on choice overload, and then organizes the rest of the video into a ranked countdown from worst to best.",
+  "explaining": "Breaks down complex business models into simple unit economics (e.g., pricing per video, monthly retainer math) and actionable step-by-step filtering criteria (e.g., ad run time of 60+ days) rather than just listing features.",
+  "voice": "Pragmatic, empathetic, and direct first-person narrator delivering high-tempo, conversational reassurance without unnecessary filler.",
+  "title_formula": "The Exclusive Limit + Quantified Output + Topical Mechanism + Target Audience (e.g., The Only [X] Ways to [Action] with [Topic] in [Year] ([Audience]))",
+  "thumbnail": "Composition features the host looking calm and confident next to a large income graph, containing 4 words (\"boring, but it works\"), using a clean blue-and-white background with a dark handwritten arrow drawing the eye immediately from the text to the revenue metric.",
+  "weak_spots": "The transition from the jam study back to the core topic is slightly lengthy, and jumping straight into the first method takes almost two full minutes.",
+  "why_it_works": "It systematically dismantles viewer overwhelm by reducing endless industry noise into a single, highly structured, ranked list backed by real math and actionable outreach scripts.",
+  "id": "sAo4Ind8REw",
+  "title": "The Only 4 Ways to Make Money with AI in 2027 (For Beginners)",
+  "channel": "Sanji Nai-Chien",
+  "wpm": 185,
+  "sentence_words": 14.8,
+  "outlier": 3.4,
+  "short": false
+ },
+ {
+  "hook": "The host corners a guest into giving away hundreds of exclusive, paid business ideas for free to the audience, creating an immediate high-value incentive to stay.",
+  "promise_at": 19,
+  "structure": "A spontaneous negotiation between host and guest that pivots from guarded secrets into a free giveaway, immediately backed by an interactive mechanic (an access code split across the video).",
+  "explaining": "Complex concepts like data-driven ad scraping and personalized idea filtering via LinkedIn profiles are broken down through conversational back-and-forth questioning and simple analogies.",
+  "voice": "Casual, fast-paced conversational dialogue between two peers (host and guest), featuring high energy, spontaneous agreement, and an interactive game-show mechanic.",
+  "title_formula": "Action-oriented outcome combined with a specific timeframe and a niche capability (How to [Achieve Result] With [Method] in [Future Year]).",
+  "thumbnail": "Two men facing each other; the left man has a knowing, confident smile while the right man gestures animatedly with an open palm; text overlay features 8 massive words in white and red against a bright backdrop, drawing the eye instantly to the dollar amount.",
+  "weak_spots": "The opening negotiation feels slightly convoluted with repetitive dialogue (\"Everyone who's listening to it\"), which could cause early drop-off before the actual value is clearly defined.",
+  "why_it_works": "It pairs a high-desire freebie (monetizable business ideas) with a retention mechanic (hiding access codes throughout the video), forcing viewers to watch longer than usual.",
+  "id": "VALMNVd2Wac",
+  "title": "How to Make Money With AI in 2027 | Raj Shamani",
+  "channel": "Raj Shamani Highlights ",
+  "wpm": 223,
+  "sentence_words": 8.5,
+  "outlier": 3.28,
+  "short": false
+ },
+ {
+  "hook": "The narrator introduces a high-stakes financial disaster starring a recognizable tech leader facing hundreds of billions in losses, immediately sparking curiosity about hidden industry instability.",
+  "promise_at": 101,
+  "structure": "The opening introduces the central subject's financial crisis, expands the scope to the broader industry spending plague, defines the core mechanism keeping them afloat, and outlines a structured elimination process to find the first failure.",
+  "explaining": "Complex financial metrics and legal terms are broken down using relatable analogies (like a broke college student or Little Timmy owing rent) and substituting real currency with a whimsical visual metaphor (bananas).",
+  "voice": "An energetic, highly conversational, and humorous third-person narrator delivering dense financial facts at a brisk 183 words per minute with informal slang and comedic timing.",
+  "title_formula": "Which [Entity/Category] [Negative Event] First?",
+  "thumbnail": "An illustrated monkey character with a shocked, scheming expression points at a line of dominoes featuring major tech company logos, captioned with two high-contrast words ('It's Starting.') that immediately draw the eye.",
+  "weak_spots": "The heavy reliance on a single running metaphor ('bananas') can occasionally make precise high-level financial figures slightly harder to mentally calculate at a glance.",
+  "why_it_works": "It translates dry, massive corporate finance data into an entertaining, high-stakes elimination game driven by strong character narratives and vivid analogies.",
+  "id": "ZmgnJbHHW7Y",
+  "title": "Which AI Company Goes Bankrupt First?",
+  "channel": "MonkeyExplains",
+  "wpm": 183,
+  "sentence_words": 15.5,
+  "outlier": 3.15,
+  "short": false
+ },
+ {
+  "hook": "The narrator frames a familiar myth as an untold origin story about arrogance starting long before the primary conflict, immediately setting up a narrative mystery.",
+  "promise_at": 24,
+  "structure": "The narrative begins with a high-stakes inciting incident involving a curse, then immediately broadens into a generational lineage breakdown to map out the antagonist's roots.",
+  "explaining": "Complex ancestral relationships and generational lineages are mapped out sequentially by introducing characters as direct descendants, moving step-by-step down the family tree.",
+  "voice": "Third-person omniscient narrator delivering dramatic, measured lines with a serious, cinematic tone and distinct voice acting for character dialogue.",
+  "title_formula": "Subject Name + Prepositional Phrase + Character Archetype Descriptor + Format Type",
+  "thumbnail": "Composition centers on a dominant, powerful male figure with multiple visible heads arranged behind him, wearing ornate golden crowns and red garments against a dark, stormy sky; zero text outside the stylized central title, with the viewer's eye drawn instantly to the central face and glowing golden typography.",
+  "weak_spots": "The opening relies heavily on a lengthy dramatic dialogue sequence before establishing the core value proposition of the character study, which may cause early drop-off.",
+  "why_it_works": "It applies high-production cinematic storytelling pacing and dramatic dialogue to deeply familiar mythological lore, transforming a standard historical recounting into a gripping dramatic saga.",
+  "id": "yXGBrwrbXSk",
+  "title": "Ravan Before Rama | The Rise and Fall of a Scholar | The Untold Story of Ravana | AI Short Film",
+  "channel": "Vedic Katha",
+  "wpm": 106,
+  "sentence_words": 13.5,
+  "outlier": 0.73,
+  "short": false
+ },
+ {
+  "hook": "The narrator contrasts an impossibly cheap subscription price directly with full retail costs using vivid metaphors to immediately establish an unsustainable business model.",
+  "promise_at": 29,
+  "structure": "A chronological escalation moving from the premise, to the math of the failure, to the peak adoption numbers, and finally the sudden collapse.",
+  "explaining": "Complex financial failure is translated into simple comparative math and dramatic metaphors like 'a bonfire' and loss totals per month.",
+  "voice": "An objective third-person documentary stance delivered at a rapid 168 words per minute with zero comedic pauses to maintain high urgency.",
+  "title_formula": "[Core Product/Premise] for [Price Point] #[Platform Tag]",
+  "thumbnail": "A cinematic, moody close-up of a vintage ticket booth with warm golden lighting against deep blue shadows, featuring 5 large white text words at the top that draw the eye immediately.",
+  "weak_spots": "The video ends abruptly on a generic channel promotion rather than a satisfying summary conclusion.",
+  "why_it_works": "It pairs a universally recognizable consumer deal with immediate, shocking financial failure metrics within the first ten seconds.",
+  "id": "goOUYpTBuAY",
+  "title": "A Movie a Day for $9.95 #shorts",
+  "channel": "One Fatal Decision Docs",
+  "wpm": 168,
+  "sentence_words": 11.7,
+  "outlier": 1.04,
+  "short": true,
+  "production": {
+   "camera_changes_per_min": 7.5,
+   "graphics_per_min": 11.2,
+   "sfx_per_min": 15.0,
+   "camera_moves_share": 0.5,
+   "shot_sizes": {
+    "wide": 0.5,
+    "medium": 0.25,
+    "close": 0.25
+   },
+   "graphics_kinds": [
+    "animated counters",
+    "bold text cards",
+    "captions",
+    "kinetic typography"
+   ],
+   "sfx_on": [
+    "number counter stops",
+    "text reveals",
+    "cuts between scenes",
+    "impact points"
+   ],
+   "on_screen_text": "heavy",
+   "silences": "subtle breathing pauses between sentences without full audio cutouts",
+   "voice_pace": "medium",
+   "first_10_seconds": "An animated dollar counter ticks up to $9.95 over dark space, followed by a cut to an empty, atmospheric ticket booth explaining the unsustainable full-price reimbursement model.",
+   "standout": "The rapidly escalating animated counters visually illustrating the unsustainable financial bleed keep the viewer hooked on the impending disaster.",
+   "delivery": "Crisp, dramatic business-documentary narration delivered with steady tension and authoritative storytelling.",
+   "reveals": "Numbers rapidly tick upwards to reveal surprising metrics ($9.95, 3,000,000 members), paired with rhetorical questions building to the climax of collapse.",
+   "pattern_interrupts": "Alternating between minimalist dark graphic backgrounds with animated metrics and moody, cinematic photographic shots.",
+   "music": {
+    "changes_per_min": 1.88,
+    "drops_before_reveals": false,
+    "under_voice_level": "medium",
+    "energy": "driving"
+   },
+   "watched": "2027-01-02"
+  }
+ },
+ {
+  "hook": "The video opens with a stark contrast between traditional startup costs ($150,000) and a $49 subscription, immediately teasing an automated alternative to an entire startup team.",
+  "promise_at": 24,
+  "structure": "The opening uses a cinematic documentary-style narrative mixed with a dialogue format, cutting between narrator exposition, a conversational back-and-forth ('interrogating' the subject), and the subject's direct responses.",
+  "explaining": "Complex financial metrics and technological concepts are simplified through direct contrast (e.g., MVP costs vs. subscription cost, code generation speed vs. integration time) and quantified with specific data points like 3,000 businesses and 19% increased completion time.",
+  "voice": "An objective third-person narrator paired with a sharp, fast-paced conversational Q&A delivery averaging 186 words per minute in the opening, creating high momentum and urgency.",
+  "title_formula": "How [Name] [Achieved Extreme Result] in [Timeframe]",
+  "thumbnail": "A high-contrast split or central focus showing a stressed founder surrounded by complex code metrics and massive dollar amounts, using a bold two-to-three word overlay to instantly communicate high stakes.",
+  "weak_spots": "The heavy reliance on rapid back-and-forth dialogue in the opening can occasionally feel repetitive and dense, potentially overwhelming viewers before the core narrative fully settles.",
+  "why_it_works": "It frames a complex technical journey as a high-stakes dramatic conflict between human friction and automated speed, keeping cognitive load low through snappy conversational pacing.",
+  "id": "MlvJYv66SjA",
+  "title": "How Ben Cera Built an AI Co-Founder in 3 Years",
+  "channel": "ours",
+  "wpm": 186,
+  "sentence_words": 10.4,
+  "outlier": null,
+  "short": false
+ },
+ {
+  "hook": "It opens with a paradox and high stakes—starting with 15 signups and failure before jumping to an $80 million exit six months later—forcing the viewer to stay to find out how the gap was bridged.",
+  "promise_at": 29,
+  "structure": "The opening uses an in-media-res tease of the final result, drops back to the chronological origin story (background, the problem, building), and sets up a mystery: why initial marketing failed and what actually worked.",
+  "explaining": "Technical details and business metrics are simplified by framing them through relatable human stakes (building for a girlfriend and local scouts), specific low-cost constraints ($8,000 budget), and small sample sizes (testing with just three friends).",
+  "voice": "An objective third-person narrator delivering concise, punchy sentences with a measured cadence, natural dramatic pauses, and a narrative style that reads like a modern tech thriller.",
+  "title_formula": "The Low-Input Contrast Scale (X starting metric, then Y massive payout: The Z-Person Venture)",
+  "thumbnail": "A high-contrast split or central focus showing a single person surrounded by massive numbers or financial growth symbols, featuring minimal text (under 4 words), saturated primary colors, and the eye naturally drawn to the contrasting scale of one person versus corporate success.",
+  "weak_spots": "The transition between the initial product failure and the pivot to public building moves very fast, potentially leaving viewers with unanswered questions about how the core software actually functioned mechanically.",
+  "why_it_works": "It taps into the ultimate modern creator fantasy—achieving massive financial scale with zero overhead and absolute autonomy—by breaking down an impossible success story into granular, repeatable human behaviors.",
+  "id": "zpPM6iNdAf0",
+  "title": "15 Signups, Then $80 Million: The One-Man App",
+  "channel": "ours",
+  "wpm": 186,
+  "sentence_words": 9.3,
+  "outlier": null,
+  "short": false,
+  "production": {
+   "camera_changes_per_min": 24.0,
+   "graphics_per_min": 28.0,
+   "sfx_per_min": 32.0,
+   "camera_moves_share": 0.35,
+   "shot_sizes": {
+    "wide": 0.45,
+    "medium": 0.4,
+    "close": 0.15
+   },
+   "graphics_kinds": [
+    "animated counters",
+    "UI mockups",
+    "flowcharts",
+    "kinetic text titles",
+    "diagrams"
+   ],
+   "sfx_on": [
+    "card pops",
+    "UI clicks",
+    "whooshes on slide transitions",
+    "sub-bass thuds on number reveals",
+    "digital tick sounds on counters"
+   ],
+   "on_screen_text": "heavy",
+   "silences": "Brief micro-pauses in music right before big figure reveals or punchlines like 'nothing'",
+   "voice_pace": "medium",
+   "first_10_seconds": "We see animated orange user silhouettes counting up to 15, hear a steady electronic pulse with voiceover recounting a lonely launch, followed by cards showing ad spend resulting in zero return.",
+   "standout": "Slick, minimalist UI animations paired seamlessly with snappy sound design that make abstract software concepts visually dynamic and instantly clear.",
+   "delivery": "Crisp, conversational, and direct storytelling using clear, stripped-down language to explain a modern tech-founder journey.",
+   "reveals": "Frequently sets up a question or low baseline before punchily revealing massive valuation numbers, rapid timelines, or counterintuitive decisions.",
+   "pattern_interrupts": "Sudden cuts to live-action stock footage of lone thinkers, snappy red cross-out lines over text, and unexpected beat stops.",
+   "music": {
+    "changes_per_min": 1.5,
+    "drops_before_reveals": true,
+    "under_voice_level": "medium",
+    "energy": "driving"
+   },
+   "watched": "2027-01-02"
+  }
+ },
+ {
+  "hook": "The video starts with an immediate, high-stakes threat of financial drain and exploitation, plunging the viewer directly into a dramatic crisis rather than a slow introduction.",
+  "promise_at": null,
+  "structure": "It opens with the inciting crisis (the fraud and killing of free trials), loops back to origin and background context, then progresses chronologically through growth milestones, metric anomalies, and team expansion.",
+  "explaining": "Technical concepts like API calls and backend relays are translated into physical metaphors (middleman pipes, heavy tasks on her tab) and paired with concrete financial and user metrics.",
+  "voice": "An objective third-person narrator delivering fast-paced, highly compressed sentences with a factual, dramatic documentary tone.",
+  "title_formula": "The Niche Subject With High Stakes Action That Defies Standard Convention",
+  "thumbnail": "A high-contrast split composition featuring a stressed founder, a massive user count graphic, and fewer than 4 large, readable words in bright accent colors guiding the eye instantly to the core conflict.",
+  "weak_spots": "The pacing occasionally meanders into biographical trivia and fuzzy timelines that dilute the sharp momentum established by the opening crisis.",
+  "why_it_works": "It frames a complex software business story as a high-stakes survival thriller driven by a relatable underdog fighting off exploitation.",
+  "id": "6hMRs97_vFo",
+  "title": "Why One Founder With 50,000 Users Killed Free Trials",
+  "channel": "ours",
+  "wpm": 181,
+  "sentence_words": 10.4,
+  "outlier": null,
+  "short": false,
+  "production": {
+   "camera_changes_per_min": 24.0,
+   "graphics_per_min": 28.5,
+   "sfx_per_min": 34.0,
+   "camera_moves_share": 0.15,
+   "shot_sizes": {
+    "wide": 0.45,
+    "medium": 0.45,
+    "close": 0.1
+   },
+   "graphics_kinds": [
+    "isometric software UI mockups",
+    "flowcharts and node diagrams",
+    "data counters and bar charts",
+    "animated text titles and checklists",
+    "UI card stacks"
+   ],
+   "sfx_on": [
+    "graphic element reveals",
+    "card flip animations",
+    "text slide-ins",
+    "data point clicks and tick marks",
+    "scene transitions and whooshes"
+   ],
+   "on_screen_text": "heavy",
+   "silences": "occasional micro-drops in beat right before punchlines, chapter title cards, or major milestone metrics",
+   "voice_pace": "fast",
+   "first_10_seconds": "An isometric interface graphic deconstructs into core layers as the narrator explains how bad actors exploited an AI product while Claire footed the bill.",
+   "standout": "Seamless synchronicity between precise UI motion graphics, tactile snap/click sound design, and a relentlessly paced narrative breakdown.",
+   "delivery": "Energetic, clear, and journalistic with tech-startup vernacular delivered in an engaging, narrative documentary tone.",
+   "reveals": "Key user metrics, monetary impacts, origin dates, and pivot points build tension before popping onto the screen with crisp audio accents.",
+   "pattern_interrupts": "Abrupt switches from clean isometric vector animations to candid live-action shots of a woman working at a laptop, accented by sharp percussive transitions.",
+   "music": {
+    "changes_per_min": 1.5,
+    "drops_before_reveals": true,
+    "under_voice_level": "medium",
+    "energy": "driving"
+   },
+   "watched": "2027-01-02"
+  }
+ },
+ {
+  "hook": "The narrator opens with a shocking failure followed immediately by a massive acquisition figure, creating an immediate curiosity gap about how a solo creator achieved it.",
+  "promise_at": 9,
+  "structure": "A classic narrative arc moving from total failure to a tiny actionable secret, followed by rapid scaling metrics and a high-stakes climax.",
+  "explaining": "Uses stark contrast between small numbers (15 signups, 1 rule) and massive outcomes ($80 million, 1 man) to make the trajectory instantly graspable.",
+  "voice": "Third-person objective narrator delivering rapid-fire facts with high informational density, zero fluff, and dramatic pauses.",
+  "title_formula": "Failure statistic followed by pivot and platform tag.",
+  "thumbnail": "High-contrast text overlay showing the core transformation with minimal visual clutter to force immediate focal capture.",
+  "weak_spots": "The exact mechanism of the 'tiny rule' is brushed over very quickly, which might leave viewers wanting more tactical depth on the incentive structure.",
+  "why_it_works": "It taps into the ultimate creator fantasy—making millions alone—and immediately answers the 'how' with a counterintuitive viral loop mechanism.",
+  "id": "0F_E5inGeDw",
+  "title": "He launched it. 15 people signed up. #shorts",
+  "channel": "ours",
+  "wpm": 163,
+  "sentence_words": 6.8,
+  "outlier": null,
+  "short": true,
+  "production": {
+   "camera_changes_per_min": 22.0,
+   "graphics_per_min": 38.0,
+   "sfx_per_min": 40.0,
+   "camera_moves_share": 0.8,
+   "shot_sizes": {
+    "wide": 0.4,
+    "medium": 0.6,
+    "close": 0.0
+   },
+   "graphics_kinds": [
+    "animated 3D icons",
+    "data counters",
+    "flowcharts",
+    "calendar/timeline blocks",
+    "bold text typography"
+   ],
+   "sfx_on": [
+    "rapid number counting",
+    "diagram blocks appearing",
+    "whooshes on scene transitions",
+    "clicks and UI pops",
+    "subtle impacts on milestone reveals"
+   ],
+   "on_screen_text": "captions + key words",
+   "silences": "brief micro-pauses between major narrative beats to let big numbers sink in",
+   "voice_pace": "medium",
+   "first_10_seconds": "We see a bleak counter showing only 15 initial users and wasted ad spend before a vibrant blue screen reveals the simple growth rule that changed everything.",
+   "standout": "Sleek, tactile motion graphics with perfectly synchronized spatial sound design that turn abstract business metrics into visual eye candy.",
+   "delivery": "Crisp, compelling storytelling that frames an indie developer's rapid acquisition as an inspiring modern startup thriller.",
+   "reveals": "Structured around sequential milestones (15 users, 10k users, acquisition, $80M valuation) that constantly escalate the stakes.",
+   "pattern_interrupts": "Sharp visual transitions flipping between distinct minimalist color palettes (dark gradient to solid electric blue, bright orange, and clean white).",
+   "music": {
+    "changes_per_min": 2.0,
+    "drops_before_reveals": false,
+    "under_voice_level": "medium",
+    "energy": "driving"
+   },
+   "watched": "2027-01-02"
+  }
+ },
+ {
+  "hook": "The opening contrasts a casual, relatable goal of buying wine with the extreme, relentless effort of working every single holiday for 18 months, creating immediate intrigue.",
+  "promise_at": 11,
+  "structure": "Chronological origin story starting with the accidental inception, moving through the grind of solo operation, and concluding with current impressive scale metrics.",
+  "explaining": "Specific, hard metrics like 50,000 users, 70 to 80% support automation, and 18 months of work are dropped directly into the narrative to anchor the scale concretely.",
+  "voice": "Third-person objective narrator delivering facts at a brisk 181 words per minute with short, punchy sentences averaging 11.2 words.",
+  "title_formula": "Specific Achievement + Surprising Scale + Casual Motivation + Content Format Tag",
+  "thumbnail": "High-contrast visual focusing on a person's expressive face, minimal large-text words, and vibrant background colors designed to instantly grab attention on a mobile screen.",
+  "weak_spots": "The future timestamp 'May 2026' in the transcript appears to be a slight misstatement or typo for a past date, which can briefly break viewer trust.",
+  "why_it_works": "It pairs a hyper-achievable, human-scale motivation (wine money) with an aspirational, massive outcome (50,000 users, solo operation), proving that massive results can stem from micro-intentions.",
+  "id": "qHxVJF9aV5Y",
+  "title": "She Built a 50,000-User AI Tool for Wine Money #shorts",
+  "channel": "ours",
+  "wpm": 181,
+  "sentence_words": 11.2,
+  "outlier": null,
+  "short": true
+ },
+ {
+  "id": "Xu_QQzguJy8",
+  "title": "The Rise and Crisis of Perplexity AI: What Really Happened? | Business Case Study",
+  "channel": "The Finanse Guy",
+  "outlier": 11.51,
+  "short": false,
+  "from": "watched only",
+  "hook": "Against a dark futuristic background, a 2025 date stamp transitions into a Silicon Valley headline alert as an Indian founder avatar offers to buy Google Chrome for billions.",
+  "voice": "Crisp, inquisitive, and dramatic tech documentary-style Hindi voiceover delivering complex business narratives like an unfolding corporate thriller.",
+  "why_it_works": "Sleek, motion-designed dark-mode UI graphics synchronized tightly with tactile micro-sound effects make corporate statistics feel visually immersive and suspenseful.",
+  "production": {
+   "camera_changes_per_min": 17.5,
+   "graphics_per_min": 24.0,
+   "sfx_per_min": 38.0,
+   "camera_moves_share": 0.45,
+   "shot_sizes": {
+    "wide": 0.8,
+    "medium": 0.2,
+    "close": 0.0
+   },
+   "graphics_kinds": [
+    "animated 2D vector characters",
+    "data counters and charts",
+    "mock UI cards and browser windows",
+    "text callouts",
+    "timelines"
+   ],
+   "sfx_on": [
+    "digital click",
+    "whoosh transitions",
+    "counter rolling ticks",
+    "text popping in",
+    "risers"
+   ],
+   "on_screen_text": "captions + key words",
+   "silences": "micro-drops in background music right before dramatic statistics appear or before a shift in narrative tone",
+   "voice_pace": "medium",
+   "first_10_seconds": "Against a dark futuristic background, a 2025 date stamp transitions into a Silicon Valley headline alert as an Indian founder avatar offers to buy Google Chrome for billions.",
+   "standout": "Sleek, motion-designed dark-mode UI graphics synchronized tightly with tactile micro-sound effects make corporate statistics feel visually immersive and suspenseful.",
+   "delivery": "Crisp, inquisitive, and dramatic tech documentary-style Hindi voiceover delivering complex business narratives like an unfolding corporate thriller.",
+   "reveals": "Numbers tick up rapidly from zero to dramatic peaks every 10-15 seconds, and visual cards are withheld until the spoken punchline lands.",
+   "pattern_interrupts": "Abrupt bass drops, stark black screen pauses with solitary dates or words, and animated warning banners sliding into frame.",
+   "music": {
+    "changes_per_min": 1.25,
+    "drops_before_reveals": true,
+    "under_voice_level": "medium",
+    "energy": "steady"
+   },
+   "watched": "2027-01-02"
+  }
+ },
+ {
+  "id": "8BZMDPt35zo",
+  "title": "₹80 Ke Momos Se ₹2,40,000 Ki Monthly Sale? 😳 | Momos Business Explained #shorts",
+  "channel": "Deep Frame | Beyond Reality ",
+  "outlier": 187.75,
+  "short": true,
+  "from": "watched only",
+  "hook": "A tower of colorful CGI momos collapses on a wooden table before transitioning into animated momo characters jumping into a vibrant spicy chutney bowl while the narrator pitches a minimalist menu.",
+  "voice": "Energetic, entrepreneurial, and conversational tone presenting a creative business pitch with vivid storytelling and relatable youth slang.",
+  "why_it_works": "Expressive 3D character animation integrated seamlessly with rapid, vibrant text graphics and tactile sound design.",
+  "production": {
+   "camera_changes_per_min": 43.5,
+   "graphics_per_min": 32.0,
+   "sfx_per_min": 52.0,
+   "camera_moves_share": 0.75,
+   "shot_sizes": {
+    "wide": 0.15,
+    "medium": 0.55,
+    "close": 0.3
+   },
+   "graphics_kinds": [
+    "text cards",
+    "animated 3D text",
+    "financial counters",
+    "mockup UI elements",
+    "menu popups"
+   ],
+   "sfx_on": [
+    "cuts",
+    "text reveals",
+    "cartoon bounces",
+    "liquid splashes",
+    "money stack hits"
+   ],
+   "on_screen_text": "heavy",
+   "silences": "brief micro-pauses between concept sections to let key punchlines or branding titles resonate",
+   "voice_pace": "fast",
+   "first_10_seconds": "A tower of colorful CGI momos collapses on a wooden table before transitioning into animated momo characters jumping into a vibrant spicy chutney bowl while the narrator pitches a minimalist menu.",
+   "standout": "Expressive 3D character animation integrated seamlessly with rapid, vibrant text graphics and tactile sound design.",
+   "delivery": "Energetic, entrepreneurial, and conversational tone presenting a creative business pitch with vivid storytelling and relatable youth slang.",
+   "reveals": "Structured step-by-step reveals disclosing the unique brand name, customized sauces, packaging gimmick, and financial projections sequentially every few seconds.",
+   "pattern_interrupts": "Sudden visual transitions into 3D dynamic simulations, splash animations, and rapid point-of-view camera shifts.",
+   "music": {
+    "changes_per_min": 1.5,
+    "drops_before_reveals": false,
+    "under_voice_level": "medium",
+    "energy": "driving"
+   },
+   "watched": "2027-01-02"
+  }
+ },
+ {
+  "id": "N0ACXuLJhdE",
+  "title": "Sab FREE Users Ke Peeche The, Isne $35 BILLION Bana Diya! | Perplexity #shorts",
+  "channel": "Businesswithajit",
+  "outlier": 1.03,
+  "short": true,
+  "from": "watched only",
+  "hook": "The speaker in his car explains how an Indian entrepreneur turned a simple pivot into a $35 billion company while top frame cutaways show users, tech setups, and founder Aravind Srinivas.",
+  "voice": "Energetic, direct-to-camera Hindi commentary presenting an insider business case study with clear conversational enthusiasm.",
+  "why_it_works": "The split-screen layout pairing a continuous personal vlog-style delivery on the bottom with fast-paced supporting visual proof and data graphics on top.",
+  "production": {
+   "camera_changes_per_min": 25.1,
+   "graphics_per_min": 29.3,
+   "sfx_per_min": 33.5,
+   "camera_moves_share": 0.0,
+   "shot_sizes": {
+    "wide": 0.05,
+    "medium": 0.95,
+    "close": 0.0
+   },
+   "graphics_kinds": [
+    "text cards",
+    "charts",
+    "diagrams",
+    "icons",
+    "logos"
+   ],
+   "sfx_on": [
+    "text reveals",
+    "b-roll image cuts",
+    "graphic pop-ups",
+    "stats appearance",
+    "transitions"
+   ],
+   "on_screen_text": "captions + key words",
+   "silences": "none",
+   "voice_pace": "fast",
+   "first_10_seconds": "The speaker in his car explains how an Indian entrepreneur turned a simple pivot into a $35 billion company while top frame cutaways show users, tech setups, and founder Aravind Srinivas.",
+   "standout": "The split-screen layout pairing a continuous personal vlog-style delivery on the bottom with fast-paced supporting visual proof and data graphics on top.",
+   "delivery": "Energetic, direct-to-camera Hindi commentary presenting an insider business case study with clear conversational enthusiasm.",
+   "reveals": "Quickly introduces a massive $35 billion valuation hook before sequentially revealing the founder, the strategic B2B pivot, enterprise client stats, and final business lesson.",
+   "pattern_interrupts": "Dynamic slide-in charts, graphic headers appearing over top b-roll, and sharp audio whooshes accompanying topic pivots.",
+   "music": {
+    "changes_per_min": 0.0,
+    "drops_before_reveals": false,
+    "under_voice_level": "medium",
+    "energy": "steady"
+   },
+   "watched": "2027-01-02"
+  }
+ }
+]
