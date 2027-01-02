@@ -62,5 +62,37 @@
   "why": [
    "Every deal"
   ]
+ },
+ {
+  "id": "D02",
+  "was": "Then his finance chief, Sarah Friar, stepped in to correct the record for investors.",
+  "now": "Then Sarah Friar stepped in to correct the record for investors.",
+  "why": [
+   "his finance chief"
+  ]
+ },
+ {
+  "id": "D04",
+  "was": "Investors panicked, and OpenAI's chief financial officer, Sarah Friar—the executive in charge of the company's checkbook—had to step in.",
+  "now": "",
+  "why": [
+   "Investors panicked"
+  ]
+ },
+ {
+  "id": "F14",
+  "was": "That drop forced Nvidia to pull back.",
+  "now": "Nvidia started scaling back that massive guarantee.",
+  "why": [
+   "That drop forced Nvidia to pull back"
+  ]
+ },
+ {
+  "id": "H03",
+  "was": "Right after Anthropic's public debut, OpenAI wanted a valuation of one point four trillion dollars.",
+  "now": "It wanted a valuation of at least one point four trillion dollars.",
+  "why": [
+   "Right after Anthropic's public debut"
+  ]
  }
 ]
