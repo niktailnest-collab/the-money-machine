@@ -46,6 +46,56 @@
    ],
    "owner": "",
    "lessons": []
+  },
+  {
+   "slug": "openai",
+   "on": "2027-01-02",
+   "by": "gemini:gemini-4-hydrogen",
+   "first": {
+    "hook": 7.0,
+    "story": 6.0,
+    "clarity": 6.0,
+    "how": 6.0,
+    "business": 7.0,
+    "honesty": 6.0,
+    "voice": 6.0,
+    "own": 6.0,
+    "beginner": 7.0
+   },
+   "last": {
+    "hook": 7.0,
+    "story": 6.0,
+    "clarity": 6.0,
+    "how": 6.0,
+    "business": 7.0,
+    "honesty": 6.0,
+    "voice": 6.0,
+    "own": 6.0,
+    "beginner": 7.0
+   },
+   "passed": false,
+   "approach": "Opens on paused sign-ups, then unpacks the cash gap behind the data centers.",
+   "objections": [
+    "unsupported: B01: 'a result called ImageNet' — ImageNet is the contest; the result was on it. The fact says 'the ImageNet result.' Say 'a result on a contest called ImageNet'",
+    "unsupported: C12: 'breaking a quarterly record for the first time' — the fact is quarterly revenue crossed $10 billion for the first time; every record is broken a first time, so the line says nothing. Give the nu",
+    "unsupported: G04: 'It seemed to prove Sam Altman's point' — Altman never makes that point in these records; he states a spending intention, not a claim that frontier AI must eat cash. Cut the attribution or say 'I",
+    "left out: The $10 billion quarterly figure (C099) and the $13.5 billion third-quarter operating loss (C082) belong in chapter 3 — the chapter about losses never gives the loss number",
+    "left out: Nvidia's 'up to $100 billion' pledge (C029) belongs at E15 — the chapter about Nvidia's loop omits the loop's headline number",
+    "left out: The $1 billion Cerebras loan at 6% (C094) and the $20 billion compute deal (C092) belong at E13 — 'lent cash with interest' hides the scale",
+    "left out: The $157 billion valuation of October 2024 (C050) belongs at E03 — without it the audience can't feel the travel from $157B to the $1.4T ask in chapter 8",
+    "Lists political appearances, an unexplained firing, and an unexplained lawsuit that derail the cash-and-compute story without adding stakes or answers. Cut the entire chapter.",
+    "Spends almost the whole finale repeating the 2012 origin story and the exact 2026 figures already covered in Chapters 1, 2, 3, 4, and 8. Trim it to three or four lines that land the contrast between the $105 billion revenue forecast and Altman's December compute-shortage admission.",
+    "Confuses viewers by pairing $50 billion in annualized revenue with $35 billion in full-year 2026 sales, and calls 2027 'upside down' without any 2027 cost facts. Clarify that calendar-year sales started smaller in Q1 ($5.7B) and Q2 ($6.7B), and cut H07.",
+    "Announces OpenAI holds $100 billion in cash right after showing $45 billion in annual cash burn, without explaining how that cash pile appeared after the $6.6 billion 2024 round. Include the March 2026 $122 billion funding round here or at the start of Chapter 5.",
+    "A viewer without any previous knowledge got lost here; explain it inside the story: B08: Earlier in B05 it sounded like all the backers together pledged one billion dollars, so I got confused when this said Elon Musk alone fell short of the billion he had pledged.; B13: Why did Sam Altman suddenly l",
+    "A viewer without any previous knowledge got lost here; explain it inside the story: C09: Why did more than half of OpenAI's nineteen billion dollars in research and development go straight to Microsoft when their business deal with Microsoft was never explained?",
+    "A viewer without any previous knowledge got lost here; explain it inside the story: E02: What a valuation like 157 billion or 1.4 trillion dollars actually means when raising money, and how it connects to the cash or sales the company really has.; E12: Why a smaller chipmaker is giving OpenAI stock "
+   ],
+   "owner": "",
+   "lessons": [
+    "L001",
+    "L002"
+   ]
   }
  ],
  "lessons": [
@@ -64,6 +114,22 @@
    "because": "Three lines took time without giving anything and one line repeated earlier bug fixes.",
    "status": "trial",
    "since": "2026-12-28"
+  },
+  {
+   "id": "L003",
+   "lesson": "Whenever a beat turns on scale, money, or a business relationship, state the exact headline figures and trace how cash, value, or users actually move between parties instead of summarizing vaguely or skipping the causal bridge.",
+   "aim": "clarity",
+   "because": "Both scripts omitted key figures and money or product mechanisms (chatprd funnel/revenue; openai losses, deals, cash bridge, valuation).",
+   "status": "trial",
+   "since": "2027-01-02"
+  },
+  {
+   "id": "L004",
+   "lesson": "Check every label, attribution, and forward claim directly against the source record: never put an argument in someone's mouth that the facts do not state, blur who committed to what, or assert a negative outlook without supporting numbers.",
+   "aim": "honesty",
+   "because": "openai failed with unsupported label, attribution, and outlook claims (B01, C12, G04, H07) plus a blurred pledge (B08).",
+   "status": "trial",
+   "since": "2027-01-02"
   }
  ]
 }

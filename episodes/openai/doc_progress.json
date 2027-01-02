@@ -1917,7 +1917,7 @@
    }
   ]
  },
- "rounds": 3,
+ "rounds": 1,
  "pen": "gemini:gemini-helium",
  "mend": {},
  "audit": [
@@ -2087,122 +2087,133 @@
   "ok": false
  },
  "objections": [
-  "unsupported: D04: His chief financial officer, Sarah Friar (C158 does not state Sarah Friar's title is chief financial officer.)",
-  "unsupported: E06: even after nearly nine billion in operating losses that year. (C050 puts that funding round on October 2, 2024, before full-year 2024 operating losses of $8.78 billion in C060 were complete.)",
-  "left out: Anthropic's IPO context in Chapter 7: G12 mentions raising $81 billion following its IPO at a $1.5 trillion valuation as an afterthought, without explaining to a beginner that OpenAI's main rival had ",
-  "left out: CoreWeave's $22.4 billion in compute agreements from 2025 (C055, C056, C057) and Nvidia's talks to help fund up to $350 billion in chip purchases (C149) belong in Chapters 5 and 6 to show the full bui",
-  "left out: What drove OpenAI's 2026 growth before stalling (C108: 70% quarterly annualized revenue growth by Q3 driven by the enterprise business doubling) belongs in Chapter 8.",
-  "left out: Why $50 billion in annualized revenue in September still only equals $35 billion expected for full-year 2026 (H08) needs a one-line explanation for beginners in Chapter 8.",
-  "Two number collisions in nine lines: Anthropic 'raised sixty-five billion' then 'sales pace hit sixty-five billion' (G06-G07), and 'sales rate to eighty-one billion' then 'raised eighty-one billion' (G13-G15). A listener cannot tell raise from run rate. Space them out or drop one of each pair",
-  "B16-B18 is a famous detour the script itself admits it cannot explain ('Why that split happened isn't in these records'), and it changes nothing in the compute-money chain. Either cut it, or spend one line saying Altman was out at OpenAI when Nadella made the announcement, so 'that split' has an antecedent",
-  "The chapter's thesis — suppliers became backers — is the best finding in the film, but it keeps dropping the numbers that prove it: CoreWeave's $11.9B, Nvidia's $100B pledge, the $1B Cerebras loan. Give the Cerebras loan its figure; 'lent cash with interest' is the one place the loop feels like a rumor",
-  "The close repeats three numbers already spent ($45B burn, $100B against $750B, $105B for 2027) and adds nothing new. End on the door from chapter 1 — sign-ups still paused, customers still waiting — instead of restating the balance sheet",
-  "A viewer without any previous knowledge got lost here; explain it inside the story: E06: 'circular loops' - I understood the money goes back and forth, but I didn't fully grasp why this is a problem if they are getting the money.",
-  "A viewer without any previous knowledge got lost here; explain it inside the story: F11: 'co-signer' - I know what a co-signer is for a loan, but I didn't understand how a chip company can legally guarantee a building lease.",
-  "A viewer without any previous knowledge got lost here; explain it inside the story: H05: 'adjusted operating margin' - I know they are losing money, but I don't know what 'adjusted' means or why the percentage changed.",
-  "Takes time without giving anything: B04",
-  "Takes time without giving anything: B20",
-  "Takes time without giving anything: C06",
-  "Takes time without giving anything: E05",
   "unsupported: B01: 'a result called ImageNet' — ImageNet is the contest; the result was on it. The fact says 'the ImageNet result.' Say 'a result on a contest called ImageNet'",
   "unsupported: C12: 'breaking a quarterly record for the first time' — the fact is quarterly revenue crossed $10 billion for the first time; every record is broken a first time, so the line says nothing. Give the nu",
   "unsupported: G04: 'It seemed to prove Sam Altman's point' — Altman never makes that point in these records; he states a spending intention, not a claim that frontier AI must eat cash. Cut the attribution or say 'I",
   "left out: The $10 billion quarterly figure (C099) and the $13.5 billion third-quarter operating loss (C082) belong in chapter 3 — the chapter about losses never gives the loss number",
   "left out: Nvidia's 'up to $100 billion' pledge (C029) belongs at E15 — the chapter about Nvidia's loop omits the loop's headline number",
   "left out: The $1 billion Cerebras loan at 6% (C094) and the $20 billion compute deal (C092) belong at E13 — 'lent cash with interest' hides the scale",
-  "left out: The $157 billion valuation of October 2024 (C050) belongs at E03 — without it the audience can't feel the travel from $157B to the $1.4T ask in chapter 8"
+  "left out: The $157 billion valuation of October 2024 (C050) belongs at E03 — without it the audience can't feel the travel from $157B to the $1.4T ask in chapter 8",
+  "Lists political appearances, an unexplained firing, and an unexplained lawsuit that derail the cash-and-compute story without adding stakes or answers. Cut the entire chapter.",
+  "Spends almost the whole finale repeating the 2012 origin story and the exact 2026 figures already covered in Chapters 1, 2, 3, 4, and 8. Trim it to three or four lines that land the contrast between the $105 billion revenue forecast and Altman's December compute-shortage admission.",
+  "Confuses viewers by pairing $50 billion in annualized revenue with $35 billion in full-year 2026 sales, and calls 2027 'upside down' without any 2027 cost facts. Clarify that calendar-year sales started smaller in Q1 ($5.7B) and Q2 ($6.7B), and cut H07.",
+  "Announces OpenAI holds $100 billion in cash right after showing $45 billion in annual cash burn, without explaining how that cash pile appeared after the $6.6 billion 2024 round. Include the March 2026 $122 billion funding round here or at the start of Chapter 5.",
+  "A viewer without any previous knowledge got lost here; explain it inside the story: B08: Earlier in B05 it sounded like all the backers together pledged one billion dollars, so I got confused when this said Elon Musk alone fell short of the billion he had pledged.; B13: Why did Sam Altman suddenly leave OpenAI to join Microsoft, and what caused the chaos at the top?; B14: Who is Greg Brockman, and how did he and Altman just walk right back into OpenAI the very next day?",
+  "A viewer without any previous knowledge got lost here; explain it inside the story: C09: Why did more than half of OpenAI's nineteen billion dollars in research and development go straight to Microsoft when their business deal with Microsoft was never explained?",
+  "A viewer without any previous knowledge got lost here; explain it inside the story: E02: What a valuation like 157 billion or 1.4 trillion dollars actually means when raising money, and how it connects to the cash or sales the company really has.; E12: Why a smaller chipmaker is giving OpenAI stock warrants to buy its shares, and how that helps anyone.; E13: Why OpenAI—which is supposedly desperate for cash—is loaning a billion dollars to Cerebras while paying them twenty billion dollars, which feels backwards from the circular mo",
+  "A viewer without any previous knowledge got lost here; explain it inside the story: F05: Why the government of Japan is investing thirty-three billion dollars in a natural-gas power project on U.S. federal land in Ohio.",
+  "Takes time without giving anything: B04",
+  "Takes time without giving anything: D11",
+  "Takes time without giving anything: I09",
+  "Takes time without giving anything: I10",
+  "unsupported: E11: Cerebras builds specialized AI processors to rival Nvidia.",
+  "left out: OpenAI's $122 billion funding round in March 2026 (including $30 billion from Nvidia), which is needed to explain where the $100 billion cash pile came from, belongs in Chapter 4 or 5.",
+  "left out: An explanation of why $50 billion in annualized revenue (Chapters 1 and 8) sits alongside $35 billion in expected full-year 2026 revenue (Chapter 8), using the Q1 ($5.7 billion) and Q2 ($6.7 billion) ",
+  "left out: Why Altman left for Microsoft and returned the next day in November 2023, belongs in Chapter 2 (or else cut B13-B14).",
+  "left out: What Mikita Balesni's firing and California Attorney General Rob Bonta's lawsuit were actually about, belongs in Chapter 9 if kept."
  ],
  "judge": {
   "scores": {
-   "hook": 9.0,
-   "story": 8.0,
-   "clarity": 8.0,
-   "how": 8.0,
-   "business": 9.0,
-   "honesty": 8.0,
-   "voice": 8.0,
-   "own": 8.0,
+   "hook": 8.0,
+   "story": 6.0,
+   "clarity": 6.0,
+   "how": 6.0,
+   "business": 7.0,
+   "honesty": 6.0,
+   "voice": 7.0,
+   "own": 7.0,
    "beginner": 7.0
   },
   "wrong": [
-   "B01: 'a result called ImageNet' — ImageNet is the contest; the result was on it. The fact says 'the ImageNet result.' Say 'a result on a contest called ImageNet'",
-   "C12: 'breaking a quarterly record for the first time' — the fact is quarterly revenue crossed $10 billion for the first time; every record is broken a first time, so the line says nothing. Give the nu",
-   "G04: 'It seemed to prove Sam Altman's point' — Altman never makes that point in these records; he states a spending intention, not a claim that frontier AI must eat cash. Cut the attribution or say 'I"
+   "E11: Cerebras builds specialized AI processors to rival Nvidia."
   ],
   "weak": [
    {
-    "chapter": 7,
-    "why": "Two number collisions in nine lines: Anthropic 'raised sixty-five billion' then 'sales pace hit sixty-five billion' (G06-G07), and 'sales rate to eighty-one billion' then 'raised eighty-one billion' (G13-G15). A listener cannot tell raise from run rate. Space them out or drop one of each pair"
-   },
-   {
-    "chapter": 2,
-    "why": "B16-B18 is a famous detour the script itself admits it cannot explain ('Why that split happened isn't in these records'), and it changes nothing in the compute-money chain. Either cut it, or spend one line saying Altman was out at OpenAI when Nadella made the announcement, so 'that split' has an antecedent"
-   },
-   {
-    "chapter": 5,
-    "why": "The chapter's thesis — suppliers became backers — is the best finding in the film, but it keeps dropping the numbers that prove it: CoreWeave's $11.9B, Nvidia's $100B pledge, the $1B Cerebras loan. Give the Cerebras loan its figure; 'lent cash with interest' is the one place the loop feels like a rumor"
-   },
-   {
     "chapter": 9,
-    "why": "The close repeats three numbers already spent ($45B burn, $100B against $750B, $105B for 2027) and adds nothing new. End on the door from chapter 1 — sign-ups still paused, customers still waiting — instead of restating the balance sheet"
+    "why": "Lists political appearances, an unexplained firing, and an unexplained lawsuit that derail the cash-and-compute story without adding stakes or answers. Cut the entire chapter."
    },
    {
-    "chapter": 5,
-    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: E06: 'circular loops' - I understood the money goes back and forth, but I didn't fully grasp why this is a problem if they are getting the money."
-   },
-   {
-    "chapter": 6,
-    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: F11: 'co-signer' - I know what a co-signer is for a loan, but I didn't understand how a chip company can legally guarantee a building lease."
+    "chapter": 10,
+    "why": "Spends almost the whole finale repeating the 2012 origin story and the exact 2026 figures already covered in Chapters 1, 2, 3, 4, and 8. Trim it to three or four lines that land the contrast between the $105 billion revenue forecast and Altman's December compute-shortage admission."
    },
    {
     "chapter": 8,
-    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: H05: 'adjusted operating margin' - I know they are losing money, but I don't know what 'adjusted' means or why the percentage changed."
+    "why": "Confuses viewers by pairing $50 billion in annualized revenue with $35 billion in full-year 2026 sales, and calls 2027 'upside down' without any 2027 cost facts. Clarify that calendar-year sales started smaller in Q1 ($5.7B) and Q2 ($6.7B), and cut H07."
+   },
+   {
+    "chapter": 4,
+    "why": "Announces OpenAI holds $100 billion in cash right after showing $45 billion in annual cash burn, without explaining how that cash pile appeared after the $6.6 billion 2024 round. Include the March 2026 $122 billion funding round here or at the start of Chapter 5."
+   },
+   {
+    "chapter": 2,
+    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: B08: Earlier in B05 it sounded like all the backers together pledged one billion dollars, so I got confused when this said Elon Musk alone fell short of the billion he had pledged.; B13: Why did Sam Altman suddenly leave OpenAI to join Microsoft, and what caused the chaos at the top?; B14: Who is Greg Brockman, and how did he and Altman just walk right back into OpenAI the very next day?"
+   },
+   {
+    "chapter": 3,
+    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: C09: Why did more than half of OpenAI's nineteen billion dollars in research and development go straight to Microsoft when their business deal with Microsoft was never explained?"
+   },
+   {
+    "chapter": 5,
+    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: E02: What a valuation like 157 billion or 1.4 trillion dollars actually means when raising money, and how it connects to the cash or sales the company really has.; E12: Why a smaller chipmaker is giving OpenAI stock warrants to buy its shares, and how that helps anyone.; E13: Why OpenAI—which is supposedly desperate for cash—is loaning a billion dollars to Cerebras while paying them twenty billion dollars, which feels backwards from the circular mo"
+   },
+   {
+    "chapter": 6,
+    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: F05: Why the government of Japan is investing thirty-three billion dollars in a natural-gas power project on U.S. federal land in Ohio."
    },
    {
     "chapter": 2,
     "why": "Takes time without giving anything: B04"
    },
    {
-    "chapter": 2,
-    "why": "Takes time without giving anything: B20"
+    "chapter": 4,
+    "why": "Takes time without giving anything: D11"
    },
    {
-    "chapter": 3,
-    "why": "Takes time without giving anything: C06"
+    "chapter": 9,
+    "why": "Takes time without giving anything: I09"
    },
    {
-    "chapter": 5,
-    "why": "Takes time without giving anything: E05"
+    "chapter": 9,
+    "why": "Takes time without giving anything: I10"
    }
   ],
   "missing": [
-   "The $10 billion quarterly figure (C099) and the $13.5 billion third-quarter operating loss (C082) belong in chapter 3 — the chapter about losses never gives the loss number",
-   "Nvidia's 'up to $100 billion' pledge (C029) belongs at E15 — the chapter about Nvidia's loop omits the loop's headline number",
-   "The $1 billion Cerebras loan at 6% (C094) and the $20 billion compute deal (C092) belong at E13 — 'lent cash with interest' hides the scale",
-   "The $157 billion valuation of October 2024 (C050) belongs at E03 — without it the audience can't feel the travel from $157B to the $1.4T ask in chapter 8"
+   "OpenAI's $122 billion funding round in March 2026 (including $30 billion from Nvidia), which is needed to explain where the $100 billion cash pile came from, belongs in Chapter 4 or 5.",
+   "An explanation of why $50 billion in annualized revenue (Chapters 1 and 8) sits alongside $35 billion in expected full-year 2026 revenue (Chapter 8), using the Q1 ($5.7 billion) and Q2 ($6.7 billion) ",
+   "Why Altman left for Microsoft and returned the next day in November 2023, belongs in Chapter 2 (or else cut B13-B14).",
+   "What Mikita Balesni's firing and California Attorney General Rob Bonta's lawsuit were actually about, belongs in Chapter 9 if kept."
   ],
   "newcomer": {
    "score": 7.0,
    "lost": [
-    "E06: 'circular loops' - I understood the money goes back and forth, but I didn't fully grasp why this is a problem if they are getting the money.",
-    "F11: 'co-signer' - I know what a co-signer is for a loan, but I didn't understand how a chip company can legally guarantee a building lease.",
-    "H05: 'adjusted operating margin' - I know they are losing money, but I don't know what 'adjusted' means or why the percentage changed."
+    "B08: Earlier in B05 it sounded like all the backers together pledged one billion dollars, so I got confused when this said Elon Musk alone fell short of the billion he had pledged.",
+    "B13: Why did Sam Altman suddenly leave OpenAI to join Microsoft, and what caused the chaos at the top?",
+    "B14: Who is Greg Brockman, and how did he and Altman just walk right back into OpenAI the very next day?",
+    "C09: Why did more than half of OpenAI's nineteen billion dollars in research and development go straight to Microsoft when their business deal with Microsoft was never explained?",
+    "E02: What a valuation like 157 billion or 1.4 trillion dollars actually means when raising money, and how it connects to the cash or sales the company really has.",
+    "E12: Why a smaller chipmaker is giving OpenAI stock warrants to buy its shares, and how that helps anyone.",
+    "E13: Why OpenAI—which is supposedly desperate for cash—is loaning a billion dollars to Cerebras while paying them twenty billion dollars, which feels backwards from the circular mo",
+    "F05: Why the government of Japan is investing thirty-three billion dollars in a natural-gas power project on U.S. federal land in Ohio."
    ],
    "bored": [
-    "D06",
-    "D07",
-    "F09"
+    "C03",
+    "C04",
+    "C14",
+    "C15",
+    "C16",
+    "H04"
    ],
-   "retold": "OpenAI is spending far more money on computer power than it is making from customers, forcing it to borrow from the very companies that sell it the computers. A rival company proved you can make money without losing billions, which made investors nervous about OpenAI's massive debt.",
-   "money": "OpenAI pays suppliers like Nvidia and Amazon for computers, but those same suppliers also give OpenAI money to keep the lights on. This creates a circle where the money goes back and forth, but OpenAI still owes hundreds of billions in future bills that it doesn't have cash to pay.",
-   "by": "groq:qwen/qwen3.8-27b"
+   "retold": "OpenAI bet everything on the idea that throwing more computing power at AI makes it better, which fueled huge demand for ChatGPT but saddled the company with massive losses and a 750-billion-dollar bill for future data centers it did not have the cash to pay. By late 2026, OpenAI's sales growth stalled and cautious investors and partners started pulling back, leaving the company burning cash, faci",
+   "money": "Customers pay monthly subscriptions like 20 or 200 dollars for ChatGPT, bringing in tens of billions of dollars a year, while OpenAI spends far more than that on running servers, research, and electricity—leaving it with tens of billions in losses and 45 billion dollars in cash burn in 2026. To cove",
+   "by": "gemini:gemini-4-hydrogen"
   },
-  "lost": 3,
-  "by": "openrouter:z-ai/glm-5.3:free",
-  "drop": [],
+  "lost": 8,
+  "by": "gemini:gemini-4-hydrogen",
+  "drop": [
+   9
+  ],
   "ok": false
  },
- "judged": "c2d83c333a",
  "best": {
   "mark": 6.333333333333333,
   "chapters": {

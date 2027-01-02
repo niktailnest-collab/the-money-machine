@@ -1,0 +1,128 @@
+{
+ "problems": [
+  "the judge isn't satisfied: {'hook': 7.0, 'story': 6.0, 'clarity': 6.0, 'how': 6.0, 'business': 7.0, 'honesty': 6.0, 'voice': 6.0, 'own': 6.0, 'beginner': 7.0}, unsupported: []"
+ ],
+ "judge": {
+  "scores": {
+   "hook": 7.0,
+   "story": 6.0,
+   "clarity": 6.0,
+   "how": 6.0,
+   "business": 7.0,
+   "honesty": 6.0,
+   "voice": 6.0,
+   "own": 6.0,
+   "beginner": 7.0
+  },
+  "wrong": [],
+  "weak": [
+   {
+    "chapter": 9,
+    "why": "It breaks the core financial and compute narrative with an unexplained safety firing, an unexplained state lawsuit, and old political trips. Cut it or explicitly tie the legal and governance fights to investor hesitation."
+   },
+   {
+    "chapter": 10,
+    "why": "Lines J01 through J10 merely repeat the 2012 bet, flat $50B sales, $45B burn, and $750B commitment we already heard. Cut the recap and jump straight to the December CNBC quote paying off the opening constraint."
+   },
+   {
+    "chapter": 5,
+    "why": "Leaving out the March 2026 $122 billion raise and Nvidia's $30 billion check makes OpenAI's $100 billion cash pile in Chapter 4 look unexplained and hides the biggest circular deal. Put that round at the center of this chapter."
+   },
+   {
+    "chapter": 2,
+    "why": "Lines B13-B14 drop Altman's sudden exit to Microsoft and next-day return right after a server overload with zero cause given. Either explain what caused the boardroom crisis or remove it so the timeline stays about compute capacity."
+   },
+   {
+    "chapter": 2,
+    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: B13: Why Sam Altman suddenly left OpenAI to join Microsoft, who Greg Brockman is, and why they both walked right back into OpenAI the very next day is never explained."
+   },
+   {
+    "chapter": 3,
+    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: C09: Why more than half of OpenAI's $19 billion in research and development went straight to Microsoft is never explained."
+   },
+   {
+    "chapter": 5,
+    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: E02: What a 'valuation' actually means (here and later in G12, H09, and H10)—and how raising $6.6 billion relates to a $157 billion valuation—is never explained.; E13: How the Cerebras deal fits the same 'supplier invests in OpenAI' loop is confusing, since here OpenAI loaned $1 billion to Cerebras while also paying Cerebras over $20 billion"
+   },
+   {
+    "chapter": 7,
+    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: G08: How Anthropic went from losing $42 billion in 2025 to nearly breaking even in 2026 while beating OpenAI in sales is never explained, given the film's main rule that better AI "
+   },
+   {
+    "chapter": 9,
+    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: I07: What former safety researcher Mikita Balesni actually did to be fired for a 'breach of trust' is left out.; I08: What California Attorney General Rob Bonta's state lawsuit against OpenAI is about is never told."
+   },
+   {
+    "chapter": 4,
+    "why": "Takes time without giving anything: D05"
+   },
+   {
+    "chapter": 4,
+    "why": "Takes time without giving anything: D11"
+   },
+   {
+    "chapter": 4,
+    "why": "Takes time without giving anything: D13"
+   },
+   {
+    "chapter": 4,
+    "why": "Takes time without giving anything: D17"
+   }
+  ],
+  "missing": [
+   "Chapter 5 (or 4): OpenAI's $122 billion funding round in March 2026, including Nvidia's $30 billion investment (C118, C030), which explains where the $100 billion in cash in D15 actually came from.",
+   "Chapter 3: Context on Microsoft's partnership and cloud role with OpenAI (C048) so a beginner understands why $10.59 billion in R&D went straight to Microsoft.",
+   "Chapter 2: Any explanation of why Altman left for Microsoft and returned a day later in November 2023 (B13-B14).",
+   "Chapter 9: Elon Musk's April 2026 lawsuit (C178), and any context on what the Balesni firing and California AG lawsuit are actually about."
+  ],
+  "newcomer": {
+   "score": 7.0,
+   "lost": [
+    "B13: Why Sam Altman suddenly left OpenAI to join Microsoft, who Greg Brockman is, and why they both walked right back into OpenAI the very next day is never explained.",
+    "C09: Why more than half of OpenAI's $19 billion in research and development went straight to Microsoft is never explained.",
+    "E02: What a 'valuation' actually means (here and later in G12, H09, and H10)—and how raising $6.6 billion relates to a $157 billion valuation—is never explained.",
+    "E13: How the Cerebras deal fits the same 'supplier invests in OpenAI' loop is confusing, since here OpenAI loaned $1 billion to Cerebras while also paying Cerebras over $20 billion",
+    "G08: How Anthropic went from losing $42 billion in 2025 to nearly breaking even in 2026 while beating OpenAI in sales is never explained, given the film's main rule that better AI ",
+    "I07: What former safety researcher Mikita Balesni actually did to be fired for a 'breach of trust' is left out.",
+    "I08: What California Attorney General Rob Bonta's state lawsuit against OpenAI is about is never told."
+   ],
+   "bored": [
+    "C02",
+    "C03",
+    "C04",
+    "H03",
+    "H05",
+    "H09"
+   ],
+   "retold": "OpenAI bet its whole business on the rule that throwing ever-more computing power at AI makes it better, which brought huge customer demand but forced the company into massive losses and a $750 billion spending promise it cannot pay for on its own. Even after making circular deals with chip and server suppliers to cover the costs, OpenAI ended up with stalled sales growth, hesitant investors, lega",
+   "money": "Customers pay OpenAI subscriptions (reaching about $50 billion a year at its peak), and outside investors and suppliers—like Amazon, Nvidia, and investors from the UAE—put or promise billions into OpenAI, often in a loop where OpenAI commits to spend even more billions renting their servers or buyin",
+   "by": "gemini:gemini-4-hydrogen"
+  },
+  "lost": 7,
+  "by": "gemini:gemini-4-hydrogen",
+  "ok": false
+ },
+ "short": {
+  "ok": false,
+  "score": 6.2,
+  "scores": {
+   "clear": 7.0,
+   "complete": 7.0,
+   "worth": 5.0,
+   "told": 6.0,
+   "stop": 6.0
+  },
+  "problems": [
+   "worth only 5 of 10",
+   "told only 6 of 10",
+   "stop only 6 of 10",
+   "not explained: a new AI called Astra (whether it belonged to OpenAI or a rival, and what it did); how Astra caused the $200 plan to strain their computers; multi-year data center leases, backed by the chipmaker Nvid",
+   "the first line doesn't stop anybody: \"ChatGPT's maker stopped taking new two-hundred-dollar monthly sign-ups.\"; open with the strangest true thing in the whole story",
+   "he would swipe away at: Getting it built takes multi-year data center leases, backed by the chipmaker Nvidia.",
+   "what would help most: Briefly say what Astra was and why it pushed people to the $200 plan, and replace the dry data-center lease sentence with a simpler line about why new chips and buildings take years to set up."
+  ],
+  "learned": "OpenAI once had to turn away $200-a-month customers because even with $100 billion in cash, building enough computers takes years.",
+  "by": "gemini:gemini-4-hydrogen"
+ },
+ "words": 1855
+}
