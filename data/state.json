@@ -683,7 +683,7 @@
    "name": "Sam Altman",
    "product": "OpenAI",
    "kind": "long",
-   "title": "Sam Altman (OpenAI)",
+   "title": "Why OpenAI Stopped Taking $200 a Month From Paying Users",
    "history": [
     "2026-12-30T09:45:16Z research",
     "2026-12-30T10:07:47Z doc_write",
@@ -710,7 +710,8 @@
     "2027-01-02T00:44:05Z waiting_retry",
     "2027-01-02T06:45:13Z doc_write",
     "2027-01-02T06:53:36Z waiting_retry",
-    "2027-01-02T08:06:15Z doc_write"
+    "2027-01-02T08:06:15Z doc_write",
+    "2027-01-02T08:59:11Z doc_write"
    ],
    "topic_urls": [
     "https://podcasts.apple.com/us/podcast/google-releases-medgemma-2-as-ai-deals-and-chip-curbs/id1722321524?i=1000805817481",
@@ -722,17 +723,16 @@
    ],
    "wanted": 7.0,
    "step": "doc_write",
-   "since": "2027-01-02T08:06:15Z",
+   "since": "2027-01-02T08:59:11Z",
    "waiting": null,
    "notes": "",
    "look": "story",
    "fails": 0,
    "note": "script begun anew on 31 Dec: decimals and \"billion and a half\" were misread, and the day of a report was taken for the day of the event",
    "hook": "How did OpenAI cross tens of billions in revenue while simultaneously triggering internal clashes over astronomical data-center spending?",
-   "run": 53270034068,
+   "run": 53275387874,
    "script_since": "2027-01-01T08:00:00Z",
-   "quota_waits": 5,
-   "quota_told": true
+   "auto_rewrites": 1
   }
  },
  "offset": 49724905,

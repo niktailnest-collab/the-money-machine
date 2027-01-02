@@ -16,4 +16,4 @@ Paused: no
 - **Liam Dunne (ListMint)** (listmint): stopped since 2026-12-26T16:37:03Z
 - **Why One Founder With 50,000 Users Killed Free Trials** (chatprd): done since 2026-12-30T07:10:00Z
 - **Zain Javaid (Ghost)** (ghost): stopped since 2026-12-30T07:55:50Z
-- **Sam Altman (OpenAI)** (openai): doc_write since 2027-01-02T08:06:15Z
+- **Why OpenAI Stopped Taking $200 a Month From Paying Users** (openai): doc_write since 2027-01-02T08:59:11Z
