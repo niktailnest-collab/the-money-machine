@@ -506,13 +506,18 @@ def google_was_out(v):
     return x.get("at", "") >= (v.get("history") or [""])[0][:20] and any(t.startswith("gemini") for t in x.get("tried") or [])
 
 
-def own_pen_free(v):
+def own_pen_free(v, slug=""):
     """May the script go on on Kaggle's graphics cards? Only when Google's better writer had two fresh days and didn't finish: in its trial of
     26 Dec 2026 our own model wrote too short, invented moments and found 3 of 13 known mistakes. Then up to three times a story, and not
     while the week's graphics hours are used up."""
     two_days = (datetime.datetime.strptime(NOW[:19], "%Y-%m-%dT%H:%M:%S") - datetime.timedelta(hours=44)).strftime("%Y-%m-%dT%H:%M:%SZ")
     if v.setdefault("script_since", NOW) > two_days:
         return False
+    try:  # (a script that is as good as finished isn't handed to the weaker writer for the sake of its Short or its title)
+        if json.load(open(os.path.join(ROOT, "episodes", slug, "doc_progress.json"), encoding="utf-8"))["best"]["mark"] >= 6.4:
+            return False
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
     p = os.path.join(ROOT, "data", "kaggle_quota.json")
     at = json.load(open(p)).get("at", "") if os.path.exists(p) else ""
     day = (datetime.datetime.strptime(NOW[:19], "%Y-%m-%dT%H:%M:%S") - datetime.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -972,7 +977,7 @@ def advance(st, slug):
                         "continues by itself when they refill (Kaggle resets them weekly).")
                 set_step(v, "waiting_retry")
                 return
-        if quota and v["step"] == "doc_write" and not v.get("doc_redo") and own_pen_free(v):
+        if quota and v["step"] == "doc_write" and not v.get("doc_redo") and own_pen_free(v, slug):
             # the free AIs are used up for today: the script goes on at once with the studio's own AI, which has no daily limit
             v["own_pen"] = v.get("own_pen", 0) + 1
             start_doc(st, slug, "doc_draft")

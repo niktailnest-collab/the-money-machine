@@ -2600,103 +2600,102 @@
  ],
  "judge": {
   "scores": {
-   "hook": 7.0,
-   "story": 6.0,
-   "clarity": 5.0,
-   "how": 7.0,
-   "business": 7.0,
+   "hook": 8.0,
+   "story": 7.0,
+   "clarity": 7.0,
+   "how": 6.0,
+   "business": 8.0,
    "honesty": 6.0,
-   "voice": 4.0,
-   "own": 6.0,
-   "beginner": 6.0
+   "voice": 7.0,
+   "own": 8.0,
+   "beginner": 7.0
   },
-  "wrong": [
-   "D01: In July twenty twenty-six, Sam Altman said the quiet part out loud (the fact only states this was told in a report of July 22, 2026, day not known)",
-   "D04: She rushed to correct the record with investors (the fact does not say Friar rushed, and the date she spoke is not known)",
-   "D10: after months of heavy operational losses, its bank balance was down to one hundred billion in cash (the facts only state OpenAI has $100 billion in cash, not that losses drained the March round t"
-  ],
+  "wrong": [],
   "weak": [
    {
     "chapter": 9,
-    "why": "It is pure repetition of earlier chapters—Altman's CNBC quote, 2012 neural nets, $50B revenue, $45B burn, $750B commitments, and $105B forecast—with no new facts or payoff. Cut Chapter 9 completely and close on Chapter 8's stalled fundraise with a one-line callback to the paused Pro sign-ups."
+    "why": "Pure recap that repeats six numbers and the exact December Altman quote already used in Chapters 1, 3, 4, and 8. Cut the whole chapter and end Chapter 8 with a two-line payoff tying the stalled funding round back to Altman's December capacity admission."
    },
    {
-    "chapter": 4,
-    "why": "D04 opens with a blind pronoun ('She rushed') before naming 'Friar' in D05 without her first name or title, while overstating the report date as when Altman spoke and guessing why cash sits at $100B. Introduce Sarah Friar properly, drop the unverified 'rushed', and state the $100B cash figure without inventing how it fell from $122B."
-   },
-   {
-    "chapter": 2,
-    "why": "B16-B17 abruptly mention Altman joining Microsoft and returning a day later without explaining why he was ousted or how it connects to capacity or money, which breaks the story's thread. Cut B16-B17 and go straight from the November 2023 ChatGPT Plus pause to the mounting compute bills."
+    "chapter": 7,
+    "why": "Drops Anthropic in as proof you can grow without burning cash, but conflates 2025 net loss with Q3 2026 operating loss, skips how Anthropic achieved it, and fails to connect to OpenAI's funding trouble next. Clarify the accounting difference, admit the reports don't explain how Anthropic closed the gap, and use its surge to explain why investors balked at OpenAI in Chapter 8."
    },
    {
     "chapter": 6,
-    "why": "F08-F09 insert Japan's $33B natural-gas power deal into the middle of the Ohio campus story while admitting it is separate from OpenAI's lease, derailing the chapter. Cut F08-F09 and keep the focus on SB Energy, the $500B campus cost, and Nvidia's $105B cap."
+    "why": "Stretches the reporting for drama by pulling Japan's $33B trade-deal gas project into the Ohio data-center narrative, inventing lenders' motives, and mislabeling public stock-market sellers as 'backers inside the circle.' Separate Japan's federal-land deal from the Ohio lease and state plainly that public shareholders forced Nvidia's guarantee down."
    },
    {
-    "chapter": 2,
-    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: B16: Why did Sam Altman suddenly leave OpenAI to lead a new AI team at Microsoft, and why did he and an unintroduced co-founder, Greg Brockman, return the very next day? It feels l"
+    "chapter": 8,
+    "why": "Re-enters September 2026 cold without connecting the $50B revenue disappointment and shrinking funding round to the ChatGPT Pro pause from Chapter 1. Open by reminding viewers that this fundraising pitch happened the very month OpenAI turned away $200 subscribers."
+   },
+   {
+    "chapter": 1,
+    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: A04: What an AI 'model' actually is and why a newer one suddenly uses so much more electricity.; A09: Who Sam Altman is—his job or role at OpenAI is never stated."
    },
    {
     "chapter": 3,
-    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: C13: Why did over half of OpenAI's research bill ($10.59 billion) go straight to Microsoft? The film never explains what OpenAI was buying from Microsoft.; C17: The math doesn't seem to match the numbers just read out—with $13.07 billion in sales and bills of $7.5 billion and $19.18 billion, I could not follow how the operating loss b"
+    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: C20: What 'everything else' includes, since it almost doubles the twenty-one-billion-dollar operating loss to thirty-nine billion."
    },
    {
     "chapter": 4,
-    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: D04: Who is 'She' and 'Friar'? The narrator suddenly mentions Friar correcting Sam Altman without ever giving her full name or explaining her role at OpenAI.; D07: What does 'one gigawatt of computing infrastructure' (and '750 megawatts of computing power' in E15) actually mean? I only know watts as electricity, not how much computing po"
+    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: D02: Who Sarah Friar is and why she is the one stepping in to correct Sam Altman's numbers."
+   },
+   {
+    "chapter": 6,
+    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: F05: Why Japan's government is investing thirty-three billion dollars in a gas power project on U.S. federal land.; F10: Who 'the backers inside the circle' are and how a four-and-a-half percent dip in Nvidia's stock forced Nvidia to cut its guarantee."
+   },
+   {
+    "chapter": 7,
+    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: G08: How Anthropic went from losing forty-two billion dollars to nearly breaking even in a year while OpenAI could not."
+   },
+   {
+    "chapter": 8,
+    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: H15: What 'adjusted' means in 'adjusted operating margin.'"
+   },
+   {
+    "chapter": 2,
+    "why": "Takes time without giving anything: B18"
    },
    {
     "chapter": 5,
-    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: E03: How does investing $100 million or $6.6 billion in a 'funding round' make OpenAI 'valued at' $157 billion? The film skips explaining how company valuations and funding rounds ; E13: Why did the chip startup Cerebras give OpenAI the right to buy its stock when OpenAI was the one lending Cerebras money and buying computing power from them? That circular dea"
+    "why": "Takes time without giving anything: E08"
    },
    {
-    "chapter": 6,
-    "why": "A viewer without any previous knowledge got lost here; explain it inside the story: F08: Why is Japan's $33 billion natural-gas power project mentioned here? The film literally says it is separate from OpenAI's Ohio lease and never connects it back to OpenAI."
+    "chapter": 9,
+    "why": "Takes time without giving anything: I01"
    },
    {
-    "chapter": 1,
-    "why": "Takes time without giving anything: A05"
-   },
-   {
-    "chapter": 1,
-    "why": "Takes time without giving anything: A14"
-   },
-   {
-    "chapter": 2,
-    "why": "Takes time without giving anything: B05"
-   },
-   {
-    "chapter": 3,
-    "why": "Takes time without giving anything: C09"
+    "chapter": 9,
+    "why": "Takes time without giving anything: I03"
    }
   ],
   "missing": [
-   "Who Sarah Friar is (her first name and role) before referring to her as 'She' and 'Friar' in Chapter 4",
-   "Why Sam Altman left for Microsoft and returned the next day in Chapter 2 (B16-B17 appear with zero explanation)",
-   "OpenAI's Q1 ($5.7B) and Q2 ($6.7B) revenue progression and its 70% Q3 annualized growth driven by enterprise doubling (needed in Chapter 3 or 8 to explain how it reached $50B annualized yet still only",
-   "OpenAI's $22.4B in CoreWeave data-center commitments and Nvidia's talks to help fund up to $350B in chips (belong in Chapter 5 or 6)"
+   "Chapter 7: An explanation of how Anthropic moved from a $42 billion net loss in 2025 to a $567 million operating loss in Q3 2026—or an explicit admission that the reports do not say how—plus the disti",
+   "Chapter 4: An explanation for beginners of why OpenAI had $100 billion in cash right after closing a $122 billion round in March 2026.",
+   "Chapter 8: An explicit link back to Chapter 1 noting that OpenAI's September $50 billion revenue miss and $30 billion pitch happened the same month it paused ChatGPT Pro sign-ups, and linking Anthropi"
   ],
   "newcomer": {
-   "score": 6.0,
+   "score": 7.0,
    "lost": [
-    "B16: Why did Sam Altman suddenly leave OpenAI to lead a new AI team at Microsoft, and why did he and an unintroduced co-founder, Greg Brockman, return the very next day? It feels l",
-    "C13: Why did over half of OpenAI's research bill ($10.59 billion) go straight to Microsoft? The film never explains what OpenAI was buying from Microsoft.",
-    "C17: The math doesn't seem to match the numbers just read out—with $13.07 billion in sales and bills of $7.5 billion and $19.18 billion, I could not follow how the operating loss b",
-    "D04: Who is 'She' and 'Friar'? The narrator suddenly mentions Friar correcting Sam Altman without ever giving her full name or explaining her role at OpenAI.",
-    "D07: What does 'one gigawatt of computing infrastructure' (and '750 megawatts of computing power' in E15) actually mean? I only know watts as electricity, not how much computing po",
-    "E03: How does investing $100 million or $6.6 billion in a 'funding round' make OpenAI 'valued at' $157 billion? The film skips explaining how company valuations and funding rounds ",
-    "E13: Why did the chip startup Cerebras give OpenAI the right to buy its stock when OpenAI was the one lending Cerebras money and buying computing power from them? That circular dea",
-    "F08: Why is Japan's $33 billion natural-gas power project mentioned here? The film literally says it is separate from OpenAI's Ohio lease and never connects it back to OpenAI."
+    "A04: What an AI 'model' actually is and why a newer one suddenly uses so much more electricity.",
+    "A09: Who Sam Altman is—his job or role at OpenAI is never stated.",
+    "C20: What 'everything else' includes, since it almost doubles the twenty-one-billion-dollar operating loss to thirty-nine billion.",
+    "D02: Who Sarah Friar is and why she is the one stepping in to correct Sam Altman's numbers.",
+    "F05: Why Japan's government is investing thirty-three billion dollars in a gas power project on U.S. federal land.",
+    "F10: Who 'the backers inside the circle' are and how a four-and-a-half percent dip in Nvidia's stock forced Nvidia to cut its guarantee.",
+    "G08: How Anthropic went from losing forty-two billion dollars to nearly breaking even in a year while OpenAI could not.",
+    "H15: What 'adjusted' means in 'adjusted operating margin.'"
    ],
    "bored": [
-    "C10",
-    "C11",
-    "C15",
-    "C16",
-    "C18",
-    "F15"
+    "H08",
+    "H09",
+    "H10",
+    "H11",
+    "H12",
+    "H24"
    ],
-   "retold": "OpenAI sells popular AI subscriptions, but running its software requires so much computing power that it has committed to spend hundreds of billions of dollars on data centers and chips while losing far more money than it makes. To pay for this, it relies on massive investments from the same tech giants it buys equipment from, yet investors are now pulling back as rival Anthropic surges ahead with",
-   "money": "Customers pay twenty or two hundred dollars a month for ChatGPT, bringing in tens of billions of dollars a year, while outside investors and tech companies like Nvidia and Amazon pour tens of billions more into OpenAI. OpenAI spends way more than it brings in to deliver the service, pay for research",
+   "retold": "OpenAI's AI chatbots became wildly popular, yet the company kept running out of computing power and losing far more money running its systems than customers paid in. To keep going, it raised tens of billions of dollars from the very chip and server suppliers it needed to pay, while a rival company figured out how to grow faster with tiny losses, leaving OpenAI still short on both cash and power.",
+   "money": "Customers pay monthly fees for chatbots, and outside investors plus suppliers like Nvidia and Amazon pour in tens of billions of dollars in investment cash. OpenAI spends far more than it earns from customers to run the service, build new AI, pay Microsoft, and buy or rent massive amounts of chips, ",
    "by": "gemini:gemini-4-hydrogen"
   },
   "lost": 8,
@@ -5168,5 +5167,5 @@
   ]
  },
  "todo": {},
- "judged": "c6bd9c3625"
+ "judged": "3a364c43bf"
 }

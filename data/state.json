@@ -729,13 +729,13 @@
    "notes": "",
    "look": "story",
    "fails": 0,
-   "note": "script begun anew on 31 Dec: decimals and \"billion and a half\" were misread, and the day of a report was taken for the day of the event",
+   "note": null,
    "hook": "How did OpenAI cross tens of billions in revenue while simultaneously triggering internal clashes over astronomical data-center spending?",
    "run": null,
    "script_since": "2027-01-01T08:00:00Z",
    "auto_rewrites": 1,
-   "quota_waits": 1,
-   "retry_at": "2027-01-02T16:48:46.633575Z",
+   "quota_waits": 0,
+   "retry_at": "2027-01-03T08:03:00Z",
    "retry_step": "doc_write",
    "quota_told": true
   }

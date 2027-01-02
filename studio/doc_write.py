@@ -516,7 +516,9 @@ def average(J):
 
 
 def passes(J):
-    return min(J["scores"].values()) >= 6 and average(J) >= 7 and not J["wrong"] and J.get("lost", 0) <= 2
+    """(A strict beginner always names eight things. Where he still gives the whole film a 7 it is understood: on 2 Jan 2027 a script with 7.1 was written anew for
+    his list, 25 questions later it stood at 6.)"""
+    return min(J["scores"].values()) >= 6 and average(J) >= 7 and not J["wrong"] and (J.get("lost", 0) <= 2 or J["scores"].get("beginner", 0) >= 7)
 
 
 def settle(J, doc, fx):
@@ -605,8 +607,17 @@ Return JSON: {{"stop":0-10 (the first line alone, heard cold, among a hundred ot
 
 def make_short(slug, R, F, pages, les, notes, fx, about, film=None, trouble="", tries=3):
     """Write, check against the facts, let a stranger judge, write again. The best version is kept with what is still wrong with it."""
-    best = None
-    for k in range(tries):
+    best, p = None, os.path.join(ROOT, "episodes", slug, "short_tries.json")
+    mark, done = D.key([film, about, notes]), 0
+    if os.path.exists(p):  # (the free AIs ended between two tries: the ones already made count)
+        had = json.load(open(p, encoding="utf-8"))
+        if had.get("mark") == mark:
+            done, trouble, best = had["tries"], had["trouble"], tuple(had["best"]) if had.get("best") else None
+
+    def note():
+        if os.path.isdir(os.path.dirname(p)):
+            json.dump(dict(mark=mark, tries=k + 1, trouble=trouble, best=best), open(p, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    for k in range(min(done, tries - 1) if best else 0, tries):
         r = write_short(R, F, pages, les, notes, slug, film, trouble)
         ls, bad = tidy(r.get("lines"), "S", pages, fx)
         n = sum(len(x["say"].split()) for x in ls)
@@ -633,8 +644,11 @@ def make_short(slug, R, F, pages, les, notes, fx, about, film=None, trouble="", 
         if v["ok"]:
             break
         trouble = "; ".join(v["problems"])
+        note()
     if best is None:
         raise SystemExit("[writer] no usable Short")
+    if os.path.exists(p):
+        os.remove(p)
     return best
 
 
@@ -962,8 +976,9 @@ def main(slug, notes="", parts=""):
             if b and not J["ok"] and b["mark"] > average(J) - len(J["wrong"]) + .01:
                 P["chapters"], J = b["chapters"], b["judge"]
                 O["chapters"] = b.get("plan") or O["chapters"]  # (a chapter may have been taken out since)
-                keep()
                 doc = draft()
+                P.update(judge=J, judged=D.key([ln["say"] for ln in D.lines(doc)]))  # (its marks are known: it isn't judged again on the next day)
+                keep()
                 print(f"[writer] an earlier version was better ({average(J):.1f}): that one is kept", flush=True)
             break
         P["rounds"] += 1
